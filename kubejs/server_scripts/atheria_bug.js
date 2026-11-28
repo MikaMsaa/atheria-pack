@@ -8,6 +8,7 @@
 // créatures hostiles autour, véhicule, dernier coup reçu, soirée en cours. Une ligne courte va aussi dans rapports.tsv.
 // Claude relève le fichier régulièrement et prévient Mika ; les admins en ligne voient chaque retour arriver,
 // et ceux qui étaient absents voient à la connexion combien de retours sont arrivés depuis.
+// Les secondes d'avant le retour (et les captures des testeurs) : voir atheria_bug_memoire.js, touche F8 pour figer le moment.
 // Une attente de 20 s entre deux retours d'un même joueur évite les doublons. Rien dans le chat pour les joueurs.
 var BUG = {
   dossier: 'atheria-bugs', jsonl: 'rapports.jsonl', tsv: 'rapports.tsv',
@@ -122,6 +123,15 @@ function atheriaBugEnregistrer(p, categorie, texte) {
   var r = { n: numero, date_reunion: atheriaBugHeure(4), date_paris: atheriaBugHeure(1), joueur: p.username, categorie: categorie, texte: propre }
   var c = atheriaBugContexte(p)
   for (var k in c) r[k] = c[k]
+  // les secondes d'avant (atheria_bug_memoire.js) : mémoire figée par F8 ou 90 s avant la commande, captures des testeurs
+  if (typeof atheriaBugMemoire === 'function') {
+    try {
+      var mem = atheriaBugMemoire(p, numero, r)
+      for (var k2 in mem) r[k2] = mem[k2]
+    } catch (e) {
+      console.error('[Atheria bug] mémoire : ' + e)
+    }
+  }
   BUG_FU['writeStringToFile(java.io.File,java.lang.String,java.lang.String,boolean)'](atheriaBugFichier(BUG.jsonl), JSON.stringify(r) + '\n', 'UTF-8', true)
   var ligne = [r.date_reunion, p.username, categorie, r.dimension, r.position.join(' '), r.lieu || r.biome, propre].join('\t')
   BUG_FU['writeStringToFile(java.io.File,java.lang.String,java.lang.String,boolean)'](atheriaBugFichier(BUG.tsv), ligne + '\n', 'UTF-8', true)
@@ -151,7 +161,7 @@ function atheriaBugEnvoyer(ctx, categorie, texte) {
   try {
     var n = atheriaBugEnregistrer(p, categorie, texte)
     BUG.dernier[p.username] = now
-    atheriaHudAction(p, 'minecraft:writable_book', 'Merci ! Retour n°' + n + ' enregistré, avec ta position et ce que tu tiens.', 'vert')
+    atheriaHudAction(p, 'minecraft:writable_book', 'Merci ! Retour n°' + n + ' enregistré, avec tes ' + BUGMEM.secondes + ' dernières secondes' + (p.hasPermissions(2) ? ' et tes captures.' : '.'), 'vert')
     return 1
   } catch (err) {
     console.error('[Atheria bug] ' + err)
@@ -165,7 +175,7 @@ ServerEvents.commandRegistry(event => {
   var Str = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType')
   var aide = ctx => {
     var p = ctx.source.player
-    if (p) atheriaHudAction(p, 'minecraft:writable_book', 'Écris /bug, une catégorie (Tab les propose), puis ce qui ne va pas. Ex. : /bug equilibrage les zombies tuent en 3 coups', 'ambre')
+    if (p) atheriaHudAction(p, 'minecraft:writable_book', 'Appuie sur F8 au moment du problème, puis écris une catégorie (Tab les propose) et ce qui ne va pas. Ex. : /bug equilibrage les zombies tuent en 3 coups', 'ambre')
     return 1
   }
   var racine = Commands.literal('bug').executes(aide)
