@@ -9,6 +9,7 @@
 //   /test prime [fin]          te voilà recherché (prime de 30 bons, position à la radio)
 //   /test pvp proteger|finir|normal   protection des 5 premières heures : forcée, retirée, ou comptée normalement
 //   /test gaz                  une poche de gaz à 2 blocs devant toi
+//   /test pompe                remplit tout de suite la pompe de station la plus proche (atheria_pompes.js)
 //   /test zone                 palier du lieu (butin et danger), zone sûre, zone rouge, bonus de quêtes
 //   /test nuit | jour          passe à la tombée de la nuit ou au matin
 // Chaque essai est noté dans la mémoire de /bug (« commande /test ... ») : un retour envoyé juste après le montre.
@@ -22,6 +23,7 @@ var TEST_LISTE = [
   ['pvp finir', 'plus de protection des 5 h', 'proteger : protégé 5 h ; normal : temps de jeu réel'],
   ['gaz', 'poche de gaz devant toi', 'une flamme la fait exploser'],
   ['zone', 'palier du lieu, zone sûre, zone rouge', ''],
+  ['pompe', 'remplit la pompe à essence la plus proche', 'à moins de 32 blocs'],
   ['nuit', 'tombée de la nuit', 'jour : le matin']
 ]
 
@@ -115,6 +117,13 @@ ServerEvents.commandRegistry(event => {
     var rouge = typeof atheriaZoneRougeAir === 'function' && atheriaZoneRougeAir(p)
     testDire(p, 'Palier du lieu ' + lieu + ', bonus de quêtes +' + bonus + ', butin des coffres ici ' + butin + '/5' +
       (sure ? ' ; zone sûre ' + sure.nom : '') + (rouge ? ' ; zone rouge (air toxique)' : ''), rouge ? 'rouge' : 'vert')
+  })))
+
+  racine.then(C.literal('pompe').executes(ctx => joueur(ctx, (p, s) => {
+    var pr = atheriaPompeProche(p)
+    if (pr[0] < 0 || pr[1] > 32) { testDire(p, 'Aucune pompe de station à moins de 32 blocs (la plus proche : ' + pr[1] + ' blocs).', 'ambre'); return }
+    var n = atheriaPompeRemplir(s, pr[0], true), q = POMPES.liste[pr[0]]
+    testDire(p, n < 0 ? 'Pompe introuvable à ' + q[1] + ' ' + q[2] + ' ' + q[3] + ' (pas posée ou pas chargée).' : 'Pompe de ' + q[0] + ' : ' + Math.round(n) + ' mB de ' + (q[4] == 'diesel' ? 'gazole' : 'essence') + '.', n < 0 ? 'rouge' : 'vert')
   })))
 
   racine.then(C.literal('nuit').executes(ctx => joueur(ctx, (p, s) => { s.runCommandSilent('time set 12500'); testDire(p, 'Tombée de la nuit.') })))
