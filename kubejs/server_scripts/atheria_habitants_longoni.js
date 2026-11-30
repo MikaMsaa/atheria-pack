@@ -193,7 +193,6 @@ atheriaHabitantsVille('longoni', {
     r_docks_05: [2700, 69, -2935],
     r_docks_06: [2700, 69, -2920],
     r_docks_07: [2675, 68, -2910],
-    r_docks_08: [2650, 68, -2900],
     r_garnison_01: [2330, 65, -3037],
     r_garnison_02: [2353, 66, -3037],
     r_garnison_03: [2376, 66, -3037],

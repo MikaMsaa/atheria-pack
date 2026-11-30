@@ -313,12 +313,12 @@ function atheriaHabTick(v, server) {
       if (dist < 10 && Math.abs(ent.y - ty) >= 2 && s && now - s.t > 4000) { ent.teleportTo(tx, ty, tz); e.suivi[h[0]] = { x: tx, z: tz, t: now }; return }
       if (!s || Math.abs(s.x - ent.x) + Math.abs(s.z - ent.z) > 1) e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now }
       // Mika 30/11 : un habitant ne doit jamais rester bloqué. 10 s sans avancer : nouveau chemin (et nouveau point s'il
-      // flâne) ; 20 s et personne pour le voir : il rejoint son repère ; 45 s : il le rejoint même devant un joueur
+      // flâne) ; 15 s et personne pour le voir : il rejoint son repère ; 30 s : il le rejoint même devant un joueur
       else if (now - s.t > 10000 && !s.relance) {
         s.relance = true; ent.getNavigation().stop()
         if (sorte == 'jeu') delete e.jeu[h[0]]
       }
-      else if (now - s.t > 45000 || (now - s.t > 20000 && !atheriaHabProche(level, ent.x, ent.y, ent.z, 32) && !atheriaHabProche(level, tx, ty, tz, 32))) {
+      else if (now - s.t > 30000 || (now - s.t > 15000 && !atheriaHabProche(level, ent.x, ent.y, ent.z, 32) && !atheriaHabProche(level, tx, ty, tz, 32))) {
         if (sorte == 'dormir') ent.discard()
         else ent.teleportTo(tx, ty, tz)
         e.suivi[h[0]] = { x: tx, z: tz, t: now }
