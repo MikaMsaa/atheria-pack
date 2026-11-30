@@ -40,12 +40,28 @@ function atheriaCarteMarquer(p) {
   }
 }
 
+// Alliés en direct (planche C2 v3) : les membres de l'alliance FTB du joueur, connectés et sur l'île, avec leur position.
+// Les ennemis n'apparaissent jamais. La carte ouverte redemande la liste toutes les 2 secondes (/carte_allies).
+function atheriaCarteAllies(p) {
+  var l = []
+  try {
+    var a = typeof atheriaAlliance == 'function' ? atheriaAlliance(p) : null
+    if (!a || a.id == String(p.uuid)) return l
+    p.server.players.forEach(q => {
+      if (String(q.uuid) == String(p.uuid) || q.isSpectator() || String(q.level.dimension) != 'minecraft:overworld') return
+      if (atheriaAlliance(q).id != a.id) return
+      l.push([String(q.username), Math.round(q.x), Math.round(q.z), String(q.uuid)])
+    })
+  } catch (e) { }
+  return l
+}
+
 function atheriaCarteOuvrir(p) {
   if (String(p.level.dimension) != 'minecraft:overworld') { p.tell(Text.gray('La carte ne montre que l\'île.')); return 0 }
   atheriaCarteMarquer(p)
   var connus = typeof atheriaDecouvertesDe == 'function' ? atheriaDecouvertesDe(p) : []
   var lieux = (typeof DECOUVERTES != 'undefined' ? DECOUVERTES.lieux : []).map(l => [l[0], l[1], l[2], l[3], l[4], l[5], connus.indexOf(l[0]) >= 0])
-  atheriaHud(p, { t: 'carte', json: JSON.stringify({ x0: CARTE.x0, z0: CARTE.z0, cellule: CARTE.cellule, n: CARTE.n, vus: atheriaCarteHex(atheriaCarteDe(p)), lieux: lieux }) })
+  atheriaHud(p, { t: 'carte', json: JSON.stringify({ x0: CARTE.x0, z0: CARTE.z0, cellule: CARTE.cellule, n: CARTE.n, vus: atheriaCarteHex(atheriaCarteDe(p)), lieux: lieux, allies: atheriaCarteAllies(p) }) })
   return 1
 }
 
@@ -72,6 +88,12 @@ PlayerEvents.loggedOut(event => {
 ServerEvents.commandRegistry(event => {
   var { commands: Commands, arguments: Arg } = event
   event.register(Commands.literal('carte').executes(ctx => ctx.source.player ? atheriaCarteOuvrir(ctx.source.player) : 0))
+  event.register(Commands.literal('carte_allies').executes(ctx => {
+    var p = ctx.source.player
+    if (!p) return 0
+    atheriaHud(p, { t: 'carte_allies', json: JSON.stringify(atheriaCarteAllies(p)) })
+    return 1
+  }))
   // opérateurs : tout révéler ou tout effacer pour un joueur (essais)
   event.register(Commands.literal('atheria_carte').requires(src => src.hasPermission(2))
     .then(Commands.argument('joueur', Arg.PLAYER.create(event))
