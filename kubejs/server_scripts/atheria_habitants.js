@@ -251,8 +251,11 @@ function atheriaHabTick(v, server) {
         return
       }
       // invulnérable dans les murs, tuable dehors
+      // Easy NPC lit son propre attribut de combat (isInvulnerable() ne voit pas le drapeau vanilla) : on règle les deux
       var dedans = atheriaHabDansMurs(v, ent.x, ent.z)
-      if (ent.isInvulnerable() != dedans) ent.setInvulnerable(dedans)
+      ent.setInvulnerable(dedans)
+      var attrs = ent.getEntityAttributes(), ca = attrs.getCombatAttributes()
+      if (ca.isInvulnerable() != dedans) attrs.setCombatAttributes(ca.withIsInvulnerable(dedans))
       // nom jamais affiché (Easy NPC remet « Humanoid » visible tant que son attribut d'affichage n'est pas NEVER)
       if (ent.isCustomNameVisible()) { ent.setDisplayAttribute(HAB_AFFICHAGE.NAME_VISIBILITY, HAB_NOM_VISIBLE.NEVER); ent.setCustomNameVisible(false) }
       if (v.territoire && v.metiers[h[3]].garde) atheriaHabTerritoire(v, v.metiers[h[3]], level, ent)
@@ -275,7 +278,13 @@ function atheriaHabTick(v, server) {
       // poste perché (mirador, guérite à échelle) : arrivé au pied, il y monte (la marche des PNJ ne prend pas les échelles)
       if (dist < 3 && Math.abs(ent.y - ty) >= 2 && s && now - s.t > 4000) { ent.teleportTo(tx, ty, tz); e.suivi[h[0]] = { x: tx, z: tz, t: now }; return }
       if (!s || Math.abs(s.x - ent.x) + Math.abs(s.z - ent.z) > 1) e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now }
-      else if (now - s.t > 30000 && !atheriaHabProche(level, ent.x, ent.y, ent.z, 32) && !atheriaHabProche(level, tx, ty, tz, 32)) {
+      // Mika 30/11 : un habitant ne doit jamais rester bloqué. 12 s sans avancer : nouveau chemin (et nouveau point s'il
+      // flâne) ; 30 s et personne pour le voir : il rejoint son repère ; 60 s : il le rejoint même devant un joueur
+      else if (now - s.t > 12000 && !s.relance) {
+        s.relance = true; ent.getNavigation().stop()
+        if (sorte == 'jeu') delete e.jeu[h[0]]
+      }
+      else if (now - s.t > 60000 || (now - s.t > 30000 && !atheriaHabProche(level, ent.x, ent.y, ent.z, 32) && !atheriaHabProche(level, tx, ty, tz, 32))) {
         if (sorte == 'dormir') ent.discard()
         else ent.teleportTo(tx, ty, tz)
         e.suivi[h[0]] = { x: tx, z: tz, t: now }

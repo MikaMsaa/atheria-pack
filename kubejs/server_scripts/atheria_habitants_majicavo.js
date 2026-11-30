@@ -118,7 +118,7 @@ atheriaHabitantsVille('majicavo', {
     magasin_04: [2404, 68, -1988],
     mirador_01: [2313, 80, -2076],
     mirador_02: [2324, 88, -2032],
-    mirador_04: [2368, 74, -2104],
+    mirador_04: [2367, 73, -2104],
     r_prison_01: [2268, 66, -2082],
     r_prison_02: [2286, 66, -2082],
     r_prison_03: [2304, 66, -2082],
