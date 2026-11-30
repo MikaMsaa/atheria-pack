@@ -16,6 +16,10 @@ function atheriaTempsJeuTicks(p) {
 // minutes de protection restantes (0 = plus protégé)
 function atheriaPvpProtectionMin(p) {
   if (!p || !p.isPlayer()) return 0
+  // essais des testeurs (/test pvp) : protection forcée jusqu'à une heure donnée, ou retirée
+  var force = p.persistentData.getLong('atheria_pvp_test')
+  if (force == -1) return 0
+  if (force > 0) { if (Date.now() < force) return Math.ceil((force - Date.now()) / 60000); p.persistentData.remove('atheria_pvp_test') }
   var restant = PVP_DEBUT.heures * 72000 - atheriaTempsJeuTicks(p)
   return restant > 0 ? Math.ceil(restant / 1200) : 0
 }
