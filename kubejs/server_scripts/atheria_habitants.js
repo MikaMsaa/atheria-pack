@@ -61,6 +61,29 @@ function atheriaHabGroupe(v, groupe) {
   return Object.keys(v.reperes).filter(k => k.indexOf(groupe + '_') == 0 && !HAB.etat[v.nom].ecartes[k]).sort()
 }
 
+// étape vers un but lointain : le repère praticable à moins de 36 blocs qui rapproche le plus du but
+var HAB_PERCHE = /^(mirador|c40guet|poste_|guet_|cellule)/
+function atheriaHabEtape(v, ent, tx, tz, dist) {
+  // d'abord les repères de plein air (rondes, portes, places, feux, champs), sinon n'importe lequel
+  if (!v.cles) {
+    v.cles = Object.keys(v.reperes).filter(k => !HAB_PERCHE.test(k))
+    v.clesDehors = v.cles.filter(k => HAB_DEHORS.test(k))
+  }
+  return atheriaHabEtapeDans(v, v.clesDehors, ent, tx, tz, dist) || atheriaHabEtapeDans(v, v.cles, ent, tx, tz, dist)
+}
+var HAB_DEHORS = /^(r_|porte|place|rue|feu|etal|file|marche|entree|sas|portique|champs|barrage|cour|camp|quai)/
+function atheriaHabEtapeDans(v, cles, ent, tx, tz, dist) {
+  var best = null, bd = dist - 8, ec = HAB.etat[v.nom].ecartes
+  cles.forEach(k => {
+    if (ec[k]) return
+    var r = v.reperes[k], ax = r[0] + 0.5 - ent.x, az = r[2] + 0.5 - ent.z
+    if (ax * ax + az * az > 1296 || ax * ax + az * az < 64) return
+    var bx = r[0] + 0.5 - tx, bz = r[2] + 0.5 - tz, d = Math.sqrt(bx * bx + bz * bz)
+    if (d < bd) { bd = d; best = r }
+  })
+  return best
+}
+
 function atheriaHabDansMurs(v, x, z) {
   return v.murs.some(m => x >= m[0] && x <= m[2] && z >= m[1] && z <= m[3])
 }
@@ -256,6 +279,12 @@ function atheriaHabTick(v, server) {
       ent.setInvulnerable(dedans)
       var attrs = ent.getEntityAttributes(), ca = attrs.getCombatAttributes()
       if (ca.isInvulnerable() != dedans) attrs.setCombatAttributes(ca.withIsInvulnerable(dedans))
+      // portes : par défaut Easy NPC ne les ouvre pas et retire l'objectif OPEN_DOOR (les habitants restaient devant)
+      var ma = attrs.getMovementAttributes()
+      if (!ma.canOpenDoor() || !ma.canPassDoor()) {
+        attrs.setMovementAttributes(ma.withCanOpenDoor(true).withCanCloseDoor(true).withCanPassDoor(true))
+        ent.refreshGroundNavigation(); ent.registerAttributeBasedObjectives()
+      }
       // nom jamais affiché (Easy NPC remet « Humanoid » visible tant que son attribut d'affichage n'est pas NEVER)
       if (ent.isCustomNameVisible()) { ent.setDisplayAttribute(HAB_AFFICHAGE.NAME_VISIBILITY, HAB_NOM_VISIBLE.NEVER); ent.setCustomNameVisible(false) }
       if (v.territoire && v.metiers[h[3]].garde) atheriaHabTerritoire(v, v.metiers[h[3]], level, ent)
@@ -272,19 +301,24 @@ function atheriaHabTick(v, server) {
         e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now }
         return
       }
-      ent.getNavigation().moveTo(tx, ty, tz, sorte == 'abri' ? 1.15 : 0.75)
+      // Easy NPC ne trouve pas de chemin au-delà de ~64 blocs : loin du but, il marche de repère en repère
+      var but = dist > 40 ? atheriaHabEtape(v, ent, tx, tz, dist) : null
+      if (but) ent.getNavigation().moveTo(but[0] + 0.5, but[1], but[2] + 0.5, sorte == 'abri' ? 1.15 : 0.75)
+      else ent.getNavigation().moveTo(tx, ty, tz, sorte == 'abri' ? 1.15 : 0.75)
       // coincé (moins d'un bloc en 30 s) et personne pour le voir : il rejoint son repère directement
       var s = e.suivi[h[0]]
-      // poste perché (mirador, guérite à échelle) : arrivé au pied, il y monte (la marche des PNJ ne prend pas les échelles)
-      if (dist < 3 && Math.abs(ent.y - ty) >= 2 && s && now - s.t > 4000) { ent.teleportTo(tx, ty, tz); e.suivi[h[0]] = { x: tx, z: tz, t: now }; return }
+      // poste perché (mirador, guérite à échelle) : arrivé au pied, il y monte, et il en descend de même (la marche des
+      // PNJ ne prend pas les échelles)
+      if (s) { s.c = cle; s.d = Math.round(dist) }
+      if (dist < 10 && Math.abs(ent.y - ty) >= 2 && s && now - s.t > 4000) { ent.teleportTo(tx, ty, tz); e.suivi[h[0]] = { x: tx, z: tz, t: now }; return }
       if (!s || Math.abs(s.x - ent.x) + Math.abs(s.z - ent.z) > 1) e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now }
-      // Mika 30/11 : un habitant ne doit jamais rester bloqué. 12 s sans avancer : nouveau chemin (et nouveau point s'il
-      // flâne) ; 30 s et personne pour le voir : il rejoint son repère ; 60 s : il le rejoint même devant un joueur
-      else if (now - s.t > 12000 && !s.relance) {
+      // Mika 30/11 : un habitant ne doit jamais rester bloqué. 10 s sans avancer : nouveau chemin (et nouveau point s'il
+      // flâne) ; 20 s et personne pour le voir : il rejoint son repère ; 45 s : il le rejoint même devant un joueur
+      else if (now - s.t > 10000 && !s.relance) {
         s.relance = true; ent.getNavigation().stop()
         if (sorte == 'jeu') delete e.jeu[h[0]]
       }
-      else if (now - s.t > 60000 || (now - s.t > 30000 && !atheriaHabProche(level, ent.x, ent.y, ent.z, 32) && !atheriaHabProche(level, tx, ty, tz, 32))) {
+      else if (now - s.t > 45000 || (now - s.t > 20000 && !atheriaHabProche(level, ent.x, ent.y, ent.z, 32) && !atheriaHabProche(level, tx, ty, tz, 32))) {
         if (sorte == 'dormir') ent.discard()
         else ent.teleportTo(tx, ty, tz)
         e.suivi[h[0]] = { x: tx, z: tz, t: now }
