@@ -10,7 +10,7 @@ var CONTRATS = {
   rayonLieu: 64,
   xpCompetence: 25,                     // expérience de l'arbre Survivant par contrat (40 de plus pour les trois)
 }
-// [type, clé, texte, cible, nombre, stade mini]
+// [type, clé, texte, cible, nombre, stade mini, tag exigé (facultatif)]
 var CONTRATS_POOL = [
   ['tuer', 'humains', 'Éliminer 15 infectés humains', ['spore:inf_human', 'spore:inf_villager', 'spore:inf_wanderer', 'spore:inf_player', 'minecraft:zombie'], 15, 1],
   ['tuer', 'noyes', 'Éliminer 6 noyés', ['spore:inf_drowned', 'minecraft:drowned', 'spore:naiad'], 6, 1],
@@ -26,7 +26,7 @@ var CONTRATS_POOL = [
   ['lieu', 'mamoudzou', 'Atteindre le CHM de Mamoudzou', [2887, -1209], 1, 1],
   ['lieu', 'dembeni', 'Explorer Dembeni', [2047, 255], 1, 2],
   ['lieu', 'peage', 'Repérer le péage de la RN1', [1615, -49], 1, 2],
-  ['lieu', 'somaco', 'Approcher le campus de Somaco', [4207, -705], 1, 3],
+  ['lieu', 'somaco', 'Approcher le campus de Somaco', [4207, -705], 1, 3, 'traversee_ok'], // Petite-Terre : après la traversée (atheria_zones_histoire.js)
   ['lieu', 'handrema', 'Traverser Handrema', [1599, 2735], 1, 3],
   ['lieu', 'chirongui', 'Atteindre Chirongui', [799, 3775], 1, 3],
   ['lieu', 'sada', 'Atteindre Sada', [-3937, 511], 1, 3],
@@ -55,7 +55,7 @@ function atheriaContratsStade(p) {
 function atheriaContratsTirer(p, jour) {
   var stade = atheriaContratsStade(p)
   var graine = atheriaEniyHash(p.username + ':' + jour)
-  var dispo = CONTRATS_POOL.filter(c => c[5] <= stade)
+  var dispo = CONTRATS_POOL.filter(c => c[5] <= stade && (!c[6] || p.tags.contains(c[6])))
   var types = ['tuer', 'lieu', 'fabriquer', 'rouler']
   var debut = Math.floor(graine * types.length)
   var choisis = []
