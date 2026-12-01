@@ -1,12 +1,12 @@
 {
   "enabled": true,
   "repeatable": false,
-  "replayOnReconnect": false,
+  "replayOnReconnect": true,
   "freezeWorld": false,
   "protectPlayer": true,
   "disableLoadingScreen": false,
   "excludeOps": false,
   "videos": [
-    { "source": "videos/atheria_intro.mp4", "skippable": true, "videoLoop": false, "videoVolume": 0.8 }
+    { "source": "videos/atheria_intro.mp4", "skippable": false, "videoLoop": false, "videoVolume": 0.8 }
   ]
 }
