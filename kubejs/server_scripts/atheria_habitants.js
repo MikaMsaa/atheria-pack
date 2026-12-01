@@ -528,7 +528,7 @@ function atheriaHabTick(v, server) {
         delete e.prog[h[0]]
         if (sorte == 'ronde') e.ronde[h[0]] = (e.ronde[h[0]] + 1) % liste.length
         else if (sorte == 'dormir') { ent.discard(); return }
-        else if (r[3] != null && sorte != 'jeu') { ent.setYRot(r[3]); ent.setYHeadRot(r[3]) }
+        else if (r[3] != null && sorte != 'jeu') { try { ent.moveTo(ent.x, ent.y, ent.z, r[3], 0); ent.setYHeadRot(r[3]) } catch (err) {} }
         e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now, c: cle, d: 0 }
         return
       }
