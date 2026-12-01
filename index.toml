@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "7252b054d4d8c9dc4e254e5fba22c9928777600e56975411f5ddd96f6ab347a0"
+hash = "25fd68ceb96e3bb74743eedc7aebc691e7cf5413834b2b48626bf6998c5e99db"
 
 [[files]]
 file = "config/MouseTweaks.cfg"
@@ -27,6 +27,10 @@ hash = "7127a276c7305371397053cd8d0833e6825c828850626e4067b9fed1430ed217"
 [[files]]
 file = "config/atheria_recit_sans_intro.txt"
 hash = "fdf71b25d1e1fc73164c42b577c4fbcc0e760da446fc9ed322d775e94b7dc2d6"
+
+[[files]]
+file = "config/autoreconnectrf.json"
+hash = "83f50ca7c0a42965d47343602bfb718f2b0d76792e6a0919c31c6975bcf417b1"
 
 [[files]]
 file = "config/badoptimizations.txt"
@@ -1215,6 +1219,10 @@ hash = "59b692e0194eec20f223a9ffbb4305b532b48e53b2393a29625f370f1845a61b"
 [[files]]
 file = "config/openpartiesandclaims-server.toml"
 hash = "e3323324b5f055149490d92ddcdd1f8c8a97b1f106136739634325d9d2400d94"
+
+[[files]]
+file = "config/packetfixer.properties"
+hash = "867cdcd4405d2ff0bf0a2fc2f2b0fce8ea28848ee9c0e637a21cb0b65cf6c72e"
 
 [[files]]
 file = "config/parcool-server.toml"
@@ -15263,6 +15271,11 @@ hash = "57d314558add15212267a2a73439def174a8d8179e3cbd6abf8926f23fbca2e5"
 metafile = true
 
 [[files]]
+file = "mods/autoreconnectrf.pw.toml"
+hash = "b59ac756c5ef3018487666f5990f5e6145f5a0a7cc7c8ba953dc20d525133dec"
+metafile = true
+
+[[files]]
 file = "mods/badoptimizations.pw.toml"
 hash = "dd56ff2bcc4253d1d70c08333632743fb56cdc4cf5518dc6afc024164633145d"
 metafile = true
@@ -15875,6 +15888,11 @@ metafile = true
 [[files]]
 file = "mods/open-parties-and-claims.pw.toml"
 hash = "299ed58980f5c02afbaabcc52d5e573e8b8ab0c2c30fd688d6d7e86e7ac6bf6d"
+metafile = true
+
+[[files]]
+file = "mods/packet-fixer.pw.toml"
+hash = "84cb0dcad9ac46d22adba4fb7924951affa6ac5e46027a3b25fa9a0db8d91b2b"
 metafile = true
 
 [[files]]
