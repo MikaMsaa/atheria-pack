@@ -8,6 +8,9 @@
 //  - les mobs n'y cassent rien (portes des zombies, endermen) ;
 //  - aucune revendication Open Parties and Claims : une revendication posée dans une zone est annulée dans les 30 s
 //    (sinon un joueur pourrait fermer les coffres Lootr, les portes ou un PNJ de quête aux autres).
+// Villes mortes (Mika 01/12, carte de choix « Oui dans les villes mortes ») : Kawéni, Sada, Dembéni, Chirongui,
+// Mtsamboro, Handrema et Vahibé sont constructibles comme la nature (on s'y barricade, on y casse), mais on n'y revendique
+// toujours rien : leurs avant-postes doivent rester prenables par tous.
 // On peut toujours ouvrir les portes et les coffres, parler aux PNJ, conduire, se battre. Les joueurs en créatif (admin)
 // ne sont pas touchés. Les balles qui cassent les vitres (TaCZ Tactical Breaching) et les zombies d'Improved Mobs
 // qui cassent les portes sont arrêtés par le mod atheria_garde, qui lit les mêmes zones (atheriaProtegeA).
@@ -48,6 +51,7 @@ var PROTECTION = {
   objetsInterdits: /^(minecraft:(.*_bucket|bucket|flint_and_steel|fire_charge)|create:.*_bucket)$/,
   objetsPermis: /^minecraft:milk_bucket$/,
   decor: /^minecraft:(item_frame|glow_item_frame|painting|armor_stand)$/,
+  villesMortes: ['kaweni', 'sada', 'dembeni', 'chirongui', 'mtsamboro', 'handrema', 'vahibe'],
   index: null, avis: {}, claimsN: 0
 }
 
@@ -56,16 +60,19 @@ function atheriaProtectionIndex() {
   var l = PROTECTION.zones.slice()
   try { (DECOUVERTES.lieux || []).forEach(z => l.push([z[0], z[2], z[3], z[4], z[5]])) } catch (e) {}
   var m = PROTECTION.marge
-  PROTECTION.index = l.map(z => [z[0], Math.min(z[1], z[3]) - m, Math.min(z[2], z[4]) - m, Math.max(z[1], z[3]) + m, Math.max(z[2], z[4]) + m])
+  // [nom, x1, z1, x2, z2, constructible]
+  PROTECTION.index = l.map(z => [z[0], Math.min(z[1], z[3]) - m, Math.min(z[2], z[4]) - m, Math.max(z[1], z[3]) + m, Math.max(z[2], z[4]) + m,
+    PROTECTION.villesMortes.indexOf(z[0]) >= 0])
   return PROTECTION.index
 }
 
-// nom de la zone protégée au point (x, z) de l'Overworld, ou null
+// nom de la zone protégée au point (x, z) de l'Overworld, ou null (les villes mortes constructibles n'en font pas partie)
 function atheriaProtegeA(dim, x, z) {
   if (('' + dim) != 'minecraft:overworld') return null
   var l = atheriaProtectionIndex()
   for (var i = 0; i < l.length; i++) {
     var r = l[i]
+    if (r[5]) continue
     if (x >= r[1] && x <= r[3] && z >= r[2] && z <= r[4]) return r[0]
   }
   return null
@@ -232,8 +239,8 @@ ServerEvents.loaded(event => {
   try {
     var Garde = Java.loadClass('fr.atheria.garde.Zones')
     var l = atheriaProtectionIndex(), t = []
-    l.forEach(r => { t.push(r[1]); t.push(r[2]); t.push(r[3]); t.push(r[4]) })
+    l.forEach(r => { if (!r[5]) { t.push(r[1]); t.push(r[2]); t.push(r[3]); t.push(r[4]) } })
     Garde.definir(t.join(','))
-    console.info('[Atheria protection] ' + l.length + ' zones transmises au mod atheria_garde')
+    console.info('[Atheria protection] ' + Garde.nombre() + ' zones transmises au mod atheria_garde')
   } catch (e) { console.warn('[Atheria protection] mod atheria_garde absent : balles et mobs casseurs non bloqués. ' + e) }
 })
