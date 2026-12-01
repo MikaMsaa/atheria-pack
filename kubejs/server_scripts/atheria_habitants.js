@@ -63,13 +63,70 @@ function atheriaHabGroupe(v, groupe) {
 
 // étape vers un but lointain : le repère praticable à moins de 36 blocs qui rapproche le plus du but
 var HAB_PERCHE = /^(mirador|c40guet|poste_|guet_|cellule)/
-function atheriaHabEtape(v, ent, tx, tz, dist) {
+function atheriaHabEtape(v, ent, tx, tz, dist, ty) {
+  // réseau de marche relevé sur la carte (atheria_habitants_<ville>_reseau.js) : prochaine étape du plus court chemin
+  if (v.reseau) { var g = atheriaHabEtapeReseau(v, ent, tx, ty == null ? ent.y : ty, tz); if (g) return g }
   // d'abord les repères de plein air (rondes, portes, places, feux, champs), sinon n'importe lequel
   if (!v.cles) {
     v.cles = Object.keys(v.reperes).filter(k => !HAB_PERCHE.test(k))
     v.clesDehors = v.cles.filter(k => HAB_DEHORS.test(k))
   }
   return atheriaHabEtapeDans(v, v.clesDehors, ent, tx, tz, dist) || atheriaHabEtapeDans(v, v.cles, ent, tx, tz, dist)
+}
+function atheriaHabitantsReseau(nom, d) {
+  var v = HAB.villes[nom]
+  if (!v) return
+  var R = { pos: [], liens: d.liens, adj: [], grille: {} }
+  d.noeuds.forEach((n, i) => {
+    R.pos.push([n[1], n[2], n[3]])
+    var c = Math.floor(n[1] / 16) + ':' + Math.floor(n[3] / 16)
+    ;(R.grille[c] = R.grille[c] || []).push(i)
+  })
+  v.reseau = R; v.chemins = {}
+}
+function atheriaHabAdj(R, i) {
+  if (!R.adj[i]) R.adj[i] = R.liens[i] ? R.liens[i].split(',').map(e => { var p = e.split(':'); return [+p[0], +p[1]] }) : []
+  return R.adj[i]
+}
+// noeud du réseau le plus proche (même hauteur à 3 blocs près de préférence)
+function atheriaHabNoeud(R, x, y, z) {
+  var cx = Math.floor(x / 16), cz = Math.floor(z / 16), best = -1, bd = 1e9
+  for (var a = cx - 1; a <= cx + 1; a++) for (var b = cz - 1; b <= cz + 1; b++) (R.grille[a + ':' + b] || []).forEach(i => {
+    var p = R.pos[i], dx = p[0] + 0.5 - x, dz = p[2] + 0.5 - z, dy = Math.abs(p[1] - y)
+    var d = dx * dx + dz * dz + (dy > 3 ? 400 : dy * dy)
+    if (d < bd) { bd = d; best = i }
+  })
+  return best
+}
+function atheriaHabEtapeReseau(v, ent, tx, ty, tz) {
+  var R = v.reseau, de = atheriaHabNoeud(R, ent.x, ent.y, ent.z), vers = atheriaHabNoeud(R, tx, ty, tz)
+  if (de < 0 || vers < 0 || de == vers) return null
+  var cle = de + '>' + vers, ch = v.chemins[cle]
+  if (ch === undefined) {
+    // Dijkstra avec tas binaire
+    var dist = {}, prec = {}, tas = [[0, de]]; dist[de] = 0
+    var pousser = (d, i) => { tas.push([d, i]); var k = tas.length - 1; while (k > 0) { var p = (k - 1) >> 1; if (tas[p][0] <= tas[k][0]) break; var x = tas[p]; tas[p] = tas[k]; tas[k] = x; k = p } }
+    var tirer = () => { var r = tas[0], l = tas.pop(); if (tas.length) { tas[0] = l; var k = 0; for (;;) { var a = 2 * k + 1, b = a + 1, m = k; if (a < tas.length && tas[a][0] < tas[m][0]) m = a; if (b < tas.length && tas[b][0] < tas[m][0]) m = b; if (m == k) break; var x = tas[m]; tas[m] = tas[k]; tas[k] = x; k = m } } return r }
+    while (tas.length) {
+      var top = tirer(), u = top[1]
+      if (top[0] > dist[u]) continue
+      if (u == vers) break
+      atheriaHabAdj(R, u).forEach(e => { var nd = dist[u] + e[1]; if (dist[e[0]] == null || nd < dist[e[0]]) { dist[e[0]] = nd; prec[e[0]] = u; pousser(nd, e[0]) } })
+    }
+    ch = null
+    if (dist[vers] != null) { ch = []; for (var c = vers; c != de; c = prec[c]) ch.unshift(c) }
+    v.chemins[cle] = ch
+  }
+  if (!ch || !ch.length) return null
+  // la plus lointaine des prochaines étapes à 24 pas de marche au plus
+  var pick = ch[0], pas = 0, prev = de
+  for (var j = 0; j < ch.length; j++) {
+    var e = atheriaHabAdj(R, prev).filter(x => x[0] == ch[j])[0]
+    pas += e ? e[1] : 99
+    if (j > 0 && pas > 24) break
+    pick = ch[j]; prev = ch[j]
+  }
+  return R.pos[pick]
 }
 var HAB_DEHORS = /^(r_|porte|place|rue|feu|etal|file|marche|entree|sas|portique|champs|barrage|cour|camp|quai)/
 function atheriaHabEtapeDans(v, cles, ent, tx, tz, dist) {
@@ -273,6 +330,13 @@ function atheriaHabTick(v, server) {
         e.suivi[h[0]] = { x: tx, z: tz, t: now }
         return
       }
+      // garde-fou (Mika 30/11 : jamais bloqués) : quelle que soit la raison, un habitant immobile depuis 30 s hors de son
+      // repère et sans combat en cours le rejoint
+      var s0 = e.suivi[h[0]]
+      if (s0 && now - s0.t > 30000 && Math.abs(s0.x - ent.x) + Math.abs(s0.z - ent.z) <= 1 && !(ent.getTarget && ent.getTarget() != null)) {
+        if (sorte == 'dormir') { ent.discard(); return }
+        ent.teleportTo(tx, ty, tz); e.suivi[h[0]] = { x: tx, z: tz, t: now }
+      }
       // invulnérable dans les murs, tuable dehors
       // Easy NPC lit son propre attribut de combat (isInvulnerable() ne voit pas le drapeau vanilla) : on règle les deux
       var dedans = atheriaHabDansMurs(v, ent.x, ent.z)
@@ -292,8 +356,10 @@ function atheriaHabTick(v, server) {
       if (v.metiers[h[3]].fuite && atheriaHabFuir(level, ent, now, e, h[0])) return
       // un ordre de marche toutes les 5 s, jamais tous ensemble
       if ((HAB.horloge + i) % 5) return
-      if (ent.getTarget && ent.getTarget() != null) return
+      e.etape = e.etape || {}
+      if (ent.getTarget && ent.getTarget() != null) { e.etape[h[0]] = 'cible'; return }
       var dx = ent.x - tx, dz = ent.z - tz, dist = Math.sqrt(dx * dx + dz * dz)
+      e.etape[h[0]] = c + ' ' + cle + ' a ' + Math.round(dist)
       if (dist < 1.8) {
         if (sorte == 'ronde') e.ronde[h[0]] = (e.ronde[h[0]] + 1) % liste.length
         else if (sorte == 'dormir') { ent.discard(); return }
@@ -302,7 +368,7 @@ function atheriaHabTick(v, server) {
         return
       }
       // Easy NPC ne trouve pas de chemin au-delà de ~64 blocs : loin du but, il marche de repère en repère
-      var but = dist > 40 ? atheriaHabEtape(v, ent, tx, tz, dist) : null
+      var but = dist > (v.reseau ? 20 : 40) ? atheriaHabEtape(v, ent, tx, tz, dist, ty) : null
       if (but) ent.getNavigation().moveTo(but[0] + 0.5, but[1], but[2] + 0.5, sorte == 'abri' ? 1.15 : 0.75)
       else ent.getNavigation().moveTo(tx, ty, tz, sorte == 'abri' ? 1.15 : 0.75)
       // coincé (moins d'un bloc en 30 s) et personne pour le voir : il rejoint son repère directement
