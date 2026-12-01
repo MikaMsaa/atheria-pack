@@ -153,7 +153,7 @@ var HAB_ARMES = {
   epee: '{id:"minecraft:iron_sword",count:1}', hache: '{id:"minecraft:iron_axe",count:1}', hachette: '{id:"minecraft:stone_axe",count:1}',
   pistolet: '{id:"tacz:modern_kinetic_gun",count:1,components:{"minecraft:custom_data":{GunId:"tacz:glock_17",GunCurrentAmmoCount:17}}}',
   couteau: '{id:"minecraft:stone_sword",count:1}', houe: '{id:"minecraft:iron_hoe",count:1}', pelle: '{id:"minecraft:iron_shovel",count:1}',
-  pioche: '{id:"minecraft:stone_pickaxe",count:1}', baton: '{id:"minecraft:stick",count:1}'
+  pioche: '{id:"minecraft:stone_pickaxe",count:1}', baton: '{id:"minecraft:stick",count:1}', harpon: '{id:"minecraft:trident",count:1}'
 }
 // riposte (Mika 01/12 : « les habitants doivent pouvoir riposter, pas de sentiment de toute puissance ; l'équipement dépend
 // du contexte ») : arme selon le métier quand la fiche n'en donne pas. Les gardes de la PAF ont le pistolet, les autres gardes
@@ -186,7 +186,8 @@ function atheriaHabSnbt(v, h) {
     (m.enfant ? ',{id:"minecraft:generic.scale",base:0.72d}' : '') + (m.garde ? ',{id:"minecraft:generic.attack_damage",base:5.0d}' : riposte ? ',{id:"minecraft:generic.attack_damage",base:3.0d}' : '')
   // nom jamais affiché (sinon « Humanoid » flotte au-dessus de chacun)
   return '{EasyNPCVersion:3,PersistenceRequired:1b,CustomNameVisible:0b,Tags:["ahab","ahab.' + v.nom + '","ahab.' + h[0] + '"],' +
-    'EntityAttribute:{IsAttackableByPlayers:1b,IsAttackableByMonsters:1b,IsAttackableByFactions:1b,IsInvulnerable:0b,IsKnockbackResistant:0b,IsExplosionResistant:0b,HealthRegeneration:0.0d},' +
+    // monstres: false (survivants cachés des villes mortes et de Mamoudzou) : les infectés ne s'en prennent pas à eux
+    'EntityAttribute:{IsAttackableByPlayers:1b,IsAttackableByMonsters:' + (v.monstres === false ? '0b' : '1b') + ',IsAttackableByFactions:1b,IsInvulnerable:0b,IsKnockbackResistant:0b,IsExplosionResistant:0b,HealthRegeneration:0.0d},' +
     'VariantType:"STEVE",SkinData:{Type:"RESOURCE_LOCATION",Texture:"atheria:textures/entity/habitants/' + h[2] + '.png"},' +
     'HandItems:[' + main + ',{}],HandDropChances:[0.0f,0.0f],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],' +
     'attributes:[' + attr + '],ObjectiveData:{ObjectiveDataSet:[' + obj + ']}}'
