@@ -17,10 +17,13 @@ var HAB_AFFICHAGE = Java.loadClass('de.markusbordihn.easynpc.data.display.Displa
 var HAB_NOM_VISIBLE = Java.loadClass('de.markusbordihn.easynpc.data.display.NameVisibilityType')
 // En ligne seulement sur le signal de Mika (25/11 : « pas encore » pour Longoni) : false = aucun habitant n'apparaît.
 var HAB_EN_LIGNE = false
-var HAB = { villes: {}, etat: {}, horloge: 0, pres: 72, loin: 96 }
+var HAB = { villes: {}, etat: {}, horloge: 0, pres: 72, loin: 96, ms: 0 }
 var HabBP = Java.loadClass('net.minecraft.core.BlockPos')
 var HabAABB = Java.loadClass('net.minecraft.world.phys.AABB')
 var HabVec3 = Java.loadClass('net.minecraft.world.phys.Vec3')
+
+// millisecondes de jeu (20 ticks = 1 s)
+function atheriaHabMaintenant() { return HAB.ms }
 
 function atheriaHabitantsVille(nom, d) {
   d.nom = nom
@@ -197,16 +200,40 @@ function atheriaHabLibre(level, x, y, z) {
 
 // place sûre près d'un point (un joueur a pu murer ou noyer le repère) : le point lui-même, sinon la place libre la plus
 // proche à 4 blocs ; null s'il n'y en a pas
+// aucune lave sous les pieds ni à côté (un joueur a pu en verser sur le repère)
+function atheriaHabSansLave(level, x, y, z) {
+  for (var dx = -1; dx <= 1; dx++) for (var dz = -1; dz <= 1; dz++) for (var dy = -1; dy <= 1; dy++)
+    if (('' + level.getBlockState(new HabBP(x + dx, y + dy, z + dz)).getBlock().getDescriptionId()) == 'block.minecraft.lava') return false
+  return true
+}
 function atheriaHabSur(level, x, y, z) {
+  var p = atheriaHabSur0(level, x, y, z)
+  return p && atheriaHabSansLave(level, Math.floor(p[0]), Math.floor(p[1]), Math.floor(p[2])) ? p : null
+}
+function atheriaHabSur0(level, x, y, z) {
   var bx = Math.floor(x), by = Math.floor(y), bz = Math.floor(z)
   // le repère lui-même tant que rien ne l'encombre (il peut être sur une dalle, un lit, une échelle de guet)
   var a = level.getBlockState(new HabBP(bx, by, bz)), b = level.getBlockState(new HabBP(bx, by + 1, bz))
   if (!b.blocksMotion() && !b.isSuffocating(level, new HabBP(bx, by + 1, bz)) && !a.isSuffocating(level, new HabBP(bx, by, bz)) && a.getFluidState().isEmpty()) return [x, y, z]
   for (var d = 1; d <= 4; d++) for (var dy = -2; dy <= 2; dy++) for (var dx = -d; dx <= d; dx++) for (var dz = -d; dz <= d; dz++) {
     if (Math.max(Math.abs(dx), Math.abs(dz)) != d) continue
-    if (atheriaHabLibre(level, bx + dx, by + dy, bz + dz)) return [bx + dx + 0.5, by + dy, bz + dz + 0.5]
+    if (atheriaHabLibre(level, bx + dx, by + dy, bz + dz) && atheriaHabSansLave(level, bx + dx, by + dy, bz + dz)) return [bx + dx + 0.5, by + dy, bz + dz + 0.5]
   }
   return null
+}
+
+// sortie d'un enclos ou d'une flaque : le noeud libre du réseau de marche le plus proche, entre 3 et 16 blocs
+function atheriaHabSortie(v, level, ent) {
+  var R = v.reseau
+  if (!R) return null
+  var cx = Math.floor(ent.x / 16), cz = Math.floor(ent.z / 16), best = null, bd = 1e9
+  for (var a = cx - 1; a <= cx + 1; a++) for (var b = cz - 1; b <= cz + 1; b++) (R.grille[a + ':' + b] || []).forEach(i => {
+    var p = R.pos[i], d = Math.hypot(p[0] + 0.5 - ent.x, p[2] + 0.5 - ent.z)
+    if (d < 3 || d > 16 || Math.abs(p[1] - ent.y) > 4 || d >= bd) return
+    if (!atheriaHabLibre(level, p[0], p[1], p[2]) || !atheriaHabSansLave(level, p[0], p[1], p[2])) return
+    best = p; bd = d
+  })
+  return best
 }
 
 // enfermé par un joueur (blocs autour de lui, trou creusé sous lui) : sa place était ouverte sur la carte gelée (noeud du
@@ -244,7 +271,7 @@ function atheriaHabRamener(level, e, id, ent, tx, ty, tz, pourquoi) {
   if (!p) { ent.discard(); return }
   ent.setDeltaMovement(HabVec3.ZERO); ent.resetFallDistance()
   ent.teleportTo(p[0], p[1], p[2])
-  e.suivi[id] = { x: p[0], z: p[2], t: Date.now() }
+  e.suivi[id] = { x: p[0], z: p[2], t: atheriaHabMaintenant() }
   delete e.prog[id]
 }
 
@@ -349,7 +376,8 @@ function atheriaHabProche(level, x, y, z, d) {
 }
 
 function atheriaHabTick(v, server) {
-  var level = server.overworld(), e = HAB.etat[v.nom], now = Date.now()
+  // temps du jeu (ticks), pas l'horloge murale : un serveur qui rame ne déclenche pas les garde-fous à tort
+  var level = server.overworld(), e = HAB.etat[v.nom], now = atheriaHabMaintenant()
   if (!atheriaHabActif(v, server)) {
     if (e.actif && now - e.vide > 30000) { atheriaHabRetirerTous(v, level); e.actif = false; e.verifie = false }
     return
@@ -360,7 +388,7 @@ function atheriaHabTick(v, server) {
     atheriaHabVerifier(v, level); e.verifie = true
   }
   var jour = Math.floor(level.getDayTime() / 24000), moment = atheriaHabMoment(level.getDayTime())
-  var alerte = { tempete: server.persistentData.getLong('atheria_tempete_fin') > now, horde: atheriaHabScore(server, '#horde') > 0 }
+  var alerte = { tempete: server.persistentData.getLong('atheria_tempete_fin') > Date.now(), horde: atheriaHabScore(server, '#horde') > 0 }
   var ents = atheriaHabRecenser(v, level)
   // rang de chaque habitant parmi ceux qui ont la même consigne (répartit les gens sur les repères du groupe)
   var rangs = {}, compte = {}
@@ -420,7 +448,10 @@ function atheriaHabTick(v, server) {
       var hz = v.zone, hors = Math.max(hz[0] - ent.x, ent.x - hz[2], hz[1] - ent.z, ent.z - hz[3])
       if (ent.isInWall() || hors > 16 || ent.isInLava()) {
         if (sorte == 'dormir') { ent.discard(); return }
-        atheriaHabRamener(level, e, h[0], ent, tx, ty, tz, ent.isInWall() ? 'mur' : ent.isInLava() ? 'lave' : 'hors'); return
+        var so2 = hors > 16 ? null : atheriaHabSortie(v, level, ent)
+        if (so2) atheriaHabRamener(level, e, h[0], ent, so2[0] + 0.5, so2[1], so2[2] + 0.5, ent.isInWall() ? 'mur' : 'lave')
+        else atheriaHabRamener(level, e, h[0], ent, tx, ty, tz, ent.isInWall() ? 'mur' : ent.isInLava() ? 'lave' : 'hors')
+        return
       }
       // enfermé 10 s (blocs posés autour, trou) : il passe au repère suivant de son groupe et y est posé
       if ((HAB.horloge + i) % 5 == 0) {
@@ -432,9 +463,10 @@ function atheriaHabTick(v, server) {
             if (sorte == 'dormir') { ent.discard(); return }
             e.decale = e.decale || {}
             e.decale[h[0]] = (e.decale[h[0]] || 0) + 1
-            var r2 = v.reperes[liste[(rang + 1) % liste.length]]
-            if (sorte == 'ronde') { e.ronde[h[0]] = (e.ronde[h[0]] + 1) % liste.length; r2 = v.reperes[liste[e.ronde[h[0]]]] }
-            atheriaHabRamener(level, e, h[0], ent, r2[0] + 0.5, r2[1], r2[2] + 0.5, 'enferme'); return
+            if (sorte == 'ronde') e.ronde[h[0]] = (e.ronde[h[0]] + 1) % liste.length
+            // posé juste à côté de l'enclos (il ne disparaît pas sous les yeux du joueur), puis il reprend sa routine
+            var so = atheriaHabSortie(v, level, ent) || [tx - 0.5, ty, tz - 0.5]
+            atheriaHabRamener(level, e, h[0], ent, so[0] + 0.5, so[1], so[2] + 0.5, 'enferme'); return
           }
         } else delete e.enf[h[0]]
       }
@@ -443,7 +475,10 @@ function atheriaHabTick(v, server) {
       var s0 = e.suivi[h[0]]
       if (s0 && now - s0.t > 30000 && Math.abs(s0.x - ent.x) + Math.abs(s0.z - ent.z) <= 1 && !(ent.getTarget && ent.getTarget() != null)) {
         if (sorte == 'dormir') { ent.discard(); return }
-        atheriaHabRamener(level, e, h[0], ent, tx, ty, tz, 'immobile30')
+        // loin du but : un saut d'une étape du réseau de marche, pas une disparition jusqu'au bout du trajet
+        var d0 = Math.sqrt((ent.x - tx) * (ent.x - tx) + (ent.z - tz) * (ent.z - tz)), b0 = d0 > 24 ? atheriaHabEtape(v, ent, tx, tz, d0, ty) : null
+        if (b0) atheriaHabRamener(level, e, h[0], ent, b0[0] + 0.5, b0[1], b0[2] + 0.5, 'immobile30')
+        else atheriaHabRamener(level, e, h[0], ent, tx, ty, tz, 'immobile30')
       }
       // invulnérable dans les murs, tuable dehors
       // Easy NPC lit son propre attribut de combat (isInvulnerable() ne voit pas le drapeau vanilla) : on règle les deux
@@ -483,7 +518,10 @@ function atheriaHabTick(v, server) {
       var arrive = dist < 1.8 || (dist < 5 && now - pg.t > 40000)
       if (!arrive && now - pg.t > 40000) {
         if (sorte == 'dormir') { ent.discard(); return }
-        atheriaHabRamener(level, e, h[0], ent, tx, ty, tz, 'progres40'); return
+        var b1 = dist > 24 ? atheriaHabEtape(v, ent, tx, tz, dist, ty) : null
+        if (b1) atheriaHabRamener(level, e, h[0], ent, b1[0] + 0.5, b1[1], b1[2] + 0.5, 'progres40')
+        else atheriaHabRamener(level, e, h[0], ent, tx, ty, tz, 'progres40')
+        return
       }
       if (arrive) {
         delete e.prog[h[0]]
@@ -510,10 +548,9 @@ function atheriaHabTick(v, server) {
         s.relance = true; ent.getNavigation().stop()
         if (sorte == 'jeu') delete e.jeu[h[0]]
       }
-      else if (now - s.t > 30000 || (now - s.t > 15000 && !atheriaHabProche(level, ent.x, ent.y, ent.z, 32) && !atheriaHabProche(level, tx, ty, tz, 32))) {
+      else if (now - s.t > 15000 && !atheriaHabProche(level, ent.x, ent.y, ent.z, 32) && !atheriaHabProche(level, tx, ty, tz, 32)) {
         if (sorte == 'dormir') ent.discard()
-        else ent.teleportTo(tx, ty, tz)
-        e.suivi[h[0]] = { x: tx, z: tz, t: now }
+        else atheriaHabRamener(level, e, h[0], ent, tx, ty, tz, 'sans_temoin')
       }
     } catch (err) {
       console.error('[Atheria habitants] ' + v.nom + ' ' + h[0] + ' : ' + err)
@@ -523,6 +560,7 @@ function atheriaHabTick(v, server) {
 
 ServerEvents.tick(event => {
   var server = event.server
+  HAB.ms = server.tickCount * 50
   if (!HAB_EN_LIGNE || server.tickCount % 20 != 11) return
   HAB.horloge++
   Object.keys(HAB.villes).forEach(n => {
@@ -549,7 +587,7 @@ function atheriaHabAlerte(cible, joueur) {
   if (!joueur || !joueur.isPlayer() || joueur.isCreative() || joueur.isSpectator()) return
   var q = atheriaHabQui(cible)
   if (!q) return
-  var v = HAB.villes[q.n], e = HAB.etat[q.n], now = Date.now()
+  var v = HAB.villes[q.n], e = HAB.etat[q.n], now = atheriaHabMaintenant()
   e.alerte = e.alerte || {}
   v.habitants.forEach(h => {
     var en = e.ents[h[0]]
@@ -570,6 +608,10 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
     var t = event.getEntity()
     if (!t.tags.contains('ahab')) return
     var a = event.getSource().actual
+    // dans les murs, aucun dégât ne passe (Easy NPC laisse passer les coups d'un joueur en créatif, entre autres)
+    var q = atheriaHabQui(t)
+    var mid = '' + event.getSource().type().msgId()
+    if (q && mid != 'genericKill' && mid != 'outOfWorld' && atheriaHabDansMurs(HAB.villes[q.n], t.x, t.z)) event.setCanceled(true)
     if (a && a.isPlayer()) atheriaHabAlerte(t, a)
   } catch (err) { console.error('[Atheria habitants] ' + err) }
 })
