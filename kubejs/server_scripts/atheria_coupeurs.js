@@ -45,7 +45,7 @@ function atheriaCoupeursSnbt(stade, i, cible) {
     : '{Type:"MELEE_ATTACK",Prio:2,SpeedModifier:1.15d}'
   var skin = COUPEURS.skins[Math.floor(Math.random() * COUPEURS.skins.length)]
   var vie = 18 + stade * 3
-  return '{CustomName:\'{"text":"Coupeur de route","color":"#C84A3A"}\',EasyNPCVersion:3,PersistenceRequired:1b,EntityAttribute:{IsAttackableByPlayers:1b,IsAttackableByMonsters:1b,IsAttackableByFactions:1b,IsInvulnerable:0b,IsKnockbackResistant:0b,IsExplosionResistant:0b,HealthRegeneration:0.0d},Tags:["atheria_coupeur","atheria_coupeur_' + cible + '"],' +
+  return '{CustomName:\'{"text":"Coupeur de route","color":"#C84A3A"}\',' + atheriaPnjAffichage('MOUSE_OVER') + ',EasyNPCVersion:3,PersistenceRequired:1b,EntityAttribute:{IsAttackableByPlayers:1b,IsAttackableByMonsters:1b,IsAttackableByFactions:1b,IsInvulnerable:0b,IsKnockbackResistant:0b,IsExplosionResistant:0b,HealthRegeneration:0.0d},Tags:["atheria_coupeur","atheria_coupeur_' + cible + '"],' +
     'VariantType:"STEVE",SkinData:{Type:"RESOURCE_LOCATION",Texture:"atheria:textures/entity/coupeurs/' + skin + '.png"},' +
     'HandItems:[' + atheriaCoupeursArme(stade, i) + ',{}],HandDropChances:[0.0f,0.0f],' +
     'ArmorItems:[{},{},' + (stade >= 4 ? '{id:"militaristic_armor:light_camo_chestplate",count:1}' : '{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:4210752}}}') + ',{}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],' +
