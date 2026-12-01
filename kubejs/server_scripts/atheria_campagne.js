@@ -227,7 +227,7 @@ ItemEvents.rightClicked(event => {
       event.item.shrink(1)
       player.addTag('boitier_installe')
       atheriaHudBanniere(player, 'quete', 'Relais', 'Boîtier installé', 'Le relais écoute maintenant pour les Goblini.')
-      atheriaCmd(server, `playsound minecraft:block.beacon.power_select master ${name} ~ ~ ~ 1 1.4`)
+      atheriaCmd(server, `playsound minecraft:block.beacon.power_select player ${name} ~ ~ ~ 0.6 1.4`)
     }
     event.cancel()
     return

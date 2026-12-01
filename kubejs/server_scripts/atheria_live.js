@@ -19,6 +19,15 @@ var LIVE = {
   defs: {},
   faux: []                 // faux joueurs des essais (jamais en jeu normal)
 }
+// musique de chaque soirée (atheria_sons.js) : tension par défaut ; plus calme pour le marché et la chasse aux puffs,
+// rythmée pour le rallye. Elle joue sur le curseur « Musique » de chaque joueur.
+var LIVE_MUSIQUES = { marche: 'calme', puffs: 'calme', rallye: 'course' }
+
+function atheriaLiveMusique(server, e, humeur) {
+  if (typeof atheriaSonsMusiqueTous !== 'function') return
+  if (e) e.musique = humeur
+  atheriaSonsMusiqueTous(server, humeur)
+}
 
 function atheriaLiveDeclarer(nom, def) {
   LIVE.defs[nom] = def
@@ -130,6 +139,7 @@ function atheriaLiveTerminer(server, e, recompenser) {
   var def = LIVE.defs[e.nom], ctx = atheriaLiveCtx(server, e)
   try { if (def.fin) def.fin(ctx) } catch (x) { console.error('[Atheria live] fin ' + e.nom + ' : ' + x) }
   atheriaLiveEcrire(server, null)
+  atheriaLiveMusique(server, null, recompenser ? 'fin' : 'stop')
   if (!recompenser) {
     atheriaHudRadioTous(server, def.radio || 'semaine', 'La soirée est annulée. On se retrouve une autre fois.', def.titre + ' :')
     return
@@ -185,6 +195,7 @@ ServerEvents.tick(event => {
         var c0 = atheriaLiveCtx(server, e)
         c0.banniere('evenement', 'Soirée live', def.titre, def.consigne || def.annonce)
         if (def.debut) def.debut(c0)
+        atheriaLiveMusique(server, e, LIVE_MUSIQUES[e.nom] || 'tension')
       }
       atheriaLiveEcrire(server, e)
       return
@@ -207,6 +218,8 @@ PlayerEvents.loggedIn(event => atheriaLiveConnexion(event.player))
 function atheriaLiveConnexion(p) {
   var server = p.server, m = atheriaLiveMemoire(server)
   var change = atheriaLivePayer(p, m)
+  var en = atheriaLiveEtat(server)
+  if (en && en.phase == 'encours' && en.musique && typeof atheriaSonsMusiqueTous === 'function') server.scheduleInTicks(200, () => p.sendData('atheria_musique', { m: en.musique }))
   var vues = String(p.persistentData.getString('atheria_live_vues') || '').split(',').filter(x => x)
   var manquees = m.soirees.filter(s => s.presents.indexOf(p.username) < 0 && vues.indexOf(String(s.fin)) < 0)
   m.soirees.forEach(s => { if (vues.indexOf(String(s.fin)) < 0) vues.push(String(s.fin)) })
