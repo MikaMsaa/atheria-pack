@@ -16,7 +16,7 @@
 var HAB_AFFICHAGE = Java.loadClass('de.markusbordihn.easynpc.data.display.DisplayAttributeType')
 var HAB_NOM_VISIBLE = Java.loadClass('de.markusbordihn.easynpc.data.display.NameVisibilityType')
 // En ligne seulement sur le signal de Mika (25/11 : « pas encore » pour Longoni) : false = aucun habitant n'apparaît.
-var HAB_EN_LIGNE = false
+var HAB_EN_LIGNE = true
 var HAB = { villes: {}, etat: {}, horloge: 0, pres: 72, loin: 96, ms: 0 }
 var HabBP = Java.loadClass('net.minecraft.core.BlockPos')
 var HabAABB = Java.loadClass('net.minecraft.world.phys.AABB')
