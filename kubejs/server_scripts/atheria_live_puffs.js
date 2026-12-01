@@ -27,7 +27,6 @@ var PUFFS = {
     ['peage', 'le péage de Bacar', 'Au péage. Plus personne ne paie, mais quelqu\'un garde encore la barrière.', 2, { rect: [1595, -69, 1635, -29] }],
     ['camp', 'le camp de la RN1', 'Dans les ruines du camp de la RN1, entre les tentes brûlées.', 2, { rect: [1027, -60, 1067, -20] }],
     ['coconi', 'le Refuge de Coconi', 'Au Refuge de Coconi, au milieu des cultures.', 2, { rect: [-1104, -1088, -880, -784] }],
-    ['somaco', 'le campus Somaco', 'Sur un campus où l\'on apprenait un métier, tout à l\'est, au bord de l\'eau.', 2, { rect: [4144, -768, 4272, -640] }],
     ['gothique', 'la ville des hospices', 'Dans la ville aux hospices de pierre noire, au sud-est de la capitale.', 2, { rect: [2188, 672, 2364, 848] }]
   ],
   ordinal: ['premier', 'deuxième', 'troisième', 'quatrième', 'cinquième']

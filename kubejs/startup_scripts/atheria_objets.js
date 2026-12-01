@@ -14,6 +14,8 @@ StartupEvents.registry('item', event => {
   event.create('atheria:rib').displayName("RIB").texture("atheria:item/rib").maxStackSize(1)
   event.create('atheria:carte_caf').displayName("Carte CAF").texture("atheria:item/carte_caf").maxStackSize(1).rarity("uncommon")
   event.create('atheria:jeton_eniy').displayName("Jeton d'Eniy").texture("atheria:item/jeton_eniy").maxStackSize(1)
+  // passe-partout d'Eniy (lot de gameplay 2) : ouvre une fois une zone fermée par l'histoire, au lieu de sa clé
+  event.create('atheria:passe_eniy').displayName("Passe-partout d'Eniy").texture("atheria:item/passe_eniy").maxStackSize(1).rarity("rare")
   event.create('atheria:plaque_identite').displayName("Plaque d'identité PAF").texture("atheria:item/plaque_identite").maxStackSize(16)
   event.create('atheria:caisse_medocs').displayName("Caisse de médicaments").texture("atheria:item/caisse_medocs").maxStackSize(1)
   event.create('atheria:cle_galeries').displayName("Clé des galeries").texture("atheria:item/cle_galeries").maxStackSize(1)

@@ -31,7 +31,7 @@ ServerEvents.tick(event => {
   if (server.tickCount % 100 != 0) return
   var level = server.overworld()
   var heure = level.getDayTime() % 24000
-  // EC2 lance l'evenement a 12500 : on verifie entre 11000 et 12400
+  // EC2 lance l'evenement a 13300 (avant le 01/12 : 12500) : on verifie entre 11000 et 12400, avant son lever
   if (heure < 11000 || heure > 12400) return
 
   var forecast = EC2.lunarForecastWorldData(level).orElse(null)
@@ -74,7 +74,9 @@ ServerEvents.tick(event => {
     }
   }
   var nuit = heure >= 12600 && heure <= 23400
+  // la lune se lève à 13300 (dimension_settings, atheria_lunes_cinematique.js) : le renfort de monstres suit son lever
+  var lune = heure >= 13200 && heure <= 23400
   server.runCommandSilent('scoreboard objectives add atheria dummy')
-  server.runCommandSilent('scoreboard players set #lune atheria ' + (nuit ? LUNES_CE_SOIR : 0))
+  server.runCommandSilent('scoreboard players set #lune atheria ' + (lune ? LUNES_CE_SOIR : 0))
   server.runCommandSilent('scoreboard players set #horde atheria ' + (nuit && nuitDeHorde(level) ? 1 : 0))
 })
