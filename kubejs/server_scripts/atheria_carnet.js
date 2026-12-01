@@ -3,31 +3,31 @@
 //  - la première fois qu'il abat un infecté d'une famille, le carnet note la famille et sa faiblesse ;
 //  - /carnet montre ce qui est découvert (objets et familles), avec ce qui reste à trouver.
 var CARNET_OBJETS = [
-  // [motif d'identifiant, nom, conseil]
-  [/^tacz:modern_kinetic_gun$/, 'Arme à feu', 'R pour recharger. Chaque tir sans silencieux s\'entend de loin : les infectés viennent au bruit.'],
-  [/^tacz:ammo$/, 'Munitions', 'Rares. Les munitions se fabriquent aussi à l\'établi d\'armurier (TaCZ) avec de la poudre et du métal.'],
-  [/^tacz:gun_smith_table$/, 'Établi d\'armurier', 'Fabrique armes, munitions et accessoires (silencieux, viseurs). Pose-le dans ta base.'],
+  // [motif d'identifiant, nom, conseil, illustration du carnet (objet, avec ses données TaCZ au besoin)]
+  [/^tacz:modern_kinetic_gun$/, 'Arme à feu', 'R pour recharger. Chaque tir sans silencieux s\'entend de loin : les infectés viennent au bruit.', 'tacz:modern_kinetic_gun|{GunId:"tacz:glock_17"}'],
+  [/^tacz:ammo$/, 'Munitions', 'Rares. Les munitions se fabriquent aussi à l\'établi d\'armurier (TaCZ) avec de la poudre et du métal.', 'tacz:ammo|{AmmoId:"tacz:9mm"}'],
+  [/^tacz:gun_smith_table$/, 'Établi d\'armurier', 'Fabrique armes, munitions et accessoires (silencieux, viseurs). Pose-le dans ta base.', 'tacz:gun_smith_table'],
   [/^tacz:attachment$/, 'Accessoire d\'arme', 'Se monte sur une arme depuis l\'inventaire. Un silencieux évite d\'attirer la horde.'],
-  [/gas_mask$/, 'Masque à gaz', 'Avec un filtre, il protège dans la zone contaminée et pendant les tempêtes de cendres.'],
-  [/^atheria:filtre$/, 'Filtre', 'Se visse tout seul sur ton masque quand l\'air devient toxique. Il s\'use.'],
-  [/^atheria:bidon_essence$/, 'Bidon d\'essence', 'Remplit le réservoir d\'un véhicule. Un bidon vide se remplit en siphonnant une épave.'],
-  [/^firstaid:/, 'Soins (First Aid)', 'Chaque partie du corps a sa vie. Appuie sur H pour ouvrir le menu de santé et soigner la bonne partie.'],
-  [/^atheria:trousse_soins$/, 'Trousse de soins', 'Soigne plus que des bandages. À garder pour les gros combats.'],
-  [/^farmersdelight:cooking_pot$/, 'Marmite', 'Posée sur un feu de camp, elle cuisine des repas qui nourrissent bien plus que la viande seule.'],
-  [/^farmersdelight:.*knife$/, 'Couteau de cuisine', 'Sur une planche à découper, il tire plus de nourriture des récoltes et des animaux.'],
-  [/^sophisticatedbackpacks:.*backpack$/, 'Sac à dos', 'B pour l\'ouvrir sans le poser. Il s\'améliore (aimant, tri, nourriture automatique).'],
-  [/^comforts:sleeping_bag_/, 'Sac de couchage', 'Pour dormir dehors sans changer ton point de réapparition.'],
-  [/^comforts:hammock_/, 'Hamac', 'Pour passer le jour en sécurité : on y dort de jour.'],
-  [/^create:(cogwheel|shaft|hand_crank|andesite_alloy)$/, 'Mécanique Create', 'Une manivelle fait tourner un engrenage, qui fait tourner une machine. Moulins, scies, presses : tout se construit.'],
-  [/^landmines:/, 'Mine', 'Se pose au sol et explose au passage. Elle ne fait pas la différence entre un infecté et un allié.'],
-  [/^lrtactical:throwable$/, 'Projectile', 'Clic droit pour lancer. Le cocktail Molotov met le feu à un groupe d\'infectés.'],
-  [/^atheria:bon_caf$/, 'Bons CAF', 'La monnaie de Longoni. Eniy vend presque tout contre des bons, et rachète tes fragments Spore.'],
-  [/^spore:(claw_fragment|armor_fragment|mutated_fiber|mutated_heart)$/, 'Butin Spore', 'Ce que les infectés laissent. Eniy le rachète, et il sert à fabriquer l\'équipement Spore.'],
-  [/^atheria:echantillon_spore$/, 'Échantillon de spores', 'Utile aux chercheurs et vendu cher à Eniy.'],
+  [/gas_mask$/, 'Masque à gaz', 'Avec un filtre, il protège dans la zone contaminée et pendant les tempêtes de cendres.', 'spore:gas_mask'],
+  [/^atheria:filtre$/, 'Filtre', 'Se visse tout seul sur ton masque quand l\'air devient toxique. Il s\'use.', 'atheria:filtre'],
+  [/^atheria:bidon_essence$/, 'Bidon d\'essence', 'Remplit le réservoir d\'un véhicule. Un bidon vide se remplit en siphonnant une épave.', 'atheria:bidon_essence'],
+  [/^firstaid:/, 'Soins (First Aid)', 'Chaque partie du corps a sa vie. Appuie sur H pour ouvrir le menu de santé et soigner la bonne partie.', 'firstaid:bandage'],
+  [/^atheria:trousse_soins$/, 'Trousse de soins', 'Soigne plus que des bandages. À garder pour les gros combats.', 'atheria:trousse_soins'],
+  [/^farmersdelight:cooking_pot$/, 'Marmite', 'Posée sur un feu de camp, elle cuisine des repas qui nourrissent bien plus que la viande seule.', 'farmersdelight:cooking_pot'],
+  [/^farmersdelight:.*knife$/, 'Couteau de cuisine', 'Sur une planche à découper, il tire plus de nourriture des récoltes et des animaux.', 'farmersdelight:iron_knife'],
+  [/^sophisticatedbackpacks:.*backpack$/, 'Sac à dos', 'B pour l\'ouvrir sans le poser. Il s\'améliore (aimant, tri, nourriture automatique).', 'sophisticatedbackpacks:backpack'],
+  [/^comforts:sleeping_bag_/, 'Sac de couchage', 'Pour dormir dehors sans changer ton point de réapparition.', 'comforts:sleeping_bag_brown'],
+  [/^comforts:hammock_/, 'Hamac', 'Pour passer le jour en sécurité : on y dort de jour.', 'comforts:hammock_brown'],
+  [/^create:(cogwheel|shaft|hand_crank|andesite_alloy)$/, 'Mécanique Create', 'Une manivelle fait tourner un engrenage, qui fait tourner une machine. Moulins, scies, presses : tout se construit.', 'create:cogwheel'],
+  [/^landmines:/, 'Mine', 'Se pose au sol et explose au passage. Elle ne fait pas la différence entre un infecté et un allié.', 'landmines:explosive_landmine'],
+  [/^lrtactical:throwable$/, 'Projectile', 'Clic droit pour lancer. Le cocktail Molotov met le feu à un groupe d\'infectés.', 'lrtactical:throwable'],
+  [/^atheria:bon_caf$/, 'Bons CAF', 'La monnaie de Longoni. Eniy vend presque tout contre des bons, et rachète tes fragments Spore.', 'atheria:bon_caf'],
+  [/^spore:(claw_fragment|armor_fragment|mutated_fiber|mutated_heart)$/, 'Butin Spore', 'Ce que les infectés laissent. Eniy le rachète, et il sert à fabriquer l\'équipement Spore.', 'spore:mutated_heart'],
+  [/^atheria:echantillon_spore$/, 'Échantillon de spores', 'Utile aux chercheurs et vendu cher à Eniy.', 'atheria:echantillon_spore'],
   // Zamani (atheria_zamani.js)
-  [/^jurassicreborn:dart_gun$/, 'Pistolet à fléchettes', 'Charge des fléchettes tranquillisantes : un Zamani touché s\'endort. Endormi, il se laisse nourrir, apprivoiser ou piquer.'],
-  [/^jurassicreborn:empty_syringe$/, 'Seringue vide', 'Sur un Zamani endormi : une fiole de son sang. Les Goblini paient, et deux fioles font un sérum contre les spores.'],
-  [/^minecraft:saddle$/, 'Selle', 'Sur un Zamani apprivoisé et adulte : selle en main, clic droit pour monter. Il va où tu regardes.']
+  [/^jurassicreborn:dart_gun$/, 'Pistolet à fléchettes', 'Charge des fléchettes tranquillisantes : un Zamani touché s\'endort. Endormi, il se laisse nourrir, apprivoiser ou piquer.', 'jurassicreborn:dart_gun'],
+  [/^jurassicreborn:empty_syringe$/, 'Seringue vide', 'Sur un Zamani endormi : une fiole de son sang. Les Goblini paient, et deux fioles font un sérum contre les spores.', 'jurassicreborn:empty_syringe'],
+  [/^minecraft:saddle$/, 'Selle', 'Sur un Zamani apprivoisé et adulte : selle en main, clic droit pour monter. Il va où tu regardes.', 'minecraft:saddle']
 ]
 var CARNET_FAMILLES = [
   // [nom, ids, faiblesse]
@@ -103,10 +103,10 @@ ServerEvents.commandRegistry(event => {
     // Le carnet animé du mod atheria_hud s'ouvre à l'écran ; le chat ne sert plus qu'en secours
     if (typeof atheriaHud === 'function') {
       atheriaHud(p, { t: 'carnet', json: JSON.stringify({
-        familles: CARNET_FAMILLES.map(f => [f[0], familles.indexOf(f[0]) >= 0 ? f[2] : null]),
-        objets: CARNET_OBJETS.filter(o => objets.indexOf(o[1]) >= 0).map(o => [o[1], o[2]]),
+        familles: CARNET_FAMILLES.map(f => [f[0], familles.indexOf(f[0]) >= 0 ? f[2] : null, f[1][0]]),
+        objets: CARNET_OBJETS.filter(o => objets.indexOf(o[1]) >= 0).map(o => [o[1], o[2], o[3] || null]),
         // bestiaire de Zamani (atheria_zamani.js)
-        zamani: typeof ZAMANI_ESPECES == 'undefined' ? undefined : ZAMANI_ESPECES.map(e => [e[1], zamaniVues(p).indexOf(e[0]) >= 0 ? zamaniTexte(e) : null]),
+        zamani: typeof ZAMANI_ESPECES == 'undefined' ? undefined : ZAMANI_ESPECES.map(e => [e[1], zamaniVues(p).indexOf(e[0]) >= 0 ? zamaniTexte(e) : null, 'jurassicreborn:' + e[0]]),
         paliers: typeof ZAMANI_PALIERS == 'undefined' ? undefined : ZAMANI_PALIERS.map(pl => [pl[0], pl[1], zamaniVues(p).length >= pl[0]]),
         totalObjets: CARNET_OBJETS.length
       }) })
