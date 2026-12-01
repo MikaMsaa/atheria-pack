@@ -6,6 +6,7 @@
 var CARTE = { x0: -6144, z0: -6144, cellule: 64, n: 192, rayon: 1, periode: 20, sauvegarde: 1200 }
 var CARTE_JOUEURS = {}   // uuid -> { vus: tableau de 1152 entiers de 32 bits, change: bool }
 var CARTE_MOTS = CARTE.n * CARTE.n / 32
+var ATHERIA_CARTE_CIBLES = []   // cibles des soirées live, [nom, x, z] (écrit par atheria_live_zamani.js)
 
 function atheriaCarteDe(p) {
   var u = atheriaUuid(p), c = CARTE_JOUEURS[u]
@@ -44,6 +45,8 @@ function atheriaCarteMarquer(p) {
 // Les ennemis n'apparaissent jamais. La carte ouverte redemande la liste toutes les 2 secondes (/carte_allies).
 function atheriaCarteAllies(p) {
   var l = []
+  // cibles d'une soirée live (la Reine de atheria_live_zamani.js) : [nom, x, z, '', 'cible'], visibles de tous
+  ;(ATHERIA_CARTE_CIBLES || []).forEach(c => l.push([String(c[0]), Math.round(c[1]), Math.round(c[2]), '', 'cible']))
   try {
     var a = typeof atheriaAlliance == 'function' ? atheriaAlliance(p) : null
     if (!a || a.id == String(p.uuid)) return l

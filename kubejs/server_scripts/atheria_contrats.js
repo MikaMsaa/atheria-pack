@@ -37,8 +37,16 @@ var CONTRATS_POOL = [
   ['fabriquer', 'sac', 'Coudre un sac à dos', 'sophisticatedbackpacks:backpack', 1, 1],
   ['fabriquer', 'alliage', 'Fabriquer 8 alliages d\'andésite (Create)', 'create:andesite_alloy', 8, 2],
   ['fabriquer', 'engrenage', 'Fabriquer 4 engrenages (Create)', 'create:cogwheel', 4, 2],
-  ['rouler', 'route', 'Rouler 800 blocs en véhicule', null, 800, 1]
+  ['rouler', 'route', 'Rouler 800 blocs en véhicule', null, 800, 1],
+  // Zamani (atheria_zamani.js, Mika 1/12) : les Goblini veulent du sang, la PAF des carnivores abattus près des routes
+  ['zamani', 'sang_goblini', 'Goblini : prélever le sang de 2 Zamani endormis', 'sang', 2, 2],
+  ['zamani', 'chasse_paf', 'PAF : abattre un carnivore près d\'une route', 'route', 1, 2],
+  ['zamani', 'apprivoiser', 'Apprivoiser un Zamani', 'apprivoiser', 1, 1]
 ]
+var CONTRATS_ICONES = { tuer: 'minecraft:iron_sword', lieu: 'minecraft:compass', rouler: 'minecraft:minecart', sang: 'jurassicreborn:empty_syringe', route: 'jurassicreborn:dart_gun', apprivoiser: 'minecraft:saddle' }
+function atheriaContratIcone(d) {
+  return d[0] == 'fabriquer' ? d[3] : CONTRATS_ICONES[d[0] == 'zamani' ? d[3] : d[0]] || 'minecraft:paper'
+}
 
 function atheriaContratsJour() {
   return Math.floor((Date.now() + 4 * 3600 * 1000) / 86400000)
@@ -56,7 +64,7 @@ function atheriaContratsTirer(p, jour) {
   var stade = atheriaContratsStade(p)
   var graine = atheriaEniyHash(p.username + ':' + jour)
   var dispo = CONTRATS_POOL.filter(c => c[5] <= stade && (!c[6] || p.tags.contains(c[6])))
-  var types = ['tuer', 'lieu', 'fabriquer', 'rouler']
+  var types = ['tuer', 'lieu', 'fabriquer', 'rouler', 'zamani']
   var debut = Math.floor(graine * types.length)
   var choisis = []
   for (var i = 0; i < types.length && choisis.length < CONTRATS.parJour; i++) {
@@ -98,7 +106,7 @@ function atheriaContratsAfficher(p) {
     etat.liste.forEach(c => {
       var d = atheriaContratDef(c.cle)
       if (!d) return
-      var icone = d[0] == 'fabriquer' ? d[3] : d[0] == 'tuer' ? 'minecraft:iron_sword' : d[0] == 'lieu' ? 'minecraft:compass' : 'minecraft:minecart'
+      var icone = atheriaContratIcone(d)
       liste.push([d[2], Math.min(c.fait, d[4]), d[4], d[0], icone, d[0] == 'lieu' ? d[3] : null])
     })
     atheriaHud(p, { t: 'ecran', genre: 'contrats', json: JSON.stringify({
@@ -134,7 +142,7 @@ function atheriaContratsAvancer(p, type, test, combien) {
       atheriaHudRadio(p, 'contrats', d[2] + '. ' + gain + ' bons CAF.', 'Contrat rempli :')
       p.server.runCommandSilent('playsound minecraft:entity.experience_orb.pickup master ' + p.username + ' ~ ~ ~ 0.7 1.1')
     } else if (d[4] > 1) {
-      var icone = d[0] == 'fabriquer' ? d[3] : d[0] == 'tuer' ? 'minecraft:iron_sword' : d[0] == 'lieu' ? 'minecraft:compass' : 'minecraft:minecart'
+      var icone = atheriaContratIcone(d)
       atheriaHudAction(p, icone, d[2] + ' : ' + c.fait + '/' + d[4], '', c.fait / d[4])
     }
   })
@@ -174,7 +182,7 @@ ServerEvents.tick(event => {
     var d = p.persistentData
     // distance parcourue assis dans un véhicule (MTS : le joueur est passager d'un siège)
     var x = p.x, z = p.z
-    if (p.isPassenger() && d.contains('atheria_contrat_x')) {
+    if (p.isPassenger() && ('' + p.getVehicle().getType()).indexOf('jurassicreborn') < 0 && d.contains('atheria_contrat_x')) {
       var dx = x - d.getDouble('atheria_contrat_x'), dz = z - d.getDouble('atheria_contrat_z')
       var parcouru = Math.sqrt(dx * dx + dz * dz)
       if (parcouru > 2 && parcouru < 400) atheriaContratsAvancer(p, 'rouler', c => true, Math.round(parcouru))

@@ -49,8 +49,43 @@ var ENIY_RACHAT = [
   ['spore:claw_fragment', 'fragments de griffe', 1, 4],
   ['spore:armor_fragment', 'fragments de carapace', 1, 4],
   ['spore:mutated_fiber', 'fibres mutées', 1, 8],
-  ['minecraft:rotten_flesh', 'chair avariée', 1, 32]
+  ['minecraft:rotten_flesh', 'chair avariée', 1, 32],
+  // Zamani (atheria_zamani.js, Mika 1/12) : prix selon la rareté. Avec un motif, toutes les espèces comptent ;
+  // le premier identifiant sert d'icône dans la boutique.
+  ['atheria:trophee_zamani', 'trophées de Zamani', 15, 1],
+  ['atheria:sang_zamani', 'fioles de sang de Zamani', 6, 1],
+  ['jurassicreborn:amber_mosquito', 'ambres à insecte', 12, 1, /^jurassicreborn:amber_(mosquito|aphid)$/],
+  ['jurassicreborn:amber', 'morceaux d\'ambre', 3, 1],
+  ['jurassicreborn:bones/tyrannosaurus_skull', 'crânes fossiles', 8, 1, /^jurassicreborn:bones\/.*_skull$/],
+  ['jurassicreborn:bones/velociraptor_claw', 'os fossiles', 2, 1, /^jurassicreborn:bones\//],
+  ['jurassicreborn:meat/meat_triceratops', 'viandes de Zamani', 1, 4, /^jurassicreborn:meat\/meat_/],
+  ['minecraft:leather', 'cuirs', 1, 4]
 ]
+
+// Ce que le joueur a d'une ligne de rachat (identifiant exact, ou motif pour toute une famille d'objets)
+function atheriaEniyCompterRachat(p, r) {
+  if (!r[4]) return atheriaCompter(p, r[0])
+  var inv = p.inventory, n = 0
+  for (var i = 0; i < inv.getContainerSize(); i++) {
+    var st = inv.getItem(i)
+    if (!st.isEmpty() && r[4].test(String(st.id))) n += st.getCount()
+  }
+  return n
+}
+
+function atheriaEniyRetirerRachat(p, r, combien) {
+  if (!r[4]) return atheriaRetirer(p, r[0], combien)
+  var inv = p.inventory, reste = combien
+  for (var i = 0; i < inv.getContainerSize() && reste > 0; i++) {
+    var st = inv.getItem(i)
+    if (st.isEmpty() || !r[4].test(String(st.id))) continue
+    var k = Math.min(reste, st.getCount())
+    st.shrink(k)
+    reste -= k
+  }
+  if (reste < combien) inv.setChanged()
+  return combien - reste
+}
 
 function atheriaEniySemaine() {
   // semaines commençant le lundi à minuit, heure de La Réunion (UTC+4) ; le 1er janvier 1970 est un jeudi
@@ -164,15 +199,15 @@ function atheriaEniyAcheter(p, cle, ecran) {
 function atheriaEniyVendre(p, ecran) {
   var recherche = atheriaEniyRecherche(), total = 0, lignes = []
   ENIY_RACHAT.forEach(r => {
-    var lots = Math.floor(atheriaCompter(p, r[0]) / r[3])
+    var lots = Math.floor(atheriaEniyCompterRachat(p, r) / r[3])
     if (lots <= 0) return
-    var retire = atheriaRetirer(p, r[0], lots * r[3])
+    var retire = atheriaEniyRetirerRachat(p, r, lots * r[3])
     lots = Math.floor(retire / r[3])
     var gain = Math.round(lots * r[2] * (r[0] == recherche ? 2 : 1) * (atheriaSemaine() == 'marche' ? 1.5 : 1))
     total += gain
     lignes.push(lots * r[3] + ' ' + r[1] + ' : ' + gain + ' bons')
   })
-  if (total == 0) { atheriaEniyDire(p, ecran, 'Eniy : « Tu n\'as rien que je veuille. Des spores, des fragments, de la chair : voilà ce qui se vend. »', 'gray'); return 0 }
+  if (total == 0) { atheriaEniyDire(p, ecran, 'Eniy : « Tu n\'as rien que je veuille. Des spores, des fragments, de la chair, et tout ce qui vient des Zamani : voilà ce qui se vend. »', 'gray'); return 0 }
   p.server.runCommandSilent('give ' + p.username + ' atheria:bon_caf ' + total)
   if (!ecran) lignes.forEach(l => p.tell(Text.gray(l)))
   atheriaEniyDire(p, ecran, 'Eniy te tend ' + total + ' bons. « Le marché te remercie. »', 'yellow')
@@ -193,7 +228,7 @@ function atheriaEniyEcran(p, onglet, ecran) {
     rayons: Object.keys(ENIY_RAYONS).map(k => [k, ENIY_RAYONS[k]]),
     // [clé, nom, objet, nombre, prix, bloqué par le stade, rayon, promo, stock restant, reste pour le joueur, exclusif]
     articles: ENIY_ARTICLES.map(a => [a[0], a[1], a[2], a[3], atheriaEniyPrix(a, p), a[5] > stade, a[6], a[0] == promo, atheriaEniyReste(a, p.server), atheriaEniyResteJoueur(a, p), !!a[9]]),
-    rachat: ENIY_RACHAT.map(r => [r[0], r[1], r[2] * (r[0] == recherche ? 2 : 1), r[3], atheriaCompter(p, r[0]), r[0] == recherche]),
+    rachat: ENIY_RACHAT.map(r => [r[0], r[1], r[2] * (r[0] == recherche ? 2 : 1), r[3], atheriaEniyCompterRachat(p, r), r[0] == recherche]),
     message: ecran ? ecran.message || '' : '',
     ok: ecran ? !!ecran.ok : false
   }

@@ -17,7 +17,8 @@ var ATHERIA_TITRES_LIVE = {
   fouineur: 'Fouineur d\'Eniy',
   liberateur: 'Libérateur de Majicavo',
   champion_angellow: 'Champion d\'Angellow',
-  pilleur_epave: 'Pilleur d\'épave'
+  pilleur_epave: 'Pilleur d\'épave',
+  chasseur_reine: 'Chasseur de la Reine'
 }
 if (!global.ATHERIA_TITRES) global.ATHERIA_TITRES = {}
 for (var k in ATHERIA_TITRES_LIVE) global.ATHERIA_TITRES[k] = ATHERIA_TITRES_LIVE[k]

@@ -22,6 +22,8 @@ function airBiome(joueur) {
 
 function airRespirer(joueur) {
   var data = joueur.persistentData
+  // sérum Zamani (atheria_zamani.js) : l'air ne fait rien, le filtre ne s'use pas
+  if (typeof atheriaAEffet == 'function' && atheriaAEffet(joueur, 'atheria:immunite_zamani')) { data.putInt('atheria_air_expo', 0); atheriaHud(joueur, { t: 'air', f: 1, e: 1, m: true }); return }
   var surTete = AIR_MASQUE.test('' + joueur.getHeadArmorItem().getId())
   var artisanal = !surTete && joueur.inventory.count('atheria:masque_artisanal') > 0
   if (surTete || artisanal) {

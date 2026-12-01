@@ -23,7 +23,11 @@ var CARNET_OBJETS = [
   [/^lrtactical:throwable$/, 'Projectile', 'Clic droit pour lancer. Le cocktail Molotov met le feu à un groupe d\'infectés.'],
   [/^atheria:bon_caf$/, 'Bons CAF', 'La monnaie de Longoni. Eniy vend presque tout contre des bons, et rachète tes fragments Spore.'],
   [/^spore:(claw_fragment|armor_fragment|mutated_fiber|mutated_heart)$/, 'Butin Spore', 'Ce que les infectés laissent. Eniy le rachète, et il sert à fabriquer l\'équipement Spore.'],
-  [/^atheria:echantillon_spore$/, 'Échantillon de spores', 'Utile aux chercheurs et vendu cher à Eniy.']
+  [/^atheria:echantillon_spore$/, 'Échantillon de spores', 'Utile aux chercheurs et vendu cher à Eniy.'],
+  // Zamani (atheria_zamani.js)
+  [/^jurassicreborn:dart_gun$/, 'Pistolet à fléchettes', 'Charge des fléchettes tranquillisantes : un Zamani touché s\'endort. Endormi, il se laisse nourrir, apprivoiser ou piquer.'],
+  [/^jurassicreborn:empty_syringe$/, 'Seringue vide', 'Sur un Zamani endormi : une fiole de son sang. Les Goblini paient, et deux fioles font un sérum contre les spores.'],
+  [/^minecraft:saddle$/, 'Selle', 'Sur un Zamani apprivoisé et adulte : selle en main, clic droit pour monter. Il va où tu regardes.']
 ]
 var CARNET_FAMILLES = [
   // [nom, ids, faiblesse]
@@ -101,6 +105,9 @@ ServerEvents.commandRegistry(event => {
       atheriaHud(p, { t: 'carnet', json: JSON.stringify({
         familles: CARNET_FAMILLES.map(f => [f[0], familles.indexOf(f[0]) >= 0 ? f[2] : null]),
         objets: CARNET_OBJETS.filter(o => objets.indexOf(o[1]) >= 0).map(o => [o[1], o[2]]),
+        // bestiaire de Zamani (atheria_zamani.js)
+        zamani: typeof ZAMANI_ESPECES == 'undefined' ? undefined : ZAMANI_ESPECES.map(e => [e[1], zamaniVues(p).indexOf(e[0]) >= 0 ? zamaniTexte(e) : null]),
+        paliers: typeof ZAMANI_PALIERS == 'undefined' ? undefined : ZAMANI_PALIERS.map(pl => [pl[0], pl[1], zamaniVues(p).length >= pl[0]]),
         totalObjets: CARNET_OBJETS.length
       }) })
       return 1
