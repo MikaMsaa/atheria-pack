@@ -137,6 +137,14 @@ file = "config/comforts-server.toml"
 hash = "f6df47d3f1002fde8d9e59c8068acbc39e976b3392e8fd528dc9b38b2856c5a0"
 
 [[files]]
+file = "config/conditionalvideos/conditions/firstJoin.json"
+hash = "e7555baa2fcff5a15ec9c53e8d7dbb059a4990afe5f0e9d8e1a8b52a6c560ac3"
+
+[[files]]
+file = "config/conditionalvideos/server-conditions/firstJoin.json"
+hash = "e7555baa2fcff5a15ec9c53e8d7dbb059a4990afe5f0e9d8e1a8b52a6c560ac3"
+
+[[files]]
 file = "config/corpse-server.toml"
 hash = "8aeb8855fe5e42649d837b01482a910598c9455936f3352c2cb299819aa53bb5"
 
@@ -15761,7 +15769,7 @@ metafile = true
 
 [[files]]
 file = "mods/architectury-api.pw.toml"
-hash = "187eafde5974beee1263538b462b7b8fe2fc8948c5d413980d9796d55928580b"
+hash = "21347d7f9c96cebacb7238dbef2670e2906a11572606016c8184e9485947dacc"
 metafile = true
 
 [[files]]
@@ -15912,6 +15920,11 @@ metafile = true
 [[files]]
 file = "mods/comforts.pw.toml"
 hash = "36f2f6e74b7dbeccb504572d47006582207544fa234a095093b97adfc7ecd5ac"
+metafile = true
+
+[[files]]
+file = "mods/conditionalvideos.pw.toml"
+hash = "a3b83332356e6f264e415bab7ee40ab215aafec8d6bd5fcfe29802b6585c2cd7"
 metafile = true
 
 [[files]]
@@ -16745,6 +16758,16 @@ hash = "50e173aa71f85519e2c742b62b09817df21940771f6875ec7965850a869ab405"
 metafile = true
 
 [[files]]
+file = "mods/watermedia-binaries.pw.toml"
+hash = "d6c31ccb935f569287685cad418c4904a230b85422bc54fa93f2e682a02ebbf8"
+metafile = true
+
+[[files]]
+file = "mods/watermedia.pw.toml"
+hash = "30b5c0ac0a4d94d3b49c18537cf6753e2f93b34ec358f35e6307f2d2746d14f3"
+metafile = true
+
+[[files]]
 file = "mods/what-are-they-up-to.pw.toml"
 hash = "9ce52d07c0c3d146a2a44f8bc187138ce7a5558a4e3ab540c86234702b6de274"
 metafile = true
@@ -16883,6 +16906,14 @@ hash = "771a025b923cf8b69680b68bb92adc1f0f015809af20091eceec58d0e3b17b83"
 file = "shaderpacks/complementary-unbound.pw.toml"
 hash = "d28a3f3e991a4d65cda9d18b37bc3672bc87f3e04aeeaf47b59d7e63581e3c3f"
 metafile = true
+
+[[files]]
+file = "videos/CREDITS.txt"
+hash = "a0408a2824101f1d72a53afc6383a34ad9c3b09573c43cbecca5ccefbf08ae99"
+
+[[files]]
+file = "videos/atheria_intro.mp4"
+hash = "d51579d6a373ef4fb544bd47f9ac6722d26a8ce373e8db11e2786e67cd0b5b5f"
 
 [[files]]
 file = "xaero/world-map/Multiplayer_91.197.6.18/null/dimension_config.txt"
