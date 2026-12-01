@@ -14,6 +14,7 @@ ItemEvents.modifyTooltips(event => {
   event.add('atheria:rib', [Text.gray("Pièce du dossier CAF. Les banques sont vides, pas les tiroirs.")])
   event.add('atheria:carte_caf', [Text.gray("Clic droit : 4 bons CAF, une fois par jour réel.")])
   event.add('atheria:jeton_eniy', [Text.gray("Accès à la boutique d'Eniy. « Expérience premium. »")])
+  event.add('atheria:passe_eniy', [Text.gray("Ouvre une fois une zone fermée, à la place de sa clé ou de son badge."), Text.darkGray("Ni la traversée vers Petite-Terre, ni le CHM. « Garantie zéro jour. »")])
   event.add('atheria:plaque_identite', [Text.gray("Patrouille disparue à Majicavo.")])
   event.add('atheria:caisse_medocs', [Text.gray("Destinée aux officiers. Volable.")])
   event.add('atheria:cle_galeries', [Text.gray("Ouvre les passages sous Longoni.")])

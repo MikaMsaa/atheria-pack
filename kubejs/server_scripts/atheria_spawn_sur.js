@@ -93,7 +93,7 @@ ServerEvents.tick(event => {
       if (!marque) p.persistentData.putBoolean('atheria_spawn_sur', true)
     } else if (marque) {
       p.persistentData.remove('atheria_spawn_sur')
-      if (!ARRIVEE.attente[p.username]) p.setInvulnerable(false)
+      if (!ARRIVEE.attente[p.username] && !(typeof atheriaCineProtege == 'function' && atheriaCineProtege(p))) p.setInvulnerable(false)
     }
   })
 })

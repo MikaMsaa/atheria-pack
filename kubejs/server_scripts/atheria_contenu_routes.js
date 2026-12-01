@@ -287,6 +287,8 @@ function routeLancerMeute(joueur) {
     mob.setPosition(x + 0.5, y, z + 0.5)
     mob.addTag('atheria_meute')
     mob.spawn()
+    // créés par le script, les dinosaures naîtraient bébés
+    try { mob.setAge(mob.getDinosaur().getMaximumAge()) } catch (err) {}
     routeEtat.meutes.push({ mob: mob, fin: level.getLevelData().getGameTime() + ROUTE.meuteVie })
     crees++
   }
@@ -302,6 +304,8 @@ function routeNettoyerMeutes(server) {
   routeEtat.meutes.forEach(m => {
     var mob = m.mob
     if (!mob.isAlive()) return
+    // apprivoisé par un joueur (mod atheria_zamani : le tag atheria_meute est retiré) : il reste
+    if (!mob.tags.contains('atheria_meute')) return
     if (mob.level.getLevelData().getGameTime() < m.fin) { reste.push(m); return }
     var proche = false
     server.players.forEach(p => { if (p.level == mob.level && p.distanceToEntity(mob) < 72) proche = true })
