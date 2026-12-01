@@ -9,6 +9,7 @@ function atheriaIntroLancer(p, raison) {
   if (!INTRO_VIDEO.attente[p.username]) return
   delete INTRO_VIDEO.attente[p.username]
   p.persistentData.putBoolean('atheria_intro_lancee', true)
+  p.server.runCommandSilent('scoreboard players set ' + p.username + ' atheria_intro_reprise 0')
   console.info('[Atheria intro] ' + p.username + ' : partie en direct (' + raison + ')')
   if (typeof atheriaCineFin == 'function') atheriaCineFin(p) // Récit protège la partie en direct, la vidéo est finie
   p.server.runCommandSilent('recit cinematique intro ' + p.username)
@@ -21,12 +22,23 @@ PlayerEvents.loggedIn(event => {
   // serveur seulement : en solo la carte est générée normalement, pas de hameau
   if (!/DedicatedServer/.test('' + p.server)) return
   if (p.persistentData.getBoolean('atheria_intro_lancee')) return
+  // Mika 2/12 : 1re fois non passable (firstJoin) ; si le joueur a été coupé pendant la vidéo,
+  // elle repart à la reconnexion, passable avec la mention « Échap » (condition scoreboard intro_reprise).
+  // Une fois finie (ou passée), plus jamais d'intro aux connexions suivantes.
+  p.server.runCommandSilent('scoreboard objectives add atheria_intro_reprise dummy')
+  var reprise = p.persistentData.getBoolean('atheria_intro_commencee')
+  p.persistentData.putBoolean('atheria_intro_commencee', true)
+  p.server.runCommandSilent('scoreboard players set ' + p.username + ' atheria_intro_reprise ' + (reprise ? 1 : 0))
   INTRO_VIDEO.attente[p.username] = Date.now()
   // invulnérable pendant la vidéo, même hors du hameau (atheria_cinematiques_protection.js)
   if (typeof atheriaCineProteger == 'function') atheriaCineProteger(p, INTRO_VIDEO.maxMs / 1000)
 })
 
-PlayerEvents.loggedOut(event => { delete INTRO_VIDEO.attente[event.player.username] })
+PlayerEvents.loggedOut(event => {
+  var p = event.player
+  delete INTRO_VIDEO.attente[p.username]
+  p.server.runCommandSilent('scoreboard players set ' + p.username + ' atheria_intro_reprise 0')
+})
 
 NetworkEvents.dataReceived('atheria_video_finie', event => atheriaIntroLancer(event.player, 'vidéo finie'))
 
