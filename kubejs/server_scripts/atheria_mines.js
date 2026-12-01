@@ -27,7 +27,8 @@ function mineTientFlamme(joueur) {
 }
 
 function minePorteMasque(joueur) {
-  // Le masque artisanal ne se porte pas : l'avoir sur soi suffit
+  // Le masque artisanal ne se porte pas : l'avoir sur soi suffit. Le sérum Zamani protège aussi (atheria_zamani.js).
+  if (typeof atheriaAEffet == 'function' && atheriaAEffet(joueur, 'atheria:immunite_zamani')) return true
   return MINE_MASQUE.test('' + joueur.getHeadArmorItem().getId()) || joueur.inventory.count('atheria:masque_artisanal') > 0
 }
 

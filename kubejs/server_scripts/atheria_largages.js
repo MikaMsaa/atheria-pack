@@ -10,14 +10,13 @@ var LARGAGE_HEURE = 20
 var LARGAGE_FUSEAU = 4
 var LARGAGE_DUREE_MIN = 45
 var LARGAGE_TABLE = 'atheria:chests/militaire'
-// [nom, x, z] : lieux ouverts, loin de Longoni (l'enceinte n'en reçoit jamais)
+// [nom, x, z] : lieux ouverts, loin de Longoni (l'enceinte n'en reçoit jamais) ; rien à Petite-Terre, fermée avant la traversée (atheria_zones_histoire.js)
 var LARGAGE_LIEUX = [
   ['les champs de Coconi', -1010, -820],
   ['la station Total de la RN1', 2770, -575],
   ['Dembeni', 2047, 280],
   ['le péage de la RN1', 1615, -20],
   ['les ruines du camp de la RN1', 1047, -40],
-  ['le campus de Somaco', 4180, -680],
   ['Handrema', 1600, 2700],
   ['Chirongui', 800, 3740],
   ['Sada', -3937, 540],
