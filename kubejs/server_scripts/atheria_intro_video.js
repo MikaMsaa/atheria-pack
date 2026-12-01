@@ -10,6 +10,7 @@ function atheriaIntroLancer(p, raison) {
   delete INTRO_VIDEO.attente[p.username]
   p.persistentData.putBoolean('atheria_intro_lancee', true)
   console.info('[Atheria intro] ' + p.username + ' : partie en direct (' + raison + ')')
+  if (typeof atheriaCineFin == 'function') atheriaCineFin(p) // Récit protège la partie en direct, la vidéo est finie
   p.server.runCommandSilent('recit cinematique intro ' + p.username)
   // didacticiel (atheria_didacticiel.js) : les bannières attendent la fin du zoom d'arrivée (6 s) + 20 s
   p.persistentData.putLong('atheria_dida_depuis', Date.now() + 6000)
@@ -21,6 +22,8 @@ PlayerEvents.loggedIn(event => {
   if (!/DedicatedServer/.test('' + p.server)) return
   if (p.persistentData.getBoolean('atheria_intro_lancee')) return
   INTRO_VIDEO.attente[p.username] = Date.now()
+  // invulnérable pendant la vidéo, même hors du hameau (atheria_cinematiques_protection.js)
+  if (typeof atheriaCineProteger == 'function') atheriaCineProteger(p, INTRO_VIDEO.maxMs / 1000)
 })
 
 PlayerEvents.loggedOut(event => { delete INTRO_VIDEO.attente[event.player.username] })

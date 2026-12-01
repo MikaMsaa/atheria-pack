@@ -18,7 +18,7 @@
 //                       sans saut d'image.
 // Le moteur est le mod Récit (atheria-recit) : le scénario est calculé ici pour chaque joueur (sa position, les blocs
 // autour, la place de la lune dans le ciel) puis lancé comme les autres cinématiques. Pendant le film le joueur est
-// protégé par Récit (aucun dégât, les monstres ne le ciblent pas).
+// invulnérable (Récit + atheria_cinematiques_protection.js, First Aid compris), les monstres ne le ciblent pas, puis 3 s de grâce.
 //
 // Quand : dès que la lune commence à se lever (Enhanced Celestials 2 fait monter la couleur du ciel en 5 s).
 // La lune se lève à 13300 (kubejs/data/minecraft/.../dimension_settings/overworld.json) : à 12500, l'heure d'origine,
@@ -390,6 +390,7 @@ function lcLancer(p, idLune) {
   var def = LCINE.JsonParser.parseString(json).getAsJsonObject()
   LCINE.Donnees.CINEMATIQUES.put(nom, new LCINE.Cine(json, r.duree, 'toujours', def))
   if (!LCINE.Protection.lancerCinematique(p, nom)) return false
+  if (typeof atheriaCineProteger == 'function') atheriaCineProteger(p, 1) // invulnérable dès ce tick, Récit prend le relais
   lcRenforts(p.server, p.level, r.renfort)
   console.info('[Atheria] cinématique de lune ' + idLune + ' pour ' + p.username + ' (' + r.scenario.plans.length + ' plans' + (r.renfort ? ', renforts ' + r.renfort.vagues.join('+') : '') + ')')
   return true
