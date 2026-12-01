@@ -299,7 +299,9 @@ function atheriaHabTick(v, server) {
     try {
       var c = atheriaHabConsigne(v, h, moment, alerte), sorte = c.split(':')[0], groupe = c.split(':')[1]
       var ent = ents[h[0]]
-      if (e.morts[h[0]] != null && e.morts[h[0]] >= jour) return
+      // mort aujourd'hui : il revient demain ; un double resté dans un chunk (rechargé plus tard) est retiré, sinon il
+      // resterait planté là sans routine
+      if (e.morts[h[0]] != null && e.morts[h[0]] >= jour) { if (ent) ent.discard(); return }
       var liste = atheriaHabGroupe(v, groupe)
       if (!liste.length) { if (ent) ent.discard(); return }
       var rang = rangs[h[0]]
