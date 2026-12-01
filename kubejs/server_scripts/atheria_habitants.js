@@ -20,11 +20,12 @@ var HAB_EN_LIGNE = false
 var HAB = { villes: {}, etat: {}, horloge: 0, pres: 72, loin: 96 }
 var HabBP = Java.loadClass('net.minecraft.core.BlockPos')
 var HabAABB = Java.loadClass('net.minecraft.world.phys.AABB')
+var HabVec3 = Java.loadClass('net.minecraft.world.phys.Vec3')
 
 function atheriaHabitantsVille(nom, d) {
   d.nom = nom
   HAB.villes[nom] = d
-  HAB.etat[nom] = { actif: false, vide: 0, ents: {}, ronde: {}, jeu: {}, suivi: {}, morts: {}, verifie: false, ecartes: {} }
+  HAB.etat[nom] = { actif: false, vide: 0, ents: {}, ronde: {}, jeu: {}, suivi: {}, morts: {}, verifie: false, ecartes: {}, prog: {} }
 }
 
 function atheriaHabMoment(t) {
@@ -147,19 +148,39 @@ function atheriaHabDansMurs(v, x, z) {
 
 var HAB_ARMES = {
   epee: '{id:"minecraft:iron_sword",count:1}', hache: '{id:"minecraft:iron_axe",count:1}', hachette: '{id:"minecraft:stone_axe",count:1}',
-  pistolet: '{id:"tacz:modern_kinetic_gun",count:1,components:{"minecraft:custom_data":{GunId:"tacz:glock_17",GunCurrentAmmoCount:17}}}'
+  pistolet: '{id:"tacz:modern_kinetic_gun",count:1,components:{"minecraft:custom_data":{GunId:"tacz:glock_17",GunCurrentAmmoCount:17}}}',
+  couteau: '{id:"minecraft:stone_sword",count:1}', houe: '{id:"minecraft:iron_hoe",count:1}', pelle: '{id:"minecraft:iron_shovel",count:1}',
+  pioche: '{id:"minecraft:stone_pickaxe",count:1}', baton: '{id:"minecraft:stick",count:1}'
 }
+// riposte (Mika 01/12 : « les habitants doivent pouvoir riposter, pas de sentiment de toute puissance ; l'équipement dépend
+// du contexte ») : arme selon le métier quand la fiche n'en donne pas. Les gardes de la PAF ont le pistolet, les autres gardes
+// l'épée ; les civils se défendent avec l'outil de leur métier (poings pour les autres) ; enfants, blessés et soignants fuient.
+var HAB_EQUIPEMENT = [
+  [/^(soldat|sentinelle|garde_sas|garde_quai|guetteur)/, 'pistolet'], [/^(magasinier|convoi)/, 'epee'], [/^veilleur/, 'hache'],
+  [/^docker/, 'hachette'], [/^(cultivateur|eleveur)/, 'houe'], [/^cuisinier/, 'couteau'], [/^(mecano|technicien)/, 'pioche'],
+  [/^artisan/, 'hachette'], [/^(refugie|tente)/, 'couteau'], [/^(marchand|vendeur|magasin|porteuse)/, 'baton']
+]
+var HAB_FUIENT = /^(enfant|blesse|soignant)/
+function atheriaHabArme(v, h) {
+  var m = v.metiers[h[3]]
+  if (h[4] || m.arme) return h[4] || m.arme
+  if (m.enfant || HAB_FUIENT.test(h[3])) return null
+  var a = null
+  HAB_EQUIPEMENT.forEach(x => { if (!a && x[0].test(h[3])) a = x[1] })
+  return a || (m.garde ? 'epee' : null)
+}
+function atheriaHabRiposte(v, h) { var m = v.metiers[h[3]]; return !m.enfant && !m.fuite && !HAB_FUIENT.test(h[3]) }
 
 function atheriaHabSnbt(v, h) {
-  var m = v.metiers[h[3]], arme = h[4] || m.arme || (m.garde ? 'epee' : null)
+  var m = v.metiers[h[3]], arme = atheriaHabArme(v, h), riposte = atheriaHabRiposte(v, h)
   // tireurs (pistolet) : tir à distance ; territoire (Coupeurs) : ils rendent les coups
   var attaque = arme == 'pistolet' ? '{Type:"GUN_ATTACK",Prio:2,SpeedModifier:1.0d,AttackInterval:30,AttackRadius:16.0f}' : '{Type:"MELEE_ATTACK",Prio:2,SpeedModifier:1.1d}'
   var obj = m.garde
-    ? '{Type:"FLOAT",Prio:0},{Type:"OPEN_DOOR",Prio:1},{Type:"CLOSE_DOOR",Prio:1},' + attaque + ',{Type:"ATTACK_MONSTER",Prio:2},' + (v.territoire ? '{Type:"HURT_BY_TARGET",Prio:1},' : '') + '{Type:"LOOK_AT_PLAYER",Prio:7}'
-    : '{Type:"FLOAT",Prio:0},{Type:"OPEN_DOOR",Prio:1},{Type:"CLOSE_DOOR",Prio:1},{Type:"FLEE_MONSTER",Prio:1},' + (m.fuite ? '{Type:"FLEE_PLAYER",Prio:1},' : '') + '{Type:"LOOK_AT_PLAYER",Prio:7},{Type:"LOOK_RANDOM_AROUND",Prio:8}'
+    ? '{Type:"FLOAT",Prio:0},{Type:"OPEN_DOOR",Prio:1},{Type:"CLOSE_DOOR",Prio:1},' + attaque + ',{Type:"ATTACK_MONSTER",Prio:2},' + '{Type:"HURT_BY_TARGET",Prio:1},' + '{Type:"LOOK_AT_PLAYER",Prio:7}'
+    : '{Type:"FLOAT",Prio:0},{Type:"OPEN_DOOR",Prio:1},{Type:"CLOSE_DOOR",Prio:1},{Type:"FLEE_MONSTER",Prio:1},' + (riposte ? attaque + ',{Type:"HURT_BY_TARGET",Prio:1},' : '') + (m.fuite ? '{Type:"FLEE_PLAYER",Prio:1},' : '') + '{Type:"LOOK_AT_PLAYER",Prio:7},{Type:"LOOK_RANDOM_AROUND",Prio:8}'
   var main = arme ? HAB_ARMES[arme] : '{}'
   var attr = '{id:"minecraft:generic.follow_range",base:64.0d},{id:"minecraft:generic.movement_speed",base:0.3d}' +
-    (m.enfant ? ',{id:"minecraft:generic.scale",base:0.72d}' : '') + (m.garde ? ',{id:"minecraft:generic.attack_damage",base:5.0d}' : '')
+    (m.enfant ? ',{id:"minecraft:generic.scale",base:0.72d}' : '') + (m.garde ? ',{id:"minecraft:generic.attack_damage",base:5.0d}' : riposte ? ',{id:"minecraft:generic.attack_damage",base:3.0d}' : '')
   // nom jamais affiché (sinon « Humanoid » flotte au-dessus de chacun)
   return '{EasyNPCVersion:3,PersistenceRequired:1b,CustomNameVisible:0b,Tags:["ahab","ahab.' + v.nom + '","ahab.' + h[0] + '"],' +
     'EntityAttribute:{IsAttackableByPlayers:1b,IsAttackableByMonsters:1b,IsAttackableByFactions:1b,IsInvulnerable:0b,IsKnockbackResistant:0b,IsExplosionResistant:0b,HealthRegeneration:0.0d},' +
@@ -172,6 +193,59 @@ function atheriaHabSnbt(v, h) {
 function atheriaHabLibre(level, x, y, z) {
   var sol = level.getBlockState(new HabBP(x, y - 1, z)), a = level.getBlockState(new HabBP(x, y, z)), b = level.getBlockState(new HabBP(x, y + 1, z))
   return sol.isSolid() && !a.isSolid() && !b.isSolid() && a.getFluidState().isEmpty()
+}
+
+// place sûre près d'un point (un joueur a pu murer ou noyer le repère) : le point lui-même, sinon la place libre la plus
+// proche à 4 blocs ; null s'il n'y en a pas
+function atheriaHabSur(level, x, y, z) {
+  var bx = Math.floor(x), by = Math.floor(y), bz = Math.floor(z)
+  // le repère lui-même tant que rien ne l'encombre (il peut être sur une dalle, un lit, une échelle de guet)
+  var a = level.getBlockState(new HabBP(bx, by, bz)), b = level.getBlockState(new HabBP(bx, by + 1, bz))
+  if (!b.blocksMotion() && !b.isSuffocating(level, new HabBP(bx, by + 1, bz)) && !a.isSuffocating(level, new HabBP(bx, by, bz)) && a.getFluidState().isEmpty()) return [x, y, z]
+  for (var d = 1; d <= 4; d++) for (var dy = -2; dy <= 2; dy++) for (var dx = -d; dx <= d; dx++) for (var dz = -d; dz <= d; dz++) {
+    if (Math.max(Math.abs(dx), Math.abs(dz)) != d) continue
+    if (atheriaHabLibre(level, bx + dx, by + dy, bz + dz)) return [bx + dx + 0.5, by + dy, bz + dz + 0.5]
+  }
+  return null
+}
+
+// enfermé par un joueur (blocs autour de lui, trou creusé sous lui) : sa place était ouverte sur la carte gelée (noeud du
+// réseau de marche avec des liens) et aucune des quatre cases voisines n'est plus franchissable (portes comprises)
+function atheriaHabPasse(level, x, y, z) {
+  var st = level.getBlockState(new HabBP(x, y, z))
+  return !st.blocksMotion() || /door|gate/.test('' + st.getBlock().getDescriptionId())
+}
+function atheriaHabEnferme(v, level, ent) {
+  var R = v.reseau
+  if (!R) return false
+  var x = Math.floor(ent.x), y = Math.floor(ent.y), z = Math.floor(ent.z), i = atheriaHabNoeud(R, ent.x, ent.y, ent.z)
+  if (i < 0 || !atheriaHabAdj(R, i).length) return false
+  var p = R.pos[i]
+  if (Math.abs(p[0] - x) > 1 || Math.abs(p[2] - z) > 1 || Math.abs(p[1] - y) > 3) return false
+  var ok = false
+  ;[[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(d => {
+    var nx = x + d[0], nz = z + d[1]
+    if ((atheriaHabPasse(level, nx, y, nz) && atheriaHabPasse(level, nx, y + 1, nz)) ||
+      (atheriaHabPasse(level, nx, y + 1, nz) && atheriaHabPasse(level, nx, y + 2, nz) && atheriaHabPasse(level, x, y + 2, z))) ok = true
+  })
+  return !ok
+}
+
+// ramène un habitant à son repère : détaché (laisse, bateau, wagonnet, véhicule), arrêté, posé sur une place libre ; sans
+// place libre il est retiré et réapparaîtra plus tard sur un repère libre
+function atheriaHabRamener(level, e, id, ent, tx, ty, tz, pourquoi) {
+  e.ramenes = e.ramenes || {}
+  e.ramenes[pourquoi || '?'] = (e.ramenes[pourquoi || '?'] || 0) + 1
+  e.ramenesQui = e.ramenesQui || {}; e.ramenesQui[id] = (e.ramenesQui[id] || 0) + 1
+  if (ent.isPassenger()) ent.stopRiding()
+  if (ent.isLeashed()) ent.dropLeash(true, true)
+  ent.getNavigation().stop()
+  var p = atheriaHabSur(level, tx, ty, tz)
+  if (!p) { ent.discard(); return }
+  ent.setDeltaMovement(HabVec3.ZERO); ent.resetFallDistance()
+  ent.teleportTo(p[0], p[1], p[2])
+  e.suivi[id] = { x: p[0], z: p[2], t: Date.now() }
+  delete e.prog[id]
 }
 
 // contrôle des repères (chunks chargés seulement) : déplacement de 6 blocs au plus, sinon écarté et signalé
@@ -304,7 +378,8 @@ function atheriaHabTick(v, server) {
       if (e.morts[h[0]] != null && e.morts[h[0]] >= jour) { if (ent) ent.discard(); return }
       var liste = atheriaHabGroupe(v, groupe)
       if (!liste.length) { if (ent) ent.discard(); return }
-      var rang = rangs[h[0]]
+      // décalage : un repère muré par un joueur est laissé pour le suivant du groupe
+      var rang = rangs[h[0]] + (e.decale && e.decale[h[0]] || 0)
       // ronde : points dans l'ordre, chacun part d'un point différent
       var cle
       if (sorte == 'ronde') {
@@ -327,22 +402,54 @@ function atheriaHabTick(v, server) {
         if (sorte == 'dormir') return
         if (!atheriaHabProche(level, tx, ty, tz, HAB.pres)) return
         if (!level.isLoaded(new HabBP(r[0], r[1], r[2]))) return
-        var dir = v.metiers[h[3]]
-        server.runCommandSilent('execute in minecraft:overworld positioned ' + tx + ' ' + ty + ' ' + tz + ' rotated ' + (r[3] || 0) + ' 0 summon easy_npc:humanoid run data merge entity @s ' + atheriaHabSnbt(v, h))
-        e.suivi[h[0]] = { x: tx, z: tz, t: now }
+        // jamais dans un bloc posé par un joueur
+        var sp = atheriaHabSur(level, tx, ty, tz)
+        if (!sp) return
+        server.runCommandSilent('execute in minecraft:overworld positioned ' + sp[0] + ' ' + sp[1] + ' ' + sp[2] + ' rotated ' + (r[3] || 0) + ' 0 summon easy_npc:humanoid run data merge entity @s ' + atheriaHabSnbt(v, h))
+        e.suivi[h[0]] = { x: sp[0], z: sp[2], t: now }
+        delete e.prog[h[0]]
         return
+      }
+      // contrôle qualité (Mika 01/12 : tout ce que les joueurs peuvent leur faire) : jamais emmenés en bateau, wagonnet,
+      // véhicule ni en laisse, jamais d'un portail vers une autre dimension, aucun effet de potion (invisibilité, lenteur,
+      // lévitation...) ; coincé dans un bloc ou emmené hors de la ville (poussé, traîné, tombé) : il revient à son repère
+      if (ent.isPassenger()) ent.stopRiding()
+      if (ent.isLeashed()) ent.dropLeash(true, true)
+      ent.setPortalCooldown(300)
+      if (!ent.getActiveEffects().isEmpty()) ent.removeAllEffects()
+      var hz = v.zone, hors = Math.max(hz[0] - ent.x, ent.x - hz[2], hz[1] - ent.z, ent.z - hz[3])
+      if (ent.isInWall() || hors > 16 || ent.isInLava()) {
+        if (sorte == 'dormir') { ent.discard(); return }
+        atheriaHabRamener(level, e, h[0], ent, tx, ty, tz, ent.isInWall() ? 'mur' : ent.isInLava() ? 'lave' : 'hors'); return
+      }
+      // enfermé 10 s (blocs posés autour, trou) : il passe au repère suivant de son groupe et y est posé
+      if ((HAB.horloge + i) % 5 == 0) {
+        e.enf = e.enf || {}
+        if (atheriaHabEnferme(v, level, ent)) {
+          if (!e.enf[h[0]]) e.enf[h[0]] = now
+          else if (now - e.enf[h[0]] >= 9000) {
+            delete e.enf[h[0]]
+            if (sorte == 'dormir') { ent.discard(); return }
+            e.decale = e.decale || {}
+            e.decale[h[0]] = (e.decale[h[0]] || 0) + 1
+            var r2 = v.reperes[liste[(rang + 1) % liste.length]]
+            if (sorte == 'ronde') { e.ronde[h[0]] = (e.ronde[h[0]] + 1) % liste.length; r2 = v.reperes[liste[e.ronde[h[0]]]] }
+            atheriaHabRamener(level, e, h[0], ent, r2[0] + 0.5, r2[1], r2[2] + 0.5, 'enferme'); return
+          }
+        } else delete e.enf[h[0]]
       }
       // garde-fou (Mika 30/11 : jamais bloqués) : quelle que soit la raison, un habitant immobile depuis 30 s hors de son
       // repère et sans combat en cours le rejoint
       var s0 = e.suivi[h[0]]
       if (s0 && now - s0.t > 30000 && Math.abs(s0.x - ent.x) + Math.abs(s0.z - ent.z) <= 1 && !(ent.getTarget && ent.getTarget() != null)) {
         if (sorte == 'dormir') { ent.discard(); return }
-        ent.teleportTo(tx, ty, tz); e.suivi[h[0]] = { x: tx, z: tz, t: now }
+        atheriaHabRamener(level, e, h[0], ent, tx, ty, tz, 'immobile30')
       }
       // invulnérable dans les murs, tuable dehors
       // Easy NPC lit son propre attribut de combat (isInvulnerable() ne voit pas le drapeau vanilla) : on règle les deux
       var dedans = atheriaHabDansMurs(v, ent.x, ent.z)
       ent.setInvulnerable(dedans)
+      if (dedans && ent.getRemainingFireTicks() > 0) ent.clearFire()
       var attrs = ent.getEntityAttributes(), ca = attrs.getCombatAttributes()
       if (ca.isInvulnerable() != dedans) attrs.setCombatAttributes(ca.withIsInvulnerable(dedans))
       // portes : par défaut Easy NPC ne les ouvre pas et retire l'objectif OPEN_DOOR (les habitants restaient devant)
@@ -353,20 +460,37 @@ function atheriaHabTick(v, server) {
       }
       // nom jamais affiché (Easy NPC remet « Humanoid » visible tant que son attribut d'affichage n'est pas NEVER)
       if (ent.isCustomNameVisible()) { ent.setDisplayAttribute(HAB_AFFICHAGE.NAME_VISIBILITY, HAB_NOM_VISIBLE.NEVER); ent.setCustomNameVisible(false) }
+      // riposte terminée : 30 s après l'alerte, ou le joueur parti à plus de 28 blocs, mort, en créatif
+      var cb = ent.getTarget()
+      if (cb != null && cb.isPlayer() && !(v.territoire && atheriaHabDansTerritoire(v, cb.x, cb.z))) {
+        var al = e.alerte && e.alerte[h[0]]
+        if (!cb.isAlive() || cb.isCreative() || cb.isSpectator() || ent.distanceToSqr(cb) > 784 || !al || now - al > 30000) ent.setTarget(null)
+      }
       if (v.territoire && v.metiers[h[3]].garde) atheriaHabTerritoire(v, v.metiers[h[3]], level, ent)
       // fuyards (pillards) : un joueur à moins de 10 blocs, ils détalent à l'opposé, puis reprennent leur routine
-      if (v.metiers[h[3]].fuite && atheriaHabFuir(level, ent, now, e, h[0])) return
+      if (v.metiers[h[3]].fuite && atheriaHabFuir(level, ent, now, e, h[0])) { delete e.prog[h[0]]; return }
       // un ordre de marche toutes les 5 s, jamais tous ensemble
       if ((HAB.horloge + i) % 5) return
       e.etape = e.etape || {}
-      if (ent.getTarget && ent.getTarget() != null) { e.etape[h[0]] = 'cible'; return }
+      if (ent.getTarget && ent.getTarget() != null) { e.etape[h[0]] = 'cible'; delete e.prog[h[0]]; return }
       var dx = ent.x - tx, dz = ent.z - tz, dist = Math.sqrt(dx * dx + dz * dz)
       e.etape[h[0]] = c + ' ' + cle + ' a ' + Math.round(dist)
-      if (dist < 1.8) {
+      // progrès vers le repère (enfermé par des blocs, dans un trou, poussé en rond, ralenti) : 40 s sans gagner 2 blocs,
+      // il est ramené ; à moins de 5 blocs (repère muré par un joueur), il le tient pour atteint
+      var pk = cle + (sorte == 'jeu' ? ':' + e.jeu[h[0]].t : ''), pg = e.prog[h[0]]
+      if (!pg || pg.k != pk) pg = e.prog[h[0]] = { k: pk, best: dist, t: now }
+      else if (dist < pg.best - 2) { pg.best = dist; pg.t = now }
+      var arrive = dist < 1.8 || (dist < 5 && now - pg.t > 40000)
+      if (!arrive && now - pg.t > 40000) {
+        if (sorte == 'dormir') { ent.discard(); return }
+        atheriaHabRamener(level, e, h[0], ent, tx, ty, tz, 'progres40'); return
+      }
+      if (arrive) {
+        delete e.prog[h[0]]
         if (sorte == 'ronde') e.ronde[h[0]] = (e.ronde[h[0]] + 1) % liste.length
         else if (sorte == 'dormir') { ent.discard(); return }
         else if (r[3] != null && sorte != 'jeu') { ent.setYRot(r[3]); ent.setYHeadRot(r[3]) }
-        e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now }
+        e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now, c: cle, d: 0 }
         return
       }
       // Easy NPC ne trouve pas de chemin au-delà de ~64 blocs : loin du but, il marche de repère en repère
@@ -415,6 +539,99 @@ EntityEvents.death(event => {
     e.tags.forEach(t => {
       t = '' + t
       if (t.indexOf('ahab.') == 0 && t != 'ahab' && t != 'ahab.' + n) HAB.etat[n].morts[t.substring(5)] = Math.floor(e.level.getDayTime() / 24000)
+    })
+  })
+})
+
+// riposte : un joueur qui frappe ou tire sur un habitant (même invulnérable dans les murs) est pris pour cible par lui
+// s'il se défend, et par les gardes de sa ville à moins de 32 blocs ; ils le lâchent après 30 s ou à plus de 28 blocs
+function atheriaHabAlerte(cible, joueur) {
+  if (!joueur || !joueur.isPlayer() || joueur.isCreative() || joueur.isSpectator()) return
+  var q = atheriaHabQui(cible)
+  if (!q) return
+  var v = HAB.villes[q.n], e = HAB.etat[q.n], now = Date.now()
+  e.alerte = e.alerte || {}
+  v.habitants.forEach(h => {
+    var en = e.ents[h[0]]
+    if (!en || !en.isAlive()) return
+    var soi = h[0] == q.id
+    if (!(soi && atheriaHabRiposte(v, h)) && !(v.metiers[h[3]].garde && en.distanceToSqr(joueur) < 1024)) return
+    en.setTarget(joueur); e.alerte[h[0]] = now
+  })
+}
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.AttackEntityEvent', event => {
+  try {
+    var t = event.getTarget()
+    if (t.tags.contains('ahab')) atheriaHabAlerte(t, event.getEntity())
+  } catch (err) { console.error('[Atheria habitants] ' + err) }
+})
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent', event => {
+  try {
+    var t = event.getEntity()
+    if (!t.tags.contains('ahab')) return
+    var a = event.getSource().actual
+    if (a && a.isPlayer()) atheriaHabAlerte(t, a)
+  } catch (err) { console.error('[Atheria habitants] ' + err) }
+})
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.ProjectileImpactEvent', event => {
+  try {
+    var r = event.getRayTraceResult()
+    if (!r || ('' + r.getType()) != 'ENTITY') return
+    var t = r.getEntity(), o = event.getProjectile().getOwner()
+    if (t && t.tags.contains('ahab') && o && o.isPlayer()) atheriaHabAlerte(t, o)
+  } catch (err) { console.error('[Atheria habitants] ' + err) }
+})
+
+// ville et identifiant d'un habitant d'après ses étiquettes (ahab, ahab.<ville>, ahab.<id>)
+function atheriaHabQui(ent) {
+  if (!ent.tags.contains('ahab')) return null
+  var n = null, id = null
+  Object.keys(HAB.villes).forEach(v => { if (ent.tags.contains('ahab.' + v)) n = v })
+  if (!n) return null
+  ent.tags.forEach(t => { t = '' + t; if (t.indexOf('ahab.') == 0 && t != 'ahab' && t != 'ahab.' + n) id = t.substring(5) })
+  return id ? { n: n, id: id } : null
+}
+
+// aucun clic droit sur un habitant (Mika 25/11) : ni laisse, ni étiquette, ni seau, ni rien d'autre
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$EntityInteract', event => {
+  try {
+    if (event.getTarget().tags.contains('ahab')) event.setCanceled(true)
+  } catch (err) { console.error('[Atheria habitants] ' + err) }
+})
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$EntityInteractSpecific', event => {
+  try {
+    if (event.getTarget().tags.contains('ahab')) event.setCanceled(true)
+  } catch (err) { console.error('[Atheria habitants] ' + err) }
+})
+
+// un habitant ne vit que dans sa ville active : un habitant rechargé d'un chunk (poussé ou traîné au loin, serveur
+// redémarré) alors que sa ville dort, déjà présent ailleurs, ou arrivé dans une autre dimension, n'est pas gardé
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.EntityJoinLevelEvent', event => {
+  try {
+    var level = event.getLevel()
+    if (level.isClientSide()) return
+    var ent = event.getEntity()
+    if (!ent.tags.contains('ahab')) return
+    if (('' + level.dimension) !== 'minecraft:overworld' || !HAB_EN_LIGNE) { event.setCanceled(true); return }
+    var q = atheriaHabQui(ent)
+    if (!q) return
+    var e = HAB.etat[q.n], autre = e.ents[q.id]
+    if (!e.actif || (autre && autre.isAlive() && ('' + autre.uuid) != ('' + ent.uuid))) event.setCanceled(true)
+  } catch (err) { console.error('[Atheria habitants] ' + err) }
+})
+
+// toutes les 10 s, autour de chaque joueur : un habitant hors du champ de sa ville (que la ville ne voit plus) est retiré
+ServerEvents.tick(event => {
+  var server = event.server
+  if (!HAB_EN_LIGNE || server.tickCount % 200 != 57) return
+  server.players.forEach(p => {
+    p.level.getEntities(null, new HabAABB(p.x - 160, p.level.getMinBuildHeight(), p.z - 160, p.x + 160, p.level.getMaxBuildHeight(), p.z + 160)).forEach(ent => {
+      if (!ent.tags.contains('ahab')) return
+      if (('' + p.level.dimension) !== 'minecraft:overworld') { ent.discard(); return }
+      var q = atheriaHabQui(ent)
+      if (!q) return
+      var z = HAB.villes[q.n].zone
+      if (ent.x < z[0] - 64 || ent.x > z[2] + 64 || ent.z < z[1] - 64 || ent.z > z[3] + 64) ent.discard()
     })
   })
 })
