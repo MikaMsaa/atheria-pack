@@ -44,7 +44,7 @@ function portesSol(level, x, z) {
 
 function portesRefugieSnbt(ctx, g, i) {
   var skin = PORTES.skins[(g * 3 + i) % PORTES.skins.length], enfant = skin.indexOf('enfant') == 0
-  return '{EasyNPCVersion:3,PersistenceRequired:1b,CustomName:\'{"text":"Réfugié","color":"#E0C68A"}\',CustomNameVisible:0b,' +
+  return '{EasyNPCVersion:3,PersistenceRequired:1b,CustomName:\'{"text":"Réfugié","color":"#E0C68A"}\',CustomNameVisible:0b,' + atheriaPnjAffichage('MOUSE_OVER') + ',' +
     'Tags:["atheria_live","' + ctx.marque + '","atheria_refugie","atheria_refugie_' + g + '"],' +
     'EntityAttribute:{IsAttackableByPlayers:1b,IsAttackableByMonsters:1b,IsAttackableByFactions:1b,IsInvulnerable:0b,IsKnockbackResistant:0b,IsExplosionResistant:0b,HealthRegeneration:0.0d},' +
     'VariantType:"STEVE",SkinData:{Type:"RESOURCE_LOCATION",Texture:"atheria:textures/entity/habitants/' + skin + '.png"},' +

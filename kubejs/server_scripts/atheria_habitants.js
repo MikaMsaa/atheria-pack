@@ -180,12 +180,12 @@ function atheriaHabSnbt(v, h) {
   var attaque = arme == 'pistolet' ? '{Type:"GUN_ATTACK",Prio:2,SpeedModifier:1.0d,AttackInterval:30,AttackRadius:16.0f}' : '{Type:"MELEE_ATTACK",Prio:2,SpeedModifier:1.1d}'
   var obj = m.garde
     ? '{Type:"FLOAT",Prio:0},{Type:"OPEN_DOOR",Prio:1},{Type:"CLOSE_DOOR",Prio:1},' + attaque + ',{Type:"ATTACK_MONSTER",Prio:2},' + '{Type:"HURT_BY_TARGET",Prio:1},' + '{Type:"LOOK_AT_PLAYER",Prio:7}'
-    : '{Type:"FLOAT",Prio:0},{Type:"OPEN_DOOR",Prio:1},{Type:"CLOSE_DOOR",Prio:1},{Type:"FLEE_MONSTER",Prio:1},' + (riposte ? attaque + ',{Type:"HURT_BY_TARGET",Prio:1},' : '') + (m.fuite ? '{Type:"FLEE_PLAYER",Prio:1},' : '') + '{Type:"LOOK_AT_PLAYER",Prio:7},{Type:"LOOK_RANDOM_AROUND",Prio:8}'
+    : '{Type:"FLOAT",Prio:0},{Type:"OPEN_DOOR",Prio:1},{Type:"CLOSE_DOOR",Prio:1},{Type:"FLEE_MONSTER",Prio:1},' + (riposte ? attaque + ',' : '') + (m.fuite ? '{Type:"FLEE_PLAYER",Prio:1},' : '') + '{Type:"LOOK_AT_PLAYER",Prio:7},{Type:"LOOK_RANDOM_AROUND",Prio:8}'
   var main = arme ? HAB_ARMES[arme] : '{}'
   var attr = '{id:"minecraft:generic.follow_range",base:64.0d},{id:"minecraft:generic.movement_speed",base:0.3d}' +
     (m.enfant ? ',{id:"minecraft:generic.scale",base:0.72d}' : '') + (m.garde ? ',{id:"minecraft:generic.attack_damage",base:5.0d}' : riposte ? ',{id:"minecraft:generic.attack_damage",base:3.0d}' : '')
-  // nom jamais affiché (sinon « Humanoid » flotte au-dessus de chacun)
-  return '{EasyNPCVersion:3,PersistenceRequired:1b,CustomNameVisible:0b,Tags:["ahab","ahab.' + v.nom + '","ahab.' + h[0] + '"],' +
+  // prénom affiché seulement sous le réticule du joueur (Mika 01/12), jamais « Humanoid » au-dessus de chacun
+  return '{EasyNPCVersion:3,PersistenceRequired:1b,CustomName:' + atheriaPnjNom(h[1], '#D8D2C4') + ',CustomNameVisible:0b,' + atheriaPnjAffichage('MOUSE_OVER') + ',Tags:["ahab","ahab.' + v.nom + '","ahab.' + h[0] + '"],' +
     // monstres: false (survivants cachés des villes mortes et de Mamoudzou) : les infectés ne s'en prennent pas à eux
     'EntityAttribute:{IsAttackableByPlayers:1b,IsAttackableByMonsters:' + (v.monstres === false ? '0b' : '1b') + ',IsAttackableByFactions:1b,IsInvulnerable:0b,IsKnockbackResistant:0b,IsExplosionResistant:0b,HealthRegeneration:0.0d},' +
     'VariantType:"STEVE",SkinData:{Type:"RESOURCE_LOCATION",Texture:"atheria:textures/entity/habitants/' + h[2] + '.png"},' +
@@ -337,6 +337,30 @@ function atheriaHabFuir(level, ent, now, e, id) {
     return true
   }
   return e.fuite[id] != null && now - e.fuite[id] < 6000
+}
+
+// civils face aux infectés (QC mobs 01/12 : un civil restait planté et mourait en 7 s) : un monstre à moins de 10 blocs,
+// il détale à l'opposé pendant 6 s au moins ; les gardes (atheriaHabDefendre) s'en chargent
+// les infectés Spore ne sont pas des Monster vanilla (PathfinderMob) : on les reconnaît à leur identifiant
+var HabMonstre = Java.loadClass('net.minecraft.world.entity.monster.Monster'), HabMob = Java.loadClass('net.minecraft.world.entity.PathfinderMob')
+var HAB_INFECTES = /^(spore|hordes):/
+function atheriaHabFuirMonstres(level, ent, now, e, id) {
+  e.fuiteM = e.fuiteM || {}
+  var m = null, bd = 101
+  var l = level['getEntitiesOfClass(java.lang.Class,net.minecraft.world.phys.AABB)'](HabMob, new HabAABB(ent.x - 10, ent.y - 4, ent.z - 10, ent.x + 10, ent.y + 4, ent.z + 10))
+  for (var i = 0; i < l.size(); i++) {
+    var x = l.get(i)
+    if (!x.isAlive() || x.tags.contains('ahab') || !(x instanceof HabMonstre || HAB_INFECTES.test('' + x.type))) continue
+    var d = ent.distanceToSqr(x)
+    if (d < bd) { m = x; bd = d }
+  }
+  if (m != null) {
+    var dx = ent.x - m.x, dz = ent.z - m.z, n = Math.sqrt(dx * dx + dz * dz) || 1
+    ent.getNavigation().moveTo(ent.x + dx / n * 16, ent.y, ent.z + dz / n * 16, 1.35)
+    e.fuiteM[id] = now
+    return true
+  }
+  return e.fuiteM[id] != null && now - e.fuiteM[id] < 6000
 }
 
 function atheriaHabActif(v, server) {
@@ -494,8 +518,11 @@ function atheriaHabTick(v, server) {
         attrs.setMovementAttributes(ma.withCanOpenDoor(true).withCanCloseDoor(true).withCanPassDoor(true))
         ent.refreshGroundNavigation(); ent.registerAttributeBasedObjectives()
       }
-      // nom jamais affiché (Easy NPC remet « Humanoid » visible tant que son attribut d'affichage n'est pas NEVER)
-      if (ent.isCustomNameVisible()) { ent.setDisplayAttribute(HAB_AFFICHAGE.NAME_VISIBILITY, HAB_NOM_VISIBLE.NEVER); ent.setCustomNameVisible(false) }
+      // prénom sous le réticule seulement (Mika 01/12) ; un habitant d'une version précédente est remis au réglage, une fois
+      if (!ent.persistentData.getBoolean('ahab_nom')) { ent.setDisplayAttribute(HAB_AFFICHAGE.NAME_VISIBILITY, HAB_NOM_VISIBLE.MOUSE_OVER); ent.setCustomNameVisible(false); ent.persistentData.putBoolean('ahab_nom', true) }
+      // un civil ne se bat pas contre les infectés : il fuit (FLEE_MONSTER) et les gardes le défendent ; il ne riposte qu'aux joueurs
+      var cm = ent.getTarget()
+      if (cm != null && !cm.isPlayer() && !v.metiers[h[3]].garde) ent.setTarget(null)
       // riposte terminée : 30 s après l'alerte, ou le joueur parti à plus de 28 blocs, mort, en créatif
       var cb = ent.getTarget()
       if (cb != null && cb.isPlayer() && !(v.territoire && atheriaHabDansTerritoire(v, cb.x, cb.z))) {
@@ -503,6 +530,7 @@ function atheriaHabTick(v, server) {
         if (!cb.isAlive() || cb.isCreative() || cb.isSpectator() || ent.distanceToSqr(cb) > 784 || !al || now - al > 30000) ent.setTarget(null)
       }
       if (v.territoire && v.metiers[h[3]].garde) atheriaHabTerritoire(v, v.metiers[h[3]], level, ent)
+      if (!v.metiers[h[3]].garde && v.monstres !== false && atheriaHabFuirMonstres(level, ent, now, e, h[0])) { delete e.prog[h[0]]; var sf = e.suivi[h[0]]; e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now, c: sf && sf.c }; return }
       // fuyards (pillards) : un joueur à moins de 10 blocs, ils détalent à l'opposé, puis reprennent leur routine
       if (v.metiers[h[3]].fuite && atheriaHabFuir(level, ent, now, e, h[0])) { delete e.prog[h[0]]; return }
       // un ordre de marche toutes les 5 s, jamais tous ensemble
@@ -598,6 +626,18 @@ function atheriaHabAlerte(cible, joueur) {
     en.setTarget(joueur); e.alerte[h[0]] = now
   })
 }
+// un habitant attaqué par un infecté ou une bête : les gardes de sa ville à moins de 24 blocs, sans joueur en vue, s'en chargent
+function atheriaHabDefendre(cible, agresseur) {
+  var q = atheriaHabQui(cible)
+  if (!q || !agresseur.isAlive()) return
+  var v = HAB.villes[q.n], e = HAB.etat[q.n]
+  v.habitants.forEach(h => {
+    var en = e.ents[h[0]]
+    if (!en || !en.isAlive() || !v.metiers[h[3]].garde || en.distanceToSqr(agresseur) > 576) return
+    var t = en.getTarget()
+    if (t == null || !t.isAlive() || !t.isPlayer()) en.setTarget(agresseur)
+  })
+}
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.AttackEntityEvent', event => {
   try {
     var t = event.getTarget()
@@ -613,7 +653,10 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
     var q = atheriaHabQui(t)
     var mid = '' + event.getSource().type().msgId()
     if (q && mid != 'genericKill' && mid != 'outOfWorld' && atheriaHabDansMurs(HAB.villes[q.n], t.x, t.z)) event.setCanceled(true)
+    // survivants cachés (monstres: false) : aucun infecté ne les blesse, Spore compris (Easy NPC ne retient que les monstres vanilla)
+    if (q && HAB.villes[q.n].monstres === false && a && !a.isPlayer() && !a.tags.contains('ahab')) event.setCanceled(true)
     if (a && a.isPlayer()) atheriaHabAlerte(t, a)
+    else if (a && a.isLiving() && !a.tags.contains('ahab')) atheriaHabDefendre(t, a)
   } catch (err) { console.error('[Atheria habitants] ' + err) }
 })
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.ProjectileImpactEvent', event => {
@@ -622,6 +665,18 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.ProjectileImpactEvent'
     if (!r || ('' + r.getType()) != 'ENTITY') return
     var t = r.getEntity(), o = event.getProjectile().getOwner()
     if (t && t.tags.contains('ahab') && o && o.isPlayer()) atheriaHabAlerte(t, o)
+  } catch (err) { console.error('[Atheria habitants] ' + err) }
+})
+
+// survivants cachés (monstres: false) : un infecté ou un mob hostile ne les prend jamais pour cible
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent', event => {
+  try {
+    var t = event.getNewAboutToBeSetTarget()
+    if (!t || !t.tags.contains('ahab')) return
+    var m = event.getEntity()
+    if (m.isPlayer() || m.tags.contains('ahab')) return
+    var q = atheriaHabQui(t)
+    if (q && HAB.villes[q.n].monstres === false) event.setCanceled(true)
   } catch (err) { console.error('[Atheria habitants] ' + err) }
 })
 

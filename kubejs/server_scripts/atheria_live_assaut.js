@@ -47,6 +47,7 @@ function assautCoupeur(ctx, pt, stade, i, boss) {
       .replace(/Texture:"[^"]*"/, 'Texture:"atheria:textures/entity/pnj/vinicius.png"')
       .replace(/generic\.max_health",base:[0-9.]+d/, 'generic.max_health",base:150.0d').replace(/Health:[0-9.]+f/, 'Health:150.0f')
       .replace('"atheria_assaut"', '"atheria_assaut","atheria_vinicius"')
+      .replace('Text:"MOUSE_OVER"', 'Text:"ALWAYS"')
       .replace(/HandItems:\[[^\]]*\]/, 'HandItems:[{id:"tacz:modern_kinetic_gun",count:1,components:{"minecraft:custom_data":{GunId:"tacz:glock_17",GunCurrentAmmoCount:17}}},{}]')
       .replace('{Type:"MELEE_ATTACK",Prio:2,SpeedModifier:1.15d}', '{Type:"GUN_ATTACK",Prio:2,SpeedModifier:1.0d,AttackInterval:24,AttackRadius:18.0f}')
   }
