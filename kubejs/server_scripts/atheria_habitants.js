@@ -362,9 +362,9 @@ function atheriaHabRecenser(v, level) {
   level.getEntities(null, new HabAABB(z[0] - 64, level.getMinBuildHeight(), z[1] - 64, z[2] + 64, level.getMaxBuildHeight(), z[3] + 64)).forEach(e => {
     if (!e.tags.contains('ahab.' + v.nom) || !e.isAlive()) return
     var id = null
-    e.tags.forEach(t => { t = '' + t; if (t.indexOf('ahab.' + v.nom.charAt(0)) == 0 && t != 'ahab.' + v.nom) id = t.substring(5) })
-    if (!id) return
-    if (ents[id]) { e.discard(); return }
+    e.tags.forEach(t => { t = '' + t; if (t.indexOf('ahab.') == 0 && t != 'ahab' && t != 'ahab.' + v.nom) id = t.substring(5) })
+    // sans fiche (id renommé ou retiré d'une version à l'autre) ou en double : retiré
+    if (!id || !v.habitants.some(h => h[0] == id) || ents[id]) { e.discard(); return }
     ents[id] = e
   })
   HAB.etat[v.nom].ents = ents
