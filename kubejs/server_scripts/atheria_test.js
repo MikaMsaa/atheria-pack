@@ -3,7 +3,8 @@
 //   /test                      la liste, chaque ligne se clique (la commande s'écrit dans le chat)
 //   /test tempete [fin]        tempête de cendres de 10 min (air toxique dehors, infectés plus nombreux)
 //   /test horde                la horde de ce soir arrive maintenant sur toi (The Hordes, 5 min)
-//   /test lune sang|super|fin  lune de sang ou super lune de sang tout de suite (passe à la nuit)
+//   /test lune sang|super|bleue|recolte|superlune|fin  cette lune tout de suite (passe au lever de la lune, 13250)
+//   /test lune cine [sang|super|bleue|recolte|superlune]  joue la cinématique de lune maintenant, sans changer la lune
 //   /test cargaison [fin]      la caisse des contrebandiers posée à moins de 20 blocs, annonce radio comprise
 //   /test coupeurs [attaque]   les Coupeurs t'arrêtent (péage) ; « attaque » : ils sortent directement
 //   /test prime [fin]          te voilà recherché (prime de 30 bons, position à la radio)
@@ -16,7 +17,8 @@
 var TEST_LISTE = [
   ['tempete', 'tempête de cendres, 10 min', '/test tempete fin pour l\'arrêter'],
   ['horde', 'la horde arrive sur toi, 5 min', ''],
-  ['lune sang', 'lune de sang maintenant', 'super : super lune de sang ; fin : lune normale'],
+  ['lune sang', 'lune de sang maintenant, avec sa cinématique', 'super, bleue, recolte, superlune : les autres lunes ; fin : lune normale'],
+  ['lune cine', 'rejoue la cinématique de lune ici', 'ajoute sang, super, bleue, recolte ou superlune'],
   ['cargaison', 'caisse des contrebandiers près de toi', '/test cargaison fin pour la retirer'],
   ['coupeurs', 'les Coupeurs t\'arrêtent (péage)', 'attaque : ils sortent directement'],
   ['prime', 'tu deviens recherché', '/test prime fin pour l\'effacer'],
@@ -36,10 +38,10 @@ function testLune(ctx, id, nom) {
   if (!p) return 0
   // EC2 ne change la lune que la nuit et par ciel clair
   server.runCommandSilent('weather clear')
-  server.runCommandSilent('time set 13000')
+  server.runCommandSilent('time set 13250') // la lune se lève à 13300
   server.scheduleInTicks(10, () => {
     server.runCommand('ec setLunarEvent ' + (id || 'enhancedcelestials2core:default'))
-    LUNES_CE_SOIR = id == 'enhancedcelestials2defaultlunarevents:super_blood_moon' ? 2 : id ? 1 : 0
+    LUNES_CE_SOIR = id == 'enhancedcelestials2defaultlunarevents:super_blood_moon' ? 2 : id == 'enhancedcelestials2defaultlunarevents:blood_moon' ? 1 : 0
     testDire(p, nom, id ? 'rouge' : 'vert')
   })
   return 1
@@ -73,7 +75,13 @@ ServerEvents.commandRegistry(event => {
   racine.then(C.literal('lune')
     .then(C.literal('sang').executes(ctx => testLune(ctx, 'enhancedcelestials2defaultlunarevents:blood_moon', 'Lune de sang.')))
     .then(C.literal('super').executes(ctx => testLune(ctx, 'enhancedcelestials2defaultlunarevents:super_blood_moon', 'Super lune de sang.')))
-    .then(C.literal('fin').executes(ctx => testLune(ctx, null, 'Lune normale.'))))
+    .then(C.literal('bleue').executes(ctx => testLune(ctx, 'enhancedcelestials2defaultlunarevents:blue_moon', 'Lune bleue.')))
+    .then(C.literal('recolte').executes(ctx => testLune(ctx, 'enhancedcelestials2defaultlunarevents:harvest_moon', 'Lune de récolte.')))
+    .then(C.literal('superlune').executes(ctx => testLune(ctx, 'enhancedcelestials2defaultlunarevents:super_moon', 'Super lune.')))
+    .then(C.literal('fin').executes(ctx => testLune(ctx, null, 'Lune normale.')))
+    .then(['sang', 'super', 'bleue', 'recolte', 'superlune'].reduce((n, g) => n.then(C.literal(g)
+        .executes(ctx => joueur(ctx, (p) => { if (!atheriaLuneCineEssai(p, g)) testDire(p, 'Cinématique impossible ici.', 'rouge') }))),
+      C.literal('cine').executes(ctx => joueur(ctx, (p) => { if (!atheriaLuneCineEssai(p, 'sang')) testDire(p, 'Cinématique impossible ici.', 'rouge') })))))
 
   racine.then(C.literal('cargaison')
     .executes(ctx => joueur(ctx, (p, s) => { atheriaLargageRetire(s); atheriaLargagePose(s, ['ton point d\'essai', Math.floor(p.x), Math.floor(p.z)]); testDire(p, 'Caisse posée près de toi dans 3 s, cherche la fumée.') }))

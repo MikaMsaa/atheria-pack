@@ -11,7 +11,8 @@ function atheriaArriveeLiberer(p, raison) {
   if (!a) return
   delete ARRIVEE.attente[p.username]
   p.setNoGravity(false)
-  p.setInvulnerable(a.invulnerable)
+  // une cinématique en cours garde son invulnérabilité (atheria_cinematiques_protection.js)
+  p.setInvulnerable(a.invulnerable || (typeof atheriaCineProtege == 'function' && atheriaCineProtege(p)))
   p.fallDistance = 0
   console.info('[Atheria arrivée] ' + p.username + ' libéré (' + raison + ', ' + Math.round((Date.now() - a.depuis) / 100) / 10 + ' s)')
 }
