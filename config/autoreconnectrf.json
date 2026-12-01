@@ -1,0 +1,29 @@
+{
+  "options": {
+    "delays": [3, 5, 10, 20, 30, 60],
+    "infinite": true,
+    "conditionType": false,
+    "conditionKeys": [
+      "multiplayer.disconnect.banned",
+      "multiplayer.disconnect.ip_banned",
+      "multiplayer.disconnect.kicked",
+      "multiplayer.disconnect.not_whitelisted",
+      "multiplayer.disconnect.duplicate_login",
+      "multiplayer.disconnect.name_taken",
+      "multiplayer.disconnect.outdated_client",
+      "multiplayer.disconnect.outdated_server",
+      "multiplayer.disconnect.incompatible",
+      "multiplayer.disconnect.code_of_conduct",
+      "disconnect.loginFailedInfo",
+      "neoforge.network"
+    ],
+    "conditionPatterns": [
+      "(?i)whitelist",
+      "(?i)mod(s)? (manquant|missing|mismatch)",
+      "(?i)incompatible"
+    ],
+    "autoMessages": [],
+    "commandSigning": false,
+    "regexIds": false
+  }
+}

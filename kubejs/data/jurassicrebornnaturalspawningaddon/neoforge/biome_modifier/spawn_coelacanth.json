@@ -1,16 +1,18 @@
 {
-    "type":  "neoforge:add_spawns",
-    "biomes":  [
-                   "minecraft:warm_ocean",
-                   "minecraft:deep_lukewarm_ocean",
-                   "terralith:deep_warm_ocean"
-               ],
-    "spawners":  [
-                     {
-                         "type":  "jurassicreborn:coelacanth",
-                         "weight":  3,
-                         "minCount":  1,
-                         "maxCount":  1
-                     }
-                 ]
+    "type": "neoforge:add_spawns",
+    "biomes": [
+        "minecraft:warm_ocean",
+        "minecraft:deep_lukewarm_ocean",
+        "terralith:deep_warm_ocean",
+        "minecraft:mangrove_swamp",
+        "minecraft:lukewarm_ocean"
+    ],
+    "spawners": [
+        {
+            "type": "jurassicreborn:coelacanth",
+            "weight": 3,
+            "minCount": 1,
+            "maxCount": 1
+        }
+    ]
 }
