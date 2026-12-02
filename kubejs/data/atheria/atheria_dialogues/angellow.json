@@ -7,12 +7,12 @@
   "angellow": {
    "lignes": [
     {
-     "texte": "Six... seven ! (Il fait le geste. Encore. Et encore.)"
+     "texte": "Six... seven ! (Il refait le geste. Et encore. Et encore.)"
     }
    ],
    "choix": [
     {
-     "texte": "Faire le geste « 67 » avant lui",
+     "texte": "Lui faire le « 67 » avant lui",
      "actions": [
       {
        "commande": "tag {joueur} add angellow_respect"
@@ -34,14 +34,14 @@
   "angellow_respect": {
    "lignes": [
     {
-     "texte": "(Il reste silencieux pour la première fois. Puis, à voix basse :) Respect."
+     "texte": "(Pour une fois, il dit rien. Puis, tout bas :) ...Respect."
     }
    ]
   },
   "angellow_fait": {
    "lignes": [
     {
-     "texte": "(Il te salue d'un « 67 » discret, entre initiés.)"
+     "texte": "(Il te fait un petit « 67 » discret. Entre nous.)"
     }
    ]
   },

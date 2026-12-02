@@ -12,7 +12,7 @@
    ],
    "choix": [
     {
-     "texte": "Insérer les cassettes de Salto",
+     "texte": "Mettre les cassettes de Salto",
      "actions": [
       {
        "commande": "execute as {joueur} if items entity @s container.* atheria:cassette_salto run tag @s add salto_diffusee_joueur"
@@ -34,14 +34,14 @@
   "emetteur_ok": {
    "lignes": [
     {
-     "texte": "La vraie voix part sur toute l'île. Tu gardes les cassettes : elles servent encore de preuve."
+     "texte": "La vraie voix part sur toute l'île. Tu gardes les cassettes : c'est encore des preuves."
     }
    ]
   },
   "emetteur_fait": {
    "lignes": [
     {
-     "texte": "La boucle est coupée. Seule la voix de Salto tourne encore."
+     "texte": "La boucle est coupée. Il reste plus que la voix de Salto."
     }
    ]
   },

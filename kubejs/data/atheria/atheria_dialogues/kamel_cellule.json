@@ -5,15 +5,15 @@
  "debut": "debut",
  "noeuds": {
   "q_ch2_kamel_ok": {
-   "texte": "Reste derrière moi. Et si je tousse, tu ne poses pas de questions."
+   "texte": "Reste derrière moi. Et si je tousse, tu poses pas de questions."
   },
   "q_ch2_kamel_refus": {
-   "texte": "Prépare-toi vite. Sur la route, personne n'attend personne."
+   "texte": "Prépare-toi vite. Sur la route, personne attend personne."
   },
   "q_ch2_kamel": {
    "lignes": [
     {
-     "texte": "Tu m'as vendu et tu viens me chercher. Je ne sais pas si tu es un salaud ou si tu as un sens de l'orientation catastrophique. On verra sur la route."
+     "texte": "Tu m'as balancé, et maintenant tu viens me sortir de là ? Je sais pas si t'es un salaud ou juste complètement paumé. On verra sur la route."
     }
    ],
    "choix": [
@@ -31,17 +31,17 @@
      "aller": "q_ch2_kamel_ok"
     },
     {
-     "texte": "Pas encore, je dois me préparer.",
+     "texte": "Attends, faut que je me prépare.",
      "style": "refuser",
      "aller": "q_ch2_kamel_refus"
     }
    ]
   },
   "q_ch2_kamel_fait": {
-   "texte": "Tu as ce qu'il te faut. Avance."
+   "texte": "T'as ce qu'il te faut. Bouge."
   },
   "repos": {
-   "texte": "(Kamel fixe le mur de sa cellule. Ce n'est pas toi qu'il attend.)"
+   "texte": "(Kamel fixe le mur de sa cellule. C'est pas toi qu'il attend.)"
   },
   "debut": {
    "aiguillage": [

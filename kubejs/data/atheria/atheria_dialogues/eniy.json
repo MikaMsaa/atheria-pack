@@ -5,20 +5,20 @@
  "debut": "debut",
  "noeuds": {
   "q_ch1_eniy_ok": {
-   "texte": "Le premier jeton est offert. Le deuxième, c'est le prix du marché."
+   "texte": "Le premier jeton, c'est cadeau. Le deuxième, c'est le prix du marché."
   },
   "q_ch1_eniy_refus": {
-   "texte": "Personne n'achète jamais rien. Jusqu'au jour où il a faim."
+   "texte": "Tout le monde dit qu'il achète rien. Jusqu'au jour où il a faim."
   },
   "q_ch1_eniy": {
    "lignes": [
     {
-     "texte": "Avant la catastrophe, je faisais du dropshipping. Aujourd'hui je vends de l'information, du carburant, des médicaments et un chocolat tellement cher que même les zombies ne peuvent pas se le payer. Mon business model est devenu résistant au marché."
+     "texte": "Avant tout ça, je faisais du dropshipping. Maintenant je vends des infos, de l'essence, des médocs, et un chocolat tellement cher que même les zombies peuvent pas se le payer. Franchement, mon business s'est jamais aussi bien porté."
     }
    ],
    "choix": [
     {
-     "texte": "Donne-moi ton jeton.",
+     "texte": "Tiens, mon jeton.",
      "style": "accepter",
      "actions": [
       {
@@ -34,19 +34,19 @@
      "aller": "q_ch1_eniy_ok"
     },
     {
-     "texte": "Je n'achète rien aujourd'hui.",
+     "texte": "J'achète rien aujourd'hui.",
      "style": "refuser",
      "aller": "q_ch1_eniy_refus"
     }
    ]
   },
   "q_ch1_eniy_fait": {
-   "texte": "Tu as ce qu'il te faut. Avance."
+   "texte": "T'as ce qu'il te faut. Bouge."
   },
   "eniy_colis": {
    "lignes": [
     {
-     "texte": "Bienvenue dans l'expérience premium. Livraison, formation, chocolat. Tu prends quoi ?"
+     "texte": "Bienvenue chez Eniy. Livraison, formation, chocolat. Tu prends quoi ?"
     }
    ],
    "choix": [
@@ -84,7 +84,7 @@
    ]
   },
   "repos": {
-   "texte": "Le marché est fermé pour inventaire. Reviens quand tu seras solvable."
+   "texte": "C'est fermé pour inventaire. Reviens quand t'auras des sous."
   },
   "debut": {
    "aiguillage": [
@@ -120,7 +120,7 @@
   "eniy_boutique": {
    "lignes": [
     {
-     "texte": "Tout se négocie, sauf mes prix. Ils changent chaque lundi. Et je rachète tes spores, tes fragments, même ta chair avariée."
+     "texte": "Tout se négocie, sauf mes prix. Ils changent tous les lundis. Et je te rachète tes spores, tes fragments, même ta viande pourrie."
     }
    ],
    "choix": [
