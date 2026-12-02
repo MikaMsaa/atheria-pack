@@ -30,6 +30,12 @@ function atheriaProgInit(p) {
   d.putInt('atheria_prog_sec', sec)
 }
 
+// joueur installé avant cette mise à jour : garde tout le HUD, et n'est pas tenu à la région d'arrivée (atheria_zones_histoire.js)
+function atheriaProgAncien(p) {
+  atheriaProgInit(p)
+  return p.persistentData.getBoolean('atheria_prog_ancien')
+}
+
 function atheriaProgEtat(p) {
   atheriaProgInit(p)
   var d = p.persistentData
