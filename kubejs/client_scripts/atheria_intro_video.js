@@ -1,6 +1,6 @@
 // Atheria - côté joueur de l'enchaînement de l'intro (voir server_scripts/atheria_intro_video.js).
 // Prévient le serveur quand l'écran vidéo de Conditional Videos se ferme (vue en entier ou passée).
-// Si aucune vidéo n'apparaît dans les 8 s après l'arrivée (mod absent, déjà vue), on prévient aussi.
+// Si aucune vidéo n'apparaît dans les 30 s (le lecteur WATERMeDIA met ~10 s à s'ouvrir, test 02/12) après l'arrivée (mod absent, déjà vue), on prévient aussi.
 var atheriaVideo = { joueur: null, vue: false, envoye: false, pret: 0 }
 ClientEvents.tick(event => {
   var p = Client.player
@@ -11,7 +11,7 @@ ClientEvents.tick(event => {
   if (/conditionalvideos|watermedia/i.test(ecran)) { atheriaVideo.vue = true; return }
   if (/ReceivingLevelScreen|LevelLoadingScreen|ConnectScreen/.test(ecran)) return
   atheriaVideo.pret++
-  if (atheriaVideo.vue || atheriaVideo.pret > 160) {
+  if (atheriaVideo.vue || atheriaVideo.pret > 600) {
     p.sendData('atheria_video_finie', {})
     atheriaVideo.envoye = true
   }
