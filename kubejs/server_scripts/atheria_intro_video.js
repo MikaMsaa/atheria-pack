@@ -23,7 +23,7 @@ PlayerEvents.loggedIn(event => {
   if (!/DedicatedServer/.test('' + p.server)) return
   if (p.persistentData.getBoolean('atheria_intro_lancee')) return
   // Mika 2/12 : 1re fois non passable (firstJoin) ; si le joueur a été coupé pendant la vidéo,
-  // elle repart à la reconnexion, passable avec la mention « Échap » (condition scoreboard intro_reprise).
+  // elle repart à la reconnexion, passable avec la mention « Échap » (condition scoreboard atheria_intro_reprise : le nom du fichier = nom de l objectif).
   // Une fois finie (ou passée), plus jamais d'intro aux connexions suivantes.
   p.server.runCommandSilent('scoreboard objectives add atheria_intro_reprise dummy')
   var reprise = p.persistentData.getBoolean('atheria_intro_commencee')
