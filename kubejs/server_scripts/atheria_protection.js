@@ -98,7 +98,7 @@ function atheriaProtectionAvis(p, texte) {
 }
 
 function atheriaProtectionJournal(texte, joueur, pos) {
-  if (typeof atheriaJournal == 'function') atheriaJournal('protection', texte, joueur, pos)
+  if (typeof atheriaAdminJournal == 'function') atheriaAdminJournal('protection', texte, joueur, pos)
 }
 
 // vrai si ce bloc ne peut être ni cassé ni posé par cette entité (sert aussi au journal, pour ne pas noter un geste refusé)
