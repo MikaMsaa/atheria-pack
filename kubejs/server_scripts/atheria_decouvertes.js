@@ -92,6 +92,11 @@ ServerEvents.commandRegistry(event => {
     if (!p) return 0
     var vus = atheriaDecouvertesDe(p)
     var noms = DECOUVERTES.lieux.filter(l => vus.indexOf(l[0]) >= 0).map(l => l[1])
+    // sur un bout de papier du carnet, à gauche de l'écran (mod atheria_hud), comme /titres ; le chat en secours
+    if (typeof atheriaHudNoteDemandee === 'function') {
+      atheriaHudNoteDemandee(p, 'Lieux découverts', noms.length ? noms.join(', ') + '.' : 'Aucun pour l\'instant. Les lieux nommés se trouvent en explorant l\'île.', noms.length + ' sur ' + DECOUVERTES.lieux.length)
+      return 1
+    }
     p.tell(Text.gold('Lieux découverts : ' + noms.length + ' sur ' + DECOUVERTES.lieux.length))
     if (noms.length) p.tell(Text.gray(noms.join(', ')))
     return 1

@@ -241,11 +241,11 @@ function secoursRendre(p) {
     if (n > 0) manque.push([id, n])
   })
   if (manque.length == 0) {
-    atheriaHudAction(p, 'minecraft:bundle', 'Aucun objet de quête à retrouver : tu as tout ce que tes quêtes attendent.', 'vert')
+    atheriaHudActionDemandee(p, 'minecraft:bundle', 'Aucun objet de quête à retrouver : tu as tout ce que tes quêtes attendent.', 'vert')
     return 0
   }
   if (dernier && now - dernier < SECOURS.attenteMs) {
-    atheriaHudAction(p, 'minecraft:clock', 'Encore ' + Math.ceil((SECOURS.attenteMs - (now - dernier)) / 60000) + ' min avant de pouvoir redemander tes objets de quête.', 'ambre')
+    atheriaHudActionDemandee(p, 'minecraft:clock', 'Encore ' + Math.ceil((SECOURS.attenteMs - (now - dernier)) / 60000) + ' min avant de pouvoir redemander tes objets de quête.', 'ambre')
     return 0
   }
   d.putLong(SECOURS.delai, now)
@@ -253,7 +253,7 @@ function secoursRendre(p) {
     p.give(Item.of(m[0], m[1]))
     rendus.push(m[1] + ' x ' + secoursNom(m[0]))
   })
-  atheriaHudAction(p, 'minecraft:bundle', 'Objets de quête retrouvés : ' + rendus.join(', ') + '.', 'vert')
+  atheriaHudActionDemandee(p, 'minecraft:bundle', 'Objets de quête retrouvés : ' + rendus.join(', ') + '.', 'vert')
   console.info('[SECOURS] ' + p.username + ' : ' + rendus.join(', '))
   return rendus.length
 }

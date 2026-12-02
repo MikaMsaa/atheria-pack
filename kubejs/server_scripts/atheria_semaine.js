@@ -23,9 +23,10 @@ function atheriaSemaine() {
   return atheriaSemaineInfo()[0]
 }
 
-function atheriaSemaineAnnoncer(p) {
+// demande = le joueur l'a demandé (/semaine, bouton de l'inventaire) : le HUD le montre tout de suite
+function atheriaSemaineAnnoncer(p, demande) {
   var s = atheriaSemaineInfo()
-  atheriaHudRadio(p, 'semaine', s[2], s[1] + '.')
+  atheriaHud(p, { t: 'radio', src: 'semaine', texte: s[2], accent: s[1] + '.', i: !!demande })
 }
 
 PlayerEvents.loggedIn(event => atheriaSemaineAnnoncer(event.player))
@@ -43,7 +44,7 @@ ServerEvents.tick(event => {
 ServerEvents.commandRegistry(event => {
   event.register(event.commands.literal('semaine').executes(ctx => {
     var p = ctx.source.player
-    if (p) atheriaSemaineAnnoncer(p)
+    if (p) atheriaSemaineAnnoncer(p, true)
     return 1
   }))
 })

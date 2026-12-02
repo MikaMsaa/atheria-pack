@@ -45,7 +45,17 @@ function atheriaHudAction(joueur, icone, texte, couleur, progres) {
   atheriaHud(joueur, d)
 }
 
-// Nouvelle note du carnet (bout de papier à gauche de l'écran)
+// La même, demandée par le joueur (/objets_perdus, bouton de l'inventaire) : l'inventaire se ferme pour qu'elle se voie
+function atheriaHudActionDemandee(joueur, icone, texte, couleur) {
+  atheriaHud(joueur, { t: 'action', icone: icone || '', texte: texte, couleur: couleur || '', i: true })
+}
+
+// Nouvelle note du carnet (bout de papier à gauche de l'écran). Une note demandée par le joueur (/titres, /decouvertes,
+// boutons de l'inventaire) passe tout de suite, même pendant la découverte progressive : atheriaHudNoteDemandee.
+function atheriaHudNoteDemandee(joueur, titre, texte, compte) {
+  atheriaHud(joueur, { t: 'note', titre: titre, texte: texte, compte: compte || '', i: true })
+}
+
 function atheriaHudNote(joueur, titre, texte, compte) {
   atheriaHud(joueur, { t: 'note', titre: titre, texte: texte, compte: compte || '' })
 }
