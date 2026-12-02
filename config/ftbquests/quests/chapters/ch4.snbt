@@ -118,7 +118,11 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["5AFEC1D96C7E93F3"]
+			dependencies: [
+				"5AFEC1D96C7E93F3"
+				"241F0E35768EBFE6"
+			]
+			hide_until_deps_complete: true
 			icon: {
 				id: "atheria:carte_galeries"
 			}

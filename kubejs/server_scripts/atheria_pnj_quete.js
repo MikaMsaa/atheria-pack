@@ -6,7 +6,9 @@
 //    gardée par le serveur (prise la première fois qu'on le voit à sa place), sinon depuis son preset du pack ;
 //  - PNJ en double : seul le plus proche de sa place reste ;
 //  - Vinicius reste tuable : son retour un jour plus tard est géré par atheria_campagne.js, on ne le recrée pas avant ;
-//  - Kayssi change de place à l'acte IV (quai de la barge de Petite-Terre) : sa place suit l'acte, sans commande à taper.
+//  - Kayssi reste à Longoni pour toute la saison (les joueurs en retard y font encore le choix du chapitre 1) et une
+//    deuxième Kayssi apparaît à l'acte IV sur le quai de la barge de Petite-Terre, sans commande à taper. Les deux ont le
+//    même dialogue, qui s'adapte à l'avancée de chaque joueur.
 // Rien n'est chargé de force : un PNJ loin de tout joueur n'est pas contrôlé.
 // Opérateurs : /atheria_pnj etat (liste des PNJ vus, recréés, déplacés) | /atheria_pnj refaire <id> (recrée depuis le preset).
 
@@ -50,7 +52,7 @@ var PNJQ = {
     ['dialogue.jeffrey', 2532.5, 64, 5181.5, 180],   // Jeffrey : Ponton des Pêcheurs du Sud
     ['dialogue.coffre_fort_de_salto', 4166.5, 83, -678.5, 90],   // Coffre-fort de Salto : Bureau de Salto, campus Somaco
   ],
-  // autre place selon l'acte : tag -> [tag d'acte, x, y, z, regard]
+  // deuxième place, occupée en plus de la première à partir d'un acte : tag -> [tag d'acte, x, y, z, regard]
   actes: { 'dialogue.brigadiere_kayssi': ['acte_4', 3258.5, 66, -705.5, 90] },
   tuables: { 'dialogue.vinicius': 'atheria_vinicius' },
   caches: { 'dialogue.terminal_du_labo_7': 1, 'dialogue.coffre_fort_de_salto': 1, 'dialogue.emetteur_du_benara': 1 },
@@ -106,12 +108,6 @@ function pnjqPreset(tag) {
   return null
 }
 
-function pnjqPlace(tag, pl, acte4) {
-  var a = PNJQ.actes[tag]
-  if (a && acte4) return [a[1], a[2], a[3], a[4]]
-  return [pl[1], pl[2], pl[3], pl[4]]
-}
-
 function pnjqPoser(ent, h) {
   try { if (ent.isPassenger()) ent.stopRiding() } catch (e) {}
   // moveTo(x, y, z, regard, 0) est introuvable pour Rhino sur une entité lue dans le monde : méthode KubeJS, sinon simple déplacement
@@ -164,9 +160,8 @@ function pnjqTour(server) {
         if (dx * dx + dz * dz <= PNJQ.rayon * PNJQ.rayon) { pres = q; break }
       }
       if (!pres) return
-      // la place du moment : celle de l'acte si le joueur présent y est arrivé (les tags d'acte sont posés sur tous les joueurs)
-      var acte4 = alt ? pres.tags.contains(alt[0]) : false
-      var ici = alt ? ((rang == 1) == acte4) : true
+      // la deuxième place n'est occupée qu'à partir de son acte (les tags d'acte sont posés sur tous les joueurs)
+      var ici = rang == 0 || pres.tags.contains(alt[0])
       var cx = Math.floor(lieu[0]) >> 4, cz = Math.floor(lieu[2]) >> 4
       if (!level.hasChunk(cx, cz) || !level.areEntitiesLoaded(J.CP.asLong(cx, cz))) return
       var trouves = []
@@ -175,8 +170,8 @@ function pnjqTour(server) {
       })
       var cle = tag + '#' + rang
       if (!ici) {
-        // ancienne place de Kayssi : on garde sa copie, puis elle part (elle sera recréée à la nouvelle place)
-        trouves.forEach(e => { if (!d.contains(tag)) d.put(tag, pnjqCopier(e)); e.discard(); pnjqNote('PARTI ' + tag + ' (changement d\'acte)') })
+        // deuxième place avant son acte : personne ne doit y être
+        trouves.forEach(e => { e.discard(); pnjqNote('RETIRE ' + tag + ' de sa deuxième place (acte pas encore ouvert)') })
         return
       }
       if (trouves.length == 0) {
@@ -222,9 +217,7 @@ ServerEvents.commandRegistry(event => {
       var server = ctx.source.server, level = server.overworld(), id = String(Arg.STRING.getResult(ctx, 'id'))
       var pl = PNJQ.places.filter(x => x[0] == 'dialogue.' + id || x[0] == 'enfant.' + id || x[0] == id)[0]
       if (!pl) { ctx.source.sendSystemMessage(Text.of('PNJ inconnu : ' + id)); return 0 }
-      var acte4 = false
-      server.players.forEach(p => { if (PNJQ.actes[pl[0]] && p.tags.contains(PNJQ.actes[pl[0]][0])) acte4 = true })
-      var h = pnjqPlace(pl[0], pl, acte4)
+      var h = [pl[1], pl[2], pl[3], pl[4]]   // la deuxième place (acte) se refait toute seule depuis la copie
       if (!level.hasChunk(Math.floor(h[0]) >> 4, Math.floor(h[2]) >> 4)) { ctx.source.sendSystemMessage(Text.of('Place non chargée : approche-toi de ' + h[0] + ' ' + h[1] + ' ' + h[2])); return 0 }
       if (!pnjqPreset(pl[0])) { ctx.source.sendSystemMessage(Text.of('Pas de preset pour ' + pl[0])); return 0 }
       level.getEntities(null, new (pnjqJ().AABB)(h[0] - 40, level.getMinBuildHeight(), h[2] - 40, h[0] + 40, level.getMaxBuildHeight(), h[2] + 40)).forEach(e => {
