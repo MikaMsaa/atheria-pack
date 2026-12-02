@@ -43,16 +43,8 @@
      "aller": "pourquoi"
     },
     {
-     "texte": "Où sont les établis d'armes ?",
-     "aller": "armes"
-    },
-    {
-     "texte": "Et pour les véhicules ?",
-     "aller": "vehicules"
-    },
-    {
-     "texte": "Il y a quoi dans les autres box ?",
-     "aller": "autres"
+     "texte": "Où sont les établis ?",
+     "aller": "box"
     },
     {
      "texte": "Il me faut une fiche métier ?",
@@ -76,16 +68,8 @@
      "aller": "pourquoi"
     },
     {
-     "texte": "Où sont les établis d'armes ?",
-     "aller": "armes"
-    },
-    {
-     "texte": "Et pour les véhicules ?",
-     "aller": "vehicules"
-    },
-    {
-     "texte": "Il y a quoi dans les autres box ?",
-     "aller": "autres"
+     "texte": "Où sont les établis ?",
+     "aller": "box"
     },
     {
      "texte": "Il me faut une fiche métier ?",
@@ -109,16 +93,8 @@
      "aller": "pourquoi"
     },
     {
-     "texte": "Où sont les établis d'armes ?",
-     "aller": "armes"
-    },
-    {
-     "texte": "Et pour les véhicules ?",
-     "aller": "vehicules"
-    },
-    {
-     "texte": "Il y a quoi dans les autres box ?",
-     "aller": "autres"
+     "texte": "Où sont les établis ?",
+     "aller": "box"
     },
     {
      "texte": "Il me faut une fiche métier ?",
@@ -153,7 +129,7 @@
      "texte": "La poudre et le cuivre, c'est toi qui les trouves. Je ne fais pas crédit. Je ne fais même pas de vente."
     }
    ],
-   "suite": "menu"
+   "suite": "box"
   },
   "vehicules": {
    "lignes": [
@@ -164,7 +140,7 @@
      "texte": "Fais tes essais avant la nuit. Dehors, un moteur s'entend de loin, et pas seulement par les vivants."
     }
    ],
-   "suite": "menu"
+   "suite": "box"
   },
   "autres": {
    "lignes": [
@@ -175,7 +151,7 @@
      "texte": "Derrière moi, c'est la réserve. Elle est fermée, et elle le restera."
     }
    ],
-   "suite": "menu"
+   "suite": "box"
   },
   "fiche": {
    "lignes": [
@@ -187,6 +163,31 @@
     }
    ],
    "suite": "menu"
+  },
+  "box": {
+   "lignes": [
+    {
+     "texte": "Quel box ? Ils sont tous dans la même rangée, tu ne peux pas te perdre. Enfin, normalement."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Les armes",
+     "aller": "armes"
+    },
+    {
+     "texte": "Les véhicules",
+     "aller": "vehicules"
+    },
+    {
+     "texte": "La forge et le reste",
+     "aller": "autres"
+    },
+    {
+     "texte": "Autre chose",
+     "aller": "menu"
+    }
+   ]
   }
  }
 }

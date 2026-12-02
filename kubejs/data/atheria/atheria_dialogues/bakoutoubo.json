@@ -24,7 +24,6 @@
         { "texte": "Par où je commence ?", "aller": "commencer" },
         { "texte": "Où sont les autres survivants ?", "aller": "longoni" },
         { "texte": "Comment je gagne de quoi vivre ?", "aller": "eniy" },
-        { "texte": "Je peux m'en sortir seul ?", "aller": "equipes" },
         { "texte": "Merci, Bakoutoubo.", "fin": true }
       ]
     },
@@ -35,7 +34,7 @@
         "Ensuite, ouvre ton livre de quêtes. Chaque page t'apprend à rester en vie un jour de plus : l'eau, les soins, une porte qui ferme.",
         "Et le reste, tu l'apprendras en le vivant. La soif, les blessures, le bruit... tu verras, ça se présente tout seul."
       ],
-      "suite": "menu"
+      "suite": "equipes"
     },
 
     "longoni": {
