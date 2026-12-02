@@ -22,28 +22,24 @@ function atheriaZoneMarque(p, nom) {
 }
 
 var ZONES_HISTOIRE = [
-  // Mika 2/12 : « que les joueurs aient parlé au moins une fois à Rayek pour pouvoir accéder à Longoni, finir les quêtes
-  // d'introduction avant d'être lâché dans le monde ». Un nouveau joueur reste dans la région d'arrivée (hameau, RN1,
-  // quartiers autour de Longoni, phare, plages et bois alentour) tant que le Brigadier Rayek ne l'a pas fait passer au
-  // contrôle (tag q_ch1_checkpoint, possible seulement une fois le prologue fini : tag chapitre_1). Tout ce qu'il faut au
-  // prologue est dans la région (relevé de la copie de test le 2/12 : moutons, champignons, canne à sucre, minerais, bois,
-  // ~300 coffres). Les joueurs installés avant cette mise à jour (atheria_progressif.js) ne sont pas concernés.
+  // Mika 2/12 : « que les joueurs aient parlé au moins une fois à Rayek pour pouvoir accéder à Longoni », puis « que la
+  // map se débloque après le passage chez Rayek seulement, le prologue pourra se faire au fur et à mesure de l'aventure ».
+  // Un nouveau joueur reste dans la région d'arrivée (hameau, RN1, quartiers autour de Longoni, phare, plages et bois
+  // alentour) tant que le Brigadier Rayek ne l'a pas fait passer au contrôle (tag q_ch1_checkpoint, sans condition de
+  // prologue). Chacun passe le contrôle lui-même : il n'est pas partagé dans l'alliance (atheria_quetes_equipe.js).
+  // Les joueurs installés avant cette mise à jour (atheria_progressif.js) ne sont pas concernés.
   {
     cle: 'longoni', nom: 'Longoni', passe: false,
     boites: [[2315, ZH_BAS, -3141, 2623, ZH_HAUT, -2969], [2440, ZH_BAS, -2968, 2535, ZH_HAUT, -2961], [2536, ZH_BAS, -2968, 2623, ZH_HAUT, -2964]],
     ouverte: p => atheriaZoneArrivee(p),
-    refus: p => atheriaZoneMarque(p, 'chapitre_1')
-      ? 'Personne n\'entre sans passer le contrôle. Va voir le Brigadier Rayek, juste devant la porte de la RN1.'
-      : 'Personne n\'entre sans passer le contrôle, et Rayek ne reçoit que ceux qui ont tenu leurs premières nuits. Finis d\'abord les quêtes du prologue (le carnet de R.).'
+    refus: 'Personne n\'entre sans passer le contrôle. Va voir le Brigadier Rayek, juste devant la porte de la RN1.'
   },
   {
     // hors: les boîtes sont la région où le joueur peut aller ; tout le reste de l'île est fermé
     cle: 'monde', nom: 'le reste de l\'île', passe: false, hors: true,
     boites: [[2036, ZH_BAS, -3330, 3010, ZH_HAUT, -2260]],
     ouverte: p => atheriaZoneArrivee(p),
-    refus: p => atheriaZoneMarque(p, 'chapitre_1')
-      ? 'Encore une étape avant de partir : le contrôle du Brigadier Rayek, à la porte de Longoni sur la RN1. Ensuite, toute l\'île est à toi.'
-      : 'Trop tôt pour partir seul. Finis d\'abord les quêtes du prologue (le carnet de R.), puis passe le contrôle du Brigadier Rayek à Longoni.'
+    refus: 'Pas avant le contrôle du Brigadier Rayek, à la porte de Longoni sur la RN1. Ensuite, toute l\'île est à toi.'
   },
   {
     // toute la terre ferme de Petite-Terre, sans toucher Grande-Terre ; on peut nager jusqu'à la plage (exploit « Léon Marchand »)
