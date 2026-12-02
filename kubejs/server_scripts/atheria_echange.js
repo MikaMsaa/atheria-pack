@@ -44,8 +44,8 @@ function atheriaEchPresDuTableau(p) {
 }
 
 function atheriaEchInterdit(stack) {
-  if (ECHANGE_INTERDITS.indexOf(String(stack.id)) >= 0) return 'Les bons CAF, les clés et les badges ne se vendent pas ici.'
-  if (typeof atheriaReserveQuetes == 'function' && atheriaReserveQuetes(stack)) return 'Cette pièce vient d\'une mission : la PAF refuse qu\'elle change de main.'
+  if (ECHANGE_INTERDITS.indexOf(String(stack.id)) >= 0) return 'Les bons CAF, les clés et les badges, ça se vend pas ici.'
+  if (typeof atheriaReserveQuetes == 'function' && atheriaReserveQuetes(stack)) return 'Cette pièce vient d\'une mission : la PAF veut pas qu\'elle change de main.'
   return ''
 }
 
@@ -131,7 +131,7 @@ function atheriaEchAutorise(p) {
   var t = p.persistentData.getLong('atheria_echange_ecran')
   if (t && Date.now() - t <= ECHANGE.ecran && atheriaEchPresDuTableau(p)) return true
   atheriaHud(p, { t: 'ecran', genre: 'fermer' })
-  p.tell(Text.gray('Le tableau d\'échange est à Longoni. Va le consulter sur place.'))
+  p.tell(Text.gray('Le tableau d\'échange est à Longoni. Faut aller le voir sur place.'))
   return false
 }
 
@@ -166,7 +166,7 @@ function atheriaEchVendre(p, prix) {
 
 function atheriaEchAcheter(p, id) {
   var server = p.server, d = atheriaEchDonnees(server), t = atheriaEchOffre(d, id)
-  if (!t) return atheriaEchEnvoyer(p, 'marche', 'Quelqu\'un a été plus rapide : cette offre n\'est plus là.', false)
+  if (!t) return atheriaEchEnvoyer(p, 'marche', 'Quelqu\'un a été plus rapide : l\'offre est plus là.', false)
   var o = t[1], prix = o.getInt('prix'), vendeur = String(o.getString('v'))
   if (vendeur == atheriaUuid(p)) return atheriaEchEnvoyer(p, 'marche', 'C\'est ta propre offre.', false)
   var dispo = atheriaCompter(p, 'atheria:bon_caf')
@@ -239,7 +239,7 @@ ServerEvents.commandRegistry(event => {
     .executes(ctx => {
       var p = joueur(ctx)
       if (!p) return 0
-      if (!atheriaEchPresDuTableau(p)) { p.tell(Text.gray('Le tableau d\'échange est à Longoni. Va le consulter sur place.')); return 0 }
+      if (!atheriaEchPresDuTableau(p)) { p.tell(Text.gray('Le tableau d\'échange est à Longoni. Faut aller le voir sur place.')); return 0 }
       return atheriaEchOuvrir(p, 'marche')
     })
     .then(Commands.literal('vendre').then(Commands.argument('prix', Arg.INTEGER.create(event)).executes(ctx => {
