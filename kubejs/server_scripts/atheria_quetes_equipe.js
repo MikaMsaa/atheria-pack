@@ -8,7 +8,12 @@
 //  - un choix exclusif (PAF ou Passeurs, sort de Hajar, camp du final, confiance du Foundi) vaut pour toute l'alliance :
 //    le premier choix noté gagne, un choix contraire est retiré au joueur et il est prévenu ;
 //  - un joueur qui rejoint une alliance garde ses étapes et les apporte, sauf ses choix contraires à ceux de l'alliance ;
-//  - un joueur qui quitte une alliance garde ses tags : il continue seul là où l'alliance en était ;
+//    FTB Quests fusionne alors son livre dans celui de l'alliance : si les deux avaient fait un choix exclusif différent
+//    (PAF et Passeurs, péage, journal, Hajar, camp du final), le livre se retrouvait avec les deux voies finies. Le livre
+//    est remis d'accord : la voie de l'alliance reste, l'autre est rouverte puis fermée par le livre comme d'habitude ;
+//  - un joueur qui quitte une alliance (départ, exclusion, alliance dissoute) garde ses tags ET le livre de quêtes de
+//    l'alliance : FTB Quests ne lui rendait que ses récompenses réclamées, son livre repartait de zéro alors que les PNJ
+//    le traitaient comme avancé. Ici l'avancée du livre de l'alliance quittée est recopiée dans son livre personnel ;
 //  - certains tags en annulent d'autres pour toute l'alliance (Vinicius abattu : plus de contrats des Coupeurs).
 // Un joueur sans alliance n'est pas concerné. L'aura, les titres et les Puffs restent personnels.
 // Opérateurs : /atheria_equipe etat <joueur> | oublier <joueur> <tag> (retire un tag à toute l'alliance, pour rejouer une étape).
@@ -38,9 +43,20 @@ var EQUIPE = {
     camp_final_ordre: 'le camp de l\'Ordre', camp_final_mer: 'le camp de la Mer',
     confiance_fundi: 'la confiance du Foundi', fundi_hostile: 'la colère du Foundi'
   },
+  // choix exclusifs du livre : [quête mère, [[quête fille, tag qui dit que l'alliance a pris cette voie], ...]]
+  livre: [
+    ['39FBED3BC64098C7', [['75904C602107C24C', 'choix_ch1_paf'], ['241F0E35768EBFE6', 'choix_ch1_passeurs']]],
+    ['5A1F31911D79EF4B', [['67F798064B271A21', 'peage_paye'], ['1FA2D01AB6A2EDA6', 'vinicius_abattu'], ['66F4C56ED102C5EF', '']]],
+    ['74E97CF7DD469DB3', [['7EF891538C7A0155', 'confiance_goblini'], ['3347E7767A4459B5', 'traitre_goblini']]],
+    ['3F2732E6F1341840', [['73819ABC084FE688', 'choix_hajar_goblini'], ['43DD52F72F246C26', 'choix_hajar_enfants'],
+      ['706A4445534DC455', 'choix_hajar_paf'], ['681401614C468910', 'choix_hajar_fuite']]],
+    ['4B7CD6BD8DBD12A9', [['245F66FF2440AA69', 'camp_final_remede'], ['3F28E6DC0392B4E8', 'camp_final_graine'],
+      ['31347BC822048BBB', 'camp_final_ordre'], ['547954D5039113D5', 'camp_final_mer']]]
+  ],
   groupeDe: {},
   cache: null,
-  api: null
+  api: null,
+  ftbq: null
 }
 EQUIPE.groupes.forEach(g => g[2].forEach(t => { EQUIPE.groupeDe[t] = g[0] }))
 
@@ -84,6 +100,58 @@ function atheriaEquipeTagsDe(p) {
 
 function atheriaEquipeDire(p, texte) {
   try { atheriaHudRadio(p, 'radio', texte, 'Alliance :') } catch (e) { p.tell(Text.of('Alliance : ' + texte).gold()) }
+}
+
+// Départ d'une alliance : le livre de quêtes de l'alliance quittée est recopié dans le livre du joueur (son livre
+// personnel, ou celui de sa nouvelle alliance s'il en a changé d'un coup). Les récompenses déjà réclamées le restent.
+function atheriaEquipeLivre(p, ancienId) {
+  try {
+    var F = atheriaEquipeFtbq(), fichier = F.SQF.INSTANCE
+    if (!fichier) return false
+    var vieux = fichier.getNullableTeamData(F.UUID.fromString(ancienId)), mien = F.TD.get(p)
+    if (!vieux || !mien || String(mien.getTeamId()) == ancienId) return false
+    mien.mergeData(vieux)
+    mien.clearCachedProgress()
+    mien.markDirty()
+    F.Net.sendToPlayer(p, new F.Sync(mien))
+    console.info('[EQUIPE] ' + p.username + ' a quitté l\'alliance ' + ancienId.substring(0, 8) + ' : livre de quêtes recopié')
+    return true
+  } catch (e) { console.error('[EQUIPE] livre : ' + e); return false }
+}
+
+function atheriaEquipeFtbq() {
+  if (!EQUIPE.ftbq) EQUIPE.ftbq = {
+    SQF: Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile'),
+    TD: Java.loadClass('dev.ftb.mods.ftbquests.quest.TeamData'),
+    Sync: Java.loadClass('dev.ftb.mods.ftbquests.net.SyncTeamDataMessage'),
+    Net: Java.loadClass('dev.architectury.networking.NetworkManager'),
+    UUID: Java.loadClass('java.util.UUID'),
+    QOB: Java.loadClass('dev.ftb.mods.ftbquests.quest.QuestObjectBase')
+  }
+  return EQUIPE.ftbq
+}
+
+// Arrivée dans une alliance : si le livre fusionné a deux voies finies pour un même choix exclusif, seule la voie de
+// l'alliance (celle dont le tag est dans sa fiche, sinon la première) reste finie. « p » = un membre en ligne.
+function atheriaEquipeAccorder(server, p, fiche) {
+  try {
+    var F = atheriaEquipeFtbq(), fichier = F.SQF.INSTANCE
+    if (!fichier) return
+    var td = F.TD.get(p), voulues = {}, quetes = {}
+    EQUIPE.livre.forEach(g => g[1].forEach(c => { voulues[c[0]] = true }))
+    // les identifiants FTB sont des entiers 64 bits : on ne les manipule que sous leur forme de code hexadécimal
+    fichier.forAllQuests(q => { var code = String(F.QOB.getCodeString(q)); if (voulues[code]) quetes[code] = q })
+    EQUIPE.livre.forEach(g => {
+      var finies = g[1].filter(c => quetes[c[0]] && td.isCompleted(quetes[c[0]]))
+      if (finies.length < 2) return
+      var garde = finies.filter(c => c[1] && fiche.t.indexOf(c[1]) >= 0)[0] || finies[0]
+      finies.forEach(c => {
+        if (c === garde) return
+        server.runCommandSilent('ftbquests change_progress ' + p.username + ' reset ' + c[0])
+        console.info('[EQUIPE] livre remis d\'accord (' + p.username + ') : ' + c[0] + ' rouverte, ' + garde[0] + ' gardée')
+      })
+    })
+  } catch (e) { console.error('[EQUIPE] accord du livre : ' + e) }
 }
 
 // met une alliance en commun ; « joueurs » = ses membres en ligne, le chef en premier. Renvoie true si la fiche a changé.
@@ -135,9 +203,16 @@ function atheriaEquipeUnir(fiche, joueurs) {
 }
 
 function atheriaEquipeTour(server) {
-  var par = {}, ordre = []
+  var par = {}, ordre = [], arrivees = {}
   server.players.forEach(p => {
     var a = atheriaEquipeDe(p)
+    // suivi des départs : l'alliance du joueur au dernier contrôle est notée sur lui
+    var avant = String(p.persistentData.getString('atheria_alliance') || ''), ici = a ? a.id : ''
+    if (avant != ici) {
+      if (avant && atheriaEquipeLivre(p, avant)) atheriaEquipeDire(p, 'tu as quitté ton alliance : tu gardes son livre de quêtes et ses étapes d\'histoire.')
+      p.persistentData.putString('atheria_alliance', ici)
+      if (ici) arrivees[ici] = p
+    }
     if (!a) return
     if (!par[a.id]) { par[a.id] = []; ordre.push(a.id) }
     if (a.chef == String(p.uuid)) par[a.id].unshift(p); else par[a.id].push(p)
@@ -147,6 +222,7 @@ function atheriaEquipeTour(server) {
   ordre.forEach(id => {
     if (!d[id]) { d[id] = { t: [], x: {}, m: [] } }
     if (atheriaEquipeUnir(d[id], par[id])) change = true
+    if (arrivees[id]) atheriaEquipeAccorder(server, arrivees[id], d[id])
   })
   if (change) atheriaEquipeEcrire(server)
 }
