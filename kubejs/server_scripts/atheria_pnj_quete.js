@@ -19,6 +19,7 @@ var PNJQ = {
   ecart: 2.0,
   // [tag, x, y, z, regard]
   places: [
+    ['dialogue.chef_atelier', 2367.5, 68, -3087.5, 0],   // Mzé Chébani : ateliers publics de Longoni (PR #23 du fil carte ; sans son preset, le gardien note seulement qu'il ne peut pas le recréer)
     ['dialogue.cache_finale', -275.5, 201, 1498.5, -90],   // Cache finale : Cabane de la station de ski fantôme
     ['dialogue.iwania', -949.5, 68, -989.5, 180],   // Iwania : Coconi, cour des sacs
     ['dialogue.angellow', -807.5, 65, -931.5, 0],   // Angellow : Petit camp à l'est de Coconi
