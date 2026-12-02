@@ -57,7 +57,7 @@ function atheriaDecouvrir(p, l) {
   var n = vus.length, total = DECOUVERTES.lieux.length, nom = p.username
   console.info('[Atheria découvertes] ' + nom + ' : ' + l[0] + ' (' + n + '/' + total + ')')
   p.server.scheduleInTicks(120, () => {
-    var q = p.server.getPlayer(nom)
+    var q = p.server.getPlayerList().getPlayerByName(nom)   // pas server.getPlayer(nom) : il cherche d'abord un UUID et écrit une erreur de 25 lignes au journal à chaque fois
     if (!q) return
     atheriaHudAction(q, 'minecraft:filled_map', 'Lieu découvert : ' + l[1] + ' (' + n + '/' + total + ')', 'vert', n / total)
     var bons = DECOUVERTES.paliers[n]

@@ -182,19 +182,21 @@ function atheriaHonneur(p, cat, n, cle, lieu) {
   atheriaHonneurEcrire(p.server, e)
 }
 
-// les monstres sortis d'une cage, d'un œuf, d'un distributeur ou d'une commande ne comptent pas
-NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent', event => {
-  var t = String(event.getSpawnType())
-  if (t == 'SPAWNER' || t == 'TRIAL_SPAWNER' || t == 'SPAWN_EGG' || t == 'DISPENSER' || t == 'COMMAND' || t == 'BUCKET')
-    event.getEntity().addTag('atheria_sans_honneur')
-})
+// les monstres sortis d'une cage, d'un œuf, d'un distributeur ou d'une commande ne comptent pas. La provenance est
+// lue à la mort (NeoForge la garde sur le monstre) : plus d'écoute à chaque apparition, qui passait aussi par les
+// fils de génération des tronçons et pouvait figer le serveur.
+var HONNEUR_SANS = { SPAWNER: 1, TRIAL_SPAWNER: 1, SPAWN_EGG: 1, DISPENSER: 1, COMMAND: 1, BUCKET: 1 }
+function atheriaHonneurSans(e) {
+  if (e.tags.contains('atheria_sans_honneur')) return true
+  try { return HONNEUR_SANS[String(e.getSpawnType())] == 1 } catch (x) { return false }
+}
 
 var HONNEUR_INFECTES = /^spore:|^minecraft:(zombie|husk|drowned|zombie_villager)$/
 EntityEvents.death(event => {
   var src = event.source, p = src ? src.player : null
   if (!p || !p.isPlayer()) return
   var e = event.entity
-  if (e.isPlayer() || e.tags.contains('atheria_sans_honneur')) return
+  if (e.isPlayer() || atheriaHonneurSans(e)) return
   if (e.tags.contains('atheria_coupeur')) { atheriaHonneur(p, 'coupeurs', 1, null, [e.x, e.z]); return }
   if (HONNEUR_INFECTES.test('' + e.getEncodeId())) atheriaHonneur(p, 'infectes', 1, null, [e.x, e.z])
 })
