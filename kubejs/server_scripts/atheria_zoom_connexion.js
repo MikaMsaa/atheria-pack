@@ -19,7 +19,8 @@ var ZOOM = {
   AABB: Java.loadClass('net.minecraft.world.phys.AABB'),
   Monstre: Java.loadClass('net.minecraft.world.entity.monster.Monster'),
   TETE: 1.55, DUREE: 3, PAUSE_MS: 180000, ATTENTE_MAX_MS: 200000,
-  attente: {} // nom -> heure de connexion
+  attente: {}, // nom -> heure de connexion
+  libere: {}
 }
 
 function zoomDispo(p) {
@@ -88,9 +89,12 @@ ServerEvents.tick(event => {
     var p = event.server.playerList.getPlayerByName(n)
     if (!p || Date.now() - ZOOM.attente[n] > ZOOM.ATTENTE_MAX_MS) { delete ZOOM.attente[n]; return }
     if (typeof ARRIVEE == 'object' && ARRIVEE.attente[n]) return // terrain pas encore chargé chez lui
-    delete ZOOM.attente[n]
     try {
       var r = zoomDispo(p)
+      // juste après la connexion le client n'a pas encore renvoyé « au sol » (test 02/12) : on réessaie 3 s
+      if (r == 'en mouvement' && !ZOOM.libere[n]) ZOOM.libere[n] = Date.now()
+      if (r == 'en mouvement' && Date.now() - ZOOM.libere[n] < 3000) return
+      delete ZOOM.attente[n]; delete ZOOM.libere[n]
       if (r) { console.info('[Atheria zoom] ' + n + ' : pas de zoom (' + r + ')'); return }
       atheriaZoomConnexion(p)
     } catch (e) { console.error('[Atheria zoom] ' + n + ' : ' + e) }
