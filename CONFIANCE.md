@@ -1,0 +1,99 @@
+# Atheria Zombie Edition : ce que le pack fait sur ton PC
+
+Atheria est un pack Minecraft privé (1.21.1, NeoForge) fait par Mika pour un serveur entre amis.
+Cette page explique, sans jargon, tout ce que le pack installe, lit, écrit et envoie.
+Tous les fichiers du pack sont publics, ici même, sur GitHub.
+
+## Pourquoi Modrinth affiche un avertissement
+
+Depuis 2026, l'application Modrinth avertit dès qu'un pack contient un fichier qui n'est pas hébergé sur Modrinth.
+C'est une protection générale contre les arnaques, pas un verdict sur Atheria.
+
+Le fichier d'installation d'Atheria (`.mrpack`) contient **un seul** fichier de ce genre : `mods/atheria-maj.jar`,
+l'installateur du pack. Il ne peut pas être sur Modrinth car il sert à télécharger les fichiers d'Atheria
+(mods maison, cartes, quêtes) qui n'y sont pas. Ce qu'il fait est décrit juste en dessous, et son empreinte
+SHA-256 est listée dans [`index.toml`](index.toml) : tu peux la comparer avec celle du fichier que Modrinth te montre.
+
+## L'installateur (atheria-maj.jar)
+
+À chaque lancement du jeu, avant le chargement des mods :
+
+1. il lit le fichier public [`pack.toml`](pack.toml) sur GitHub ;
+2. s'il a changé, il ouvre la fenêtre « Atheria » (bordereau de ravitaillement) ;
+3. cette fenêtre lance **packwiz-installer 0.5.14**, un outil libre ([code source](https://github.com/packwiz/packwiz-installer)).
+   Sa version est figée : l'outil est livré dans `atheria-maj.jar` et son empreinte est vérifiée avant chaque
+   lancement. Rien d'exécutable n'est téléchargé en dehors des fichiers du pack ;
+4. packwiz télécharge seulement ce qui a changé et vérifie l'empreinte de chaque fichier
+   (liste complète dans [`index.toml`](index.toml)). Un fichier dont l'empreinte ne correspond pas est refusé.
+
+Sans internet, le jeu démarre avec les fichiers déjà installés.
+Pour couper la mise à jour : crée un fichier vide `atheria-maj.desactive` dans le dossier de l'instance.
+
+## D'où viennent les fichiers
+
+| Source | Quoi |
+|---|---|
+| Modrinth (`cdn.modrinth.com`) | la grande majorité des mods |
+| CurseForge (liens officiels) | 9 mods qui n'existent que là (FTB Library, FTB Quests, FTB Teams, AllTheLeaks, Underground Bunkers, Infnexus, Walkie-Talkie Plus, Cinematic Zoom, Studious Keybinds) |
+| GitHub (ce dépôt) | les réglages, scripts de quêtes, images, et les mods maison ci-dessous |
+
+## Les mods maison
+
+| Fichier | Ce qu'il fait |
+|---|---|
+| `atheria-maj.jar` | l'installateur décrit plus haut |
+| `atheria_reglages` | règle les graphismes selon ton PC (voir plus bas) |
+| `atheria_hud` | l'interface d'Atheria : quêtes, carte, radio, écran de mort, outil `/bug` |
+| `atheria-recit` | cinématiques et dialogues des personnages |
+| `atheria-bestiaire` | les familles d'infectés |
+| `atheria-monde` | ajustements de la carte (structures, santé) |
+| `atheria-vehicules` | véhicules de l'île |
+| `atheria-emf-fix` | corrige des animations (client seulement) |
+
+Aucun de ces mods n'envoie quoi que ce soit sur internet. Seul l'installateur se connecte, et seulement à GitHub
+(puis aux adresses des mods listées dans le pack).
+
+## Ce qui reste sur ton PC
+
+- **Réglage automatique des graphismes** (`atheria_reglages`) : mesure les images par seconde et lit la quantité de
+  mémoire, le nombre de cœurs du processeur et le nom de la carte graphique. Il écrit seulement dans les fichiers de
+  réglages du jeu (dossier de l'instance). Rien n'est envoyé. Désactivable : `optimisation_auto=non`.
+- **Relance avec plus de mémoire** : uniquement si tu acceptes (fenêtre Oui / Non, ou bouton « Optimiser »).
+  Pour relancer le jeu à l'identique, le mod relit la commande de lancement du jeu ; elle contient ton jeton de
+  connexion Minecraft, comme pour tous les lanceurs. Elle est passée au petit programme de relance par un fichier
+  du dossier de l'instance, **effacé dès qu'il est lu**, et n'est jamais envoyée. La case « carte graphique
+  dédiée » (réglage Windows de ton compte, sans droits administrateur) est décochée par défaut.
+- **Chat vocal** (Simple Voice Chat) : micro ouvert à la première arrivée si tu le choisis (`micro_ouvert`).
+  Seuls les joueurs proches de toi, sur le serveur Atheria, t'entendent. Rien n'est enregistré.
+
+## Ce qui part vers le serveur Atheria
+
+Comme dans tout jeu en ligne, le serveur voit ce que tu fais en jeu. En plus :
+
+- pour l'outil `/bug`, le serveur garde en mémoire **les 90 dernières secondes de jeu** de chaque joueur
+  (position, vie, combats, messages et commandes, blocs posés). Cette mémoire s'efface en continu et n'est écrite
+  que quand quelqu'un fait `/bug`, pour aider Mika à corriger le problème ;
+- **captures pour /bug** (bêta-testeurs, désactivé par défaut) : si tu l'acceptes, le jeu garde les 5 dernières
+  images **du jeu seulement** (jamais ton bureau ni une autre fenêtre). Elles partent au serveur Atheria uniquement
+  quand tu fais `/bug`. Un voyant « REC » est allumé quand c'est actif.
+
+## Ce que le pack ne fait jamais
+
+- aucune publicité, aucune statistique, aucun traceur ;
+- aucun compte à créer, aucun mot de passe demandé ;
+- aucun fichier lu en dehors du dossier du jeu ;
+- aucune donnée envoyée ailleurs qu'au serveur Atheria.
+
+## Changer tes choix
+
+L'écran d'accueil enregistre tes choix dans `config/atheria-confiance.properties` (dossier de l'instance).
+Tu peux le modifier à tout moment avec le Bloc-notes ; le jeu le relit tout seul.
+
+| Clé | Valeurs | Par défaut |
+|---|---|---|
+| `optimisation_auto` | `oui` / `non` | `oui` |
+| `micro_ouvert` | `oui` / `non` | `oui` |
+| `relance_memoire` | `demander` / `auto` | `demander` |
+| `captures_bug` | `oui` / `non` | `non` |
+
+Une question, un doute ? Demande à Mika sur le serveur ou sur Discord.
