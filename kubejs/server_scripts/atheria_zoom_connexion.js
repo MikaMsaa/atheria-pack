@@ -35,7 +35,7 @@ function zoomScenario(p) {
   var level = p.level, P = [p.x, p.y, p.z]
   var T = [P[0], P[1] + ZOOM.TETE, P[2]]
   var rel = v => [lcR(v[0] - P[0]), lcR(v[1] - P[1]), lcR(v[2] - P[2])]
-  var lacet = p.getYRot() * Math.PI / 180
+  var lacet = lcRegard(p)[0] * Math.PI / 180
   var essais = [35, -35, 60, -60, 0, 90, -90, 135, -135, 180]
   for (var i = 0; i < essais.length; i++) {
     var a = lacet + essais[i] * Math.PI / 180

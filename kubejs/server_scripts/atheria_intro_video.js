@@ -28,7 +28,15 @@ PlayerEvents.loggedIn(event => {
   p.server.runCommandSilent('scoreboard objectives add atheria_intro_reprise dummy')
   var reprise = p.persistentData.getBoolean('atheria_intro_commencee')
   p.persistentData.putBoolean('atheria_intro_commencee', true)
-  p.server.runCommandSilent('scoreboard players set ' + p.username + ' atheria_intro_reprise ' + (reprise ? 1 : 0))
+  // Conditional Videos ne réagit qu'à un CHANGEMENT de score après la connexion (état relevé à l'arrivée sans
+  // déclencher, test 02/12) : 0 à la connexion, puis 1 deux secondes plus tard pour une reprise.
+  p.server.runCommandSilent('scoreboard players set ' + p.username + ' atheria_intro_reprise 0')
+  if (reprise) {
+    var nom = p.username
+    p.server.scheduleInTicks(40, () => {
+      if (p.server.playerList.getPlayerByName(nom)) p.server.runCommandSilent('scoreboard players set ' + nom + ' atheria_intro_reprise 1')
+    })
+  }
   INTRO_VIDEO.attente[p.username] = Date.now()
   // invulnérable pendant la vidéo, même hors du hameau (atheria_cinematiques_protection.js)
   if (typeof atheriaCineProteger == 'function') atheriaCineProteger(p, INTRO_VIDEO.maxMs / 1000)
