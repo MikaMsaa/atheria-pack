@@ -565,6 +565,7 @@
 		{
 			dependencies: ["7C08E676813C9413"]
 			id: "74E97CF7DD469DB3"
+			max_completable_dependents: 1
 			rewards: [
 				{
 					count: 22
@@ -718,7 +719,9 @@
 			dependencies: [
 				"674E0A996E1DEC11"
 				"74E97CF7DD469DB3"
+				"75904C602107C24C"
 			]
+			hide_until_deps_complete: true
 			icon: {
 				id: "atheria:journal_operateur"
 			}
