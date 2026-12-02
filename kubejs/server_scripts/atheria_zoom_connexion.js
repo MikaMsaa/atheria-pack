@@ -51,7 +51,7 @@ function zoomScenario(p) {
     if (!lcTrajet(level, E, V)) continue
     return {
       _aide: 'Zoom de connexion calculé par kubejs/server_scripts/atheria_zoom_connexion.js pour ' + p.username,
-      passable: 'toujours', origine: 'joueur', attente: 0, bandes: true, debut_noir: true, eviter_sol: false,
+      passable: 'toujours', origine: 'joueur', attente: 0, bandes: true, debut_noir: true, eviter_sol: false, montrer_joueur: true,
       plans: [{ duree: ZOOM.DUREE, doux: true, regard: [0, ZOOM.TETE, 0], points: [{ pos: rel(S) }, { pos: rel(M) }, { pos: rel(E) }] }],
       evenements: [{ t: 0, fondu: 'ouverture', duree: 0.8 }, { t: lcR(ZOOM.DUREE - 0.45), fondu: 'fermeture', duree: 0.45 }]
     }
