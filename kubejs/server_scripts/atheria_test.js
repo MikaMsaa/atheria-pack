@@ -4,6 +4,7 @@
 //   /test tempete [fin]        tempête de cendres de 10 min (air toxique dehors, infectés plus nombreux)
 //   /test horde                la horde de ce soir arrive maintenant sur toi (The Hordes, 5 min)
 //   /test lune sang|super|bleue|recolte|superlune|fin  cette lune tout de suite (passe au lever de la lune, 13250)
+//   /test zoom  rejoue le zoom de connexion sur toi
 //   /test lune cine [sang|super|bleue|recolte|superlune]  joue la cinématique de lune maintenant, sans changer la lune
 //   /test cargaison [fin]      la caisse des contrebandiers posée à moins de 20 blocs, annonce radio comprise
 //   /test coupeurs [attaque]   les Coupeurs t'arrêtent (péage) ; « attaque » : ils sortent directement
@@ -82,6 +83,10 @@ ServerEvents.commandRegistry(event => {
     .then(['sang', 'super', 'bleue', 'recolte', 'superlune'].reduce((n, g) => n.then(C.literal(g)
         .executes(ctx => joueur(ctx, (p) => { if (!atheriaLuneCineEssai(p, g)) testDire(p, 'Cinématique impossible ici.', 'rouge') }))),
       C.literal('cine').executes(ctx => joueur(ctx, (p) => { if (!atheriaLuneCineEssai(p, 'sang')) testDire(p, 'Cinématique impossible ici.', 'rouge') })))))
+
+  racine.then(C.literal('zoom').executes(ctx => joueur(ctx, (p) => {
+    if (!atheriaZoomConnexion(p)) testDire(p, 'Pas de place pour la caméra ici.', 'rouge')
+  })))
 
   racine.then(C.literal('cargaison')
     .executes(ctx => joueur(ctx, (p, s) => { atheriaLargageRetire(s); atheriaLargagePose(s, ['ton point d\'essai', Math.floor(p.x), Math.floor(p.z)]); testDire(p, 'Caisse posée près de toi dans 3 s, cherche la fumée.') }))
