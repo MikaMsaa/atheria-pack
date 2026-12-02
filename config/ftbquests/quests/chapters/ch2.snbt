@@ -48,7 +48,11 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["5DEC794FEF4D5D59"]
+			dependencies: [
+				"5DEC794FEF4D5D59"
+				"75904C602107C24C"
+			]
+			hide_until_deps_complete: true
 			icon: {
 				id: "atheria:cle_cellule"
 			}
@@ -102,7 +106,11 @@
 			y: -0.9d
 		}
 		{
-			dependencies: ["5DEC794FEF4D5D59"]
+			dependencies: [
+				"5DEC794FEF4D5D59"
+				"241F0E35768EBFE6"
+			]
+			hide_until_deps_complete: true
 			icon: {
 				id: "minecraft:stone_brick_stairs"
 			}
