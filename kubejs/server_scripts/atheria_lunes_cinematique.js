@@ -396,7 +396,7 @@ function lcRenforts(server, level, r) {
 function lcLancer(p, idLune) {
   var r = lcScenario(p, idLune)
   var json = JSON.stringify(r.scenario)
-  var nom = 'lune_' + ('' + p.getUUID()).substring(0, 8)
+  var nom = 'lune_' + ('' + p.username).toLowerCase()
   var def = LCINE.JsonParser.parseString(json).getAsJsonObject()
   LCINE.Donnees.CINEMATIQUES.put(nom, new LCINE.Cine(json, r.duree, 'toujours', def))
   if (!LCINE.Protection.lancerCinematique(p, nom)) return false

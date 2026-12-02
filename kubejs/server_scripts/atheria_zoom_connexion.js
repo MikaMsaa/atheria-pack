@@ -61,7 +61,7 @@ function zoomScenario(p) {
 function atheriaZoomConnexion(p) {
   var s = zoomScenario(p)
   if (!s) { console.info('[Atheria zoom] ' + p.username + ' : pas de place pour la caméra, pas de zoom'); return false }
-  var json = JSON.stringify(s), nom = 'zoom_' + ('' + p.getUUID()).substring(0, 8)
+  var json = JSON.stringify(s), nom = 'zoom_' + ('' + p.username).toLowerCase()
   ZOOM.Donnees.CINEMATIQUES.put(nom, new ZOOM.Cine(json, ZOOM.DUREE, 'toujours', ZOOM.JsonParser.parseString(json).getAsJsonObject()))
   if (!ZOOM.Protection.lancerCinematique(p, nom)) return false
   if (typeof atheriaCineProteger == 'function') atheriaCineProteger(p, 1)
