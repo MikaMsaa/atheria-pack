@@ -674,7 +674,7 @@ hash = "4a98161835ae188156dbc1f1015287c0c17aa91db082a083ba6a505de99923f1"
 
 [[files]]
 file = "config/ftbquests-client.snbt"
-hash = "1032e8651b80ddc5ddc712a56ae0d5a3408e9c28d5dcac2578705cce9ea4bcd0"
+hash = "1b2e654001095a4f6499ed97a84b466817e14c23cbe684e068e08e9bbc2caadf"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
@@ -690,19 +690,19 @@ hash = "c96f78751698a4ab3fbdd63bc54b503e6311d2920de0cdb2ed6f40699904b128"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch2.snbt"
-hash = "43feaf68e5dd1bd01aa59ae4fcf876bd85ffa881423a100f6e2be0c3a100f489"
+hash = "990eeadc118f34607fb4ffa008b84f556f51e9c47eea2126f1057abca0c81e30"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch3.snbt"
-hash = "e4845f6de5dbe21d8647339774d1e6f14f4a58d1d00ed63ccc9637d9e87c704d"
+hash = "31c29c157f7d2824bde16c063d656d8b07773459a1840abb53336cd067ad2615"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch4.snbt"
-hash = "cd608ef52c0f1361d7578d9514f35968f4a2b77a2f9a6e4f558f9a3aff614974"
+hash = "7ff6174aaed15e2c43cf3249e66484ad5aa55d41316b2947b2319c071d6c4e07"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch5.snbt"
-hash = "650669cf4544906883dc9cf476e7e2b0006b5e9999c06322943e11305024007a"
+hash = "8cdc4e01d78544fa047781f3c9bf790ed7903c7ad1d1a176ff36964af622494e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/contrats.snbt"
@@ -4191,7 +4191,7 @@ hash = "d41a2c32d90df03a8efdd8ad9acdb6a0e24511834b0e742c00f03e4a086a6525"
 
 [[files]]
 file = "kubejs/data/atheria/atheria_dialogues/brigadiere_kayssi.json"
-hash = "83fefdbe2fab4d814f29105cb7a6acee4ae05a24d753c543bf2323930f3e1851"
+hash = "7acff189f76cceeb27446769d4ab6ec93d5925a0c92ef978558ebe656a027537"
 
 [[files]]
 file = "kubejs/data/atheria/atheria_dialogues/chef_moula.json"
@@ -4375,7 +4375,7 @@ hash = "e4d6c51f7e2f1264754cb999a48886fabe0fffdd7fad0ab6a00e55a8a54e2a7d"
 
 [[files]]
 file = "kubejs/data/atheria/easy_npc/preset/humanoid/brigadiere_kayssi.npc.snbt"
-hash = "0d24f58e83c9f7f3031b6b3fc0a05466eff187cb6827846c81d8e7f456e37ff0"
+hash = "a86f3853383792c3dd7119c930a0db90467cad5ae940bbb991a34b713e261df2"
 
 [[files]]
 file = "kubejs/data/atheria/easy_npc/preset/humanoid/chef_moula.npc.snbt"
@@ -4459,7 +4459,7 @@ hash = "8aa6571c4f1e6c792d387ab2e03767f6e4c56ba0dc5c20af3adbb91fe1d703e3"
 
 [[files]]
 file = "kubejs/data/atheria/function/boucle.mcfunction"
-hash = "9d25164fc1b86f80c250d8118e4ca1a4a952a9d1659e309bda691ab589396da4"
+hash = "ed7591be6e13b38361de6e8d940dafca39a55c5df51fc7b96d02b5b71c05fdf8"
 
 [[files]]
 file = "kubejs/data/atheria/function/load.mcfunction"
@@ -15622,6 +15622,10 @@ file = "kubejs/server_scripts/atheria_pnj_noms.js"
 hash = "2dafd3a991534c711f4988b49195f06a8f8a86ac397899b9b76034c70c2b4751"
 
 [[files]]
+file = "kubejs/server_scripts/atheria_pnj_quete.js"
+hash = "86be0c46973298f704fe25b5980963de0a75a7c4c7a988024eafaf43795115d6"
+
+[[files]]
 file = "kubejs/server_scripts/atheria_pompes.js"
 hash = "9270ca4a893bfadc6e0617de9eecc0cfa6d6e0a4bfd6d3737883913bd5bec8e9"
 
@@ -15640,6 +15644,22 @@ hash = "a95ff4b4d71267987d0c1743753eb533fcdede279547c44e972f572ebf4f7b15"
 [[files]]
 file = "kubejs/server_scripts/atheria_pvp_debutant.js"
 hash = "07a514d8598b7f7a2af9197152f8ae47f7bec43a2ae79c3533894b1668d9dcba"
+
+[[files]]
+file = "kubejs/server_scripts/atheria_quetes_equipe.js"
+hash = "69dd7e8c4d2c251ecfca3f682af2ed683af6d012fee2b81fa0d7cf40253135ec"
+
+[[files]]
+file = "kubejs/server_scripts/atheria_quetes_lieux.js"
+hash = "224480803fc140f16ec3eea2e2a0aff1b7a61155d29c5e6604cb2501927b09c1"
+
+[[files]]
+file = "kubejs/server_scripts/atheria_quetes_secours.js"
+hash = "05a589158952e9fa91866a9686bb700969aa4b92901b772a94bcf4df03ba8a42"
+
+[[files]]
+file = "kubejs/server_scripts/atheria_quetes_trouvailles.js"
+hash = "7178ff7cc9431f531948d714f753896c5a589abacd76d9df9c48cef837b1d514"
 
 [[files]]
 file = "kubejs/server_scripts/atheria_rattrapage.js"
@@ -15798,8 +15818,8 @@ file = "mods/atheria_garde-1.0.0.jar"
 hash = "83f0e620a3a940de9385ed82bfc08177a307e3a6fbee71851faa26391a036a21"
 
 [[files]]
-file = "mods/atheria_hud-1.1.0.jar"
-hash = "11ffcb54a9745d57bd504ff709bac614af1e7440ab5c044777a8dbef60394b1a"
+file = "mods/atheria_hud-1.1.1.jar"
+hash = "70bf94f7b335f1ce9bc4f23fb614f65bbd6e733096093f8a316297c5cb72856d"
 
 [[files]]
 file = "mods/atheria_reglages-1.0.15.jar"
