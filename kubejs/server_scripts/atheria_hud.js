@@ -14,8 +14,10 @@ function atheriaHudRadio(joueur, src, texte, accent) {
   atheriaHud(joueur, { t: 'radio', src: src, texte: texte, accent: accent || '' })
 }
 
+// Annonce à tout le serveur : marquée « tous », pour que le HUD d'un joueur qui débute l'espace ou la garde pour plus
+// tard (découverte progressive, atheria_progressif.js)
 function atheriaHudRadioTous(server, src, texte, accent) {
-  server.players.forEach(p => atheriaHudRadio(p, src, texte, accent))
+  server.players.forEach(p => atheriaHud(p, { t: 'radio', src: src, texte: texte, accent: accent || '', tous: true }))
 }
 
 // Tous les joueurs de la dimension à moins de « rayon » blocs du point
