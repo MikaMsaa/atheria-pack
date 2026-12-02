@@ -16,6 +16,9 @@
      "actions": [
       {
        "commande": "tag {joueur} add angellow_respect"
+      },
+      {
+       "commande": "atheria_emote {joueur} six_seven 60"
       }
      ],
      "aller": "angellow_respect"
@@ -25,9 +28,17 @@
      "actions": [
       {
        "commande": "tag {joueur} add angellow_vu"
+      },
+      {
+       "commande": "atheria_emote {joueur} palm"
       }
      ],
      "fin": true
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} six_seven 120"
     }
    ]
   },
@@ -36,6 +47,11 @@
     {
      "texte": "(Pour une fois, il dit rien. Puis, tout bas :) ...Respect."
     }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} s_incliner"
+    }
    ]
   },
   "angellow_fait": {
@@ -43,10 +59,20 @@
     {
      "texte": "(Il te fait un petit « 67 » discret. Entre nous.)"
     }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} six_seven 40"
+    }
    ]
   },
   "repos": {
-   "texte": "Six... seven."
+   "texte": "Six... seven.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} six_seven 60"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [
