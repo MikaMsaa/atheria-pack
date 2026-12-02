@@ -3,13 +3,13 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_01": {
   "titre": "Archive 01 - Carnet de Rayade : les premières règles",
   "lignes": [
-   "Si tu trouves ce carnet, garde-le. Si tu me trouves aussi, rends-le-moi. Enfin, si je suis encore vivant, hein. Ce qu'il te faut : de l'eau bouillie, un toit, une porte qui ferme, et une sortie que tu retrouves même de nuit. Et mets un masque, frère. Les spores, elles s'en foutent que t'y croies ou pas."
+   "Si tu trouves ce carnet, garde-le. Si tu me trouves aussi, rends-le-moi. Enfin, si je suis encore vivant, hein. Ce qu'il te faut : de l'eau bouillie, un toit, une porte qui ferme, et une sortie que tu retrouves même de nuit. Et mets un masque : les spores, elles s'en foutent que t'y croies ou pas."
   ]
  },
  "atheria:archive_02": {
   "titre": "Archive 02 - Liste des exécutés du quai",
   "lignes": [
-   "&6Registre PAF - mois 8, copie carbone.&r Les personnes ci-dessous ont été exécutées pour contrebande, sabotage ou refus d'identification. Sur plusieurs lignes, pas de date, pas de signature du médecin, pas de numéro de dossier. RAYADE, ligne 14. Motif : « contrebande ». Case date vide. À l'encre rouge : « Ne pas communiquer aux proches. » Le tampon est bien net. Le reste, beaucoup moins."
+   "&6Registre PAF - mois 8, copie carbone.&r Les personnes ci-dessous ont été exécutées pour contrebande, sabotage ou refus d'identification. Sur plusieurs lignes, pas de date, pas de signature du médecin, pas de numéro de dossier. RAYADE, ligne 14. Motif : « contrebande ». Case date vide. À l'encre rouge : « Ne pas communiquer aux proches. » Le tampon, lui, est bien net."
   ]
  },
  "atheria:archive_03": {
@@ -183,7 +183,7 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_28": {
   "titre": "Archive 28 - Note griffonnée : ils entendent la respiration",
   "lignes": [
-   "Les Chimiks entendent pas que les pas. Ils t'entendent quand tu retiens ton souffle, quand ton sac frotte, quand tu changes de pied sur les graviers. On a essayé un leurre sonore. Ça marche une fois. La deuxième fois, ils ont suivi le leurre, et nous avec. Si t'as le choix entre une arme chargée et une sortie silencieuse, prends la sortie. Tes balles, tu les garderas pour plus tard."
+   "Les Chimiks entendent pas que les pas. Ils t'entendent quand tu retiens ton souffle, quand ton sac frotte, quand tu changes de pied sur les graviers. On a essayé un leurre sonore. Ça marche une fois. La deuxième fois, ils ont suivi le leurre, et nous avec. Si t'as le choix entre une arme chargée et une sortie silencieuse, prends la sortie."
   ]
  },
  "atheria:archive_29": {
