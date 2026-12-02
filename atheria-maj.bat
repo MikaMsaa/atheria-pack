@@ -14,6 +14,13 @@ set "JAVA="
 echo [%DATE% %TIME%] Mise a jour Atheria > "%LOG%"
 echo Dossier de depart : %DEPART% >> "%LOG%"
 
+rem Depuis atheria-maj 1.1.0, la mise a jour est faite par mods\atheria-maj.jar (fenetre Atheria, outils verifies
+rem par empreinte). Ce script ne fait plus rien dans ce cas, pour ne pas lancer une deuxieme mise a jour non verifiee.
+if exist "mods\atheria-maj.jar" (
+    echo mods\atheria-maj.jar present : la mise a jour est faite par le jeu. >> "%LOG%"
+    exit /b 0
+)
+
 rem 1) Java 21 fourni par le Modrinth App (ex. zulu21.44.17-ca-jre21.0.8-win_x64\bin\java.exe)
 set "MR_JAVA=%APPDATA%\ModrinthApp\meta\java_versions"
 if exist "%MR_JAVA%\" (

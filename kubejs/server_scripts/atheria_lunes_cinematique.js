@@ -130,6 +130,15 @@ function lcVue(level, p, d) {
 }
 function lcSol(level, x, z) { return level.getHeight(LCINE.Heightmap.MOTION_BLOCKING_NO_LEAVES, Math.floor(x), Math.floor(z)) }
 function lcCiel(level, x, z) { return level.getHeight(LCINE.Heightmap.MOTION_BLOCKING, Math.floor(x), Math.floor(z)) }
+// lacet / tangage du joueur : Rhino ne voit pas getYRot()/getXRot() sur ServerPlayer (test 02/12), on passe par
+// les accesseurs KubeJS, puis par le champ Java en dernier recours
+function lcRegard(p) {
+  var essais = [() => [p.getYaw(), p.getPitch()], () => [p.yaw, p.pitch], () => [p.getYHeadRot(), p.getViewXRot(1)]]
+  for (var i = 0; i < essais.length; i++) {
+    try { var r = essais[i](); if (r[0] != null && !isNaN(r[0]) && r[1] != null && !isNaN(r[1])) return [Number(r[0]), Number(r[1])] } catch (e) {}
+  }
+  return [0, 0]
+}
 function lcAdd(a, b, k) { return [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k] }
 
 // ---------- conditions ----------
@@ -274,15 +283,6 @@ function lcPlanTour(level, P, depart) {
   return null
 }
 
-// Lacet et tangage du joueur. KubeJS ne montre pas getYRot() / getXRot() sur un joueur (TypeError au test du 2/12 :
-// la cinématique ne partait pas) : on lit les propriétés, avec un repli pour ne jamais annuler le film.
-function lcRegardJoueur(p) {
-  var lacet = NaN, tangage = NaN
-  try { lacet = Number(p.yaw); tangage = Number(p.pitch) } catch (e) { }
-  if (isNaN(lacet) || isNaN(tangage)) { try { lacet = Number(p.yRot); tangage = Number(p.xRot) } catch (e) { } }
-  return [isNaN(lacet) ? 0 : lacet, isNaN(tangage) ? 0 : tangage]
-}
-
 // Plan 3 : de derrière le joueur jusque dans ses yeux, à son regard exact
 function lcPlanRetour(level, P, lacet, tangage) {
   var E = [P[0], P[1] + LCINE.OEIL, P[2]]
@@ -362,8 +362,8 @@ function lcScenario(p, idLune) {
 
   // 3. retour dans les yeux du joueur
   coupe(t)
-  var regard = lcRegardJoueur(p)
-  var p3 = lcPlanRetour(level, P, regard[0], regard[1])
+  var rg = lcRegard(p)
+  var p3 = lcPlanRetour(level, P, rg[0], rg[1])
   plans.push({ duree: 2.5, doux: true, points: p3.map(o => ({ pos: rel(o.pos), lacet: o.lacet, tangage: o.tangage })) })
   t += 2.5
 
@@ -396,7 +396,7 @@ function lcRenforts(server, level, r) {
 function lcLancer(p, idLune) {
   var r = lcScenario(p, idLune)
   var json = JSON.stringify(r.scenario)
-  var nom = 'lune_' + ('' + p.uuid).substring(0, 8)   // p.uuid : KubeJS renomme getUUID() en getUuid()
+  var nom = 'lune_' + ('' + p.username).toLowerCase()
   var def = LCINE.JsonParser.parseString(json).getAsJsonObject()
   LCINE.Donnees.CINEMATIQUES.put(nom, new LCINE.Cine(json, r.duree, 'toujours', def))
   if (!LCINE.Protection.lancerCinematique(p, nom)) return false
