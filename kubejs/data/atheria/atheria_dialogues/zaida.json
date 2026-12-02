@@ -20,7 +20,7 @@
      "texte": "Kamel..."
     },
     {
-     "texte": "Ce vieux fou me doit une bouteille depuis quinze ans. ...Il viendra pas, hein ? (Elle regarde la grange.) Tu peux dormir là."
+     "texte": "Ce vieux fou me doit une bouteille depuis quinze ans. ...Il viendra pas, hein ? Tu peux dormir là."
     }
    ],
    "choix": [
@@ -41,6 +41,11 @@
      "texte": "Plus tard. J'ai pas la force.",
      "style": "refuser",
      "aller": "q_ch2_zaid_refus"
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} regarder_au_loin 60 2"
     }
    ]
   },

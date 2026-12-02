@@ -75,14 +75,19 @@
   "fundi_sais_pas": {
    "lignes": [
     {
-     "texte": "(Il te regarde longtemps.) Enfin quelqu'un d'honnête. Elle veut te parler."
+     "texte": "Enfin quelqu'un d'honnête. Elle veut te parler."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} reflechir 60"
     }
    ]
   },
   "fundi_ratio": {
    "lignes": [
     {
-     "texte": "Joyeux Anniversaire. (Il se lève.) Si tu cherches un ennemi, t'en trouveras toujours un. Passe l'épreuve du souffle, ou va voir mes gardes."
+     "texte": "Joyeux Anniversaire. Si tu cherches un ennemi, t'en trouveras toujours un. Passe l'épreuve du souffle, ou va voir mes gardes."
     }
    ]
   },
@@ -94,7 +99,12 @@
    ]
   },
   "repos": {
-   "texte": "(Il corrige une copie imaginaire en marmonnant des dates.)"
+   "texte": "…Mille huit cent quarante et un… soixante-quatorze… Non. Soixante-seize.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} lire 200"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

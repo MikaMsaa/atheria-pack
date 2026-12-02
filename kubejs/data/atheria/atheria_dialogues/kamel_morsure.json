@@ -29,7 +29,12 @@
    "texte": "T'as ce qu'il te faut. Bouge."
   },
   "repos": {
-   "texte": "(Kamel est assis contre un taxi, la main sur sa morsure. Il te reconnaît plus.)"
+   "texte": "…",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} blesse 200"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

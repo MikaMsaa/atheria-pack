@@ -41,7 +41,12 @@
    "texte": "T'as ce qu'il te faut. Bouge."
   },
   "repos": {
-   "texte": "(Kamel fixe le mur de sa cellule. C'est pas toi qu'il attend.)"
+   "texte": "…",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} regarder_au_loin 200"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

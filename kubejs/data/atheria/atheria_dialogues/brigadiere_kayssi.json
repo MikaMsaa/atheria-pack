@@ -100,14 +100,24 @@
   "kayssi_allie": {
    "lignes": [
     {
-     "texte": "(Elle lit longtemps.) ...Depuis le début, c'est lui qui décide pour tout le monde. Au CHM, je serai en face de lui."
+     "texte": "...Depuis le début, c'est lui qui décide pour tout le monde. Au CHM, je serai en face de lui."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} lire 80"
     }
    ]
   },
   "kayssi_merci": {
    "lignes": [
     {
-     "texte": "Merci. Le Commandant saura que t'as été raisonnable. (Elle te regarde pas en le disant.)"
+     "texte": "Merci. Le Commandant saura que t'as été raisonnable."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} regarder_au_loin 80"
     }
    ]
   },

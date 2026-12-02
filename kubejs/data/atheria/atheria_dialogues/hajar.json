@@ -49,7 +49,12 @@
    "texte": "T'as ce qu'il te faut. Bouge."
   },
   "repos": {
-   "texte": "(Elle dessine. Elle lève pas les yeux.)"
+   "texte": "…",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} lire 200"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

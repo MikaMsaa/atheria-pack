@@ -5,7 +5,12 @@
  "debut": "debut",
  "noeuds": {
   "repos": {
-   "texte": "Tatakae ! (Y a personne en face.)"
+   "texte": "Tatakae !",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} garde_boxe 100"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

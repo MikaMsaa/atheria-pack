@@ -10,7 +10,7 @@
      "texte": "Rayade, il filmait tout. La barge, les bouchons, les chiens... Trois cents abonnés, et il faisait comme si tout le monde attendait sa vidéo. Je lui disais de lâcher son téléphone. Il me répondait que les gens avaient besoin de voir que la vie continuait."
     },
     {
-     "texte": "(Il se tait un moment.) J'ai gardé sa dernière cassette. Tiens."
+     "texte": "J'ai gardé sa dernière cassette. Tiens."
     }
    ],
    "choix": [
@@ -29,13 +29,23 @@
      ],
      "fin": true
     }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} reflechir 60 1"
+    }
    ]
   },
   "q_ch2_feu_fait": {
    "texte": "T'as ce qu'il te faut. Bouge."
   },
   "repos": {
-   "texte": "(Kamel remue les braises. Il parle tout seul, pas à toi.)"
+   "texte": "…",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} se_chauffer 200"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

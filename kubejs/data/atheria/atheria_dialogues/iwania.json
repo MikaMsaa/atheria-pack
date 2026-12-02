@@ -10,7 +10,7 @@
      "texte": "C'est mon mari. Il est parti chercher des médicaments, ça fait onze ans. Tu l'as vu ?"
     },
     {
-     "texte": "(Elle comprend avant que t'ouvres la bouche.) D'accord. Merci de me l'avoir ramenée."
+     "texte": "D'accord. Merci de me l'avoir ramenée."
     }
    ],
    "choix": [
@@ -29,13 +29,23 @@
      ],
      "fin": true
     }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} s_incliner 0 1"
+    }
    ]
   },
   "q_ch2_iwania_fait": {
    "texte": "T'as ce qu'il te faut. Bouge."
   },
   "repos": {
-   "texte": "(Elle regarde la route, comme tous les soirs.)"
+   "texte": "…",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} regarder_au_loin 200"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

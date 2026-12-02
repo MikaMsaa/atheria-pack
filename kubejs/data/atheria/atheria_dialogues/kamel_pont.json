@@ -41,7 +41,12 @@
    "texte": "T'as ce qu'il te faut. Bouge."
   },
   "repos": {
-   "texte": "(Kamel surveille la route sous le pont. Il te fait pas signe.)"
+   "texte": "…",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} visiere 200"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [
