@@ -1,60 +1,61 @@
 {
- "_aide": "Partie EN DIRECT de l'intro, jouée juste après la vidéo d'intro. Mika 24/11 : après les 30 s de vidéo, seulement un zoom sur le personnage du joueur, puis il a les commandes. Les explications (soif, blessures, bruit, nuit, cendres) ne sont plus ici : elles s'affichent en bannière la première fois qu'on les rencontre (server_scripts/atheria_didacticiel.js). Origine = position du joueur (dans la case 0 du hameau). Version longue sans vidéo (45 s) : intro_longue.json.",
- "passable": "toujours",
- "origine": "joueur",
- "attente": 0,
- "bandes": true,
- "debut_noir": true,
- "eviter_sol": false,
- "plans": [
-  {
-   "duree": 6,
-   "regard": [
-    0,
-    1.55,
-    0
-   ],
-   "points": [
+  "_aide": "Partie EN DIRECT de l'intro, jouée juste après la vidéo d'intro. Mika 24/11 : après les 30 s de vidéo, seulement un zoom sur le personnage du joueur, puis il a les commandes. Les explications (soif, blessures, bruit, nuit, cendres) ne sont plus ici : elles s'affichent en bannière la première fois qu'on les rencontre (server_scripts/atheria_didacticiel.js). Origine = position du joueur (dans la case 0 du hameau). Version longue sans vidéo (45 s) : intro_longue.json.",
+  "passable": "toujours",
+  "origine": "joueur",
+  "attente": 0,
+  "bandes": true,
+  "debut_noir": true,
+  "eviter_sol": false,
+  "montrer_joueur": true,
+  "plans": [
     {
-     "pos": [
-      2.2,
-      2.3,
-      1.3
-     ]
-    },
-    {
-     "pos": [
-      1.5,
-      1.95,
-      0.85
-     ]
-    },
-    {
-     "pos": [
-      0.75,
-      1.7,
-      0.4
-     ]
+      "duree": 6,
+      "regard": [
+        0,
+        1.55,
+        0
+      ],
+      "points": [
+        {
+          "pos": [
+            2.2,
+            2.3,
+            1.3
+          ]
+        },
+        {
+          "pos": [
+            1.5,
+            1.95,
+            0.85
+          ]
+        },
+        {
+          "pos": [
+            0.75,
+            1.7,
+            0.4
+          ]
+        }
+      ]
     }
-   ]
-  }
- ],
- "evenements": [
-  {
-   "t": 0,
-   "fondu": "ouverture",
-   "duree": 1.5
-  },
-  {
-   "t": 0,
-   "son": "minecraft:ambient.cave",
-   "volume": 0.5,
-   "hauteur": 0.7
-  },
-  {
-   "t": 5.2,
-   "fondu": "fermeture",
-   "duree": 0.8
-  }
- ]
+  ],
+  "evenements": [
+    {
+      "t": 0,
+      "fondu": "ouverture",
+      "duree": 1.5
+    },
+    {
+      "t": 0,
+      "son": "minecraft:ambient.cave",
+      "volume": 0.5,
+      "hauteur": 0.7
+    },
+    {
+      "t": 5.2,
+      "fondu": "fermeture",
+      "duree": 0.8
+    }
+  ]
 }
