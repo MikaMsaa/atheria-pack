@@ -5,7 +5,7 @@
  "debut": "debut",
  "noeuds": {
   "q_ch1_eniy_ok": {
-   "texte": "Le premier jeton, c'est cadeau. Le deuxième, c'est le prix du marché."
+   "texte": "Le premier centime, c'est cadeau. Le deuxième, c'est le prix du marché."
   },
   "q_ch1_eniy_refus": {
    "texte": "Tout le monde dit qu'il achète rien. Jusqu'au jour où il a faim."
@@ -13,12 +13,12 @@
   "q_ch1_eniy": {
    "lignes": [
     {
-     "texte": "Avant tout ça, je faisais du dropshipping. Maintenant je vends des infos, de l'essence, des médocs, et un chocolat tellement cher que même les zombies peuvent pas se le payer. Franchement, mon business s'est jamais aussi bien porté."
+     "texte": "Avant tout ça, je faisais du dropshipping. Maintenant je vends des infos, de l'essence, des médocs, et un chocolat tellement cher que même les Dakouanes peuvent pas se le payer. Franchement, mon business s'est jamais aussi bien porté."
     }
    ],
    "choix": [
     {
-     "texte": "Tiens, mon jeton.",
+     "texte": "Tiens, ma pièce.",
      "style": "accepter",
      "actions": [
       {
@@ -34,19 +34,19 @@
      "aller": "q_ch1_eniy_ok"
     },
     {
-     "texte": "J'achète rien aujourd'hui.",
+     "texte": "J'achète rien aujourd'hui, j'suis broke asf.",
      "style": "refuser",
      "aller": "q_ch1_eniy_refus"
     }
    ]
   },
   "q_ch1_eniy_fait": {
-   "texte": "T'as ce qu'il te faut. Bouge."
+   "texte": "Pourquoi t'en redemande j'ai plus rien à te donner moi."
   },
   "eniy_colis": {
    "lignes": [
     {
-     "texte": "Bienvenue chez Eniy. Livraison, formation, chocolat. Tu prends quoi ?"
+     "texte": "Bienvenue chez Eniydeal. Livraison à domicile, formation en ligne, chocolat bon marché. Tu prends quoi ?"
     }
    ],
    "choix": [
@@ -84,7 +84,7 @@
    ]
   },
   "repos": {
-   "texte": "C'est fermé pour inventaire. Reviens quand t'auras des sous."
+   "texte": "C'est fermé pour inventaire. Reviens quand t'auras les tales."
   },
   "debut": {
    "aiguillage": [
