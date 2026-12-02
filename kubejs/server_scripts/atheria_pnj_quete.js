@@ -55,6 +55,9 @@ var PNJQ = {
   // deuxième place, occupée en plus de la première à partir d'un acte : tag -> [tag d'acte, x, y, z, regard]
   actes: { 'dialogue.brigadiere_kayssi': ['acte_4', 3258.5, 66, -705.5, 90] },
   tuables: { 'dialogue.vinicius': 'atheria_vinicius' },
+  // skin imposé (le PNJ posé sur la carte gelée a gardé le skin par défaut) ; pour changer un skin plus tard, il suffit de
+  // remplacer l'image du pack, sans toucher à la carte
+  peaux: { 'dialogue.bakoutoubo': 'atheria:textures/entity/pnj/bakoutoubo.png' },
   caches: { 'dialogue.terminal_du_labo_7': 1, 'dialogue.coffre_fort_de_salto': 1, 'dialogue.emetteur_du_benara': 1 },
   absent: {},
   stats: { remis: 0, recrees: 0, doubles: 0 },
@@ -114,6 +117,21 @@ function pnjqPoser(ent, h) {
   try { ent.setPositionAndRotation(h[0], h[1], h[2], h[3], 0) } catch (e) { ent.teleportTo(h[0], h[1], h[2]) }
   try { ent.setYHeadRot(h[3]); ent.setYBodyRot(h[3]) } catch (e) {}
   try { ent.clearFire() } catch (e) {}
+}
+
+function pnjqPeau(e, texture, lieu, tag) {
+  try {
+    var t = e.saveWithoutId(new (pnjqJ().CT)())
+    var sk = t.getCompound('SkinData')
+    if (String(sk.getString('Texture')) == texture && String(sk.getString('Type')) == 'RESOURCE_LOCATION') return
+    var n = new (pnjqJ().CT)()
+    n.putString('Type', 'RESOURCE_LOCATION')
+    n.putString('Texture', texture)
+    t.put('SkinData', n)
+    e.load(t)
+    pnjqPoser(e, lieu)
+    pnjqNote('SKIN posé sur ' + tag + ' : ' + texture)
+  } catch (x) { pnjqNote('skin non posé sur ' + tag + ' : ' + x) }
 }
 
 function pnjqCreer(server, level, tag, h, forcePreset) {
@@ -192,6 +210,7 @@ function pnjqTour(server) {
         d.put(tag, pnjqCopier(e))
       }
       if (!PNJQ.tuables[tag] && !e.isInvulnerable()) e.setInvulnerable(true)
+      if (PNJQ.peaux[tag]) pnjqPeau(e, PNJQ.peaux[tag], lieu, tag)
     })
   })
 }
