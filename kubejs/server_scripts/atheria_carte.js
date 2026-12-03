@@ -80,7 +80,7 @@ ServerEvents.tick(event => {
 PlayerEvents.loggedIn(event => {
   var p = event.player
   // deux fois : le canal du client n'est pas toujours prêt juste après la connexion
-  ;[100, 600].forEach(d => p.server.scheduleInTicks(d, () => { var q = p.server.getPlayer(p.username); if (q) atheriaHud(q, { t: 'carte_active' }) }))
+  ;[100, 600].forEach(d => p.server.scheduleInTicks(d, () => { var q = p.server.getPlayerList().getPlayerByName(p.username); if (q) atheriaHud(q, { t: 'carte_active' }) }))
 })
 
 PlayerEvents.loggedOut(event => {

@@ -156,21 +156,19 @@ function zamaniDistanceParc(x, z) {
   return Math.sqrt((x - ZAMANI.parc[0]) * (x - ZAMANI.parc[0]) + (z - ZAMANI.parc[1]) * (z - ZAMANI.parc[1]))
 }
 
-NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.MobSpawnEvent$PositionCheck', event => {
+// Le filtre lui-même est dans le mod atheria_zamani (Apparitions.java) : NeoForge pose la question aussi pendant la
+// génération d'un tronçon neuf, sur un fil de génération, et un script y attendrait le verrou de KubeJS pendant que
+// le fil du serveur attend ce tronçon (serveur figé, vu au test du 2/12). Le script ne fait que donner les nombres.
+function zamaniReglerApparitions() {
   try {
-    var type = '' + event.getSpawnType()
-    if (type != 'NATURAL' && type != 'CHUNK_GENERATION') return
-    var id = '' + event.getEntity().getEncodeId()
-    if (id.indexOf('jurassicreborn:') != 0) return
-    var x = event.getX(), y = event.getY(), z = event.getZ(), refus = false
-    if (zamaniPresVille(x, z)) refus = true
-    else {
-      var e = zamaniEspece(id)
-      if (e && e[2] != 'eau' && e[3] == 'AGGRESSIVE' && zamaniDistanceParc(x, z) > ZAMANI.parcRayon && y < ZAMANI.plateauY) refus = true
-    }
-    if (refus) event.setResult(Java.loadClass('net.neoforged.neoforge.event.entity.living.MobSpawnEvent$PositionCheck$Result').FAIL)
-  } catch (err) { console.warn('[Atheria Zamani] apparition : ' + err) }
-})
+    if (typeof DECOUVERTES == 'undefined') return
+    var m = ZAMANI.villeMarge, villes = []
+    DECOUVERTES.lieux.forEach(l => { if (l[0] != 'zamani') villes.push(l[2] - m, l[3] - m, l[4] + m, l[5] + m) })
+    Java.loadClass('fr.atheria.zamani.Apparitions').regler(ZAMANI.parc[0], ZAMANI.parc[1], ZAMANI.parcRayon, ZAMANI.plateauY, villes)
+  } catch (err) { console.warn('[Atheria Zamani] apparitions : filtre du mod absent (' + err + ')') }
+}
+zamaniReglerApparitions()
+ServerEvents.loaded(event => zamaniReglerApparitions())
 
 function zamaniTirerParc() {
   var total = 0

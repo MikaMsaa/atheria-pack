@@ -22,6 +22,25 @@ function atheriaZoneMarque(p, nom) {
 }
 
 var ZONES_HISTOIRE = [
+  // Mika 2/12 : « que les joueurs aient parlé au moins une fois à Rayek pour pouvoir accéder à Longoni », puis « que la
+  // map se débloque après le passage chez Rayek seulement, le prologue pourra se faire au fur et à mesure de l'aventure ».
+  // Un nouveau joueur reste dans la région d'arrivée (hameau, RN1, quartiers autour de Longoni, phare, plages et bois
+  // alentour) tant que le Brigadier Rayek ne l'a pas fait passer au contrôle (tag q_ch1_checkpoint, sans condition de
+  // prologue). Chacun passe le contrôle lui-même : il n'est pas partagé dans l'alliance (atheria_quetes_equipe.js).
+  // Les joueurs installés avant cette mise à jour (atheria_progressif.js) ne sont pas concernés.
+  {
+    cle: 'longoni', nom: 'Longoni', passe: false,
+    boites: [[2315, ZH_BAS, -3141, 2623, ZH_HAUT, -2969], [2440, ZH_BAS, -2968, 2535, ZH_HAUT, -2961], [2536, ZH_BAS, -2968, 2623, ZH_HAUT, -2964]],
+    ouverte: p => atheriaZoneArrivee(p),
+    refus: 'Personne n\'entre sans passer le contrôle. Va voir le Brigadier Rayek, juste devant la porte de la RN1.'
+  },
+  {
+    // hors: les boîtes sont la région où le joueur peut aller ; tout le reste de l'île est fermé
+    cle: 'monde', nom: 'le reste de l\'île', passe: false, hors: true,
+    boites: [[2036, ZH_BAS, -3330, 3010, ZH_HAUT, -2260]],
+    ouverte: p => atheriaZoneArrivee(p),
+    refus: 'Pas avant le contrôle du Brigadier Rayek, à la porte de Longoni sur la RN1. Ensuite, toute l\'île est à toi.'
+  },
   {
     // toute la terre ferme de Petite-Terre, sans toucher Grande-Terre ; on peut nager jusqu'à la plage (exploit « Léon Marchand »)
     cle: 'petite_terre', nom: 'Petite-Terre', passe: false, eau: true,
@@ -54,8 +73,19 @@ var ZONES_HISTOIRE = [
 ]
 var ZONES_HISTOIRE_REGLAGES = { periode: 10, pause: 3000 }
 
+// région d'arrivée : ouverte une fois passé le contrôle de Rayek, et toujours pour les joueurs installés avant la mise à jour
+function atheriaZoneArrivee(p) {
+  return atheriaZoneMarque(p, 'q_ch1_checkpoint') || (typeof atheriaProgAncien === 'function' && atheriaProgAncien(p))
+}
+
+function atheriaZoneRefus(z, p) {
+  return typeof z.refus === 'function' ? z.refus(p) : z.refus
+}
+
 function atheriaZoneDedans(z, p) {
   var x = p.x, y = p.y, zz = p.z
+  // zone « hors » : le joueur est dedans quand il sort de ses boîtes
+  if (z.hors) return !z.boites.some(b => x >= Math.min(b[0], b[3]) && x < Math.max(b[0], b[3]) + 1 && zz >= Math.min(b[2], b[5]) && zz < Math.max(b[2], b[5]) + 1)
   return z.boites.some(b => x >= Math.min(b[0], b[3]) && x < Math.max(b[0], b[3]) + 1 && y >= Math.min(b[1], b[4]) && y < Math.max(b[1], b[4]) + 1 && zz >= Math.min(b[2], b[5]) && zz < Math.max(b[2], b[5]) + 1)
 }
 
@@ -68,6 +98,10 @@ function atheriaZoneSol(level, x, z) {
 // le point juste hors de la zone le plus proche du joueur (hors de toutes ses boîtes)
 function atheriaZoneSortie(z, p) {
   var x = Math.floor(p.x), zz = Math.floor(p.z), mieux = null
+  if (z.hors) {
+    // loin de toute position sûre (connexion, téléportation) : retour au hameau d'arrivée (point d'apparition, atheria_spawn_sur.js)
+    return [2407, -2759]
+  }
   z.boites.forEach(b => {
     var x1 = Math.min(b[0], b[3]), x2 = Math.max(b[0], b[3]), z1 = Math.min(b[2], b[5]), z2 = Math.max(b[2], b[5])
     if (x < x1 || x > x2 || zz < z1 || zz > z2) return
@@ -95,6 +129,9 @@ ServerEvents.tick(event => {
   if (server.tickCount % ZONES_HISTOIRE_REGLAGES.periode != 3) return
   server.players.forEach(p => {
     if (p.isSpectator() || p.isCreative() || String(p.level.dimension) != 'minecraft:overworld') return
+    // arrivée protégée, vidéo d'intro ou cinématique : le joueur est tenu en place ailleurs
+    if ((typeof ARRIVEE !== 'undefined' && ARRIVEE.attente[p.username]) || (typeof INTRO_VIDEO !== 'undefined' && INTRO_VIDEO.attente[p.username]) ||
+      (typeof atheriaCineProtege === 'function' && atheriaCineProtege(p))) return
     var pd = p.persistentData, fermee = null
     for (var i = 0; i < ZONES_HISTOIRE.length; i++) {
       var z = ZONES_HISTOIRE[i]
@@ -127,7 +164,7 @@ ServerEvents.tick(event => {
     var t = Date.now()
     if (t - pd.getLong('atheria_zone_msg') > ZONES_HISTOIRE_REGLAGES.pause) {
       pd.putLong('atheria_zone_msg', t)
-      atheriaHudBanniere(p, 'danger', 'ACCÈS FERMÉ', fermee.nom.charAt(0).toUpperCase() + fermee.nom.slice(1), fermee.refus)
+      atheriaHudBanniere(p, 'danger', 'ACCÈS FERMÉ', fermee.nom.charAt(0).toUpperCase() + fermee.nom.slice(1), atheriaZoneRefus(fermee, p))
     }
   })
 })

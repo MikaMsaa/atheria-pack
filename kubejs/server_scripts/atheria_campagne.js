@@ -727,7 +727,7 @@ ServerEvents.commandRegistry(event => {
     var titres = []
     player.tags.forEach(t => { if (String(t).startsWith('titre_')) titres.push((global.ATHERIA_TITRES || {})[String(t).substring(6)] || String(t).substring(6)) })
     // dans le carnet, sur un bout de papier à gauche de l'écran (mod atheria_hud)
-    atheriaHudNote(player, 'Tes titres', titres.length ? titres.join(', ') : 'Aucun pour l\'instant. Ils se gagnent sur le terrain.', titres.length + (titres.length > 1 ? ' titres' : ' titre'))
+    atheriaHudNoteDemandee(player, 'Tes titres', titres.length ? titres.join(', ') : 'Aucun pour l\'instant. Ils se gagnent sur le terrain.', titres.length + (titres.length > 1 ? ' titres' : ' titre'))
     return 1
   }))
 })

@@ -6,16 +6,20 @@
 //  bruit     : premier coup de feu ;
 //  air       : première entrée dans la zone contaminée ;
 //  nuit      : première tombée de la nuit ;
-//  cendres   : première tempête de cendres passée dehors.
+//  cendres   : première tempête de cendres passée dehors ;
+//  radio     : la radio de l'île commence à lui parler (Longoni trouvée ou 40 min de jeu, atheria_progressif.js).
+// Découverte progressive (Mika 2/12) : pendant la première heure, deux leçons sont espacées d'au moins 2 minutes.
 // Rien ne s'affiche pendant l'arrivée protégée, la vidéo et la cinématique d'intro, ni dans les 20 s qui suivent.
 var DIDA = {
   periode: 40,          // contrôle toutes les 2 s
   pauseSec: 20,         // écart minimum entre deux bannières du didacticiel
+  pauseDebutantSec: 120, // première heure de jeu : une seule nouveauté toutes les 2 minutes
   soifSec: 480,
   textes: {
     soif: ['La soif', 'L\'eau des rivières rend malade : fais-la bouillir sur un feu avant de la boire.'],
     blessures: ['Les blessures', 'Chaque partie du corps se soigne à part. Bandages et attelles : clic droit, puis choisis la partie. J montre tes blessures.'],
     bruit: ['Le bruit', 'Un coup de feu s\'entend de loin et attire les infectés. Le couteau, lui, est silencieux.'],
+    radio: ['La radio', 'Les nouvelles de l\'île arrivent maintenant à droite de l\'écran : largages, primes, contrats. Rien à faire, écoute.'],
     air: ['L\'air contaminé', 'Ici, l\'air empoisonne. Un masque avec un filtre te laisse respirer, le temps que le filtre tienne.'],
     nuit: ['La nuit', 'Les infectés sortent. Dormir ne fait plus passer la nuit, mais ça soigne : trouve un abri sûr.'],
     cendres: ['Les cendres', 'Le ciel vire au gris : l\'air du dehors devient toxique. Abrite-toi ou porte un masque avec un filtre.']
@@ -36,7 +40,8 @@ function atheriaDida(p, id) {
   if (p.persistentData.getBoolean(cle)) return true
   if (!atheriaDidaPret(p)) return false
   var d = DIDA.dernier[p.username]
-  if (d && Date.now() - d < DIDA.pauseSec * 1000) return false
+  var pause = typeof atheriaProgDebutant === 'function' && atheriaProgDebutant(p) ? DIDA.pauseDebutantSec : DIDA.pauseSec
+  if (d && Date.now() - d < pause * 1000) return false
   DIDA.dernier[p.username] = Date.now()
   p.persistentData.putBoolean(cle, true)
   atheriaHudBanniere(p, 'info', 'Survivre', DIDA.textes[id][0], DIDA.textes[id][1])
@@ -97,7 +102,7 @@ ServerEvents.tick(event => {
       if (!atheriaDidaPret(p)) return
       var sec = data.getInt('atheria_dida_sec') + DIDA.periode / 20
       data.putInt('atheria_dida_sec', sec)
-      ;['blessures', 'bruit'].forEach(id => {
+      Object.keys(DIDA.textes).forEach(id => {
         if (data.getBoolean('atheria_dida_attente_' + id) && atheriaDida(p, id)) data.remove('atheria_dida_attente_' + id)
       })
       if (!data.getBoolean('atheria_dida_soif') && (sec >= DIDA.soifSec || atheriaDidaEau(p))) atheriaDida(p, 'soif')
