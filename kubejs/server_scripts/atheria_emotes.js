@@ -61,11 +61,26 @@ NetworkEvents.dataReceived('atheria_action', event => {
   }
 })
 
-// Fouiller un coffre tant qu'il est ouvert.
+// Fouiller un coffre tant qu'il est ouvert : l'emote est prolongée toutes les 10 ticks tant que le menu reste ouvert,
+// et coupée dès qu'il se ferme (fermeture par le joueur, par le serveur, mort, déconnexion).
+var ATHERIA_FOUILLE = {}
+function atheriaFouilleSuivre(p, menu) {
+  var u = '' + p.uuid
+  ATHERIA_FOUILLE[u] = menu
+  var pas = () => {
+    if (ATHERIA_FOUILLE[u] !== menu) return
+    if (!p.isAlive() || p.hasDisconnected() || p.containerMenu !== menu) {
+      delete ATHERIA_FOUILLE[u]
+      atheriaEmoteJouer(p, 'stop', 0)
+      return
+    }
+    atheriaEmoteJouer(p, 'sp_fouiller_dans_un_tas', 30)
+    p.server.scheduleInTicks(10, pas)
+  }
+  pas()
+}
 PlayerEvents.chestOpened(event => {
-  if (event.player.isSpectator()) return
-  atheriaEmoteJouer(event.player, 'sp_fouiller_dans_un_tas', 1200)
-})
-PlayerEvents.chestClosed(event => {
-  atheriaEmoteJouer(event.player, 'stop', 0)
+  var p = event.player
+  if (p.isSpectator()) return
+  atheriaFouilleSuivre(p, p.containerMenu)
 })
