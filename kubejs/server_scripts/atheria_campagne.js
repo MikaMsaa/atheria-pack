@@ -151,7 +151,7 @@ PlayerEvents.loggedIn(event => {
     if (p != null) atheriaViderArrivee(p)
   }))
   // après l'arrivée protégée et l'introduction : la bannière attend qu'aucun écran ne soit ouvert
-  atheriaHudBanniere(player, 'info', 'Prologue', 'Le réveil', 'Tu te réveilles dans une case en tôle. Un carnet signé « R. » : clic droit pour le lire, puis ouvre ton livre de quêtes.')
+  atheriaHudBanniere(player, 'info', 'Prologue', 'Le réveil', 'Tu te réveilles dans une case en tôle. Y a un carnet signé « R. » : clic droit pour le lire, puis ouvre ton livre de quêtes.')
 })
 
 // ---------- cendre grise : 10 minutes, retirée à l'expiration, à la mort ou au premier infecté tué ----------
@@ -166,7 +166,7 @@ function atheriaCendreRetire(player, msg) {
 function atheriaCendreVerifie(player) {
   if (!player.tags.contains('cendre_grise')) return
   var fin = player.persistentData.getLong('atheria_cendre_fin')
-  if (!fin || Date.now() >= fin - 1000) atheriaCendreRetire(player, 'La cendre grise s\'effrite. Les infectés te voient de nouveau.')
+  if (!fin || Date.now() >= fin - 1000) atheriaCendreRetire(player, 'La cendre grise s\'effrite. Les infectés te voient à nouveau.')
 }
 PlayerEvents.loggedIn(event => {
   atheriaCendreVerifie(event.player)
@@ -194,7 +194,7 @@ ItemEvents.rightClicked(event => {
       return
     }
     if (!atheriaNuit(event.level)) {
-      atheriaHudAction(player, 'atheria:radio_portative', 'Grésillements. La voix ne parle que la nuit.', '')
+      atheriaHudAction(player, 'atheria:radio_portative', 'Ça grésille. La voix parle que la nuit.', '')
       event.cancel()
       return
     }
@@ -222,11 +222,11 @@ ItemEvents.rightClicked(event => {
 
   if (id === 'atheria:boitier_ecoute') {
     if (player.y < 120) {
-      atheriaHudAction(player, 'atheria:boitier_ecoute', 'Trop bas. Il faut l\'installer au sommet d\'une tour (altitude 120 ou plus).', 'ambre')
+      atheriaHudAction(player, 'atheria:boitier_ecoute', 'Trop bas. Faut l\'installer en haut d\'une tour (altitude 120 ou plus).', 'ambre')
     } else {
       event.item.shrink(1)
       player.addTag('boitier_installe')
-      atheriaHudBanniere(player, 'quete', 'Relais', 'Boîtier installé', 'Le relais écoute maintenant pour les Goblini.')
+      atheriaHudBanniere(player, 'quete', 'Relais', 'Boîtier installé', 'Le relais écoute pour les Goblini, maintenant.')
       atheriaCmd(server, `playsound minecraft:block.beacon.power_select master ${name} ~ ~ ~ 1 1.4`)
     }
     event.cancel()
@@ -254,7 +254,7 @@ ItemEvents.rightClicked(event => {
     var fin = Date.now() + ATHERIA_CENDRE_MS
     player.persistentData.putLong('atheria_cendre_fin', fin)
     player.addTag('cendre_grise')
-    atheriaHudAction(player, 'atheria:cendre_grise', 'Cendre grise : 10 minutes. Les infectés faibles ne te voient plus. La PAF, si.', 'ambre')
+    atheriaHudAction(player, 'atheria:cendre_grise', 'Cendre grise : 10 minutes. Les petits infectés te voient plus. La PAF, si.', 'ambre')
     server.scheduleInTicks(12000, () => {
       var p2 = server.getPlayerList().getPlayerByName(name)
       if (p2) atheriaCendreVerifie(p2)
@@ -283,10 +283,10 @@ EntityEvents.death(event => {
   if (!ATHERIA_INFECTES.test(String(event.entity.type))) return
   var server = killer.server
   if (atheriaRetirer(killer, 'atheria:plaque_station', 9999) > 0) {
-    atheriaHudBanniere(killer, 'danger', 'Station', '', 'Le bruit a réveillé la station. Tes plaques tombent en poussière.')
+    atheriaHudBanniere(killer, 'danger', 'Station', '', 'Le bruit a réveillé toute la station. Tes plaques tombent en poussière.')
   }
   if (killer.tags.contains('cendre_grise')) {
-    atheriaCendreRetire(killer, 'Le sang de l\'infecté a lavé ta cendre. Ils te voient de nouveau.')
+    atheriaCendreRetire(killer, 'Le sang de l\'infecté a lavé ta cendre. Ils te voient à nouveau.')
   }
 })
 
@@ -373,7 +373,7 @@ function atheriaViniciusRetour(server) {
   ent.setHealth(ent.getMaxHealth())
   ent.spawn()
   data.remove('atheria_vinicius')
-  atheriaHudRadioTous(server, 'balise', 'la barrière du péage est de nouveau gardée. Vinicius a repris son poste.', 'Sur la RN1,')
+  atheriaHudRadioTous(server, 'balise', 'la barrière du péage est de nouveau gardée. Vinicius est revenu à son poste.', 'Sur la RN1,')
 }
 
 // ---------- 10/11 (Mika) : événements du serveur (sirène du ch1, lune de sang du ch2) ----------
@@ -385,13 +385,13 @@ function atheriaViniciusRetour(server) {
 var ATHERIA_EVT = {
   sirene: {
     nom: 'La sirène de Longoni', tenue: 'sirene_tenue', passee: 'sirene_passee', ratt: 'sirene_rattrapage', duree: 25,
-    debut: 'Une sirène hurle sur Longoni. Haut-parleur : « Horde au mur est. Tous les citoyens valides au mur. Les non-valides aussi, on manque de monde. »',
-    fin: 'La sirène se tait. Longoni a encore ses murs. Haut-parleur : « Merci de votre participation. Un formulaire de satisfaction vous sera remis. »'
+    debut: 'Une sirène hurle sur Longoni. Haut-parleur : « Horde au mur est ! Tous ceux qui tiennent debout, au mur. Les autres aussi, on manque de monde. »',
+    fin: 'La sirène se tait. Longoni a encore ses murs. Haut-parleur : « Merci à tous. On compte les blessés, restez où vous êtes. »'
   },
   lune_de_sang: {
     nom: 'Lune de sang sur Coconi', tenue: 'lune_de_sang_tenue', passee: 'lune_passee', ratt: 'lune_rattrapage', duree: 25,
-    debut: 'La lune rougit au-dessus de Coconi. Zaida, au porte-voix : « Tout le monde au barrage. Ceux qui savent tirer devant, ceux qui savent soigner derrière. Les autres, vous portez. »',
-    fin: 'Le jour se lève sur le Refuge. Zaida : « On compte les vivants d\'abord. Les morts attendront, ils ont le temps. »'
+    debut: 'La lune devient rouge au-dessus de Coconi. Zaida, au porte-voix : « Tout le monde au barrage ! Ceux qui savent tirer, devant. Ceux qui savent soigner, derrière. Les autres, vous portez. »',
+    fin: 'Le jour se lève sur le Refuge. Zaida : « On compte les vivants d\'abord. Les morts, ils peuvent attendre. »'
   }
 }
 function atheriaEvt(server, id) {
@@ -448,7 +448,7 @@ function atheriaEvtConnexion(server, p) {
       val.remove(u)
       if (!p.tags.contains(d.tenue)) {
         p.addTag(d.tenue)
-        atheriaHudBanniere(p, 'quete', 'Quête validée', d.nom, 'Tu as tenu jusqu\'au bout.')
+        atheriaHudBanniere(p, 'quete', 'Quête validée', d.nom, 'T\'as tenu jusqu\'au bout.')
       }
     }
   }
@@ -497,7 +497,7 @@ function atheriaEvtTick(server) {
         p.persistentData.putInt(cle, s)
         if (s >= 300) {
           p.addTag(d.ratt)
-          atheriaHudBanniere(p, 'quete', 'Rattrapage', 'Tu as tenu ta nuit', 'Il reste à repousser les infectés qui traînent.')
+          atheriaHudBanniere(p, 'quete', 'Rattrapage', 'Tu as tenu ta nuit', 'Reste à dégager les infectés qui traînent.')
         }
       })
     }
@@ -692,7 +692,7 @@ function atheriaVendrePuff(server, p) {
     return 1
   }
   if (pasNotee) { atheriaHudBanniere(p, 'info', 'Eniy', '', '« La Puff n° ' + pasNotee + ', note-la d\'abord dans ta collection (récupère la récompense de sa quête). Après, on parle affaires. »'); return 0 }
-  atheriaHudBanniere(p, 'info', 'Eniy', '', proposee ? '« Celle-là, tu me l\'as déjà vendue. Je ne rachète pas deux fois la même légende. »' : '« Pas de Puff, pas de bons. Le marché est impitoyable. »')
+  atheriaHudBanniere(p, 'info', 'Eniy', '', proposee ? '« Celle-là, tu me l\'as déjà vendue. Je rachète pas deux fois la même. »' : '« Pas de Puff, pas de bons. C\'est comme ça. »')
   return 0
 }
 
@@ -716,10 +716,10 @@ ServerEvents.commandRegistry(event => {
           var objet = String(Arg.GREEDY_STRING.getResult(ctx, 'objet')).trim()
           var server = ctx.source.server, nom = p.username
           var a = atheriaCompter(p, 'atheria:bon_caf')
-          if (a < prix) { atheriaHudAction(p, 'atheria:bon_caf', 'Il te manque ' + (prix - a) + ' bons. Eniy ne fait pas crédit.', 'rouge'); return 0 }
+          if (a < prix) { atheriaHudAction(p, 'atheria:bon_caf', 'Il te manque ' + (prix - a) + ' bons. Eniy fait pas crédit.', 'rouge'); return 0 }
           if (atheriaRetirer(p, 'atheria:bon_caf', prix) !== prix) { atheriaHudAction(p, 'atheria:bon_caf', 'Paiement refusé.', 'rouge'); return 0 }   // ne devrait pas arriver : compté juste avant
           server.runCommandSilent('give ' + nom + ' ' + objet + ' 1')
-          atheriaHudBanniere(p, 'quete', 'Eniy', 'Achat conclu, - ' + prix + ' bons', '« Pas de remboursement, pas de garantie, pas de questions. »')
+          atheriaHudBanniere(p, 'quete', 'Eniy', 'Achat conclu, - ' + prix + ' bons', '« Pas remboursé, pas garanti, pas de questions. »')
           return 1
         })))))
   event.register(Commands.literal('titres').executes(ctx => {
@@ -727,7 +727,7 @@ ServerEvents.commandRegistry(event => {
     var titres = []
     player.tags.forEach(t => { if (String(t).startsWith('titre_')) titres.push((global.ATHERIA_TITRES || {})[String(t).substring(6)] || String(t).substring(6)) })
     // dans le carnet, sur un bout de papier à gauche de l'écran (mod atheria_hud)
-    atheriaHudNoteDemandee(player, 'Tes titres', titres.length ? titres.join(', ') : 'Aucun pour l\'instant. Ils se gagnent sur le terrain.', titres.length + (titres.length > 1 ? ' titres' : ' titre'))
+    atheriaHudNoteDemandee(player, 'Tes titres', titres.length ? titres.join(', ') : 'Aucun pour l\'instant. Ça se gagne sur le terrain.', titres.length + (titres.length > 1 ? ' titres' : ' titre'))
     return 1
   }))
 })

@@ -24,7 +24,7 @@ var TROUVAILLES = {
   liste: [
     // chapitre 2, branche « Contourner par la forêt » : le carnet du chasseur, dans les bois autour du péage (pas sur le péage)
     { id: 'a09', objet: 'atheria:archive_09', zone: [1296, -64, -368, 1936, 320, 272], sauf: [1560, -96, 1671, -1], chasse: 8,
-      indice: 'Un chasseur est passé par ces bois. Les infectés d\'ici ont peut-être gardé quelque chose de lui.' },
+      indice: 'Un chasseur est passé par ces bois. Les infectés du coin ont peut-être gardé un truc à lui.' },
     // bunker du relais (chapitre 3), avec le journal de l'opérateur
     { id: 'a13', objet: 'atheria:archive_13', zone: [-3744, -64, 1024, -3681, 320, 1087] },
     // campus Somaco (chapitre 5) : laboratoire, barre de verre, entrepôt est, étages de la tour, porte blindée du laboratoire
@@ -33,7 +33,7 @@ var TROUVAILLES = {
     { id: 'a17', objet: 'atheria:archive_17', zone: [4245, 66, -684, 4268, 80, -670] },
     { id: 'a18', objet: 'atheria:archive_18', zone: [4162, 76, -691, 4189, 100, -673] },
     { id: 'a19', objet: 'atheria:archive_19', zone: [4184, 62, -640, 4215, 90, -600], approche: [4200, 69, -608, 4],
-      indice: 'Quelque chose est resté contre la porte blindée du laboratoire.' },
+      indice: 'Y a un truc resté contre la porte blindée du labo.' },
     // tour du relais sur la crête (chapitre 3)
     { id: 'a29', objet: 'atheria:archive_29', zone: [-2064, 170, 1296, -2017, 320, 1343] },
     // Longoni : le guichet de la CAF
@@ -42,7 +42,7 @@ var TROUVAILLES = {
     { id: 'a38', objet: 'atheria:archive_38', zone: [-1072, 100, 1184, -1025, 140, 1231] },
     // Longoni, après la diffusion de la vraie voix (chapitre 5)
     { id: 'a39', objet: 'atheria:archive_39', zone: [2448, -64, -3088, 2623, 320, -2961], tag: 'titre_verite_sortie',
-      indice: 'Longoni n\'est plus tout à fait la même. Quelqu\'un a glissé quelque chose dans une caisse du camp.' },
+      indice: 'Longoni a un peu changé. Quelqu\'un a glissé un truc dans une caisse du camp.' },
     // la Puff du phare
     { id: 'p08', objet: 'atheria:puff_8', zone: [2904, 40, -2940, 2935, 130, -2909] }
   ],
@@ -163,7 +163,7 @@ function atheriaTrouvaillesTour(p) {
     if (!indices) indices = atheriaTrouvaillesLire(p, TROUVAILLES.cleIndices)
     if (indices.indexOf(t.id) >= 0) continue
     atheriaTrouvaillesNoter(p, TROUVAILLES.cleIndices, t.id)
-    var texte = t.indice || 'Cet endroit cache encore quelque chose. Fouille les caisses et les tonneaux.'
+    var texte = t.indice || 'Y a encore un truc caché ici. Fouille les caisses et les tonneaux.'
     try { atheriaHudAction(p, 'minecraft:spyglass', texte, '') } catch (e) { p.tell(Text.of(texte).gray()) }
     return   // un seul indice à la fois, le suivant au tour d'après
   }

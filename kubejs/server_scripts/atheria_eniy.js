@@ -160,7 +160,7 @@ function atheriaEniyTarifs(p, rayon) {
     if (rayon && a[6] != rayon) return
     var reste = atheriaEniyReste(a, p.server), perso = atheriaEniyResteJoueur(a, p)
     var ligne = a[1] + ' : ' + atheriaEniyPrix(a, p) + ' bons' + (a[9] ? ' [exclusif]' : '') + (reste == 0 ? '  (épuisé jusqu\'à lundi)' : '  (stock ' + reste + (perso < a[8] ? ', encore ' + perso + ' pour toi' : '') + ')')
-    if (a[5] > stade) p.tell(Text.darkGray(ligne + '  (« Reviens quand tu seras plus solide. »)'))
+    if (a[5] > stade) p.tell(Text.darkGray(ligne + '  (« Reviens quand t\'auras un peu plus de bouteille. »)'))
     else if (reste == 0 || perso == 0) p.tell(Text.darkGray(ligne + (perso == 0 ? '  (ta limite de la semaine)' : '')))
     else if (a[0] == promo) p.tell(Text.green(ligne + '  (promo de la semaine)'))
     else p.tell(Text.gray(ligne))
@@ -181,9 +181,9 @@ function atheriaEniyDire(p, ecran, texte, couleur) {
 function atheriaEniyAcheter(p, cle, ecran) {
   var a = ENIY_ARTICLES.filter(x => x[0] == cle)[0]
   if (!a) return 0
-  if (a[5] > atheriaEniyStade(p)) { atheriaEniyDire(p, ecran, 'Eniy : « Ça, c\'est pour les clients qui ont survécu un peu plus longtemps. Reviens plus tard. »', 'gray'); return 0 }
-  if (atheriaEniyReste(a, p.server) <= 0) { atheriaEniyDire(p, ecran, 'Eniy : « Rupture de stock. Arrivage lundi. Tu peux toujours précommander ta déception. »', 'red'); return 0 }
-  if (atheriaEniyResteJoueur(a, p) <= 0) { atheriaEniyDire(p, ecran, 'Eniy : « Un par client et par semaine pour ' + a[1].toLowerCase() + '. Je ne veux pas de revendeurs. À part moi. »', 'red'); return 0 }
+  if (a[5] > atheriaEniyStade(p)) { atheriaEniyDire(p, ecran, 'Eniy : « Ça, c\'est pour ceux qui ont tenu un peu plus longtemps que toi. Reviens plus tard. »', 'gray'); return 0 }
+  if (atheriaEniyReste(a, p.server) <= 0) { atheriaEniyDire(p, ecran, 'Eniy : « Rupture de stock. Ça revient lundi. »', 'red'); return 0 }
+  if (atheriaEniyResteJoueur(a, p) <= 0) { atheriaEniyDire(p, ecran, 'Eniy : « Un par client et par semaine pour ' + a[1].toLowerCase() + '. Pas de revendeurs. À part moi. »', 'red'); return 0 }
   var prix = atheriaEniyPrix(a, p)
   var dispo = atheriaCompter(p, 'atheria:bon_caf')
   if (dispo < prix) { atheriaEniyDire(p, ecran, a[1] + ' : ' + prix + ' bons. Il t\'en manque ' + (prix - dispo) + '. Eniy ne fait pas crédit.', 'red'); return 0 }
@@ -207,7 +207,7 @@ function atheriaEniyVendre(p, ecran) {
     total += gain
     lignes.push(lots * r[3] + ' ' + r[1] + ' : ' + gain + ' bons')
   })
-  if (total == 0) { atheriaEniyDire(p, ecran, 'Eniy : « Tu n\'as rien que je veuille. Des spores, des fragments, de la chair, et tout ce qui vient des Zamani : voilà ce qui se vend. »', 'gray'); return 0 }
+  if (total == 0) { atheriaEniyDire(p, ecran, 'Eniy : « T\'as rien qui m\'intéresse. Des spores, des fragments, de la chair, et tout ce qui vient des Zamani : c\'est ça qui se vend. »', 'gray'); return 0 }
   p.server.runCommandSilent('give ' + p.username + ' atheria:bon_caf ' + total)
   if (!ecran) lignes.forEach(l => p.tell(Text.gray(l)))
   atheriaEniyDire(p, ecran, 'Eniy te tend ' + total + ' bons. « Le marché te remercie. »', 'yellow')
@@ -255,7 +255,7 @@ function atheriaEniyPres(p) {
 function atheriaEniyBouton(p, action, cle) {
   if (!atheriaEniyPres(p)) {
     atheriaHud(p, { t: 'ecran', genre: 'fermer' })
-    p.tell(Text.gray('Eniy n\'est plus là. Retourne le voir pour commercer.'))
+    p.tell(Text.gray('Eniy est parti. Retourne le voir pour faire affaire.'))
     return 0
   }
   var ecran = {}

@@ -22,10 +22,10 @@ var MARCHE = {
     ['tacz_tactical_breaching:gas_mask', 'Masque à gaz et six filtres', 1, 25, [['atheria:filtre', 6]]]
   ],
   defis: [
-    [['minecraft:rotten_flesh'], 16, 'Seize morceaux de chair avariée. Ne demandez pas pourquoi.'],
-    [['atheria:poisson_seche'], 1, 'Un poisson séché. Bien sec. Je le saurai.'],
-    [['minecraft:poppy', 'minecraft:dandelion', 'minecraft:blue_orchid', 'minecraft:allium', 'minecraft:oxeye_daisy', 'minecraft:cornflower'], 1, 'Une fleur pour décorer ma boutique. Une vraie.'],
-    [['minecraft:egg'], 3, 'Trois œufs. Je fais un gâteau pour la fin du monde.']
+    [['minecraft:rotten_flesh'], 16, 'Seize morceaux de chair avariée. Demandez pas pourquoi.'],
+    [['atheria:poisson_seche'], 1, 'Un poisson séché. Bien sec, hein. Je vais vérifier.'],
+    [['minecraft:poppy', 'minecraft:dandelion', 'minecraft:blue_orchid', 'minecraft:allium', 'minecraft:oxeye_daisy', 'minecraft:cornflower'], 1, 'Une fleur pour ma boutique. Une vraie.'],
+    [['minecraft:egg'], 3, 'Trois œufs. Je fais un gâteau.']
   ]
 }
 
@@ -75,7 +75,7 @@ function marcheEcranTous(ctx, maj) {
 function marcheMiser(ctx, p, montant) {
   var l = ctx.d.lot
   if (!l || l.clos) return 'Pas de lot en vente en ce moment.'
-  if (!marcheSurPlace(p)) return 'Il faut être au marché, au camp des conteneurs de Longoni.'
+  if (!marcheSurPlace(p)) return 'Faut être au marché, au camp des conteneurs de Longoni.'
   if (l.chef == p.username) return 'Tu mènes déjà.'
   var mini = l.chef ? l.prix + 1 : l.prix
   if (montant < mini) return 'La mise doit être d\'au moins ' + mini + ' bons.'
@@ -99,7 +99,7 @@ function marcheAdjuger(ctx) {
     if (p && marcheRetirer(p, ['atheria:bon_caf'], ordre[i][1])) gagnant = [p, ordre[i][1]]
   }
   if (!gagnant) {
-    ctx.radio('Personne pour « ' + def[1] + ' » ? Tant pis, je le garde. Il prendra de la valeur.', 'Eniy :')
+    ctx.radio('Personne pour « ' + def[1] + ' » ? Tant pis, je le garde. Ça prendra de la valeur.', 'Eniy :')
   } else {
     var p = gagnant[0], prix = gagnant[1]
     if (!atheriaLiveFaux(p)) {
@@ -134,7 +134,7 @@ atheriaLiveDeclarer('marche', {
   },
   seconde: (ctx, s) => {
     var d = ctx.d
-    if (s == 20) ctx.radio('Les stands sont ouverts. Vendez, achetez, troquez : je ne prends rien sur vos affaires. Pour l\'instant.', 'Eniy :')
+    if (s == 20) ctx.radio('Les stands sont ouverts. Vendez, achetez, échangez : je prends rien sur vos ventes. Pour l\'instant.', 'Eniy :')
     // un nouveau lot
     // (un lot relancé par une mise de dernière seconde décale le suivant : jamais deux lots à la fois)
     if (d.lotsFaits < MARCHE.lots.length && s >= MARCHE.debutsLots[d.lotsFaits] && !d.lot) {
@@ -164,10 +164,10 @@ atheriaLiveDeclarer('marche', {
       if (gagne) {
         if (!atheriaLiveFaux(gagne)) ctx.server.runCommandSilent('give ' + gagne.username + ' atheria:bon_caf ' + MARCHE.bonsDefi)
         ctx.score(gagne, MARCHE.pointsDefi)
-        ctx.radio(gagne.username + ' remporte le défi. Je ne dirai pas ce que je vais en faire.', 'Eniy :')
+        ctx.radio(gagne.username + ' remporte le défi. Me demandez pas ce que je vais en faire.', 'Eniy :')
         d.defi = null
       } else if (s >= d.defi.fin) {
-        ctx.radio('Personne ? Bande d\'incapables. Défi annulé.', 'Eniy :')
+        ctx.radio('Personne ? Sérieux ? Défi annulé.', 'Eniy :')
         d.defi = null
       }
     }

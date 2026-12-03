@@ -7,15 +7,18 @@
   "angellow": {
    "lignes": [
     {
-     "texte": "Six... seven ! (Il fait le geste. Encore. Et encore.)"
+     "texte": "Six... seven !"
     }
    ],
    "choix": [
     {
-     "texte": "Faire le geste « 67 » avant lui",
+     "texte": "Lui faire le « 67 » avant lui",
      "actions": [
       {
        "commande": "tag {joueur} add angellow_respect"
+      },
+      {
+       "commande": "atheria_emote {joueur} six_seven 60"
       }
      ],
      "aller": "angellow_respect"
@@ -25,28 +28,51 @@
      "actions": [
       {
        "commande": "tag {joueur} add angellow_vu"
+      },
+      {
+       "commande": "atheria_emote {joueur} palm"
       }
      ],
      "fin": true
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} six_seven 120"
     }
    ]
   },
   "angellow_respect": {
    "lignes": [
     {
-     "texte": "(Il reste silencieux pour la première fois. Puis, à voix basse :) Respect."
+     "texte": "...Mdrrr t'es bon."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} s_incliner"
     }
    ]
   },
   "angellow_fait": {
    "lignes": [
     {
-     "texte": "(Il te salue d'un « 67 » discret, entre initiés.)"
+     "texte": "…"
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} six_seven 40"
     }
    ]
   },
   "repos": {
-   "texte": "Six... seven."
+   "texte": "Six... seven.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} six_seven 60"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

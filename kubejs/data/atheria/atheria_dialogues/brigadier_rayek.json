@@ -5,10 +5,10 @@
  "debut": "debut",
  "noeuds": {
   "q_ch1_checkpoint_ok": {
-   "texte": "Bien. Scanner, fiche, tampon. Et tu ne touches à rien."
+   "texte": "Bon. Scanner, fiche, tampon. Et tu touches à rien."
   },
   "q_ch1_checkpoint_refus": {
-   "texte": "Des papiers. Bien sûr. Dehors, la nuit tombe vite. Bonne chance."
+   "texte": "Ah, des papiers, évidemment. Dehors, la nuit tombe vite. Bon courage."
   },
   "q_ch1_checkpoint": {
    "lignes": [
@@ -20,12 +20,12 @@
      "texte": "J'en ai pas."
     },
     {
-     "texte": "Très bien. On a donc identifié le problème. Scanner, quarantaine, fiche, tampon. Si tu es contaminé, le protocole est plus court."
+     "texte": "Ok. Donc voilà le problème. Scanner, quarantaine, fiche, tampon. Et si t'es contaminé, ça ira beaucoup plus vite."
     }
    ],
    "choix": [
     {
-     "texte": "Allez-y, scannez-moi.",
+     "texte": "Vas-y, scanne-moi connard.",
      "style": "accepter",
      "actions": [
       {
@@ -41,17 +41,17 @@
      "aller": "q_ch1_checkpoint_ok"
     },
     {
-     "texte": "Je repasserai avec des papiers.",
+     "texte": "Je vais revenir avec tes papiers là mais me parle pas comme ça pd.",
      "style": "refuser",
      "aller": "q_ch1_checkpoint_refus"
     }
    ]
   },
   "q_ch1_checkpoint_fait": {
-   "texte": "Tu as ce qu'il te faut. Avance."
+   "texte": "T'as ce qu'il te faut. Bouge."
   },
   "repos": {
-   "texte": "Le guichet est fermé. Le guichet est toujours fermé."
+   "texte": "Le guichet est fermé. Il est toujours fermé, le guichet."
   },
   "debut": {
    "aiguillage": [

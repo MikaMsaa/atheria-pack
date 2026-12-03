@@ -5,22 +5,22 @@
  "debut": "debut",
  "noeuds": {
   "q_ch1_kamel_ok": {
-   "texte": "Prends cette clé et cette lampe. Les galeries ne pardonnent pas à ceux qui marchent dans le noir."
+   "texte": "Prends la clé et la lampe. Dans les galeries, si tu marches dans le noir, t'es mort."
   },
   "q_ch1_kamel_refus": {
-   "texte": "Alors garde le carnet. Tu reviendras quand tu auras compris ce que la PAF t'a vendu."
+   "texte": "Alors garde le carnet. Tu reviendras quand t'auras compris ce que la PAF t'a raconté."
   },
   "q_ch1_kamel": {
    "lignes": [
     {
-     "texte": "Baisse pas les yeux. Ici, c'est pas un concert. ...Attends. Ce carnet. Cette écriture. C'est celle de mon frère."
+     "texte": "Baisse les yeux. J'suis pas ton p'tit. ...Attends. Ce carnet. Cette écriture... C'est celle de mon frère."
     },
     {
      "nom": "Toi",
-     "texte": "La PAF dit qu'il a été exécuté."
+     "texte": "La PAF dit qu'ils l'ont exécuté."
     },
     {
-     "texte": "La PAF dit ce qui l'arrange. Rayade est parti vers le Bénara chercher l'origine de la voix. Il n'est jamais revenu. Alors qui ont-ils mis sur le quai ?"
+     "texte": "La PAF raconte ce qui l'arrange. Rayade est parti au Bénara chercher d'où venait la voix. Il est jamais revenu. Alors c'est qui qu'ils ont mis sur le quai ?"
     }
    ],
    "choix": [
@@ -44,17 +44,17 @@
      "aller": "q_ch1_kamel_ok"
     },
     {
-     "texte": "Ce n'est pas mon histoire.",
+     "texte": "C'est pas mon problème.",
      "style": "refuser",
      "aller": "q_ch1_kamel_refus"
     }
    ]
   },
   "q_ch1_kamel_fait": {
-   "texte": "Tu as ce qu'il te faut. Avance."
+   "texte": "T'as ce qu'il te faut. Bouge."
   },
   "repos": {
-   "texte": "Baisse pas les yeux. Ici, c'est pas un concert."
+   "texte": "J'aime trop RnBoi."
   },
   "debut": {
    "aiguillage": [

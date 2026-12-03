@@ -49,19 +49,19 @@ var LCINE = {
 // Textes d'Enhanced Celestials 2 (fr_fr du mod, super lune : kubejs/assets/enhancedcelestials2defaultlunarevents)
 var LCINE_LUNES = {
   'enhancedcelestials2defaultlunarevents:blood_moon': { genre: 'sang', nom: 'Lune de Sang',
-    texte: 'La "Lune de Sang" se lève... On peut entendre les bruits lointains des morts-vivants...', vagues: [1, 1, 2] },
+    texte: 'La lune de sang se lève... Au loin, on entend les morts bouger.', vagues: [1, 1, 2] },
   'enhancedcelestials2defaultlunarevents:super_blood_moon': { genre: 'sang', nom: 'Super Lune de Sang',
-    texte: 'La "Super Lune de Sang" se lève... On peut entendre les bruits lointains des morts-vivants...', vagues: [2, 2, 2] },
+    texte: 'La super lune de sang se lève... Au loin, on entend les morts bouger. Beaucoup.', vagues: [2, 2, 2] },
   'enhancedcelestials2defaultlunarevents:blue_moon': { genre: 'bleue', nom: 'Lune Bleue',
-    texte: 'La "Lune Bleue" se lève... Vous vous sentez chanceux !' },
+    texte: 'La lune bleue se lève... Ce soir, la chance est avec toi.' },
   'enhancedcelestials2defaultlunarevents:super_blue_moon': { genre: 'bleue', nom: 'Super Lune Bleue',
-    texte: 'La "Super Lune Bleue" se lève... Vous vous sentez chanceux !' },
+    texte: 'La super lune bleue se lève... Ce soir, la chance est vraiment avec toi.' },
   'enhancedcelestials2defaultlunarevents:harvest_moon': { genre: 'recolte', nom: 'Lune de Récolte',
-    texte: 'La "Lune de Récolte" se lève... Vos cultures fournissent une récolte exceptionnelle.' },
+    texte: 'La lune des récoltes se lève... Tes cultures vont bien donner.' },
   'enhancedcelestials2defaultlunarevents:super_harvest_moon': { genre: 'recolte', nom: 'Super Lune de Récolte',
-    texte: 'La "Super Lune de Récolte" se lève... Vos cultures fournissent une récolte exceptionnelle.' },
+    texte: 'La super lune des récoltes se lève... Tes cultures vont donner comme jamais.' },
   'enhancedcelestials2defaultlunarevents:super_moon': { genre: 'zoom', nom: 'Super Lune',
-    texte: 'La « Super Lune » se lève… Des slimes commencent à apparaître alentour.' }
+    texte: 'La super lune se lève... Des slimes commencent à sortir.' }
 }
 var LCINE_ESSAIS = {
   sang: 'enhancedcelestials2defaultlunarevents:blood_moon',

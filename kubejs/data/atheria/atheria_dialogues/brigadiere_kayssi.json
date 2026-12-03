@@ -5,20 +5,20 @@
  "debut": "debut",
  "noeuds": {
   "q_ch1_kayssi_ok": {
-   "texte": "Réfléchis vite. La clé de Kamel ou ta place ici. Pas les deux."
+   "texte": "Réfléchis vite. C'est la clé de Kamel ou ta place ici. Pas les deux."
   },
   "q_ch1_kayssi_refus": {
-   "texte": "Le Commandant n'aime pas attendre. L'offre tient jusqu'à ce qu'il change d'avis."
+   "texte": "Le Commandant aime pas attendre. L'offre tient tant qu'il change pas d'avis."
   },
   "q_ch1_kayssi": {
    "lignes": [
     {
-     "texte": "Le Commandant sait que tu aides Kamel. Il t'offre une place officielle. Ration, logement, vraie arme. Tu nous donnes la clé, tu rentres dans le système."
+     "texte": "Le Commandant Pax sait que t'aides Kamel. Il te propose une vraie place, à graille, un toit, un vrai gun. Tu nous passe la clé, et t'es des nôtres."
     }
    ],
    "choix": [
     {
-     "texte": "J'y réfléchis.",
+     "texte": "Je vais y réfléchir.",
      "style": "accepter",
      "actions": [
       {
@@ -31,29 +31,29 @@
      "aller": "q_ch1_kayssi_ok"
     },
     {
-     "texte": "Pas tant que Kamel a besoin de moi.",
+     "texte": "Non. Je ne deviendrai pas un keuf corrompu.",
      "style": "refuser",
      "aller": "q_ch1_kayssi_refus"
     }
    ]
   },
   "q_ch1_kayssi_fait": {
-   "texte": "Tu as ce qu'il te faut. Avance."
+   "texte": "T'as ce qu'il te faut. Bouge."
   },
   "kayssi_bandes": {
    "lignes": [
     {
-     "texte": "Donne-moi les bandes. Je n'ai pas envie de tirer."
+     "texte": "Donne-moi les bandes. J'ai pas envie de tirer."
     }
    ],
    "choix": [
     {
-     "texte": "Tu savais pour Rayade ?",
+     "texte": "T'étais au courant, pour Rayade ?",
      "actions": [],
      "aller": "kayssi_rayade"
     },
     {
-     "texte": "Montrer le journal de Pax",
+     "texte": "Lui montrer le journal de Pax",
      "actions": [
       {
        "commande": "execute as {joueur} if items entity @s container.* atheria:archive_33 run tag @s add q_ch5_kayssi"
@@ -68,7 +68,7 @@
      "aller": "kayssi_allie"
     },
     {
-     "texte": "Remettre les cassettes",
+     "texte": "Lui donner les cassettes",
      "actions": [
       {
        "commande": "execute as {joueur} if items entity @s container.* atheria:cassette_salto run clear @s atheria:cassette_salto 1"
@@ -93,21 +93,31 @@
   "kayssi_rayade": {
    "lignes": [
     {
-     "texte": "Je savais qu'il y avait des noms. Pas lesquels. J'ai signé des ordres sans poser toutes les questions. Je vais devoir vivre avec ça."
+     "texte": "Je savais qu'il y avait des noms. Pas lesquels. J'ai signé des ordres sans trop poser de questions. J'avoue que j'ai été conne sur ce coup là."
     }
    ]
   },
   "kayssi_allie": {
    "lignes": [
     {
-     "texte": "(Elle lit longtemps.) ...Il a choisi pour nous tous, depuis le début. Au CHM, je serai en face de lui."
+     "texte": "...Depuis le début, c'est lui qui décide pour tout le monde. Au CHM, je vais le niquer ce fumier."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} lire 80"
     }
    ]
   },
   "kayssi_merci": {
    "lignes": [
     {
-     "texte": "Merci. Le Commandant saura que tu as été raisonnable. (Elle ne te regarde pas en disant ça.)"
+     "texte": "Merci de ta coopération. Le Commandant saura que t'as été raisonnable."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} regarder_au_loin 80"
     }
    ]
   },
@@ -119,7 +129,7 @@
    ]
   },
   "repos": {
-   "texte": "Circule. Le Commandant n'aime pas les attroupements."
+   "texte": "Circule. Le Commandant Pax n'aime pas les attroupements."
   },
   "debut": {
    "aiguillage": [

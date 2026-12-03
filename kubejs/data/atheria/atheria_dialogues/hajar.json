@@ -7,26 +7,26 @@
   "q_ch4_hajar": {
    "lignes": [
     {
-     "texte": "Tu as un carnet. Je peux dessiner dedans ?"
+     "texte": "T'as un carnet. Je peux dessiner dedans ?"
     },
     {
      "nom": "Toi",
-     "texte": "Qui es-tu ?"
+     "texte": "T'es qui mdrrr ?"
     },
     {
-     "texte": "Zéro zéro sept. Avant, j'avais un autre nom. Ils l'ont écrit sur une étiquette. Je l'ai mangée."
+     "texte": "007. Avant, j'avais un vrai nom. Ils l'ont écrit sur une étiquette. Je l'ai graille."
     },
     {
      "nom": "Toi",
-     "texte": "Tu as peur ?"
+     "texte": "T'as peur ?"
     },
     {
-     "texte": "Pas des Comocos. Eux ne me demandent rien. Les vivants, oui."
+     "texte": "Pas des Comocos. Eux, ils me demandent rien. Les vivants, oui."
     }
    ],
    "choix": [
     {
-     "texte": "Lui tendre le carnet",
+     "texte": "Lui passer le carnet",
      "actions": [
       {
        "commande": "execute as {joueur} if items entity @s container.* atheria:carnet_survivant run tag @s add q_ch4_hajar"
@@ -46,10 +46,15 @@
    ]
   },
   "q_ch4_hajar_fait": {
-   "texte": "Tu as ce qu'il te faut. Avance."
+   "texte": "Pourquoi tu reviens me voir ? Tu veux mon snap ou quoi ?"
   },
   "repos": {
-   "texte": "(Elle dessine. Elle ne lève pas les yeux.)"
+   "texte": "…",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} lire 200"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

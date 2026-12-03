@@ -97,7 +97,7 @@ BlockEvents.rightClicked('atheria:reservoir_epave', event => {
   var joueur = event.player
   var main = event.item
   if ('' + main.id != 'atheria:kit_siphon') {
-    if (event.hand == 'MAIN_HAND' || '' + event.hand == 'MAIN_HAND') atheriaHudAction(joueur, 'atheria:bidon_essence', 'Il reste peut-être de l\'essence. Il faudrait un kit de siphonnage.', '')
+    if (event.hand == 'MAIN_HAND' || '' + event.hand == 'MAIN_HAND') atheriaHudAction(joueur, 'atheria:bidon_essence', 'Il reste peut-être de l\'essence. Faudrait un kit de siphonnage.', '')
     return
   }
 
@@ -111,7 +111,7 @@ BlockEvents.rightClicked('atheria:reservoir_epave', event => {
     joueur.give('atheria:bidon_essence')
     atheriaHudAction(joueur, 'atheria:bidon_essence', 'Tu récupères un bidon d\'essence.', 'vert')
   } else {
-    atheriaHudAction(joueur, 'atheria:bidon_essence', 'Réservoir sec. Quelqu\'un est passé avant toi.', '')
+    atheriaHudAction(joueur, 'atheria:bidon_essence', 'Réservoir vide. Quelqu\'un est passé avant toi.', '')
   }
   event.cancel()
 })
@@ -122,7 +122,7 @@ ItemEvents.rightClicked('atheria:kit_siphon', event => {
   var v = routeVehiculeProche(joueur, ROUTE.rayonVehicule)
   if (v == null) { atheriaHudAction(joueur, 'atheria:kit_siphon', 'Clic droit sur le réservoir d\'une épave, ou près d\'un véhicule.', ''); return }
   if (v.fuelTank.getFluidLevel() < 1000) { atheriaHudAction(joueur, 'atheria:kit_siphon', 'Pas assez de carburant à prendre dans ce véhicule.', ''); return }
-  if (('' + v.fuelTank.getFluid()) == 'lava') { atheriaHudAction(joueur, 'atheria:kit_siphon', 'Ce réservoir contient de la lave : le tuyau n\'y survivrait pas.', 'ambre'); return }
+  if (('' + v.fuelTank.getFluid()) == 'lava') { atheriaHudAction(joueur, 'atheria:kit_siphon', 'Y a de la lave dans ce réservoir. Ton tuyau tiendra pas.', 'ambre'); return }
   v.fuelTank.drain(ROUTE.siphonMb, true)
   routeUserKit(joueur, event.item)
   joueur.give('atheria:bidon_essence')
@@ -229,7 +229,7 @@ ItemEvents.rightClicked('atheria:carte_routiere', event => {
   atheriaHudAction(joueur, 'atheria:carte_routiere', 'Tu déplies la carte...', '')
   routeChercherVille(joueur, ville => {
     joueur.persistentData.putBoolean('atheria_carte_lecture', false)
-    if (ville == null) { atheriaHudAction(joueur, 'atheria:carte_routiere', 'Rien que tu ne connaisses déjà sur cette carte.', ''); return }
+    if (ville == null) { atheriaHudAction(joueur, 'atheria:carte_routiere', 'Rien que tu connais pas déjà sur cette carte.', ''); return }
     item.shrink(1)
     routeAnnoncer(joueur, ville, Text.gold('[Carte] '))
   })
@@ -242,7 +242,7 @@ function routeRadioVille(joueur) {
   var maintenant = joueur.level.getLevelData().getGameTime()
   var derniere = joueur.persistentData.getLong('atheria_radio_ville')
   if (derniere > 0 && maintenant - derniere < ROUTE.radioDelai) {
-    atheriaHudAction(joueur, 'atheria:radio_portative', 'Rien de nouveau sur les ondes. Réessaie demain.', '')
+    atheriaHudAction(joueur, 'atheria:radio_portative', 'Rien de neuf sur les ondes. Réessaie demain.', '')
     return
   }
   joueur.persistentData.putLong('atheria_radio_ville', maintenant)

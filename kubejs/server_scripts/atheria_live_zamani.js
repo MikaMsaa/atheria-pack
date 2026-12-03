@@ -36,7 +36,7 @@ function chasseVaincue(ctx, p) {
   if (d.vaincue) return
   d.vaincue = true
   ATHERIA_CARTE_CIBLES = []
-  if (!p) { ctx.radio('La Reine est tombée. Personne ne réclame la prime.', 'PAF :'); ctx.terminer(); return }
+  if (!p) { ctx.radio('La Reine est tombée. Personne réclame la prime.', 'PAF :'); ctx.terminer(); return }
   ctx.inscrire(p)
   ctx.score(p, CHASSE.points.coup)
   var a = typeof atheriaAlliance == 'function' ? atheriaAlliance(p) : { id: String(p.uuid), nom: String(p.username) }
@@ -57,7 +57,7 @@ function chasseVaincue(ctx, p) {
 atheriaLiveDeclarer('zamani', {
   titre: 'La chasse de Zamani',
   radio: 'paf',
-  annonce: 'Une tyrannosaure énorme est sortie du Parc de Zamani. On l\'appelle la Reine. La PAF paie ' + CHASSE.prime + ' bons CAF à chaque membre de l\'alliance qui l\'abat.',
+  annonce: 'Un T-rex énorme est sorti du Parc de Zamani. On l\'appelle la Reine. La PAF paye ' + CHASSE.prime + ' bons CAF à chaque membre de l\'alliance qui l\'abat.',
   rappel: 'La Reine de Zamani sort bientôt du parc. Prenez des armes lourdes et venez à plusieurs.',
   consigne: 'La Reine est marquée sur ta carte. Abats-la avec ton alliance : la prime est pour vous.',
   dureeMin: CHASSE.dureeMin,
@@ -131,7 +131,7 @@ atheriaLiveDeclarer('zamani', {
   },
   fin: ctx => {
     ATHERIA_CARTE_CIBLES = []
-    if (!ctx.d.vaincue) ctx.radio('La Reine s\'est enfoncée dans la jungle. La prime court toujours... jusqu\'à la prochaine fois.', 'PAF :')
+    if (!ctx.d.vaincue) ctx.radio('La Reine est repartie dans la jungle. La prime tient toujours, pour la prochaine fois.', 'PAF :')
     ctx.server.getAllLevels().forEach(level => level.getEntities().forEach(m => { if (m.tags.contains(ctx.marque)) m.discard() }))
   }
 })

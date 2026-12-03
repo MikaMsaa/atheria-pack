@@ -46,14 +46,14 @@ var ZONES_HISTOIRE = [
     cle: 'petite_terre', nom: 'Petite-Terre', passe: false, eau: true,
     boites: [[3216, ZH_BAS, -1810, 5200, ZH_HAUT, -200], [3500, ZH_BAS, -199, 5200, ZH_HAUT, 64]],
     ouverte: p => atheriaZoneMarque(p, 'traversee_ok'),
-    refus: 'Personne ne débarque à Petite-Terre sans traversée organisée. Chapitre 5 : la barge, le kwassa ou la pirogue.'
+    refus: 'On débarque pas à Petite-Terre comme ça. Chapitre 5 : la barge, le kwassa ou la pirogue.'
   },
   {
     // la tour Somaco (accueil et bureaux, ch5_4 et ch5_5) et le laboratoire central (ch5_6) ; le badge est sur le parking
     cle: 'somaco', nom: 'le bâtiment Somaco', passe: true, retenir: true,
     boites: [[4162, 70, -691, 4189, 96, -673], [4186, 62, -633, 4213, 85, -608]],
     ouverte: p => atheriaCompter(p, 'atheria:badge_somaco') > 0,
-    refus: 'Le lecteur de badge clignote en rouge. Il faut le badge Somaco, ou un passe-partout d\'Eniy.'
+    refus: 'Le lecteur de badge clignote rouge. Faut le badge Somaco, ou un passe-partout d\'Eniy.'
   },
   {
     // ouvertes à qui a rencontré Kamel au chapitre 1 (clé des galeries), quel que soit son choix ensuite
@@ -61,14 +61,14 @@ var ZONES_HISTOIRE = [
     boites: ZH_GALERIES,
     ouverte: p => atheriaZoneMarque(p, 'q_ch1_kamel') || atheriaZoneMarque(p, 'choix_ch1_passeurs') || atheriaZoneMarque(p, 'choix_ch1_paf') ||
       atheriaCompter(p, 'atheria:cle_galeries') > 0 || atheriaCompter(p, 'atheria:carte_galeries') > 0,
-    refus: 'La grille des galeries est cadenassée. Kamel en a la clé, à l\'entrée des galeries ; Eniy vend un passe-partout.'
+    refus: 'La grille des galeries est cadenassée. C\'est Kamel qui a la clé, à l\'entrée ; sinon Eniy vend un passe-partout.'
   },
   {
     // l'intérieur du CHM, toutes hauteurs (héliport compris) ; le parvis et la voie des ambulances restent ouverts
     cle: 'chm', nom: 'le CHM', passe: false,
     boites: [[2870, ZH_BAS, -1297, 2944, ZH_HAUT, -1245], [2883, 77, -1244, 2887, 81, -1230], [2876, ZH_BAS, -1229, 2911, ZH_HAUT, -1188]],
     ouverte: p => atheriaZoneMarque(p, 'acte_5'),
-    refus: 'Les portes du CHM sont barricadées de l\'intérieur. Elles ne s\'ouvriront que pour la dernière nuit.'
+    refus: 'Les portes du CHM sont barricadées de l\'intérieur. Elles s\'ouvriront que pour la dernière nuit.'
   }
 ]
 var ZONES_HISTOIRE_REGLAGES = { periode: 10, pause: 3000 }
@@ -138,7 +138,7 @@ ServerEvents.tick(event => {
       if (z.boites.length == 0 || (z.eau && p.isInWater()) || !atheriaZoneDedans(z, p) || atheriaZoneOuverte(z, p)) continue
       if (z.passe && atheriaRetirer(p, 'atheria:passe_eniy', 1) == 1) {
         p.addTag('atheria_ouvert_' + z.cle)
-        atheriaHudBanniere(p, 'signal', 'PASSE-PARTOUT D\'ENIY', null, 'Le passe-partout fait son office : ' + z.nom + ' t\'est ouvert pour de bon. « Satisfait ou satisfait. »')
+        atheriaHudBanniere(p, 'signal', 'PASSE-PARTOUT D\'ENIY', null, 'Le passe-partout fait son office : ' + z.nom + ' t\'est ouvert pour de bon. « Satisfait ou... satisfait. »')
         console.info('[Atheria zones] ' + p.username + ' ouvre ' + z.cle + ' avec le passe-partout')
         continue
       }
@@ -181,7 +181,7 @@ BlockEvents.rightClicked(event => {
   } else {
     p.addTag('atheria_badge_somaco_pris')
     p.give('atheria:badge_somaco')
-    atheriaHudAction(p, 'atheria:badge_somaco', 'Un badge au cordon, encore accroché au cou : Idriss, stagiaire.', 'ambre')
+    atheriaHudAction(p, 'atheria:badge_somaco', 'Un badge, toujours accroché au cou : Idriss, stagiaire.', 'ambre')
     console.info('[Atheria zones] ' + p.username + ' prend le badge Somaco')
   }
   event.cancel()
