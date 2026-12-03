@@ -42,7 +42,9 @@ function atheriaProgEtat(p) {
   var ancien = d.getBoolean('atheria_prog_ancien'), sec = d.getInt('atheria_prog_sec')
   return {
     debutant: !ancien && sec < PROG.debutantSec,
-    radio: ancien || sec >= PROG.radioSec || atheriaProgLongoni(p)
+    radio: ancien || sec >= PROG.radioSec || atheriaProgLongoni(p),
+    // l'objectif de quête (à droite) n'apparaît qu'après la première discussion avec Bakoutoubo (Mika 3/12)
+    objectif: ancien || p.tags.contains('bakoutoubo_rencontre') || sec >= PROG.debutantSec
   }
 }
 
@@ -52,11 +54,11 @@ function atheriaProgDebutant(p) {
 }
 
 function atheriaProgEnvoyer(p, force) {
-  var e = atheriaProgEtat(p), cle = (e.debutant ? 'd' : '-') + (e.radio ? 'r' : '-')
+  var e = atheriaProgEtat(p), cle = (e.debutant ? 'd' : '-') + (e.radio ? 'r' : '-') + (e.objectif ? 'o' : '-')
   var avant = PROG.envoye[p.username]
   if (!force && avant === cle) return
   PROG.envoye[p.username] = cle
-  atheriaHud(p, { t: 'progres', debutant: e.debutant, radio: e.radio })
+  atheriaHud(p, { t: 'progres', debutant: e.debutant, radio: e.radio, objectif: e.objectif })
   // la radio vient de s'ouvrir pendant la partie : la leçon l'explique (file du didacticiel, 2 min après la précédente)
   if (avant != null && avant.charAt(1) === '-' && e.radio && !p.persistentData.getBoolean('atheria_prog_ancien') && typeof atheriaDidaPlus === 'function')
     atheriaDidaPlus(p, 'radio')
@@ -80,6 +82,11 @@ PlayerEvents.loggedOut(event => {
 
 ServerEvents.tick(event => {
   var server = event.server
+  // objectif caché : il apparaît dans la seconde qui suit la discussion avec Bakoutoubo
+  if (server.tickCount % 20 == 0) server.players.forEach(p => {
+    var avant = PROG.envoye[p.username]
+    if (avant && avant.charAt(2) === '-' && p.tags.contains('bakoutoubo_rencontre')) atheriaProgEnvoyer(p, false)
+  })
   if (server.tickCount % PROG.periode) return
   server.players.forEach(p => {
     try {
