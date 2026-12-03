@@ -5,7 +5,7 @@
 var FP_REMPLACE = {
   'militaristic_armor:camo_boots': 'fracturepoint:beta7_boots',
   'militaristic_armor:camo_chestplate': 'fracturepoint:beta7_chestplate',
-  'militaristic_armor:camo_helmet': 'fracturepoint:beta7_helmet',
+  'militaristic_armor:camo_helmet': 'fracturepoint:nato_helmet',
   'militaristic_armor:camo_leggings': 'fracturepoint:beta7_leggings',
   'militaristic_armor:dessert_boots': 'fracturepoint:iz_boots_desert',
   'militaristic_armor:dessert_chestplate': 'fracturepoint:iz_chestplate_desert',

@@ -31,7 +31,7 @@ var TOURNOI = {
   pariMax: 20,
   points: { ko: 50, victoire: 40, champion: 100, equipe: 30 },
   kit: {
-    tete: 'fracturepoint:beta7_helmet', torse: 'fracturepoint:beta7_chestplate',
+    tete: 'fracturepoint:nato_helmet', torse: 'fracturepoint:beta7_chestplate',
     jambes: 'fracturepoint:beta7_leggings', pieds: 'fracturepoint:beta7_boots',
     objets: ['tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:glock_17",GunCurrentAmmoCount:17,HasBulletInBarrel:1b}] 1',
       'militaristic_armor:combat_knife 1', 'tacz:ammo[minecraft:custom_data={AmmoId:"tacz:9mm"}] 34']

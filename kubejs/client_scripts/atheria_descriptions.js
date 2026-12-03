@@ -61,7 +61,7 @@ var ATHERIA_DESCRIPTIONS = {
 "fracturepoint:iz_chestplate_urban": "Gilet porte-plaques camouflage urbain. Accepte des plaques de blindage.",
 "fracturepoint:iz_leggings_urban": "Pantalon militaire camouflage urbain.",
 "fracturepoint:iz_boots_urban": "Rangers camouflage urbain.",
-"fracturepoint:beta7_helmet": "Casque d'assaut Beta 7.",
+"fracturepoint:nato_helmet": "Casque d'assaut, renforcé.",
 "fracturepoint:beta7_chestplate": "Gilet d'assaut Beta 7. Accepte des plaques de blindage.",
 "fracturepoint:beta7_leggings": "Pantalon d'assaut Beta 7.",
 "fracturepoint:beta7_boots": "Rangers d'assaut Beta 7.",
