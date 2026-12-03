@@ -392,5 +392,233 @@
     "name": "atheria:interface/radio_appel_3"
    }
   ]
+ },
+ "vie.parle": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.villager.ambient",
+    "type": "event",
+    "weight": 3
+   },
+   {
+    "name": "minecraft:entity.wandering_trader.ambient",
+    "type": "event",
+    "weight": 2
+   },
+   {
+    "name": "minecraft:entity.villager.trade",
+    "type": "event",
+    "weight": 1
+   }
+  ]
+ },
+ "vie.oui": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.villager.yes",
+    "type": "event",
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity.wandering_trader.yes",
+    "type": "event",
+    "weight": 1
+   }
+  ]
+ },
+ "vie.non": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.villager.no",
+    "type": "event",
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity.wandering_trader.no",
+    "type": "event",
+    "weight": 1
+   }
+  ]
+ },
+ "vie.gemit": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.villager.hurt",
+    "type": "event",
+    "weight": 1
+   }
+  ]
+ },
+ "vie.garde": {
+  "sounds": [
+   {
+    "name": "minecraft:item.armor.equip_chain",
+    "type": "event",
+    "weight": 2
+   },
+   {
+    "name": "minecraft:item.armor.equip_iron",
+    "type": "event",
+    "weight": 1
+   }
+  ]
+ },
+ "vie.radio": {
+  "sounds": [
+   {
+    "name": "atheria:interface/radio_1"
+   },
+   {
+    "name": "atheria:interface/radio_2"
+   },
+   {
+    "name": "atheria:interface/radio_3"
+   }
+  ]
+ },
+ "vie.peche": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.fishing_bobber.throw",
+    "type": "event",
+    "weight": 1
+   },
+   {
+    "name": "minecraft:entity.fishing_bobber.splash",
+    "type": "event",
+    "weight": 1
+   }
+  ]
+ },
+ "vie.metal": {
+  "sounds": [
+   {
+    "name": "minecraft:block.anvil.use",
+    "type": "event",
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block.smithing_table.use",
+    "type": "event",
+    "weight": 2
+   },
+   {
+    "name": "minecraft:block.chain.place",
+    "type": "event",
+    "weight": 1
+   }
+  ]
+ },
+ "vie.cuisine": {
+  "sounds": [
+   {
+    "name": "minecraft:block.campfire.crackle",
+    "type": "event",
+    "weight": 2
+   },
+   {
+    "name": "minecraft:block.furnace.fire_crackle",
+    "type": "event",
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block.smoker.smoke",
+    "type": "event",
+    "weight": 1
+   }
+  ]
+ },
+ "vie.soins": {
+  "sounds": [
+   {
+    "name": "minecraft:item.armor.equip_leather",
+    "type": "event",
+    "weight": 2
+   },
+   {
+    "name": "minecraft:item.bottle.fill",
+    "type": "event",
+    "weight": 1
+   },
+   {
+    "name": "minecraft:item.bundle.insert",
+    "type": "event",
+    "weight": 1
+   }
+  ]
+ },
+ "vie.bois": {
+  "sounds": [
+   {
+    "name": "minecraft:block.wood.hit",
+    "type": "event",
+    "weight": 3
+   },
+   {
+    "name": "minecraft:block.barrel.close",
+    "type": "event",
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block.wood.place",
+    "type": "event",
+    "weight": 1
+   }
+  ]
+ },
+ "vie.champs": {
+  "sounds": [
+   {
+    "name": "minecraft:item.hoe.till",
+    "type": "event",
+    "weight": 2
+   },
+   {
+    "name": "minecraft:block.crop.break",
+    "type": "event",
+    "weight": 1
+   },
+   {
+    "name": "minecraft:block.grass.break",
+    "type": "event",
+    "weight": 1
+   }
+  ]
+ },
+ "vie.eau": {
+  "sounds": [
+   {
+    "name": "minecraft:item.bucket.fill",
+    "type": "event",
+    "weight": 1
+   },
+   {
+    "name": "minecraft:item.bucket.empty",
+    "type": "event",
+    "weight": 1
+   }
+  ]
+ },
+ "vie.gravats": {
+  "sounds": [
+   {
+    "name": "minecraft:block.gravel.break",
+    "type": "event",
+    "weight": 2
+   },
+   {
+    "name": "minecraft:block.stone.break",
+    "type": "event",
+    "weight": 1
+   }
+  ]
+ },
+ "vie.gong": {
+  "sounds": [
+   {
+    "name": "minecraft:block.anvil.place",
+    "type": "event"
+   }
+  ]
  }
 }
