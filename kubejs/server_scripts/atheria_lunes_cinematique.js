@@ -40,6 +40,9 @@ var LCINE = {
   Mob: Java.loadClass('net.minecraft.world.entity.Mob'),
   LightLayer: Java.loadClass('net.minecraft.world.level.LightLayer'),
   OEIL: 1.62,
+  // entrée en douceur (Récit 1.1, Mika 03/12) : la caméra quitte les yeux du joueur et rejoint le plan de la lune
+  // pendant que les bandes arrivent ; le film commence après. Les renforts sont décalés d'autant.
+  ENTREE: 1.5,
   CLE: 'atheria_lune_vue',
   ATTENTE_CONNEXION_MS: 30000,
   NUIT_LUNE: 13300,
@@ -283,11 +286,15 @@ function lcPlanTour(level, P, depart) {
   return null
 }
 
-// Plan 3 : de derrière le joueur jusque dans ses yeux, à son regard exact
+// Plan 3 : de derrière le joueur jusqu'au-dessus de son épaule droite, dans l'axe de son regard. Récit 1.1 finit
+// le trajet tout seul (retour en douceur vers la caméra de jeu : yeux, ou épaule de Shoulder Surfing par défaut).
 function lcPlanRetour(level, P, lacet, tangage) {
-  var E = [P[0], P[1] + LCINE.OEIL, P[2]]
   var r = lacet * Math.PI / 180
   var avant = [-Math.sin(r), 0, Math.cos(r)]
+  var droite = [-Math.cos(r), 0, -Math.sin(r)]
+  var O = [P[0], P[1] + LCINE.OEIL, P[2]]
+  var E = lcAdd(lcAdd(O, avant, -2.4), droite, 0.7); E[1] += 0.3
+  if (!lcTrajet(level, O, E)) E = O
   var essais = [[4, 2.2], [2.8, 1.6], [1.6, 1], [0.8, 0.6], [0, 1.2]]
   for (var i = 0; i < essais.length; i++) {
     var A = lcAdd(E, avant, -essais[i][0]); A[1] += essais[i][1]
@@ -318,7 +325,6 @@ function lcScenario(p, idLune) {
   // 1. la lune
   var p1 = lcPlanLune(level, P, lune)
   plans.push({ duree: 4, doux: true, regard: rel(p1.regard), points: p1.pts.map(v => ({ pos: rel(v) })) })
-  ev.push({ t: 0, fondu: 'ouverture', duree: 1 })
   ev.push({ t: 0.6, titre: info.nom, duree: 3 })
   if (info.texte) ev.push({ t: 1.2, texte: info.texte, duree: 5.8 })
   t = 4
@@ -360,7 +366,7 @@ function lcScenario(p, idLune) {
   }
   t += 3.5
 
-  // 3. retour dans les yeux du joueur
+  // 3. retour derrière le joueur (Récit le ramène ensuite à la caméra de jeu)
   coupe(t)
   var rg = lcRegard(p)
   var p3 = lcPlanRetour(level, P, rg[0], rg[1])
@@ -369,8 +375,9 @@ function lcScenario(p, idLune) {
 
   var s = {
     _aide: 'Cinématique de lune calculée par kubejs/server_scripts/atheria_lunes_cinematique.js pour ' + p.username + ' (' + idLune + ')',
-    passable: 'toujours', origine: 'joueur', attente: 0, bandes: true, debut_noir: true, eviter_sol: false,
-    plans: plans, evenements: ev
+    // montrer_joueur : on voit le joueur sous la lune, comme en jeu à l'épaule
+    passable: 'toujours', origine: 'joueur', attente: 0, entree: LCINE.ENTREE, bandes: true, debut_noir: false, eviter_sol: false,
+    montrer_joueur: true, plans: plans, evenements: ev
   }
   return { scenario: s, duree: t, renfort: renfort, plan2: renfort ? 4 : -1 }
 }
@@ -381,7 +388,7 @@ function lcRenforts(server, level, r) {
   LCINE.renforts.push({ x: r.site.x, y: r.site.y, z: r.site.z, t: Date.now() })
   var types = (typeof ATHERIA_HORDE == 'object' && ATHERIA_HORDE.dakouane) ? ATHERIA_HORDE.dakouane : ['minecraft:zombie']
   r.vagues.forEach((n, i) => {
-    server.scheduleInTicks(Math.round((4.2 + i * 1.0) * 20), () => {
+    server.scheduleInTicks(Math.round((LCINE.ENTREE + 4.2 + i * 1.0) * 20), () => {
       for (var k = 0; k < n; k++) {
         var x = r.site.x + (Math.random() * 6 - 3), z = r.site.z + (Math.random() * 6 - 3)
         var y = lcSol(level, x, z)

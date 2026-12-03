@@ -5,7 +5,7 @@
 //  - la mention « Droits CAF » de la carte suit la quête « Dossier CAF ».
 // atheria_intro_video.js appelle atheriaAccueilReveil(p) quand la partie en direct de l'intro démarre.
 var ACCUEIL = {
-  zoomTicks: 130,                       // intro.json : zoom d'arrivée de 6 s, plus une marge
+  zoomTicks: 112,                       // intro.json : zoom de 6 s, fondu au noir de 5,2 à 6 s -> les paupières (noires) prennent le relais à 5,6 s, sans image entre les deux (Mika 3/12)
   prologue: '522B8EA208476ED8',         // chapitre FTB Quests « Prologue »
   caf: '2ED5CAB404CB326D',              // quête « Dossier CAF »
   rayek: [2479.5, 66, -2953.5],         // atheria_pnj_quete.js
