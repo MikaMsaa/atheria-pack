@@ -48,5 +48,5 @@ ajouter la classe touchée à `classes-modifiees.txt`. `COMPLET=1` fabrique un j
 
 ## Mettre sur le serveur
 
-Seulement sur le signal de Mika : remplacer `mods/atheria-ile.jar` par le jar construit
+Seulement sur le signal de Mika : remplacer `mods/atheria-ile.jar` par le jar construit (celui posé sur le serveur est gardé dans `dist/`)
 (garder le nom `atheria-ile.jar`), puis redémarrer.
