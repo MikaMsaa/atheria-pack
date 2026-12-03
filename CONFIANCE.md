@@ -28,9 +28,18 @@ SHA-256 est listée dans [`index.toml`](index.toml) : tu peux la comparer avec c
 
 5. si ton lanceur donne au jeu moins de mémoire que le pack n'en demande (5120 Mo sur un PC de 13 Go ou plus), il relance
    le jeu tout de suite avec la bonne valeur, avant le chargement des mods (quelques secondes, au lieu d'un second
-   chargement complet). Il te pose la question d'abord, sauf si tu as choisi « relancer sans demander »
-   (`relance_memoire=auto` dans `config/atheria-confiance.properties`). Rien n'est changé dans ton lanceur ni sur ton PC.
-   Pour ne plus jamais être relancé : mets cette mémoire maximale dans les réglages de l'instance de ton lanceur.
+   chargement complet). Il te pose la question d'abord, sauf si tu as coché « Régler la mémoire du jeu tout seul »
+   (`relance_memoire=auto` dans `config/atheria-confiance.properties`).
+   - **Avec Prism et ce choix coché**, la valeur est aussi gardée dans ton instance : deux lignes seulement
+     (`OverrideMemory` et `MaxMemAlloc`) du fichier `instance.cfg` de l'instance Atheria, avec une copie d'origine
+     `instance.cfg.atheria-avant`. Prism la prend en compte à son prochain démarrage : plus aucune relance ensuite.
+     Si tu changes la mémoire toi-même dans Prism, le pack le voit et n'y touche plus jamais
+     (`manuel=oui` dans `atheria_reglages/memoire-lanceur.properties`). Plus que la valeur conseillée, c'est accepté.
+   - **Avec Modrinth App**, rien n'est écrit dans l'appli (ses réglages sont dans sa propre base de données) : la
+     relance rapide reste, ou tu mets la valeur une fois dans Paramètres de l'instance > Java et mémoire.
+   - **Moins de 4 Go (4096 Mo), le jeu ne démarre pas**, même si c'est toi qui as baissé la valeur : une partie avec
+     si peu de mémoire serait pleine de saccades. Une fenêtre propose « Relancer avec la bonne valeur » ou « Quitter »,
+     et dit quoi mettre dans ton lanceur. Un PC de moins de 6 Go de mémoire en tout ne peut pas faire tourner Atheria.
 
 Sans internet, le jeu démarre avec les fichiers déjà installés.
 Pour couper la mise à jour : crée un fichier vide `atheria-maj.desactive` dans le dossier de l'instance.
