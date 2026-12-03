@@ -10,7 +10,8 @@ NetworkEvents.dataReceived('atheria_emote', event => {
   if (ATHERIA_EMOTES == null) return
   try {
     var d = event.data
-    ATHERIA_EMOTES.jouer(d.getInt('id'), d.getString('e'), d.getInt('d'), d.getInt('l'))
+    if (d.getString('e') == 'stop') ATHERIA_EMOTES.arreter(d.getInt('id'))
+    else ATHERIA_EMOTES.jouer(d.getInt('id'), d.getString('e'), d.getInt('d'), d.getInt('l'))
   } catch (e) {
     console.error('[Atheria Emotes] ' + e)
   }
@@ -30,5 +31,26 @@ NetworkEvents.dataReceived('atheria_masques', event => {
     ATHERIA_MASQUES.definir(event.data.getString('u'))
   } catch (e) {
     console.error('[Atheria Masques] ' + e)
+  }
+})
+
+// Soin du joueur local (bandage, pansement) : First Aid n'utilise l'objet que côté client, les autres ne le voient pas.
+// On annonce le début et la fin au serveur, qui relaie l'emote aux joueurs proches (kubejs/server_scripts/atheria_emotes.js).
+var ATHERIA_ACTIONS = null, ATHERIA_ACTION_ENVOYEE = ''
+try {
+  ATHERIA_ACTIONS = Java.loadClass('fr.atheria.emotes.Actions')
+} catch (e) {
+  console.error('[Atheria Emotes] actions absentes : ' + e)
+}
+
+ClientEvents.tick(event => {
+  if (ATHERIA_ACTIONS == null || Client.player == null) return
+  var a = '' + ATHERIA_ACTIONS.actionLocale()
+  if (a == ATHERIA_ACTION_ENVOYEE) return
+  ATHERIA_ACTION_ENVOYEE = a
+  try {
+    Client.player.sendData('atheria_action', { e: a })
+  } catch (e) {
+    console.error('[Atheria Emotes] ' + e)
   }
 })

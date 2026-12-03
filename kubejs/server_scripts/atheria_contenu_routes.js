@@ -82,6 +82,7 @@ ItemEvents.rightClicked('atheria:bidon_essence', event => {
   var verse = reservoir.fill(fluide, Tank.WILDCARD_FLUID_MOD, ROUTE.bidonMb, true)
   if (verse <= 0) { atheriaHudAction(joueur, 'atheria:bidon_essence', 'Le carburant refuse de passer.', 'ambre'); return }
   event.item.shrink(1)
+  atheriaEmoteJouer(joueur, 'examiner_sol', 50)
   routeSon(joueur, 'minecraft:item.bucket.empty', 0.8)
   atheriaHudAction(joueur, 'atheria:bidon_essence', 'Réservoir : ' + Math.round(reservoir.getFluidLevel()) + ' / ' + reservoir.getMaxLevel() + ' mB', 'vert', reservoir.getFluidLevel() / reservoir.getMaxLevel())
   })
@@ -104,6 +105,7 @@ BlockEvents.rightClicked('atheria:reservoir_epave', event => {
   var b = event.block
   routeUserKit(joueur, main)
   b.set('atheria:carrosserie')
+  atheriaEmoteJouer(joueur, 'examiner_sol', 60)
   bruitAttirer(joueur.level, b.x, b.y, b.z, ROUTE.siphonBruit, 'siphon')
   routeSon(joueur, 'minecraft:item.bucket.fill', 0.7)
   routeXp(joueur, 8)
@@ -124,6 +126,7 @@ ItemEvents.rightClicked('atheria:kit_siphon', event => {
   if (v.fuelTank.getFluidLevel() < 1000) { atheriaHudAction(joueur, 'atheria:kit_siphon', 'Pas assez de carburant à prendre dans ce véhicule.', ''); return }
   if (('' + v.fuelTank.getFluid()) == 'lava') { atheriaHudAction(joueur, 'atheria:kit_siphon', 'Y a de la lave dans ce réservoir. Ton tuyau tiendra pas.', 'ambre'); return }
   v.fuelTank.drain(ROUTE.siphonMb, true)
+  atheriaEmoteJouer(joueur, 'examiner_sol', 60)
   routeUserKit(joueur, event.item)
   joueur.give('atheria:bidon_essence')
   routeSon(joueur, 'minecraft:item.bucket.fill', 0.7)
@@ -150,6 +153,7 @@ ItemEvents.rightClicked('atheria:pieces_vehicule', event => {
   for (var i = 0; i < v.allParts.size(); i++) soigner(v.allParts.get(i))
   if (repare <= 0) { atheriaHudAction(joueur, 'atheria:pieces_vehicule', 'Ce véhicule n\'a rien à réparer.', ''); return }
   event.item.shrink(1)
+  atheriaEmoteJouer(joueur, 'sp_fouiller_dans_un_tas', 80)
   routeSon(joueur, 'minecraft:block.anvil.use', 1.3)
   routeXp(joueur, 10)
   atheriaHudAction(joueur, 'atheria:pieces_vehicule', 'Réparations faites : ' + Math.round(repare) + ' points de dégâts en moins.', 'vert')
@@ -227,6 +231,7 @@ ItemEvents.rightClicked('atheria:carte_routiere', event => {
   if (joueur.persistentData.getBoolean('atheria_carte_lecture')) return
   joueur.persistentData.putBoolean('atheria_carte_lecture', true)
   atheriaHudAction(joueur, 'atheria:carte_routiere', 'Tu déplies la carte...', '')
+  atheriaEmoteJouer(joueur, 'lire_carte', 80)
   routeChercherVille(joueur, ville => {
     joueur.persistentData.putBoolean('atheria_carte_lecture', false)
     if (ville == null) { atheriaHudAction(joueur, 'atheria:carte_routiere', 'Rien que tu connais pas déjà sur cette carte.', ''); return }
