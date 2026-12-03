@@ -1379,7 +1379,6 @@ hash = "693643b1d393cbb3ea7f062afc4474fcd66e4036c4f8d7c056434979cbf512d1"
 [[files]]
 file = "config/voicechat/voicechat-client.properties"
 hash = "acde014ccbd52e65199c6b29d081aaee1476b27b82a5dec564d7fbf87dca33cf"
-preserve = true
 
 [[files]]
 file = "config/voicechat/voicechat-server.properties"
@@ -4442,6 +4441,10 @@ file = "kubejs/assets/flashlight/lang/fr_fr.json"
 hash = "0ec3088bb3434ac4d9903386a7e636198b4de11893af1e49a16a4fb7dfc9a47e"
 
 [[files]]
+file = "kubejs/assets/fracturepoint/lang/fr_fr.json"
+hash = "5405520326093c96d55e3307baf759117ef625fd75bab4122ebe1e413c38750c"
+
+[[files]]
 file = "kubejs/assets/ftblibrary/lang/fr_fr.json"
 hash = "7e27d612c3a26d3a65291e9ade4a153bbf5ea3d74739fd1bf43900c4728e6f6b"
 
@@ -5111,7 +5114,7 @@ hash = "c8f237c9af466084c67c5f76da3a460cf85ea4c72e18ec07c14a4dc81fe3c830"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_descriptions.js"
-hash = "8dcba7de8004dda5fd1eea8efa1ae449d7beaca58e3bb9edb3d924073cffc18a"
+hash = "2ac39766b52c87af448e48d2e452901d9fdde2dbe40d06b72030236c0db1848b"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_doublons.js"
@@ -5120,6 +5123,10 @@ hash = "ced195cb7b9c588b4cb6d4c310b3b15a5de59ec2b619e7b66e81ac1f91abe728"
 [[files]]
 file = "kubejs/client_scripts/atheria_emotes.js"
 hash = "fea6c44f5b02cb5840ebf1303e8771f0e195d1a8134a9b4e37aa76f49eb66cad"
+
+[[files]]
+file = "kubejs/client_scripts/atheria_fracture_point.js"
+hash = "4b0ff72ba242289c7f7f0703c663bac7570a2d64f8c3626501d06ca5da4339bb"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_guide.js"
@@ -5200,6 +5207,10 @@ hash = "e00a67922942660d77c213379b5128a46c5abc894178b0be04006d325ff5f6b3"
 [[files]]
 file = "kubejs/config/web_server.json"
 hash = "ccc71fc72b73eb266c818519b2abf5e84ae96783d6b1ed2597d31ce815c1e578"
+
+[[files]]
+file = "kubejs/server_scripts/atheria_fracture_point.js"
+hash = "4558d1dfc3f0d1b814242634c731d0773d2d8b87de3efdec7e454e4b8708a579"
 
 [[files]]
 file = "kubejs/startup_scripts/atheria_archives_textes.js"
@@ -5456,6 +5467,11 @@ hash = "50f0fe22bec82ed6336a259931394271a1ebb71bb77e682ee233d96134305ccd"
 metafile = true
 
 [[files]]
+file = "mods/cosy-critters.pw.toml"
+hash = "b3035edda00323cd2439177ee1e8df738a9ceae12428a4fc7233293269323672"
+metafile = true
+
+[[files]]
 file = "mods/create-deco.pw.toml"
 hash = "67a405e6307f900d168deaa954a4309c3b44a6025e4efd7b8e774b6f9d3a69cd"
 metafile = true
@@ -5656,6 +5672,11 @@ hash = "c9f1d5f4883252ca57b26c2fd4264a12f3b407be21097bbfefacdcb9fa9d7e4a"
 metafile = true
 
 [[files]]
+file = "mods/fracturepoint.pw.toml"
+hash = "2fee193b7618d54062de5c736e32229a091a1adbe3208ab4bec8365656200570"
+metafile = true
+
+[[files]]
 file = "mods/ftb-library-forge.pw.toml"
 hash = "63b975227bc312dea2e563e66fd7336a6d84dcff789b5d050e1b868f68014baa"
 metafile = true
@@ -5738,6 +5759,11 @@ metafile = true
 [[files]]
 file = "mods/improved-mobs.pw.toml"
 hash = "ab0928c81d3f51116315f3733bc92fe44abc6dbf1e1ea5433de22e6b1692e37c"
+metafile = true
+
+[[files]]
+file = "mods/interactive-foliage.pw.toml"
+hash = "84187d5a17d81081749fa21f7e5aa8af1a1bd82a78aff5c7d25cdac62d707978"
 metafile = true
 
 [[files]]
@@ -6146,6 +6172,11 @@ hash = "c7e7206384e1d5ab7caecc643dda50dae1886312e0aeca5aaef8852bb6b11b4e"
 metafile = true
 
 [[files]]
+file = "mods/sway.pw.toml"
+hash = "d64f01d1be1eae8017715be1ba7d766975df58c87da9eb8814329292aba01c8f"
+metafile = true
+
+[[files]]
 file = "mods/tacz-1.21.1.pw.toml"
 hash = "71944dea59c3df21fd71d4ea2d75d3e34ab159c2c39f047269e14b203416afb5"
 metafile = true
@@ -6406,7 +6437,6 @@ hash = "a8a1e0772bd89918568899a11afb15561aa0f421ed09cae05b3f3ab34beca594"
 [[files]]
 file = "xaero/world-map/Multiplayer_91.197.6.18/null/dimension_config.txt"
 hash = "ba583361beeea8e14375f9f82abce882f3e0fae27497c2ff449121938087c41a"
-preserve = true
 
 [[files]]
 file = "xaero/world-map/Multiplayer_91.197.6.18/null/mw$-1269157683/-10_-1.zip"
@@ -11835,4 +11865,3 @@ hash = "e5e1ad5b321351403357e19c8039a8a237e1969dc1a6b8b02953b60becdf338c"
 [[files]]
 file = "xaero/world-map/Multiplayer_91.197.6.18/server_config.txt"
 hash = "27e512b622e3b07302d1c5700afc1681a5f330e65975b373c114b7378e39eba9"
-preserve = true

@@ -16,7 +16,7 @@ var MARCHE = {
   dureeDefi: 240, bonsDefi: 10, pointsDefi: 30,
   lots: [
     ['sophisticatedbackpacks:diamond_backpack', 'Sac à dos renforcé', 1, 30],
-    ['militaristic_armor:night_vision_goggles', 'Lunettes de vision nocturne', 1, 40],
+    ['fracturepoint:simple_nvg_goggles', 'Lunettes de vision nocturne simples', 1, 40],
     ['atheria:chocolat_dubai', 'Caisse de chocolat de Dubaï', 10, 15],
     ['militaristic_armor:stimpack', 'Trois stimpacks militaires', 3, 30],
     ['tacz_tactical_breaching:gas_mask', 'Masque à gaz et six filtres', 1, 25, [['atheria:filtre', 6]]]
