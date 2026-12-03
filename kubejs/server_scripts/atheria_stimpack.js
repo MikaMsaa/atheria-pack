@@ -13,7 +13,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingEntityUse
   var server = ent.level.server, u = '' + ent.uuid   // ent.uuid : KubeJS renomme getStringUUID() en getStringUuid(), l'ancien nom n'existe plus
   server.runCommandSilent('damage ' + u + ' 3 create_fallout:needled')
   server.runCommandSilent('effect give ' + u + ' minecraft:regeneration 4 5')
-  server.runCommandSilent('execute at ' + u + ' run playsound minecraft:entity.item.break ambient @a ~ ~ ~ 1 1')
+  server.runCommandSilent('execute at ' + u + ' run playsound minecraft:entity.item.break player @a ~ ~ ~ 0.6 1')
   if (('' + stack.id) !== 'create_fallout:stimpack') return
   if (ent.isPlayer() && ent.isCreative()) return
   if (stack.isDamageableItem()) {

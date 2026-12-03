@@ -142,8 +142,8 @@ atheriaLiveDeclarer('puffs', {
         pf.pose = true
         puffsAfficher(ctx, pf)
       }
-      // il tinte (toutes les 4 s), pour qui est à moins d'une vingtaine de blocs
-      if (s % 4 == pf.n % 4) ctx.server.runCommandSilent('playsound minecraft:block.amethyst_block.chime ambient @a ' + (pf.x + 0.5) + ' ' + (pf.y + 0.5) + ' ' + (pf.z + 0.5) + ' 1.4 1.6')
+      // il tinte (toutes les 6 s, hauteur variée : un repère sans devenir lancinant), à une vingtaine de blocs
+      if (s % 6 == pf.n % 6) ctx.server.runCommandSilent('playsound minecraft:block.amethyst_block.chime neutral @a ' + (pf.x + 0.5) + ' ' + (pf.y + 0.5) + ' ' + (pf.z + 0.5) + ' 1.3 ' + (1.5 + Math.random() * 0.2).toFixed(2))
       proches.forEach(p => {
         if (pf.trouve) return
         var dx = p.x - (pf.x + 0.5), dz = p.z - (pf.z + 0.5)

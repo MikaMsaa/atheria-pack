@@ -279,7 +279,7 @@ function tournoiCommencer(ctx, s) {
     tournoiArmer(ctx, p)
     ctx.action(p, 'tacz:modern_kinetic_gun', 'À toi ! Même kit pour tous, rien à perdre : ton sac t\'attend. Dernier debout gagne.', 'ambre')
   }))
-  ctx.server.runCommandSilent('playsound minecraft:block.bell.use master @a ' + c[0] + ' ' + tournoiSol(level, c[0], c[1]) + ' ' + c[1] + ' 4 1')
+  ctx.server.runCommandSilent('playsound minecraft:block.bell.use block @a ' + c[0] + ' ' + tournoiSol(level, c[0], c[1]) + ' ' + c[1] + ' 4 1')
   ctx.radio('Combat ! ' + tournoiNoms(m.a) + ' contre ' + tournoiNoms(m.b) + '. Angellow lève le bras : « six… seven ! »', 'Zaida :')
 }
 

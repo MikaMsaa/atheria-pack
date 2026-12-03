@@ -139,7 +139,7 @@ atheriaLiveDeclarer('portes', {
       if (typeof REPERES !== 'undefined') REPERES['portes_' + g] = { nom: 'Réfugiés ' + (g + 1), ini: 'R', x: d.groupes[g].x, y: 70, z: d.groupes[g].z, couleur: 14 }
     }
     ctx.joueurs().forEach(p => { if (!atheriaLiveFaux(p) && typeof atheriaRepere === 'function') for (var i = 0; i < PORTES.groupes; i++) atheriaRepere(p, 'portes_' + i) })
-    ctx.server.runCommandSilent('execute as @a at @s run playsound minecraft:event.raid.horn master @s ~ ~ ~ 0.8 0.7')
+    ctx.server.runCommandSilent('execute as @a at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.6 0.7')
     ctx.radio('Décret d\'urgence : les portes de Longoni fermeront dans 20 minutes, jusqu\'à nouvel ordre. Cinq groupes de réfugiés attendent dehors. Leurs positions sont sur vos cartes.', 'PAF, haut-parleur :')
   },
   seconde: (ctx, s) => {
@@ -215,7 +215,7 @@ atheriaLiveDeclarer('portes', {
       level.getEntities().forEach(m => { if (m.tags.contains('atheria_refugie') && m.tags.contains(ctx.marque)) { dehors++; m.discard() } })
       // groupes que personne n'est allé chercher : ils restent dehors aussi
       d.groupes.forEach((pt, g) => { if (!pt.fait) dehors += 2 + (g % 2) })
-      ctx.server.runCommandSilent('execute as @a at @s run playsound minecraft:event.raid.horn master @s ~ ~ ~ 1 0.6')
+      ctx.server.runCommandSilent('execute as @a at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.75 0.6')
       ctx.radio('Les frontières sont fermées jusqu\'à nouvel ordre. Il n\'y a pas de formulaire de recours.' + (dehors ? ' ' + dehors + ' réfugiés restent dehors.' : ''), 'PAF, haut-parleur :')
       ctx.banniere('danger', 'La fermeture des portes', 'Porte fermée', 'Une horde monte de la RN1. Tenez la Porte RN1 pendant 15 minutes.')
       return
