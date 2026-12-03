@@ -207,6 +207,8 @@ function pnjqTour(server) {
       // un PNJ vivant (atheria_pnj_vie.js) se déplace dans sa laisse : il n'est remis à sa place qu'au-delà
       var laisse = PNJQ.ecart
       try { if (rang == 0 && typeof VIE != 'undefined' && VIE.fiches[tag]) laisse = VIE.fiches[tag].laisse } catch (x) {}
+      // pendant l'embuscade du péage (atheria_peage_scene.js), Vinicius et Bacar bougent librement
+      try { if (typeof PEAGE != 'undefined' && PEAGE.scene && (tag == PEAGE.vinicius || tag == PEAGE.bacar)) laisse = 60 } catch (x) {}
       if (ex * ex + ez * ez > laisse * laisse || Math.abs(ey) > (laisse > PNJQ.ecart ? 4 : 1.5) || e.isPassenger()) {
         pnjqNote('REMIS ' + tag + ' de ' + Math.round(e.x) + ' ' + Math.round(e.y) + ' ' + Math.round(e.z) + ' vers ' + lieu[0] + ' ' + lieu[1] + ' ' + lieu[2])
         pnjqPoser(e, lieu); PNJQ.stats.remis++
