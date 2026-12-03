@@ -17,3 +17,8 @@ config/xaeropatreon.txt
 README.md
 CONFIANCE.md
 transfert-serveur/
+# Données et scripts lus seulement par le serveur : jamais envoyés aux joueurs
+# (moitié moins de fichiers à télécharger, et l'anti-triche et les dialogues ne sont plus lisibles chez eux).
+# Ils restent sur GitHub pour la mise à jour du serveur.
+kubejs/data/
+kubejs/server_scripts/
