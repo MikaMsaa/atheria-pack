@@ -33,6 +33,9 @@
    ],
    "actions": [
     {
+     "commande": "atheria_emote {pnj} sp_bonjour 100"
+    },
+    {
      "tag": "bakoutoubo_rencontre"
     }
    ],
@@ -45,19 +48,39 @@
    "choix": [
     {
      "texte": "Je commence par quoi ?",
-     "aller": "commencer"
+     "aller": "commencer",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_hausser_les_epaules 40"
+      }
+     ]
     },
     {
      "texte": "Ils sont où, les autres ?",
-     "aller": "longoni"
+     "aller": "longoni",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_hausser_les_epaules 40"
+      }
+     ]
     },
     {
      "texte": "Comment je me fais de quoi vivre ?",
-     "aller": "eniy"
+     "aller": "eniy",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_hausser_les_epaules 40"
+      }
+     ]
     },
     {
      "texte": "Merci, Bakoutoubo.",
      "fin": true
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
     }
    ]
   },
@@ -67,7 +90,12 @@
     "Après, ouvre ton livre de quêtes. Chaque page t'apprend à tenir un jour de plus : l'eau, les soins, une porte qui ferme.",
     "Le reste, tu l'apprendras sur le tas. La soif, les blessures, le bruit... t'inquiète, ça vient tout seul."
    ],
-   "suite": "equipes"
+   "suite": "equipes",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+    }
+   ]
   },
   "longoni": {
    "lignes": [
@@ -76,6 +104,9 @@
     "Derrière les murs, y a l'infirmerie. Si tu te fais mordre, c'est là qu'on te soigne. Je te marque tout ça sur ta carte."
    ],
    "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+    },
     {
      "commande": "atheria_repere {joueur} porte_rn1"
     },
@@ -93,6 +124,9 @@
    ],
    "actions": [
     {
+     "commande": "atheria_emote {pnj} sp_parler_a_voix_basse 100"
+    },
+    {
      "commande": "atheria_repere {joueur} eniy"
     }
    ],
@@ -104,13 +138,23 @@
     "Monte-toi une équipe : les boutons en haut à gauche de ton inventaire ouvrent le menu des équipes. T'invites qui tu veux, et vous partagez les quêtes.",
     "Mais choisis bien. Ici, une alliance, ça se casse plus vite qu'un groupe de racli."
    ],
-   "suite": "menu"
+   "suite": "menu",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+    }
+   ]
   },
   "retour": {
    "lignes": [
     "Toujours vivant ? Bien. Les bananiers aussi."
    ],
-   "suite": "menu"
+   "suite": "menu",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_bonjour 100"
+    }
+   ]
   }
  }
 }

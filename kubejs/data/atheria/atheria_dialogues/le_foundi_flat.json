@@ -56,6 +56,11 @@
      ],
      "aller": "fundi_ratio"
     }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+    }
    ]
   },
   "fundi_sauver": {
@@ -63,12 +68,22 @@
     {
      "texte": "La sauver de quoi ? De nous, surtout."
     }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_reflechir 100"
+    }
    ]
   },
   "fundi_remede": {
    "lignes": [
     {
      "texte": "T'oublies un truc dans ton calcul. Elle s'appelle Hajar."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_reflechir 100"
     }
    ]
   },
@@ -89,12 +104,22 @@
     {
      "texte": "Joyeux Anniversaire. Dehors."
     }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+    }
    ]
   },
   "fundi_apres": {
    "lignes": [
     {
      "texte": "Les Comocos respirent avec nous. Toi, tu respires trop fort. Apprends mon enfant."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_main_sur_le_c_ur 100"
     }
    ]
   },

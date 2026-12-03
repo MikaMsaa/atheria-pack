@@ -20,6 +20,11 @@
      ],
      "aller": "vinicius_lettre"
     }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches 100"
+    }
    ]
   },
   "vinicius_lettre": {
@@ -27,10 +32,20 @@
     {
      "texte": "Poste-la. Il doit bien rester quelqu'un pour la lire quelque part."
     }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} lire 100"
+    }
    ]
   },
   "repos": {
-   "texte": "\"Vinícius, balón de playa\" qu'ils disaient ces enfoirés."
+   "texte": "\"Vinícius, balón de playa\" qu'ils disaient ces enfoirés.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} menacer 100"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

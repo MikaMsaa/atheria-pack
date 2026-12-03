@@ -31,6 +31,9 @@
    ],
    "actions": [
     {
+     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+    },
+    {
      "tag": "guetteur_rencontre"
     }
    ],
@@ -40,18 +43,33 @@
      "aller": "mission",
      "si": {
       "sans_tag": "contrat_guetteur"
-     }
+     },
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_hausser_les_epaules 40"
+      }
+     ]
     },
     {
      "texte": "Toi aussi t'entends la radio ?",
      "aller": "radio",
      "si": {
       "tag": "radio_voix"
-     }
+     },
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_hausser_les_epaules 40"
+      }
+     ]
     },
     {
      "texte": "Y a de l'eau, par ici ?",
-     "aller": "eau"
+     "aller": "eau",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_hausser_les_epaules 40"
+      }
+     ]
     },
     {
      "texte": "Je repasse plus tard.",
@@ -76,13 +94,26 @@
       {
        "quete": "18E3F63CE79A6298",
        "faire": "terminer"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
       }
      ]
     },
     {
      "texte": "Pas maintenant.",
      "style": "refuser",
-     "aller": "refus"
+     "aller": "refus",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
     }
    ]
   },
@@ -90,13 +121,23 @@
    "lignes": [
     "Ok. Passe par derrière, la vitrine est piégée."
    ],
-   "suite": "fin"
+   "suite": "fin",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 100"
+    }
+   ]
   },
   "refus": {
    "lignes": [
     "Azy comme tu veux. L'offre tiendra pas longtemps par contre."
    ],
-   "suite": "fin"
+   "suite": "fin",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules 100"
+    }
+   ]
   },
   "radio": {
    "lignes": [
@@ -104,6 +145,9 @@
     "Si t'y vas quand même, passe par les toits. Les rues, c'est à eux."
    ],
    "actions": [
+    {
+     "commande": "atheria_emote {pnj} parler_radio 100"
+    },
     {
      "commande": "tag @s add rep_guetteur_1"
     }
@@ -116,6 +160,9 @@
     "Tiens. J'en ai plus besoin."
    ],
    "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_boire 100"
+    },
     {
      "commande": "give @s minecraft:glass_bottle 2"
     }
@@ -140,7 +187,12 @@
      "aller": "mission",
      "si": {
       "sans_tag": "contrat_guetteur"
-     }
+     },
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_hausser_les_epaules 40"
+      }
+     ]
     },
     {
      "texte": "Redis-moi pour le Bénara.",
@@ -153,11 +205,21 @@
      "texte": "Rien, je passais.",
      "fin": true
     }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+    }
    ]
   },
   "fin": {
    "lignes": [
     "Reste dans l'ombre."
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+    }
    ]
   }
  }

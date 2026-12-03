@@ -5,10 +5,20 @@
  "debut": "debut",
  "noeuds": {
   "q_ch2_peage_ok": {
-   "texte": "Négocier, j'adore. Allez, on commence par vider tes poches."
+   "texte": "Négocier, j'adore. Allez, on commence par vider tes poches.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 100"
+    }
+   ]
   },
   "q_ch2_peage_refus": {
-   "texte": "Vas-y, fais le tour. Tous les autres chemins passent chez les Dakouanes. Tu vas revenir, t'inquiète."
+   "texte": "Vas-y, fais le tour. Tous les autres chemins passent chez les Dakouanes. Tu vas revenir, t'inquiète.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_refus_en_colere 100"
+    }
+   ]
   },
   "q_ch2_peage": {
    "lignes": [
@@ -33,6 +43,9 @@
       },
       {
        "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
       }
      ],
      "aller": "q_ch2_peage_ok"
@@ -40,15 +53,35 @@
     {
      "texte": "Laisse tomber, je passe ailleurs.",
      "style": "refuser",
-     "aller": "q_ch2_peage_refus"
+     "aller": "q_ch2_peage_refus",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches 100"
     }
    ]
   },
   "q_ch2_peage_fait": {
-   "texte": "Tu veux encore rentrer en slip ?"
+   "texte": "Tu veux encore rentrer en slip ?",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+    }
+   ]
   },
   "repos": {
-   "texte": "La RN1, c'est à Kavelia."
+   "texte": "La RN1, c'est à Kavelia.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} attendre 100"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

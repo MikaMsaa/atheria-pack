@@ -5,10 +5,20 @@
  "debut": "debut",
  "noeuds": {
   "q_ch1_checkpoint_ok": {
-   "texte": "Bon. Scanner, fiche, tampon. Et tu touches à rien."
+   "texte": "Bon. Scanner, fiche, tampon. Et tu touches à rien.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 100"
+    }
+   ]
   },
   "q_ch1_checkpoint_refus": {
-   "texte": "Ah, des papiers, évidemment. Dehors, la nuit tombe vite. Bon courage."
+   "texte": "Ah, des papiers, évidemment. Dehors, la nuit tombe vite. Bon courage.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_refus_en_colere 100"
+    }
+   ]
   },
   "q_ch1_checkpoint": {
    "lignes": [
@@ -36,6 +46,9 @@
       },
       {
        "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
       }
      ],
      "aller": "q_ch1_checkpoint_ok"
@@ -43,15 +56,35 @@
     {
      "texte": "Je vais revenir avec tes papiers là mais me parle pas comme ça pd.",
      "style": "refuser",
-     "aller": "q_ch1_checkpoint_refus"
+     "aller": "q_ch1_checkpoint_refus",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches 100"
     }
    ]
   },
   "q_ch1_checkpoint_fait": {
-   "texte": "T'as ce qu'il te faut. Bouge."
+   "texte": "T'as ce qu'il te faut. Bouge.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+    }
+   ]
   },
   "repos": {
-   "texte": "Le guichet est fermé. Il est toujours fermé, le guichet."
+   "texte": "Le guichet est fermé. Il est toujours fermé, le guichet.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} attendre 100"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [
