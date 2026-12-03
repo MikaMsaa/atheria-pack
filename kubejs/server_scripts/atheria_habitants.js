@@ -471,8 +471,27 @@ function atheriaHabTick(v, server) {
       ent.setPortalCooldown(300)
       if (!ent.getActiveEffects().isEmpty()) ent.removeAllEffects()
       var hz = v.zone, hors = Math.max(hz[0] - ent.x, ent.x - hz[2], hz[1] - ent.z, ent.z - hz[3])
+      // laisse (Mika 4/12 : il se téléportait au bord de sa zone et revenait à la charge) : un habitant qui poursuit un
+      // joueur hors de sa ville lâche prise à 4 blocs du bord et rentre à pied reprendre sa routine
+      if (hors > 4 && ent.getTarget() != null && ent.getTarget().isPlayer()) {
+        ent.setTarget(null); ent.getNavigation().stop()
+        if (e.alerte) delete e.alerte[h[0]]
+      }
       if (ent.isInWall() || hors > 16 || ent.isInLava()) {
         if (sorte == 'dormir') { ent.discard(); return }
+        // sorti de sa ville sous les yeux d'un joueur (poursuite, poussé, tombé) : jamais téléporté devant lui, il rentre
+        // à pied ; il ne sera reposé d'un coup qu'une fois seul (personne à 48 blocs) ou s'il s'est perdu très loin
+        if (!ent.isInWall() && !ent.isInLava() && hors <= 64 && atheriaHabProche(level, ent.x, ent.y, ent.z, 48)) {
+          if (ent.getTarget() != null) ent.setTarget(null)
+          if ((HAB.horloge + i) % 5 == 0) {
+            var rx = ent.x - tx, rz = ent.z - tz, rd = Math.sqrt(rx * rx + rz * rz)
+            var re = rd > (v.reseau ? 20 : 40) ? atheriaHabEtape(v, ent, tx, tz, rd, ty) : null
+            if (re) ent.getNavigation().moveTo(re[0] + 0.5, re[1], re[2] + 0.5, 0.9)
+            else ent.getNavigation().moveTo(tx, ty, tz, 0.9)
+          }
+          e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now }
+          return
+        }
         var so2 = hors > 16 ? null : atheriaHabSortie(v, level, ent)
         if (so2) atheriaHabRamener(level, e, h[0], ent, so2[0] + 0.5, so2[1], so2[2] + 0.5, ent.isInWall() ? 'mur' : 'lave')
         else atheriaHabRamener(level, e, h[0], ent, tx, ty, tz, ent.isInWall() ? 'mur' : ent.isInLava() ? 'lave' : 'hors')
