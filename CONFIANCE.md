@@ -26,6 +26,12 @@ SHA-256 est listée dans [`index.toml`](index.toml) : tu peux la comparer avec c
 4. packwiz télécharge seulement ce qui a changé et vérifie l'empreinte de chaque fichier
    (liste complète dans [`index.toml`](index.toml)). Un fichier dont l'empreinte ne correspond pas est refusé.
 
+5. si ton lanceur donne au jeu moins de mémoire que le pack n'en demande (5120 Mo sur un PC de 13 Go ou plus), il relance
+   le jeu tout de suite avec la bonne valeur, avant le chargement des mods (quelques secondes, au lieu d'un second
+   chargement complet). Il te pose la question d'abord, sauf si tu as choisi « relancer sans demander »
+   (`relance_memoire=auto` dans `config/atheria-confiance.properties`). Rien n'est changé dans ton lanceur ni sur ton PC.
+   Pour ne plus jamais être relancé : mets cette mémoire maximale dans les réglages de l'instance de ton lanceur.
+
 Sans internet, le jeu démarre avec les fichiers déjà installés.
 Pour couper la mise à jour : crée un fichier vide `atheria-maj.desactive` dans le dossier de l'instance.
 

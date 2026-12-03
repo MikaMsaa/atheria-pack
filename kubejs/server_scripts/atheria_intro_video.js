@@ -3,16 +3,29 @@
 // au hameau (cinématique Atheria Récit « intro », 21 s) part dès que le client signale la fin de la vidéo.
 // L'intro automatique d'Atheria Récit est coupée par config/atheria_recit_sans_intro.txt ;
 // c'est ce script qui la lance. /recit intro la rejoue comme avant.
-var INTRO_VIDEO = { maxMs: 240000, attente: {} }
+var INTRO_VIDEO = { maxMs: 240000, attente: {}, video: {}, signalMaxMs: 40000 }
+// Mika 3/12 : la caméra du zoom d'arrivée traversait le mur. Le nouveau joueur est posé au centre de la case 0,
+// tourné vers la caméra (intro.json), dès la connexion (les morceaux autour se chargent pendant la vidéo)
+// puis de nouveau juste avant le zoom.
+var INTRO_CASE0 = '2408.5 66 -2759.5 62 0'
+function atheriaIntroPlacer(p) {
+  p.server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + INTRO_CASE0)
+}
 
 function atheriaIntroLancer(p, raison) {
   if (!INTRO_VIDEO.attente[p.username]) return
   delete INTRO_VIDEO.attente[p.username]
   p.persistentData.putBoolean('atheria_intro_lancee', true)
+  p.addTag('atheria_intro_vue') // lu par le mod atheria_accueil : plus de vidéo à attendre aux connexions suivantes
   p.server.runCommandSilent('scoreboard players set ' + p.username + ' atheria_intro_reprise 0')
   console.info('[Atheria intro] ' + p.username + ' : partie en direct (' + raison + ')')
   if (typeof atheriaCineFin == 'function') atheriaCineFin(p) // Récit protège la partie en direct, la vidéo est finie
-  p.server.runCommandSilent('recit cinematique intro ' + p.username)
+  atheriaIntroPlacer(p)
+  var nomZoom = p.username
+  // deux ticks pour que le client ait la nouvelle position avant que le zoom la prenne pour origine
+  p.server.scheduleInTicks(2, () => {
+    if (p.server.playerList.getPlayerByName(nomZoom)) p.server.runCommandSilent('recit cinematique intro ' + nomZoom)
+  })
   // didacticiel (atheria_didacticiel.js) : les bannières attendent la fin du zoom d'arrivée (6 s) + 20 s
   p.persistentData.putLong('atheria_dida_depuis', Date.now() + 6000)
   // réveil dans la case 0 et chien du hameau (atheria_accueil.js), après le zoom
@@ -23,7 +36,7 @@ PlayerEvents.loggedIn(event => {
   var p = event.player
   // serveur seulement : en solo la carte est générée normalement, pas de hameau
   if (!/DedicatedServer/.test('' + p.server)) return
-  if (p.persistentData.getBoolean('atheria_intro_lancee')) return
+  if (p.persistentData.getBoolean('atheria_intro_lancee')) { p.addTag('atheria_intro_vue'); return }
   // Mika 2/12 : 1re fois non passable (firstJoin) ; si le joueur a été coupé pendant la vidéo,
   // elle repart à la reconnexion, passable avec la mention « Échap » (condition scoreboard atheria_intro_reprise : le nom du fichier = nom de l objectif).
   // Une fois finie (ou passée), plus jamais d'intro aux connexions suivantes.
@@ -31,15 +44,18 @@ PlayerEvents.loggedIn(event => {
   var reprise = p.persistentData.getBoolean('atheria_intro_commencee')
   p.persistentData.putBoolean('atheria_intro_commencee', true)
   // Conditional Videos ne réagit qu'à un CHANGEMENT de score après la connexion (état relevé à l'arrivée sans
-  // déclencher, test 02/12) : 0 à la connexion, puis 1 deux secondes plus tard pour une reprise.
+  // déclencher, test 02/12) : 0 à la connexion, puis 1 quand le client est prêt.
+  // Mika 3/12 : la vidéo partait pendant que le jeu finissait de charger (JEI, MTS, Distant Horizons) et saccadait.
+  // Le mod atheria_accueil garde l'écran de chargement jusqu'à ce que le jeu tourne sans à-coup, puis pose le tag
+  // atheria_monde_pret : c'est là qu'on lance la vidéo (1re fois : atheria_intro_premiere, non passable ;
+  // reprise après une coupure : atheria_intro_reprise, passable). Sans signal au bout de 40 s, on la lance quand même.
+  // firstJoin.json est désactivé.
+  p.server.runCommandSilent('scoreboard objectives add atheria_intro_premiere dummy')
   p.server.runCommandSilent('scoreboard players set ' + p.username + ' atheria_intro_reprise 0')
-  if (reprise) {
-    var nom = p.username
-    p.server.scheduleInTicks(40, () => {
-      if (p.server.playerList.getPlayerByName(nom)) p.server.runCommandSilent('scoreboard players set ' + nom + ' atheria_intro_reprise 1')
-    })
-  }
+  p.server.runCommandSilent('scoreboard players set ' + p.username + ' atheria_intro_premiere 0')
+  INTRO_VIDEO.video[p.username] = { depuis: Date.now(), objectif: reprise ? 'atheria_intro_reprise' : 'atheria_intro_premiere' }
   INTRO_VIDEO.attente[p.username] = Date.now()
+  atheriaIntroPlacer(p)
   // invulnérable pendant la vidéo, même hors du hameau (atheria_cinematiques_protection.js)
   if (typeof atheriaCineProteger == 'function') atheriaCineProteger(p, INTRO_VIDEO.maxMs / 1000)
 })
@@ -47,12 +63,28 @@ PlayerEvents.loggedIn(event => {
 PlayerEvents.loggedOut(event => {
   var p = event.player
   delete INTRO_VIDEO.attente[p.username]
+  delete INTRO_VIDEO.video[p.username]
+  p.removeTag('atheria_monde_pret')
   p.server.runCommandSilent('scoreboard players set ' + p.username + ' atheria_intro_reprise 0')
+  p.server.runCommandSilent('scoreboard players set ' + p.username + ' atheria_intro_premiere 0')
 })
 
 NetworkEvents.dataReceived('atheria_video_finie', event => atheriaIntroLancer(event.player, 'vidéo finie'))
 
 ServerEvents.tick(event => {
+  // lancement de la vidéo quand le client est prêt (vérifié toutes les 5 ticks)
+  if (event.server.tickCount % 5 == 0) {
+    Object.keys(INTRO_VIDEO.video).forEach(n => {
+      var p = event.server.playerList.getPlayerByName(n)
+      var v = INTRO_VIDEO.video[n]
+      if (!p) { delete INTRO_VIDEO.video[n]; return }
+      var pret = p.tags.contains('atheria_monde_pret')
+      if (!pret && Date.now() - v.depuis < INTRO_VIDEO.signalMaxMs) return
+      delete INTRO_VIDEO.video[n]
+      console.info('[Atheria intro] ' + n + ' : vidéo lancée (' + (pret ? 'client prêt' : 'sans signal du client') + ', ' + Math.round((Date.now() - v.depuis) / 1000) + ' s)')
+      event.server.runCommandSilent('scoreboard players set ' + n + ' ' + v.objectif + ' 1')
+    })
+  }
   var noms = Object.keys(INTRO_VIDEO.attente)
   if (!noms.length || event.server.tickCount % 20) return
   noms.forEach(n => {
