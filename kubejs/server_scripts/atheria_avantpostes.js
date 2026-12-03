@@ -121,7 +121,7 @@ ServerEvents.tick(event => {
       })
       atheriaHudRadioTous(server, 'avantpostes', 'tient maintenant ' + l[1] + (ancien ? ', pris à ' + ancien : '') + '.', a.nom)
       if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:white_banner', a.nom + ' a pris l\'avant-poste de ' + l[1] + (ancien ? ' à ' + ancien : '') + '.', 'bleu')
-      server.runCommandSilent('playsound minecraft:event.raid.horn master @a[x=' + l[2] + ',y=64,z=' + l[3] + ',distance=..200] ' + l[2] + ' 80 ' + l[3] + ' 4 1.2')
+      server.runCommandSilent('playsound minecraft:event.raid.horn hostile @a[x=' + l[2] + ',y=64,z=' + l[3] + ',distance=..200] ' + l[2] + ' 80 ' + l[3] + ' 3 1.2')
       atheriaApBarre(server, l, 'Avant-poste : ' + l[1] + ' — tenu par ' + a.nom, 'green', AP.dureePrise)
     }
   })

@@ -7,12 +7,12 @@
   "fundi": {
    "lignes": [
     {
-     "texte": "Tu viens chercher l'Enfant. Tout le monde vient chercher l'Enfant. Les Goblini veulent un remède. La PAF veut une frontière. Et toi ?"
+     "texte": "Tu viens chercher l'Enfant. Tout le monde vient chercher l'Enfant. Les Goblini veulent un remède. La PAF veut une frontière. Et toi, tu veux quoi ?"
     }
    ],
    "choix": [
     {
-     "texte": "Pour la sauver",
+     "texte": "La sauver",
      "actions": [
       {
        "commande": "tag {joueur} add q_ch4_fundi"
@@ -21,7 +21,7 @@
      "aller": "fundi_sauver"
     },
     {
-     "texte": "Pour un remède",
+     "texte": "Un remède",
      "actions": [
       {
        "commande": "tag {joueur} add q_ch4_fundi"
@@ -30,7 +30,7 @@
      "aller": "fundi_remede"
     },
     {
-     "texte": "Je ne sais pas",
+     "texte": "Je sais pas",
      "actions": [
       {
        "commande": "tag {joueur} add q_ch4_fundi"
@@ -68,33 +68,43 @@
   "fundi_remede": {
    "lignes": [
     {
-     "texte": "Il te manque une phrase dans ton calcul. Elle s'appelle Hajar."
+     "texte": "T'oublies un truc dans ton calcul. Elle s'appelle Hajar."
     }
    ]
   },
   "fundi_sais_pas": {
    "lignes": [
     {
-     "texte": "(Il t'observe longtemps.) Enfin quelqu'un qui ne confond pas la certitude et le courage. Elle veut te parler."
+     "texte": "Enfin quelqu'un d'honnête. Elle veut te parler."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} reflechir 60"
     }
    ]
   },
   "fundi_ratio": {
    "lignes": [
     {
-     "texte": "Joyeux Anniversaire. (Il se lève.) Si tu veux un ennemi, tu trouveras toujours quelqu'un pour jouer le rôle. Passe l'épreuve du souffle, ou affronte mes gardes."
+     "texte": "Joyeux Anniversaire. Dehors."
     }
    ]
   },
   "fundi_apres": {
    "lignes": [
     {
-     "texte": "Les Comocos respirent avec nous. Toi, tu respires trop fort. Apprends."
+     "texte": "Les Comocos respirent avec nous. Toi, tu respires trop fort. Apprends mon enfant."
     }
    ]
   },
   "repos": {
-   "texte": "(Il corrige une copie imaginaire, en marmonnant des dates.)"
+   "texte": "…Mille huit cent quarante et un… soixante-quatorze… Non. Soixante-seize.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} lire 200"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

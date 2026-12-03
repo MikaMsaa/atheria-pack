@@ -1,0 +1,396 @@
+{
+ "ambiance.refuge": {
+  "sounds": [
+   {
+    "name": "atheria:ambiance/refuge_1"
+   },
+   {
+    "name": "atheria:ambiance/refuge_2"
+   },
+   {
+    "name": "atheria:ambiance/refuge_3"
+   },
+   {
+    "name": "atheria:ambiance/refuge_4"
+   },
+   {
+    "name": "atheria:ambiance/refuge_5"
+   }
+  ]
+ },
+ "ambiance.ruines": {
+  "sounds": [
+   {
+    "name": "atheria:ambiance/ruines_1"
+   },
+   {
+    "name": "atheria:ambiance/ruines_2"
+   },
+   {
+    "name": "atheria:ambiance/ruines_3"
+   },
+   {
+    "name": "atheria:ambiance/ruines_4"
+   },
+   {
+    "name": "atheria:ambiance/ruines_5"
+   }
+  ]
+ },
+ "ambiance.danger": {
+  "sounds": [
+   {
+    "name": "atheria:ambiance/danger_1"
+   },
+   {
+    "name": "atheria:ambiance/danger_2"
+   },
+   {
+    "name": "atheria:ambiance/danger_3"
+   },
+   {
+    "name": "atheria:ambiance/danger_4"
+   },
+   {
+    "name": "atheria:ambiance/danger_5"
+   }
+  ]
+ },
+ "ambiance.rouge": {
+  "sounds": [
+   {
+    "name": "atheria:ambiance/rouge_1"
+   },
+   {
+    "name": "atheria:ambiance/rouge_2"
+   },
+   {
+    "name": "atheria:ambiance/rouge_3"
+   },
+   {
+    "name": "atheria:ambiance/rouge_4"
+   },
+   {
+    "name": "atheria:ambiance/rouge_5"
+   }
+  ]
+ },
+ "ambiance.gaz": {
+  "sounds": [
+   {
+    "name": "atheria:ambiance/gaz_1"
+   },
+   {
+    "name": "atheria:ambiance/gaz_2"
+   },
+   {
+    "name": "atheria:ambiance/gaz_3"
+   },
+   {
+    "name": "atheria:ambiance/gaz_4"
+   },
+   {
+    "name": "atheria:ambiance/gaz_5"
+   }
+  ]
+ },
+ "accent.corbeau": {
+  "sounds": [
+   {
+    "name": "ambientsounds:animals/crow/crow1",
+    "volume": 1
+   },
+   {
+    "name": "ambientsounds:animals/crow/crow2",
+    "volume": 1
+   },
+   {
+    "name": "ambientsounds:animals/crow/crow3",
+    "volume": 1
+   },
+   {
+    "name": "ambientsounds:animals/crow/crow4",
+    "volume": 0.85
+   },
+   {
+    "name": "ambientsounds:animals/crow/crow5",
+    "volume": 1
+   },
+   {
+    "name": "ambientsounds:animals/crow/crow6",
+    "volume": 1
+   },
+   {
+    "name": "ambientsounds:animals/crow/crow7",
+    "volume": 1
+   }
+  ]
+ },
+ "accent.rafale": {
+  "sounds": [
+   {
+    "name": "ambientsounds:wind/howling-wind"
+   }
+  ]
+ },
+ "accent.metal": {
+  "sounds": [
+   {
+    "name": "minecraft:block.iron_door.close",
+    "type": "event"
+   }
+  ]
+ },
+ "accent.gravats": {
+  "sounds": [
+   {
+    "name": "minecraft:block.gravel.break",
+    "type": "event"
+   }
+  ]
+ },
+ "accent.chaine": {
+  "sounds": [
+   {
+    "name": "minecraft:block.chain.step",
+    "type": "event"
+   }
+  ]
+ },
+ "accent.infecte": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.husk.ambient",
+    "type": "event"
+   }
+  ]
+ },
+ "accent.bulles": {
+  "sounds": [
+   {
+    "name": "minecraft:block.bubble_column.upwards_ambient",
+    "type": "event"
+   }
+  ]
+ },
+ "accent.sifflement": {
+  "sounds": [
+   {
+    "name": "minecraft:block.fire.extinguish",
+    "type": "event"
+   }
+  ]
+ },
+ "musique.live.precipice": {
+  "sounds": [
+   {
+    "name": "minecraft:records/precipice",
+    "stream": true,
+    "volume": 0.61
+   }
+  ]
+ },
+ "musique.live.rubedo": {
+  "sounds": [
+   {
+    "name": "minecraft:music/game/nether/nether_wastes/rubedo",
+    "stream": true,
+    "volume": 0.69
+   }
+  ]
+ },
+ "musique.live.chrysopoeia": {
+  "sounds": [
+   {
+    "name": "minecraft:music/game/nether/crimson_forest/chrysopoeia",
+    "stream": true,
+    "volume": 0.63
+   }
+  ]
+ },
+ "musique.live.deeper": {
+  "sounds": [
+   {
+    "name": "minecraft:music/game/deeper",
+    "stream": true,
+    "volume": 0.41
+   }
+  ]
+ },
+ "musique.live.eld_unknown": {
+  "sounds": [
+   {
+    "name": "minecraft:music/game/eld_unknown",
+    "stream": true,
+    "volume": 0.44
+   }
+  ]
+ },
+ "musique.live.echo_in_the_wind": {
+  "sounds": [
+   {
+    "name": "minecraft:music/game/echo_in_the_wind",
+    "stream": true,
+    "volume": 0.69
+   }
+  ]
+ },
+ "musique.live.left_to_bloom": {
+  "sounds": [
+   {
+    "name": "minecraft:music/game/left_to_bloom",
+    "stream": true,
+    "volume": 0.72
+   }
+  ]
+ },
+ "musique.live.comforting_memories": {
+  "sounds": [
+   {
+    "name": "minecraft:music/game/comforting_memories",
+    "stream": true,
+    "volume": 0.98
+   }
+  ]
+ },
+ "musique.live.featherfall": {
+  "sounds": [
+   {
+    "name": "minecraft:music/game/featherfall",
+    "stream": true,
+    "volume": 0.44
+   }
+  ]
+ },
+ "musique.live.creator": {
+  "sounds": [
+   {
+    "name": "minecraft:records/creator",
+    "stream": true,
+    "volume": 0.57
+   }
+  ]
+ },
+ "musique.live.otherside": {
+  "sounds": [
+   {
+    "name": "minecraft:records/otherside",
+    "stream": true,
+    "volume": 0.65
+   }
+  ]
+ },
+ "musique.live.relic": {
+  "sounds": [
+   {
+    "name": "minecraft:records/relic",
+    "stream": true,
+    "volume": 0.72
+   }
+  ]
+ },
+ "ui.cran": {
+  "sounds": [
+   {
+    "name": "atheria:interface/cran_1"
+   },
+   {
+    "name": "atheria:interface/cran_2"
+   },
+   {
+    "name": "atheria:interface/cran_3"
+   }
+  ]
+ },
+ "ui.sac_ouvre": {
+  "sounds": [
+   {
+    "name": "atheria:interface/sac_ouvre_1"
+   },
+   {
+    "name": "atheria:interface/sac_ouvre_2"
+   },
+   {
+    "name": "atheria:interface/sac_ouvre_3"
+   }
+  ]
+ },
+ "ui.sac_ferme": {
+  "sounds": [
+   {
+    "name": "atheria:interface/sac_ferme_1"
+   },
+   {
+    "name": "atheria:interface/sac_ferme_2"
+   },
+   {
+    "name": "atheria:interface/sac_ferme_3"
+   }
+  ]
+ },
+ "ui.prendre": {
+  "sounds": [
+   {
+    "name": "atheria:interface/prendre_1"
+   },
+   {
+    "name": "atheria:interface/prendre_2"
+   },
+   {
+    "name": "atheria:interface/prendre_3"
+   }
+  ]
+ },
+ "ui.poser": {
+  "sounds": [
+   {
+    "name": "atheria:interface/poser_1"
+   },
+   {
+    "name": "atheria:interface/poser_2"
+   },
+   {
+    "name": "atheria:interface/poser_3"
+   }
+  ]
+ },
+ "ui.jet": {
+  "sounds": [
+   {
+    "name": "atheria:interface/jet_1"
+   },
+   {
+    "name": "atheria:interface/jet_2"
+   },
+   {
+    "name": "atheria:interface/jet_3"
+   }
+  ]
+ },
+ "ui.radio": {
+  "sounds": [
+   {
+    "name": "atheria:interface/radio_1"
+   },
+   {
+    "name": "atheria:interface/radio_2"
+   },
+   {
+    "name": "atheria:interface/radio_3"
+   }
+  ]
+ },
+ "ui.radio_appel": {
+  "sounds": [
+   {
+    "name": "atheria:interface/radio_appel_1"
+   },
+   {
+    "name": "atheria:interface/radio_appel_2"
+   },
+   {
+    "name": "atheria:interface/radio_appel_3"
+   }
+  ]
+ }
+}

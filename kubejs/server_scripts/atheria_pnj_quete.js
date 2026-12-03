@@ -50,7 +50,7 @@ var PNJQ = {
     ['dialogue.bakoutoubo', 2413.5, 67, -2762.5, 45],   // Bakoutoubo : Hameau du réveil
     ['enfant.nayla', 2126.5, 54, -2751.5, 180],   // Nayla : Station des veilleurs, sous la ville
     ['dialogue.eniy', 2525.5, 64, -3114.5, 0],   // Eniy : Étal du camp des conteneurs, Longoni
-    ['dialogue.jeffrey', 2532.5, 64, 5181.5, 180],   // Jeffrey : Ponton des Pêcheurs du Sud
+    ['dialogue.jeffrey', 2532.5, 64, 5181.5, 180],   // Ichame (ex-Jeffrey, id interne gardé) : Ponton des Pêcheurs du Sud
     ['dialogue.coffre_fort_de_salto', 4166.5, 83, -678.5, 90],   // Coffre-fort de Salto : Bureau de Salto, campus Somaco
   ],
   // deuxième place, occupée en plus de la première à partir d'un acte : tag -> [tag d'acte, x, y, z, regard]

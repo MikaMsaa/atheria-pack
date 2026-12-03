@@ -97,7 +97,7 @@ function atheriaCoupeursArreter(p) {
     atheriaHud(p, { t: 'ecran', genre: 'peage', json: JSON.stringify({ prix: prix, solde: atheriaCompter(p, 'atheria:bon_caf'), delai: COUPEURS.delaiReponse, pause: COUPEURS.laissezPasserMin }) })
     return
   }
-  p.tell(Text.gray('Une voix, quelque part dans les fourrés : ').append(Text.white('« Frais de route, chef. ' + prix + ' bons CAF et tu passes. Sinon on se sert. »')))
+  p.tell(Text.gray('Une voix, quelque part dans les fourrés : ').append(Text.white('« Frais de route, chef. ' + prix + ' bons CAF et tu passes. Sinon, on se sert. »')))
   p.tell(Text.of('   ')
     .append(Text.green('[Payer ' + prix + ' bons]').clickRunCommand('/peage payer').hover(Text.gray('Les Coupeurs te laissent tranquille pendant 2 heures.')))
     .append(Text.of('   '))
@@ -114,10 +114,10 @@ function atheriaCoupeursRepondre(p, payer) {
   if (payer) {
     if (atheriaCompter(p, 'atheria:bon_caf') >= prix && atheriaRetirer(p, 'atheria:bon_caf', prix) === prix) {
       d.putLong('atheria_laissez_passer', Date.now() + COUPEURS.laissezPasserMin * 60 * 1000)
-      atheriaHudBanniere(p, 'fin', 'Péage payé', 'En règle pour deux heures', '« Merci pour ta contribution au réseau routier. On fait passer le mot. »')
+      atheriaHudBanniere(p, 'fin', 'Péage payé', 'En règle pour deux heures', '« Merci pour l\'entretien des routes. On fera passer le mot. »')
       return 1
     }
-    atheriaHudAction(p, 'atheria:bon_caf', '« Il en manque. Bacar n\'accepte pas les paiements partiels. »', 'rouge')
+    atheriaHudAction(p, 'atheria:bon_caf', '« Y en a pas assez. Bacar prend pas les paiements en plusieurs fois. »', 'rouge')
   }
   atheriaCoupeursSortir(p)
   return 1
@@ -182,7 +182,7 @@ EntityEvents.death('easy_npc:humanoid', event => {
     p.addXP(15)
     routeXp(p, 8)
     if (typeof atheriaCarnetNoter === 'function' && atheriaCarnetNoter(p, 'atheria_carnet_familles_humains', 'Coupeurs de route'))
-      atheriaHud(p, { t: 'note', titre: 'Coupeurs de route', texte: 'ils demandent avant de tirer. Payer coûte moins cher que se soigner, mais leurs poches valent le détour.' })
+      atheriaHud(p, { t: 'note', titre: 'Coupeurs de route', texte: 'ils demandent avant de tirer. Payer coûte moins cher que se soigner, mais leurs poches valent le coup.' })
   }
 })
 

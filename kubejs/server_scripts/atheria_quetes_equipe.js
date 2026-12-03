@@ -14,6 +14,7 @@
 //  - un joueur qui quitte une alliance (départ, exclusion, alliance dissoute) garde ses tags ET le livre de quêtes de
 //    l'alliance : FTB Quests ne lui rendait que ses récompenses réclamées, son livre repartait de zéro alors que les PNJ
 //    le traitaient comme avancé. Ici l'avancée du livre de l'alliance quittée est recopiée dans son livre personnel ;
+//  - le contrôle de Rayek (q_ch1_checkpoint) reste personnel : il ouvre Longoni, chacun le passe lui-même ;
 //  - certains tags en annulent d'autres pour toute l'alliance (Vinicius abattu : plus de contrats des Coupeurs).
 // Un joueur sans alliance n'est pas concerné. L'aura, les titres et les Puffs restent personnels.
 // Opérateurs : /atheria_equipe etat <joueur> | oublier <joueur> <tag> (retire un tag à toute l'alliance, pour rejouer une étape).
@@ -22,6 +23,8 @@ var EQUIPE = {
   cle: 'atheria_equipes',
   periode: 40,
   prefixes: ['q_ch', 'choix_', 'camp_final_', 'chapitre_'],
+  // jamais partagés : chacun passe lui-même le contrôle de Rayek, qui ouvre Longoni (Mika 2/12, fermeture de Longoni)
+  prives: ['q_ch1_checkpoint'],
   exacts: ['peage_franchi', 'peage_paye', 'vinicius_abattu', 'coupeurs_ok', 'traitre_goblini', 'confiance_goblini',
     'confiance_fundi', 'fundi_hostile', 'kayssi_alliee', 'cassettes_rendues', 'traversee_sud', 'traversee_ok',
     'archives_30', 'boitier_installe', 'dossier_remede_ok', 'salto_diffusee_joueur', 'radio_3_points',
@@ -61,6 +64,7 @@ var EQUIPE = {
 EQUIPE.groupes.forEach(g => g[2].forEach(t => { EQUIPE.groupeDe[t] = g[0] }))
 
 function atheriaEquipePartage(tag) {
+  if (EQUIPE.prives.indexOf(tag) >= 0) return false
   if (EQUIPE.exacts.indexOf(tag) >= 0) return true
   for (var i = 0; i < EQUIPE.prefixes.length; i++) if (tag.indexOf(EQUIPE.prefixes[i]) == 0) return true
   return false
@@ -161,6 +165,7 @@ function atheriaEquipeUnir(fiche, joueurs) {
   if (!fiche.x) fiche.x = {}
   if (!fiche.m) fiche.m = []
   var connus = {}
+  if (fiche.t.some(t => !atheriaEquipePartage(t))) { fiche.t = fiche.t.filter(t => atheriaEquipePartage(t)); change = true }
   fiche.t.forEach(t => { connus[t] = true })
   joueurs.forEach(p => {
     var id = String(p.uuid)

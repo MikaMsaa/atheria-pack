@@ -7,10 +7,10 @@
   "q_ch2_iwania": {
    "lignes": [
     {
-     "texte": "C'est mon mari. Il est parti chercher des médicaments il y a onze ans. Tu l'as vu ?"
+     "texte": "C'est mon mari. Il est parti chercher des médicaments, ça fait 11 ans. Tu l'as vu ?"
     },
     {
-     "texte": "(Elle voit la réponse sur ton visage avant que tu parles.) D'accord. Merci de l'avoir rapportée."
+     "texte": "D'accord. Merci de me l'avoir ramenée."
     }
    ],
    "choix": [
@@ -29,13 +29,23 @@
      ],
      "fin": true
     }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} s_incliner 0 1"
+    }
    ]
   },
   "q_ch2_iwania_fait": {
-   "texte": "Tu as ce qu'il te faut. Avance."
+   "texte": "J'aime les hommes insistants."
   },
   "repos": {
-   "texte": "(Elle regarde la route, comme tous les soirs.)"
+   "texte": "…",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} regarder_au_loin 200"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

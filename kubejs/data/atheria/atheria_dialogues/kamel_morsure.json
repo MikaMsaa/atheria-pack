@@ -7,12 +7,12 @@
   "q_ch2_morsure": {
    "lignes": [
     {
-     "texte": "Ne fais pas cette tête. Écoute-moi. L'antifongique ne me ramènera pas. Prends le taxi. Va à Coconi. Dis à Zaida que je lui dois encore cette bouteille. Et garde la cassette."
+     "texte": "Fais pas cette tête négro. Écoute-moi. L'antifongique, ça me sauvera pas. Prends le taxi. Va à Coconi. Dis à Zaida que je lui dois toujours sa bouteille. Et garde la cassette."
     }
    ],
    "choix": [
     {
-     "texte": "Rester quelques minutes",
+     "texte": "Rester un peu avec lui",
      "actions": [
       {
        "commande": "tag {joueur} add q_ch2_morsure"
@@ -26,10 +26,15 @@
    ]
   },
   "q_ch2_morsure_fait": {
-   "texte": "Tu as ce qu'il te faut. Avance."
+   "texte": "T'as ce qu'il te faut. Bouge."
   },
   "repos": {
-   "texte": "(Kamel est assis contre un taxi, la main sur sa morsure. Il ne te reconnaît pas.)"
+   "texte": "…",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} blesse 200"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

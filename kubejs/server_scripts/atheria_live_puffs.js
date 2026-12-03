@@ -16,15 +16,15 @@ var PUFFS = {
   dureeMin: 60,
   // [id, lieu, devinette, distance (0 près, 1 mi-distance, 2 loin), points sûrs [x, y, z] ou rectangle [x1, z1, x2, z2]]
   caches: [
-    ['longoni', 'Longoni', 'Le premier dort chez nous, à Longoni, là où l\'on fait la queue pour tout.', 0,
+    ['longoni', 'Longoni', 'Le premier est chez nous, à Longoni, là où on fait la queue pour tout.', 0,
       { points: [[2426, 67, -3031], [2539, 66, -3045], [2630, 64, -3077], [2332, 68, -3081], [2549, 65, -3173], [2365, 66, -3178], [2458, 65, -3224], [2391, 67, -2901], [2627, 68, -2941]] }],
-    ['majicavo', 'la prison de Majicavo', 'Chez ceux qui coupent les routes. Je l\'ai échangé contre une cigarette, et je l\'ai regretté.', 0,
+    ['majicavo', 'la prison de Majicavo', 'Chez ceux qui coupent les routes. Je l\'ai échangé contre une clope, et je le regrette.', 0,
       { points: [[2337, 68, -2045], [2268, 66, -2064], [2302, 66, -2016], [2335, 68, -2138], [2286, 67, -2169], [2222, 67, -2159], [2311, 68, -2154], [2343, 67, -2167]] }],
     ['chm', 'le CHM de Mamoudzou', 'Devant l\'hôpital, là où les ambulances ne viennent plus.', 1, { rect: [2853, -1304, 2951, -1297] }],
-    ['total', 'la station Total', 'Là où l\'on faisait le plein, avant. Ça sent encore l\'essence.', 1, { rect: [2768, -576, 2816, -528] }],
-    ['kaweni', 'Kawéni', 'À Kawéni, dans la zone où tout le monde travaillait et où plus personne ne va.', 1, { rect: [1440, -2432, 1568, -2304] }],
+    ['total', 'la station Total', 'Là où on faisait le plein, avant. Ça sent encore l\'essence.', 1, { rect: [2768, -576, 2816, -528] }],
+    ['kaweni', 'Kawéni', 'À Kawéni, dans la zone où tout le monde bossait et où plus personne va.', 1, { rect: [1440, -2432, 1568, -2304] }],
     ['dembeni', 'Dembéni', 'Au sud de la capitale, à Dembéni, sur la route de l\'université.', 1, { rect: [1984, 192, 2112, 320] }],
-    ['peage', 'le péage de Bacar', 'Au péage. Plus personne ne paie, mais quelqu\'un garde encore la barrière.', 2, { rect: [1595, -69, 1635, -29] }],
+    ['peage', 'le péage de Bacar', 'Au péage. Plus personne paye, mais y a toujours quelqu\'un à la barrière.', 2, { rect: [1595, -69, 1635, -29] }],
     ['camp', 'le camp de la RN1', 'Dans les ruines du camp de la RN1, entre les tentes brûlées.', 2, { rect: [1027, -60, 1067, -20] }],
     ['coconi', 'le Refuge de Coconi', 'Au Refuge de Coconi, au milieu des cultures.', 2, { rect: [-1104, -1088, -880, -784] }],
     ['gothique', 'la ville des hospices', 'Dans la ville aux hospices de pierre noire, au sud-est de la capitale.', 2, { rect: [2188, 672, 2364, 848] }]
@@ -76,13 +76,13 @@ function puffsTrouve(ctx, pf, p) {
   }
   ctx.banniere('quete', 'La chasse aux Puffs', 'Puff trouvé', 'Le ' + PUFFS.ordinal[pf.n] + ' Puff d\'Eniy, à ' + pf.lieu + '. ' + PUFFS.bons + ' bons CAF.', [p])
   var reste = ctx.d.puffs.filter(q => !q.trouve).length
-  ctx.radio(p.username + ' a trouvé le ' + PUFFS.ordinal[pf.n] + ' Puff, à ' + pf.lieu + '. ' + (reste ? 'Plus que ' + reste + '.' : 'Ils sont tous trouvés, bande de fouineurs.'), 'Eniy :')
+  ctx.radio(p.username + ' a trouvé le ' + PUFFS.ordinal[pf.n] + ' Puff, à ' + pf.lieu + '. ' + (reste ? 'Plus que ' + reste + '.' : 'Vous les avez tous trouvés. Bande de fouineurs.'), 'Eniy :')
 }
 
 atheriaLiveDeclarer('puffs', {
   titre: 'La chasse aux Puffs',
   radio: 'eniy',
-  annonce: 'Ce soir, j\'ai caché cinq Puffs dorés dans le nord de l\'île. Une devinette pour chacun, un indice de plus toutes les dix minutes.',
+  annonce: 'Ce soir, j\'ai planqué cinq Puffs dorés dans le nord de l\'île. Une devinette pour chacun, un indice de plus toutes les dix minutes.',
   rappel: 'La chasse aux Puffs commence bientôt. Prenez de quoi rouler : il y en a de loin.',
   consigne: 'Cinq Puffs dorés cachés. Un indice de plus toutes les 10 minutes. Un Puff tinte quand on s\'en approche.',
   dureeMin: PUFFS.dureeMin + 2,
@@ -142,8 +142,8 @@ atheriaLiveDeclarer('puffs', {
         pf.pose = true
         puffsAfficher(ctx, pf)
       }
-      // il tinte (toutes les 4 s), pour qui est à moins d'une vingtaine de blocs
-      if (s % 4 == pf.n % 4) ctx.server.runCommandSilent('playsound minecraft:block.amethyst_block.chime ambient @a ' + (pf.x + 0.5) + ' ' + (pf.y + 0.5) + ' ' + (pf.z + 0.5) + ' 1.4 1.6')
+      // il tinte (toutes les 6 s, hauteur variée : un repère sans devenir lancinant), à une vingtaine de blocs
+      if (s % 6 == pf.n % 6) ctx.server.runCommandSilent('playsound minecraft:block.amethyst_block.chime neutral @a ' + (pf.x + 0.5) + ' ' + (pf.y + 0.5) + ' ' + (pf.z + 0.5) + ' 1.3 ' + (1.5 + Math.random() * 0.2).toFixed(2))
       proches.forEach(p => {
         if (pf.trouve) return
         var dx = p.x - (pf.x + 0.5), dz = p.z - (pf.z + 0.5)

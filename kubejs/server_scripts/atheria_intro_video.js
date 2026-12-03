@@ -15,6 +15,8 @@ function atheriaIntroLancer(p, raison) {
   p.server.runCommandSilent('recit cinematique intro ' + p.username)
   // didacticiel (atheria_didacticiel.js) : les bannières attendent la fin du zoom d'arrivée (6 s) + 20 s
   p.persistentData.putLong('atheria_dida_depuis', Date.now() + 6000)
+  // réveil dans la case 0 et chien du hameau (atheria_accueil.js), après le zoom
+  if (typeof atheriaAccueilReveil == 'function') atheriaAccueilReveil(p)
 }
 
 PlayerEvents.loggedIn(event => {

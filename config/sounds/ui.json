@@ -1,45 +1,45 @@
 {
 	"hotbarScrollSoundEffect": {
-		"pitch": 1.8,
-		"volume": 0.2,
+		"pitch": 1.0,
+		"volume": 0.35,
 		"enabledDynamic": true,
 		"id": "hotbarScroll",
-		"soundEvent": "minecraft:block.note_block.hat",
+		"soundEvent": "atheria:ui.cran",
 		"shouldPlay": true
 	},
 	"hotbarPickSoundEffect": {
-		"pitch": 1.8,
-		"volume": 0.2,
+		"pitch": 1.0,
+		"volume": 0.35,
 		"enabledDynamic": true,
 		"id": "hotbarPick",
-		"soundEvent": "minecraft:block.note_block.hat",
+		"soundEvent": "atheria:ui.prendre",
 		"shouldPlay": true
 	},
 	"inventoryOpenSoundEffect": {
-		"pitch": 2.0,
-		"volume": 0.5,
+		"pitch": 1.0,
+		"volume": 0.45,
 		"enabledDynamic": true,
 		"id": "inventoryOpen",
-		"soundEvent": "minecraft:ui.toast.in",
+		"soundEvent": "atheria:ui.sac_ouvre",
 		"shouldPlay": true
 	},
 	"inventoryCloseSoundEffect": {
-		"pitch": 2.0,
-		"volume": 0.5,
+		"pitch": 1.0,
+		"volume": 0.4,
 		"enabledDynamic": false,
 		"id": "inventoryClose",
-		"soundEvent": "minecraft:ui.toast.out",
+		"soundEvent": "atheria:ui.sac_ferme",
 		"shouldPlay": true
 	},
 	"inventoryScrollSoundEffect": {
 		"shouldPlay": true,
-		"pitch": 1.8,
-		"volume": 0.2,
+		"pitch": 1.1,
+		"volume": 0.25,
 		"id": "inventoryScroll",
-		"soundEvent": "minecraft:block.note_block.hat"
+		"soundEvent": "atheria:ui.cran"
 	},
 	"inventoryTypingSoundEffect": {
-		"shouldPlay": true,
+		"shouldPlay": false,
 		"pitch": 1.6,
 		"volume": 0.4,
 		"id": "inventoryTyping",
@@ -47,11 +47,11 @@
 	},
 	"ignoreEmptyInventorySlots": false,
 	"itemDropSoundEffect": {
-		"pitch": 1.5,
-		"volume": 0.4,
+		"pitch": 1.0,
+		"volume": 0.45,
 		"enabledDynamic": true,
 		"id": "itemDrop",
-		"soundEvent": "minecraft:block.dispenser.launch",
+		"soundEvent": "atheria:ui.jet",
 		"shouldPlay": true
 	},
 	"itemCopySoundEffect": {
@@ -71,19 +71,19 @@
 		"shouldPlay": true
 	},
 	"itemDragSoundEffect": {
-		"pitch": 1.6,
-		"volume": 0.4,
+		"pitch": 1.0,
+		"volume": 0.3,
 		"enabledDynamic": true,
 		"id": "itemDrag",
-		"soundEvent": "minecraft:block.stone.hit",
+		"soundEvent": "atheria:ui.poser",
 		"shouldPlay": true
 	},
 	"itemClickSoundEffect": {
-		"pitch": 2.0,
-		"volume": 0.4,
+		"pitch": 1.0,
+		"volume": 0.35,
 		"enabledDynamic": true,
 		"id": "itemPick",
-		"soundEvent": "minecraft:block.stone.hit",
+		"soundEvent": "atheria:ui.prendre",
 		"shouldPlay": true
 	},
 	"ignoreEmptyHotbarSlots": false,

@@ -57,7 +57,7 @@ function atheriaDecouvrir(p, l) {
   var n = vus.length, total = DECOUVERTES.lieux.length, nom = p.username
   console.info('[Atheria découvertes] ' + nom + ' : ' + l[0] + ' (' + n + '/' + total + ')')
   p.server.scheduleInTicks(120, () => {
-    var q = p.server.getPlayer(nom)
+    var q = p.server.getPlayerList().getPlayerByName(nom)   // pas server.getPlayer(nom) : il cherche d'abord un UUID et écrit une erreur de 25 lignes au journal à chaque fois
     if (!q) return
     atheriaHudAction(q, 'minecraft:filled_map', 'Lieu découvert : ' + l[1] + ' (' + n + '/' + total + ')', 'vert', n / total)
     var bons = DECOUVERTES.paliers[n]
@@ -92,6 +92,11 @@ ServerEvents.commandRegistry(event => {
     if (!p) return 0
     var vus = atheriaDecouvertesDe(p)
     var noms = DECOUVERTES.lieux.filter(l => vus.indexOf(l[0]) >= 0).map(l => l[1])
+    // sur un bout de papier du carnet, à gauche de l'écran (mod atheria_hud), comme /titres ; le chat en secours
+    if (typeof atheriaHudNoteDemandee === 'function') {
+      atheriaHudNoteDemandee(p, 'Lieux découverts', noms.length ? noms.join(', ') + '.' : 'Aucun pour l\'instant. Les lieux nommés se trouvent en explorant l\'île.', noms.length + ' sur ' + DECOUVERTES.lieux.length)
+      return 1
+    }
     p.tell(Text.gold('Lieux découverts : ' + noms.length + ' sur ' + DECOUVERTES.lieux.length))
     if (noms.length) p.tell(Text.gray(noms.join(', ')))
     return 1
