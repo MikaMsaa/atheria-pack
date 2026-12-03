@@ -273,6 +273,10 @@ function vieScanner(server, nom) {
   var debut = server.tickCount, lance = false
   st.mode = 'scene'; st.jusqua = debut + VIE_SCAN.fin + 20
   var son = (p, s, vol, ton) => server.runCommandSilent('playsound ' + s + ' master @a[distance=..16] ' + p.x.toFixed(1) + ' ' + (p.y + 1).toFixed(1) + ' ' + p.z.toFixed(1) + ' ' + vol + ' ' + ton)
+  // sa place : un pas et demi DEVANT le joueur, dans l'axe de son regard. Jamais sur le côté : la caméra de Récit
+  // passe devant tout personnage qui se met entre elle et ce qu'elle filme, et les plans de profil le perdaient
+  var yaw0 = p0.yRot * Math.PI / 180, fx = -Math.sin(yaw0), fz = Math.cos(yaw0)
+  var cible = p => [p.x + fx * 1.5, p.z + fz * 1.5]
   var tour = () => {
     var p = server.getPlayerList().getPlayerByName(nom), t = server.tickCount - debut
     if (!p || (e && !e.isAlive())) { st.mode = 'retour'; st.i = 0; st.jusqua = 0; return }
@@ -280,8 +284,8 @@ function vieScanner(server, nom) {
     if (g < 0) {
       // il vient à un pas et demi du joueur, sans courir
       if (e) {
-        var d = Math.sqrt(p.distanceToSqr(e))
-        if (d > 1.8) { if (t % 10 < 2) { var k = (d - 1.5) / d; vieAller(e, e.x + (p.x - e.x) * k, p.y, e.z + (p.z - e.z) * k, f.vitesse) } }
+        var c = cible(p), d = Math.sqrt(Math.pow(c[0] - e.x, 2) + Math.pow(c[1] - e.z, 2))
+        if (d > 0.35) { if (t % 10 < 2) vieAller(e, c[0], p.y, c[1], f.vitesse) }
         else { vieArreter(e); vieRegarderVers(e, p) }
       }
     } else {
@@ -289,8 +293,8 @@ function vieScanner(server, nom) {
         lance = true
         if (e) {
           // resté trop loin (obstacle) : il est posé à sa place devant le joueur, face à lui
-          var d2 = Math.sqrt(p.distanceToSqr(e))
-          if (d2 > 2.4) { var k2 = (d2 - 1.5) / d2; e.teleportTo(e.x + (p.x - e.x) * k2, p.y, e.z + (p.z - e.z) * k2) }
+          var c2 = cible(p)
+          if (Math.pow(c2[0] - e.x, 2) + Math.pow(c2[1] - e.z, 2) > 0.6 * 0.6) e.teleportTo(c2[0], p.y, c2[1])
           vieArreter(e); vieRegarderVers(e, p); vieGeste(e, 'scanner_corps', 0)
         }
       }
@@ -341,45 +345,29 @@ function vieRoute(server, p) {
     if (!e || p.distanceToSqr(e) > 12 * 12) throw 'Bakoutoubo trop loin'
     if (!VIE.R) VIE.R = { D: Java.loadClass('fr.atheria.recit.Donnees'), C: Java.loadClass('fr.atheria.recit.Donnees$Cinematique'), P: Java.loadClass('fr.atheria.recit.Protection'), JP: Java.loadClass('com.google.gson.JsonParser') }
     var level = server.overworld(), bx = e.x, by = e.y, bz = e.z
-    var ax = p.x - bx, az = p.z - bz, d = Math.sqrt(ax * ax + az * az) || 1
-    ax /= d; az /= d
-    var nx = -az, nz = ax   // perpendiculaire à l'axe Bakoutoubo -> joueur
     var r3 = v => Math.round(v * 100) / 100
-    // les cases du hameau sont serrées (ruelles de 2 à 3 blocs) : les plans proches restent dans l'axe, derrière le joueur
-    // (il vient de passer par là, c'est libre), avec un petit décalage d'épaule du côté libre
-    var libreEn = (k, c, h) => vieLibre(level, bx + ax * k + nx * c, by + h, bz + az * k + nz * c)
-    var premier = (liste, ok) => { for (var q = 0; q < liste.length; q++) if (ok(liste[q])) return liste[q]; return 0 }
-    var c1 = premier([0.5, -0.5, 0], c => libreEn(d + 1.5, c, 1.9) && libreEn(d + 1.0, c, 1.85))
-    // plan 1 : par-dessus l'épaule du joueur, Bakoutoubo en face qui se tourne vers la route ; plan 3 : même axe, plus près
-    var face = [
-      { pos: [r3(ax * (d + 1.6) + nx * c1), 1.95, r3(az * (d + 1.6) + nz * c1)] },
-      { pos: [r3(ax * (d + 1.25) + nx * c1), 1.9, r3(az * (d + 1.25) + nz * c1)] }
-    ]
-    var contre = [
-      { pos: [r3(ax * (d + 1.3) + nx * c1), 1.9, r3(az * (d + 1.3) + nz * c1)] },
-      { pos: [r3(ax * (d + 1.0) + nx * c1), 1.85, r3(az * (d + 1.0) + nz * c1)] }
-    ]
-    // la grue garde ses coordonnées du monde (au-dessus du hameau, vers la porte), quelle que soit la place de Bakoutoubo
+    // un seul plan (Mika 3/12 : caméra lente et posée) : grue au-dessus du hameau qui s'élève en avançant vers la Porte
+    // RN1. Le regard reste posé sur la route à 80 blocs (horizon dans le quart haut de l'image, pas un ciel vide).
+    // Coordonnées du monde, quelle que soit la place de Bakoutoubo. Les plans serrés dans la ruelle (2 à 3 blocs)
+    // mangeaient l'image avec un mur : le cadrage de dialogue de Récit reprend juste après et choisit le côté dégagé.
     var o = [2413, 67, -2762], g = (x, y, z) => [r3(o[0] + x - bx), r3(o[1] + y - by), r3(o[2] + z - bz)]
+    var plans = [{ duree: 7.0, regard: g(22, 0, -80), points: [{ pos: g(4, 24, -22) }, { pos: g(7, 29, -36) }] }]
     var sc = {
-      passable: 'toujours', origine: [r3(bx), r3(by), r3(bz)], attente: 0, entree: 1, bandes: true, debut_noir: false,
+      passable: 'toujours', origine: [r3(bx), r3(by), r3(bz)], attente: 0, bandes: true, debut_noir: false,
+      entree: 0,   // coupe franche du dialogue à la grue, comme au cinéma : un glissé depuis les yeux traverserait les toits
       eviter_sol: true, montrer_joueur: true,
       commandes_chaque_fois: ['recit dialogue bakoutoubo {joueur} @e[type=easy_npc:humanoid,tag=dialogue.bakoutoubo,limit=1,sort=nearest,distance=..40]'],
-      plans: [
-        { duree: 4.0, regard: [0, 1.55, 0], points: face },
-        { duree: 7.0, regard: g(66, 8, -192), points: [{ pos: g(4, 22, -20) }, { pos: g(8, 30, -34) }] },
-        { duree: 3.6, regard: [0, 1.55, 0], points: contre }
-      ],
-      evenements: [{ t: 0.5, texte: "Bakoutoubo : « Remonte la grande route vers le nord, deux cents pas à peu près. Tu verras des murs : c'est la Porte de Longoni. »", duree: 6.8 }]
+      plans: plans,
+      evenements: [{ t: 0.5, texte: "Bakoutoubo : « Remonte la grande route vers le nord, deux cents pas à peu près. Tu verras des murs : c'est la Porte de Longoni. »", duree: 6.4 }]
     }
     // la scène prend la place de quete_bakoutoubo_route : l'action « cinematique » du dialogue, juste après, la lance
     // (c'est elle qui ferme le dialogue) ; le fichier d'origine est gardé comme secours
     var json = JSON.stringify(sc), cle = 'quete_bakoutoubo_route'
     if (!VIE.routeSecours) VIE.routeSecours = VIE.R.D.CINEMATIQUES.get(cle)
-    VIE.R.D.CINEMATIQUES.put(cle, new VIE.R.C(json, 14.6, 'toujours', VIE.R.JP.parseString(json).getAsJsonObject()))
+    VIE.R.D.CINEMATIQUES.put(cle, new VIE.R.C(json, 7.0, 'toujours', VIE.R.JP.parseString(json).getAsJsonObject()))
     // il se tourne vers la porte (nord-est) et regarde au loin ; il revient au joueur pour le dernier plan
-    server.scheduleInTicks(16, () => { if (e.isAlive()) { vieRegarderVers(e, { x: 2479, z: -2954 }); vieGeste(e, 'regarder_au_loin', 190) } })
-    server.scheduleInTicks(218, () => {
+    server.scheduleInTicks(16, () => { if (e.isAlive()) { vieRegarderVers(e, { x: 2479, z: -2954 }); vieGeste(e, 'regarder_au_loin', 130) } })
+    server.scheduleInTicks(146, () => {
       var q = server.getPlayerList().getPlayerByName(nom)
       if (q && e.isAlive()) { vieRegarderVers(e, q); vieGeste(e, 'sp_oui_de_la_tete', 0) }
     })
