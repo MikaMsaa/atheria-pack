@@ -196,6 +196,8 @@ ServerEvents.tick(event => {
 
 PlayerEvents.loggedIn(event => {
   var p = event.player
+  // première heure de jeu : pas de rappel des contrats à la connexion (découverte progressive, Mika 3/12)
+  if (typeof atheriaProgDebutant === 'function' && atheriaProgDebutant(p)) return
   var etat = atheriaContratsLire(p)
   var reste = etat.liste.filter(c => { var d = atheriaContratDef(c.cle); return d && c.fait < d[4] }).length
   if (reste > 0) atheriaHudRadio(p, 'contrats', 't\'attendent aujourd\'hui. Tape /contrats pour les voir.', reste + (reste > 1 ? ' contrats' : ' contrat'))

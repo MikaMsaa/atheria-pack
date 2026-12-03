@@ -44,7 +44,7 @@ function atheriaDida(p, id) {
   if (d && Date.now() - d < pause * 1000) return false
   DIDA.dernier[p.username] = Date.now()
   p.persistentData.putBoolean(cle, true)
-  atheriaHudBanniere(p, 'info', 'Survivre', DIDA.textes[id][0], DIDA.textes[id][1])
+  atheriaHudBanniere(p, 'astuce', 'Astuce', DIDA.textes[id][0], DIDA.textes[id][1])
   console.info('[Atheria didacticiel] ' + p.username + ' : ' + id)
   return true
 }

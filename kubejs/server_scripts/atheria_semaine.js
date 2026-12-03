@@ -29,7 +29,13 @@ function atheriaSemaineAnnoncer(p, demande) {
   atheriaHud(p, { t: 'radio', src: 'semaine', texte: s[2], accent: s[1] + '.', i: !!demande })
 }
 
-PlayerEvents.loggedIn(event => atheriaSemaineAnnoncer(event.player))
+// À la connexion, sauf la première heure de jeu (découverte progressive, Mika 3/12 : trop d'infos d'un coup au début).
+// Le débutant la retrouve avec /semaine ou le bouton de l'inventaire.
+PlayerEvents.loggedIn(event => {
+  var p = event.player
+  if (typeof atheriaProgDebutant === 'function' && atheriaProgDebutant(p)) return
+  atheriaSemaineAnnoncer(p)
+})
 
 // changement de semaine en cours de partie
 ServerEvents.tick(event => {

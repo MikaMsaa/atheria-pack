@@ -41,7 +41,7 @@ function atheriaDidaVh(p, id) {
   if (d && Date.now() - d < 20000) return false
   partage[p.username] = Date.now()
   p.persistentData.putBoolean(cle, true)
-  atheriaHudBanniere(p, 'info', 'Véhicules', DIDA_VH.textes[id][0], DIDA_VH.textes[id][1])
+  atheriaHudBanniere(p, 'astuce', 'Véhicules', DIDA_VH.textes[id][0], DIDA_VH.textes[id][1])
   console.info('[Atheria didacticiel véhicules] ' + p.username + ' : ' + id)
   return true
 }

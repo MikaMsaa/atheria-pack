@@ -68,7 +68,7 @@ PlayerEvents.loggedIn(event => {
   atheriaProgInit(p)
   delete PROG.envoye[nom]
   // le mod du client est prêt quelques secondes après la connexion : on répète, comme pour la carte
-  ;[40, 200, 600].forEach(t => p.server.scheduleInTicks(t, () => {
+  ;[10, 40, 200, 600].forEach(t => p.server.scheduleInTicks(t, () => {
     var q = p.server.getPlayerList().getPlayerByName(nom)
     if (q) atheriaProgEnvoyer(q, true)
   }))
