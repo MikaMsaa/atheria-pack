@@ -5,7 +5,7 @@
 var FP_REMPLACE = {
   'militaristic_armor:camo_boots': 'fracturepoint:beta7_boots',
   'militaristic_armor:camo_chestplate': 'fracturepoint:beta7_chestplate',
-  'militaristic_armor:camo_helmet': 'fracturepoint:nato_helmet',
+  'militaristic_armor:camo_helmet': 'fracturepoint:iz_helmet_ops',
   'militaristic_armor:camo_leggings': 'fracturepoint:beta7_leggings',
   'militaristic_armor:dessert_boots': 'fracturepoint:iz_boots_desert',
   'militaristic_armor:dessert_chestplate': 'fracturepoint:iz_chestplate_desert',
@@ -37,7 +37,7 @@ var FP_REMPLACE = {
   'militaristic_armor:light_specops_leggings': 'fracturepoint:iz_leggings_urban',
   'militaristic_armor:specops_boots': 'fracturepoint:sso_boots',
   'militaristic_armor:specops_chestplate': 'fracturepoint:sso_soldier_chestplate',
-  'militaristic_armor:specops_helmet': 'fracturepoint:sso_soldier_helmet',
+  'militaristic_armor:specops_helmet': 'fracturepoint:sso_squad_leader_helmet',
   'militaristic_armor:specops_leggings': 'fracturepoint:sso_soldier_leggings',
   'militaristic_armor:night_vision_goggles': 'fracturepoint:simple_nvg_goggles',
   'militaristic_armor:night_vision_gogglesoff': 'fracturepoint:simple_nvg_goggles',
