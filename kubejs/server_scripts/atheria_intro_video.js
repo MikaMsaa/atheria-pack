@@ -37,6 +37,8 @@ PlayerEvents.loggedIn(event => {
   // serveur seulement : en solo la carte est générée normalement, pas de hameau
   if (!/DedicatedServer/.test('' + p.server)) return
   if (p.persistentData.getBoolean('atheria_intro_lancee')) { p.addTag('atheria_intro_vue'); return }
+  // ouverture du jour 1 (atheria_ouverture.js) : le joueur attend dans une cabane, la vidéo de Mika remplace l'intro
+  if (typeof atheriaOuvertureRetient == 'function' && atheriaOuvertureRetient(p)) return
   // Mika 2/12 : 1re fois non passable (firstJoin) ; si le joueur a été coupé pendant la vidéo,
   // elle repart à la reconnexion, passable avec la mention « Échap » (condition scoreboard atheria_intro_reprise : le nom du fichier = nom de l objectif).
   // Une fois finie (ou passée), plus jamais d'intro aux connexions suivantes.

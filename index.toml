@@ -149,6 +149,10 @@ file = "config/conditionalvideos/conditions/scoreboard/atheria_intro_reprise.jso
 hash = "35b232f51df2c201402a76861f73af22f41fd8632839fba7fb001540ee2bca6b"
 
 [[files]]
+file = "config/conditionalvideos/conditions/scoreboard/atheria_ouverture.json"
+hash = "45ce5d6359e0ac8d8d29b6e1bc8842399f5006918fd42a06c2f8dc3d5c9c673b"
+
+[[files]]
 file = "config/conditionalvideos/server-conditions/firstJoin.json"
 hash = "e7b1710d1f70436db12cd2c465bd588350e709b1d5a74e3073ac3ca376efd4d9"
 
@@ -159,6 +163,10 @@ hash = "45ce5d6359e0ac8d8d29b6e1bc8842399f5006918fd42a06c2f8dc3d5c9c673b"
 [[files]]
 file = "config/conditionalvideos/server-conditions/scoreboard/atheria_intro_reprise.json"
 hash = "35b232f51df2c201402a76861f73af22f41fd8632839fba7fb001540ee2bca6b"
+
+[[files]]
+file = "config/conditionalvideos/server-conditions/scoreboard/atheria_ouverture.json"
+hash = "45ce5d6359e0ac8d8d29b6e1bc8842399f5006918fd42a06c2f8dc3d5c9c673b"
 
 [[files]]
 file = "config/corpse-server.toml"
@@ -1750,6 +1758,10 @@ file = "emotes/lire.png"
 hash = "e3e6fb110dd44dea15af89b8f14119ff4b01e2cac1f9c5c619bb427f8ce0c382"
 
 [[files]]
+file = "emotes/lire_carte.json"
+hash = "7cafe45c08c4955cc91b44d901a9047b0d37730b55dc3afa212bb148fe22b365"
+
+[[files]]
 file = "emotes/macarena.json"
 hash = "9c1d28ca43cbddacb580142e05fd634c34fb8253ea51995d4b493bb7e5c9cb6e"
 
@@ -1994,6 +2006,14 @@ file = "emotes/sp_accoude_au_mur_ecoute.json"
 hash = "8bafafcd7e28679aeb056ecafb25ecf13756cf7f9ac2d9bec0c6f347add98761"
 
 [[files]]
+file = "emotes/sp_applaudir.json"
+hash = "583b2ebba99874604a457b5a514668609d28b35f555e19e9791fa3473bdecab3"
+
+[[files]]
+file = "emotes/sp_arme_securite.json"
+hash = "b6fc29e9911b118e1d62835ee1f4efcbdde5bfd91879f0ee68a7154941f8b408"
+
+[[files]]
 file = "emotes/sp_assis_bras_croises.json"
 hash = "3775bc861728457a68ac59131f6de9e7fee132cd31cff62a3fb50763bf67d3b2"
 
@@ -2004,6 +2024,14 @@ hash = "3b4f03cf15b174c17ab35fe6b9cdfb0d1a6ffe46dcd8ac679e77acfcc788e637"
 [[files]]
 file = "emotes/sp_assis_ennuye.json"
 hash = "d07a22cc48498c38a9015304ac06e36e7c6721a0c8b1566b409b48666b289c3c"
+
+[[files]]
+file = "emotes/sp_assis_epuise.json"
+hash = "71d7e6001b606c0ffad6cd82576bd696baaf658196ad3e249247e9823f598c8a"
+
+[[files]]
+file = "emotes/sp_attendre.json"
+hash = "b93bd956767adac392a88952e523b400a04128e5ce88711bc6eef15e620cbe49"
 
 [[files]]
 file = "emotes/sp_attendre_adosse_impatiente.json"
@@ -2026,8 +2054,20 @@ file = "emotes/sp_bonjour.json"
 hash = "bfa10e5af7a242d3878dd797e812390a3e3e7a21e50ee457899a5d7d54673ddd"
 
 [[files]]
+file = "emotes/sp_bras_tendus.json"
+hash = "8d6b285033fe533946f1e66db31ffe450ee2338609f1fe775328df2ebe0f3b73"
+
+[[files]]
 file = "emotes/sp_calmer.json"
 hash = "aa1b5566377913a882764683f5a621021dab2f9bb5b2462878e02892e19ca653"
+
+[[files]]
+file = "emotes/sp_choc.json"
+hash = "1cc2e7b6878bf73955f37a5aa0794ad9c0c244f910ec91ad80b6ade62a852723"
+
+[[files]]
+file = "emotes/sp_ecrire.json"
+hash = "65fee7d9d7b9b40c8b4e17ecf225e08a2fd18b3b68ac2cba30cad15a4161899d"
 
 [[files]]
 file = "emotes/sp_ecrire_dessiner.json"
@@ -2046,12 +2086,32 @@ file = "emotes/sp_hausser_les_epaules.json"
 hash = "1aff9ed5280e71ed17b92a9929285ecadf7b7b2f6fe107c934fb0a7a3cddc327"
 
 [[files]]
+file = "emotes/sp_indiquer_gauche.json"
+hash = "446fad530d8c61b90e754fd7d12a8047b3ad6b04f7972b8793d92d8d0646ec51"
+
+[[files]]
+file = "emotes/sp_ligote_au_sol.json"
+hash = "90ece1e62cc4301a952216307ed77ccf1329b8b0f163bb22c46aa14fb8de71e1"
+
+[[files]]
 file = "emotes/sp_main_sur_le_c_ur.json"
 hash = "b837f3130119270dee67adb9c118377ccf500c24ab22f59ff74b49042bfc835f"
 
 [[files]]
+file = "emotes/sp_mains_jointes_devant.json"
+hash = "1600f1f9f09095f30330ba4f26cea50817808fd0cfad99bda9709f3966afd579"
+
+[[files]]
 file = "emotes/sp_mal_au_ventre.json"
 hash = "41855f24062cda712599964c9d139ec94ac703cbd4977590dfcf9d943d329b84"
+
+[[files]]
+file = "emotes/sp_massage_cardiaque.json"
+hash = "71c19d2c286b3d7f36ce887602c7b2943a238a6b03704387f81380cb1efba2f0"
+
+[[files]]
+file = "emotes/sp_montrer_du_doigt.json"
+hash = "9de16fb3d10abc39a7e5226a1a1dd19f58bb4f7b412a947aa611b65729f23622"
 
 [[files]]
 file = "emotes/sp_nausee.json"
@@ -2090,6 +2150,14 @@ file = "emotes/sp_poings_sur_les_hanches.json"
 hash = "eacd7b0be1f193e3dcddf72bd7b99ef61df03ee5f8a58c02099080b1547d065e"
 
 [[files]]
+file = "emotes/sp_prendre_peur.json"
+hash = "bb2767b112a96368080f032d4c2ff119cf808451e5ee26c3b0f3b59b8c9d8028"
+
+[[files]]
+file = "emotes/sp_recharger.json"
+hash = "ea3f9faba6cd973d02902846250f51683f303a4de8116a1a5bf0af846259a67f"
+
+[[files]]
 file = "emotes/sp_reflechir.json"
 hash = "2146a37ce62c21bef2d53cfbf23947ecacd49aa70d332b3b99c8d7177b607a4a"
 
@@ -2102,6 +2170,14 @@ file = "emotes/sp_regarder_derriere.json"
 hash = "b5dd07f38d149787866731f8510c972c14338403662542d507d21629e077c81b"
 
 [[files]]
+file = "emotes/sp_resigne.json"
+hash = "fb1ee6e14c298bb703b9d75c0eb56f6bb61ad9a18c8745b2874519dc1caad7d0"
+
+[[files]]
+file = "emotes/sp_reverence.json"
+hash = "ecddd1b8bc8066ffcc470720b70df2bc0eee6046af1ad91f5b3461d0eb5cc5ca"
+
+[[files]]
 file = "emotes/sp_s_excuser.json"
 hash = "adb1fb81466660d4bae795aea59cc0b863228d0f827963a1282ecddd3da80623"
 
@@ -2110,8 +2186,16 @@ file = "emotes/sp_salut_militaire.json"
 hash = "502522c1bcbed87e46bccd17bfbd74c9edb46531f35c16c8970060cfc707ad01"
 
 [[files]]
+file = "emotes/sp_sans_issue.json"
+hash = "48f1500bebb9e0791f64822a02f74cab09ab2bacae229e01a035c6e8d0846a5d"
+
+[[files]]
 file = "emotes/sp_se_bander_le_bras.json"
-hash = "853bae9b81d47086a08a7082434d24481a61609ea648acb8f89d44e5fd1de355"
+hash = "8d065fa2eb091c0bbce3ace6989e11c9d231ebf9386a1431861e1b855588dd40"
+
+[[files]]
+file = "emotes/sp_se_chauffer_au_feu.json"
+hash = "8dc4969346611923bca842365bad941889d8daff4e75eb60aaecf4ad614597a3"
 
 [[files]]
 file = "emotes/sp_se_gratter_la_tete.json"
@@ -2295,7 +2379,7 @@ hash = "b31c6da2e5aee8f8151d45feca6b7bdaa292d6f092e2f7d8033178dd973b777f"
 
 [[files]]
 file = "kubejs/assets/atheria/sounds.json"
-hash = "e9423fae0b1a13d91bf8caa4336b031ab63eadc45b071d63e95d37125dbd3d41"
+hash = "a2be437241d0f88d4dcd9b6ef0196d8a0355155637161b5cb54011377f16dbcd"
 
 [[files]]
 file = "kubejs/assets/atheria/sounds/ambiance/danger_1.ogg"
@@ -5035,7 +5119,7 @@ hash = "ced195cb7b9c588b4cb6d4c310b3b15a5de59ec2b619e7b66e81ac1f91abe728"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_emotes.js"
-hash = "1790323a8497e7e4de1f5cfd20e2d45280ec79b9abac860068ab9d60ca8767a9"
+hash = "fea6c44f5b02cb5840ebf1303e8771f0e195d1a8134a9b4e37aa76f49eb66cad"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_guide.js"
@@ -5051,7 +5135,7 @@ hash = "d11babfe0cf85e8b8a89f42f1d205b987567b2fe6e4fdfaf5a220ba2bb05b371"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_intro_video.js"
-hash = "9b422b347adaa69b794fd5a763234ae69f1acb3f05059597bc71619cf00487ea"
+hash = "4eb8ee6fa178ff8ea7a1d6a4284adecd314cbb0b6e915cc896d773311bacde98"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_menu.js"
@@ -5203,23 +5287,23 @@ hash = "3a47304cfe20877a6ef702d8527479f059502c2b693b0991793bb74cc663c63b"
 
 [[files]]
 file = "mods/atheria-recit.jar"
-hash = "f63b4ab0b97291a0b806c40ad4ff53005576b9ad52f8f50e43275f54c28fb54c"
+hash = "82e849cf5be7cd23534a5b56d2ae68980860669fa9705b23441b8f78aa8b49b8"
 
 [[files]]
 file = "mods/atheria-vehicules-5.jar"
 hash = "9127dd6b249cb65856389af1486a4ace5b0d79600c02ad7e654da464d6f15bef"
 
 [[files]]
-file = "mods/atheria_accueil-1.0.1.jar"
-hash = "16f61c44ff66f6d9e64e3b19696ec0b2cfad8268c1ee42c1ddd96c13c3b344bf"
+file = "mods/atheria_accueil-1.0.4.jar"
+hash = "747b80c073215482db51e112fda7d95fdf5d6e3dd7e53ce5160650219e0a1226"
 
 [[files]]
 file = "mods/atheria_admin-1.0.0.jar"
 hash = "96492a77abfd69d487c2a6c2f857be7705567a28c63874e5f53d8427da04f533"
 
 [[files]]
-file = "mods/atheria_emotes-1.0.1.jar"
-hash = "4704c22ba15302aa1b9f671b11307426db15025bf7bf7466b919fba8dc6f9176"
+file = "mods/atheria_emotes-1.0.2.jar"
+hash = "3beb61c8da9b6d4ff6f1ef1b05b2c8d3fa19b4cc196466f045b2a80a7748d8fb"
 
 [[files]]
 file = "mods/atheria_garde-1.0.0.jar"
