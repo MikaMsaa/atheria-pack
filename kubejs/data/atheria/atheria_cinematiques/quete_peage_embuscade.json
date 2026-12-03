@@ -1,18 +1,96 @@
 {
-  "_aide": "Démo PNJ vivants 3 (Mika 3/12, plan https://claude.ai/artifact/WaFV7AS8rQ2p4JwRuW71fy). Le joueur refuse de payer Bacar : Vinicius rit, recule derrière les cabines du péage et siffle, les Coupeurs sortent des cabines (atheria_peage_scene.js les fait apparaître à 2,8 s). Origine = place de Vinicius (1626.5 69 -40.5). Fin sans noir : Récit 1.1.0 rend la vue de jeu et le combat commence.",
+  "_aide": "Démo PNJ vivants 3 (Mika 3/12 ; refaite après ses retours : caméra lente, joueur visible). Le joueur refuse de payer Bacar : Vinicius rit (plan 1, avancée lente sur lui), recule derrière les cabines et siffle, les Coupeurs sortent des cabines à 4,2 s (atheria_peage_scene.js) : plan 2, travelling lent en hauteur le long des cabines, à 7 blocs d'elles, sous l'auvent du péage, au-dessus du joueur, puis plan 3, elle redescend derrière le joueur, dans le sens où il regarde (à moins de 12 blocs de lui, pour que Récit rende la vue de jeu sans fondu). Origine = place de Vinicius (1626.5 69 -40.5). Fin sans noir : Récit rend la vue de jeu et le combat commence.",
   "passable": "toujours",
-  "origine": [1626.5, 69, -40.5],
+  "origine": [
+    1626.5,
+    69,
+    -40.5
+  ],
   "attente": 0,
   "entree": 0.8,
   "bandes": true,
   "debut_noir": false,
   "eviter_sol": true,
   "plans": [
-    { "duree": 2.6, "regard": [0, 1.5, 0], "points": [ { "pos": [4, 1.7, 2.5] }, { "pos": [3, 1.65, 1.5] } ] },
-    { "duree": 3.4, "regard": [-10, 1.5, 0], "points": [ { "pos": [10, 4, -12] }, { "pos": [11, 4.5, -1] }, { "pos": [10, 4.5, 10] } ] },
-    { "duree": 1.5, "regard": [-8, 1, 0], "points": [ { "pos": [10, 4.5, 10] }, { "pos": [13, 7, 7] } ] }
+    {
+      "duree": 3.4,
+      "regard": [
+        0,
+        1.5,
+        0
+      ],
+      "points": [
+        {
+          "pos": [
+            4.0,
+            1.7,
+            2.5
+          ]
+        },
+        {
+          "pos": [
+            3.2,
+            1.65,
+            1.9
+          ]
+        }
+      ]
+    },
+    {
+      "duree": 5.4,
+      "regard": [
+        -10,
+        1.5,
+        0
+      ],
+      "points": [
+        {
+          "pos": [
+            -3,
+            3.4,
+            -1
+          ]
+        },
+        {
+          "pos": [
+            -3,
+            3.6,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "duree": 2.8,
+      "regard": [
+        -10,
+        1.3,
+        0
+      ],
+      "points": [
+        {
+          "pos": [
+            -3,
+            3.6,
+            3
+          ]
+        },
+        {
+          "pos": [
+            -2.4,
+            2.8,
+            3.4
+          ]
+        }
+      ]
+    }
   ],
   "evenements": [
-    { "t": 0.3, "texte": "Vinicius : « Eh, les gars ! Y a un client qui veut pas payer ! »", "duree": 2.8 }
-  ]
+    {
+      "t": 0.3,
+      "texte": "Vinicius : « Eh, les gars ! Y a un client qui veut pas payer ! »",
+      "duree": 3.0
+    }
+  ],
+  "montrer_joueur": true
 }

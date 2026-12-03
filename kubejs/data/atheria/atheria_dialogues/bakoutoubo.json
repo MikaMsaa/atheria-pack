@@ -39,7 +39,13 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_bonjour 100"
+     "commande": "atheria_emote {pnj} sp_bonjour 0"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_main_sur_le_c_ur 60 1"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_calmer 70 4"
     },
     {
      "tag": "bakoutoubo_rencontre"
@@ -86,7 +92,7 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules 0"
     }
    ]
   },
@@ -99,7 +105,10 @@
    "suite": "equipes",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 80"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules 0 2"
     }
    ]
   },
@@ -109,9 +118,6 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_faire_signe 100"
-    },
-    {
      "commande": "atheria_repere {joueur} porte_rn1"
     },
     {
@@ -119,6 +125,9 @@
     },
     {
      "tag": "bakoutoubo_route"
+    },
+    {
+     "commande": "atheria_vie_route {joueur}"
     },
     {
      "cinematique": "quete_bakoutoubo_route"
@@ -164,7 +173,10 @@
    "suite": "menu",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+     "commande": "atheria_emote {pnj} sp_non_de_la_tete 0"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches 80 2"
     }
    ]
   },
@@ -175,7 +187,7 @@
    "suite": "menu",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_bonjour 100"
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 0"
     }
    ]
   }

@@ -1,5 +1,5 @@
 {
-  "_aide": "Démo PNJ vivants (Mika 3/12, plan https://claude.ai/artifact/WaFV7AS8rQ2p4JwRuW71fy). Bakoutoubo dit « Remonte la grande route vers le nord » : la caméra part de derrière lui, monte en grue au-dessus du hameau en avançant un peu et cadre la Porte RN1 de Longoni (2479 66 -2954) au bout de la route, puis redescend sur Bakoutoubo ; la fin n'est pas au noir : Récit 1.1.0 ramène la caméra à la vue de jeu et le dialogue repart de là. Elle reste à moins de 60 blocs du joueur (chunks chargés) : la porte au loin est rendue par Distant Horizons. Lancée par le dialogue de Bakoutoubo (nœud longoni, qui pose le tag bakoutoubo_route) ; la phrase de Bakoutoubo passe en sous-titre, puis le dialogue se rouvre au nœud longoni_suite. Origine = place de Bakoutoubo.",
+  "_aide": "Démo PNJ vivants (Mika 3/12 ; refaite après ses retours : caméra lente, joueur visible). Bakoutoubo dit « Remonte la grande route vers le nord » : il se tourne vers le nord et regarde au loin, la caméra le cadre par-dessus l'épaule du joueur, puis coupe sur une grue lente au-dessus du hameau qui cadre la Porte RN1 de Longoni (2479 66 -2954, rendue par Distant Horizons), puis revient sur eux deux. /atheria_vie_route (atheria_pnj_vie.js) fabrique cette scène là où Bakoutoubo se tient vraiment ; ce fichier est le secours à origine fixe (sa place). À la fin, le dialogue se rouvre au nœud longoni_suite.",
   "passable": "toujours",
   "origine": [
     2413,
@@ -13,31 +13,31 @@
   "eviter_sol": true,
   "plans": [
     {
-      "duree": 3,
+      "duree": 4.0,
       "regard": [
-        20,
-        6,
-        -80
+        0,
+        1.5,
+        0
       ],
       "points": [
         {
           "pos": [
-            -3,
-            3,
-            4
+            2.6,
+            1.8,
+            2.9
           ]
         },
         {
           "pos": [
-            0,
-            10,
-            -4
+            2.2,
+            1.75,
+            2.5
           ]
         }
       ]
     },
     {
-      "duree": 5,
+      "duree": 7.0,
       "regard": [
         66,
         8,
@@ -46,54 +46,40 @@
       "points": [
         {
           "pos": [
-            0,
-            10,
-            -4
+            4,
+            22,
+            -20
           ]
         },
         {
           "pos": [
             8,
-            28,
-            -28
-          ]
-        },
-        {
-          "pos": [
-            14,
-            38,
-            -52
+            30,
+            -34
           ]
         }
       ]
     },
     {
-      "duree": 3,
+      "duree": 3.6,
       "regard": [
         0,
-        1.6,
+        1.5,
         0
       ],
       "points": [
         {
           "pos": [
-            14,
-            38,
-            -52
+            3.2,
+            1.9,
+            2.4
           ]
         },
         {
           "pos": [
-            10,
-            14,
-            -12
-          ]
-        },
-        {
-          "pos": [
-            4,
-            2.4,
-            1
+            2.7,
+            1.8,
+            2.0
           ]
         }
       ]
@@ -108,5 +94,6 @@
   ],
   "commandes_chaque_fois": [
     "recit dialogue bakoutoubo {joueur} @e[type=easy_npc:humanoid,tag=dialogue.bakoutoubo,limit=1,sort=nearest,distance=..40]"
-  ]
+  ],
+  "montrer_joueur": true
 }

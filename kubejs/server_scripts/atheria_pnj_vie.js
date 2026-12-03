@@ -25,7 +25,7 @@ var VIE = {
         [2413.5, 67, -2762.5, 45, 'balayer', 120]                 // sa place, devant la case 0
       ],
       accueil: { rayon: 12, sauf: 'bakoutoubo_rencontre', dialogue: 'bakoutoubo', signe: 'sp_faire_signe' },
-      adieu: { distance: 9, geste: 'saluer' }
+      adieu: { distance: 9, geste: 'sp_au_revoir' }
     },
     // Porte RN1 de Longoni : il fait les cent pas devant la guérite, arrête les nouveaux venus, se méfie des armes
     // et des contaminés. Son « Vas-y, scanne-moi » lance le scanner (atheria_scanner + cinématique quete_rayek_scanner).
@@ -44,7 +44,7 @@ var VIE = {
         arme: { geste: 'viser', cri: 'Rayek : Baisse ton arme. Tout de suite.' },
         contamine: { effet: 'spore:mycelium_ef', geste: 'viser', cri: "Rayek : T'as les yeux qui virent, toi. Pas un pas de plus." }
       },
-      adieu: { distance: 10, geste: 'sp_faire_signe' }
+      adieu: { distance: 10, geste: 'sp_oui_de_la_tete' }
     }
   },
   etats: {},
@@ -209,6 +209,9 @@ function vieTour(server) {
       return
     }
 
+    // une scène (scanner) le dirige : la routine attend
+    if (st.mode == 'scene') { if (t > st.jusqua) { st.mode = 'retour'; st.i = 0 } return }
+
     if (st.mode == 'parle') {
       var q = server.getPlayerList().getPlayerByName(st.qui)
       if (!q || t > st.jusqua) { st.mode = 'retour'; st.i = 0; return }
@@ -253,25 +256,137 @@ PlayerEvents.loggedOut(event => {
   Object.keys(VIE.etats).forEach(k => { delete VIE.etats[k].salues[event.player.username] })
 })
 
-// Scanner de la PAF (porte RN1) : un anneau de lumière verte descend de la tête aux pieds du joueur puis remonte,
-// avec des bips, pendant que la cinématique quete_rayek_scanner tourne autour de lui. /atheria_scanner <joueur>
+// Scanner de la PAF (porte RN1) : Rayek vient se planter devant le joueur, sort son appareil et le passe de la tête
+// aux pieds puis remonte (geste scanner_corps, appareil atheria:scanner_paf en main), et lit l'écran. Le seul effet est
+// le trait de lumière de l'appareil SUR le corps du joueur, à la hauteur où Rayek le tient (Mika 3/12 : pas de
+// particules autour du vide). La cinématique quete_rayek_scanner est calée sur ces temps. /atheria_scanner <joueur>
+// ticks : le geste commence 3,5 s après l'appel et dure 7,1 s ; Rayek retourne à sa guérite quand la caméra part sur
+// Longoni (12 s), pour ne pas rester planté sous le nez du joueur quand il reprend la main
+var VIE_SCAN = { depart: 70, geste: 142, fin: 244 }
+
 function vieScanner(server, nom) {
-  var pas = 0, total = 56
+  var tag = 'dialogue.brigadier_rayek', f = VIE.fiches[tag]
+  var st = VIE.etats[tag] || (VIE.etats[tag] = { mode: 'routine', i: 0, jusqua: 0, salues: {} })
+  var p0 = server.getPlayerList().getPlayerByName(nom)
+  if (!p0) return
+  var e = vieTrouver(server.overworld(), tag, f, st)
+  var debut = server.tickCount, lance = false
+  st.mode = 'scene'; st.jusqua = debut + VIE_SCAN.fin + 20
+  var son = (p, s, vol, ton) => server.runCommandSilent('playsound ' + s + ' master @a[distance=..16] ' + p.x.toFixed(1) + ' ' + (p.y + 1).toFixed(1) + ' ' + p.z.toFixed(1) + ' ' + vol + ' ' + ton)
   var tour = () => {
-    var p = server.getPlayerList().getPlayerByName(nom)
-    if (!p || pas > total) return
-    var k = pas / 28, h = k <= 1 ? 2.1 - 2.1 * k : 2.1 * (k - 1)   // descend puis remonte
-    var couleur = pas >= total - 6 ? '0.35,1.0,0.45' : '0.45,0.95,1.0'
-    for (var i = 0; i < 18; i++) {
-      var a = i * Math.PI * 2 / 18
-      server.runCommandSilent('particle minecraft:dust{color:[' + couleur + '],scale:0.7} ' + (p.x + Math.cos(a) * 0.62).toFixed(2) + ' ' + (p.y + h).toFixed(2) + ' ' + (p.z + Math.sin(a) * 0.62).toFixed(2) + ' 0 0 0 0 1 force')
+    var p = server.getPlayerList().getPlayerByName(nom), t = server.tickCount - debut
+    if (!p || (e && !e.isAlive())) { st.mode = 'retour'; st.i = 0; st.jusqua = 0; return }
+    var g = t - VIE_SCAN.depart
+    if (g < 0) {
+      // il vient à un pas et demi du joueur, sans courir
+      if (e) {
+        var d = Math.sqrt(p.distanceToSqr(e))
+        if (d > 1.8) { if (t % 10 < 2) { var k = (d - 1.5) / d; vieAller(e, e.x + (p.x - e.x) * k, p.y, e.z + (p.z - e.z) * k, f.vitesse) } }
+        else { vieArreter(e); vieRegarderVers(e, p) }
+      }
+    } else {
+      if (!lance) {
+        lance = true
+        if (e) {
+          // resté trop loin (obstacle) : il est posé à sa place devant le joueur, face à lui
+          var d2 = Math.sqrt(p.distanceToSqr(e))
+          if (d2 > 2.4) { var k2 = (d2 - 1.5) / d2; e.teleportTo(e.x + (p.x - e.x) * k2, p.y, e.z + (p.z - e.z) * k2) }
+          vieArreter(e); vieRegarderVers(e, p); vieGeste(e, 'scanner_corps', 0)
+        }
+      }
+      if (e) vieRegarderVers(e, p)
+      // hauteur de l'appareil : descend de la tête aux pieds (ticks 18 à 52), remonte (58 à 88)
+      var h = -1
+      if (g >= 18 && g <= 52) h = 1.75 - 1.5 * (g - 18) / 34
+      else if (g > 52 && g < 58) h = 0.25
+      else if (g >= 58 && g <= 88) h = 0.25 + 1.5 * (g - 58) / 30
+      if (h >= 0) {
+        // trait de lumière sur le corps, du côté de Rayek
+        var ux = e ? e.x - p.x : 0, uz = e ? e.z - p.z : -1, n = Math.sqrt(ux * ux + uz * uz) || 1
+        ux /= n; uz /= n
+        for (var i = -2; i <= 2; i++) {
+          var x = p.x + ux * 0.27 - uz * i * 0.11, z = p.z + uz * 0.27 + ux * i * 0.11
+          server.runCommandSilent('particle minecraft:dust{color:[0.35,1.0,0.5],scale:0.35} ' + x.toFixed(2) + ' ' + (p.y + h).toFixed(2) + ' ' + z.toFixed(2) + ' 0 0 0 0 1 force')
+        }
+        if (g % 8 < 2) son(p, 'minecraft:block.note_block.bit', 0.3, (1.5 + 0.3 * h).toFixed(2))
+      }
+      if (g >= 104 && g < 106) son(p, 'minecraft:block.note_block.chime', 0.55, 1.5)   // résultat à l'écran
+      if (g >= VIE_SCAN.geste + 4 && g < VIE_SCAN.geste + 6 && e) vieGeste(e, 'sp_oui_de_la_tete', 0)   // c'est bon, il passe
+      if (t >= VIE_SCAN.fin) { st.mode = 'retour'; st.i = 0; st.jusqua = 0; return }
     }
-    if (pas % 7 == 0 && pas < total) server.runCommandSilent('playsound minecraft:block.note_block.bit master @a[distance=..16] ' + p.x.toFixed(1) + ' ' + (p.y + 1).toFixed(1) + ' ' + p.z.toFixed(1) + ' 0.35 ' + (1.4 + 0.1 * (pas / 7)).toFixed(2))
-    if (pas == total) server.runCommandSilent('playsound minecraft:block.note_block.chime master @a[distance=..16] ' + p.x.toFixed(1) + ' ' + (p.y + 1).toFixed(1) + ' ' + p.z.toFixed(1) + ' 0.6 1.5')
-    pas += 2
     server.scheduleInTicks(2, tour)
   }
-  server.scheduleInTicks(24, tour)   // après l'entrée de la caméra (1 s)
+  server.scheduleInTicks(2, tour)
+}
+
+// la case est-elle libre pour la caméra (pas de bloc plein) ?
+function vieLibre(level, x, y, z) {
+  try {
+    var b = level.getBlock(Math.floor(x), Math.floor(y), Math.floor(z))
+    return !b.blockState.isSolid()
+  } catch (x1) { return true }
+}
+
+// Bakoutoubo montre la route de Longoni (nœud longoni de son dialogue) : il se tourne vers le nord et regarde au loin.
+// La cinématique est fabriquée là où il se tient vraiment : par-dessus l'épaule du joueur, grue lente au-dessus du hameau
+// vers la Porte RN1, retour par-dessus l'épaule, plus près (cases serrées : tout reste dans l'axe, côté libre). Un seul
+// mouvement lent par plan.
+// /atheria_vie_route <joueur> prépare la scène, l'action « cinematique » du dialogue la lance. En cas de souci : le
+// fichier quete_bakoutoubo_route d'origine (origine fixe) sert de secours.
+function vieRoute(server, p) {
+  var tag = 'dialogue.bakoutoubo', f = VIE.fiches[tag], nom = String(p.username)
+  var st = VIE.etats[tag] || (VIE.etats[tag] = { mode: 'routine', i: 0, jusqua: 0, salues: {} })
+  try {
+    var e = vieTrouver(server.overworld(), tag, f, st)
+    if (!e || p.distanceToSqr(e) > 12 * 12) throw 'Bakoutoubo trop loin'
+    if (!VIE.R) VIE.R = { D: Java.loadClass('fr.atheria.recit.Donnees'), C: Java.loadClass('fr.atheria.recit.Donnees$Cinematique'), P: Java.loadClass('fr.atheria.recit.Protection'), JP: Java.loadClass('com.google.gson.JsonParser') }
+    var level = server.overworld(), bx = e.x, by = e.y, bz = e.z
+    var ax = p.x - bx, az = p.z - bz, d = Math.sqrt(ax * ax + az * az) || 1
+    ax /= d; az /= d
+    var nx = -az, nz = ax   // perpendiculaire à l'axe Bakoutoubo -> joueur
+    var r3 = v => Math.round(v * 100) / 100
+    // les cases du hameau sont serrées (ruelles de 2 à 3 blocs) : les plans proches restent dans l'axe, derrière le joueur
+    // (il vient de passer par là, c'est libre), avec un petit décalage d'épaule du côté libre
+    var libreEn = (k, c, h) => vieLibre(level, bx + ax * k + nx * c, by + h, bz + az * k + nz * c)
+    var premier = (liste, ok) => { for (var q = 0; q < liste.length; q++) if (ok(liste[q])) return liste[q]; return 0 }
+    var c1 = premier([0.5, -0.5, 0], c => libreEn(d + 1.5, c, 1.9) && libreEn(d + 1.0, c, 1.85))
+    // plan 1 : par-dessus l'épaule du joueur, Bakoutoubo en face qui se tourne vers la route ; plan 3 : même axe, plus près
+    var face = [
+      { pos: [r3(ax * (d + 1.6) + nx * c1), 1.95, r3(az * (d + 1.6) + nz * c1)] },
+      { pos: [r3(ax * (d + 1.25) + nx * c1), 1.9, r3(az * (d + 1.25) + nz * c1)] }
+    ]
+    var contre = [
+      { pos: [r3(ax * (d + 1.3) + nx * c1), 1.9, r3(az * (d + 1.3) + nz * c1)] },
+      { pos: [r3(ax * (d + 1.0) + nx * c1), 1.85, r3(az * (d + 1.0) + nz * c1)] }
+    ]
+    // la grue garde ses coordonnées du monde (au-dessus du hameau, vers la porte), quelle que soit la place de Bakoutoubo
+    var o = [2413, 67, -2762], g = (x, y, z) => [r3(o[0] + x - bx), r3(o[1] + y - by), r3(o[2] + z - bz)]
+    var sc = {
+      passable: 'toujours', origine: [r3(bx), r3(by), r3(bz)], attente: 0, entree: 1, bandes: true, debut_noir: false,
+      eviter_sol: true, montrer_joueur: true,
+      commandes_chaque_fois: ['recit dialogue bakoutoubo {joueur} @e[type=easy_npc:humanoid,tag=dialogue.bakoutoubo,limit=1,sort=nearest,distance=..40]'],
+      plans: [
+        { duree: 4.0, regard: [0, 1.55, 0], points: face },
+        { duree: 7.0, regard: g(66, 8, -192), points: [{ pos: g(4, 22, -20) }, { pos: g(8, 30, -34) }] },
+        { duree: 3.6, regard: [0, 1.55, 0], points: contre }
+      ],
+      evenements: [{ t: 0.5, texte: "Bakoutoubo : « Remonte la grande route vers le nord, deux cents pas à peu près. Tu verras des murs : c'est la Porte de Longoni. »", duree: 6.8 }]
+    }
+    // la scène prend la place de quete_bakoutoubo_route : l'action « cinematique » du dialogue, juste après, la lance
+    // (c'est elle qui ferme le dialogue) ; le fichier d'origine est gardé comme secours
+    var json = JSON.stringify(sc), cle = 'quete_bakoutoubo_route'
+    if (!VIE.routeSecours) VIE.routeSecours = VIE.R.D.CINEMATIQUES.get(cle)
+    VIE.R.D.CINEMATIQUES.put(cle, new VIE.R.C(json, 14.6, 'toujours', VIE.R.JP.parseString(json).getAsJsonObject()))
+    // il se tourne vers la porte (nord-est) et regarde au loin ; il revient au joueur pour le dernier plan
+    server.scheduleInTicks(16, () => { if (e.isAlive()) { vieRegarderVers(e, { x: 2479, z: -2954 }); vieGeste(e, 'regarder_au_loin', 190) } })
+    server.scheduleInTicks(218, () => {
+      var q = server.getPlayerList().getPlayerByName(nom)
+      if (q && e.isAlive()) { vieRegarderVers(e, q); vieGeste(e, 'sp_oui_de_la_tete', 0) }
+    })
+  } catch (x) {
+    console.warn('[VIE] route : ' + x)
+    try { if (VIE.routeSecours) VIE.R.D.CINEMATIQUES.put('quete_bakoutoubo_route', VIE.routeSecours) } catch (x2) {}
+  }
 }
 
 ServerEvents.commandRegistry(event => {
@@ -280,6 +395,11 @@ ServerEvents.commandRegistry(event => {
     .then(Commands.argument('joueur', A.PLAYER.create(event)).executes(ctx => {
       var p = A.PLAYER.getResult(ctx, 'joueur')
       vieScanner(ctx.source.server, String(p.username))
+      return 1
+    })))
+  event.register(Commands.literal('atheria_vie_route').requires(s => s.hasPermission(2))
+    .then(Commands.argument('joueur', A.PLAYER.create(event)).executes(ctx => {
+      vieRoute(ctx.source.server, A.PLAYER.getResult(ctx, 'joueur'))
       return 1
     })))
 })

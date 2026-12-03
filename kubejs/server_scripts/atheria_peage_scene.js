@@ -75,17 +75,17 @@ function peageLancer(server, chef) {
   peageVinTouchable(vin, true)
   noms.forEach(n => server.runCommandSilent('recit cinematique quete_peage_embuscade ' + n))
   // Vinicius rit, recule derrière les cabines et siffle
-  try { atheriaEmoteJouer(vin, 'six_seven', 40, 0) } catch (x) {}
-  server.scheduleInTicks(30, () => {
+  try { atheriaEmoteJouer(vin, 'rire', 0, 0) } catch (x) {}
+  server.scheduleInTicks(56, () => {
     var v = peageTrouver(server.overworld(), PEAGE.vinicius)
     if (v) { try { v.getNavigation().moveTo(PEAGE.repli[0], PEAGE.repli[1], PEAGE.repli[2], 0.7) } catch (x) {} }
   })
-  server.scheduleInTicks(50, () => {
+  server.scheduleInTicks(76, () => {
     peageCmd(server, 'playsound minecraft:block.note_block.flute hostile ' + peageSel(64) + ' ' + PEAGE.repli.join(' ') + ' 1.4 2')
     server.scheduleInTicks(5, () => peageCmd(server, 'playsound minecraft:block.note_block.flute hostile ' + peageSel(64) + ' ' + PEAGE.repli.join(' ') + ' 1.4 1.6'))
   })
   // les Coupeurs sortent des cabines
-  server.scheduleInTicks(56, () => peageCoupeurs(server, sc))
+  server.scheduleInTicks(84, () => peageCoupeurs(server, sc))
   // les fûts d'essence, posés pour la scène (entités d'affichage, retirées à la fin)
   var f = PEAGE.futs
   ;[[0, 0], [0.8, 0.1], [0.35, 0.75]].forEach((o, i) => {
@@ -194,7 +194,7 @@ function peageCineVinicius(p, x, y, z) {
   try {
     if (!PEAGE.R) PEAGE.R = { D: Java.loadClass('fr.atheria.recit.Donnees'), C: Java.loadClass('fr.atheria.recit.Donnees$Cinematique'), P: Java.loadClass('fr.atheria.recit.Protection'), JP: Java.loadClass('com.google.gson.JsonParser') }
     var sc = {
-      passable: 'toujours', origine: [x, y, z], attente: 0, entree: 0.5, bandes: true, debut_noir: false, eviter_sol: false,
+      passable: 'toujours', origine: [x, y, z], attente: 0, entree: 0.5, bandes: true, debut_noir: false, eviter_sol: false, montrer_joueur: true,
       plans: [
         { duree: 2.6, regard: [0, 0.7, 0], points: [{ pos: [2.6, 1.3, 1.6] }, { pos: [1.4, 0.9, 2.6] }] },
         { duree: 1.6, regard: [0, 0.8, 0], points: [{ pos: [1.4, 0.9, 2.6] }, { pos: [0.8, 3, 4.5] }] }
@@ -258,7 +258,7 @@ function peageTour(server) {
   })
   if (sc.joueurs.length == 0) { peageNettoyer(server, 'plus aucun joueur'); return }
   if (t - sc.debut > 20 * 60 * 8) { peageNettoyer(server, 'durée maximale'); return }
-  if (t - sc.debut < 120) return
+  if (t - sc.debut < 236) return   // la cinématique dure 11,6 s
   if (sc.phase == 'intro') { sc.phase = 'combat'; peageBanniere(server, sc, 'Abats Vinicius', 'Les Coupeurs sortent des cabines.') }
 
   var reste = peageCoupeursVivants(level)
