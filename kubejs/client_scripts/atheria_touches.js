@@ -84,10 +84,10 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
 })
 
 // Fracture Point (4/12) : ses touches par défaut tombaient sur des touches déjà prises (N zoom, B sac, H TaCZ).
-// Rangées une seule fois, y compris chez les joueurs déjà installés : K vision nocturne ou thermique,
+// Rangées une seule fois, y compris chez les joueurs déjà installés : F4 vision nocturne ou thermique (K est l'arbre de compétences),
 // Origine (Home) relever ou baisser les lunettes, sac à dos Fracture Point sans touche (on garde Sophisticated Backpacks).
 var ATHERIA_TOUCHES_FP = {
-  'key.warborn.toggle_special_vision': 'key.keyboard.k',
+  'key.warborn.toggle_special_vision': 'key.keyboard.f4',
   'key.warborn.toggle_helmet_top': 'key.keyboard.home',
   'key.warborn.open_backpack': ATHERIA_LIBRE
 }
