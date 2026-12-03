@@ -59,6 +59,18 @@
        "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
       }
      ]
+    },
+    {
+     "texte": "Je paye rien du tout. Ouvre.",
+     "fin": true,
+     "actions": [
+      {
+       "commande": "tag {joueur} add q_ch2_peage"
+      },
+      {
+       "commande": "atheria_peage lancer {joueur}"
+      }
+     ]
     }
    ],
    "actions": [
@@ -83,8 +95,41 @@
     }
    ]
   },
+  "q_ch2_peage_vaincu": {
+   "_aide": "Démo PNJ vivants 3 (Mika 3/12) : après l'embuscade du péage (atheria_peage_scene.js), Vinicius est tombé et Bacar se rend.",
+   "lignes": [
+    {
+     "texte": "Ok, ok ! Doucement. C'est bon, t'as gagné."
+    },
+    {
+     "texte": "Tiens, c'était à Vinicius. Il disait toujours qu'un jour, quelqu'un la posterait."
+    },
+    {
+     "texte": "Passe. La RN1 est à toi... jusqu'à ce que Kavelia envoie quelqu'un d'autre."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_calmer 120"
+    },
+    {
+     "retirer_tag": "peage_vaincu"
+    },
+    {
+     "commande": "give {joueur} atheria:lettre_vinicius 1"
+    }
+   ]
+  },
   "debut": {
    "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "peage_vaincu"
+      ]
+     },
+     "aller": "q_ch2_peage_vaincu"
+    },
     {
      "si": {
       "tag": [

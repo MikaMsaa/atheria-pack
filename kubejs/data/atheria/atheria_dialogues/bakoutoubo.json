@@ -11,6 +11,12 @@
    "aiguillage": [
     {
      "si": {
+      "tag": "bakoutoubo_route"
+     },
+     "aller": "longoni_suite"
+    },
+    {
+     "si": {
       "tag": "bakoutoubo_rencontre"
      },
      "aller": "retour"
@@ -33,7 +39,13 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_bonjour 100"
+     "commande": "atheria_emote {pnj} sp_bonjour 0"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_main_sur_le_c_ur 60 1"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_calmer 70 4"
     },
     {
      "tag": "bakoutoubo_rencontre"
@@ -80,7 +92,7 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules 0"
     }
    ]
   },
@@ -93,25 +105,45 @@
    "suite": "equipes",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 80"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules 0 2"
     }
    ]
   },
   "longoni": {
    "lignes": [
-    "Remonte la grande route vers le nord, deux cents pas à peu près. Tu verras des murs : c'est la Porte de Longoni.",
-    "La PAF garde l'entrée et te demande des papiers pour tout. Bientôt, même pour respirer.",
-    "Derrière les murs, y a l'infirmerie. Si tu te fais mordre, c'est là qu'on te soigne. Je te marque tout ça sur ta carte."
+    "Remonte la grande route vers le nord, deux cents pas à peu près. Tu verras des murs : c'est la Porte de Longoni."
    ],
    "actions": [
-    {
-     "commande": "atheria_emote {pnj} sp_faire_signe 100"
-    },
     {
      "commande": "atheria_repere {joueur} porte_rn1"
     },
     {
      "commande": "atheria_repere {joueur} infirmerie"
+    },
+    {
+     "tag": "bakoutoubo_route"
+    },
+    {
+     "commande": "atheria_vie_route {joueur}"
+    },
+    {
+     "cinematique": "quete_bakoutoubo_route"
+    }
+   ],
+   "suite": "menu"
+  },
+  "longoni_suite": {
+   "_aide": "Démo PNJ vivants (Mika 3/12) : la caméra a montré la route pendant la première phrase (cinématique quete_bakoutoubo_route, qui rouvre ce dialogue à sa fin) ; Bakoutoubo reprend ici.",
+   "lignes": [
+    "La PAF garde l'entrée et te demande des papiers pour tout. Bientôt, même pour respirer.",
+    "Derrière les murs, y a l'infirmerie. Si tu te fais mordre, c'est là qu'on te soigne. Je te marque tout ça sur ta carte."
+   ],
+   "actions": [
+    {
+     "retirer_tag": "bakoutoubo_route"
     }
    ],
    "suite": "menu"
@@ -141,7 +173,10 @@
    "suite": "menu",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+     "commande": "atheria_emote {pnj} sp_non_de_la_tete 0"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches 80 2"
     }
    ]
   },
@@ -152,7 +187,7 @@
    "suite": "menu",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_bonjour 100"
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 0"
     }
    ]
   }

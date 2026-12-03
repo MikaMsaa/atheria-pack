@@ -11,4 +11,6 @@ StartupEvents.registry('item', event => {
   event.create('atheria:kit_siphon').displayName('Kit de siphonnage').texture('atheria:item/kit_siphon').maxStackSize(1).maxDamage(12)
   event.create('atheria:pieces_vehicule').displayName('Pièces détachées').texture('atheria:item/pieces_vehicule').maxStackSize(16)
   event.create('atheria:carte_routiere').displayName('Carte routière').texture('atheria:item/carte_routiere').maxStackSize(8)
+  // appareil que Rayek passe sur les nouveaux venus à la porte RN1 (geste scanner_corps) : jamais donné aux joueurs
+  event.create('atheria:scanner_paf').displayName('Scanner de la PAF').texture('atheria:item/scanner_paf').maxStackSize(1)
 })
