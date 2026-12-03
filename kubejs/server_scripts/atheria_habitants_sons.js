@@ -220,7 +220,7 @@ ServerEvents.tick(event => {
 })
 
 // un joueur blessé n'entend plus que le combat pendant 10 s
-EntityEvents.hurt(event => {
+EntityEvents.afterHurt(event => {
   var e = event.entity
   if (e && e.isPlayer()) VIE.blesse['' + e.username] = e.server.tickCount
 })
