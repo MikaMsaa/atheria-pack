@@ -65,6 +65,7 @@ Pour couper la mise à jour : crée un fichier vide `atheria-maj.desactive` dans
 | `atheria-monde` | ajustements de la carte (structures, santé) |
 | `atheria-vehicules` | véhicules de l'île |
 | `atheria-emf-fix` | corrige des animations (client seulement) |
+| `atheria_admin` | outils de construction et de modération **réservés aux admins** (op) ; pour un joueur normal, il ne fait rien |
 
 Aucun de ces mods n'envoie quoi que ce soit sur internet. Seul l'installateur se connecte, et seulement à GitHub
 (puis aux adresses des mods listées dans le pack).
@@ -92,6 +93,12 @@ Comme dans tout jeu en ligne, le serveur voit ce que tu fais en jeu. En plus :
 - **captures pour /bug** (bêta-testeurs, désactivé par défaut) : si tu l'acceptes, le jeu garde les 5 dernières
   images **du jeu seulement** (jamais ton bureau ni une autre fenêtre). Elles partent au serveur Atheria uniquement
   quand tu fais `/bug`. Un voyant « REC » est allumé quand c'est actif.
+
+**Ce que les admins peuvent voir.** Les admins du serveur (op) ont des outils de modération : regarder
+l'inventaire ou le coffre de l'Ender d'un joueur connecté (pour vérifier une triche ou rendre un objet perdu), et
+devenir invisibles pour surveiller une partie. **Chaque ouverture d'inventaire est notée** avec la date, l'admin et
+le joueur concerné (`logs/atheria_admin.log` sur le serveur), tout comme chaque gros chantier de construction.
+Un joueur qui n'est pas admin ne peut utiliser aucun de ces outils : le serveur vérifie chaque demande.
 
 ## Ce que le pack ne fait jamais
 
