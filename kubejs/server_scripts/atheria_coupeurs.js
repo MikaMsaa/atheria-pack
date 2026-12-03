@@ -134,6 +134,12 @@ function atheriaCoupeursPeutArreter(p) {
   if (dernier && now - dernier < COUPEURS.ecartMin * 60 * 1000) return false
   var sp = p.level.getSharedSpawnPos(), dx = p.x - sp.x, dz = p.z - sp.z
   if (dx * dx + dz * dz < COUPEURS.distanceSpawnMin * COUPEURS.distanceSpawnMin) return false
+  // pas de racket au hasard pendant la scène du péage de la RN1, ni à ses abords (les vrais Coupeurs y sont déjà)
+  if (typeof PEAGE !== 'undefined') {
+    if (PEAGE.scene) return false
+    var px = p.x - PEAGE.centre[0], pz = p.z - PEAGE.centre[2]
+    if (px * px + pz * pz < 120 * 120) return false
+  }
   var BP = Java.loadClass('net.minecraft.core.BlockPos')
   if (!p.level.canSeeSky(new BP(Math.floor(p.x), Math.floor(p.y + 1.7), Math.floor(p.z)))) return false
   var sb = p.server.scoreboard, o = sb.getObjective('atheria')
