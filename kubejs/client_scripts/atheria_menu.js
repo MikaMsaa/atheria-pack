@@ -42,6 +42,8 @@ NativeEvents.onEvent('LOWEST', 'net.neoforged.neoforge.client.event.ScreenEvent$
       return
     }
     if (!ATHERIA_ECRAN_TITRE.test('' + event.getScreen())) return
+    // Depuis le menu D (2/12) : le mod atheria_accueil dessine tout le menu principal et ses boutons
+    if (Platform.isLoaded('atheria_accueil')) return
     var retires = []
     event.getListenersList().forEach(w => {
       if (ATHERIA_BOUTONS_RETIRES.test('' + w)) retires.push(w)
@@ -59,6 +61,7 @@ NativeEvents.onEvent('LOWEST', 'net.neoforged.neoforge.client.event.ScreenEvent$
 NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post', event => {
   var ecran = Client.screen
   if (!ecran || !ATHERIA_ECRAN_TITRE.test('' + ecran)) return
+  if (Platform.isLoaded('atheria_accueil')) return
   try {
     ecran.children().forEach(w => {
       if (/BloodButton@/.test('' + w) && w.visible) {
