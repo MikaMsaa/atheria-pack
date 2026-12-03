@@ -36,7 +36,8 @@ SHA-256 est listée dans [`index.toml`](index.toml) : tu peux la comparer avec c
      Si tu changes la mémoire toi-même dans Prism, le pack le voit et n'y touche plus jamais
      (`manuel=oui` dans `atheria_reglages/memoire-lanceur.properties`). Plus que la valeur conseillée, c'est accepté.
    - **Avec Modrinth App**, rien n'est écrit dans l'appli (ses réglages sont dans sa propre base de données) : la
-     relance rapide reste, ou tu mets la valeur une fois dans Paramètres de l'instance > Java et mémoire.
+     relance rapide reste, ou tu mets la valeur une fois dans Paramètres de l'instance > Java et mémoire. Un tuto en
+     images (4 étapes) s'ouvre depuis la fenêtre « mémoire » ou en jeu : Options > Réglages auto Atheria > « Tuto mémoire ».
    - **Moins de 4 Go (4096 Mo), le jeu ne démarre pas**, même si c'est toi qui as baissé la valeur : une partie avec
      si peu de mémoire serait pleine de saccades. Une fenêtre propose « Relancer avec la bonne valeur » ou « Quitter »,
      et dit quoi mettre dans ton lanceur. Un PC de moins de 6 Go de mémoire en tout ne peut pas faire tourner Atheria.
