@@ -26,6 +26,25 @@ var VIE = {
       ],
       accueil: { rayon: 12, sauf: 'bakoutoubo_rencontre', dialogue: 'bakoutoubo', signe: 'sp_faire_signe' },
       adieu: { distance: 9, geste: 'saluer' }
+    },
+    // Porte RN1 de Longoni : il fait les cent pas devant la guérite, arrête les nouveaux venus, se méfie des armes
+    // et des contaminés. Son « Vas-y, scanne-moi » lance le scanner (atheria_scanner + cinématique quete_rayek_scanner).
+    'dialogue.brigadier_rayek': {
+      place: [2479.5, 66, -2953.5],
+      laisse: 10,
+      vitesse: 0.5,
+      routine: [
+        [2483.5, 66, -2952.5, 0, 'regarder_au_loin', 100],      // milieu de la route, il surveille le sud
+        [2488.5, 66, -2952.5, 0, 'attendre', 80],               // côté est de l'entrée
+        [2479.5, 66, -2953.5, 0, 'sp_poings_sur_les_hanches', 100] // devant sa guérite
+      ],
+      accueil: {
+        rayon: 16, sauf: 'q_ch1_checkpoint', dialogue: 'brigadier_rayek', signe: 'sp_calmer',
+        cri: 'Rayek : Halte ! Approche doucement.',
+        arme: { geste: 'viser', cri: 'Rayek : Baisse ton arme. Tout de suite.' },
+        contamine: { effet: 'spore:mycelium_ef', geste: 'viser', cri: "Rayek : T'as les yeux qui virent, toi. Pas un pas de plus." }
+      },
+      adieu: { distance: 10, geste: 'sp_faire_signe' }
     }
   },
   etats: {},
@@ -77,6 +96,22 @@ function vieGeste(e, geste, duree) {
   try { return atheriaEmoteJouer(e, geste, duree || 0, 0) } catch (x) { return 0 }
 }
 
+function vieCri(server, p, texte) {
+  if (!texte) return
+  server.runCommandSilent('title ' + p.username + ' actionbar ' + JSON.stringify({ text: String(texte), color: 'white' }))
+}
+
+// arme à feu (TaCZ) ou arme de mêlée en main
+function vieArme(p) {
+  var id = String(p.mainHandItem.id)
+  return id.indexOf('tacz:') == 0 || /sword|axe|machete|katana|spear|bat/.test(id)
+}
+
+function vieContamine(p, effet) {
+  try { if (typeof atheriaAEffet == 'function') return !!atheriaAEffet(p, effet) } catch (x) {}
+  try { return String(p.activeEffects).indexOf(effet.split(':')[1]) >= 0 } catch (x) { return false }
+}
+
 // le joueur peut-il être accueilli maintenant ?
 function vieDisponible(p) {
   if (p.isSpectator() || p.isCreative()) return false
@@ -116,8 +151,14 @@ function vieTour(server) {
         st.mode = 'accueil'; st.qui = nouveau.username; st.jusqua = t + 400
         st.salues[nouveau.username] = true
         vieArreter(e); vieRegarderVers(e, nouveau)
-        vieGeste(e, f.accueil.signe, 40)
-        st.depart = t + 25; st.prog = null; st.attente = 0; st.resigne = t
+        st.depart = t + 25; st.prog = null; st.attente = 0; st.resigne = t; st.vise = 0
+        var co = f.accueil.contamine
+        if (co && vieContamine(nouveau, co.effet)) {
+          // contaminé : il le met en joue et le laisse venir à lui, sans approcher
+          vieGeste(e, co.geste, 80); vieCri(server, nouveau, co.cri); st.depart = t + 80; st.vise = t
+        } else {
+          vieGeste(e, f.accueil.signe, 40); vieCri(server, nouveau, f.accueil.cri)
+        }
         console.info('[VIE] ' + tag + ' accueille ' + nouveau.username)
         return
       }
@@ -126,6 +167,14 @@ function vieTour(server) {
     if (st.mode == 'accueil') {
       var p = server.getPlayerList().getPlayerByName(st.qui)
       if (!p || t > st.jusqua || p.distanceToSqr(e) > 30 * 30) { st.mode = 'retour'; st.i = 0; return }
+      var ar = f.accueil.arme
+      if (ar && vieArme(p) && p.distanceToSqr(e) < 20 * 20) {
+        // arme en main : il le tient en joue et attend qu'il la range
+        vieArreter(e); vieRegarderVers(e, p)
+        if (!st.vise || t - st.vise > 60) { if (!st.vise) vieCri(server, p, ar.cri); st.vise = t; vieGeste(e, ar.geste, 70) }
+        st.jusqua = Math.max(st.jusqua, t + 40); st.depart = Math.max(st.depart, t + 20)
+        return
+      }
       if (t < st.depart) { vieRegarderVers(e, p); return }
       var d = Math.sqrt(p.distanceToSqr(e))
       if (d > 3.2) {
@@ -141,13 +190,15 @@ function vieTour(server) {
           st.prog = { t: t, d: d }
         }
         if (st.attente && t < st.attente) bloque = true
-        if (bloque) {
+        // bloqué mais assez près (voiture, muret entre eux) : après 3 s, il lui parle d'où il est
+        var deLoin = bloque && d <= 8 && t - st.depart > 60
+        if (bloque && !deLoin) {
           vieArreter(e); vieRegarderVers(e, p)
           if (!st.resigne || t - st.resigne > 100) { st.resigne = t; vieGeste(e, f.accueil.signe, 40) }
           st.jusqua = Math.max(st.jusqua, t + 20)   // il attend tant que le joueur reste dans les parages
           if (t - st.depart > 20 * 30) { st.mode = 'retour'; st.i = 0 }
-        } else vieAller(e, x, p.y, z, f.vitesse)
-        return
+        } else if (!deLoin) vieAller(e, x, p.y, z, f.vitesse)
+        if (!deLoin) return
       }
       vieArreter(e); vieRegarderVers(e, p)
       st.mode = 'parle'; st.jusqua = t + 20 * 60 * 3
@@ -200,4 +251,35 @@ PlayerEvents.loggedIn(event => { VIE.connexions[event.player.username] = Date.no
 PlayerEvents.loggedOut(event => {
   delete VIE.connexions[event.player.username]
   Object.keys(VIE.etats).forEach(k => { delete VIE.etats[k].salues[event.player.username] })
+})
+
+// Scanner de la PAF (porte RN1) : un anneau de lumière verte descend de la tête aux pieds du joueur puis remonte,
+// avec des bips, pendant que la cinématique quete_rayek_scanner tourne autour de lui. /atheria_scanner <joueur>
+function vieScanner(server, nom) {
+  var pas = 0, total = 56
+  var tour = () => {
+    var p = server.getPlayerList().getPlayerByName(nom)
+    if (!p || pas > total) return
+    var k = pas / 28, h = k <= 1 ? 2.1 - 2.1 * k : 2.1 * (k - 1)   // descend puis remonte
+    var couleur = pas >= total - 6 ? '0.35,1.0,0.45' : '0.45,0.95,1.0'
+    for (var i = 0; i < 18; i++) {
+      var a = i * Math.PI * 2 / 18
+      server.runCommandSilent('particle minecraft:dust{color:[' + couleur + '],scale:0.7} ' + (p.x + Math.cos(a) * 0.62).toFixed(2) + ' ' + (p.y + h).toFixed(2) + ' ' + (p.z + Math.sin(a) * 0.62).toFixed(2) + ' 0 0 0 0 1 force')
+    }
+    if (pas % 7 == 0 && pas < total) server.runCommandSilent('playsound minecraft:block.note_block.bit master @a[distance=..16] ' + p.x.toFixed(1) + ' ' + (p.y + 1).toFixed(1) + ' ' + p.z.toFixed(1) + ' 0.35 ' + (1.4 + 0.1 * (pas / 7)).toFixed(2))
+    if (pas == total) server.runCommandSilent('playsound minecraft:block.note_block.chime master @a[distance=..16] ' + p.x.toFixed(1) + ' ' + (p.y + 1).toFixed(1) + ' ' + p.z.toFixed(1) + ' 0.6 1.5')
+    pas += 2
+    server.scheduleInTicks(2, tour)
+  }
+  server.scheduleInTicks(24, tour)   // après l'entrée de la caméra (1 s)
+}
+
+ServerEvents.commandRegistry(event => {
+  var Commands = event.commands, A = event.arguments
+  event.register(Commands.literal('atheria_scanner').requires(s => s.hasPermission(2))
+    .then(Commands.argument('joueur', A.PLAYER.create(event)).executes(ctx => {
+      var p = A.PLAYER.getResult(ctx, 'joueur')
+      vieScanner(ctx.source.server, String(p.username))
+      return 1
+    })))
 })

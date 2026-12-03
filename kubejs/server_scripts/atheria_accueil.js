@@ -57,7 +57,10 @@ function accueilJoueur(p, lent) {
     p.addTag('atheria_mention_caf')
   }
   // photo au checkpoint : une seule fois, près de Rayek (y compris pour ceux passés avant cette mise à jour)
-  if (!d.getBoolean('atheria_accueil_carte') && p.tags.contains('q_ch1_checkpoint') && !ACCUEIL.photo[p.username]) {
+  // (pas pendant la scène du scanner de Rayek : la photo attend que la caméra soit revenue)
+  var enScene = false
+  try { enScene = typeof atheriaCineProtege == 'function' && atheriaCineProtege(p) } catch (x) {}
+  if (!enScene && !d.getBoolean('atheria_accueil_carte') && p.tags.contains('q_ch1_checkpoint') && !ACCUEIL.photo[p.username]) {
     var r = ACCUEIL.rayek, dx = p.x - r[0], dz = p.z - r[2]
     if (dx * dx + dz * dz < ACCUEIL.rayon * ACCUEIL.rayon) {
       var nom = p.username
