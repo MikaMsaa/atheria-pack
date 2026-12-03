@@ -5,7 +5,12 @@
  "debut": "debut",
  "noeuds": {
   "repos": {
-   "texte": "Tu veux un de mes kwassa ?"
+   "texte": "Tu veux un de mes kwassa ?",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

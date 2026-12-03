@@ -43,10 +43,20 @@
      ],
      "fin": true
     }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_a_voix_basse 100"
+    }
    ]
   },
   "q_ch4_hajar_fait": {
-   "texte": "Pourquoi tu reviens me voir ? Tu veux mon snap ou quoi ?"
+   "texte": "Pourquoi tu reviens me voir ? Tu veux mon snap ou quoi ?",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_ecrire_dessiner 100"
+    }
+   ]
   },
   "repos": {
    "texte": "…",

@@ -5,7 +5,12 @@
  "debut": "debut",
  "noeuds": {
   "repos": {
-   "texte": "C'est pas un plat ça, on dirait que ça a été cuisiné par Mika."
+   "texte": "C'est pas un plat ça, on dirait que ça a été cuisiné par Mika.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches 100"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

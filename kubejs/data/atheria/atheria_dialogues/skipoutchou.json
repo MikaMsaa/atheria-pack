@@ -5,10 +5,20 @@
  "debut": "debut",
  "noeuds": {
   "q_ch3_skip_ok": {
-   "texte": "Mets ce brassard comme un eldien. Chez nous, ça veut dire que tu soignes d'abord et tu poses les questions après."
+   "texte": "Mets ce brassard comme un eldien. Chez nous, ça veut dire que tu soignes d'abord et tu poses les questions après.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 100"
+    }
+   ]
   },
   "q_ch3_skip_refus": {
-   "texte": "Faudra choisir à un moment. Ça arrive toujours."
+   "texte": "Faudra choisir à un moment. Ça arrive toujours.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_refus_en_colere 100"
+    }
+   ]
   },
   "q_ch3_skip": {
    "lignes": [
@@ -36,6 +46,9 @@
       },
       {
        "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
       }
      ],
      "aller": "q_ch3_skip_ok"
@@ -43,15 +56,35 @@
     {
      "texte": "Je choisis pas de camp pour l'instant.",
      "style": "refuser",
-     "aller": "q_ch3_skip_refus"
+     "aller": "q_ch3_skip_refus",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
     }
    ]
   },
   "q_ch3_skip_fait": {
-   "texte": "Tu veux que j'te pique le fion ou quoi ?"
+   "texte": "Tu veux que j'te pique le fion ou quoi ?",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+    }
+   ]
   },
   "repos": {
-   "texte": "Les Goblini, on a pas de chef. Enfin il est juste mort."
+   "texte": "Les Goblini, on a pas de chef. Enfin il est juste mort.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} attendre 100"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

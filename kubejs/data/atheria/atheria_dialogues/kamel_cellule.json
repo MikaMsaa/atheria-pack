@@ -5,10 +5,20 @@
  "debut": "debut",
  "noeuds": {
   "q_ch2_kamel_ok": {
-   "texte": "Reste derrière moi. Et si je tousse, tu poses pas de questions."
+   "texte": "Reste derrière moi. Et si je tousse, tu poses pas de questions.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 100"
+    }
+   ]
   },
   "q_ch2_kamel_refus": {
-   "texte": "Grouille toi igo. Sur la route, personne attend personne."
+   "texte": "Grouille toi igo. Sur la route, personne attend personne.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules 100"
+    }
+   ]
   },
   "q_ch2_kamel": {
    "lignes": [
@@ -26,6 +36,9 @@
       },
       {
        "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
       }
      ],
      "aller": "q_ch2_kamel_ok"
@@ -33,12 +46,27 @@
     {
      "texte": "Attends, faut que je me prépare.",
      "style": "refuser",
-     "aller": "q_ch2_kamel_refus"
+     "aller": "q_ch2_kamel_refus",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_a_voix_basse 100"
     }
    ]
   },
   "q_ch2_kamel_fait": {
-   "texte": "T'as ce qu'il te faut. Bouge."
+   "texte": "T'as ce qu'il te faut. Bouge.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+    }
+   ]
   },
   "repos": {
    "texte": "…",

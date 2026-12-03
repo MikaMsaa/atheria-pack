@@ -34,21 +34,39 @@
    ],
    "actions": [
     {
+     "commande": "atheria_emote {pnj} sp_bonjour 100"
+    },
+    {
      "commande": "tag {joueur} add atelier_vu"
     }
    ],
    "choix": [
     {
      "texte": "Pourquoi c'est ouvert à tout le monde ?",
-     "aller": "pourquoi"
+     "aller": "pourquoi",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_hausser_les_epaules 40"
+      }
+     ]
     },
     {
      "texte": "Ils sont où, les établis ?",
-     "aller": "box"
+     "aller": "box",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_hausser_les_epaules 40"
+      }
+     ]
     },
     {
      "texte": "Faut une fiche métier ?",
-     "aller": "fiche"
+     "aller": "fiche",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_hausser_les_epaules 40"
+      }
+     ]
     },
     {
      "texte": "C'est bon, je me débrouille.",
@@ -65,19 +83,39 @@
    "choix": [
     {
      "texte": "Pourquoi c'est ouvert à tout le monde ?",
-     "aller": "pourquoi"
+     "aller": "pourquoi",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_hausser_les_epaules 40"
+      }
+     ]
     },
     {
      "texte": "Ils sont où, les établis ?",
-     "aller": "box"
+     "aller": "box",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_hausser_les_epaules 40"
+      }
+     ]
     },
     {
      "texte": "Faut une fiche métier ?",
-     "aller": "fiche"
+     "aller": "fiche",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_hausser_les_epaules 40"
+      }
+     ]
     },
     {
      "texte": "C'est bon, je me débrouille.",
      "fin": true
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_bonjour 100"
     }
    ]
   },
@@ -90,19 +128,39 @@
    "choix": [
     {
      "texte": "Pourquoi c'est ouvert à tout le monde ?",
-     "aller": "pourquoi"
+     "aller": "pourquoi",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_hausser_les_epaules 40"
+      }
+     ]
     },
     {
      "texte": "Ils sont où, les établis ?",
-     "aller": "box"
+     "aller": "box",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_hausser_les_epaules 40"
+      }
+     ]
     },
     {
      "texte": "Faut une fiche métier ?",
-     "aller": "fiche"
+     "aller": "fiche",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_hausser_les_epaules 40"
+      }
+     ]
     },
     {
      "texte": "C'est bon, je me débrouille.",
      "fin": true
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
     }
    ]
   },
@@ -118,7 +176,12 @@
      "texte": "Tu ramènes tes pièces, tu repars avec ton truc. Moi je prête que les outils."
     }
    ],
-   "suite": "menu"
+   "suite": "menu",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_reflechir 100"
+    }
+   ]
   },
   "armes": {
    "lignes": [
@@ -129,7 +192,12 @@
      "texte": "La poudre et le cuivre, c'est toi qui les trouves. Je fais pas de crédit. Je vends même pas, en fait."
     }
    ],
-   "suite": "box"
+   "suite": "box",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+    }
+   ]
   },
   "vehicules": {
    "lignes": [
@@ -140,7 +208,12 @@
      "texte": "Fais tes essais avant la nuit. Un moteur, ça s'entend de loin. Et pas que par les vivants."
     }
    ],
-   "suite": "box"
+   "suite": "box",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+    }
+   ]
   },
   "autres": {
    "lignes": [
@@ -151,7 +224,12 @@
      "texte": "Derrière moi, c'est la réserve. C'est fermé, et ça va le rester."
     }
    ],
-   "suite": "box"
+   "suite": "box",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+    }
+   ]
   },
   "fiche": {
    "lignes": [
@@ -162,7 +240,12 @@
      "texte": "Mais bon, mon tampon a plus d'encre depuis l'An 12. Sers-toi. Si on te demande, tu faisais la queue au guichet."
     }
    ],
-   "suite": "menu"
+   "suite": "menu",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} lire 100"
+    }
+   ]
   },
   "box": {
    "lignes": [
@@ -186,6 +269,11 @@
     {
      "texte": "Autre chose",
      "aller": "menu"
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_fouiller_dans_un_tas 100"
     }
    ]
   }

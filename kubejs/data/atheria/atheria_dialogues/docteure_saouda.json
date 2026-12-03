@@ -5,10 +5,20 @@
  "debut": "debut",
  "noeuds": {
   "q_ch1_saouda_ok": {
-   "texte": "C'est signé. Garde ce laissez-passer sur toi : sans ça, t'es juste un random de plus."
+   "texte": "C'est signé. Garde ce laissez-passer sur toi : sans ça, t'es juste un random de plus.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 100"
+    }
+   ]
   },
   "q_ch1_saouda_refus": {
-   "texte": "Personne l'est. La porte reste ouverte si tu veux. La quarantaine aussi."
+   "texte": "Personne l'est. La porte reste ouverte si tu veux. La quarantaine aussi.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules 100"
+    }
+   ]
   },
   "q_ch1_saouda": {
    "lignes": [
@@ -32,6 +42,9 @@
       },
       {
        "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
       }
      ],
      "aller": "q_ch1_saouda_ok"
@@ -39,15 +52,35 @@
     {
      "texte": "J'ai pas de couilles, je suis pas prêt pour la quarantaine.",
      "style": "refuser",
-     "aller": "q_ch1_saouda_refus"
+     "aller": "q_ch1_saouda_refus",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
     }
    ]
   },
   "q_ch1_saouda_fait": {
-   "texte": "Encore toi ? Hé j'suis pas bénévole, casse toi."
+   "texte": "Encore toi ? Hé j'suis pas bénévole, casse toi.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_main_sur_le_c_ur 100"
+    }
+   ]
   },
   "repos": {
-   "texte": "Respire normal. Non, NORMAL."
+   "texte": "Respire normal. Non, NORMAL.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} premiers_soins 100"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

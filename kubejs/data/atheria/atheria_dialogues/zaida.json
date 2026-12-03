@@ -5,10 +5,20 @@
  "debut": "debut",
  "noeuds": {
   "q_ch2_zaid_ok": {
-   "texte": "Assieds-toi. Dis moi tout, depuis le début."
+   "texte": "Assieds-toi. Dis moi tout, depuis le début.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 100"
+    }
+   ]
   },
   "q_ch2_zaid_refus": {
-   "texte": "En tout cas, la grange est ouverte. On parlera quand t'auras dormi."
+   "texte": "En tout cas, la grange est ouverte. On parlera quand t'auras dormi.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules 100"
+    }
+   ]
   },
   "q_ch2_zaid": {
    "lignes": [
@@ -33,6 +43,9 @@
       },
       {
        "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
       }
      ],
      "aller": "q_ch2_zaid_ok"
@@ -40,7 +53,12 @@
     {
      "texte": "Plus tard. J'ai pas la force.",
      "style": "refuser",
-     "aller": "q_ch2_zaid_refus"
+     "aller": "q_ch2_zaid_refus",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
     }
    ],
    "actions": [
@@ -50,10 +68,20 @@
    ]
   },
   "q_ch2_zaid_fait": {
-   "texte": "Tu veux quoi toi ?"
+   "texte": "Tu veux quoi toi ?",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+    }
+   ]
   },
   "repos": {
-   "texte": "Ici, si tu veux pas être utile tu dégages."
+   "texte": "Ici, si tu veux pas être utile tu dégages.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} attendre 100"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [
