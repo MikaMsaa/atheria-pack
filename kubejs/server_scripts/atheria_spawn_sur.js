@@ -37,7 +37,7 @@ function atheriaDansSpawnSur(level, x, z) {
 
 // Créature retirée des zones sûres : tout être vivant non joueur (monstres, animaux, poissons, chauves-souris…),
 // sauf les PNJ (Easy NPC, villageois, gardes) et les entités marquées par Atheria
-var ZONES_SURES_GARDES = /^(easy_npc|guardvillagers):|^minecraft:(villager|wandering_trader|armor_stand)$/
+var ZONES_SURES_GARDES = /^(easy_npc|guardvillagers|atheria_accueil):|^minecraft:(villager|wandering_trader|armor_stand)$/
 function atheriaCreatureInterdite(e) {
   try {
     if (e == null || e.isPlayer() || !e.isLiving()) return false
