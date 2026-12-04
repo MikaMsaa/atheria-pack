@@ -128,7 +128,7 @@ function lcChemin(level, pts) {
 }
 // rien ne cache cette direction sur 64 blocs
 function lcVue(level, p, d) {
-  for (var s = 2; s <= 64; s += 1.5) if (lcPlein(level, p[0] + d[0] * s, p[1] + d[1] * s, p[2] + d[2] * s)) return false
+  for (var s = 2; s <= 160; s += 1.5) if (lcPlein(level, p[0] + d[0] * s, p[1] + d[1] * s, p[2] + d[2] * s)) return false
   return true
 }
 function lcSol(level, x, z) { return level.getHeight(LCINE.Heightmap.MOTION_BLOCKING_NO_LEAVES, Math.floor(x), Math.floor(z)) }
@@ -176,9 +176,9 @@ function lcPlanLune(level, P, lune) {
     var A = lcAdd(lcAdd(base, dos, e[0]), cote, e[1]); A[1] += 0.6
     var B = lcAdd(lcAdd(base, dos, e[0] * 0.65), cote, e[1] * 0.7); B[1] += 1.8
     if (!lcLibre(level, A) || !lcTrajet(level, A, B)) continue
-    // la lune cachée par un relief : on monte jusqu'à la voir (12 blocs au plus)
+    // la lune cachée par un relief ou un immeuble, jusqu'à 160 blocs : on monte jusqu'à la voir (30 blocs au plus)
     var monte = 0
-    while (monte < 12 && !lcVue(level, [B[0], B[1] + monte, B[2]], vise)) monte += 3
+    while (monte < 30 && !lcVue(level, [B[0], B[1] + monte, B[2]], vise)) monte += 3
     var C = [B[0], B[1] + monte, B[2]]
     if (monte > 0 && !lcTrajet(level, B, C)) { C = B; monte = 0 }
     var pts = monte > 0 ? [A, B, C] : [A, B]
@@ -230,8 +230,9 @@ function lcSiteRenfort(level, P, lune) {
       if (!level.getBlockState(new LCINE.BlockPos(Math.floor(x), y - 1, Math.floor(z))).getFluidState().isEmpty()) continue
       var lum = level.getBrightness(LCINE.LightLayer.BLOCK, new LCINE.BlockPos(Math.floor(x), y, Math.floor(z)))
       if (lum > 7) continue
-      // de préférence à l'opposé de la lune (le plan 2 se retourne vers l'ombre) et bien visible depuis le joueur
-      var s = (1 - (dx * lune[0])) * 2 + (lcTrajet(level, [E[0], E[1] + 2, E[2]], [x, y + 1.6, z]) ? 3 : 0) + Math.random() * 0.5
+      // de préférence du côté de la lune (Mika 04/12 : « elle ne montre pas les bons éléments ») : la nuit est noire,
+      // les infectés ne se voient qu'en silhouettes devant le ciel rouge ; et bien visible depuis le joueur
+      var s = (1 + (dx * lune[0])) * 2 + (lcTrajet(level, [E[0], E[1] + 2, E[2]], [x, y + 1.6, z]) ? 3 : 0) + Math.random() * 0.5
       if (s > score) { score = s; meilleur = { x: x, y: y, z: z } }
       break
     }
@@ -325,8 +326,8 @@ function lcScenario(p, idLune) {
   // 1. la lune
   var p1 = lcPlanLune(level, P, lune)
   plans.push({ duree: 4, doux: true, regard: rel(p1.regard), points: p1.pts.map(v => ({ pos: rel(v) })) })
-  ev.push({ t: 0.6, titre: info.nom, duree: 3 })
-  if (info.texte) ev.push({ t: 1.2, texte: info.texte, duree: 5.8 })
+  // pas de grand titre (Mika 04/12 : « le gros LUNE DE SANG gâche tout, le petit texte suffit »)
+  if (info.texte) ev.push({ t: 0.6, texte: info.texte, duree: 6.4 })
   t = 4
 
   // 2. autour du joueur
@@ -345,7 +346,7 @@ function lcScenario(p, idLune) {
         g = { c: [site.x, site.y, site.z], n: deja + total }
       }
     }
-    if (g) p2 = lcPlanCible(level, P, g.c, 2.2)
+    if (g) p2 = lcPlanCible(level, P, g.c, 0.5)
     ev.push({ t: t + 0.4, son: 'minecraft:entity.zombie.ambient', volume: 0.7, hauteur: 0.8 })
     ev.push({ t: t + 2.0, son: 'minecraft:entity.zombie.ambient', volume: 0.9, hauteur: 0.7 })
   } else if (info.genre == 'recolte') {
