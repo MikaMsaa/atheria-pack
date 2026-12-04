@@ -3,7 +3,7 @@
 	#Max health of the Head
 	# Default: 4
 	# Range: > 2
-	maxHealthHead = 4
+	maxHealthHead = 6
 	#Max health of the Left Arm
 	# Default: 4
 	# Range: > 2
@@ -19,7 +19,7 @@
 	#Max health of the Body
 	# Default: 6
 	# Range: > 2
-	maxHealthBody = 6
+	maxHealthBody = 8
 	#Max health of the Right Arm
 	# Default: 4
 	# Range: > 2
@@ -113,7 +113,7 @@
 		#The time it takes for a single heal to trigger. Total time this item is active = this * totalHeals
 		# Default: 18
 		# Range: 1 ~ 32767
-		secondsPerHeal = 9
+		secondsPerHeal = 6
 		#The time it takes in the GUI to apply the item in milliseconds
 		# Default: 3000
 		# Range: 0 ~ 16000
@@ -265,11 +265,11 @@
 	naturalRegenCriticalPriorityRatio = 0.85
 	#Persistent toggle for /firstaid medicineeffect (realistic/assisted/casual)
 	#Allowed Values: REALISTIC, ASSISTED, CASUAL
-	medicineEffectMode = "REALISTIC"
+	medicineEffectMode = "ASSISTED"
 	#Multiplier applied to medicine timing; command presets set this to realistic=1.0, assisted=0.5, casual=0.25
 	# Default: 1.0
 	# Range: 0.01 ~ 20.0
-	medicineTimingMultiplier = 1.0
+	medicineTimingMultiplier = 0.5
 	#Exact morphine activation delay in seconds
 	# Default: 10.0
 	# Range: 0.0 ~ 3600.0
@@ -300,10 +300,10 @@
 	addictionEnabled = true
 	# Default: 7.8
 	# Range: 0.0 ~ 100.0
-	morphineAddictionGain = 7.8
+	morphineAddictionGain = 3.9
 	# Default: 20.0
 	# Range: 0.0 ~ 100.0
-	morphineInjectorAddictionGain = 20.0
+	morphineInjectorAddictionGain = 10.0
 	# Default: 4
 	# Range: 1 ~ 16
 	bandageCraftYield = 4
@@ -327,7 +327,7 @@
 	defibrillatorCraftUses = 3
 	#Persistent toggle for /firstaid injurydebuff (normal/low/off)
 	#Allowed Values: NORMAL, LOW, OFF
-	injuryDebuffMode = "NORMAL"
+	injuryDebuffMode = "LOW"
 	#Damage and healing scale used when /firstaid injurydebuff low is active
 	# Default: 0.4
 	# Range: 0.0 ~ 1.0
