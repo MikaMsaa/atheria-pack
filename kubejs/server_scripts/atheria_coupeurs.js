@@ -48,7 +48,7 @@ function atheriaCoupeursSnbt(stade, i, cible) {
   return '{CustomName:\'{"text":"Coupeur de route","color":"#C84A3A"}\',' + atheriaPnjAffichage('MOUSE_OVER') + ',EasyNPCVersion:3,PersistenceRequired:1b,EntityAttribute:{IsAttackableByPlayers:1b,IsAttackableByMonsters:1b,IsAttackableByFactions:1b,IsInvulnerable:0b,IsKnockbackResistant:0b,IsExplosionResistant:0b,HealthRegeneration:0.0d},Tags:["atheria_coupeur","atheria_coupeur_' + cible + '"],' +
     'VariantType:"STEVE",SkinData:{Type:"RESOURCE_LOCATION",Texture:"atheria:textures/entity/coupeurs/' + skin + '.png"},' +
     'HandItems:[' + atheriaCoupeursArme(stade, i) + ',{}],HandDropChances:[0.0f,0.0f],' +
-    'ArmorItems:[{},{},' + (stade >= 4 ? '{id:"militaristic_armor:light_camo_chestplate",count:1}' : '{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:4210752}}}') + ',{}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],' +
+    'ArmorItems:[{},{},' + (stade >= 4 ? '{id:"fracturepoint:iz_chestplate_forest",count:1}' : '{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:4210752}}}') + ',{}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],' +
     'attributes:[{id:"minecraft:generic.max_health",base:' + vie + '.0d},{id:"minecraft:generic.movement_speed",base:0.3d},{id:"minecraft:generic.attack_damage",base:' + (2 + stade) + '.0d}],Health:' + vie + '.0f,' +
     'ObjectiveData:{ObjectiveDataSet:[{Type:"FLOAT",Prio:0},' + obj + ',{Type:"ATTACK_PLAYER",Prio:2},{Type:"HURT_BY_TARGET",Prio:1},{Type:"RANDOM_STROLL",Prio:6},{Type:"LOOK_AT_PLAYER",Prio:7}]}}'
 }
