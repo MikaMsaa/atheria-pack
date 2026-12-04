@@ -48,7 +48,7 @@ atheriaHabitantsVille('phare', {
   },
   // [id, prénom, skin unique, métier, arme (facultatif)]
   habitants: [
-    ['p01', 'Vieux Madi', 'phare_01_gardien', 'travail', 'harpon'],
+    ['p01', 'Madi', 'phare_01_gardien', 'travail', 'harpon'],
     ['p02', 'Zaïnaba', 'phare_02_guetteuse_phare', 'guetteur', 'pistolet']
   ]
 })

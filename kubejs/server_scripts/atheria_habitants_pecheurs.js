@@ -131,6 +131,6 @@ atheriaHabitantsVille('pecheurs', {
     ['p09', 'Hadidja', 'pecheur_09_marchande_sel', 'vendeur', 'baton'],
     ['p10', 'Kali', 'enfant_pe_01_gamin_canne', 'enfant'],
     ['p11', 'Nema', 'enfant_pe_02_gamine_coquillages', 'enfant'],
-    ['p12', 'Tsiky', 'enfant_pe_03_petit_mousse', 'enfant']
+    ['p12', 'Tséki', 'enfant_pe_03_petit_mousse', 'enfant']
   ]
 })

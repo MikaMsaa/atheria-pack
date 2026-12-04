@@ -141,6 +141,6 @@ atheriaHabitantsVille('vahibe', {
   habitants: [
     ['v01', 'Daoudou', 'survivant_13_vahibe_mineur', 'survivant', 'pioche'],
     ['v02', 'Faouzia', 'survivant_14_vahibe_mineuse', 'survivant', 'pioche'],
-    ['v03', 'Vieux Maoré', 'survivant_15_vahibe_vieux_contremaitre', 'survivant', 'pelle']
+    ['v03', 'Koustowou', 'survivant_15_vahibe_vieux_contremaitre', 'survivant', 'pelle']
   ]
 })

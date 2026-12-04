@@ -66,7 +66,7 @@ atheriaHabitantsVille('peage', {
   habitants: [
     ['p01', 'Chadhuli', 'coupeur_27_peager_barriere', 'garde', 'hachette'],
     ['p02', 'Mouna', 'coupeur_28_compteuse_peage', 'vendeur', 'couteau'],
-    ['p03', 'Gros Djamal', 'coupeur_29_gros_bras_peage', 'garde', 'hache'],
+    ['p03', 'Djanid', 'coupeur_29_gros_bras_peage', 'garde', 'hache'],
     ['p04', 'Souf', 'coupeur_30_guetteur_peage', 'guetteur', 'pistolet']
   ]
 })
