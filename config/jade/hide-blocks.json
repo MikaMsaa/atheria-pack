@@ -1,6 +1,8 @@
 {
   "__comment": "This is an ignore list for the target of Jade. You can add registry ids to the \"values\" list.",
   "values": [
-    "barrier"
-  ]
+    "barrier",
+    "/^minecraft:/"
+  ],
+  "__atheria": "Audit qualité 4/12, choix de Mika : Jade ne nomme plus aucun bloc vanilla (minecraft:). Il nomme les blocs des mods (Create, rangements, cuisine, mods Atheria…) et toutes les entités (PNJ, animaux, monstres, véhicules). L'entrée qui commence par / est une expression régulière lue par Jade."
 }

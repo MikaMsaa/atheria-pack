@@ -7,6 +7,7 @@
 //  air       : première entrée dans la zone contaminée ;
 //  nuit      : première tombée de la nuit ;
 //  cendres   : première tempête de cendres passée dehors ;
+//  joueurs   : protection contre les autres joueurs (5 h), après 4 minutes de jeu ;
 //  radio     : la radio de l'île commence à lui parler (Longoni trouvée ou 40 min de jeu, atheria_progressif.js).
 // Découverte progressive (Mika 2/12) : pendant la première heure, deux leçons sont espacées d'au moins 2 minutes.
 // Rien ne s'affiche pendant l'arrivée protégée, la vidéo et la cinématique d'intro, ni dans les 20 s qui suivent.
@@ -15,6 +16,7 @@ var DIDA = {
   pauseSec: 20,         // écart minimum entre deux bannières du didacticiel
   pauseDebutantSec: 120, // première heure de jeu : une seule nouveauté toutes les 2 minutes
   soifSec: 480,
+  joueursSec: 240,       // audit 4/12 (D04) : la protection des 5 h devient une leçon à 4 min au lieu d'un message dès la 1re connexion
   textes: {
     soif: ['La soif', 'L\'eau des rivières rend malade : fais-la bouillir sur un feu avant de la boire.'],
     blessures: ['Les blessures', 'Chaque partie du corps se soigne à part. Bandages et attelles : clic droit, puis choisis la partie. J montre tes blessures.'],
@@ -22,7 +24,8 @@ var DIDA = {
     radio: ['La radio', 'Les nouvelles de l\'île arrivent maintenant à droite de l\'écran : largages, primes, contrats. Rien à faire, écoute.'],
     air: ['L\'air contaminé', 'Ici, l\'air empoisonne. Un masque avec un filtre te laisse respirer, le temps que le filtre tienne.'],
     nuit: ['La nuit', 'Les infectés sortent. Dormir ne fait plus passer la nuit, mais ça soigne : trouve un abri sûr.'],
-    cendres: ['Les cendres', 'Le ciel vire au gris : l\'air du dehors devient toxique. Abrite-toi ou porte un masque avec un filtre.']
+    cendres: ['Les cendres', 'Le ciel vire au gris : l\'air du dehors devient toxique. Abrite-toi ou porte un masque avec un filtre.'],
+    joueurs: ['Les autres survivants', 'Pendant tes 5 premières heures de jeu, aucun joueur ne peut te blesser, et toi non plus tu ne peux pas les attaquer.']
   },
   dernier: {}
 }
@@ -107,6 +110,7 @@ ServerEvents.tick(event => {
       })
       if (!data.getBoolean('atheria_dida_soif') && (sec >= DIDA.soifSec || atheriaDidaEau(p))) atheriaDida(p, 'soif')
       if (!data.getBoolean('atheria_dida_air') && airBiome(p)) atheriaDida(p, 'air')
+      if (!data.getBoolean('atheria_dida_joueurs') && sec >= DIDA.joueursSec) atheriaDida(p, 'joueurs')
       var heure = ('' + p.level.dimension) === 'minecraft:overworld' ? p.level.getDayTime() % 24000 : 0
       if (!data.getBoolean('atheria_dida_nuit') && heure >= 12600 && heure < 22000) atheriaDida(p, 'nuit')
       if (!data.getBoolean('atheria_dida_cendres') && tempete && atheriaTempeteDehors(p)) atheriaDida(p, 'cendres')
