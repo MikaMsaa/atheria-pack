@@ -92,7 +92,7 @@ atheriaHabitantsVille('goblini', {
     ['g02', 'Ibrahim', 'goblini_02_laborantin_lunettes', 'soin'],
     ['g03', 'Echati', 'goblini_03_infirmiere_garrot', 'soin'],
     ['g04', 'Daou', 'goblini_04_preleveur_glaciere', 'cueilleur', 'couteau'],
-    ['g05', 'Sitina', 'goblini_05_preleveuse_bocaux', 'cueilleur', 'couteau'],
+    ['g05', 'Anlia', 'goblini_05_preleveuse_bocaux', 'cueilleur', 'couteau'],
     ['g06', 'Maoulida', 'goblini_06_garde_machette', 'garde', 'epee'],
     ['g07', 'Marissa', 'goblini_07_garde_veste', 'guetteur', 'pistolet'],
     ['g08', 'Halima', 'goblini_08_cuisiniere_tisanes', 'cuisine', 'couteau'],

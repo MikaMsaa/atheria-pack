@@ -74,13 +74,13 @@ atheriaHabitantsVille('veilleurs', {
   },
   // [id, prénom, skin unique, métier, arme (facultatif)]
   habitants: [
-    ['v01', 'Abdallah', 'veilleur_01_gardien_porche', 'garde', 'baton'],
+    ['v01', 'Nassim', 'veilleur_01_gardien_porche', 'garde', 'baton'],
     ['v02', 'Zaharia', 'veilleur_02_gardienne_cendre', 'guetteur', 'baton'],
-    ['v03', 'Madi', 'veilleur_03_cueilleur_spores', 'veilleur', 'baton'],
-    ['v04', 'Roukia', 'veilleur_04_ecouteuse', 'veilleur'],
+    ['v03', 'Kassimou', 'veilleur_03_cueilleur_spores', 'veilleur', 'baton'],
+    ['v04', 'Naïma', 'veilleur_04_ecouteuse', 'veilleur'],
     ['v05', 'Bacoco', 'veilleur_05_conteur', 'veilleur'],
     ['v06', 'Anziza', 'veilleur_06_cuisiniere', 'cuisine', 'couteau'],
-    ['v07', 'Hamada', 'veilleur_07_adepte', 'veilleur', 'baton'],
-    ['v08', 'Laïla', 'veilleur_08_adepte_jeune', 'veilleur']
+    ['v07', 'Baco', 'veilleur_07_adepte', 'veilleur', 'baton'],
+    ['v08', 'Nouriati', 'veilleur_08_adepte_jeune', 'veilleur']
   ]
 })
