@@ -1,6 +1,8 @@
 {
   "__comment": "This is an ignore list for the target of Jade. You can add registry ids to the \"values\" list.",
   "values": [
-    "barrier"
-  ]
+    "barrier",
+    "/^(?!(create|createfood|createdeco|sophisticatedstorage|sophisticatedbackpacks|storagedrawers|farmersdelight|thirst|jurassicreborn|waystones|easy_npc|atheria|mts|minecrafttransportsimulator):)(?!.*(chest|barrel|shulker|crate|cabinet|drawer|furnace|smoker|brewing|campfire|composter|beehive|bee_nest|spawner|crop|wheat|carrots|potatoes|beetroots|_stem|berry|berries|sapling|cauldron|hopper|dispenser|dropper|crafter|jukebox|lectern|_bed$|beacon|anvil|grindstone|enchanting|cake|sign$|lodestone|respawn|tank|cooking|stove|fridge|sink|trough|nest|_egg|cocoa|nether_wart|sweet_berry|melon$|pumpkin$|bamboo$|sugar_cane|cactus|kelp$|vine)).*$/"
+  ],
+  "__atheria": "Audit qualité 4/12 (choix de Mika « Tout appliquer ») : Jade ne nomme plus les blocs de décor (murs, sol, roche, eau). Il reste sur les blocs utiles : coffres et rangements, cultures, fours, machines Create, blocs des mods de jeu. L'entrée qui commence par / est une expression régulière lue par Jade."
 }
