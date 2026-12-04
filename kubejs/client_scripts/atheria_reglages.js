@@ -67,7 +67,7 @@ var ATHERIA_TOUCHES_V3 = {
   'key.tacz.zoom.desc': 'key.keyboard.period',
   'key.tacz.crawl.desc': 'key.keyboard.unknown',
   'key.tacz_tactical_breaching.toggle_nightstick_flashlight': 'key.keyboard.i',
-  'key.cinematiczoom.zoom': 'key.keyboard.c',
+  'key.cinematiczoom.zoom': 'key.mouse.5',
   'keybinds.show_wounds': 'key.keyboard.j',
   'keybinds.give_up': 'key.keyboard.g',
   // Vocal et communication, plus loin
