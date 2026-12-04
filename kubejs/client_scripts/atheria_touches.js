@@ -15,7 +15,7 @@ var ATHERIA_TOUCHES = {
   // Armes : R recharger, G mode de tir, H inspecter, C ramper, O interagir, X mêlée, bouton 4 de la souris pour la lunette
   'key.tacz.melee.desc': 'key.keyboard.x',
   'key.tacz.zoom.desc': 'key.mouse.4',
-  'key.cinematiczoom.zoom': 'key.keyboard.n',
+  'key.cinematiczoom.zoom': 'key.mouse.5',
   // Soins
   'keybinds.show_wounds': 'key.keyboard.j',
   'keybinds.give_up': 'key.keyboard.backspace',
@@ -108,5 +108,27 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
     JsonIO.write('kubejs/config/atheria_touches_fp.json', { fait: true })
   } catch (e) {
     console.error('[Atheria touches FP] ' + e)
+  }
+})
+
+// Zoom des cinématiques (4/12) : passe sur le bouton 5 de la souris. C sert déjà à descendre du microraptor et N à changer de main.
+// Une seule fois, et seulement si le joueur l'avait encore sur C ou N (on ne touche pas à un choix personnel).
+var atheriaTouchesZoomAttente = 60
+NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post', event => {
+  if (atheriaTouchesZoomAttente <= 0 || --atheriaTouchesZoomAttente > 0) return
+  try {
+    if (JsonIO.read('kubejs/config/atheria_touches_zoom.json')) return
+    var Input = Java.loadClass('com.mojang.blaze3d.platform.InputConstants')
+    var KeyMapping = Java.loadClass('net.minecraft.client.KeyMapping')
+    Client.options.keyMappings.forEach(k => {
+      if (String(k.getName()) != 'key.cinematiczoom.zoom') return
+      var actuelle = String(k.saveString())
+      if (actuelle == 'key.keyboard.c' || actuelle == 'key.keyboard.n') Client.options.setKey(k, Input.getKey('key.mouse.5'))
+    })
+    KeyMapping.resetMapping()
+    Client.options.save()
+    JsonIO.write('kubejs/config/atheria_touches_zoom.json', { fait: true })
+  } catch (e) {
+    console.error('[Atheria touches zoom] ' + e)
   }
 })
