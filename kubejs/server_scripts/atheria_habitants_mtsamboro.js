@@ -108,7 +108,7 @@ atheriaHabitantsVille('mtsamboro', {
   },
   // [id, prénom, skin unique, métier, arme (facultatif)]
   habitants: [
-    ['m01', 'Ahamada', 'survivant_11_mtsamboro_pecheur', 'pecheur', 'harpon'],
+    ['m01', 'Tafsir', 'survivant_11_mtsamboro_pecheur', 'pecheur', 'harpon'],
     ['m02', 'Echata', 'survivant_12_mtsamboro_glaneuse', 'cueilleur', 'couteau']
   ]
 })
