@@ -96,6 +96,6 @@ atheriaHabitantsVille('goblini', {
     ['g06', 'Maoulida', 'goblini_06_garde_machette', 'garde', 'epee'],
     ['g07', 'Combo', 'goblini_07_garde_veste', 'guetteur', 'pistolet'],
     ['g08', 'Halima', 'goblini_08_cuisiniere_tisanes', 'cuisine', 'couteau'],
-    ['g09', 'Vieux Saïd', 'goblini_09_patient_bandages', 'blesse']
+    ['g09', 'Saïd', 'goblini_09_patient_bandages', 'blesse']
   ]
 })

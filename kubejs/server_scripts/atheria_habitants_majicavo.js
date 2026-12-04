@@ -196,7 +196,7 @@ atheriaHabitantsVille('majicavo', {
     ['m20', 'Mariama', 'pillard_02_fouilleuse_ruines', 'pillard'],
     ['m21', 'Abdou', 'pillard_03_recuperateur_cuivre', 'pillard'],
     ['m22', 'Faïza', 'pillard_04_rodeuse', 'pillard'],
-    ['m23', 'Vieux Combo', 'pillard_05_vieux_chiffonnier', 'pillard'],
+    ['m23', 'Combo', 'pillard_05_vieux_chiffonnier', 'pillard'],
     ['m24', 'Ibou', 'pillard_06_gamin_fouineur', 'pillard'],
     ['m25', 'Kavelia', 'kavelia', 'kavelia']
   ]

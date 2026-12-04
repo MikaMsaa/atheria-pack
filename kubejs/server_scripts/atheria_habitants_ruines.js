@@ -57,6 +57,6 @@ atheriaHabitantsVille('ruines', {
   habitants: [
     ['r01', 'Colo', 'voyageur_01_colporteur', 'vendeur', 'baton'],
     ['r02', 'Yasmina', 'voyageur_02_marcheuse', 'survivant', 'baton'],
-    ['r03', 'Vieux Toiha', 'voyageur_03_vieux_guide', 'survivant', 'hachette']
+    ['r03', 'Toiha', 'voyageur_03_vieux_guide', 'survivant', 'hachette']
   ]
 })

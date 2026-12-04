@@ -113,6 +113,6 @@ atheriaHabitantsVille('sada', {
   // [id, prénom, skin unique, métier, arme (facultatif)]
   habitants: [
     ['s01', 'Mroivili', 'survivant_03_sada_cueilleur', 'cueilleur', 'epee'],
-    ['s02', 'Coco Mariame', 'survivant_04_sada_ermite', 'survivant', 'baton']
+    ['s02', 'Mariama', 'survivant_04_sada_ermite', 'survivant', 'baton']
   ]
 })
