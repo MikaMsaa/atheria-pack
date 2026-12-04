@@ -218,15 +218,16 @@ function secoursTour(server) {
     if (change) p.persistentData.putString(SECOURS.vus, JSON.stringify(vus))
     // rappel : un objet vu, encore attendu, n'est plus dans l'inventaire (une fois par objet et par session)
     var r = SECOURS.rappel[p.username] || (SECOURS.rappel[p.username] = { avant: {}, dit: {} })
+    // un seul message pour tous les objets perdus d'un coup (mort) : la radio ne défile pas objet par objet
+    var perdus = []
     Object.keys(r.avant).forEach(id => {
       if (a[id] || r.dit[id]) return
       try {
-        if (secoursAttendu(p, id) > 0) {
-          r.dit[id] = true
-          atheriaHudRadio(p, 'radio', secoursNom(id) + ' n\'est plus sur toi. S\'il est perdu, tape /objets_perdus pour le retrouver.', 'Objet de quête :')
-        }
+        if (secoursAttendu(p, id) > 0) { r.dit[id] = true; perdus.push(secoursNom(id)) }
       } catch (e) {}
     })
+    if (perdus.length == 1) atheriaHudRadio(p, 'radio', perdus[0] + ' n\'est plus sur toi. S\'il est perdu, tape /objets_perdus pour le retrouver.', 'Objet de quête :')
+    else if (perdus.length > 1) atheriaHudRadio(p, 'radio', perdus.length + ' objets de quête ne sont plus sur toi. Tape /objets_perdus pour les retrouver.', 'Objets de quête :')
     r.avant = a
   })
 }
