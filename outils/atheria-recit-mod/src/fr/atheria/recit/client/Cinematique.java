@@ -57,6 +57,7 @@ final class Cinematique {
     boolean bandes = true;
     boolean debutNoir = true;
     boolean eviterSol = true;
+    boolean montrerJoueur; // "montrer_joueur" : le corps du joueur local reste visible (zoom sur le personnage)
     String musique;
     float volumeMusique = 1;
 
@@ -69,6 +70,7 @@ final class Cinematique {
         if (o.has("bandes")) c.bandes = o.get("bandes").getAsBoolean();
         if (o.has("debut_noir")) c.debutNoir = o.get("debut_noir").getAsBoolean();
         if (o.has("eviter_sol")) c.eviterSol = o.get("eviter_sol").getAsBoolean();
+        if (o.has("montrer_joueur")) c.montrerJoueur = o.get("montrer_joueur").getAsBoolean();
         if (o.has("musique")) {
             JsonElement m = o.get("musique");
             if (m.isJsonObject()) {

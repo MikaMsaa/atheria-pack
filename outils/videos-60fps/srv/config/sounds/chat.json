@@ -1,0 +1,29 @@
+{
+	"typingSoundEffect": {
+		"shouldPlay": false,
+		"pitch": 1.6,
+		"volume": 0.4,
+		"id": "typing",
+		"soundEvent": "minecraft:block.note_block.hat"
+	},
+	"messageSoundEffect": {
+		"shouldPlay": true,
+		"pitch": 1.0,
+		"volume": 0.4,
+		"id": "message",
+		"soundEvent": "atheria:ui.radio"
+	},
+	"mentionSoundEffect": {
+		"shouldPlay": true,
+		"pitch": 1.0,
+		"volume": 0.6,
+		"id": "mention",
+		"soundEvent": "atheria:ui.radio_appel"
+	},
+	"mentionKeywords": [
+		"@MikaMsaa"
+	],
+	"ignoreSystemChats": false,
+	"enableChatSoundCooldown": true,
+	"chatSoundCooldown": 1.0
+}

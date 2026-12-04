@@ -1,0 +1,731 @@
+---- Minecraft Crash Report ----
+// Don't be sad, have a hug! <3
+
+Time: 2026-12-03 04:04:45
+Description: Unexpected error
+
+dev.latvian.mods.rhino.EcmaError: TypeError: Cannot find function getClass in object net.minecraft.client.gui.screens.TitleScreen@187c8728. (startup_scripts:zz_fps_menu.js#8)
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.ScriptRuntime.constructError(ScriptRuntime.java:3053) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.ScriptRuntime.constructError(ScriptRuntime.java:3040) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.ScriptRuntime.typeError(ScriptRuntime.java:3061) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.ScriptRuntime.typeError2(ScriptRuntime.java:3076) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.ScriptRuntime.notFunctionError(ScriptRuntime.java:3131) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.ScriptRuntime.getPropFunctionAndThisHelper(ScriptRuntime.java:1809) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.ScriptRuntime.getPropFunctionAndThis(ScriptRuntime.java:1792) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.Interpreter.interpretLoop(Interpreter.java:871) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.Interpreter.interpret(Interpreter.java:372) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.InterpretedFunction.call(InterpretedFunction.java:72) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.Context.callSync(Context.java:1142) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:mixin,re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.Context.doTopCall(Context.java:1159) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:mixin,re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.InterpretedFunction.call(InterpretedFunction.java:70) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.Context.callSync(Context.java:1142) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:mixin,re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.ArrowFunction.call(ArrowFunction.java:42) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.Context.callSync(Context.java:1142) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:mixin,re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.InterfaceAdapter.invoke(InterfaceAdapter.java:128) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.VMBridge$AdapterInvocationHandler.invoke(VMBridge.java:75) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at jdk.proxy1/jdk.proxy1.$Proxy107.accept(Unknown Source) ~[?:?] {}
+	at TRANSFORMER/kubejs@2101.7.2-build.377/dev.latvian.mods.kubejs.plugin.builtin.wrapper.NativeEventWrapper$Listeners.accept(NativeEventWrapper.java:29) ~[kubejs-neoforge-2101.7.2-build.377.jar%23523!/:2101.7.2-build.377] {re:classloading}
+	at TRANSFORMER/kubejs@2101.7.2-build.377/dev.latvian.mods.kubejs.plugin.builtin.wrapper.NativeEventWrapper$Listeners.accept(NativeEventWrapper.java:17) ~[kubejs-neoforge-2101.7.2-build.377.jar%23523!/:2101.7.2-build.377] {re:classloading}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27) ~[bus-8.0.5.jar%23156!/:?] {}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360) ~[bus-8.0.5.jar%23156!/:?] {}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328) ~[bus-8.0.5.jar%23156!/:?] {}
+	at TRANSFORMER/neoforge@21.1.265/net.neoforged.neoforge.client.ClientHooks.fireClientTickPost(ClientHooks.java:1077) ~[neoforge-21.1.265-universal.jar%23409!/:?] {re:mixin,re:classloading,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dynamic_resources.ForgeHooksClientMixin from mod modernfix,pl:mixin:APP:supermartijn642corelib.mixins.json:ClientHooksMixin from mod supermartijn642corelib,pl:mixin:APP:sodium-neoforge.mixins.json:platform.neoforge.ClientHooksMixin from mod sodium,pl:mixin:APP:spoiled.neoforge.mixins.json:ClientHooksMixin from mod spoiled,pl:mixin:APP:moonlight.mixins.json:ClientHooksMixin from mod moonlight,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.tick(Minecraft.java:1915) ~[client-1.21.1-20240808.144430-srg.jar%23408!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:computing_frames,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:A,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1161) ~[client-1.21.1-20240808.144430-srg.jar%23408!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:computing_frames,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:A,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:807) ~[client-1.21.1-20240808.144430-srg.jar%23408!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:computing_frames,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:A,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:230) ~[client-1.21.1-20240808.144430-srg.jar%23408!/:?] {re:mixin,pl:runtimedistcleaner:A,re:classloading,pl:mixin:APP:DistantHorizons.neoforge.mixins.json:client.MixinMain from mod distanthorizons,pl:mixin:A,pl:runtimedistcleaner:A}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23153!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23153!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonClientLaunchHandler.runService(CommonClientLaunchHandler.java:32) ~[loader-4.0.45.jar%23153!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23153!/:4.0] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23158!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23158!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23158!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23158!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23158!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23158!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23158!/:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at io.github.zekerzhayard.forgewrapper.installer.Main.main(Main.java:67) [ForgeWrapper-prism-2026-08-01.jar:prism-2026-08-01] {}
+	at org.prismlauncher.launcher.impl.StandardLauncher.launch(StandardLauncher.java:115) [NewLaunch.jar:?] {}
+	at org.prismlauncher.EntryPoint.listen(EntryPoint.java:129) [NewLaunch.jar:?] {}
+	at org.prismlauncher.EntryPoint.main(EntryPoint.java:70) [NewLaunch.jar:?] {}
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Render thread
+Stacktrace:
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.ScriptRuntime.constructError(ScriptRuntime.java:3053) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.ScriptRuntime.constructError(ScriptRuntime.java:3040) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.ScriptRuntime.typeError(ScriptRuntime.java:3061) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.ScriptRuntime.typeError2(ScriptRuntime.java:3076) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.ScriptRuntime.notFunctionError(ScriptRuntime.java:3131) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.ScriptRuntime.getPropFunctionAndThisHelper(ScriptRuntime.java:1809) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.ScriptRuntime.getPropFunctionAndThis(ScriptRuntime.java:1792) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.Interpreter.interpretLoop(Interpreter.java:871) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.Interpreter.interpret(Interpreter.java:372) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.InterpretedFunction.call(InterpretedFunction.java:72) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.Context.callSync(Context.java:1142) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:mixin,re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.Context.doTopCall(Context.java:1159) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:mixin,re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.InterpretedFunction.call(InterpretedFunction.java:70) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.Context.callSync(Context.java:1142) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:mixin,re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.ArrowFunction.call(ArrowFunction.java:42) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.Context.callSync(Context.java:1142) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:mixin,re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.InterfaceAdapter.invoke(InterfaceAdapter.java:128) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at TRANSFORMER/rhino@2101.2.7-build.85/dev.latvian.mods.rhino.VMBridge$AdapterInvocationHandler.invoke(VMBridge.java:75) ~[rhino-2101.2.7-build.85.jar%23573!/:2101.2.7-build.85] {re:classloading}
+	at jdk.proxy1/jdk.proxy1.$Proxy107.accept(Unknown Source) ~[?:?] {}
+	at TRANSFORMER/kubejs@2101.7.2-build.377/dev.latvian.mods.kubejs.plugin.builtin.wrapper.NativeEventWrapper$Listeners.accept(NativeEventWrapper.java:29) ~[kubejs-neoforge-2101.7.2-build.377.jar%23523!/:2101.7.2-build.377] {re:classloading}
+	at TRANSFORMER/kubejs@2101.7.2-build.377/dev.latvian.mods.kubejs.plugin.builtin.wrapper.NativeEventWrapper$Listeners.accept(NativeEventWrapper.java:17) ~[kubejs-neoforge-2101.7.2-build.377.jar%23523!/:2101.7.2-build.377] {re:classloading}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27) ~[bus-8.0.5.jar%23156!/:?] {}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360) ~[bus-8.0.5.jar%23156!/:?] {}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328) ~[bus-8.0.5.jar%23156!/:?] {}
+	at TRANSFORMER/neoforge@21.1.265/net.neoforged.neoforge.client.ClientHooks.fireClientTickPost(ClientHooks.java:1077) ~[neoforge-21.1.265-universal.jar%23409!/:?] {re:mixin,re:classloading,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dynamic_resources.ForgeHooksClientMixin from mod modernfix,pl:mixin:APP:supermartijn642corelib.mixins.json:ClientHooksMixin from mod supermartijn642corelib,pl:mixin:APP:sodium-neoforge.mixins.json:platform.neoforge.ClientHooksMixin from mod sodium,pl:mixin:APP:spoiled.neoforge.mixins.json:ClientHooksMixin from mod spoiled,pl:mixin:APP:moonlight.mixins.json:ClientHooksMixin from mod moonlight,pl:mixin:A}
+-- Uptime --
+Details:
+	JVM uptime: 699.008s
+	Wall uptime: 668.692s
+	High-res time: 693.601s
+	Client ticks: 11061 ticks / 553.050s
+Stacktrace:
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.fillReport(Minecraft.java:2395) ~[client-1.21.1-20240808.144430-srg.jar%23408!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:computing_frames,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:A,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.emergencySaveAndCrash(Minecraft.java:868) ~[client-1.21.1-20240808.144430-srg.jar%23408!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:computing_frames,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:A,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:828) ~[client-1.21.1-20240808.144430-srg.jar%23408!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:computing_frames,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:A,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:230) ~[client-1.21.1-20240808.144430-srg.jar%23408!/:?] {re:mixin,pl:runtimedistcleaner:A,re:classloading,pl:mixin:APP:DistantHorizons.neoforge.mixins.json:client.MixinMain from mod distanthorizons,pl:mixin:A,pl:runtimedistcleaner:A}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23153!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23153!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonClientLaunchHandler.runService(CommonClientLaunchHandler.java:32) ~[loader-4.0.45.jar%23153!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23153!/:4.0] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23158!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23158!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23158!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23158!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23158!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23158!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23158!/:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at io.github.zekerzhayard.forgewrapper.installer.Main.main(Main.java:67) [ForgeWrapper-prism-2026-08-01.jar:prism-2026-08-01] {}
+	at org.prismlauncher.launcher.impl.StandardLauncher.launch(StandardLauncher.java:115) [NewLaunch.jar:?] {}
+	at org.prismlauncher.EntryPoint.listen(EntryPoint.java:129) [NewLaunch.jar:?] {}
+	at org.prismlauncher.EntryPoint.main(EntryPoint.java:70) [NewLaunch.jar:?] {}
+
+
+-- Last reload --
+Details:
+	Reload number: 1
+	Reload reason: initial
+	Finished: Yes
+	Packs: serilum_mod_translations, tacz_resources, vanilla, KubeJS Virtual Resource Pack [Before Mods, assets], mod_resources, mod/sodium, mod/supermartijn642configlib, mod/sodium_extra, mod/openpartiesandclaims, mod/createdeco, mod/playeranimator, mod/subtle_effects, mod/apollib, mod/mcwwindows, mod/underground_bunkers, mod/simpleblood, mod/neoforge, mod/modernfix, mod/bunkers, mod/fabric_block_view_api_v2, mod/yungsapi, mod/iris, mod/tiny_config, mod/guardvillagers, mod/pickupnotifier, mod/hordes, mod/atheria_accueil, mod/chat_heads, mod/cloth_config, mod/supplementaries, mod/abandoned_city_buildings, mod/geophilic, mod/athena, mod/corpse, mod/tenshilib, mod/handcrafted, mod/repurposed_structures, mod/explorify, mod/awcapi, mod/supermartijn642corelib, mod/yungsbridges, mod/bendylib, mod/curios, mod/flashlight, mod/cinchsabandonedhouses, mod/searchables, mod/bettervillage, mod/thirst, mod/atlaslib, mod/atheria_emf_fix, mod/mcwroofs, mod/mcwfurnitures, mod/conditional_mixin, mod/transition, mod/dynamic_fps, mod/fabric_rendering_data_attachment_v1, mod/sparsestructures, mod/bettermineshafts, mod/atheria_garde, mod/atheria_recit, mod/mezz_config, mod/mcwlights, mod/essential, mod/mr_subsurface, mod/puffish_skills, mod/doubledoors, mod/atheriavh, mod/thirstcanteen, mod/watermedia, mod/autoreconnectrf, mod/jei, mod/lithostitched, mod/lithium, mod/libraryferret, mod/naturescompass, mod/glitchcore, mod/sereneseasons, mod/moreculling, mod/atheria_ile, mod/mcwpaths, mod/fields, mod/emotecraft, mod/drippyloadingscreen, mod/tectonic, mod/militaristic_armor, mod/create_fallout, mod/voicechat,voicechat_api, mod/sound_physics_remastered, mod/terrablender, mod/biomesoplenty, mod/itemphysiclite, mod/fabric_api_base, mod/mousetweaks, mod/bettercombat, mod/oamp, mod/simple_burnout_torch, mod/takeaseat, mod/shouldersurfing, mod/alltheleaks, mod/spectrelib, mod/corgilib, mod/walkietalkie, mod/kotlinforforge, mod/combat_roll, mod/notenoughanimations, mod/sablecompanion, mod/flywheel, mod/ponder, mod/ecologics, mod/xaerominimap, mod/polymorph, mod/entityculling, mod/yumi_mc_core, mod/immediatelyfast, mod/lambdynlights_api, mod/structory_towers, mod/appleskin, mod/lootr, mod/atheria_bestiaire, mod/puzzleslib, mod/explosiveenhancement, mod/cristellib, mod/easy_npc, mod/fabric_renderer_api_v1, mod/codecui, mod/firstperson, mod/naturalist, mod/watermedia_binaries, mod/sophisticatedcore, mod/atheria_hud, mod/studiouskeybinds, mod/darkness, mod/xaeroworldmap, mod/controlling, mod/placebo, mod/citadel, mod/lambdynlights, mod/sophisticatedbackpacks, mod/mcwdoors, mod/pv_caves_structures, mod/atheria_rendu, mod/railways, mod/carryon, mod/melody, mod/cameraoverhaul, mod/fzzy_config, mod/cinematiczoom, mod/pride, mod/konkrete, mod/chipped, mod/farmersdelight, mod/entity_model_features, mod/emf_compat_core, mod/emf_compat_takeaseat, mod/mtsofficialpack, mod/entity_texture_features, mod/ambientsounds, mod/mcwfences, mod/trapperpelts, mod/trydeas_meleez, mod/geckolib, mod/watchtower_building, mod/simplebedrockmodel, mod/collective, mod/lostcities, mod/resourcefullib, mod/enhancedcelestials2core, mod/enhancedcelestials2defaultlunarevents, mod/enhancedcelestials2shaders, mod/lootjs, mod/inventoryprofilesnext, mod/architectury, mod/distantthunders, mod/ftblibrary, mod/crittersandcompanions, mod/ftbteams, mod/ftbquests, mod/spoiled, mod/lambdynlights_runtime, mod/easy_npc_config_ui, mod/svmp,vehiclesofsurvival,ccynho,panzerkrieg, mod/truckpack, mod/mru, mod/t_and_t, mod/simply_traps, mod/dataanchor, mod/landmines, mod/rhino, mod/kubejs, mod/sophisticatedstorage, mod/particlerain, mod/xaerolib, mod/tacz, mod/tacz_tactical_breaching, mod/lrtactical, mod/pingwheel, mod/trender, mod/create, mod/structory, mod/yungscavebiomes, mod/comforts, mod/explorerscompass, mod/mts, mod/resourcify, mod/distanthorizons, mod/atheria_reglages, mod/terralith, mod/player_animation_library, mod/skinlayers3d, mod/firstaid, mod/moderntrainparts, mod/conditionalvideos, mod/nyfsspiders, mod/atheria_monde, mod/libipn, mod/moonlight, mod/jade, mod/createfood, mod/creativecore, mod/windy, mod/jurassicreborn, mod/atheria_zamani, mod/jurassicrebornnaturalspawningaddon, mod/easy_npc_bundle, mod/sounds, mod/fastbench, mod/spruceui, mod/parcool, mod/fancymenu, mod/coroutil, mod/watut, mod/betteradvancedtooltips, mod/spore, mod/infnexus, mod/ferritecore, mod/yet_another_config_lib_v3, mod/collapsingcaves, mod/betterf3, mod/packetfixer, mod/badoptimizations, mod/improvedmobs, mod/create_train_parts, mod/createaddition, mod/presencefootsteps, file/FreshAnimations_v1.11.1_1.20+.zip, file/FA+Player-v1.1.zip, file/Atheria-Infectes-variantes.zip, KubeJS Virtual Resource Pack [Internal, assets], KubeJS Virtual Resource Pack [After Mods, assets], KubeJS File Resource Pack [assets], moonlight:merged_pack, C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\instances\Atheria-test-accueil\minecraft\config\hordes, Essential Assets, essential, KubeJS Virtual Resource Pack [Last, assets]
+
+-- Dynamic Lighting --
+Details:
+	Description: This section contains information related to dynamic lighting, this may not be related to your crash.
+	Mode: fancy
+	Dynamic Light Sources: 1
+	Spatial Hash Occupancy: 1 / 1024
+
+-- System Details --
+Details:
+	Minecraft Version: 1.21.1
+	Minecraft Version ID: 1.21.1
+	Operating System: Windows 11 (amd64) version 10.0
+	Java Version: 21.0.7, Microsoft
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode), Microsoft
+	Memory: 2249721736 bytes (2145 MiB) / 5368709120 bytes (5120 MiB) up to 5368709120 bytes (5120 MiB)
+	CPUs: 16
+	Processor Vendor: AuthenticAMD
+	Processor Name: AMD Ryzen 7 5800H with Radeon Graphics         
+	Identifier: AuthenticAMD Family 25 Model 80 Stepping 0
+	Microarchitecture: Zen 3
+	Frequency (GHz): 3.19
+	Number of physical packages: 1
+	Number of physical CPUs: 8
+	Number of logical CPUs: 16
+	Graphics card #0 name: AMD Radeon(TM) Graphics
+	Graphics card #0 vendor: Advanced Micro Devices, Inc.
+	Graphics card #0 VRAM (MiB): 2048.00
+	Graphics card #0 deviceId: VideoController1
+	Graphics card #0 versionInfo: 31.0.21925.1001
+	Graphics card #1 name: NVIDIA GeForce RTX 3060 Laptop GPU
+	Graphics card #1 vendor: NVIDIA
+	Graphics card #1 VRAM (MiB): 6144.00
+	Graphics card #1 deviceId: VideoController2
+	Graphics card #1 versionInfo: 32.0.16.2147
+	Memory slot #0 capacity (MiB): 8192.00
+	Memory slot #0 clockSpeed (GHz): 3.20
+	Memory slot #0 type: DDR4
+	Memory slot #1 capacity (MiB): 8192.00
+	Memory slot #1 clockSpeed (GHz): 3.20
+	Memory slot #1 type: DDR4
+	Virtual memory max (MiB): 34635.53
+	Virtual memory used (MiB): 32679.32
+	Swap memory total (MiB): 20447.47
+	Swap memory used (MiB): 1603.60
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 61709.73, total: 975726.00
+	Space in storage for workdir (MiB): available: 61709.73, total: 975726.00
+	JVM Flags: 5 total; -XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics -XX:HeapDumpPath=MojangTricksIntelDriversForPerformance_javaw.exe_minecraft.exe.heapdump -Xms2048m -Xmx5120m
+	Loaded Shaderpack: ComplementaryUnbound_r5.9.3.zip
+		Profile: Custom (+30 options changed by user)
+	Yumi MC Core: 1.0.0-beta.1+1.21.1
+	Mods: 
+		abandoned_city_buildings: Abandoned City Buildings v1.0.0
+		alltheleaks: All The Leaks v1.1.13+1.21.1-neoforge
+		ambientsounds: AmbientSounds v6.3.11
+		apollib: Apollib v1.2.0
+		appleskin: AppleSkin v3.0.9+mc1.21
+		architectury: Architectury v13.0.12
+		athena: Athena v4.0.6
+		atheria_accueil: Atheria Accueil v1.0.0
+		atheria_bestiaire: Atheria Bestiaire v1.1.1
+		atheria_emf_fix: Atheria EMF Fix v1.0.0
+		atheria_garde: Atheria Garde v1.0.0
+		atheria_hud: Atheria HUD v1.1.1
+		atheria_ile: Atheria Ile v0.7.4
+		atheria_monde: Atheria Monde v1.0.0
+		atheria_recit: Atheria Récit v1.0.0
+		atheria_reglages: Atheria Réglages auto v1.0.15
+		atheria_rendu: Atheria Rendu v1.0.0
+		atheria_zamani: Atheria Zamani v1.0.0
+		atheriavh: Atheria - vehicules MTS v2
+		atlaslib: Atlas Lib v1.21.0-1.1.14
+		autoreconnectrf: AutoReconnect v2.0.1+1.21.1
+		awcapi: Advanced Wall Climber API v1.0.3
+		badoptimizations: BadOptimizations v2.4.1
+		bendylib: Bendy lib v5.1
+		betteradvancedtooltips: Better Advanced Tooltips v2101.1.0-build.5
+		bettercombat: Better Combat v2.4.0+1.21.1
+		betterf3: BetterF3 v11.0.3
+		bettermineshafts: YUNG's Better Mineshafts v1.21.1-NeoForge-5.1.1
+		bettervillage: Better village v3.3.1
+		biomesoplenty: Biomes O' Plenty v21.1.0.14
+		bunkers: Underground Bunkers & Nuclear Weapons v1.0.0
+		cameraoverhaul: CameraOverhaul v2.1.2-neoforge+mc.1.21-1.21.1
+		carryon: Carry On v2.2.6
+		ccynho: SVMP - Coolest Cars You've Never Heard Of v3
+		chat_heads: Chat Heads v0.15.7
+		chipped: Chipped v4.0.2
+		cinchsabandonedhouses: Cinch's Abandoned Houses v2.0.1
+		cinematiczoom: CinematicZoom v1.3.8
+		citadel: Citadel v2.7.1
+		cloth_config: Cloth Config v15 API v15.0.140
+		codecui: CodecUI v1.21.1-1.4.7
+		collapsingcaves: CollapsingCaves v1.7
+		collective: Collective v8.79
+		combat_roll: Combat Roll v2.0.6+1.21.1
+		comforts: Comforts v9.0.5+1.21.1
+		conditional_mixin: conditional mixin v0.6.3
+		conditionalvideos: Conditional Videos v1.6.1
+		controlling: Controlling v19.0.5
+		corgilib: CorgiLib v5.0.0.10
+		coroutil: CoroUtil v1.21.0-1.3.8
+		corpse: Corpse v1.21.1-1.1.22
+		create: Create v6.0.10
+		create_fallout: Create: Fallout v1.1.0
+		create_train_parts: Create Train Parts v0.5.2
+		createaddition: Create Crafts & Additions v1.7.2
+		createdeco: Create Deco v2.1.3
+		createfood: Create: Food v3.0.0
+		creativecore: CreativeCore v2.13.51
+		cristellib: Cristel Lib v3.1.7
+		crittersandcompanions: Critters and Companions v2.7.0
+		curios: Curios API v9.5.1+1.21.1
+		darkness: True Darkness v1.2.1
+		dataanchor: Data Anchor v2.0.0.17
+		distanthorizons: Distant Horizons v3.3.3
+		distantthunders: Distant thunders v1.1.0
+		doubledoors: Double Doors v7.5
+		drippyloadingscreen: Drippy Loading Screen v3.1.5
+		dynamic_fps: Dynamic FPS v3.11.4
+		easy_npc: Easy NPC v7.17.1
+		easy_npc_bundle: Easy NPC: Bundle v7.17.1
+		easy_npc_config_ui: Easy NPC: Config UI v7.17.1
+		ecologics: Ecologics v2.3.8
+		emf_compat_core: EMF Compat: Core v2.4.0
+		emf_compat_takeaseat: EMF Compat: Take a Seat v2.0.1
+		emotecraft: Emotecraft v2.4.12
+		enhancedcelestials2core: Enhanced Celestials 2: Core v2.0.3.3
+		enhancedcelestials2defaultlunarevents: Enhanced Celestials 2: Default Lunar Events v2.0.1.3
+		enhancedcelestials2shaders: Enhanced Celestials 2: Shaders v2.0.0.3
+		entity_model_features: Entity Model Features v3.3.12
+		entity_texture_features: Entity Texture Features v7.2.6
+		entityculling: EntityCulling v1.11.3
+		essential: Essential v1.5.1
+		explorerscompass: Explorer's Compass v1.21.1-3.4.0-neoforge
+		explorify: Explorify v1.6.5
+		explosiveenhancement: Explosive Enhancement v2.0.1
+		fabric_api_base: Forgified Fabric API Base v0.4.42+d1308ded19
+		fabric_block_view_api_v2: Forgified Fabric BlockView API (v2) v1.0.10+9afaaf8c19
+		fabric_renderer_api_v1: Forgified Fabric Renderer API (v1) v3.4.1+9125b6dc19
+		fabric_rendering_data_attachment_v1: Forgified Fabric Rendering Data Attachment (v1) v0.3.48+73761d2e19
+		fancymenu: FancyMenu v3.9.14
+		farmersdelight: Farmer's Delight v1.3.4
+		fastbench: Fast Workbench v9.1.3
+		ferritecore: Ferrite Core v7.0.3
+		fields: Fields v1.1.0
+		firstaid: First Aid v1.3.4+neoforge1.21.1
+		firstperson: FirstPerson v2.7.3
+		flashlight: Flashlight v2.1.0-neoforge-1.21.1
+		flywheel: Flywheel v1.0.6
+		ftblibrary: FTB Library v2101.1.38
+		ftbquests: FTB Quests v2101.1.37
+		ftbteams: FTB Teams v2101.1.11
+		fzzy_config: Fzzy Config v0.7.7+fix1+1.21+neoforge
+		geckolib: GeckoLib 4 v4.9.3
+		geophilic: Geophilic v3.7
+		glitchcore: GlitchCore v2.1.0.2
+		guardvillagers: Guard Villagers v2.4.12
+		handcrafted: Handcrafted v4.0.3
+		hordes: The Hordes v1.6.3f
+		immediatelyfast: ImmediatelyFast v1.6.15+1.21.1
+		improvedmobs: Improved Mobs Mod v1.21.1-1.16.0.b-neoforge
+		infnexus: Spore: Infnexus v2.0.4
+		inventoryprofilesnext: Inventory Profiles Next v2.2.5
+		iris: Iris v1.8.14-beta.1+mc1.21.1
+		itemphysiclite: ItemPhysicLite v1.6.13
+		jade: Jade v15.10.5+neoforge
+		jei: Just Enough Items v19.64.0.455
+		jurassicreborn: Jurassic Reborn v1.4.2
+		jurassicrebornnaturalspawningaddon: Jurassic Reborn Natural Spawning Addon v1.1
+		konkrete: Konkrete v1.9.9
+		kotlinforforge: Kotlin For Forge v5.12.0
+		kubejs: KubeJS v2101.7.2-build.377
+		lambdynlights: LambDynamicLights v4.8.11+1.21.1
+		lambdynlights_api: LambDynamicLights (API) v4.8.11+1.21.1
+		lambdynlights_runtime: LambDynamicLights (Runtime) v4.8.11+1.21.1
+		landmines: Landmines v1.0.7
+		libipn: libIPN v6.6.3
+		libraryferret: Library ferret v4.0.0
+		lithium: Lithium v0.15.4+mc1.21.1
+		lithostitched: Lithostitched v1.8.1
+		lootjs: LootJS v1.21.1-3.7.0
+		lootr: Lootr v1.21.1-1.11.38.127
+		lostcities: LostCities v1.21-8.4.6
+		lrtactical: LesRaisins Tactical Equipments v0.4.3
+		mcwdoors: Macaw's Doors v1.1.5
+		mcwfences: Macaw's Fences and Walls v1.2.1
+		mcwfurnitures: Macaw's Furniture v3.4.1
+		mcwlights: Macaw's Lights and Lamps v1.1.5
+		mcwpaths: Macaw's Paths and Pavings v1.1.1
+		mcwroofs: Macaw's Roofs v2.3.2
+		mcwwindows: Macaw's Windows v2.4.2
+		melody: Melody v1.0.10
+		mezz_config: MezzConfig v0.6.9
+		militaristic_armor: Militaristic Armor v1.0.0
+		minecraft: Minecraft v1.21.1
+		modernfix: ModernFix v5.27.27+mc1.21.1
+		moderntrainparts: Modern Train Parts v0.2.5
+		moonlight: Moonlight Lib v1.21.1-3.7.2
+		moreculling: More Culling v1.0.10
+		mousetweaks: Mouse Tweaks v2.26.1
+		mr_subsurface: Subsurface v1.0.4
+		mru: M.R.U v1.0.19+LTS+1.21.1+neoforge
+		mts: Immersive Vehicles (formerly MTS) v24.0.0
+		mtsofficialpack: Immersive Vehicles (MTS/IV) - Official Content Pack v29
+		naturalist: Naturalist v2.0.7
+		naturescompass: Nature's Compass v1.21.1-3.4.0-neoforge
+		neoforge: NeoForge v21.1.265
+		notenoughanimations: NotEnoughAnimations v1.12.6
+		nyfsspiders: Nyf's Spiders v3.0.2
+		oamp: Immersive Vehicles (MTS/IV) - Official Automobile Pack v3
+		openpartiesandclaims: Open Parties and Claims v0.33.0
+		packetfixer: PacketFixer v3.3.1
+		panzerkrieg: SVMP - Panzerkrieg v3
+		parcool: ParCool! v4.0.1.6
+		particlerain: Particle Rain v4.0.2
+		pickupnotifier: Pick Up Notifier v21.1.1
+		pingwheel: Ping Wheel v1.12.2
+		placebo: Placebo v9.9.4
+		player_animation_library: Player Animation Library v1.1.6+mc.1.21.1
+		playeranimator: Player Animator v2.0.4+1.21.1
+		polymorph: Polymorph v1.1.0+1.21.1
+		ponder: Ponder v1.0.82+mc1.21.1
+		presencefootsteps: Presence Footsteps (NeoForge) v1.21.1-1.12.0-beta.1
+		pride: Pride Lib v1.2.4+1.21.1
+		puffish_skills: Pufferfish's Skills v0.19.2
+		puzzleslib: Puzzles Lib v21.1.66
+		pv_caves_structures: Simple Structures Caves 1.21.1 v1.3
+		railways: Create: Steam 'n' Rails 1.21.1 v0.3.0-beta.2+neoforge-mc1.21.1
+		repurposed_structures: Repurposed Structures v7.5.22+1.21.1-neoforge
+		resourcefullib: Resourceful Lib v3.0.12
+		resourcify: Resourcify v1.8.7
+		rhino: Rhino v2101.2.7-build.85
+		sablecompanion: Sable Companion v1.6.0
+		searchables: Searchables v1.0.2
+		sereneseasons: Serene Seasons v10.1.0.9
+		shouldersurfing: Shoulder Surfing Reloaded v1.21.1-5.2.0
+		simple_burnout_torch: Simple Burnout Torch v1.0.8
+		simplebedrockmodel: SimpleBedrockModel v2.2.1-neoforge+mc1.21.1
+		simpleblood: Simple Blood v1.2.1+1.21.1
+		simply_traps: Simply Traps v1.7
+		skinlayers3d: 3d-Skin-Layers v1.11.4
+		sodium: Sodium v0.8.13+mc1.21.1
+		sodium_extra: Sodium Extra v0.9.5+mc1.21.1
+		sophisticatedbackpacks: Sophisticated Backpacks v3.26.17
+		sophisticatedcore: Sophisticated Core v1.5.19
+		sophisticatedstorage: Sophisticated Storage v1.6.10
+		sound_physics_remastered: Sound Physics Remastered v1.21.1-1.5.2
+		sounds: Sounds v2.4.22+lts
+		sparsestructures: SparseStructures v3.0
+		spectrelib: SpectreLib v0.17.2+1.21
+		spoiled: Spoiled v6.2.3
+		spore: Spore v2.2.0j
+		spruceui: SpruceUI v6.2.5+1.21.1
+		structory: Structory v1.3.17
+		structory_towers: Structory: Towers v1.0.15
+		studiouskeybinds: Studious Keybinds v1.0.8-beta.1
+		subtle_effects: Subtle Effects v1.15.3
+		supermartijn642configlib: SuperMartijn642's Config Library v1.1.8
+		supermartijn642corelib: SuperMartijn642's Core Lib v1.1.26
+		supplementaries: Supplementaries v1.21.1-4.0.2
+		svmp: Sphase Vehicle Mashup Pack v3
+		t_and_t: Towns and Towers v1.13.11
+		tacz: Timeless & Classics Guns: Zero v1.1.8-hotfix-r7
+		tacz_tactical_breaching: TaCZ Tactical Breaching v1.0.5
+		takeaseat: Take a Seat v1.0.4
+		tectonic: Tectonic v3.0.28
+		tenshilib: TenshiLib v1.21.1-2.3.1-neoforge
+		terrablender: TerraBlender v4.1.0.8
+		terralith: Terralith v2.6.2
+		thirst: Thirst Was Taken v1.21.1-2.1.5
+		thirstcanteen: Thirst Canteen v1.21.1-3.7
+		tiny_config: Tiny Config v3.1.0
+		transition: TRansition v1.0.27
+		trapperpelts: Trapper Pelts v2.0.2
+		trender: TRender v1.0.17
+		truckpack: Immersive Vehicles (MTS/IV) - Truck Pack v1
+		trydeas_meleez: Trydeas: Meleez! v1.5.0
+		underground_bunkers: Underground Bunkers v1.0.4
+		vehiclesofsurvival: SVMP - Vehicles of Survival v3
+		voicechat: Simple Voice Chat v1.21.1-2.6.22
+		voicechat_api: Simple Voice Chat API v2.6.20
+		walkietalkie: Walkie-talkie v1.4.0
+		watchtower_building: Abandoned Watchtowers v7.0
+		watermedia: WaterMedia v3.0.3
+		watermedia_binaries: WaterMedia: Binaries v3.0.3
+		watut: What Are They Up To v1.21.0-1.2.7
+		windy: Windy v1.1.1+1.21-neoforge
+		xaerolib: XaeroLib v1.7.3
+		xaerominimap: Xaero's Minimap v26.6.0
+		xaeroworldmap: Xaero's World Map v1.47.0
+		yet_another_config_lib_v3: YetAnotherConfigLib v3.8.2+1.21.1-neoforge
+		yumi_mc_core: Yumi Minecraft Libraries: Foundation v1.0.0-beta.1+1.21.1
+		yungsapi: YUNG's API v1.21.1-NeoForge-5.1.9
+		yungsbridges: YUNG's Bridges v1.21.1-NeoForge-5.1.1
+		yungscavebiomes: YUNG's Cave Biomes v1.21.1-NeoForge-3.1.1
+	Launched Version: 1.21.1
+	Launcher name: PrismLauncher
+	Backend library: LWJGL version 3.3.3+5
+	Backend API: NVIDIA GeForce RTX 3060 Laptop GPU/PCIe/SSE2 GL version 4.6.0 NVIDIA 621.47, NVIDIA Corporation
+	Window size: 1920x1080
+	GFLW Platform: win32
+	GL Caps: Using framebuffer using OpenGL 3.2
+	GL debug messages: id=1281, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_VALUE error generated. Invalid texture format.' x 26
+	Is Modded: Definitely; Client brand changed to 'neoforge'
+	Universe: 400921fb54442d18
+	Type: Client (map_client.txt)
+	Graphics mode: fast
+	Render Distance: 8/8 chunks
+	Resource Packs: serilum_mod_translations, tacz_resources, vanilla, mod_resources, mod/sodium, mod/supermartijn642configlib, mod/sodium_extra, mod/openpartiesandclaims, mod/createdeco (incompatible), mod/playeranimator, mod/subtle_effects, mod/apollib, mod/mcwwindows, mod/underground_bunkers (incompatible), mod/simpleblood, mod/neoforge, mod/modernfix (incompatible), mod/bunkers, mod/fabric_block_view_api_v2, mod/yungsapi, mod/iris, mod/tiny_config, mod/guardvillagers (incompatible), mod/pickupnotifier, mod/hordes, mod/atheria_accueil, mod/chat_heads (incompatible), mod/cloth_config (incompatible), mod/supplementaries, mod/abandoned_city_buildings, mod/geophilic, mod/athena, mod/corpse, mod/tenshilib (incompatible), mod/handcrafted, mod/repurposed_structures, mod/explorify, mod/awcapi (incompatible), mod/supermartijn642corelib, mod/yungsbridges, mod/bendylib, mod/curios (incompatible), mod/flashlight, mod/cinchsabandonedhouses, mod/searchables (incompatible), mod/bettervillage (incompatible), mod/thirst (incompatible), mod/atlaslib (incompatible), mod/atheria_emf_fix, mod/mcwroofs, mod/mcwfurnitures, mod/conditional_mixin (incompatible), mod/transition, mod/dynamic_fps (incompatible), mod/fabric_rendering_data_attachment_v1, mod/sparsestructures (incompatible), mod/bettermineshafts, mod/atheria_garde, mod/atheria_recit, mod/mezz_config, mod/mcwlights (incompatible), mod/essential (incompatible), mod/mr_subsurface (incompatible), mod/puffish_skills (incompatible), mod/doubledoors (incompatible), mod/atheriavh, mod/thirstcanteen (incompatible), mod/watermedia (incompatible), mod/autoreconnectrf, mod/jei, mod/lithostitched (incompatible), mod/lithium, mod/libraryferret (incompatible), mod/naturescompass, mod/glitchcore (incompatible), mod/sereneseasons (incompatible), mod/moreculling, mod/atheria_ile, mod/mcwpaths, mod/fields (incompatible), mod/emotecraft, mod/drippyloadingscreen (incompatible), mod/tectonic, mod/militaristic_armor (incompatible), mod/create_fallout (incompatible), mod/voicechat,voicechat_api, mod/sound_physics_remastered, mod/terrablender (incompatible), mod/biomesoplenty, mod/itemphysiclite, mod/fabric_api_base, mod/mousetweaks (incompatible), mod/bettercombat, mod/oamp (incompatible), mod/simple_burnout_torch, mod/takeaseat, mod/shouldersurfing, mod/alltheleaks, mod/spectrelib (incompatible), mod/corgilib, mod/walkietalkie, mod/kotlinforforge (incompatible), mod/combat_roll, mod/notenoughanimations, mod/sablecompanion, mod/flywheel, mod/ponder (incompatible), mod/ecologics (incompatible), mod/xaerominimap (incompatible), mod/polymorph (incompatible), mod/entityculling, mod/yumi_mc_core, mod/immediatelyfast (incompatible), mod/lambdynlights_api, mod/structory_towers (incompatible), mod/appleskin (incompatible), mod/lootr, mod/atheria_bestiaire, mod/puzzleslib, mod/explosiveenhancement, mod/cristellib, mod/easy_npc (incompatible), mod/fabric_renderer_api_v1, mod/codecui, mod/firstperson, mod/naturalist (incompatible), mod/watermedia_binaries (incompatible), mod/sophisticatedcore (incompatible), mod/atheria_hud, mod/studiouskeybinds, mod/darkness, mod/xaeroworldmap (incompatible), mod/controlling (incompatible), mod/placebo, mod/citadel (incompatible), mod/lambdynlights, mod/sophisticatedbackpacks (incompatible), mod/mcwdoors, mod/pv_caves_structures (incompatible), mod/atheria_rendu, mod/railways (incompatible), mod/carryon (incompatible), mod/melody (incompatible), mod/cameraoverhaul (incompatible), mod/fzzy_config, mod/cinematiczoom, mod/pride, mod/konkrete (incompatible), mod/chipped, mod/farmersdelight, mod/entity_model_features (incompatible), mod/emf_compat_core, mod/emf_compat_takeaseat, mod/mtsofficialpack (incompatible), mod/entity_texture_features (incompatible), mod/ambientsounds, mod/mcwfences (incompatible), mod/trapperpelts (incompatible), mod/trydeas_meleez, mod/geckolib, mod/watchtower_building (incompatible), mod/simplebedrockmodel, mod/collective (incompatible), mod/lostcities, mod/resourcefullib, mod/enhancedcelestials2core, mod/enhancedcelestials2defaultlunarevents, mod/enhancedcelestials2shaders, mod/lootjs, mod/inventoryprofilesnext (incompatible), mod/architectury (incompatible), mod/distantthunders, mod/ftblibrary (incompatible), mod/crittersandcompanions, mod/ftbteams (incompatible), mod/ftbquests (incompatible), mod/spoiled, mod/lambdynlights_runtime, mod/easy_npc_config_ui (incompatible), mod/svmp,vehiclesofsurvival,ccynho,panzerkrieg (incompatible), mod/truckpack (incompatible), mod/mru, mod/t_and_t, mod/simply_traps (incompatible), mod/dataanchor, mod/landmines, mod/rhino, mod/kubejs, mod/sophisticatedstorage (incompatible), mod/particlerain (incompatible), mod/xaerolib (incompatible), mod/tacz (incompatible), mod/tacz_tactical_breaching (incompatible), mod/lrtactical (incompatible), mod/pingwheel (incompatible), mod/trender, mod/create (incompatible), mod/structory (incompatible), mod/yungscavebiomes, mod/comforts (incompatible), mod/explorerscompass, mod/mts, mod/resourcify (incompatible), mod/distanthorizons (incompatible), mod/atheria_reglages, mod/terralith (incompatible), mod/player_animation_library, mod/skinlayers3d, mod/firstaid, mod/moderntrainparts, mod/conditionalvideos, mod/nyfsspiders (incompatible), mod/atheria_monde, mod/libipn (incompatible), mod/moonlight, mod/jade (incompatible), mod/createfood, mod/creativecore, mod/windy, mod/jurassicreborn, mod/atheria_zamani, mod/jurassicrebornnaturalspawningaddon (incompatible), mod/easy_npc_bundle (incompatible), mod/sounds, mod/fastbench, mod/spruceui, mod/parcool (incompatible), mod/fancymenu (incompatible), mod/coroutil (incompatible), mod/watut (incompatible), mod/betteradvancedtooltips, mod/spore, mod/infnexus (incompatible), mod/ferritecore (incompatible), mod/yet_another_config_lib_v3 (incompatible), mod/collapsingcaves, mod/betterf3 (incompatible), mod/packetfixer (incompatible), mod/badoptimizations (incompatible), mod/improvedmobs (incompatible), mod/create_train_parts (incompatible), mod/createaddition (incompatible), mod/presencefootsteps (incompatible), file/FreshAnimations_v1.11.1_1.20+.zip, file/FA+Player-v1.1.zip, file/Atheria-Infectes-variantes.zip, moonlight:merged_pack, C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\instances\Atheria-test-accueil\minecraft\config\hordes (incompatible)
+	Current Language: fr_fr
+	Locale: en_FR
+	System encoding: Cp1252
+	File encoding: UTF-8
+	CPU: 16x AMD Ryzen 7 5800H with Radeon Graphics 
+	ModLauncher: 11.0.5+main.901c6ea8
+	ModLauncher launch target: forgeclient
+	ModLauncher services: 
+		sponge-mixin-0.16.4+mixin.0.8.7.jar mixin PLUGINSERVICE 
+		loader-4.0.45.jar slf4jfixer PLUGINSERVICE 
+		loader-4.0.45.jar runtime_enum_extender PLUGINSERVICE 
+		at-modlauncher-10.0.1.jar accesstransformer PLUGINSERVICE 
+		loader-4.0.45.jar runtimedistcleaner PLUGINSERVICE 
+		modlauncher-11.0.5.jar mixin TRANSFORMATIONSERVICE 
+		modlauncher-11.0.5.jar essential-loader TRANSFORMATIONSERVICE 
+		modlauncher-11.0.5.jar fml TRANSFORMATIONSERVICE 
+		modlauncher-11.0.5.jar atheria_maj TRANSFORMATIONSERVICE 
+	FML Language Providers: 
+		kotlinforforge@5.12.0
+		javafml@4.0
+		lowcodefml@4.0
+		minecraft@4.0
+	Mod List: 
+		skinlayers3d-neoforge-1.11.4-mc1.21.1.jar         |3d-Skin-Layers                |skinlayers3d                  |1.11.4              |Manifest: NOSIGNATURE
+		abandoned_city_buildings-1.0.0-fix-neoforge-1.21.1|Abandoned City Buildings      |abandoned_city_buildings      |1.0.0               |Manifest: NOSIGNATURE
+		Abandoned Watchtowers 7.0.1 NeoForge 1.21.1.jar   |Abandoned Watchtowers         |watchtower_building           |7.0                 |Manifest: NOSIGNATURE
+		awcapi-neoforge-1.21.1-1.0.3.jar                  |Advanced Wall Climber API     |awcapi                        |1.0.3               |Manifest: NOSIGNATURE
+		alltheleaks-1.1.13+1.21.1-neoforge.jar            |All The Leaks                 |alltheleaks                   |1.1.13+1.21.1-neofor|Manifest: NOSIGNATURE
+		AmbientSounds_NEOFORGE_v6.3.11_mc1.21.1.jar       |AmbientSounds                 |ambientsounds                 |6.3.11              |Manifest: NOSIGNATURE
+		apollib-1.2.0-neoforge-21.1.jar                   |Apollib                       |apollib                       |1.2.0               |Manifest: NOSIGNATURE
+		appleskin-neoforge-mc1.21-3.0.9.jar               |AppleSkin                     |appleskin                     |3.0.9+mc1.21        |Manifest: NOSIGNATURE
+		architectury-13.0.12-neoforge.jar                 |Architectury                  |architectury                  |13.0.12             |Manifest: NOSIGNATURE
+		athena-neoforge-1.21.1-4.0.6.jar                  |Athena                        |athena                        |4.0.6               |Manifest: NOSIGNATURE
+		atheria-vehicules-5.jar                           |Atheria - vehicules MTS       |atheriavh                     |2                   |Manifest: NOSIGNATURE
+		atheria_accueil-1.0.0.jar                         |Atheria Accueil               |atheria_accueil               |1.0.0               |Manifest: NOSIGNATURE
+		atheria-bestiaire.jar                             |Atheria Bestiaire             |atheria_bestiaire             |1.1.1               |Manifest: NOSIGNATURE
+		atheria-emf-fix.jar                               |Atheria EMF Fix               |atheria_emf_fix               |1.0.0               |Manifest: NOSIGNATURE
+		atheria_garde-1.0.0.jar                           |Atheria Garde                 |atheria_garde                 |1.0.0               |Manifest: NOSIGNATURE
+		atheria_hud-1.1.1.jar                             |Atheria HUD                   |atheria_hud                   |1.1.1               |Manifest: NOSIGNATURE
+		atheria-ile.jar                                   |Atheria Ile                   |atheria_ile                   |0.7.4               |Manifest: NOSIGNATURE
+		atheria-monde.jar                                 |Atheria Monde                 |atheria_monde                 |1.0.0               |Manifest: NOSIGNATURE
+		atheria_rendu-1.0.0.jar                           |Atheria Rendu                 |atheria_rendu                 |1.0.0               |Manifest: NOSIGNATURE
+		atheria-recit.jar                                 |Atheria Récit                 |atheria_recit                 |1.0.0               |Manifest: NOSIGNATURE
+		atheria_reglages-1.0.15.jar                       |Atheria Réglages auto         |atheria_reglages              |1.0.15              |Manifest: NOSIGNATURE
+		atheria_zamani-1.0.0.jar                          |Atheria Zamani                |atheria_zamani                |1.0.0               |Manifest: NOSIGNATURE
+		Atlas-Lib-1.21.0-1.1.14.jar                       |Atlas Lib                     |atlaslib                      |1.21.0-1.1.14       |Manifest: NOSIGNATURE
+		autoreconnectrf-neoforge-2.0.1+1.21.1.jar         |AutoReconnect                 |autoreconnectrf               |2.0.1+1.21.1        |Manifest: NOSIGNATURE
+		BadOptimizations-2.4.1-1.21.1.jar                 |BadOptimizations              |badoptimizations              |2.4.1               |Manifest: NOSIGNATURE
+		bendy-lib-forge-5.1.jar                           |Bendy lib                     |bendylib                      |5.1                 |Manifest: NOSIGNATURE
+		better-advanced-tooltips-2101.1.0-build.5.jar     |Better Advanced Tooltips      |betteradvancedtooltips        |2101.1.0-build.5    |Manifest: NOSIGNATURE
+		bettercombat-neoforge-2.4.0+1.21.1.jar            |Better Combat                 |bettercombat                  |2.4.0+1.21.1        |Manifest: NOSIGNATURE
+		bettervillage-neoforge-1.21.1-3.3.1.jar           |Better village                |bettervillage                 |3.3.1               |Manifest: NOSIGNATURE
+		BetterF3-11.0.3-NeoForge-1.21.1.jar               |BetterF3                      |betterf3                      |11.0.3              |Manifest: NOSIGNATURE
+		BiomesOPlenty-neoforge-1.21.1-21.1.0.14.jar       |Biomes O' Plenty              |biomesoplenty                 |21.1.0.14           |Manifest: NOSIGNATURE
+		CameraOverhaul-v2.1.2-neoforge+mc[1.21-1.21.1].jar|CameraOverhaul                |cameraoverhaul                |2.1.2-neoforge+mc.1.|Manifest: NOSIGNATURE
+		carryon-neoforge-1.21.1-2.2.6.13.jar              |Carry On                      |carryon                       |2.2.6               |Manifest: NOSIGNATURE
+		chat_heads-0.15.7-neoforge-1.21.jar               |Chat Heads                    |chat_heads                    |0.15.7              |Manifest: NOSIGNATURE
+		chipped-neoforge-1.21.1-4.0.2.jar                 |Chipped                       |chipped                       |4.0.2               |Manifest: NOSIGNATURE
+		cinchsabandonedhouses-[NeoForge-1.21.x-26.2]-2.0.1|Cinch's Abandoned Houses      |cinchsabandonedhouses         |2.0.1               |Manifest: NOSIGNATURE
+		CinematicZoom-NeoForge-1.21.1-1.3.8.jar           |CinematicZoom                 |cinematiczoom                 |1.3.8               |Manifest: NOSIGNATURE
+		citadel-2.7.1-1.21.1.jar                          |Citadel                       |citadel                       |2.7.1               |Manifest: NOSIGNATURE
+		cloth-config-15.0.140-neoforge.jar                |Cloth Config v15 API          |cloth_config                  |15.0.140            |Manifest: NOSIGNATURE
+		codecui-neoforge-1.21.1-1.4.7.jar                 |CodecUI                       |codecui                       |1.21.1-1.4.7        |Manifest: NOSIGNATURE
+		CollapsingCaves-1.21.1-NeoForge-1.7.jar           |CollapsingCaves               |collapsingcaves               |1.7                 |Manifest: NOSIGNATURE
+		collective-1.21.1-8.79.jar                        |Collective                    |collective                    |8.79                |Manifest: NOSIGNATURE
+		combat_roll-neoforge-2.0.6+1.21.1.jar             |Combat Roll                   |combat_roll                   |2.0.6+1.21.1        |Manifest: NOSIGNATURE
+		comforts-neoforge-9.0.5+1.21.1.jar                |Comforts                      |comforts                      |9.0.5+1.21.1        |Manifest: NOSIGNATURE
+		conditional-mixin-neoforge-0.6.3.jar              |conditional mixin             |conditional_mixin             |0.6.3               |Manifest: NOSIGNATURE
+		conditionalvideos-neoforge-1.21.1-1.6.1.jar       |Conditional Videos            |conditionalvideos             |1.6.1               |Manifest: NOSIGNATURE
+		Controlling-neoforge-1.21.1-19.0.5.jar            |Controlling                   |controlling                   |19.0.5              |Manifest: NOSIGNATURE
+		Corgilib-NeoForge-1.21.1-5.0.0.10.jar             |CorgiLib                      |corgilib                      |5.0.0.10            |Manifest: NOSIGNATURE
+		coroutil-neoforge-1.21.0-1.3.8.jar                |CoroUtil                      |coroutil                      |1.21.0-1.3.8        |Manifest: NOSIGNATURE
+		corpse-neoforge-1.21.1-1.1.22.jar                 |Corpse                        |corpse                        |1.21.1-1.1.22       |Manifest: NOSIGNATURE
+		create-1.21.1-6.0.10.jar                          |Create                        |create                        |6.0.10              |Manifest: NOSIGNATURE
+		createaddition-1.7.2.jar                          |Create Crafts & Additions     |createaddition                |1.7.2               |Manifest: NOSIGNATURE
+		createdeco-2.1.3.jar                              |Create Deco                   |createdeco                    |2.1.3               |Manifest: NOSIGNATURE
+		create_train_parts-0.5.2-1.21.1-6.0.10-281.jar    |Create Train Parts            |create_train_parts            |0.5.2               |Manifest: NOSIGNATURE
+		create_fallout-1.1.0.jar                          |Create: Fallout               |create_fallout                |1.1.0               |Manifest: NOSIGNATURE
+		createfood-neoforge-1.21.1-3.0.0.jar              |Create: Food                  |createfood                    |3.0.0               |Manifest: NOSIGNATURE
+		railways-0.3.0-beta.2+neoforge-mc1.21.1.jar       |Create: Steam 'n' Rails 1.21.1|railways                      |0.3.0-beta.2+neoforg|Manifest: NOSIGNATURE
+		CreativeCore_NEOFORGE_v2.13.51_mc1.21.1.jar       |CreativeCore                  |creativecore                  |2.13.51             |Manifest: NOSIGNATURE
+		cristellib-neoforge-1.21.1-3.1.7.jar              |Cristel Lib                   |cristellib                    |3.1.7               |Manifest: NOSIGNATURE
+		crittersandcompanions-neoforge-1.21.1-2.7.0.jar   |Critters and Companions       |crittersandcompanions         |2.7.0               |Manifest: NOSIGNATURE
+		curios-neoforge-9.5.1+1.21.1.jar                  |Curios API                    |curios                        |9.5.1+1.21.1        |Manifest: NOSIGNATURE
+		Data_Anchor-neoforge-1.21.1-2.0.0.17.jar          |Data Anchor                   |dataanchor                    |2.0.0.17            |Manifest: NOSIGNATURE
+		DistantHorizons-3.3.3-1.21.1-fabric-neoforge.jar  |Distant Horizons              |distanthorizons               |3.3.3               |Manifest: NOSIGNATURE
+		distantthunders-mc1.21.1-neoforge-1.1.0.jar       |Distant thunders              |distantthunders               |1.1.0               |Manifest: NOSIGNATURE
+		doubledoors-1.21.1-7.5.jar                        |Double Doors                  |doubledoors                   |7.5                 |Manifest: NOSIGNATURE
+		drippyloadingscreen_neoforge_3.1.5_MC_1.21.1.jar  |Drippy Loading Screen         |drippyloadingscreen           |3.1.5               |Manifest: NOSIGNATURE
+		dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar  |Dynamic FPS                   |dynamic_fps                   |3.11.4              |Manifest: NOSIGNATURE
+		easy_npc-neoforge-1.21.1-7.17.1.jar               |Easy NPC                      |easy_npc                      |7.17.1              |Manifest: NOSIGNATURE
+		easy_npc_bundle-neoforge-1.21.1-7.17.1.jar        |Easy NPC: Bundle              |easy_npc_bundle               |7.17.1              |Manifest: NOSIGNATURE
+		easy_npc_config_ui-neoforge-1.21.1-7.17.1.jar     |Easy NPC: Config UI           |easy_npc_config_ui            |7.17.1              |Manifest: NOSIGNATURE
+		ecologics-1.21.1-2.3.8.jar                        |Ecologics                     |ecologics                     |2.3.8               |Manifest: NOSIGNATURE
+		emf_compat_core_neoforge_1.21.1_2.4.0.jar         |EMF Compat: Core              |emf_compat_core               |2.4.0               |Manifest: NOSIGNATURE
+		emf_compat_takeaseat_neoforge_1.21.1_2.0.1.jar    |EMF Compat: Take a Seat       |emf_compat_takeaseat          |2.0.1               |Manifest: NOSIGNATURE
+		emotecraft-for-MC1.21.1-2.4.12-neoforge.jar       |Emotecraft                    |emotecraft                    |2.4.12              |Manifest: NOSIGNATURE
+		Enhanced-Celestials-2-Core-NeoForge-1.21.1-2.0.3.3|Enhanced Celestials 2: Core   |enhancedcelestials2core       |2.0.3.3             |Manifest: NOSIGNATURE
+		Enhanced-Celestials-2-Default-Lunar-Events-NeoForg|Enhanced Celestials 2: Default|enhancedcelestials2defaultluna|2.0.1.3             |Manifest: NOSIGNATURE
+		Enhanced-Celestials-2-Shaders-NeoForge-1.21.1-2.0.|Enhanced Celestials 2: Shaders|enhancedcelestials2shaders    |2.0.0.3             |Manifest: NOSIGNATURE
+		entity_model_features-3.3.12-1.21-neoforge.jar    |Entity Model Features         |entity_model_features         |3.3.12              |Manifest: NOSIGNATURE
+		entity_texture_features-7.2.6-1.21-neoforge.jar   |Entity Texture Features       |entity_texture_features       |7.2.6               |Manifest: NOSIGNATURE
+		entityculling-neoforge-1.11.3-mc1.21.1.jar        |EntityCulling                 |entityculling                 |1.11.3              |Manifest: NOSIGNATURE
+		Essential (neoforge_1.21.1).jar                   |Essential                     |essential                     |1.5.1               |Manifest: NOSIGNATURE
+		ExplorersCompass-1.21.1-3.4.0-neoforge.jar        |Explorer's Compass            |explorerscompass              |1.21.1-3.4.0-neoforg|Manifest: NOSIGNATURE
+		Explorify v1.6.5.mod.jar                          |Explorify                     |explorify                     |1.6.5               |Manifest: NOSIGNATURE
+		explosiveenhancement-2.0.1.jar                    |Explosive Enhancement         |explosiveenhancement          |2.0.1               |Manifest: NOSIGNATURE
+		fancymenu_neoforge_3.9.14_MC_1.21.1.jar           |FancyMenu                     |fancymenu                     |3.9.14              |Manifest: NOSIGNATURE
+		FarmersDelight-1.21.1-1.3.4.jar                   |Farmer's Delight              |farmersdelight                |1.3.4               |Manifest: NOSIGNATURE
+		FastWorkbench-1.21.1-9.1.3.jar                    |Fast Workbench                |fastbench                     |9.1.3               |Manifest: NOSIGNATURE
+		ferritecore-7.0.3-neoforge.jar                    |Ferrite Core                  |ferritecore                   |7.0.3               |Manifest: 41:ce:50:66:d1:a0:05:ce:a1:0e:02:85:9b:46:64:e0:bf:2e:cf:60:30:9a:fe:0c:27:e0:63:66:9a:84:ce:8a
+		fields-1.21.1-1.1.0.jar                           |Fields                        |fields                        |1.1.0               |Manifest: NOSIGNATURE
+		firstaid-1.3.4+neoforge1.21.1.jar                 |First Aid                     |firstaid                      |1.3.4+neoforge1.21.1|Manifest: NOSIGNATURE
+		firstperson-neoforge-2.7.3-mc1.21.1.jar           |FirstPerson                   |firstperson                   |2.7.3               |Manifest: NOSIGNATURE
+		flashlight-2.1.0-neoforge-1.21.1.jar              |Flashlight                    |flashlight                    |2.1.0-neoforge-1.21.|Manifest: NOSIGNATURE
+		flywheel-neoforge-1.21.1-1.0.6.jar                |Flywheel                      |flywheel                      |1.0.6               |Manifest: NOSIGNATURE
+		fabric-api-base-0.4.42+d1308ded19.jar             |Forgified Fabric API Base     |fabric_api_base               |0.4.42+d1308ded19   |Manifest: NOSIGNATURE
+		fabric-block-view-api-v2-1.0.10+9afaaf8c19.jar    |Forgified Fabric BlockView API|fabric_block_view_api_v2      |1.0.10+9afaaf8c19   |Manifest: NOSIGNATURE
+		fabric-renderer-api-v1-3.4.1+9125b6dc19.jar       |Forgified Fabric Renderer API |fabric_renderer_api_v1        |3.4.1+9125b6dc19    |Manifest: NOSIGNATURE
+		fabric-rendering-data-attachment-v1-0.3.48+73761d2|Forgified Fabric Rendering Dat|fabric_rendering_data_attachme|0.3.48+73761d2e19   |Manifest: NOSIGNATURE
+		ftb-library-neoforge-2101.1.38.jar                |FTB Library                   |ftblibrary                    |2101.1.38           |Manifest: NOSIGNATURE
+		ftb-quests-neoforge-2101.1.37.jar                 |FTB Quests                    |ftbquests                     |2101.1.37           |Manifest: NOSIGNATURE
+		ftb-teams-neoforge-2101.1.11.jar                  |FTB Teams                     |ftbteams                      |2101.1.11           |Manifest: NOSIGNATURE
+		fzzy_config-0.7.7+fix1+1.21+neoforge.jar          |Fzzy Config                   |fzzy_config                   |0.7.7+fix1+1.21+neof|Manifest: NOSIGNATURE
+		geckolib-neoforge-1.21.1-4.9.3.jar                |GeckoLib 4                    |geckolib                      |4.9.3               |Manifest: NOSIGNATURE
+		Geophilic v3.7.mod.jar                            |Geophilic                     |geophilic                     |3.7                 |Manifest: NOSIGNATURE
+		GlitchCore-neoforge-1.21.1-2.1.0.2.jar            |GlitchCore                    |glitchcore                    |2.1.0.2             |Manifest: NOSIGNATURE
+		guardvillagers-2.4.12-1.21.1.jar                  |Guard Villagers               |guardvillagers                |2.4.12              |Manifest: NOSIGNATURE
+		handcrafted-neoforge-1.21.1-4.0.3.jar             |Handcrafted                   |handcrafted                   |4.0.3               |Manifest: NOSIGNATURE
+		ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar        |ImmediatelyFast               |immediatelyfast               |1.6.15+1.21.1       |Manifest: NOSIGNATURE
+		Immersive Vehicles-1.21.1-24.0.0.jar              |Immersive Vehicles (formerly M|mts                           |24.0.0              |Manifest: NOSIGNATURE
+		OAmP-1.21.1-V3.jar                                |Immersive Vehicles (MTS/IV) - |oamp                          |3                   |Manifest: NOSIGNATURE
+		MTS Official Pack-1.21.1-V29.jar                  |Immersive Vehicles (MTS/IV) - |mtsofficialpack               |29                  |Manifest: NOSIGNATURE
+		TruckPack_0.5-1.21.1.jar                          |Immersive Vehicles (MTS/IV) - |truckpack                     |1                   |Manifest: NOSIGNATURE
+		improvedmobs-1.21.1-1.16.0.b-neoforge.jar         |Improved Mobs Mod             |improvedmobs                  |1.21.1-1.16.0.b-neof|Manifest: NOSIGNATURE
+		InventoryProfilesNext-neoforge-1.21.1-2.2.5.jar   |Inventory Profiles Next       |inventoryprofilesnext         |2.2.5               |Manifest: NOSIGNATURE
+		iris-neoforge-1.8.14-beta.1+mc1.21.1.jar          |Iris                          |iris                          |1.8.14-beta.1+mc1.21|Manifest: NOSIGNATURE
+		ItemPhysicLite_NEOFORGE_v1.6.13_mc1.21.1.jar      |ItemPhysicLite                |itemphysiclite                |1.6.13              |Manifest: NOSIGNATURE
+		Jade-1.21.1-NeoForge-15.10.5.jar                  |Jade                          |jade                          |15.10.5+neoforge    |Manifest: NOSIGNATURE
+		jurassicreborn-1.4.2.jar                          |Jurassic Reborn               |jurassicreborn                |1.4.2               |Manifest: NOSIGNATURE
+		jurassicrebornnaturalspawningaddon-1.1 (1).jar    |Jurassic Reborn Natural Spawni|jurassicrebornnaturalspawninga|1.1                 |Manifest: NOSIGNATURE
+		jei-1.21.1-neoforge-19.64.0.455.jar               |Just Enough Items             |jei                           |19.64.0.455         |Manifest: NOSIGNATURE
+		konkrete_neoforge_1.9.9_MC_1.21.jar               |Konkrete                      |konkrete                      |1.9.9               |Manifest: NOSIGNATURE
+		thedarkcolour.kffmod-5.12.0.jar                   |Kotlin For Forge              |kotlinforforge                |5.12.0              |Manifest: NOSIGNATURE
+		kubejs-neoforge-2101.7.2-build.377.jar            |KubeJS                        |kubejs                        |2101.7.2-build.377  |Manifest: NOSIGNATURE
+		lambdynamiclights-4.8.11+1.21.1.jar               |LambDynamicLights             |lambdynlights                 |4.8.11+1.21.1       |Manifest: NOSIGNATURE
+		lambdynamiclights-api-4.8.11+1.21.1-mojmap.jar    |LambDynamicLights (API)       |lambdynlights_api             |4.8.11+1.21.1       |Manifest: NOSIGNATURE
+		lambdynamiclights-4.8.11+1.21.1-neoforge.jar      |LambDynamicLights (Runtime)   |lambdynlights_runtime         |4.8.11+1.21.1       |Manifest: NOSIGNATURE
+		landmines-1.0.7-neoforge-mc1.21.jar               |Landmines                     |landmines                     |1.0.7               |Manifest: NOSIGNATURE
+		LesRaisins-Tactical-Equipements-1.21.1-0.4.3.jar  |LesRaisins Tactical Equipments|lrtactical                    |0.4.3               |Manifest: NOSIGNATURE
+		libIPN-neoforge-1.21.1-6.6.3.jar                  |libIPN                        |libipn                        |6.6.3               |Manifest: NOSIGNATURE
+		libraryferret-neoforge-1.21.1-4.0.0.jar           |Library ferret                |libraryferret                 |4.0.0               |Manifest: NOSIGNATURE
+		lithium-neoforge-0.15.4+mc1.21.1.jar              |Lithium                       |lithium                       |0.15.4+mc1.21.1     |Manifest: NOSIGNATURE
+		lithostitched-1.8.1-neoforge-21.1.jar             |Lithostitched                 |lithostitched                 |1.8.1               |Manifest: NOSIGNATURE
+		lootjs-neoforge-1.21.1-3.7.0.jar                  |LootJS                        |lootjs                        |1.21.1-3.7.0        |Manifest: NOSIGNATURE
+		lootr-neoforge-1.21.1-1.11.38.127.jar             |Lootr                         |lootr                         |1.21.1-1.11.38.127  |Manifest: NOSIGNATURE
+		lostcities-1.21-8.4.6.jar                         |LostCities                    |lostcities                    |1.21-8.4.6          |Manifest: NOSIGNATURE
+		mru-1.0.19+LTS+1.21.1+neoforge.jar                |M.R.U                         |mru                           |1.0.19+LTS+1.21.1+ne|Manifest: NOSIGNATURE
+		mcw-doors-1.1.5-mc1.21.1neoforge.jar              |Macaw's Doors                 |mcwdoors                      |1.1.5               |Manifest: NOSIGNATURE
+		mcw-mcwfences-1.2.1-mc1.21.1neoforge.jar          |Macaw's Fences and Walls      |mcwfences                     |1.2.1               |Manifest: NOSIGNATURE
+		mcw-furniture-3.4.1-mc1.21.1neoforge.jar          |Macaw's Furniture             |mcwfurnitures                 |3.4.1               |Manifest: NOSIGNATURE
+		mcw-lights-1.1.5-mc1.21.1neoforge.jar             |Macaw's Lights and Lamps      |mcwlights                     |1.1.5               |Manifest: NOSIGNATURE
+		mcw-mcwpaths-1.1.1-mc1.21.1neoforge.jar           |Macaw's Paths and Pavings     |mcwpaths                      |1.1.1               |Manifest: NOSIGNATURE
+		mcw-roofs-2.3.2-mc1.21.1neoforge.jar              |Macaw's Roofs                 |mcwroofs                      |2.3.2               |Manifest: NOSIGNATURE
+		mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar         |Macaw's Windows               |mcwwindows                    |2.4.2               |Manifest: NOSIGNATURE
+		melody_neoforge_1.0.10_MC_1.21.jar                |Melody                        |melody                        |1.0.10              |Manifest: NOSIGNATURE
+		mezz_config-1.21.1-neoforge-0.6.9.jar             |MezzConfig                    |mezz_config                   |0.6.9               |Manifest: NOSIGNATURE
+		militaristic_armor-1.0.0-neoforge-1.21.1.jar      |Militaristic Armor            |militaristic_armor            |1.0.0               |Manifest: NOSIGNATURE
+		client-1.21.1-20240808.144430-srg.jar             |Minecraft                     |minecraft                     |1.21.1              |Manifest: a1:d4:5e:04:4f:d3:d6:e0:7b:37:97:cf:77:b0:de:ad:4a:47:ce:8c:96:49:5f:0a:cf:8c:ae:b2:6d:4b:8a:3f
+		moderntrainparts-0.2.5-neoforge-mc1.21.1-cr6.0.10.|Modern Train Parts            |moderntrainparts              |0.2.5               |Manifest: NOSIGNATURE
+		modernfix-neoforge-5.27.27+mc1.21.1.jar           |ModernFix                     |modernfix                     |5.27.27+mc1.21.1    |Manifest: NOSIGNATURE
+		moonlight-1.21.1-3.7.2-neoforge.jar               |Moonlight Lib                 |moonlight                     |1.21.1-3.7.2        |Manifest: NOSIGNATURE
+		moreculling-neoforge-1.21.1-1.0.10.jar            |More Culling                  |moreculling                   |1.0.10              |Manifest: NOSIGNATURE
+		MouseTweaks-neoforge-mc1.21-2.26.1.jar            |Mouse Tweaks                  |mousetweaks                   |2.26.1              |Manifest: NOSIGNATURE
+		naturalist-2.0.7-neoforge-1.21.1.jar              |Naturalist                    |naturalist                    |2.0.7               |Manifest: NOSIGNATURE
+		NaturesCompass-1.21.1-3.4.0-neoforge.jar          |Nature's Compass              |naturescompass                |1.21.1-3.4.0-neoforg|Manifest: NOSIGNATURE
+		neoforge-21.1.265-universal.jar                   |NeoForge                      |neoforge                      |21.1.265            |Manifest: NOSIGNATURE
+		notenoughanimations-neoforge-1.12.6-mc1.21.1.jar  |NotEnoughAnimations           |notenoughanimations           |1.12.6              |Manifest: NOSIGNATURE
+		nyfsspiders-neoforge-1.21.1-3.0.2.jar             |Nyf's Spiders                 |nyfsspiders                   |3.0.2               |Manifest: NOSIGNATURE
+		open-parties-and-claims-neoforge-1.21.1-0.33.0.jar|Open Parties and Claims       |openpartiesandclaims          |0.33.0              |Manifest: NOSIGNATURE
+		packetfixer-3.3.1-1.20.5-1.21.X-merged.jar        |PacketFixer                   |packetfixer                   |3.3.1               |Manifest: NOSIGNATURE
+		ParCool-1.21.1-4.0.1.6.jar                        |ParCool!                      |parcool                       |4.0.1.6             |Manifest: NOSIGNATURE
+		particlerain-4.0.2+1.21.1-neoforge.jar            |Particle Rain                 |particlerain                  |4.0.2               |Manifest: NOSIGNATURE
+		PickUpNotifier-v21.1.1-1.21.1-NeoForge.jar        |Pick Up Notifier              |pickupnotifier                |21.1.1              |Manifest: NOSIGNATURE
+		Ping-Wheel-1.12.2-neoforge-1.21.1.jar             |Ping Wheel                    |pingwheel                     |1.12.2              |Manifest: NOSIGNATURE
+		Placebo-1.21.1-9.9.4.jar                          |Placebo                       |placebo                       |9.9.4               |Manifest: NOSIGNATURE
+		PlayerAnimationLibNeoforge-1.1.6+mc.1.21.1.jar    |Player Animation Library      |player_animation_library      |1.1.6+mc.1.21.1     |Manifest: NOSIGNATURE
+		player-animation-lib-forge-2.0.4+1.21.1.jar       |Player Animator               |playeranimator                |2.0.4+1.21.1        |Manifest: NOSIGNATURE
+		polymorph-neoforge-1.1.0+1.21.1.jar               |Polymorph                     |polymorph                     |1.1.0+1.21.1        |Manifest: NOSIGNATURE
+		ponder-neoforge-1.0.82+mc1.21.1.jar               |Ponder                        |ponder                        |1.0.82+mc1.21.1     |Manifest: NOSIGNATURE
+		PresenceFootsteps-1.21.1-1.12.0-beta.1-1.21NeoForg|Presence Footsteps (NeoForge) |presencefootsteps             |1.21.1-1.12.0-beta.1|Manifest: NOSIGNATURE
+		pridelib-1.2.4+1.21.1-mojmap.jar                  |Pride Lib                     |pride                         |1.2.4+1.21.1        |Manifest: NOSIGNATURE
+		puffish_skills-0.19.2-1.21-neoforge.jar           |Pufferfish's Skills           |puffish_skills                |0.19.2              |Manifest: NOSIGNATURE
+		puzzleslib-v21.1.66-mc1.21.1+neoforge.jar         |Puzzles Lib                   |puzzleslib                    |21.1.66             |Manifest: NOSIGNATURE
+		repurposed_structures-7.5.22+1.21.1-neoforge.jar  |Repurposed Structures         |repurposed_structures         |7.5.22+1.21.1-neofor|Manifest: NOSIGNATURE
+		resourcefullib-neoforge-1.21-3.0.12.jar           |Resourceful Lib               |resourcefullib                |3.0.12              |Manifest: NOSIGNATURE
+		Resourcify (1.21.1-neoforge)-1.8.7.jar            |Resourcify                    |resourcify                    |1.8.7               |Manifest: NOSIGNATURE
+		rhino-2101.2.7-build.85.jar                       |Rhino                         |rhino                         |2101.2.7-build.85   |Manifest: NOSIGNATURE
+		sable-companion-common-1.21.1-1.6.0.jar           |Sable Companion               |sablecompanion                |1.6.0               |Manifest: NOSIGNATURE
+		Searchables-neoforge-1.21.1-1.0.2.jar             |Searchables                   |searchables                   |1.0.2               |Manifest: NOSIGNATURE
+		SereneSeasons-neoforge-1.21.1-10.1.0.9.jar        |Serene Seasons                |sereneseasons                 |10.1.0.9            |Manifest: NOSIGNATURE
+		ShoulderSurfing-NeoForge-1.21.1-5.2.0.jar         |Shoulder Surfing Reloaded     |shouldersurfing               |1.21.1-5.2.0        |Manifest: NOSIGNATURE
+		simpleblood-neoforge-1.2.1+1.21.1.jar             |Simple Blood                  |simpleblood                   |1.2.1+1.21.1        |Manifest: NOSIGNATURE
+		simple_burnout_torch-neoforge-1.21.1-1.0.8.jar    |Simple Burnout Torch          |simple_burnout_torch          |1.0.8               |Manifest: NOSIGNATURE
+		Simple Structures Caves 1.21.1.jar                |Simple Structures Caves 1.21.1|pv_caves_structures           |1.3                 |Manifest: NOSIGNATURE
+		voicechat-neoforge-1.21.1-2.6.22.jar              |Simple Voice Chat             |voicechat                     |1.21.1-2.6.22       |Manifest: NOSIGNATURE
+		simplebedrockmodel-2.2.1-neoforge+mc1.21.1.jar    |SimpleBedrockModel            |simplebedrockmodel            |2.2.1-neoforge+mc1.2|Manifest: NOSIGNATURE
+		simply_traps-1.7-neoforge-1.21.1.jar              |Simply Traps                  |simply_traps                  |1.7                 |Manifest: NOSIGNATURE
+		net.caffeinemc.sodium-neoforge-0.8.13+mc1.21.1-mod|Sodium                        |sodium                        |0.8.13+mc1.21.1     |Manifest: NOSIGNATURE
+		sodium-extra-neoforge-0.9.5+mc1.21.1.jar          |Sodium Extra                  |sodium_extra                  |0.9.5+mc1.21.1      |Manifest: NOSIGNATURE
+		sophisticatedbackpacks-1.21.1-3.26.17.2232.jar    |Sophisticated Backpacks       |sophisticatedbackpacks        |3.26.17             |Manifest: NOSIGNATURE
+		sophisticatedcore-1.21.1-1.5.19.2434.jar          |Sophisticated Core            |sophisticatedcore             |1.5.19              |Manifest: NOSIGNATURE
+		sophisticatedstorage-1.21.1-1.6.10.2206.jar       |Sophisticated Storage         |sophisticatedstorage          |1.6.10              |Manifest: NOSIGNATURE
+		sound-physics-remastered-neoforge-1.21.1-1.5.2.jar|Sound Physics Remastered      |sound_physics_remastered      |1.21.1-1.5.2        |Manifest: NOSIGNATURE
+		sounds-2.4.22+lts+1.21.1-neoforge.jar             |Sounds                        |sounds                        |2.4.22+lts          |Manifest: NOSIGNATURE
+		sparsestructures-neoforge-1.21.1-3.0.jar          |SparseStructures              |sparsestructures              |3.0                 |Manifest: NOSIGNATURE
+		spectrelib-neoforge-0.17.2+1.21.jar               |SpectreLib                    |spectrelib                    |0.17.2+1.21         |Manifest: NOSIGNATURE
+		SVMP3.7.3 1.16+.jar                               |Sphase Vehicle Mashup Pack    |svmp                          |3                   |Manifest: NOSIGNATURE
+		Spoiled-neoforge-1.21.1-6.2.3.jar                 |Spoiled                       |spoiled                       |6.2.3               |Manifest: NOSIGNATURE
+		spore_1.21.1_2.2.0j_neo.jar                       |Spore                         |spore                         |2.2.0j              |Manifest: NOSIGNATURE
+		Infnexus-2.0.4-1.21.1.jar                         |Spore: Infnexus               |infnexus                      |2.0.4               |Manifest: NOSIGNATURE
+		spruceui-6.2.5+1.21.1-mojmap.jar                  |SpruceUI                      |spruceui                      |6.2.5+1.21.1        |Manifest: NOSIGNATURE
+		Structory_26.2_v1.3.7.jar                         |Structory                     |structory                     |1.3.17              |Manifest: NOSIGNATURE
+		Structory_Towers_1.21.x_v1.0.15.jar               |Structory: Towers             |structory_towers              |1.0.15              |Manifest: NOSIGNATURE
+		studious-keybinds-neoforge-1.21.1-1.0.8-beta.1.jar|Studious Keybinds             |studiouskeybinds              |1.0.8-beta.1        |Manifest: NOSIGNATURE
+		subsurface-1.0.4.jar                              |Subsurface                    |mr_subsurface                 |1.0.4               |Manifest: NOSIGNATURE
+		SubtleEffects-neoforge-1.21.1-1.15.3.jar          |Subtle Effects                |subtle_effects                |1.15.3              |Manifest: NOSIGNATURE
+		supermartijn642configlib-1.1.8-neoforge-mc1.21.jar|SuperMartijn642's Config Libra|supermartijn642configlib      |1.1.8               |Manifest: NOSIGNATURE
+		supermartijn642corelib-1.1.26-neoforge-mc1.21.jar |SuperMartijn642's Core Lib    |supermartijn642corelib        |1.1.26              |Manifest: NOSIGNATURE
+		supplementaries-1.21.1-4.0.2-neoforge.jar         |Supplementaries               |supplementaries               |1.21.1-4.0.2        |Manifest: NOSIGNATURE
+		tacz_tactical_breaching-neoforge-1.21.1-1.0.5.jar |TaCZ Tactical Breaching       |tacz_tactical_breaching       |1.0.5               |Manifest: NOSIGNATURE
+		takeaseat-1.0.4-1.21.1-neoforge.jar               |Take a Seat                   |takeaseat                     |1.0.4               |Manifest: NOSIGNATURE
+		tectonic-3.0.28-neoforge-21.1.jar                 |Tectonic                      |tectonic                      |3.0.28              |Manifest: NOSIGNATURE
+		tenshilib-1.21.1-2.3.1-neoforge.jar               |TenshiLib                     |tenshilib                     |1.21.1-2.3.1-neoforg|Manifest: NOSIGNATURE
+		TerraBlender-neoforge-1.21.1-4.1.0.8.jar          |TerraBlender                  |terrablender                  |4.1.0.8             |Manifest: NOSIGNATURE
+		Terralith_1.21.1_v2.6.2_Neoforge.jar              |Terralith                     |terralith                     |2.6.2               |Manifest: NOSIGNATURE
+		The-Hordes-1.21.1-1.6.3f.jar                      |The Hordes                    |hordes                        |1.6.3f              |Manifest: NOSIGNATURE
+		ThirstCanteen-1.21.1-3.7.jar                      |Thirst Canteen                |thirstcanteen                 |1.21.1-3.7          |Manifest: NOSIGNATURE
+		ThirstWasTaken-1.21.1-2.1.5.jar                   |Thirst Was Taken              |thirst                        |1.21.1-2.1.5        |Manifest: NOSIGNATURE
+		tacz-neoforge-1.21.1-1.1.8-hotfix-r7.jar          |Timeless & Classics Guns: Zero|tacz                          |1.1.8-hotfix-r7     |Manifest: NOSIGNATURE
+		tiny-config-3.1.0-neoforge.jar                    |Tiny Config                   |tiny_config                   |3.1.0               |Manifest: NOSIGNATURE
+		t_and_t-fabric-neoforge-1.13.11.jar               |Towns and Towers              |t_and_t                       |1.13.11             |Manifest: NOSIGNATURE
+		TRansition-1.0.27-1.21.1-neoforge-SNAPSHOT.jar    |TRansition                    |transition                    |1.0.27              |Manifest: NOSIGNATURE
+		trapperpelts-neoforge-1.21.1-2.0.2.jar            |Trapper Pelts                 |trapperpelts                  |2.0.2               |Manifest: NOSIGNATURE
+		TRender-1.0.17-1.21.1-neoforge-SNAPSHOT.jar       |TRender                       |trender                       |1.0.17              |Manifest: NOSIGNATURE
+		darkness-1.2.1.jar                                |True Darkness                 |darkness                      |1.2.1               |Manifest: NOSIGNATURE
+		trydeas_meleez-1.5.0-neoforge-1.21.1.jar          |Trydeas: Meleez!              |trydeas_meleez                |1.5.0               |Manifest: NOSIGNATURE
+		UndergroundBunkers-1.0.4-1.21.x-neoforge.jar      |Underground Bunkers           |underground_bunkers           |1.0.4               |Manifest: NOSIGNATURE
+		bunkers-1.0.0.jar                                 |Underground Bunkers & Nuclear |bunkers                       |1.0.0               |Manifest: NOSIGNATURE
+		walkietalkie-1.4.0.jar                            |Walkie-talkie                 |walkietalkie                  |1.4.0               |Manifest: NOSIGNATURE
+		watermedia-3.0.3.jar                              |WaterMedia                    |watermedia                    |3.0.3               |Manifest: NOSIGNATURE
+		watermedia_binaries-3.0.3.jar                     |WaterMedia: Binaries          |watermedia_binaries           |3.0.3               |Manifest: NOSIGNATURE
+		watut-neoforge-1.21.0-1.2.7.jar                   |What Are They Up To           |watut                         |1.21.0-1.2.7        |Manifest: NOSIGNATURE
+		windy-1.1.1+1.21-neoforge.jar                     |Windy                         |windy                         |1.1.1+1.21-neoforge |Manifest: NOSIGNATURE
+		xaerominimap-neoforge-1.21.1-26.6.0.jar           |Xaero's Minimap               |xaerominimap                  |26.6.0              |Manifest: NOSIGNATURE
+		xaeroworldmap-neoforge-1.21.1-1.47.0.jar          |Xaero's World Map             |xaeroworldmap                 |1.47.0              |Manifest: NOSIGNATURE
+		xaerolib-neoforge-1.21.1-1.7.3.jar                |XaeroLib                      |xaerolib                      |1.7.3               |Manifest: NOSIGNATURE
+		yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.ja|YetAnotherConfigLib           |yet_another_config_lib_v3     |3.8.2+1.21.1-neoforg|Manifest: NOSIGNATURE
+		yumi-mc-foundation-1.0.0-beta.1+1.21.1-mojmap.jar |Yumi Minecraft Libraries: Foun|yumi_mc_core                  |1.0.0-beta.1+1.21.1 |Manifest: NOSIGNATURE
+		YungsApi-1.21.1-NeoForge-5.1.9.jar                |YUNG's API                    |yungsapi                      |1.21.1-NeoForge-5.1.|Manifest: NOSIGNATURE
+		YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar   |YUNG's Better Mineshafts      |bettermineshafts              |1.21.1-NeoForge-5.1.|Manifest: NOSIGNATURE
+		YungsBridges-1.21.1-NeoForge-5.1.1.jar            |YUNG's Bridges                |yungsbridges                  |1.21.1-NeoForge-5.1.|Manifest: NOSIGNATURE
+		YungsCaveBiomes-1.21.1-NeoForge-3.1.1.jar         |YUNG's Cave Biomes            |yungscavebiomes               |1.21.1-NeoForge-3.1.|Manifest: NOSIGNATURE
+	Crash Report UUID: 864ecc09-93f0-4405-be06-f66e5d250d30
+	FML: 4.0.45
+	NeoForge: 21.1.265
+	Flywheel Backend: flywheel:off
+	AllTheLeaks: 
+		Events:
+		  World join: 1
+		    Singleplayer: 1
+		    Multiplayer: 0
+		  Client Level Updates: 4
+		  Client Player Logout: 3
+		  Server Player Logout: 1
+		  Server Stopped: 1
+		Explicit GC Last Run: 57ms ago
+		Leaking objects:
+		  Player:
+		    LocalPlayer: 1
+		    ServerPlayer: 1
+		  Level:
+		    ServerLevel: 4
+		    ClientLevel: 1
+		  MinecraftServer:
+		    IntegratedServer: 1
+		  ChunkAccess:
+		    LevelChunk: 30

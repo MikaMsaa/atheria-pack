@@ -1,0 +1,73 @@
+{
+ "pnj": {
+  "nom": "Kamel"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "q_ch2_morsure": {
+   "lignes": [
+    {
+     "texte": "Fais pas cette tête négro. Écoute-moi. L'antifongique, ça me sauvera pas. Prends le taxi. Va à Coconi. Dis à Zaida que je lui dois toujours sa bouteille. Et garde la cassette."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Rester un peu avec lui",
+     "actions": [
+      {
+       "commande": "tag {joueur} add q_ch2_morsure"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      }
+     ],
+     "fin": true
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_nausee 100"
+    }
+   ]
+  },
+  "q_ch2_morsure_fait": {
+   "texte": "T'as ce qu'il te faut. Bouge.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+    }
+   ]
+  },
+  "repos": {
+   "texte": "…",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} blesse 200"
+    }
+   ]
+  },
+  "debut": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "q_ch2_morsure"
+      ]
+     },
+     "aller": "q_ch2_morsure_fait"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_ch2_feu"
+      ]
+     },
+     "aller": "q_ch2_morsure"
+    },
+    {
+     "aller": "repos"
+    }
+   ]
+  }
+ }
+}

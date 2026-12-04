@@ -1,0 +1,23 @@
+{
+    "nom":  "beta-seg3-pnj",
+    "fil":  "test-beta",
+    "type":  "script",
+    "script":  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+    "arguments":  [
+                      "-Mode",
+                      "partie",
+                      "-MaxMin",
+                      "55",
+                      "-Instance",
+                      "Atheria",
+                      "-Phases",
+                      "pnj,annexes"
+                  ],
+    "verrou":  "file",
+    "client":  true,
+    "priorite":  5,
+    "ram_mo":  5500,
+    "duree_max_min":  62,
+    "attente_max_min":  720,
+    "note":  "Test beta, instance principale : 33 PNJ de quete et quetes annexes"
+}

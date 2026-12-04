@@ -1,0 +1,86 @@
+﻿13:11:51 pose : scripts et donnees serveur de main (139 scripts), robot, phases longoni
+13:11:52 lancement partie sur Atheria (Prism PID 20284), RAM libre 7541 Mo
+13:12:02 jeu PID 19300 a 10 s
+13:12:09 FENETRE installateur « Atheria · mise à jour » a 17 s
+13:12:15 jeu PID 6340 a 23 s
+13:12:18 jeu PID 19300 a 27 s
+13:13:25 T+93s ecran ouvre net.minecraft.client.gui.screens.GenericMessageScreen (?)
+13:13:59 JALON moteur son (menu) a 127 s
+13:14:13 T+142s ecran ouvre net.minecraft.client.gui.screens.GenericMessageScreen (?)
+13:14:13 T+142s ecran ferme net.minecraft.client.gui.screens.GenericMessageScreen apres 1796375653.7 s
+13:14:13 T+142s ecran ouvre net.minecraft.client.gui.screens.GenericMessageScreen (?)
+13:14:13 T+142s ecran ferme net.minecraft.client.gui.screens.GenericMessageScreen apres 1796375653.8 s
+13:14:13 T+142s ecran ouvre net.minecraft.client.gui.screens.GenericMessageScreen (?)
+13:14:14 T+142s ecran ferme net.minecraft.client.gui.screens.GenericMessageScreen apres 1796375653.9 s
+13:14:34 T+163s ecran ouvre net.minecraft.client.gui.screens.ProgressScreen (?)
+13:14:34 T+163s ecran ferme net.minecraft.client.gui.screens.GenericMessageScreen apres 1796375674.3 s
+13:14:36 T+164s ecran ouvre net.minecraft.client.gui.screens.LevelLoadingScreen (?)
+13:14:36 T+164s ecran ferme net.minecraft.client.gui.screens.ProgressScreen apres 1796375675.8 s
+13:14:36 JALON chargement du monde a 165 s
+13:14:42 T+171s ecran ouvre net.minecraft.client.gui.screens.ReceivingLevelScreen (?)
+13:14:42 T+171s ecran ferme net.minecraft.client.gui.screens.LevelLoadingScreen apres 1796375681.6 s
+13:14:45 T+174s ecran ouvre net.minecraft.client.gui.screens.ReceivingLevelScreen (9 65 9)
+13:14:45 T+174s ecran ferme net.minecraft.client.gui.screens.ReceivingLevelScreen apres 1796375685.5 s
+13:14:54 T+183s coeur etape attente 2412 66 -2751 memoire ? i/s 0
+13:14:56 TAS utilise 3464 Mo ; processus 6472 Mo ; RAM libre 838 Mo
+13:14:56 T+185s ecran ferme net.minecraft.client.gui.screens.ReceivingLevelScreen apres 1.3 s
+13:14:57 T+185s ecran ouvre net.minecraft.client.gui.screens.TitleScreen (2412 66 -2751)
+13:14:58 T+186s ecran ferme net.minecraft.client.gui.screens.TitleScreen apres 0.0 s
+13:14:58 T+186s ecran ouvre fr.atheria.recit.client.EcranCinematique (2412 66 -2751)
+13:14:58 T+186s etape 0 lg arrivee
+13:15:01 T+190s ecran ferme fr.atheria.recit.client.EcranCinematique apres 3.7 s
+13:15:05 T+193s coeur etape lg arrivee 2421 67 -2999 memoire ? i/s 2
+13:15:15 T+204s coeur etape lg arrivee 2421 67 -2999 memoire ? i/s 9
+13:15:23 T+212s MESURE lg arrivee : 9 i/s, 1% bas 2 i/s, pire image 835 ms, >50ms 198, >100ms 82, >250ms 14, >1s 0, 232 images, memoire ?
+13:15:23 T+212s etape 1 lg comptage
+13:15:23 T+212s LONGONI entites cote client : 45 (mts:builder_existing=22, easy_npc:humanoid=17, minecraft:wolf=3, minecraft:player=1, zombieawareness:scent=1, mts:builder_rendering=1)
+13:15:23 T+212s JFR longoni 40
+13:15:25 JFR longoni lance pour 40 s
+13:15:25 T+213s LONGONI serveur : tick moyen 31.0 ms, joueurs 1
+13:15:25 T+214s coeur etape lg comptage 2421 67 -2999 memoire ? i/s 19
+13:15:27 T+216s GEL image de 1715 ms pendant lg comptage
+13:15:35 T+224s coeur etape lg comptage 2421 67 -2999 memoire ? i/s 2
+13:15:45 T+234s coeur etape lg comptage 2421 67 -2999 memoire ? i/s 7
+13:15:56 TAS utilise 4361 Mo ; processus 6586 Mo ; RAM libre 554 Mo
+13:15:56 T+245s coeur etape lg comptage 2421 67 -2999 memoire ? i/s 14
+13:16:05 T+254s coeur etape lg comptage 2421 67 -2999 memoire ? i/s 16
+13:16:14 T+263s MESURE lg comptage : 10 i/s, 1% bas 1 i/s, pire image 1715 ms, >50ms 361, >100ms 107, >250ms 20, >1s 4, 522 images, memoire ?
+13:16:14 T+263s etape 2 lg regard sol
+13:16:15 T+264s coeur etape lg regard sol 2421 67 -2999 memoire ? i/s 16
+13:16:26 T+274s coeur etape lg regard sol 2421 67 -2999 memoire ? i/s 41
+13:16:29 T+278s MESURE lg regard sol : 33 i/s, 1% bas 10 i/s, pire image 123 ms, >50ms 36, >100ms 5, >250ms 0, >1s 0, 498 images, memoire ?
+13:16:29 T+278s etape 3 lg regard ciel
+13:16:36 T+284s coeur etape lg regard ciel 2421 67 -2999 memoire ? i/s 46
+13:16:44 T+293s MESURE lg regard ciel : 41 i/s, 1% bas 21 i/s, pire image 122 ms, >50ms 5, >100ms 1, >250ms 0, >1s 0, 615 images, memoire ?
+13:16:44 T+293s etape 4 lg sans shader
+13:16:46 T+295s coeur etape lg sans shader 2421 67 -2999 memoire ? i/s 22
+13:16:56 TAS utilise 4151 Mo ; processus 6634 Mo ; RAM libre 521 Mo
+13:16:56 T+305s coeur etape lg sans shader 2421 67 -2999 memoire ? i/s 51
+13:17:04 T+313s MESURE lg sans shader : 42 i/s, 1% bas 11 i/s, pire image 305 ms, >50ms 18, >100ms 6, >250ms 2, >1s 0, 833 images, memoire ?
+13:17:04 T+313s etape 5 lg shader remis
+13:17:06 T+314s GEL image de 1526 ms pendant lg shader remis
+13:17:06 T+314s coeur etape lg shader remis 2421 67 -2999 memoire ? i/s 15
+13:17:16 T+325s coeur etape lg shader remis 2421 67 -2999 memoire ? i/s 32
+13:17:21 T+329s etape 6 lg hameau temoin
+13:17:26 T+335s coeur etape lg hameau temoin 2412 66 -2751 memoire ? i/s 60
+13:17:36 T+345s coeur etape lg hameau temoin 2412 66 -2751 memoire ? i/s 37
+13:17:40 T+349s MESURE lg hameau temoin : 48 i/s, 1% bas 18 i/s, pire image 221 ms, >50ms 9, >100ms 5, >250ms 0, >1s 0, 965 images, memoire ?
+13:17:40 T+349s etape 7 lg hameau jfr
+13:17:40 T+349s JFR hameau 30
+13:17:41 JFR hameau lance pour 30 s
+13:17:46 T+355s coeur etape lg hameau jfr 2412 66 -2751 memoire ? i/s 45
+13:17:56 T+365s coeur etape lg hameau jfr 2412 66 -2751 memoire ? i/s 65
+13:17:57 TAS utilise 4620 Mo ; processus 6419 Mo ; RAM libre 595 Mo
+13:18:06 T+374s coeur etape lg hameau jfr 2412 66 -2751 memoire ? i/s 58
+13:18:15 T+384s MESURE lg hameau jfr : 59 i/s, 1% bas 25 i/s, pire image 122 ms, >50ms 10, >100ms 1, >250ms 0, >1s 0, 2049 images, memoire ?
+13:18:15 T+384s etape 8 lg hameau comptage
+13:18:15 T+384s HAMEAU entites cote client : 24
+13:18:16 T+385s HAMEAU serveur : tick moyen 12.8 ms
+13:18:16 T+385s coeur etape lg hameau comptage 2412 66 -2751 memoire ? i/s 51
+13:18:17 T+385s etape 9 fin
+13:18:17 T+385s RESUME 7 mesures, 0 dialogues ouverts, duree 5 min
+13:18:17 T+386s FIN
+13:18:17 T+386s FORCES 0 :
+13:18:28 jeu quitte proprement
+13:18:30 RESULTAT fini ; jalons moteur son (menu)=127s, chargement du monde=165s
+13:18:30 FIN_PILOTE

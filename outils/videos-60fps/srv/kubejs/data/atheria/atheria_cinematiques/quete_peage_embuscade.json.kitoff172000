@@ -1,0 +1,18 @@
+{
+  "_aide": "Démo PNJ vivants 3 (Mika 3/12, plan https://claude.ai/artifact/WaFV7AS8rQ2p4JwRuW71fy). Le joueur refuse de payer Bacar : Vinicius rit, recule derrière les cabines du péage et siffle, les Coupeurs sortent des cabines (atheria_peage_scene.js les fait apparaître à 2,8 s). Origine = place de Vinicius (1626.5 69 -40.5). Fin sans noir : Récit 1.1.0 rend la vue de jeu et le combat commence.",
+  "passable": "toujours",
+  "origine": [1626.5, 69, -40.5],
+  "attente": 0,
+  "entree": 0.8,
+  "bandes": true,
+  "debut_noir": false,
+  "eviter_sol": true,
+  "plans": [
+    { "duree": 2.6, "regard": [0, 1.5, 0], "points": [ { "pos": [4, 1.7, 2.5] }, { "pos": [3, 1.65, 1.5] } ] },
+    { "duree": 3.4, "regard": [-10, 1.5, 0], "points": [ { "pos": [10, 4, -12] }, { "pos": [11, 4.5, -1] }, { "pos": [10, 4.5, 10] } ] },
+    { "duree": 1.5, "regard": [-8, 1, 0], "points": [ { "pos": [10, 4.5, 10] }, { "pos": [13, 7, 7] } ] }
+  ],
+  "evenements": [
+    { "t": 0.3, "texte": "Vinicius : « Eh, les gars ! Y a un client qui veut pas payer ! »", "duree": 2.8 }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+ "pnj": {
+  "nom": "Eniy"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "q_ch1_eniy_ok": {
+   "texte": "Le premier centime, c'est cadeau. Le deuxième, c'est le prix du marché."
+  },
+  "q_ch1_eniy_refus": {
+   "texte": "Tout le monde dit qu'il achète rien. Jusqu'au jour où il a faim."
+  },
+  "q_ch1_eniy": {
+   "lignes": [
+    {
+     "texte": "Avant tout ça, je faisais du dropshipping. Maintenant je vends des infos, de l'essence, des médocs, et un chocolat tellement cher que même les Dakouanes peuvent pas se le payer. Franchement, mon business s'est jamais aussi bien porté."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Tiens, ma pièce.",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "tag {joueur} add q_ch1_eniy"
+      },
+      {
+       "commande": "give {joueur} atheria:jeton_eniy 1"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      }
+     ],
+     "aller": "q_ch1_eniy_ok"
+    },
+    {
+     "texte": "J'achète rien aujourd'hui, j'suis broke asf.",
+     "style": "refuser",
+     "aller": "q_ch1_eniy_refus"
+    }
+   ]
+  },
+  "q_ch1_eniy_fait": {
+   "texte": "Pourquoi t'en redemande j'ai plus rien à te donner moi."
+  },
+  "eniy_colis": {
+   "lignes": [
+    {
+     "texte": "Bienvenue chez Eniydeal. Livraison à domicile, formation en ligne, chocolat bon marché. Tu prends quoi ?"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Voir la boutique",
+     "aller": "eniy_boutique"
+    },
+    {
+     "texte": "Prendre un colis à livrer à Coconi",
+     "actions": [
+      {
+       "commande": "give {joueur} atheria:colis 1"
+      }
+     ],
+     "fin": true
+    },
+    {
+     "texte": "Acheter une clé de cellule (20 bons)",
+     "actions": [
+      {
+       "commande": "atheria_payer {joueur} 20 atheria:cle_cellule"
+      }
+     ],
+     "fin": true
+    },
+    {
+     "texte": "Vendre une Puff à Eniy",
+     "actions": [
+      {
+       "commande": "atheria_vendre_puff {joueur}"
+      }
+     ],
+     "fin": true
+    }
+   ]
+  },
+  "repos": {
+   "texte": "C'est fermé pour inventaire. Reviens quand t'auras les tales."
+  },
+  "debut": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "q_ch1_eniy"
+      ]
+     },
+     "aller": "eniy_colis"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_ch1_eniy"
+      ]
+     },
+     "aller": "q_ch1_eniy_fait"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_ch1_checkpoint"
+      ]
+     },
+     "aller": "q_ch1_eniy"
+    },
+    {
+     "aller": "repos"
+    }
+   ]
+  },
+  "eniy_boutique": {
+   "lignes": [
+    {
+     "texte": "Tout se négocie, sauf mes prix. Ils changent tous les lundis. Et je te rachète tes spores, tes fragments, même ta viande pourrie."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Ouvrir la boutique",
+     "actions": [
+      {
+       "commande": "atheria_eniy {joueur} boutique acheter"
+      }
+     ],
+     "fin": true
+    },
+    {
+     "texte": "Vendre mon butin",
+     "actions": [
+      {
+       "commande": "atheria_eniy {joueur} boutique vendre"
+      }
+     ],
+     "fin": true
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,23 @@
+#Chien du hameau (visible uniquement par le joueur qu'il guide)
+[chien]
+	#Où le chien gratte puis apparaît : la porte de la case 0.
+	porte = "2411.5 66 -2759.5"
+	#Première étape : à côté de Bakoutoubo.
+	bakoutoubo = "2412.5 67 -2761.5"
+	#Deuxième étape : la porte RN1 de Longoni. Ensuite le chien suit le joueur jusqu'à la fin du prologue.
+	longoni = "2487.5 66 -2938.5"
+	#Tag posé par le dialogue de Bakoutoubo quand le joueur lui a parlé.
+	tag_bakoutoubo = "bakoutoubo_rencontre"
+	#Délai en ticks entre la commande « reveil » et le début du réveil (fin du zoom d'arrivée).
+	# Default: 0
+	# Range: 0 ~ 600
+	delai_reveil = 0
+	#Le chien grogne (pour son joueur seulement) quand un infecté approche.
+	alerte_infectes = true
+	#Points de passage du chien entre Bakoutoubo et Longoni, « x y z », dans l'ordre : il suit la route (RN1) au lieu de couper à travers champs.
+	route_longoni = ["2421.5 67 -2760.5", "2428.5 67 -2763.5", "2433.5 67 -2768.5", "2436.5 68 -2775.5", "2441.5 68 -2780.5", "2445.5 68 -2786.5", "2449.5 68 -2793.5", "2453.5 68 -2799.5", "2458.5 68 -2804.5", "2463.5 68 -2810.5", "2468.5 68 -2816.5", "2473.5 68 -2822.5", "2478.5 68 -2828.5", "2482.5 68 -2834.5", "2483.5 68 -2843.5", "2483.5 68 -2853.5", "2483.5 68 -2863.5", "2483.5 68 -2873.5", "2484.5 67 -2883.5", "2488.5 67 -2890.5", "2488.5 66 -2900.5", "2487.5 67 -2909.5", "2487.5 66 -2919.5", "2487.5 66 -2929.5"]
+
+#Carte de survivant
+[carte]
+	#Mentions du verso : « id|libellé|tag ». La mention s'ajoute quand le joueur porte le tag.
+	mentions = ["recense|Recensé · PAF|q_ch1_checkpoint", "caf|Droits CAF|atheria_mention_caf", "coconi|Accueilli à Coconi|q_ch2_zaid", "peage|Péage RN1 réglé|q_ch2_peage"]

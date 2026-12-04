@@ -1,0 +1,25 @@
+{
+    "nom":  "beta-seg1b-arrivee",
+    "fil":  "test-beta",
+    "type":  "script",
+    "script":  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+    "arguments":  [
+                      "-Mode",
+                      "partie",
+                      "-MaxMin",
+                      "40",
+                      "-Instance",
+                      "Atheria",
+                      "-Phases",
+                      "arrivee,hameau",
+                      "-XmxMo",
+                      "4608"
+                  ],
+    "verrou":  "file",
+    "client":  true,
+    "priorite":  5,
+    "ram_mo":  5500,
+    "duree_max_min":  46,
+    "attente_max_min":  720,
+    "note":  "Test beta 1.1.32, instance principale : arrivee, intro, chien, Rayek (filme, Xmx 4608)"
+}

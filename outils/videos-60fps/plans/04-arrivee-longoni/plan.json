@@ -1,0 +1,157 @@
+{
+ "nom": "arrivee-longoni",
+ "duree_max_s": 900,
+ "hud": true,
+ "vue": "premiere",
+ "joueur_neuf": true,
+ "desactiver": [
+  "mods/atheria_accueil-1.0.0.jar"
+ ],
+ "avant": [
+  "op Capture",
+  "time set 1500",
+  "weather clear",
+  "gamerule doDaylightCycle false",
+  "gamerule logAdminCommands true", "gamerule sendCommandFeedback false",
+  "atheria_ouverture fin"
+ ],
+ "etapes": [
+  {
+   "attendre_log": "Added tag 'vid_bakoutoubo'",
+   "max_s": 300
+  },
+  {
+   "attendre": 3
+  },
+  {
+   "touche": "space"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "1"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "space"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "1"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "space"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "1"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "space"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "1"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "space"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "1"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "space"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "1"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "space"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "1"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "space"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "1"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "space"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "1"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "space"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "touche": "1"
+  },
+  {
+   "attendre": 2.5
+  },
+  {
+   "attendre_log": "Added tag 'vid_fin'",
+   "max_s": 420
+  },
+  {
+   "attendre": 5
+  },
+  {
+   "fin": true
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{"nom":"peage-embuscade","duree_max_s":170,"hud":true,"vue":"premiere","joueur":"banc","commun":true,
+ "avant":["time set 1500","weather clear","gamerule doDaylightCycle false","gamerule doWeatherCycle false",
+  "zz_nettoie","tp Capture 1621.5 69 -40.5 90 5",{"attendre":8},"atheria_pnj refaire dialogue.vinicius",
+  "effect give Capture resistance 900 4 true","effect give Capture instant_health 1 5",
+  "tag Capture remove peage_vaincu","tag Capture remove q_ch2_peage","tag Capture add banc_invulnerable",{"attendre":3}],
+ "etapes":[{"attendre":1.5},"effect clear Capture spore:mycelium_ef","atheria_peage lancer Capture",{"attendre":14},
+  {"repeter":2,"etapes":[{"tire":"@e[tag=atheria_peage_scene,tag=atheria_coupeur,limit=1,sort=nearest]","degats":40},{"attendre":2.5}]},
+  {"attendre":1},{"tire":"@e[tag=dialogue.vinicius,limit=1,sort=nearest]","degats":200},
+  {"attendre":6},"zz_nettoie",{"attendre":6},
+  {"repeter":14,"etapes":[{"attendre":3},{"tire":"@e[tag=atheria_peage_horde,limit=1,sort=nearest,distance=..30]","degats":60},"effect clear Capture spore:mycelium_ef","zz_nettoie"]},
+  {"attendre_log":"Bacar se rend","max_s":40},{"attendre":3},
+  {"repeter":4,"etapes":[{"touche":"space"},{"attendre":4}]},{"attendre":4},{"fin":true}]}

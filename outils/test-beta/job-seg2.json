@@ -1,0 +1,23 @@
+{
+    "nom":  "beta-seg2-quetes",
+    "fil":  "test-beta",
+    "type":  "script",
+    "script":  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+    "arguments":  [
+                      "-Mode",
+                      "partie",
+                      "-MaxMin",
+                      "85",
+                      "-Instance",
+                      "Atheria",
+                      "-Phases",
+                      "quetes"
+                  ],
+    "verrou":  "file",
+    "client":  true,
+    "priorite":  5,
+    "ram_mo":  5500,
+    "duree_max_min":  92,
+    "attente_max_min":  720,
+    "note":  "Test beta 1.1.32, instance principale : quetes de l histoire avec les vrais dialogues"
+}

@@ -1,0 +1,76 @@
+// Atheria - arrivée d'un nouveau survivant (Mika 2/12), avec le mod atheria_accueil :
+//  - à la fin du zoom d'intro : réveil dans la case 0, puis le chien du hameau (visible par ce joueur seul)
+//    le mène à Bakoutoubo, puis à la porte RN1 de Longoni, et reste avec lui jusqu'à la fin du prologue ;
+//  - au checkpoint de la PAF (tag q_ch1_checkpoint, près du brigadier Rayek) : photo d'identité et carte de survivant ;
+//  - la mention « Droits CAF » de la carte suit la quête « Dossier CAF ».
+// atheria_intro_video.js appelle atheriaAccueilReveil(p) quand la partie en direct de l'intro démarre.
+var ACCUEIL = {
+  zoomTicks: 130,                       // intro.json : zoom d'arrivée de 6 s, plus une marge
+  prologue: '522B8EA208476ED8',         // chapitre FTB Quests « Prologue »
+  caf: '2ED5CAB404CB326D',              // quête « Dossier CAF »
+  rayek: [2479.5, 66, -2953.5],         // atheria_pnj_quete.js
+  rayon: 24,
+  J: null,
+  photo: {}
+}
+
+function atheriaAccueilReveil(p) {
+  var nom = p.username
+  p.server.scheduleInTicks(ACCUEIL.zoomTicks, () => {
+    if (p.server.playerList.getPlayerByName(nom)) p.server.runCommandSilent('atheria_accueil reveil ' + nom)
+  })
+}
+
+function accueilJ() {
+  if (!ACCUEIL.J) ACCUEIL.J = {
+    SQF: Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile'),
+    TD: Java.loadClass('dev.ftb.mods.ftbquests.quest.TeamData'),
+    QOB: Java.loadClass('dev.ftb.mods.ftbquests.quest.QuestObjectBase')
+  }
+  return ACCUEIL.J
+}
+
+function accueilFini(p, code) {
+  try {
+    var J = accueilJ(), o = J.SQF.INSTANCE.get(J.QOB.parseCodeString(code))
+    return o != null && J.TD.get(p).isCompleted(o)
+  } catch (e) { return false }
+}
+
+ServerEvents.tick(event => {
+  var server = event.server
+  if (server.tickCount % 40) return
+  var lent = server.tickCount % 200 == 0
+  server.players.forEach(p => accueilJoueur(p, lent))
+})
+
+function accueilJoueur(p, lent) {
+  var d = p.persistentData
+  var etat = d.getInt('atheria_accueil_chien')
+  // le chien part quand le prologue est fini (il finit d'abord de guider jusqu'à Longoni)
+  if (etat >= 1 && etat <= 3 && !d.getBoolean('atheria_accueil_fin') && lent && accueilFini(p, ACCUEIL.prologue)) {
+    d.putBoolean('atheria_accueil_fin', true)
+    p.server.runCommandSilent('atheria_accueil chien fin ' + p.username)
+  }
+  // mention CAF
+  if (d.getBoolean('atheria_accueil_carte') && !p.tags.contains('atheria_mention_caf') && lent && accueilFini(p, ACCUEIL.caf)) {
+    p.addTag('atheria_mention_caf')
+  }
+  // photo au checkpoint : une seule fois, près de Rayek (y compris pour ceux passés avant cette mise à jour)
+  if (!d.getBoolean('atheria_accueil_carte') && p.tags.contains('q_ch1_checkpoint') && !ACCUEIL.photo[p.username]) {
+    var r = ACCUEIL.rayek, dx = p.x - r[0], dz = p.z - r[2]
+    if (dx * dx + dz * dz < ACCUEIL.rayon * ACCUEIL.rayon) {
+      var nom = p.username
+      ACCUEIL.photo[nom] = true
+      // le temps de lire la réplique « Scanner, fiche, tampon » du brigadier
+      p.server.scheduleInTicks(70, () => {
+        delete ACCUEIL.photo[nom]
+        var q = p.server.playerList.getPlayerByName(nom)
+        if (q && !q.persistentData.getBoolean('atheria_accueil_carte')) {
+          q.persistentData.putBoolean('atheria_accueil_carte', true)
+          p.server.runCommandSilent('atheria_accueil photo ' + nom)
+        }
+      })
+    }
+  }
+}

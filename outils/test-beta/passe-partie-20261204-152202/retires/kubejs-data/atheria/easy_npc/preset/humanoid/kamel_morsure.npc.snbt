@@ -1,0 +1,111 @@
+{
+	PresetMetadata: {
+		author: "Atheria",
+		category: "Atheria",
+		description: "PNJ de la campagne Atheria : Kamel (morsure).",
+		entityTypeId: "easy_npc:humanoid",
+		name: "Kamel (morsure)",
+		variantType: "STEVE",
+		version: "1.0.0"
+	},
+	data: {
+		ActionData: {
+			ActionEventSet: {
+				ON_INTERACTION: [
+					{
+						Type: "OPEN_DEFAULT_DIALOG"
+					}
+				]
+			}
+		},
+		CustomName: '{"text": "Kamel", "color": "#E8C66A"}',
+		DialogData: {
+			DialogDataSet: [
+				{
+					Buttons: [
+						{
+							Actions: [
+								{
+									Cmd: "/tag @initiator add q_ch2_morsure",
+									PermLevel: 2,
+									Type: "COMMAND"
+								},
+								{
+									Cmd: "/playsound minecraft:entity.experience_orb.pickup master @initiator ~ ~ ~ 0.6 1.2",
+									PermLevel: 2,
+									Type: "COMMAND"
+								},
+								{
+									Type: "CLOSE_DIALOG"
+								}
+							],
+							Label: "b_q_ch2_morsure",
+							Name: "Rester un peu avec lui"
+						}
+					],
+					Conditions: [
+						{
+							Name: "q_ch2_feu",
+							Type: "PLAYER_TAG"
+						}
+					],
+					Label: "q_ch2_morsure",
+					Name: "q_ch2_morsure",
+					Priority: 10,
+					Texts: [
+						{
+							Text: "Fais pas cette tête négro. Écoute-moi. L'antifongique, ça me sauvera pas. Prends le taxi. Va à Coconi. Dis à Zaida que je lui dois toujours sa bouteille. Et garde la cassette."
+						}
+					]
+				},
+				{
+					Conditions: [
+						{
+							Name: "q_ch2_morsure",
+							Type: "PLAYER_TAG"
+						}
+					],
+					Label: "q_ch2_morsure_fait",
+					Name: "q_ch2_morsure (fait)",
+					Priority: 11,
+					Texts: [
+						{
+							Text: "Tu veux encore rentrer en slip ?"
+						}
+					]
+				},
+				{
+					Label: "repos",
+					Name: "Repos",
+					Priority: 1,
+					Texts: [
+						{
+							Text: "…"
+						}
+					]
+				}
+			],
+			Type: "STANDARD"
+		},
+		EasyNPCVersion: 3,
+		Invulnerable: 1b,
+		ObjectiveData: {
+			ObjectiveDataSet: [
+				{
+					Type: "LOOK_AT_PLAYER"
+				},
+				{
+					Type: "LOOK_AT_RESET"
+				}
+			]
+		},
+		PersistenceRequired: 1b,
+		Tags: ["dialogue.kamel_morsure"],
+		VariantType: "STEVE",
+		id: "easy_npc:humanoid",
+		SkinData: {
+			Texture: "atheria:textures/entity/pnj/kamel.png",
+			Type: "RESOURCE_LOCATION"
+		}
+	}
+}

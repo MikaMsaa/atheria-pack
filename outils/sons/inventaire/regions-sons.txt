@@ -1,0 +1,32 @@
+beach : beach[water.beach]{volume=0.1} ; seagull[animals.seagull]{volume=0.4 category=bird_day pause=min=750/max=1000} ; seagull-long[animals.seagull-long]{category=bird_day pause=min=750/max=1000 length=min=30/max=600}
+cave.ambience : cave[cave.cave1,cave.cave2,cave.cave3]{volume=0.5 category=cave length=min=400/max=700} ; cave-water[cave.cave-water1,cave.cave-water2,cave.cave-water3,cave.cave-water4,cave.cave-water5]{volume=0.4 category=cave length=min=400/max=700} ; cave-deep[cave.cave-deep1,cave.cave-deep2]{category=cave length=min=400/max=700} ; cave-large[cave.cave-large1,cave.cave-large2]{volume=0.5 category=cave pause=min=200/max=1000 length=min=400/max=700}
+cave.deep-dark : deep-dark[cave.deep-dark]{volume=1 category=cave} ; water-droplets[cave.cave-water5]{volume=0.25 category=cave length=min=400/max=700}
+cave : 
+cave.lush : cave-lush[cave.cave-lush]{volume=0.4 category=cave pause=min=250/max=500 length=min=100/max=500} ; frog[animals.frog-cave1]{volume=0.3 category=animal pause=min=100/max=750 length=min=100/max=300}
+cold.artic : heavy-wind[wind.heavy-wind,wind.heavy-wind2]{volume=0.5 category=wind}
+cold : 
+desert : cicadas-desert[animals.cicadas-desert1,animals.cicadas-desert2]{category=cicadas pause=min=200/max=500 length=min=300/max=600}
+forest.cold : crow[animals.crow]{category=bird pause=min=800/max=4000}
+forest : bird-ambience[animals.bird-ambience1,animals.bird-ambience2,animals.bird-ambience3,animals.bird-ambience4,animals.bird-ambience5,animals.bird-ambience6,animals.bird-ambience7,animals.bird-ambience8,animals.bird-ambience9,animals.bird-ambience10,animals.bird-ambience11]{category=bird_day length=min=2000/max=3000} ; owl[animals.owl]{category=bird_night pause=min=100/max=500}
+forest.roofed : bird-ambience-spooky[animals.bird-ambience-spooky,animals.bird-ambience-spooky2,animals.bird-ambience-spooky3]{category=bird_day length=min=1500/max=3000}
+grass : cricket[animals.cricket,animals.cricket2,animals.cricket3]{volume=0.05 category=cricket_day length=min=1000/max=1500} ; cricket-night[animals.cricket-night,animals.cricket-night2,animals.cricket-night3,animals.cricket-night4]{volume=0.05 category=cricket_night length=min=1000/max=1500} ; cicadas-night[animals.cicadas-night]{category=cicadas}
+highland : heavy-wind[wind.heavy-wind,wind.heavy-wind2]{volume=0.5 category=wind} ; wind-in-leaves[wind.wind-in-leaves]{volume=0.5 category=wind}
+jungle : cricket-jungle[animals.cricket-jungle]{category=cricket_day} ; cricket-jungle-night[animals.cricket-jungle-night]{category=cricket_night} ; bird-ambience-jungle[animals.bird-ambience-jungle,animals.bird-ambience-jungle2]{category=bird_day} ; bird-ambience-jungle-night[animals.bird-ambience-jungle-night,animals.bird-ambience-jungle-night2]{category=bird_night length=min=1500/max=2000}
+mesa : wind-mesa[wind.mesa]{category=wind}
+mushroom_fields : cicadas-mushroom-fields[animals.cicadas-mushroom-fields]{volume=0.5 category=cicadas} ; special-mushroom-fields[animals.special-mushroom-fields]{volume=0.5 category=animal pause=min=500/max=2200 length=min=40/max=120}
+ocean : ocean[water.ocean]{volume=0.1}
+ocean_deep : whale[animals.whale]{category=animal pause=min=100/max=1000}
+pale-garden : pale-garden-ambience[suspense.pale-garden]{category=suspense} ; owl[animals.owl]{category=bird_night pause=min=400/max=5000}
+plains : cricket[animals.cricket,animals.cricket2,animals.cricket3]{volume=0.3 category=cricket_day length=min=1000/max=1500} ; cricket-night[animals.cricket-night,animals.cricket-night2,animals.cricket-night3,animals.cricket-night4,animals.cricket-night5]{volume=0.3 category=cricket_night length=min=1000/max=1500} ; cicadas-night[animals.cicadas-night]{volume=0.3 category=cicadas}
+rain : rain[weather.rain1,weather.rain2]{category=weather length=min=2000/max=4000}
+savanna : cricket[animals.cricket,animals.cricket2,animals.cricket3]{volume=0.25 category=cricket_day length=min=1000/max=1500} ; cicadas[animals.cicadas]{category=cicadas pause=min=100/max=600 length=min=100/max=300} ; cicadas-desert[animals.cicadas-desert1,animals.cicadas-desert2]{category=cicadas pause=min=500/max=1000 length=min=400/max=900} ; cricket-warm-night[animals.cricket-warm-night,animals.cricket-warm-night2]{volume=0.3 category=cricket_night length=min=1000/max=1500} ; wolf[animals.wolf]{category=animal pause=min=100/max=600} ; long-wolf[animals.long-wolf]{category=animal pause=min=12000/max=72000} ; bird-warm[animals.bird-ambience-warm1,animals.bird-ambience-warm2]{category=bird_day length=min=2000/max=3000}
+sky : 
+space : 
+storm.away : storm-away[weather.storm-away]{category=weather} ; howling-wind[wind.howling-wind]{volume=0.2 category=weather}
+storm.close : storm-close[weather.storm-close]{category=weather} ; wind[wind.light-wind,wind.light-wind2]{volume=0.4 category=weather mute=0.3}
+surface : 
+swamp : cricket-swamp[animals.cricket-swamp]{volume=0.3 category=cricket_day} ; cricket-warm-night[animals.cricket-warm-night,animals.cricket-warm-night2]{volume=0.3 category=cricket_night length=min=1000/max=1500} ; frog[animals.frog1,animals.frog2]{category=animal pause=min=100/max=750} ; mouring_dove[animals.mouring_dove]{volume=0.14 category=animal pause=min=100/max=400}
+taiga : bird-ambience-huge[animals.bird-ambience-huge1,animals.bird-ambience-huge2,animals.bird-ambience-huge3]{category=bird_day length=min=2000/max=3000}
+underwater : underwater[water.underwater] ; underwater-deep[water.underwater-deep]{mute=1}
+underworld : underworld[cave.underworld]{volume=0.6 category=cave}
+warden : warden[animals.warden]{category=animal mute=0.8}

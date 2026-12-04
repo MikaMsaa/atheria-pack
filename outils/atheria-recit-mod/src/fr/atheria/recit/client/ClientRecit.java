@@ -61,6 +61,7 @@ public final class ClientRecit implements Reseau.Client {
         bus.addListener(EventPriority.LOWEST, ClientRecit::angles);
         bus.addListener(EventPriority.LOWEST, ClientRecit::fov);
         bus.addListener(ClientRecit::rendreJoueur);
+        bus.addListener(ClientRecit::rendreJoueurFin);
         bus.addListener(ClientRecit::deconnexion);
         bus.addListener(ClientRecit::fonduSortie);
         // First Person Model + ParCool : vue normale pendant les figures qui font basculer le corps
@@ -257,7 +258,27 @@ public final class ClientRecit implements Reseau.Client {
     private static void rendreJoueur(RenderPlayerEvent.Pre ev) {
         Minecraft mc = Minecraft.getInstance();
         boolean moi = ev.getEntity() == mc.player;
-        if (moi ? cine != null : CACHES.contains(ev.getEntity().getUUID())) ev.setCanceled(true);
+        Cinematique c = cine;
+        if (moi ? c != null && !c.montrerJoueur : CACHES.contains(ev.getEntity().getUUID())) {
+            ev.setCanceled(true);
+            return;
+        }
+        // "montrer_joueur" : la protection du serveur rend le joueur invisible pendant la cinematique (pour les autres) ;
+        // pour sa propre camera on le montre le temps du rendu, puis on remet l'etat recu du serveur (rendreJoueurFin)
+        if (moi && c != null && c.montrerJoueur && mc.player.isInvisible()
+                && !mc.player.hasEffect(net.minecraft.world.effect.MobEffects.INVISIBILITY)) {
+            mc.player.setInvisible(false);
+            invisibleRemis = true;
+        }
+    }
+
+    private static boolean invisibleRemis;
+
+    private static void rendreJoueurFin(RenderPlayerEvent.Post ev) {
+        if (invisibleRemis && ev.getEntity() == Minecraft.getInstance().player) {
+            ev.getEntity().setInvisible(true);
+            invisibleRemis = false;
+        }
     }
 
     private static void fonduSortie(RenderGuiEvent.Post ev) {

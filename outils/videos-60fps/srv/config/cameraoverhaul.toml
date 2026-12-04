@@ -1,0 +1,180 @@
+# Métadonnées, ne pas modifier.
+# Default: 0
+configVersion = 3
+
+[general]
+
+	# Active ou désactive toutes les fonctions du mod.
+	# Default: true
+	enabled = true
+	# Désactive-le pour limiter les effets du mod à la première personne.
+	# Default: true
+	enableInThirdPerson = true
+	# Douceur des transitions entre profils de contexte, comme la marche et la nage.
+	# Default: 0.1
+	contextTransitionSmoothing = 0.1
+	# Sensibilité du roulis de la caméra en tournant horizontalement.
+	# Default: 1.0
+	turningRollAccumulation = 1.0
+	# Force max du roulis de la caméra en tournant horizontalement.
+	# Default: 1.25
+	turningRollIntensity = 1.25
+	# Douceur du retour du roulis de la caméra après avoir tourné horizontalement.
+	# Default: 1.0
+	turningRollSmoothing = 1.0
+	# Force du balancement aléatoire doux qui s'active après assez d'inactivité.
+	# Default: 0.6
+	cameraSwayIntensity = 0.0
+	# Fréquence du balancement aléatoire doux qui s'active après assez d'inactivité.
+	# Default: 0.16
+	cameraSwayFrequency = 0.16
+	# Temps d'inactivité avant que le balancement aléatoire doux n'apparaisse.
+	# Default: 0.15
+	cameraSwayFadeInDelay = 0.15
+	# Durée d'apparition progressive du balancement après assez d'inactivité.
+	# Default: 5.0
+	cameraSwayFadeInLength = 5.0
+	# Durée de disparition du balancement quand le joueur se remet à bouger.
+	# Default: 0.75
+	cameraSwayFadeOutLength = 0.75
+	# Force max de tous les tremblements d'écran.
+	# Default: 2.5
+	screenShakesMaxIntensity = 2.5
+	# Vitesse à laquelle les tremblements d'écran changent de sens ou oscillent.
+	# Default: 6.0
+	screenShakesMaxFrequency = 6.0
+	# Valeur [0..1] liée à la force des tremblements d'écran dus aux explosions.
+	# Default: 1.0
+	explosionTrauma = 1.0
+	# Valeur [0..1] liée à la force des tremblements d'écran dus au tonnerre des éclairs.
+	# Default: 0.05
+	thunderTrauma = 0.05
+	# Valeur [0..1] liée à la force des tremblements d'écran dus aux mouvements de bras du joueur. À garder très bas.
+	# Default: 0.03
+	handSwingTrauma = 0.03
+
+[walking]
+
+	# Force du roulis de la caméra en pas chassés ou en déplacement latéral.
+	# Default: 10.0
+	strafingRollFactor = 10.0
+	# Force de l'inclinaison de la caméra en avançant ou en reculant.
+	# Default: 7.0
+	forwardVelocityPitchFactor = 7.0
+	# Force de l'inclinaison de la caméra due à la vitesse verticale.
+	# Default: 2.5
+	verticalVelocityPitchFactor = 2.5
+	# Douceur de l'inclinaison et du roulis de la caméra en déplacement horizontal.
+	# Default: 1.0
+	horizontalVelocitySmoothingFactor = 1.0
+	# Douceur de l'inclinaison de la caméra en déplacement vertical.
+	# Default: 1.0
+	verticalVelocitySmoothingFactor = 1.0
+	# Règle le lissage global de l'inclinaison et de l'orientation de la caméra. N'affecte pas le jeu (la visée).
+	# Default: 0.0
+	cameraSmoothing = 0.0
+
+[sprinting]
+
+	# Force du roulis de la caméra en pas chassés ou en déplacement latéral.
+	# Default: 12.5
+	strafingRollFactor = 12.5
+	# Force de l'inclinaison de la caméra en avançant ou en reculant.
+	# Default: 9.5
+	forwardVelocityPitchFactor = 9.5
+	# Force de l'inclinaison de la caméra due à la vitesse verticale.
+	# Default: 2.5
+	verticalVelocityPitchFactor = 2.5
+	# Douceur de l'inclinaison et du roulis de la caméra en déplacement horizontal.
+	# Default: 1.0
+	horizontalVelocitySmoothingFactor = 1.0
+	# Douceur de l'inclinaison de la caméra en déplacement vertical.
+	# Default: 1.0
+	verticalVelocitySmoothingFactor = 1.0
+	# Règle le lissage global de l'inclinaison et de l'orientation de la caméra. N'affecte pas le jeu (la visée).
+	# Default: 0.6
+	cameraSmoothing = 0.6
+
+[swimming]
+
+	# Force du roulis de la caméra en pas chassés ou en déplacement latéral.
+	# Default: -30.0
+	strafingRollFactor = -30.0
+	# Force de l'inclinaison de la caméra en avançant ou en reculant.
+	# Default: 21.0
+	forwardVelocityPitchFactor = 21.0
+	# Force de l'inclinaison de la caméra due à la vitesse verticale.
+	# Default: 7.5
+	verticalVelocityPitchFactor = 7.5
+	# Douceur de l'inclinaison et du roulis de la caméra en déplacement horizontal.
+	# Default: 1.0
+	horizontalVelocitySmoothingFactor = 1.0
+	# Douceur de l'inclinaison de la caméra en déplacement vertical.
+	# Default: 1.0
+	verticalVelocitySmoothingFactor = 1.0
+	# Règle le lissage global de l'inclinaison et de l'orientation de la caméra. N'affecte pas le jeu (la visée).
+	# Default: 1.5
+	cameraSmoothing = 1.5
+
+[flying]
+
+	# Force du roulis de la caméra en pas chassés ou en déplacement latéral.
+	# Default: -10.0
+	strafingRollFactor = -10.0
+	# Force de l'inclinaison de la caméra en avançant ou en reculant.
+	# Default: 7.0
+	forwardVelocityPitchFactor = 7.0
+	# Force de l'inclinaison de la caméra due à la vitesse verticale.
+	# Default: 2.5
+	verticalVelocityPitchFactor = 2.5
+	# Douceur de l'inclinaison et du roulis de la caméra en déplacement horizontal.
+	# Default: 1.0
+	horizontalVelocitySmoothingFactor = 1.0
+	# Douceur de l'inclinaison de la caméra en déplacement vertical.
+	# Default: 1.0
+	verticalVelocitySmoothingFactor = 1.0
+	# Règle le lissage global de l'inclinaison et de l'orientation de la caméra. N'affecte pas le jeu (la visée).
+	# Default: 1.0
+	cameraSmoothing = 1.0
+
+[mounts]
+
+	# Force du roulis de la caméra en pas chassés ou en déplacement latéral.
+	# Default: 20.0
+	strafingRollFactor = 20.0
+	# Force de l'inclinaison de la caméra en avançant ou en reculant.
+	# Default: 3.5
+	forwardVelocityPitchFactor = 3.5
+	# Force de l'inclinaison de la caméra due à la vitesse verticale.
+	# Default: 2.5
+	verticalVelocityPitchFactor = 2.5
+	# Douceur de l'inclinaison et du roulis de la caméra en déplacement horizontal.
+	# Default: 1.0
+	horizontalVelocitySmoothingFactor = 1.0
+	# Douceur de l'inclinaison de la caméra en déplacement vertical.
+	# Default: 1.0
+	verticalVelocitySmoothingFactor = 1.0
+	# Règle le lissage global de l'inclinaison et de l'orientation de la caméra. N'affecte pas le jeu (la visée).
+	# Default: 1.0
+	cameraSmoothing = 1.0
+
+[vehicles]
+
+	# Force du roulis de la caméra en pas chassés ou en déplacement latéral.
+	# Default: 5.0
+	strafingRollFactor = 5.0
+	# Force de l'inclinaison de la caméra en avançant ou en reculant.
+	# Default: 3.5
+	forwardVelocityPitchFactor = 3.5
+	# Force de l'inclinaison de la caméra due à la vitesse verticale.
+	# Default: 5.0
+	verticalVelocityPitchFactor = 5.0
+	# Douceur de l'inclinaison et du roulis de la caméra en déplacement horizontal.
+	# Default: 1.0
+	horizontalVelocitySmoothingFactor = 1.0
+	# Douceur de l'inclinaison de la caméra en déplacement vertical.
+	# Default: 1.0
+	verticalVelocitySmoothingFactor = 1.0
+	# Règle le lissage global de l'inclinaison et de l'orientation de la caméra. N'affecte pas le jeu (la visée).
+	# Default: 0.0
+	cameraSmoothing = 0.0

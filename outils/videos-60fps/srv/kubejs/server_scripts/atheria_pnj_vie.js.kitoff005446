@@ -1,0 +1,405 @@
+// Atheria - PNJ vivants (Mika 3/12 : « que les PNJ aient un vrai comportement de PNJ de jeux vidéo triple A »).
+// Plan : https://claude.ai/artifact/WaFV7AS8rQ2p4JwRuW71fy. Un PNJ de quête n'est plus planté à sa place :
+//  - routine : il fait le tour de quelques points autour de sa place et y joue un geste (attiser le feu, fouiller un
+//    tonneau, balayer...), comme un personnage occupé ;
+//  - accueil : un joueur qui ne l'a jamais rencontré approche (rayon de la fiche) ; le PNJ s'interrompt, lui fait signe,
+//    vient à sa rencontre, s'arrête à deux pas, le regarde et ouvre lui-même le dialogue ;
+//  - adieu : quand le joueur s'éloigne après la conversation, le PNJ le salue de la main et reprend sa routine.
+// Tout ne tourne qu'autour des joueurs (un PNJ loin de tout joueur n'est pas chargé sur ce serveur), au plus toutes
+// les demi-secondes, et seulement pour les PNJ listés ici. Le gardien des PNJ (atheria_pnj_quete.js) laisse ces PNJ
+// bouger dans le rayon « laisse » et les remet à leur place au-delà.
+// Rien n'est joué pendant une cinématique ni avant la fin de l'intro du joueur.
+
+var VIE = {
+  periode: 10,
+  portee: 40,          // un joueur à moins de 40 blocs : le PNJ vit
+  fiches: {
+    'dialogue.bakoutoubo': {
+      place: [2413.5, 67, -2762.5],
+      laisse: 12,
+      vitesse: 0.55,
+      // [x, y, z, regard, geste, durée du geste en ticks]
+      routine: [
+        [2412.5, 67, -2756.5, -90, 'se_chauffer', 120],          // devant le feu de camp du hameau
+        [2412.5, 67, -2765.5, 90, 'sp_fouiller_dans_un_tas', 90], // le tonneau près de la case
+        [2413.5, 67, -2762.5, 45, 'balayer', 120]                 // sa place, devant la case 0
+      ],
+      accueil: { rayon: 12, sauf: 'bakoutoubo_rencontre', dialogue: 'bakoutoubo', signe: 'sp_faire_signe' },
+      adieu: { distance: 9, geste: 'sp_au_revoir' }
+    },
+    // Porte RN1 de Longoni : il fait les cent pas devant la guérite, arrête les nouveaux venus, se méfie des armes
+    // et des contaminés. Son « Vas-y, scanne-moi » lance le scanner (atheria_scanner + cinématique quete_rayek_scanner).
+    'dialogue.brigadier_rayek': {
+      place: [2479.5, 66, -2953.5],
+      laisse: 10,
+      vitesse: 0.5,
+      routine: [
+        [2483.5, 66, -2952.5, 0, 'regarder_au_loin', 100],      // milieu de la route, il surveille le sud
+        [2488.5, 66, -2952.5, 0, 'attendre', 80],               // côté est de l'entrée
+        [2479.5, 66, -2953.5, 0, 'sp_poings_sur_les_hanches', 100] // devant sa guérite
+      ],
+      accueil: {
+        rayon: 16, sauf: 'q_ch1_checkpoint', dialogue: 'brigadier_rayek', signe: 'sp_calmer',
+        cri: 'Rayek : Halte ! Approche doucement.',
+        arme: { geste: 'viser', cri: 'Rayek : Baisse ton arme. Tout de suite.' },
+        contamine: { effet: 'spore:mycelium_ef', geste: 'viser', cri: "Rayek : T'as les yeux qui virent, toi. Pas un pas de plus." }
+      },
+      adieu: { distance: 10, geste: 'sp_oui_de_la_tete' }
+    }
+  },
+  etats: {},
+  connexions: {}
+}
+
+function vieJ() {
+  if (!VIE.J) VIE.J = { AABB: Java.loadClass('net.minecraft.world.phys.AABB') }
+  return VIE.J
+}
+
+function vieDist2(a, x, z) { var dx = a.x - x, dz = a.z - z; return dx * dx + dz * dz }
+
+// le PNJ de la fiche, chargé près de sa place (le plus proche si un double traîne : le gardien s'en occupe)
+function vieTrouver(level, tag, f, st) {
+  if (st.e && st.e.isAlive() && st.e.level == level) return st.e
+  var p = f.place, best = null, bd = 1e9
+  level.getEntities(null, new (vieJ().AABB)(p[0] - f.laisse - 8, p[1] - 12, p[2] - f.laisse - 8, p[0] + f.laisse + 8, p[1] + 12, p[2] + f.laisse + 8)).forEach(e => {
+    if (!e.isAlive() || !e.tags.contains(tag) || String(e.type).indexOf('easy_npc') < 0) return
+    var d = vieDist2(e, p[0], p[2])
+    if (d < bd) { bd = d; best = e }
+  })
+  st.e = best
+  return best
+}
+
+// UUID texte de l'entité (le nom de la méthode change selon le remappage de KubeJS)
+function vieUuid(e) {
+  if (e.uuid) return String(e.uuid)
+  return String(e.getStringUuid())
+}
+
+function vieAller(e, x, y, z, v) {
+  try { return e.getNavigation().moveTo(x, y, z, v) } catch (x1) { return false }
+}
+
+function vieArreter(e) { try { e.getNavigation().stop() } catch (x) {} }
+
+function vieRegarder(e, yaw) {
+  try { e.setYRot(yaw); e.setYHeadRot(yaw); e.setYBodyRot(yaw) } catch (x) {}
+}
+
+function vieRegarderVers(e, cible) {
+  var yaw = Math.atan2(-(cible.x - e.x), cible.z - e.z) * 180 / Math.PI
+  vieRegarder(e, yaw)
+}
+
+function vieGeste(e, geste, duree) {
+  try { return atheriaEmoteJouer(e, geste, duree || 0, 0) } catch (x) { return 0 }
+}
+
+function vieCri(server, p, texte) {
+  if (!texte) return
+  server.runCommandSilent('title ' + p.username + ' actionbar ' + JSON.stringify({ text: String(texte), color: 'white' }))
+}
+
+// arme à feu (TaCZ) ou arme de mêlée en main
+function vieArme(p) {
+  var id = String(p.mainHandItem.id)
+  return id.indexOf('tacz:') == 0 || /sword|axe|machete|katana|spear|bat/.test(id)
+}
+
+function vieContamine(p, effet) {
+  try { if (typeof atheriaAEffet == 'function') return !!atheriaAEffet(p, effet) } catch (x) {}
+  try { return String(p.activeEffects).indexOf(effet.split(':')[1]) >= 0 } catch (x) { return false }
+}
+
+// le joueur peut-il être accueilli maintenant ?
+function vieDisponible(p) {
+  if (p.isSpectator() || p.isCreative()) return false
+  if (!p.tags.contains('atheria_intro_vue')) return false
+  try { if (atheriaCineProtege(p)) return false } catch (x) {}
+  // pas pendant l'arrivée (terrain qui charge), la vidéo d'intro ni les 6 premières secondes après la connexion
+  try { if (ARRIVEE.attente[p.username]) return false } catch (x) {}
+  try { if (INTRO_VIDEO.attente[p.username] || INTRO_VIDEO.video[p.username]) return false } catch (x) {}
+  var c = VIE.connexions[p.username]
+  if (c && Date.now() - c < 6000) return false
+  return true
+}
+
+function vieTour(server) {
+  var level = server.overworld(), joueurs = []
+  server.players.forEach(p => { if (String(p.level.dimension) == 'minecraft:overworld') joueurs.push(p) })
+  if (joueurs.length == 0) return
+  var t = server.tickCount
+  Object.keys(VIE.fiches).forEach(tag => {
+    var f = VIE.fiches[tag], st = VIE.etats[tag] || (VIE.etats[tag] = { mode: 'routine', i: 0, jusqua: 0, salues: {} })
+    var proches = joueurs.filter(p => vieDist2(p, f.place[0], f.place[2]) < VIE.portee * VIE.portee)
+    // un joueur parti loin sans lui avoir parlé sera de nouveau accueilli à son retour
+    Object.keys(st.salues).forEach(n => { if (!proches.some(p => p.username == n)) delete st.salues[n] })
+    if (proches.length == 0) { st.e = null; return }
+    var e = vieTrouver(level, tag, f, st)
+    if (!e) return
+
+    // accueil : le joueur le plus proche qui ne l'a jamais rencontré
+    if (f.accueil && (st.mode == 'routine' || st.mode == 'retour')) {
+      var nouveau = null, nd = 1e9
+      proches.forEach(p => {
+        if (p.tags.contains(f.accueil.sauf) || st.salues[p.username] || !vieDisponible(p)) return
+        var d = p.distanceToSqr(e)
+        if (d < f.accueil.rayon * f.accueil.rayon && d < nd) { nd = d; nouveau = p }
+      })
+      if (nouveau) {
+        st.mode = 'accueil'; st.qui = nouveau.username; st.jusqua = t + 400
+        st.salues[nouveau.username] = true
+        vieArreter(e); vieRegarderVers(e, nouveau)
+        st.depart = t + 25; st.prog = null; st.attente = 0; st.resigne = t; st.vise = 0
+        var co = f.accueil.contamine
+        if (co && vieContamine(nouveau, co.effet)) {
+          // contaminé : il le met en joue et le laisse venir à lui, sans approcher
+          vieGeste(e, co.geste, 80); vieCri(server, nouveau, co.cri); st.depart = t + 80; st.vise = t
+        } else {
+          vieGeste(e, f.accueil.signe, 40); vieCri(server, nouveau, f.accueil.cri)
+        }
+        console.info('[VIE] ' + tag + ' accueille ' + nouveau.username)
+        return
+      }
+    }
+
+    if (st.mode == 'accueil') {
+      var p = server.getPlayerList().getPlayerByName(st.qui)
+      if (!p || t > st.jusqua || p.distanceToSqr(e) > 30 * 30) { st.mode = 'retour'; st.i = 0; return }
+      var ar = f.accueil.arme
+      if (ar && vieArme(p) && p.distanceToSqr(e) < 20 * 20) {
+        // arme en main : il le tient en joue et attend qu'il la range
+        vieArreter(e); vieRegarderVers(e, p)
+        if (!st.vise || t - st.vise > 60) { if (!st.vise) vieCri(server, p, ar.cri); st.vise = t; vieGeste(e, ar.geste, 70) }
+        st.jusqua = Math.max(st.jusqua, t + 40); st.depart = Math.max(st.depart, t + 20)
+        return
+      }
+      if (t < st.depart) { vieRegarderVers(e, p); return }
+      var d = Math.sqrt(p.distanceToSqr(e))
+      if (d > 3.2) {
+        if (d > f.accueil.rayon + 6) { st.mode = 'retour'; st.i = 0; return }
+        // s'arrête à deux pas du joueur, sans quitter sa laisse ; bloqué (mur, laisse) : il attend en le regardant et
+        // refait signe toutes les 5 s, le dialogue s'ouvre quand le joueur vient à lui
+        var k = (d - 2.2) / d, x = e.x + (p.x - e.x) * k, z = e.z + (p.z - e.z) * k
+        var bloque = vieDist2({ x: x, z: z }, f.place[0], f.place[2]) > f.laisse * f.laisse
+        // pas de progrès en 2 s (mur, porte, détour impossible) : il attend 3 s avant de réessayer
+        if (!st.prog) st.prog = { t: t, d: d }
+        else if (t - st.prog.t >= 40) {
+          if (d > st.prog.d - 0.5) st.attente = t + 60
+          st.prog = { t: t, d: d }
+        }
+        if (st.attente && t < st.attente) bloque = true
+        // bloqué mais assez près (voiture, muret entre eux) : après 3 s, il lui parle d'où il est
+        var deLoin = bloque && d <= 8 && t - st.depart > 60
+        if (bloque && !deLoin) {
+          vieArreter(e); vieRegarderVers(e, p)
+          if (!st.resigne || t - st.resigne > 100) { st.resigne = t; vieGeste(e, f.accueil.signe, 40) }
+          st.jusqua = Math.max(st.jusqua, t + 20)   // il attend tant que le joueur reste dans les parages
+          if (t - st.depart > 20 * 30) { st.mode = 'retour'; st.i = 0 }
+        } else if (!deLoin) vieAller(e, x, p.y, z, f.vitesse)
+        if (!deLoin) return
+      }
+      vieArreter(e); vieRegarderVers(e, p)
+      st.mode = 'parle'; st.jusqua = t + 20 * 60 * 3
+      console.info('[VIE] ' + tag + ' parle à ' + p.username)
+      // le joueur se tourne vers lui (la caméra du dialogue part de la vue du joueur), puis le dialogue s'ouvre
+      server.runCommandSilent('execute as ' + p.username + ' at @s run tp @s ~ ~ ~ facing entity ' + vieUuid(e) + ' eyes')
+      server.runCommandSilent('recit dialogue ' + f.accueil.dialogue + ' ' + p.username + ' ' + vieUuid(e))
+      return
+    }
+
+    // une scène (scanner) le dirige : la routine attend
+    if (st.mode == 'scene') { if (t > st.jusqua) { st.mode = 'retour'; st.i = 0 } return }
+
+    if (st.mode == 'parle') {
+      var q = server.getPlayerList().getPlayerByName(st.qui)
+      if (!q || t > st.jusqua) { st.mode = 'retour'; st.i = 0; return }
+      if (q.distanceToSqr(e) > f.adieu.distance * f.adieu.distance) {
+        vieRegarderVers(e, q); vieGeste(e, f.adieu.geste, 40)
+        st.mode = 'retour'; st.i = 0; st.jusqua = t + 40
+      }
+      return
+    }
+
+    // routine (et retour après un accueil)
+    if (t < st.jusqua) return
+    var pt = f.routine[st.i % f.routine.length]
+    var ecart = Math.sqrt(vieDist2(e, pt[0], pt[2]))
+    if (ecart > 0.9) {
+      if (!st.marche || t - st.marche > 200) { st.marche = t; vieAller(e, pt[0], pt[1], pt[2], f.vitesse * 0.75) }
+      else if (e.getNavigation().isDone()) {
+        // chemin impossible ou fini un peu à côté : on passe au point suivant
+        if (ecart < 2.5) { st.marche = 0; vieRegarder(e, pt[3]); vieGeste(e, pt[4], pt[5]); st.jusqua = t + pt[5] + 10; st.i++ }
+        else { st.marche = 0; st.i++ }
+      }
+      return
+    }
+    st.marche = 0; st.mode = 'routine'
+    vieArreter(e); vieRegarder(e, pt[3])
+    vieGeste(e, pt[4], pt[5])
+    st.jusqua = t + pt[5] + 10
+    st.i++
+  })
+}
+
+ServerEvents.tick(event => {
+  var server = event.server
+  if (server.tickCount % VIE.periode != 3 || server.players.isEmpty()) return
+  try { vieTour(server) } catch (e) { console.error('[VIE] ' + e) }
+})
+
+PlayerEvents.loggedIn(event => { VIE.connexions[event.player.username] = Date.now() })
+
+PlayerEvents.loggedOut(event => {
+  delete VIE.connexions[event.player.username]
+  Object.keys(VIE.etats).forEach(k => { delete VIE.etats[k].salues[event.player.username] })
+})
+
+// Scanner de la PAF (porte RN1) : Rayek vient se planter devant le joueur, sort son appareil et le passe de la tête
+// aux pieds puis remonte (geste scanner_corps, appareil atheria:scanner_paf en main), et lit l'écran. Le seul effet est
+// le trait de lumière de l'appareil SUR le corps du joueur, à la hauteur où Rayek le tient (Mika 3/12 : pas de
+// particules autour du vide). La cinématique quete_rayek_scanner est calée sur ces temps. /atheria_scanner <joueur>
+// ticks : le geste commence 3,5 s après l'appel et dure 7,1 s ; Rayek retourne à sa guérite quand la caméra part sur
+// Longoni (12 s), pour ne pas rester planté sous le nez du joueur quand il reprend la main
+var VIE_SCAN = { depart: 70, geste: 142, fin: 244 }
+
+function vieScanner(server, nom) {
+  var tag = 'dialogue.brigadier_rayek', f = VIE.fiches[tag]
+  var st = VIE.etats[tag] || (VIE.etats[tag] = { mode: 'routine', i: 0, jusqua: 0, salues: {} })
+  var p0 = server.getPlayerList().getPlayerByName(nom)
+  if (!p0) return
+  var e = vieTrouver(server.overworld(), tag, f, st)
+  var debut = server.tickCount, lance = false
+  st.mode = 'scene'; st.jusqua = debut + VIE_SCAN.fin + 20
+  var son = (p, s, vol, ton) => server.runCommandSilent('playsound ' + s + ' master @a[distance=..16] ' + p.x.toFixed(1) + ' ' + (p.y + 1).toFixed(1) + ' ' + p.z.toFixed(1) + ' ' + vol + ' ' + ton)
+  var tour = () => {
+    var p = server.getPlayerList().getPlayerByName(nom), t = server.tickCount - debut
+    if (!p || (e && !e.isAlive())) { st.mode = 'retour'; st.i = 0; st.jusqua = 0; return }
+    var g = t - VIE_SCAN.depart
+    if (g < 0) {
+      // il vient à un pas et demi du joueur, sans courir
+      if (e) {
+        var d = Math.sqrt(p.distanceToSqr(e))
+        if (d > 1.8) { if (t % 10 < 2) { var k = (d - 1.5) / d; vieAller(e, e.x + (p.x - e.x) * k, p.y, e.z + (p.z - e.z) * k, f.vitesse) } }
+        else { vieArreter(e); vieRegarderVers(e, p) }
+      }
+    } else {
+      if (!lance) {
+        lance = true
+        if (e) {
+          // resté trop loin (obstacle) : il est posé à sa place devant le joueur, face à lui
+          var d2 = Math.sqrt(p.distanceToSqr(e))
+          if (d2 > 2.4) { var k2 = (d2 - 1.5) / d2; e.teleportTo(e.x + (p.x - e.x) * k2, p.y, e.z + (p.z - e.z) * k2) }
+          vieArreter(e); vieRegarderVers(e, p); vieGeste(e, 'scanner_corps', 0)
+        }
+      }
+      if (e) vieRegarderVers(e, p)
+      // hauteur de l'appareil : descend de la tête aux pieds (ticks 18 à 52), remonte (58 à 88)
+      var h = -1
+      if (g >= 18 && g <= 52) h = 1.75 - 1.5 * (g - 18) / 34
+      else if (g > 52 && g < 58) h = 0.25
+      else if (g >= 58 && g <= 88) h = 0.25 + 1.5 * (g - 58) / 30
+      if (h >= 0) {
+        // trait de lumière sur le corps, du côté de Rayek
+        var ux = e ? e.x - p.x : 0, uz = e ? e.z - p.z : -1, n = Math.sqrt(ux * ux + uz * uz) || 1
+        ux /= n; uz /= n
+        for (var i = -2; i <= 2; i++) {
+          var x = p.x + ux * 0.27 - uz * i * 0.11, z = p.z + uz * 0.27 + ux * i * 0.11
+          server.runCommandSilent('particle minecraft:dust{color:[0.35,1.0,0.5],scale:0.35} ' + x.toFixed(2) + ' ' + (p.y + h).toFixed(2) + ' ' + z.toFixed(2) + ' 0 0 0 0 1 force')
+        }
+        if (g % 8 < 2) son(p, 'minecraft:block.note_block.bit', 0.3, (1.5 + 0.3 * h).toFixed(2))
+      }
+      if (g >= 104 && g < 106) son(p, 'minecraft:block.note_block.chime', 0.55, 1.5)   // résultat à l'écran
+      if (g >= VIE_SCAN.geste + 4 && g < VIE_SCAN.geste + 6 && e) vieGeste(e, 'sp_oui_de_la_tete', 0)   // c'est bon, il passe
+      if (t >= VIE_SCAN.fin) { st.mode = 'retour'; st.i = 0; st.jusqua = 0; return }
+    }
+    server.scheduleInTicks(2, tour)
+  }
+  server.scheduleInTicks(2, tour)
+}
+
+// la case est-elle libre pour la caméra (pas de bloc plein) ?
+function vieLibre(level, x, y, z) {
+  try {
+    var b = level.getBlock(Math.floor(x), Math.floor(y), Math.floor(z))
+    return !b.blockState.isSolid()
+  } catch (x1) { return true }
+}
+
+// Bakoutoubo montre la route de Longoni (nœud longoni de son dialogue) : il se tourne vers le nord et regarde au loin.
+// La cinématique est fabriquée là où il se tient vraiment : par-dessus l'épaule du joueur, grue lente au-dessus du hameau
+// vers la Porte RN1, retour par-dessus l'épaule, plus près (cases serrées : tout reste dans l'axe, côté libre). Un seul
+// mouvement lent par plan.
+// /atheria_vie_route <joueur> prépare la scène, l'action « cinematique » du dialogue la lance. En cas de souci : le
+// fichier quete_bakoutoubo_route d'origine (origine fixe) sert de secours.
+function vieRoute(server, p) {
+  var tag = 'dialogue.bakoutoubo', f = VIE.fiches[tag], nom = String(p.username)
+  var st = VIE.etats[tag] || (VIE.etats[tag] = { mode: 'routine', i: 0, jusqua: 0, salues: {} })
+  try {
+    var e = vieTrouver(server.overworld(), tag, f, st)
+    if (!e || p.distanceToSqr(e) > 12 * 12) throw 'Bakoutoubo trop loin'
+    if (!VIE.R) VIE.R = { D: Java.loadClass('fr.atheria.recit.Donnees'), C: Java.loadClass('fr.atheria.recit.Donnees$Cinematique'), P: Java.loadClass('fr.atheria.recit.Protection'), JP: Java.loadClass('com.google.gson.JsonParser') }
+    var level = server.overworld(), bx = e.x, by = e.y, bz = e.z
+    var ax = p.x - bx, az = p.z - bz, d = Math.sqrt(ax * ax + az * az) || 1
+    ax /= d; az /= d
+    var nx = -az, nz = ax   // perpendiculaire à l'axe Bakoutoubo -> joueur
+    var r3 = v => Math.round(v * 100) / 100
+    // les cases du hameau sont serrées (ruelles de 2 à 3 blocs) : les plans proches restent dans l'axe, derrière le joueur
+    // (il vient de passer par là, c'est libre), avec un petit décalage d'épaule du côté libre
+    var libreEn = (k, c, h) => vieLibre(level, bx + ax * k + nx * c, by + h, bz + az * k + nz * c)
+    var premier = (liste, ok) => { for (var q = 0; q < liste.length; q++) if (ok(liste[q])) return liste[q]; return 0 }
+    var c1 = premier([0.5, -0.5, 0], c => libreEn(d + 1.5, c, 1.9) && libreEn(d + 1.0, c, 1.85))
+    // plan 1 : par-dessus l'épaule du joueur, Bakoutoubo en face qui se tourne vers la route ; plan 3 : même axe, plus près
+    var face = [
+      { pos: [r3(ax * (d + 1.6) + nx * c1), 1.95, r3(az * (d + 1.6) + nz * c1)] },
+      { pos: [r3(ax * (d + 1.25) + nx * c1), 1.9, r3(az * (d + 1.25) + nz * c1)] }
+    ]
+    var contre = [
+      { pos: [r3(ax * (d + 1.3) + nx * c1), 1.9, r3(az * (d + 1.3) + nz * c1)] },
+      { pos: [r3(ax * (d + 1.0) + nx * c1), 1.85, r3(az * (d + 1.0) + nz * c1)] }
+    ]
+    // la grue garde ses coordonnées du monde (au-dessus du hameau, vers la porte), quelle que soit la place de Bakoutoubo
+    var o = [2413, 67, -2762], g = (x, y, z) => [r3(o[0] + x - bx), r3(o[1] + y - by), r3(o[2] + z - bz)]
+    var sc = {
+      passable: 'toujours', origine: [r3(bx), r3(by), r3(bz)], attente: 0, entree: 1, bandes: true, debut_noir: false,
+      eviter_sol: true, montrer_joueur: true,
+      commandes_chaque_fois: ['recit dialogue bakoutoubo {joueur} @e[type=easy_npc:humanoid,tag=dialogue.bakoutoubo,limit=1,sort=nearest,distance=..40]'],
+      plans: [
+        { duree: 4.0, regard: [0, 1.55, 0], points: face },
+        { duree: 7.0, regard: g(66, 8, -192), points: [{ pos: g(4, 22, -20) }, { pos: g(8, 30, -34) }] },
+        { duree: 3.6, regard: [0, 1.55, 0], points: contre }
+      ],
+      evenements: [{ t: 0.5, texte: "Bakoutoubo : « Remonte la grande route vers le nord, deux cents pas à peu près. Tu verras des murs : c'est la Porte de Longoni. »", duree: 6.8 }]
+    }
+    // la scène prend la place de quete_bakoutoubo_route : l'action « cinematique » du dialogue, juste après, la lance
+    // (c'est elle qui ferme le dialogue) ; le fichier d'origine est gardé comme secours
+    var json = JSON.stringify(sc), cle = 'quete_bakoutoubo_route'
+    if (!VIE.routeSecours) VIE.routeSecours = VIE.R.D.CINEMATIQUES.get(cle)
+    VIE.R.D.CINEMATIQUES.put(cle, new VIE.R.C(json, 14.6, 'toujours', VIE.R.JP.parseString(json).getAsJsonObject()))
+    // il se tourne vers la porte (nord-est) et regarde au loin ; il revient au joueur pour le dernier plan
+    server.scheduleInTicks(16, () => { if (e.isAlive()) { vieRegarderVers(e, { x: 2479, z: -2954 }); vieGeste(e, 'regarder_au_loin', 190) } })
+    server.scheduleInTicks(218, () => {
+      var q = server.getPlayerList().getPlayerByName(nom)
+      if (q && e.isAlive()) { vieRegarderVers(e, q); vieGeste(e, 'sp_oui_de_la_tete', 0) }
+    })
+  } catch (x) {
+    console.warn('[VIE] route : ' + x)
+    try { if (VIE.routeSecours) VIE.R.D.CINEMATIQUES.put('quete_bakoutoubo_route', VIE.routeSecours) } catch (x2) {}
+  }
+}
+
+ServerEvents.commandRegistry(event => {
+  var Commands = event.commands, A = event.arguments
+  event.register(Commands.literal('atheria_scanner').requires(s => s.hasPermission(2))
+    .then(Commands.argument('joueur', A.PLAYER.create(event)).executes(ctx => {
+      var p = A.PLAYER.getResult(ctx, 'joueur')
+      vieScanner(ctx.source.server, String(p.username))
+      return 1
+    })))
+  event.register(Commands.literal('atheria_vie_route').requires(s => s.hasPermission(2))
+    .then(Commands.argument('joueur', A.PLAYER.create(event)).executes(ctx => {
+      vieRoute(ctx.source.server, A.PLAYER.getResult(ctx, 'joueur'))
+      return 1
+    })))
+})

@@ -1,0 +1,21 @@
+#Chien du hameau (visible uniquement par le joueur qu'il guide)
+[chien]
+	#Où le chien gratte puis apparaît : la porte de la case 0.
+	porte = "2411.5 66 -2759.5"
+	#Première étape : à côté de Bakoutoubo.
+	bakoutoubo = "2412.5 67 -2761.5"
+	#Deuxième étape : la porte RN1 de Longoni. Ensuite le chien suit le joueur jusqu'à la fin du prologue.
+	longoni = "2487.5 66 -2938.5"
+	#Tag posé par le dialogue de Bakoutoubo quand le joueur lui a parlé.
+	tag_bakoutoubo = "bakoutoubo_rencontre"
+	#Délai en ticks entre la commande « reveil » et le début du réveil (fin du zoom d'arrivée).
+	# Default: 0
+	# Range: 0 ~ 600
+	delai_reveil = 0
+	#Le chien grogne (pour son joueur seulement) quand un infecté approche.
+	alerte_infectes = true
+
+#Carte de survivant
+[carte]
+	#Mentions du verso : « id|libellé|tag ». La mention s'ajoute quand le joueur porte le tag.
+	mentions = ["recense|Recensé · PAF|q_ch1_checkpoint", "caf|Droits CAF|atheria_mention_caf", "coconi|Accueilli à Coconi|q_ch2_zaid", "peage|Péage RN1 réglé|q_ch2_peage"]

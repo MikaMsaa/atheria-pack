@@ -1,0 +1,193 @@
+{
+ "pnj": {
+  "nom": "Mzé Chébani"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "debut": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "atelier_vu"
+      ]
+     },
+     "aller": "retour"
+    },
+    {
+     "aller": "premiere"
+    }
+   ]
+  },
+  "premiere": {
+   "lignes": [
+    {
+     "texte": "Karibou, entre, entre. Et doucement avec les outils, hein. Ils ont amputé plus de monde que tu ne le penses."
+    },
+    {
+     "nom": "Toi",
+     "texte": "C'est quoi, ici ?"
+    },
+    {
+     "texte": "Les Ateliers de Longoni. Forge, armes, véhicules, tissage. Si t'as passé le sas, tu te sers."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "tag {joueur} add atelier_vu"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Pourquoi c'est ouvert à tout le monde ?",
+     "aller": "pourquoi"
+    },
+    {
+     "texte": "Ils sont où, les établis ?",
+     "aller": "box"
+    },
+    {
+     "texte": "Faut une fiche métier ?",
+     "aller": "fiche"
+    },
+    {
+     "texte": "C'est bon, je me débrouille.",
+     "fin": true
+    }
+   ]
+  },
+  "retour": {
+   "lignes": [
+    {
+     "texte": "Encore toi. Les établis ont pas bougé hein, ils sont collé au sol. J'ai vérifié."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Pourquoi c'est ouvert à tout le monde ?",
+     "aller": "pourquoi"
+    },
+    {
+     "texte": "Ils sont où, les établis ?",
+     "aller": "box"
+    },
+    {
+     "texte": "Faut une fiche métier ?",
+     "aller": "fiche"
+    },
+    {
+     "texte": "C'est bon, je me débrouille.",
+     "fin": true
+    }
+   ]
+  },
+  "menu": {
+   "lignes": [
+    {
+     "texte": "Autre chose ?"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Pourquoi c'est ouvert à tout le monde ?",
+     "aller": "pourquoi"
+    },
+    {
+     "texte": "Ils sont où, les établis ?",
+     "aller": "box"
+    },
+    {
+     "texte": "Faut une fiche métier ?",
+     "aller": "fiche"
+    },
+    {
+     "texte": "C'est bon, je me débrouille.",
+     "fin": true
+    }
+   ]
+  },
+  "pourquoi": {
+   "lignes": [
+    {
+     "texte": "Ordre du Commandant Pax. Un gars qui répare son arme ici, ça coûte moins cher qu'un gars qui vient en réclamer une à l'armurerie."
+    },
+    {
+     "texte": "Monter tout ça dehors, ça te prend des semaines et ça s'entend de loin. Ici au moins, t'as des murs."
+    },
+    {
+     "texte": "Tu ramènes tes pièces, tu repars avec ton truc. Moi je prête que les outils."
+    }
+   ],
+   "suite": "menu"
+  },
+  "armes": {
+   "lignes": [
+    {
+     "texte": "Deuxième box en partant de la gauche. Table d'armurier, établi à munitions, celui des accessoires, et la table des armes blanches au fond."
+    },
+    {
+     "texte": "La poudre et le cuivre, c'est toi qui les trouves. Je fais pas de crédit. Je vends même pas, en fait."
+    }
+   ],
+   "suite": "box"
+  },
+  "vehicules": {
+   "lignes": [
+    {
+     "texte": "Le box avec la fosse, à droite de la réserve. Châssis, moteurs, roues, sièges, compteurs, tout. Dix établis, un par truc."
+    },
+    {
+     "texte": "Fais tes essais avant la nuit. Un moteur, ça s'entend de loin. Et pas que par les vivants."
+    }
+   ],
+   "suite": "box"
+  },
+  "autres": {
+   "lignes": [
+    {
+     "texte": "Tout à gauche, la forge : enclume, fourneaux, table de forgeron, alambic. Tout à droite, le métier à tisser."
+    },
+    {
+     "texte": "Derrière moi, c'est la réserve. C'est fermé, et ça va le rester."
+    }
+   ],
+   "suite": "box"
+  },
+  "fiche": {
+   "lignes": [
+    {
+     "texte": "Officiellement, oui. Une fiche métier par outil, tamponnée par le brigadier Rayek."
+    },
+    {
+     "texte": "Mais bon, mon tampon a plus d'encre depuis l'An 12. Sers-toi. Si on te demande, tu faisais la queue au guichet."
+    }
+   ],
+   "suite": "menu"
+  },
+  "box": {
+   "lignes": [
+    {
+     "texte": "Lequel ? Ils sont tous dans la même rangée, tu peux pas te perdre. Enfin, normalement."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Les armes",
+     "aller": "armes"
+    },
+    {
+     "texte": "Les véhicules",
+     "aller": "vehicules"
+    },
+    {
+     "texte": "La forge et le reste",
+     "aller": "autres"
+    },
+    {
+     "texte": "Autre chose",
+     "aller": "menu"
+    }
+   ]
+  }
+ }
+}

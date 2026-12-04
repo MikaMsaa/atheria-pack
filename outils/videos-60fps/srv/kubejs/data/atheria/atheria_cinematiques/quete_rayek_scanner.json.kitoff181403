@@ -1,0 +1,174 @@
+{
+  "_aide": "Démo PNJ vivants 2 (Mika 3/12, plan https://claude.ai/artifact/WaFV7AS8rQ2p4JwRuW71fy). Le joueur accepte le scanner de Rayek : il est placé au milieu de l'entrée de la Porte RN1 (2485.5 66 -2952.5, l'origine), la caméra tourne autour de lui pendant que l'anneau du scanner (/atheria_scanner, atheria_pnj_vie.js) descend et remonte, puis elle passe sous la herse, monte au-dessus du mur et montre Longoni, et redescend derrière le joueur. Fin sans noir : Récit 1.1.0 rend la vue de jeu, puis atheria_accueil.js fait la photo PAF (il attend la fin de la scène).",
+  "passable": "toujours",
+  "origine": [
+    2485.5,
+    66,
+    -2952.5
+  ],
+  "attente": 0,
+  "entree": 1,
+  "bandes": true,
+  "debut_noir": false,
+  "eviter_sol": true,
+  "plans": [
+    {
+      "duree": 5.4,
+      "regard": [
+        0,
+        1.1,
+        0
+      ],
+      "points": [
+        {
+          "pos": [
+            -1.6,
+            1.9,
+            2.0
+          ]
+        },
+        {
+          "pos": [
+            1.2,
+            1.8,
+            2.3
+          ]
+        },
+        {
+          "pos": [
+            2.4,
+            1.6,
+            0
+          ]
+        },
+        {
+          "pos": [
+            1.4,
+            1.5,
+            -2.0
+          ]
+        },
+        {
+          "pos": [
+            -0.4,
+            1.7,
+            -2.6
+          ]
+        }
+      ]
+    },
+    {
+      "duree": 4.2,
+      "regard": [
+        0,
+        4,
+        -90
+      ],
+      "points": [
+        {
+          "pos": [
+            -0.4,
+            1.7,
+            -2.6
+          ]
+        },
+        {
+          "pos": [
+            0,
+            2.0,
+            -7
+          ]
+        },
+        {
+          "pos": [
+            0,
+            2.6,
+            -11
+          ]
+        },
+        {
+          "pos": [
+            0,
+            8,
+            -19
+          ]
+        },
+        {
+          "pos": [
+            0,
+            17,
+            -32
+          ]
+        }
+      ]
+    },
+    {
+      "duree": 2.2,
+      "regard": [
+        -10,
+        3,
+        -110
+      ],
+      "points": [
+        {
+          "pos": [
+            0,
+            17,
+            -32
+          ]
+        },
+        {
+          "pos": [
+            -1,
+            18,
+            -35
+          ]
+        }
+      ]
+    },
+    {
+      "duree": 3.0,
+      "regard": [
+        0,
+        1.5,
+        0
+      ],
+      "points": [
+        {
+          "pos": [
+            -1,
+            18,
+            -35
+          ]
+        },
+        {
+          "pos": [
+            1,
+            9.5,
+            -8
+          ]
+        },
+        {
+          "pos": [
+            2.6,
+            2.4,
+            2.8
+          ]
+        }
+      ]
+    }
+  ],
+  "evenements": [
+    {
+      "t": 0.4,
+      "texte": "Rayek : « Bon. Scanner, fiche, tampon. Et tu touches à rien. »",
+      "duree": 4.2
+    },
+    {
+      "t": 6.2,
+      "titre": "Longoni",
+      "sous_titre": "Le seul endroit de l'île qui a encore des murs.",
+      "duree": 4.5
+    }
+  ]
+}

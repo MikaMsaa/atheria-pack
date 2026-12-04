@@ -1,0 +1,79 @@
+{
+ "pnj": {
+  "nom": "Iwania"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "q_ch2_iwania": {
+   "lignes": [
+    {
+     "texte": "C'est mon mari. Il est parti chercher des médicaments, ça fait 11 ans. Tu l'as vu ?"
+    },
+    {
+     "texte": "D'accord. Merci de me l'avoir ramenée."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Lui rendre la photo",
+     "actions": [
+      {
+       "commande": "execute as {joueur} if items entity @s container.* atheria:photo_famille run tag @s add q_ch2_iwania"
+      },
+      {
+       "commande": "clear {joueur} atheria:photo_famille 1"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      }
+     ],
+     "fin": true
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} s_incliner 0 1"
+    }
+   ]
+  },
+  "q_ch2_iwania_fait": {
+   "texte": "J'aime les hommes insistants.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_main_sur_le_c_ur 100"
+    }
+   ]
+  },
+  "repos": {
+   "texte": "…",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} regarder_au_loin 200"
+    }
+   ]
+  },
+  "debut": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "q_ch2_iwania"
+      ]
+     },
+     "aller": "q_ch2_iwania_fait"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_ch2_zaid"
+      ]
+     },
+     "aller": "q_ch2_iwania"
+    },
+    {
+     "aller": "repos"
+    }
+   ]
+  }
+ }
+}

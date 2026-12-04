@@ -1,0 +1,420 @@
+﻿12:29:44 pose : scripts et donnees serveur de main (139 scripts), robot, phases situations
+12:29:45 lancement partie sur Atheria (Prism PID 8376), RAM libre 7143 Mo
+12:29:55 jeu PID 7252 a 11 s
+12:30:02 FENETRE installateur « Atheria · mise à jour » a 18 s
+12:30:08 jeu PID 24040 a 24 s
+12:30:12 jeu PID 7252 a 27 s
+12:31:22 T+97s ecran ouvre net.minecraft.client.gui.screens.GenericMessageScreen (?)
+12:31:57 JALON moteur son (menu) a 132 s
+12:32:12 T+147s ecran ouvre net.minecraft.client.gui.screens.GenericMessageScreen (?)
+12:32:12 T+147s ecran ferme net.minecraft.client.gui.screens.GenericMessageScreen apres 1796373132.0 s
+12:32:12 T+147s ecran ouvre net.minecraft.client.gui.screens.GenericMessageScreen (?)
+12:32:12 T+147s ecran ferme net.minecraft.client.gui.screens.GenericMessageScreen apres 1796373132.1 s
+12:32:12 T+147s ecran ouvre net.minecraft.client.gui.screens.GenericMessageScreen (?)
+12:32:12 T+147s ecran ferme net.minecraft.client.gui.screens.GenericMessageScreen apres 1796373132.2 s
+12:32:33 T+169s ecran ouvre net.minecraft.client.gui.screens.ProgressScreen (?)
+12:32:33 T+169s ecran ferme net.minecraft.client.gui.screens.GenericMessageScreen apres 1796373153.0 s
+12:32:35 T+170s ecran ouvre net.minecraft.client.gui.screens.LevelLoadingScreen (?)
+12:32:35 T+170s ecran ferme net.minecraft.client.gui.screens.ProgressScreen apres 1796373154.7 s
+12:32:35 JALON chargement du monde a 171 s
+12:32:40 T+176s ecran ouvre net.minecraft.client.gui.screens.ReceivingLevelScreen (?)
+12:32:40 T+176s ecran ferme net.minecraft.client.gui.screens.LevelLoadingScreen apres 1796373160.6 s
+12:32:44 T+180s ecran ouvre net.minecraft.client.gui.screens.ReceivingLevelScreen (9 65 9)
+12:32:44 T+180s ecran ferme net.minecraft.client.gui.screens.ReceivingLevelScreen apres 1796373164.4 s
+12:32:54 T+189s coeur etape attente 2409 66 -2759 memoire ? i/s 0
+12:32:55 TAS utilise 3816 Mo ; processus 6740 Mo ; RAM libre 615 Mo
+12:32:55 T+191s ecran ferme net.minecraft.client.gui.screens.ReceivingLevelScreen apres 1.4 s
+12:32:57 T+193s etape 0 situations
+12:33:02 T+198s etape 1 nuit
+12:33:02 T+198s FILM 10_nuit_horde 90
+12:33:02 film 10_nuit_horde (90 s max) PID 9540
+12:33:03 T+199s coeur etape nuit 2409 66 -2759 memoire ? i/s 9
+12:33:12 T+207s IMAGE 10_nuit
+12:33:13 T+209s MESURE nuit : 15 i/s, 1% bas 6 i/s, pire image 163 ms, >50ms 108, >100ms 18, >250ms 0, >1s 0, 146 images, memoire ?
+12:33:13 T+209s etape 2 horde
+12:33:15 T+210s coeur etape horde 2409 66 -2759 memoire ? i/s 14
+12:33:24 T+219s coeur etape horde 2409 66 -2759 memoire ? i/s 26
+12:33:33 T+229s coeur etape horde 2409 66 -2759 memoire ? i/s 35
+12:33:43 T+239s coeur etape horde 2409 66 -2759 memoire ? i/s 42
+12:33:53 T+249s coeur etape horde 2409 66 -2759 memoire ? i/s 54
+12:33:55 TAS utilise 4113 Mo ; processus 6523 Mo ; RAM libre 541 Mo
+12:33:57 T+252s IMAGE 11_horde
+12:33:59 T+254s MESURE horde : 36 i/s, 1% bas 11 i/s, pire image 223 ms, >50ms 122, >100ms 9, >250ms 0, >1s 0, 1608 images, memoire ?
+12:33:59 T+254s etape 3 horde fin
+12:33:59 T+254s FILMFIN
+12:33:59 film 10_nuit_horde arrete (fin demandee)
+12:33:59 T+255s infectes a 80 blocs pendant la horde : 11
+12:34:00 T+256s etape 4 combat
+12:34:00 T+256s FILM 11_combat 40
+12:34:00 film 11_combat (40 s max) PID 3024
+12:34:02 T+258s etape 5 combat ennemis
+12:34:03 T+259s etape 6 combat coups
+12:34:03 T+259s coeur etape combat coups 2485 68 -2861 memoire ? i/s 14
+12:34:14 T+269s coeur etape combat coups 2485 68 -2861 memoire ? i/s 21
+12:34:16 T+271s MESURE combat coups : 21 i/s, 1% bas 8 i/s, pire image 134 ms, >50ms 79, >100ms 7, >250ms 0, >1s 0, 252 images, memoire ?
+12:34:16 T+271s combat : 0 coups, vie 18.69565200805664
+12:34:16 T+271s FILMFIN
+12:34:16 film 11_combat arrete (fin demandee)
+12:34:16 T+271s etape 7 mort
+12:34:16 T+271s FILM 12_mort 40
+12:34:16 film 12_mort (40 s max) PID 26240
+12:34:16 T+272s MORT joueur MikaMsaa a 2485 68 -2861 cause genericKill
+12:34:17 T+273s ecran ouvre fr.atheria.hud.Mort (2485 68 -2861)
+12:34:21 T+276s IMAGE mort_ecran
+12:34:24 T+279s coeur etape mort 2485 68 -2861 memoire ? i/s 68
+12:34:25 T+280s boutons [] -> aucun
+12:34:25 T+280s boutons [] -> aucun
+12:34:25 T+280s boutons [] -> aucun
+12:34:25 T+280s boutons [] -> aucun
+12:34:32 T+287s ecran ouvre net.minecraft.client.gui.screens.ReceivingLevelScreen (2485 68 -2861)
+12:34:32 T+287s ecran ferme fr.atheria.hud.Mort apres 15.1 s
+12:34:32 T+287s REAPPARITION a 2408 67 -2758 inventaire 0 piles
+12:34:32 T+287s ecran ferme net.minecraft.client.gui.screens.ReceivingLevelScreen apres 0.3 s
+12:34:32 T+287s IMAGE 13_apres_mort
+12:34:33 T+289s etape 8 apres mort
+12:34:33 T+289s FILMFIN
+12:34:34 film 12_mort arrete (fin demandee)
+12:34:34 T+289s apres mort : 2408 66 -2758 vie 20
+12:34:35 T+290s coeur etape apres mort 2408 66 -2758 memoire ? i/s 21
+12:34:37 T+293s MESURE apres mort : 32 i/s, 1% bas 8 i/s, pire image 130 ms, >50ms 18, >100ms 4, >250ms 0, >1s 0, 154 images, memoire ?
+12:34:37 T+293s etape 9 peage refus
+12:34:44 T+299s coeur etape peage refus 1591 69 -59 memoire ? i/s 28
+12:34:47 T+303s etape 10 peage refus 2
+12:34:47 T+303s FILM 13_peage_refus 40
+12:34:47 film 13_peage_refus (40 s max) PID 26524
+12:34:47 T+303s ecran ouvre fr.atheria.hud.Menus (1591 69 -59)
+12:34:50 T+306s boutons [] -> aucun
+12:34:53 T+308s ecran inconnu ferme fr.atheria.hud.Menus
+12:34:53 T+308s boutons [] -> aucun
+12:34:53 T+308s ecran ferme fr.atheria.hud.Menus apres 6.0 s
+12:34:54 T+309s coeur etape peage refus 2 1591 69 -59 memoire ? i/s 31
+12:34:56 TAS utilise 3230 Mo ; processus 6477 Mo ; RAM libre 631 Mo
+12:35:04 T+320s coeur etape peage refus 2 1591 69 -59 memoire ? i/s 59
+12:35:11 T+326s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:11 T+326s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 15.5
+12:35:11 T+326s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:11 T+326s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 17.5
+12:35:12 T+327s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:12 T+327s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:12 T+327s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:13 T+328s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 16.5
+12:35:13 T+328s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 17
+12:35:13 T+328s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 17.5
+12:35:13 T+328s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:13 T+328s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:13 T+328s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:13 T+328s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:14 T+329s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 17
+12:35:14 T+329s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 19
+12:35:14 T+329s coeur etape peage refus 2 1593 69 -58 memoire ? i/s 30
+12:35:14 T+330s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 18
+12:35:14 T+330s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:14 T+330s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:14 T+330s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:14 T+330s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:15 T+331s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:15 T+331s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:15 T+331s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:15 T+331s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:15 T+331s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 16.5
+12:35:15 T+331s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 17.5
+12:35:16 T+332s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 15
+12:35:16 T+332s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:16 T+332s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:16 T+332s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:17 T+333s IMAGE 14_peage_refus
+12:35:18 T+333s MESURE peage refus 2 : 39 i/s, 1% bas 14 i/s, pire image 108 ms, >50ms 58, >100ms 2, >250ms 0, >1s 0, 1175 images, memoire ?
+12:35:18 T+333s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 19
+12:35:18 T+333s etape 11 peage payer
+12:35:18 T+334s FILMFIN
+12:35:18 film 13_peage_refus arrete (fin demandee)
+12:35:18 T+334s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 18.5
+12:35:18 T+334s ecran ouvre fr.atheria.hud.Menus (1594 69 -58)
+12:35:18 T+334s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 18.5
+12:35:18 T+334s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:18 T+334s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:19 T+335s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:19 T+335s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:19 T+335s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 16.5
+12:35:19 T+335s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 17.5
+12:35:19 T+335s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 16.5
+12:35:19 T+335s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:19 T+335s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:19 T+335s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:20 T+336s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:20 T+336s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 18
+12:35:20 T+336s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 17.5
+12:35:20 T+336s boutons [] -> aucun
+12:35:20 T+336s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 18.5
+12:35:20 T+336s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:20 T+336s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:20 T+336s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:21 T+337s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:21 T+337s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:21 T+337s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:21 T+337s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:35:21 T+337s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 16.5
+12:35:22 T+338s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:22 T+338s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:22 T+338s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:22 T+338s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:22 T+338s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:35:23 T+338s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:23 T+338s ecran inconnu ferme fr.atheria.hud.Menus
+12:35:23 T+339s boutons [] -> aucun
+12:35:23 T+339s ecran ferme fr.atheria.hud.Menus apres 6.0 s
+12:35:24 T+339s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:35:24 T+339s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:24 T+339s coeur etape peage payer 1597 69 -63 memoire ? i/s 35
+12:35:24 T+339s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:25 T+340s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:35:25 T+340s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 17.5
+12:35:25 T+340s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:25 T+340s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:26 T+341s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:35:26 T+341s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:26 T+341s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:27 T+342s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:27 T+342s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:27 T+342s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 15
+12:35:27 T+342s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:27 T+342s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:28 T+343s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:28 T+343s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 16
+12:35:28 T+344s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:28 T+344s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:35:28 T+344s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:28 T+344s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:28 T+344s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:29 T+345s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 16
+12:35:29 T+345s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:29 T+345s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:35:30 T+346s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:30 T+346s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:30 T+346s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:30 T+346s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:30 T+346s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:35:30 T+346s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 17
+12:35:31 T+347s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 14.5
+12:35:31 T+347s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 16
+12:35:31 T+347s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:31 T+347s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:31 T+347s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:31 T+347s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:31 T+347s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:35:32 T+348s IMAGE 15_peage_paye
+12:35:34 T+349s etape 12 peage etat
+12:35:34 T+349s peage : laissez-passer jusqu a 0, bons 64
+12:35:34 T+349s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:35:34 T+349s DEGAT ENTRANT joueur : arrow par easy_npc:humanoid montant 16.5
+12:35:34 T+349s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:35:34 T+349s etape 13 tempete
+12:35:34 T+349s FILM 14_tempete 40
+12:35:34 film 14_tempete (40 s max) PID 20672
+12:35:35 T+351s DEGAT ENTRANT joueur : fall par personne montant 1
+12:35:35 T+351s coeur etape tempete 2361 66 -3000 memoire ? i/s 10
+12:35:44 T+359s coeur etape tempete 2361 66 -3000 memoire ? i/s 5
+12:35:54 T+369s coeur etape tempete 2361 66 -3000 memoire ? i/s 14
+12:35:57 TAS utilise 3461 Mo ; processus 6395 Mo ; RAM libre 654 Mo
+12:35:57 T+373s IMAGE 16_tempete
+12:35:59 T+374s MESURE tempete : 11 i/s, 1% bas 3 i/s, pire image 424 ms, >50ms 206, >100ms 71, >250ms 11, >1s 0, 279 images, memoire ?
+12:35:59 T+374s etape 14 tempete fin
+12:35:59 T+374s FILMFIN
+12:35:59 film 14_tempete arrete (fin demandee)
+12:36:00 T+376s etape 15 lune de sang
+12:36:00 T+376s FILM 15_lune_sang 60
+12:36:00 film 15_lune_sang (60 s max) PID 14372
+12:36:04 T+379s coeur etape lune de sang 2361 66 -3000 memoire ? i/s 14
+12:36:14 T+390s coeur etape lune de sang 2361 66 -3000 memoire ? i/s 18
+12:36:20 T+396s IMAGE 17_lune_sang
+12:36:21 T+397s MESURE lune de sang : 23 i/s, 1% bas 10 i/s, pire image 108 ms, >50ms 106, >100ms 2, >250ms 0, >1s 0, 464 images, memoire ?
+12:36:21 T+397s etape 16 lune cine
+12:36:21 T+397s ecran ouvre fr.atheria.recit.client.EcranCinematique (2361 66 -3000)
+12:36:24 T+399s coeur etape lune cine 2361 66 -3000 memoire ? i/s 25
+12:36:32 T+408s ecran ferme fr.atheria.recit.client.EcranCinematique apres 11.5 s
+12:36:34 T+410s coeur etape lune cine 2361 66 -3000 memoire ? i/s 18
+12:36:38 T+414s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:36:39 T+415s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:36:40 T+416s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:36:40 T+416s MESURE lune cine : 19 i/s, 1% bas 8 i/s, pire image 143 ms, >50ms 175, >100ms 7, >250ms 0, >1s 0, 380 images, memoire ?
+12:36:40 T+416s etape 17 lune fin
+12:36:40 T+416s FILMFIN
+12:36:41 film 15_lune_sang arrete (fin demandee)
+12:36:41 T+416s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:36:41 T+416s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:36:42 T+417s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:36:42 T+417s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:36:42 T+417s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:36:42 T+417s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:36:43 T+418s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:36:43 T+418s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:36:43 T+419s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:36:43 T+419s etape 18 zoom connexion
+12:36:43 T+419s FILM 16_zoom 20
+12:36:43 film 16_zoom (20 s max) PID 22360
+12:36:43 T+419s ecran ouvre fr.atheria.recit.client.EcranCinematique (2360 66 -2997)
+12:36:44 T+420s coeur etape zoom connexion 2361 66 -2997 memoire ? i/s 38
+12:36:47 T+422s ecran ferme fr.atheria.recit.client.EcranCinematique apres 3.8 s
+12:36:50 T+426s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:36:51 T+427s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:36:52 T+428s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:36:53 T+428s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:36:54 T+429s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:36:55 T+430s coeur etape zoom connexion 2364 66 -2997 memoire ? i/s 17
+12:36:55 T+430s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:36:55 T+430s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:36:55 T+431s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:36:55 T+431s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:36:57 TAS utilise 4511 Mo ; processus 6342 Mo ; RAM libre 717 Mo
+12:36:57 T+432s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:36:57 T+432s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:36:57 T+432s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:36:57 T+432s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:36:58 T+433s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:36:58 T+433s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:36:58 T+433s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:36:58 T+433s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:36:59 T+434s MESURE zoom connexion : 23 i/s, 1% bas 10 i/s, pire image 106 ms, >50ms 89, >100ms 1, >250ms 0, >1s 0, 342 images, memoire ?
+12:36:59 T+434s etape 19 gaz
+12:36:59 T+434s FILMFIN
+12:36:59 film 16_zoom arrete (fin demandee)
+12:36:59 T+435s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:36:59 T+435s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:36:59 T+435s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:36:59 T+435s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:00 T+436s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:00 T+436s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:00 T+436s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:00 T+436s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:00 T+436s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:00 T+436s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:00 T+436s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:00 T+436s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:01 T+437s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:01 T+437s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:02 T+437s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:02 T+437s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:02 T+437s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:02 T+437s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:02 T+437s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:03 T+438s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:03 T+438s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:03 T+438s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:03 T+438s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:03 T+438s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:04 T+439s IMAGE 18_gaz
+12:37:05 T+440s etape 20 cargaison
+12:37:05 T+441s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:05 T+441s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:05 T+441s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:05 T+441s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:05 T+441s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:06 T+441s coeur etape cargaison 2367 66 -2997 memoire ? i/s 31
+12:37:06 T+441s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:06 T+441s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:06 T+441s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:06 T+441s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:06 T+441s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:06 T+441s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:06 T+441s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:06 T+442s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:06 T+442s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:06 T+442s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:07 T+442s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:07 T+442s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:07 T+442s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:07 T+442s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:07 T+442s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:08 T+443s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:08 T+443s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:08 T+443s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:08 T+443s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:08 T+443s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:09 T+444s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:09 T+444s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:09 T+444s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:09 T+444s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:09 T+444s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:10 T+445s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:10 T+445s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:10 T+445s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:10 T+445s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:10 T+445s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:10 T+446s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:10 T+446s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:10 T+446s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:11 T+447s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:11 T+447s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:11 T+447s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:11 T+447s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:11 T+447s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:12 T+448s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:12 T+448s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:12 T+448s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:12 T+448s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:12 T+448s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:13 T+448s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:13 T+448s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:13 T+449s IMAGE 19_cargaison
+12:37:14 T+450s etape 21 prime
+12:37:15 T+451s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:15 T+451s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:15 T+451s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:15 T+451s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:15 T+451s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:15 T+451s coeur etape prime 2367 66 -2997 memoire ? i/s 33
+12:37:15 T+451s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:15 T+451s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:15 T+451s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:15 T+451s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:15 T+451s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:15 T+451s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:15 T+451s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:15 T+451s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:16 T+452s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:16 T+452s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:16 T+452s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:16 T+452s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:16 T+452s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:17 T+452s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:17 T+452s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:18 T+453s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:18 T+453s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:18 T+453s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:18 T+453s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:18 T+453s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:19 T+454s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:19 T+454s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:19 T+454s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:19 T+454s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:19 T+454s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:19 T+455s IMAGE 20_prime
+12:37:21 T+456s etape 22 prime fin
+12:37:21 T+456s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:21 T+456s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:21 T+456s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:22 T+457s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:22 T+457s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:22 T+457s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:22 T+457s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:22 T+457s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:22 T+457s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:22 T+457s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:22 T+457s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:22 T+457s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:22 T+457s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:22 T+457s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:22 T+457s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:23 T+458s IMAGE 21_zone
+12:37:24 T+460s etape 23 fin
+12:37:24 T+460s RESUME 9 mesures, 0 dialogues ouverts, duree 6 min
+12:37:24 T+460s FIN
+12:37:24 T+460s FORCES 0 :
+12:37:24 T+460s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:24 T+460s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 5.5
+12:37:24 T+460s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 8.5
+12:37:24 T+460s DEGAT ENTRANT joueur : atheria_gaz par personne montant 1
+12:37:24 T+460s DEGAT ENTRANT joueur : mob par easy_npc:humanoid montant 7
+12:37:32 jeu quitte proprement
+12:37:34 RESULTAT fini ; jalons moteur son (menu)=132s, chargement du monde=171s
+12:37:34 FIN_PILOTE

@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "fr.atheria.correctifs.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["FirstAidReloadMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

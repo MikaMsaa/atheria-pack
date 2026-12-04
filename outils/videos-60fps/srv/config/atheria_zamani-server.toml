@@ -1,0 +1,16 @@
+#Vitesse d'un dinosaure monté = sa vitesse de marche x ce nombre (0,6 : un T-Rex va comme un bon cheval).
+# Default: 0.6
+# Range: 0.1 ~ 2.0
+vitesse_monture = 0.6
+#Multiplie le nombre de repas pour apprivoiser (1 = normal, 0,5 = deux fois plus vite).
+# Default: 1.0
+# Range: 0.1 ~ 5.0
+repas_multiplicateur = 1.0
+#Nombre de repas maximum, même pour les plus gros (brachiosaure, patagotitan).
+# Default: 12
+# Range: 1 ~ 64
+repas_max = 12
+#Hauteur adulte minimum (en blocs) pour qu'une espèce puisse être montée.
+# Default: 1.75
+# Range: 0.5 ~ 10.0
+taille_monture = 1.75

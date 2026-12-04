@@ -1,0 +1,32 @@
+{
+ "nom": "videos-60fps-arrivee2",
+ "fil": "quetes",
+ "type": "script",
+ "priorite": 4,
+ "ram_mo": 6500,
+ "duree_max_min": 40,
+ "attente_max_min": 720,
+ "verrou": "file",
+ "client": true,
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\videos-60fps\\tourner.ps1",
+ "arguments": [
+  "-Srv",
+  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\videos-60fps\\srv",
+  "-Monde",
+  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\trailer\\copies\\carte-gel-definitif-20261201",
+  "-Jeu",
+  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\instances\\Atheria-videos\\minecraft",
+  "-Instance",
+  "Atheria-videos",
+  "-Prism",
+  "C:\\Users\\El-Afdal\\AppData\\Local\\Programs\\PrismLauncher\\prismlauncher.exe",
+  "-Ffmpeg",
+  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\ffmpeg\\bin\\ffmpeg.exe",
+  "-Joueur",
+  "MikaMsaa",
+  "-Plans",
+  "04-arrivee-longoni",
+  "-Fenetre"
+ ],
+ "note": "Reprise plan 04 (joueur neuf)"
+}

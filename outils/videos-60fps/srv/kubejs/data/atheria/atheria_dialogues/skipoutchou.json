@@ -1,0 +1,80 @@
+{
+ "pnj": {
+  "nom": "Skipoutchou"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "q_ch3_skip_ok": {
+   "texte": "Mets ce brassard comme un eldien. Chez nous, ça veut dire que tu soignes d'abord et tu poses les questions après."
+  },
+  "q_ch3_skip_refus": {
+   "texte": "Faudra choisir à un moment. Ça arrive toujours."
+  },
+  "q_ch3_skip": {
+   "lignes": [
+    {
+     "texte": "La voix, c'est un guet. Mais sur un truc elle ment pas : la porteuse existe. Je l'ai vue."
+    },
+    {
+     "nom": "Toi",
+     "texte": "Pourquoi tu la cherches ?"
+    },
+    {
+     "texte": "J'étais infirmière au CHM pendant la Grande Chiasse. J'ai vu des toilettes être bouché en l'espace d'une heure. Je veux plus jamais entendre une salle entière suffoquer à cause de l'odeur."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Rejoindre les Goblini.",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "tag {joueur} add q_ch3_skip"
+      },
+      {
+       "commande": "give {joueur} atheria:brassard_rouge 1"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      }
+     ],
+     "aller": "q_ch3_skip_ok"
+    },
+    {
+     "texte": "Je choisis pas de camp pour l'instant.",
+     "style": "refuser",
+     "aller": "q_ch3_skip_refus"
+    }
+   ]
+  },
+  "q_ch3_skip_fait": {
+   "texte": "Tu veux que j'te pique le fion ou quoi ?"
+  },
+  "repos": {
+   "texte": "Les Goblini, on a pas de chef. Enfin il est juste mort."
+  },
+  "debut": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "q_ch3_skip"
+      ]
+     },
+     "aller": "q_ch3_skip_fait"
+    },
+    {
+     "si": {
+      "tag": [
+       "acte_3"
+      ]
+     },
+     "aller": "q_ch3_skip"
+    },
+    {
+     "aller": "repos"
+    }
+   ]
+  }
+ }
+}

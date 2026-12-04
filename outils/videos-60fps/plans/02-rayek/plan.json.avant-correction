@@ -1,0 +1,7 @@
+{"nom":"rayek-checkpoint","duree_max_s":90,"hud":true,"vue":"epaule","joueur":"banc","commun":true,
+ "avant":["time set 1000","weather clear","gamerule doDaylightCycle false","gamerule doWeatherCycle false",
+  "tag Capture remove q_ch1_checkpoint","tp Capture 2485.5 66 -2885.5",{"attendre":4},
+  "tp Capture 2485.5 66 -2930.5 facing 2485 67 -2955",{"attendre":5}],
+ "etapes":[{"attendre":2},"tp Capture 2485.5 66 -2943.5 facing 2483 67 -2953",
+  {"attendre_log":"brigadier_rayek parle","max_s":30},{"attendre":2},
+  {"repeter":3,"etapes":[{"attendre":3.5},{"touche":"space"}]},{"attendre":2.5},{"touche":"1"},{"attendre":24},{"fin":true}]}

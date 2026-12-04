@@ -1,0 +1,63 @@
+#Sends relative mouse position and clicking
+sendMouseInfo = true
+#Sends a calculated rate of typing
+sendTypingSpeed = true
+#Sends when you open a Gui and what Gui
+sendActiveGui = true
+#Sends when you go idle/return
+sendIdleState = true
+#Enables/disables idle visual in the server player list tab screen
+showIdleStatesInPlayerList = true
+#Enables/disables idle visual above player head
+showIdleStatesInPlayerAboveHead = true
+#Setting false disables all animations
+showPlayerAnimations = true
+#Enables/disables typing animation
+showPlayerAnimation_Typing = true
+#Enables/disables idle animation
+showPlayerAnimation_Idle = true
+#Enables/disables GUI animation
+showPlayerAnimation_Gui = true
+#Show any Gui that isn't chat typing related in world
+showPlayerActiveNonChatGui = true
+#Show the chat typing Gui in world
+showPlayerActiveChatGui = true
+#Fallback to chest GUI if no exact match for modded GUIs
+showPlayerActiveGuiIfNotExactMatch = true
+#Show 'Player is typing...' on the chat screen
+screenTypingVisible = true
+#String to use when too many people are typing
+screenTypingMultiplePlayersText = "Several people are typing"
+#String to use next to the typing player(s) name
+screenTypingText = " is typing"
+#Max characters before switching to 'Several people are typing'
+# Default: 50
+# Range: 1 ~ 200
+screenTypingCharacterLimit = 50
+#X position adjustment for typing indicator
+# Default: 0
+# Range: -1000 ~ 1000
+screenTypingRelativePosition_X = 0
+#Y position adjustment for typing indicator
+# Default: 0
+# Range: -1000 ~ 1000
+screenTypingRelativePosition_Y = 0
+#Plays a sound when a player opens some Guis
+playScreenOpenSounds = true
+#Plays a subtle sound when a player clicks their mouse in a Gui
+playMouseClickSounds = true
+#Adjusts the size of the gui visual that appears in front of a player. 1.0 is the default
+#size; the range is deliberately capped at 3.0 so the panel cannot fill the screen.
+# Default: 1.0
+# Range: 0.5 ~ 3.0
+particleSizeScale = 1.0
+#Delay between ticks to accept and update GUI images
+# Default: 10
+# Range: 1 ~ 100
+tickReceiveAndRenderRateOfGUIUpdates = 10
+#Privacy: don't send detailed GUI info
+dontSendDetailedGUIInfo = false
+#Privacy: don't send item transfer info
+dontSendItemInfo = false
+#Show own dynamic guis in 3rd person
+showGuisForYourOwnPlayerIn3rdPerson = true

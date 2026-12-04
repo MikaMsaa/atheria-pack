@@ -1,0 +1,175 @@
+{
+ "pnj": {
+  "nom": "Brigadière Kayssi"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "q_ch1_kayssi_ok": {
+   "texte": "Réfléchis vite. C'est la clé de Kamel ou ta place ici. Pas les deux."
+  },
+  "q_ch1_kayssi_refus": {
+   "texte": "Le Commandant aime pas attendre. L'offre tient tant qu'il change pas d'avis."
+  },
+  "q_ch1_kayssi": {
+   "lignes": [
+    {
+     "texte": "Le Commandant Pax sait que t'aides Kamel. Il te propose une vraie place, à graille, un toit, un vrai gun. Tu nous passe la clé, et t'es des nôtres."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Je vais y réfléchir.",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "tag {joueur} add q_ch1_kayssi"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      }
+     ],
+     "aller": "q_ch1_kayssi_ok"
+    },
+    {
+     "texte": "Non. Je ne deviendrai pas un keuf corrompu.",
+     "style": "refuser",
+     "aller": "q_ch1_kayssi_refus"
+    }
+   ]
+  },
+  "q_ch1_kayssi_fait": {
+   "texte": "T'as ce qu'il te faut. Bouge."
+  },
+  "kayssi_bandes": {
+   "lignes": [
+    {
+     "texte": "Donne-moi les bandes. J'ai pas envie de tirer."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "T'étais au courant, pour Rayade ?",
+     "actions": [],
+     "aller": "kayssi_rayade"
+    },
+    {
+     "texte": "Lui montrer le journal de Pax",
+     "actions": [
+      {
+       "commande": "execute as {joueur} if items entity @s container.* atheria:archive_33 run tag @s add q_ch5_kayssi"
+      },
+      {
+       "commande": "execute as {joueur} if items entity @s container.* atheria:archive_33 run tag @s add kayssi_alliee"
+      },
+      {
+       "commande": "execute as {joueur} if items entity @s container.* atheria:archive_33 run tellraw @s {\"text\":\"Kayssi combattra Pax au final.\",\"color\":\"gold\"}"
+      }
+     ],
+     "aller": "kayssi_allie"
+    },
+    {
+     "texte": "Lui donner les cassettes",
+     "actions": [
+      {
+       "commande": "execute as {joueur} if items entity @s container.* atheria:cassette_salto run clear @s atheria:cassette_salto 1"
+      },
+      {
+       "commande": "execute as {joueur} if items entity @s container.* atheria:cassette_salto run tag @s add q_ch5_kayssi"
+      },
+      {
+       "commande": "execute as {joueur} if items entity @s container.* atheria:cassette_salto run tag @s add cassettes_rendues"
+      },
+      {
+       "commande": "execute as {joueur} if items entity @s container.* atheria:cassette_salto run scoreboard players add @s aura_paf 2"
+      },
+      {
+       "commande": "execute as {joueur} if items entity @s container.* atheria:cassette_salto run scoreboard players add #pax_puissance atheria 1"
+      }
+     ],
+     "aller": "kayssi_merci"
+    }
+   ]
+  },
+  "kayssi_rayade": {
+   "lignes": [
+    {
+     "texte": "Je savais qu'il y avait des noms. Pas lesquels. J'ai signé des ordres sans trop poser de questions. J'avoue que j'ai été conne sur ce coup là."
+    }
+   ]
+  },
+  "kayssi_allie": {
+   "lignes": [
+    {
+     "texte": "...Depuis le début, c'est lui qui décide pour tout le monde. Au CHM, je vais le niquer ce fumier."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} lire 80"
+    }
+   ]
+  },
+  "kayssi_merci": {
+   "lignes": [
+    {
+     "texte": "Merci de ta coopération. Le Commandant saura que t'as été raisonnable."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} regarder_au_loin 80"
+    }
+   ]
+  },
+  "kayssi_apres": {
+   "lignes": [
+    {
+     "texte": "On se reverra au CHM. Essaie d'être du bon côté du mur, cette fois."
+    }
+   ]
+  },
+  "repos": {
+   "texte": "Circule. Le Commandant Pax n'aime pas les attroupements."
+  },
+  "debut": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "q_ch5_kayssi"
+      ]
+     },
+     "aller": "kayssi_apres"
+    },
+    {
+     "si": {
+      "tag": [
+       "acte_4",
+       "traversee_ok"
+      ]
+     },
+     "aller": "kayssi_bandes"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_ch1_kayssi"
+      ]
+     },
+     "aller": "q_ch1_kayssi_fait"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_ch1_kamel"
+      ]
+     },
+     "aller": "q_ch1_kayssi"
+    },
+    {
+     "aller": "repos"
+    }
+   ]
+  }
+ }
+}

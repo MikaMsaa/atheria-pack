@@ -1,0 +1,23 @@
+{
+ "pnj": {
+  "nom": "K2"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "repos": {
+   "texte": "Tatakae !",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} garde_boxe 100"
+    }
+   ]
+  },
+  "debut": {
+   "aiguillage": [
+    {
+     "aller": "repos"
+    }
+   ]
+  }
+ }
+}

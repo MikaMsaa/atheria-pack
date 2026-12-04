@@ -1,0 +1,27 @@
+{
+    "nom":  "beta-seg8-longoni-correctif",
+    "fil":  "test-beta",
+    "type":  "script",
+    "script":  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+    "arguments":  [
+                      "-Mode",
+                      "partie",
+                      "-MaxMin",
+                      "18",
+                      "-Instance",
+                      "Atheria",
+                      "-Phases",
+                      "longoni",
+                      "-JarTest",
+                      "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\atheria-correctifs-mod\\atheria_correctifs-1.0.1.jar",
+                      "-JarCible",
+                      "atheria_correctifs-1.0.0.jar"
+                  ],
+    "verrou":  "file",
+    "client":  true,
+    "priorite":  5,
+    "ram_mo":  5500,
+    "duree_max_min":  30,
+    "attente_max_min":  720,
+    "note":  "Test beta : verification Recit 1.1.2 / HUD 1.1.7 et analyse de Longoni"
+}

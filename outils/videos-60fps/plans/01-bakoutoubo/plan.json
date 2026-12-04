@@ -1,0 +1,7 @@
+{"nom":"bakoutoubo-accueil","duree_max_s":110,"hud":true,"vue":"epaule","joueur":"banc","commun":true,
+ "avant":["gamerule sendCommandFeedback false","time set 1500","weather clear","gamerule doDaylightCycle false","gamerule doWeatherCycle false",
+  "tag Capture remove bakoutoubo_rencontre","tag Capture remove bakoutoubo_route",
+  "tp Capture 2480.5 80 -2760.5 90 3",{"attendre":13},"tp Capture 2427.5 67 -2760.5 90 3",{"touche":"6"},{"attendre":4}],
+ "etapes":[{"attendre":4},{"touche":"w","tenir":1.2},{"attendre_log":"bakoutoubo parle","max_s":20},{"attendre":5},
+  {"repeter":5,"etapes":[{"touche":"space"},{"attendre":5}]},
+  {"touche":"2"},{"attendre":12},{"touche":"space"},{"attendre":5},{"touche":"space"},{"attendre":5},{"touche":"4"},{"attendre":6},{"fin":true}]}

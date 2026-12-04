@@ -1,0 +1,226 @@
+{
+ "_aide": "Exemple de dialogue. Pour le brancher sur un PNJ : /tag @e[type=easy_npc:humanoid,limit=1,sort=nearest] add dialogue.exemple_guetteur, puis clic droit dessus. Ou par commande : /recit dialogue exemple_guetteur @p. Quêtes FTB : un choix avec \"style\": \"accepter\" et l'action {\"quete\": \"<id>\", \"faire\": \"terminer\"} valide la quête d'acceptation ; \"style\": \"refuser\" pour refuser. Conditions possibles : quete_finie, quete_pas_finie, quete_commencee. L'id 18E3F63CE79A6298 ci-dessous est la 1re quête du chapitre 1, pour la démonstration : à remplacer par une vraie quête d'acceptation. \"camera\": false coupe les plans de caméra.",
+ "pnj": {
+  "nom": "Le guetteur",
+  "son": "minecraft:block.note_block.hat",
+  "hauteur": 0.85
+ },
+ "debut": "accueil",
+ "noeuds": {
+  "accueil": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": "guetteur_rencontre"
+     },
+     "aller": "retour"
+    },
+    {
+     "aller": "premiere"
+    }
+   ]
+  },
+  "premiere": {
+   "lignes": [
+    "Doucement. Les mains là où je les vois.",
+    "... T'as pas l'air mordu. T'as de la chance, ou t'es prudent.",
+    {
+     "nom": "Toi",
+     "texte": "Je cherche un coin tranquille."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+    },
+    {
+     "tag": "guetteur_rencontre"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "T'as du boulot pour moi ?",
+     "aller": "mission",
+     "si": {
+      "sans_tag": "contrat_guetteur"
+     },
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Toi aussi t'entends la radio ?",
+     "aller": "radio",
+     "si": {
+      "tag": "radio_voix"
+     },
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Y a de l'eau, par ici ?",
+     "aller": "eau",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Je repasse plus tard.",
+     "fin": true
+    }
+   ]
+  },
+  "mission": {
+   "lignes": [
+    "La pharmacie, deux rues plus bas. Personne y est retourné depuis la première nuit.",
+    "Ramène ce que tu trouves. Je te dirai où dormir sans te faire bouffer."
+   ],
+   "choix": [
+    {
+     "texte": "J'y vais.",
+     "style": "accepter",
+     "aller": "accepte",
+     "actions": [
+      {
+       "tag": "contrat_guetteur"
+      },
+      {
+       "quete": "18E3F63CE79A6298",
+       "faire": "terminer"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "aller": "refus",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+    }
+   ]
+  },
+  "accepte": {
+   "lignes": [
+    "Ok. Passe par derrière, la vitrine est piégée."
+   ],
+   "suite": "fin",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 100"
+    }
+   ]
+  },
+  "refus": {
+   "lignes": [
+    "Azy comme tu veux. L'offre tiendra pas longtemps par contre."
+   ],
+   "suite": "fin",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules 100"
+    }
+   ]
+  },
+  "radio": {
+   "lignes": [
+    "Le Bénara... Tout le monde l'entend, la nuit. Personne en revient.",
+    "Si t'y vas quand même, passe par les toits. Les rues, c'est à eux."
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} parler_radio 100"
+    },
+    {
+     "commande": "tag @s add rep_guetteur_1"
+    }
+   ],
+   "suite": "fin"
+  },
+  "eau": {
+   "lignes": [
+    "Le ruisseau au nord. Fais-la bouillir, sinon ton estomac vas le regretter toute la nuit.",
+    "Tiens. J'en ai plus besoin."
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_boire 100"
+    },
+    {
+     "commande": "give @s minecraft:glass_bottle 2"
+    }
+   ],
+   "suite": "fin"
+  },
+  "retour": {
+   "lignes": [
+    "Encore toi. T'es toujours vivant, alors."
+   ],
+   "choix": [
+    {
+     "texte": "La pharmacie, c'est fait.",
+     "aller": "fin",
+     "si": {
+      "tag": "contrat_guetteur",
+      "quete_finie": "18E3F63CE79A6298"
+     }
+    },
+    {
+     "texte": "T'as du boulot pour moi ?",
+     "aller": "mission",
+     "si": {
+      "sans_tag": "contrat_guetteur"
+     },
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Redis-moi pour le Bénara.",
+     "aller": "radio",
+     "si": {
+      "tag": "radio_voix"
+     }
+    },
+    {
+     "texte": "Rien, je passais.",
+     "fin": true
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+    }
+   ]
+  },
+  "fin": {
+   "lignes": [
+    "Reste dans l'ombre."
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+    }
+   ]
+  }
+ }
+}

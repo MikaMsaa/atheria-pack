@@ -1,0 +1,44 @@
+{
+  "repeatableInSameSession": false,
+  "playlistLoop": false,
+  "conditionDelay": 0.0,
+  "replayOnReconnect": false,
+  "disableLoadingScreen": false,
+  "protectPlayer": true,
+  "freezeWorld": false,
+  "excludePlayers": [],
+  "excludeTeams": [],
+  "excludeOps": false,
+  "waitingRoom": {
+    "enabled": false,
+    "requiredPlayers": 0,
+    "requiredPlayerNames": [],
+    "requiredTeams": [],
+    "allowLeave": false,
+    "allowChat": false,
+    "startMode": "auto",
+    "background": "#000000",
+    "title": null,
+    "titlePosition": "center",
+    "titleAlignment": "center",
+    "titleScale": 1.0,
+    "description": null,
+    "descriptionPosition": "center",
+    "descriptionAlignment": "center",
+    "descriptionScale": 1.0,
+    "counter": "%current_players%/%required_players%\n%missing_players%",
+    "counterPosition": "center",
+    "counterAlignment": "center",
+    "counterScale": 1.0
+  },
+  "enabled": true,
+  "repeatable": false,
+  "videos": [
+    {
+      "source": "videos/atheria_intro.mp4",
+      "skippable": false,
+      "videoLoop": false,
+      "videoVolume": 0.8
+    }
+  ]
+}

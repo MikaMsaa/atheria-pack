@@ -1,0 +1,79 @@
+{
+ "pnj": {
+  "nom": "Kamel"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "q_ch2_feu": {
+   "lignes": [
+    {
+     "texte": "Rayade, il filmait tout. La barge, les paysages, les moussos... 300 abonnés, et il faisait comme si tout le monde attendait sa vidéo. Je lui disais de lâcher son tél. Il me répondait que les gens avaient besoin de voir que la vie continuait. Il pensait trop qu'il avait du buzz miskine."
+    },
+    {
+     "texte": "J'ai gardé sa dernière cassette. Tiens."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Écouter",
+     "actions": [
+      {
+       "commande": "tag {joueur} add q_ch2_feu"
+      },
+      {
+       "commande": "give {joueur} atheria:cassette_rnboi 1"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      }
+     ],
+     "fin": true
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} reflechir 60 1"
+    }
+   ]
+  },
+  "q_ch2_feu_fait": {
+   "texte": "T'es pas censé me voir toi normalement.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+    }
+   ]
+  },
+  "repos": {
+   "texte": "…",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} se_chauffer 200"
+    }
+   ]
+  },
+  "debut": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "q_ch2_feu"
+      ]
+     },
+     "aller": "q_ch2_feu_fait"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_ch2_kamel"
+      ]
+     },
+     "aller": "q_ch2_feu"
+    },
+    {
+     "aller": "repos"
+    }
+   ]
+  }
+ }
+}

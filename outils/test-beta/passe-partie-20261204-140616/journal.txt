@@ -1,0 +1,144 @@
+﻿14:06:19 pose : scripts et donnees serveur de main (139 scripts), robot, phases survie
+14:06:19 jar de test pose a la place de atheria_correctifs-1.0.0.jar (sha1 D2DE3336)
+14:06:20 lancement partie sur Atheria (Prism PID 2804), RAM libre 7317 Mo
+14:06:29 jeu PID 25972 a 10 s
+14:06:37 FENETRE installateur « Atheria · mise à jour » a 18 s
+14:06:43 jeu PID 25496 a 24 s
+14:07:01 jeu PID 25972 a 41 s
+14:08:06 T+107s ecran ouvre net.minecraft.client.gui.screens.GenericMessageScreen (?)
+14:08:40 JALON moteur son (menu) a 141 s
+14:08:55 T+156s ecran ouvre net.minecraft.client.gui.screens.GenericMessageScreen (?)
+14:08:55 T+156s ecran ferme net.minecraft.client.gui.screens.GenericMessageScreen apres 1796378935.5 s
+14:08:56 T+156s ecran ouvre net.minecraft.client.gui.screens.GenericMessageScreen (?)
+14:08:56 T+156s ecran ferme net.minecraft.client.gui.screens.GenericMessageScreen apres 1796378935.6 s
+14:08:56 T+156s ecran ouvre net.minecraft.client.gui.screens.GenericMessageScreen (?)
+14:08:56 T+156s ecran ferme net.minecraft.client.gui.screens.GenericMessageScreen apres 1796378935.7 s
+14:09:16 T+176s ecran ouvre net.minecraft.client.gui.screens.ProgressScreen (?)
+14:09:16 T+176s ecran ferme net.minecraft.client.gui.screens.GenericMessageScreen apres 1796378955.9 s
+14:09:17 T+178s ecran ouvre net.minecraft.client.gui.screens.LevelLoadingScreen (?)
+14:09:17 T+178s ecran ferme net.minecraft.client.gui.screens.ProgressScreen apres 1796378957.4 s
+14:09:18 JALON chargement du monde a 179 s
+14:09:24 T+184s ecran ouvre net.minecraft.client.gui.screens.ReceivingLevelScreen (?)
+14:09:24 T+184s ecran ferme net.minecraft.client.gui.screens.LevelLoadingScreen apres 1796378963.4 s
+14:09:27 T+188s ecran ouvre net.minecraft.client.gui.screens.ReceivingLevelScreen (9 65 9)
+14:09:27 T+188s ecran ferme net.minecraft.client.gui.screens.ReceivingLevelScreen apres 1796378967.4 s
+14:09:37 T+197s coeur etape attente 2412 66 -2751 memoire ? i/s 0
+14:09:38 TAS utilise 3694 Mo ; processus 6378 Mo ; RAM libre 809 Mo
+14:09:38 T+199s ecran ferme net.minecraft.client.gui.screens.ReceivingLevelScreen apres 1.3 s
+14:09:40 T+201s ecran ouvre net.minecraft.client.gui.screens.TitleScreen (2412 66 -2751)
+14:09:40 T+201s ecran ferme net.minecraft.client.gui.screens.TitleScreen apres 0.0 s
+14:09:40 T+201s ecran ouvre fr.atheria.recit.client.EcranCinematique (2412 66 -2751)
+14:09:40 T+201s etape 0 sv depart
+14:09:44 T+204s ecran ferme fr.atheria.recit.client.EcranCinematique apres 3.7 s
+14:09:45 T+206s GEL image de 1997 ms pendant sv depart
+14:09:47 T+208s coeur etape sv depart 2485 68 -2861 memoire ? i/s 1
+14:09:49 T+209s etape 1 sv etat depart
+14:09:49 T+209s SURVIE depart : vie 4.7/20, faim 20, effets [mining_fatigue 2, slowness 2], filtre 24 s, expo air 102 s ; thirst:player_thirst={enable:1b,exhaustion:0.0f,quenched:0,thirst:17} ; firstaid:damage_model={acutePainIntensity:0.0f,addictionPulseTicks:0,addictionPulseType:0,addictionValue:0.0f,adrenalineBurstCooldownTicks:0,adrenalineBurstTicks:0,adrenalineExposureTicks:0,adrenalineFatiguePending:0b,adrenalineFatigueTicksLeft:0,adrenalineFatigueTriggered:0b,adrenalineHeartbeatTriggerId:0,adrenalineInjectionTicks:0,adrenalineLevel:0,adrenalineTicks:0,audioMuteTicks:0,body:{health:2.4f,maxHealth:8},chronicPainIntensity:0.
+14:09:50 T+210s etape 2 sv soif attente
+14:09:50 T+210s FILM 30_soif_soins 110
+14:09:50 film 30_soif_soins (110 s max) PID 8152
+14:09:57 T+218s coeur etape sv soif attente 2485 68 -2861 memoire ? i/s 11
+14:10:07 T+228s coeur etape sv soif attente 2485 68 -2861 memoire ? i/s 22
+14:10:09 T+230s SURVIE apres 20 s de faim forcee (la soif doit avoir baisse) : vie 4.7/20, faim 0, effets [mining_fatigue 2, slowness 2, hunger 61], filtre 24 s, expo air 102 s ; thirst:player_thirst={enable:1b,exhaustion:-0.20260021f,quenched:0,thirst:17} ; firstaid:damage_model={acutePainIntensity:0.0f,addictionPulseTicks:0,addictionPulseType:0,addictionValue:0.0f,adrenalineBurstCooldownTicks:0,adrenalineBurstTicks:0,adrenalineExposureTicks:0,adrenalineFatiguePending:0b,adrenalineFatigueTicksLeft:0,adrenalineFatigueTriggered:0b,adrenalineHeartbeatTriggerId:0,adrenalineInjectionTicks:0,adrenalineLevel:0,adrenalineTicks:0,audioMuteTicks:0,body:{health:2.4f,maxHealth:8},chronicPainIntensity:0.
+14:10:09 T+230s etape 3 sv boire prep
+14:10:10 T+231s en main (potion) : case 0
+14:10:11 T+232s etape 4 sv boire
+14:10:14 T+234s IMAGE 30_boire
+14:10:15 T+236s SURVIE apres avoir bu une bouteille d eau : vie 4.7/20, faim 0, effets [mining_fatigue 2, slowness 2], filtre 24 s, expo air 102 s ; thirst:player_thirst={enable:1b,exhaustion:7.0035458E-6f,quenched:11,thirst:20} ; firstaid:damage_model={acutePainIntensity:0.0f,addictionPulseTicks:0,addictionPulseType:0,addictionValue:0.0f,adrenalineBurstCooldownTicks:0,adrenalineBurstTicks:0,adrenalineExposureTicks:0,adrenalineFatiguePending:0b,adrenalineFatigueTicksLeft:0,adrenalineFatigueTriggered:0b,adrenalineHeartbeatTriggerId:0,adrenalineInjectionTicks:0,adrenalineLevel:0,adrenalineTicks:0,audioMuteTicks:0,body:{health:2.4f,maxHealth:8},chronicPainIntensity:0.
+14:10:15 T+236s etape 5 sv manger prep
+14:10:15 T+236s en main (bread) : case 1
+14:10:16 T+237s etape 6 sv manger
+14:10:17 T+238s SURVIE apres avoir mange du pain : vie 4.7/20, faim 4, effets [mining_fatigue 2, slowness 2], filtre 24 s, expo air 102 s ; thirst:player_thirst={enable:1b,exhaustion:7.0035458E-6f,quenched:11,thirst:20} ; firstaid:damage_model={acutePainIntensity:0.0f,addictionPulseTicks:0,addictionPulseType:0,addictionValue:0.0f,adrenalineBurstCooldownTicks:0,adrenalineBurstTicks:0,adrenalineExposureTicks:0,adrenalineFatiguePending:0b,adrenalineFatigueTicksLeft:0,adrenalineFatigueTriggered:0b,adrenalineHeartbeatTriggerId:0,adrenalineInjectionTicks:0,adrenalineLevel:0,adrenalineTicks:0,audioMuteTicks:0,body:{health:2.4f,maxHealth:8},chronicPainIntensity:0.
+14:10:17 T+238s etape 7 sv chute
+14:10:17 T+238s coeur etape sv chute 2485 77 -2861 memoire ? i/s 32
+14:10:18 T+239s DEGAT ENTRANT joueur : fall par personne montant 8
+14:10:20 T+240s IMAGE 31_apres_chute
+14:10:21 T+242s SURVIE apres une chute de 11 blocs : vie 2.2/20, faim 4, effets [mining_fatigue 2, slowness 2], filtre 24 s, expo air 102 s ; thirst:player_thirst={enable:1b,exhaustion:7.0035458E-6f,quenched:11,thirst:20} ; firstaid:damage_model={acutePainIntensity:0.33500057f,addictionPulseTicks:0,addictionPulseType:0,addictionValue:0.0f,adrenalineBurstCooldownTicks:0,adrenalineBurstTicks:0,adrenalineExposureTicks:0,adrenalineFatiguePending:0b,adrenalineFatigueTicksLeft:0,adrenalineFatigueTriggered:0b,adrenalineHeartbeatTriggerId:0,adrenalineInjectionTicks:0,adrenalineLevel:0,adrenalineTicks:0,audioMuteTicks:0,body:{health:0.926667f,maxHealth:8},chronicPain
+14:10:21 T+242s etape 8 sv bandage prep
+14:10:22 T+243s en main (bandage) : case 3
+14:10:22 T+243s etape 9 sv bandage
+14:10:22 T+243s ecran ouvre ichttt.mods.firstaid.client.gui.GuiHealthScreen (2485 68 -2861)
+14:10:22 T+243s IMAGE ecran_first_aid
+14:10:25 T+245s ecran First Aid : boutons [Tête | Bras Gauche | Jambe Gauche | Pied Gauche | Corps | Bras Droit | Jambe Droite | Pied Droit | Annuler]
+14:10:25 T+245s soin sur : Jambe Gauche
+14:10:25 T+245s ecran ferme ichttt.mods.firstaid.client.gui.GuiHealthScreen apres 2.0 s
+14:10:28 T+248s coeur etape sv bandage 2485 68 -2861 memoire ? i/s 19
+14:10:32 T+253s IMAGE 32_soin
+14:10:34 T+255s SURVIE 8 s apres le bandage : vie 2.2/20, faim 4, effets [mining_fatigue 2, slowness 2], filtre 24 s, expo air 102 s ; thirst:player_thirst={enable:1b,exhaustion:7.0035458E-6f,quenched:11,thirst:20} ; firstaid:damage_model={acutePainIntensity:0.0f,addictionPulseTicks:0,addictionPulseType:0,addictionValue:0.0f,adrenalineBurstCooldownTicks:0,adrenalineBurstTicks:0,adrenalineExposureTicks:0,adrenalineFatiguePending:0b,adrenalineFatigueTicksLeft:0,adrenalineFatigueTriggered:0b,adrenalineHeartbeatTriggerId:0,adrenalineInjectionTicks:0,adrenalineLevel:0,adrenalineTicks:0,audioMuteTicks:0,body:{health:0.926667f,maxHealth:8},chronicPainIntensi
+14:10:34 T+255s etape 10 sv soif fin
+14:10:34 T+255s FILMFIN
+14:10:35 film 30_soif_soins arrete (fin demandee)
+14:10:36 T+256s etape 11 sv air
+14:10:36 T+256s FILM 31_air_toxique 60
+14:10:36 film 31_air_toxique (60 s max) PID 28924
+14:10:36 T+256s DEGAT ENTRANT joueur : fall par personne montant 8
+14:10:37 T+257s coeur etape sv air 2921 68 -889 memoire ? i/s 8
+14:10:38 TAS utilise 4702 Mo ; processus 6147 Mo ; RAM libre 563 Mo
+14:10:39 T+260s IMAGE 33_air_entree
+14:10:41 T+262s etape 12 sv air sans masque
+14:10:47 T+268s coeur etape sv air sans masque 2921 68 -889 memoire ? i/s 30
+14:10:53 T+274s IMAGE 34_air_sans_masque
+14:10:55 T+275s SURVIE zone rouge sans masque depuis 20 s : vie 1.0/20, faim 4, effets [mining_fatigue 2, slowness 2, poison 1], filtre 24 s, expo air 122 s ; thirst:player_thirst={enable:1b,exhaustion:7.0035458E-6f,quenched:11,thirst:20} ; firstaid:damage_model={acutePainIntensity:0.0f,addictionPulseTicks:0,addictionPulseType:0,addictionValue:0.0f,adrenalineBurstCooldownTicks:0,adrenalineBurstTicks:0,adrenalineExposureTicks:0,adrenalineFatiguePending:0b,adrenalineFatigueTicksLeft:0,adrenalineFatigueTriggered:0b,adrenalineHeartbeatTriggerId:0,adrenalineInjectionTicks:0,adrenalineLevel:0,adrenalineTicks:0,audioMuteTicks:0,body:{health:0.0f,maxHealth:8},chronicPainIntensity:0.
+14:10:55 T+275s etape 13 sv air masque
+14:10:57 T+278s coeur etape sv air masque 2921 68 -889 memoire ? i/s 25
+14:11:03 T+284s IMAGE 35_air_masque
+14:11:04 T+285s FILMFIN
+14:11:05 film 31_air_toxique arrete (fin demandee)
+14:11:05 T+285s SURVIE zone rouge avec masque artisanal et filtre depuis 10 s : vie 1.0/20, faim 4, effets [mining_fatigue 2, slowness 2], filtre 14 s, expo air 0 s ; thirst:player_thirst={enable:1b,exhaustion:7.0035458E-6f,quenched:11,thirst:20} ; firstaid:damage_model={acutePainIntensity:0.0f,addictionPulseTicks:0,addictionPulseType:0,addictionValue:0.0f,adrenalineBurstCooldownTicks:0,adrenalineBurstTicks:0,adrenalineExposureTicks:0,adrenalineFatiguePending:0b,adrenalineFatigueTicksLeft:0,adrenalineFatigueTriggered:0b,adrenalineHeartbeatTriggerId:0,adrenalineInjectionTicks:0,adrenalineLevel:0,adrenalineTicks:0,audioMuteTicks:0,body:{health:0.0f,maxHealth:8},chronicPainIntensity:0.
+14:11:05 T+285s etape 14 sv tir depart
+14:11:06 T+286s GEL image de 1906 ms pendant sv tir depart
+14:11:07 T+288s coeur etape sv tir depart 1754 93 -398 memoire ? i/s 30
+14:11:13 T+293s etape 15 sv tir arme
+14:11:14 T+295s en main (modern_kinetic_gun) : case 0
+14:11:14 T+295s INFECTES avant les tirs : 4 a 64 blocs, 4 a 24 blocs
+14:11:14 T+295s etape 16 sv tir cible
+14:11:14 T+295s FILM 32_tir 60
+14:11:14 film 32_tir (60 s max) PID 21540
+14:11:17 T+298s etape 17 sv tir
+14:11:17 T+298s coeur etape sv tir 1754 93 -398 memoire ? i/s 36
+14:11:20 T+300s tir 1 -> SUCCESS
+14:11:20 T+301s tir 2 -> SUCCESS
+14:11:27 T+308s coeur etape sv tir 1753 93 -399 memoire ? i/s 47
+14:11:37 T+318s MESURE sv tir : 36 i/s, 1% bas 13 i/s, pire image 148 ms, >50ms 22, >100ms 3, >250ms 0, >1s 0, 722 images, memoire ?
+14:11:37 T+318s tirs demandes : 14 ; arme en main : {minecraft:custom_data=>{GunCurrentAmmoCount:2,GunId:"tacz:glock_17",HasBulletInBarrel:1b}, minecraft:max_stack_size=>1, minecraft:lore=>ItemLore[lines=[], styledLines=[]], minecraft:enchantments=>ItemEnchantments{enchantments={}, showInTooltip=true}, minecraft:repair_cost=>0, minecraft:attribute_modifiers=>ItemAttributeModifiers[modifiers=[], showInTooltip=true], minecraft:rarity=>COMMON}
+14:11:37 T+318s INFECTES juste apres les tirs : 5 a 64 blocs, 5 a 24 blocs
+14:11:37 T+318s etape 18 sv recharge
+14:11:37 T+318s rechargement demande
+14:11:37 T+318s coeur etape sv recharge 1753 93 -399 memoire ? i/s 35
+14:11:38 TAS utilise 4675 Mo ; processus 6219 Mo ; RAM libre 536 Mo
+14:11:42 T+323s IMAGE 36_apres_tirs
+14:11:43 T+324s apres rechargement : {minecraft:custom_data=>{GunCurrentAmmoCount:17,GunId:"tacz:glock_17",HasBulletInBarrel:1b}, minecraft:max_stack_size=>1, minecraft:lore=>ItemLore[lines=[], styledLines=[]], minecraft:enchantments=>ItemEnchantments{enchantments={}, showInTooltip=true}, minecraft:repair_cost=>0, minecraft:attribute_modifiers=>ItemAttributeModifiers[modifiers=[], showInTooltip=true], minecraft:rarity=>COMMON}
+14:11:43 T+324s etape 19 sv bruit
+14:11:48 T+328s coeur etape sv bruit 1753 93 -398 memoire ? i/s 40
+14:11:57 T+338s coeur etape sv bruit 1753 93 -398 memoire ? i/s 37
+14:12:07 T+347s MESURE sv bruit : 41 i/s, 1% bas 20 i/s, pire image 98 ms, >50ms 10, >100ms 0, >250ms 0, >1s 0, 1026 images, memoire ?
+14:12:07 T+347s FILMFIN
+14:12:07 film 32_tir arrete (fin demandee)
+14:12:07 T+348s INFECTES 30 s apres les tirs (attires par le bruit ?) : 5 a 64 blocs, 5 a 24 blocs
+14:12:07 T+348s etape 20 sv nuit
+14:12:08 T+349s coeur etape sv nuit 2409 66 -2759 memoire ? i/s 36
+14:12:15 T+355s etape 21 sv lit
+14:12:15 T+355s FILM 33_dormir 40
+14:12:15 film 33_dormir (40 s max) PID 21600
+14:12:16 T+356s en main (red_bed) : case 0
+14:12:16 T+356s etape 22 sv lit pose
+14:12:16 T+356s vise MISS
+14:12:16 T+356s pose du lit -> PASS
+14:12:17 T+358s coeur etape sv lit pose 2409 66 -2759 memoire ? i/s 54
+14:12:18 T+359s IMAGE 37_lit_pose
+14:12:19 T+360s etape 23 sv dormir
+14:12:19 T+360s clic sur le lit -> PASS (MISS)
+14:12:28 T+368s coeur etape sv dormir 2409 66 -2759 memoire ? i/s 36
+14:12:28 T+368s IMAGE 38_dormir
+14:12:29 T+370s FILMFIN
+14:12:30 film 33_dormir arrete (fin demandee)
+14:12:30 T+371s dormir : endormi=false heure=14209
+14:12:30 T+371s etape 24 sv reveil
+14:12:37 T+378s coeur etape sv reveil 2409 66 -2759 memoire ? i/s 79
+14:12:37 T+378s apres 10 s : endormi=false heure=14309
+14:12:38 TAS utilise 4549 Mo ; processus 5878 Mo ; RAM libre 1467 Mo
+14:12:38 T+379s etape 25 fin
+14:12:38 T+379s RESUME 2 mesures, 0 dialogues ouverts, duree 5 min
+14:12:38 T+379s FIN
+14:12:38 T+379s FORCES 0 :
+14:12:47 jeu quitte proprement

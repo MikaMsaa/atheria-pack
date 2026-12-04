@@ -1,0 +1,29 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "Tous droits réservés - Atheria Zombie Edition (usage privé du pack)"
+
+[[mods]]
+modId = "atheria_correctifs"
+version = "1.0.0"
+displayName = "Atheria Correctifs"
+authors = "Atheria"
+description = '''
+Petits correctifs de mods tiers pour Atheria (First Aid : /reload ne déconnecte plus les joueurs).
+'''
+
+[[mixins]]
+config = "atheria_correctifs.mixins.json"
+
+[[dependencies.atheria_correctifs]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.atheria_correctifs]]
+modId = "firstaid"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"

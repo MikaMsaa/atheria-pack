@@ -1,0 +1,99 @@
+{
+  "_aide": "Démo PNJ vivants (Mika 3/12 ; refaite après ses retours : caméra lente, joueur visible). Bakoutoubo dit « Remonte la grande route vers le nord » : il se tourne vers le nord et regarde au loin, la caméra le cadre par-dessus l'épaule du joueur, puis coupe sur une grue lente au-dessus du hameau qui cadre la Porte RN1 de Longoni (2479 66 -2954, rendue par Distant Horizons), puis revient sur eux deux. /atheria_vie_route (atheria_pnj_vie.js) fabrique cette scène là où Bakoutoubo se tient vraiment ; ce fichier est le secours à origine fixe (sa place). À la fin, le dialogue se rouvre au nœud longoni_suite.",
+  "passable": "toujours",
+  "origine": [
+    2413,
+    67,
+    -2762
+  ],
+  "attente": 0,
+  "entree": 1,
+  "bandes": true,
+  "debut_noir": false,
+  "eviter_sol": true,
+  "plans": [
+    {
+      "duree": 4.0,
+      "regard": [
+        0,
+        1.5,
+        0
+      ],
+      "points": [
+        {
+          "pos": [
+            2.6,
+            1.8,
+            2.9
+          ]
+        },
+        {
+          "pos": [
+            2.2,
+            1.75,
+            2.5
+          ]
+        }
+      ]
+    },
+    {
+      "duree": 7.0,
+      "regard": [
+        66,
+        8,
+        -192
+      ],
+      "points": [
+        {
+          "pos": [
+            4,
+            22,
+            -20
+          ]
+        },
+        {
+          "pos": [
+            8,
+            30,
+            -34
+          ]
+        }
+      ]
+    },
+    {
+      "duree": 3.6,
+      "regard": [
+        0,
+        1.5,
+        0
+      ],
+      "points": [
+        {
+          "pos": [
+            3.2,
+            1.9,
+            2.4
+          ]
+        },
+        {
+          "pos": [
+            2.7,
+            1.8,
+            2.0
+          ]
+        }
+      ]
+    }
+  ],
+  "evenements": [
+    {
+      "t": 0.5,
+      "texte": "Bakoutoubo : « Remonte la grande route vers le nord, deux cents pas à peu près. Tu verras des murs : c'est la Porte de Longoni. »",
+      "duree": 6.8
+    }
+  ],
+  "commandes_chaque_fois": [
+    "recit dialogue bakoutoubo {joueur} @e[type=easy_npc:humanoid,tag=dialogue.bakoutoubo,limit=1,sort=nearest,distance=..40]"
+  ],
+  "montrer_joueur": true
+}

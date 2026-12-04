@@ -1,0 +1,116 @@
+{
+ "_aide": "Didacticiel, temps 3 (Mika 24/11 : « Au hameau, dès le réveil »). Bakoutoubo, le vieux resté au hameau du réveil, devant la case 0. Il aiguille le nouveau joueur : carnet et livre de quêtes, Longoni, Eniy et les contrats, les équipes. Il marque les lieux sur la carte (/atheria_repere, server_scripts/atheria_reperes.js). Ne révèle jamais qui est R. (Rayade, révélation au chapitre 2). PNJ posé avec le tag dialogue.bakoutoubo.",
+ "pnj": {
+  "nom": "Bakoutoubo",
+  "son": "minecraft:block.note_block.bass",
+  "hauteur": 0.9
+ },
+ "debut": "accueil",
+ "noeuds": {
+  "accueil": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": "bakoutoubo_rencontre"
+     },
+     "aller": "retour"
+    },
+    {
+     "aller": "premiere"
+    }
+   ]
+  },
+  "premiere": {
+   "lignes": [
+    "Ah, t'es réveillé. Ça fait deux jours que tu dors dans la case en tôle là. J'allais commencer à te faire payer le loyer.",
+    "Moi, c'est Bakoutoubo. Je suis resté au quartier quand tout le monde s'est barré. Fallait bien que quelqu'un arrose les bananiers.",
+    "Et lui, là, le chien ? C'est lui qui t'a trouvé. Il te lâchera pas jusqu'à Longoni, suis-le.",
+    {
+     "nom": "Toi",
+     "texte": "Je suis où, là ? Je fais quoi ?"
+    },
+    "Respire, déjà. Au quartier, t'as rien à craindre : les infectés viennent jamais ici, me demande pas pourquoi. Dehors, c'est autre chose."
+   ],
+   "actions": [
+    {
+     "tag": "bakoutoubo_rencontre"
+    }
+   ],
+   "suite": "menu"
+  },
+  "menu": {
+   "lignes": [
+    "Vas-y, demande. J'ai que ça à faire, à part les bananiers."
+   ],
+   "choix": [
+    {
+     "texte": "Je commence par quoi ?",
+     "aller": "commencer"
+    },
+    {
+     "texte": "Ils sont où, les autres ?",
+     "aller": "longoni"
+    },
+    {
+     "texte": "Comment je me fais de quoi vivre ?",
+     "aller": "eniy"
+    },
+    {
+     "texte": "Merci, Bakoutoubo.",
+     "fin": true
+    }
+   ]
+  },
+  "commencer": {
+   "lignes": [
+    "Celui qui dormait dans ta case avant toi a tout noté dans son carnet. Il est dans ton sac : clic droit pour le lire.",
+    "Après, ouvre ton livre de quêtes. Chaque page t'apprend à tenir un jour de plus : l'eau, les soins, une porte qui ferme.",
+    "Le reste, tu l'apprendras sur le tas. La soif, les blessures, le bruit... t'inquiète, ça vient tout seul."
+   ],
+   "suite": "equipes"
+  },
+  "longoni": {
+   "lignes": [
+    "Remonte la grande route vers le nord, deux cents pas à peu près. Tu verras des murs : c'est la Porte de Longoni.",
+    "La PAF garde l'entrée et te demande des papiers pour tout. Bientôt, même pour respirer.",
+    "Derrière les murs, y a l'infirmerie. Si tu te fais mordre, c'est là qu'on te soigne. Je te marque tout ça sur ta carte."
+   ],
+   "actions": [
+    {
+     "commande": "atheria_repere {joueur} porte_rn1"
+    },
+    {
+     "commande": "atheria_repere {joueur} infirmerie"
+    }
+   ],
+   "suite": "menu"
+  },
+  "eniy": {
+   "lignes": [
+    "À Longoni, au camp des conteneurs, y a Eniy. Il vend de tout, mais cher : médocs, essence, infos.",
+    "Il te rachète aussi ce que tu trouves, et il paye en bons CAF. Ses prix changent chaque semaine. Lui, il change jamais. Ce scammeur de merde là.",
+    "La radio t'envoie trois petits contrats par jour : un boulot, une paye. Tape /contrats pour les revoir ou regarde dans ton inventaire en haut à gauche. Je te marque le stand d'Eniy."
+   ],
+   "actions": [
+    {
+     "commande": "atheria_repere {joueur} eniy"
+    }
+   ],
+   "suite": "menu"
+  },
+  "equipes": {
+   "lignes": [
+    "Tout seul, tu tiens trois nuits. En équipe, une saison.",
+    "Monte-toi une équipe : les boutons en haut à gauche de ton inventaire ouvrent le menu des équipes. T'invites qui tu veux, et vous partagez les quêtes.",
+    "Mais choisis bien. Ici, une alliance, ça se casse plus vite qu'un groupe de racli."
+   ],
+   "suite": "menu"
+  },
+  "retour": {
+   "lignes": [
+    "Toujours vivant ? Bien. Les bananiers aussi."
+   ],
+   "suite": "menu"
+  }
+ }
+}

@@ -1,0 +1,1 @@
+public class Lancer { public static void main(String[] a) throws Exception { boolean ok = fr.atheria.maj.AtheriaMaj.lancer(java.nio.file.Path.of(a[0]).toAbsolutePath(), a.length>1?a[1]:"https://raw.githubusercontent.com/MikaMsaa/atheria-pack/main/pack.toml"); System.out.println("resultat="+ok); } }

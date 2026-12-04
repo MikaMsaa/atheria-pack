@@ -1,0 +1,121 @@
+{
+	PresetMetadata: {
+		author: "Atheria",
+		category: "Atheria",
+		description: "PNJ de la campagne Atheria : Kamel (galeries).",
+		entityTypeId: "easy_npc:humanoid",
+		name: "Kamel (galeries)",
+		variantType: "STEVE",
+		version: "1.0.0"
+	},
+	data: {
+		ActionData: {
+			ActionEventSet: {
+				ON_INTERACTION: [
+					{
+						Type: "OPEN_DEFAULT_DIALOG"
+					}
+				]
+			}
+		},
+		CustomName: '{"text": "Kamel", "color": "#E8C66A"}',
+		DialogData: {
+			DialogDataSet: [
+				{
+					Buttons: [
+						{
+							Actions: [
+								{
+									Cmd: "/tag @initiator add q_ch1_kamel",
+									PermLevel: 2,
+									Type: "COMMAND"
+								},
+								{
+									Cmd: "/give @initiator atheria:cle_galeries 1",
+									PermLevel: 2,
+									Type: "COMMAND"
+								},
+								{
+									Cmd: "/give @initiator flashlight:flashlight 1",
+									PermLevel: 2,
+									Type: "COMMAND"
+								},
+								{
+									Cmd: "/playsound minecraft:entity.experience_orb.pickup master @initiator ~ ~ ~ 0.6 1.2",
+									PermLevel: 2,
+									Type: "COMMAND"
+								},
+								{
+									Type: "CLOSE_DIALOG"
+								}
+							],
+							Label: "b_q_ch1_kamel",
+							Name: "Montrer le carnet"
+						}
+					],
+					Conditions: [
+						{
+							Name: "q_ch1_checkpoint",
+							Type: "PLAYER_TAG"
+						}
+					],
+					Label: "q_ch1_kamel",
+					Name: "q_ch1_kamel",
+					Priority: 10,
+					Texts: [
+						{
+							Text: "Baisse les yeux. J'suis pas ton p'tit. ...Attends. Ce carnet. Cette écriture... C'est celle de mon frère.\\n\\n— La PAF dit qu'ils l'ont exécuté.\\n\\nLa PAF raconte ce qui l'arrange. Rayade est parti au Bénara chercher d'où venait la voix. Il est jamais revenu. Alors c'est qui qu'ils ont mis sur le quai ?"
+						}
+					]
+				},
+				{
+					Conditions: [
+						{
+							Name: "q_ch1_kamel",
+							Type: "PLAYER_TAG"
+						}
+					],
+					Label: "q_ch1_kamel_fait",
+					Name: "q_ch1_kamel (fait)",
+					Priority: 11,
+					Texts: [
+						{
+							Text: "Tu veux encore rentrer en slip ?"
+						}
+					]
+				},
+				{
+					Label: "repos",
+					Name: "Repos",
+					Priority: 1,
+					Texts: [
+						{
+							Text: "J'aime trop RnBoi."
+						}
+					]
+				}
+			],
+			Type: "STANDARD"
+		},
+		EasyNPCVersion: 3,
+		Invulnerable: 1b,
+		ObjectiveData: {
+			ObjectiveDataSet: [
+				{
+					Type: "LOOK_AT_PLAYER"
+				},
+				{
+					Type: "LOOK_AT_RESET"
+				}
+			]
+		},
+		PersistenceRequired: 1b,
+		Tags: ["dialogue.kamel_galeries"],
+		VariantType: "STEVE",
+		id: "easy_npc:humanoid",
+		SkinData: {
+			Texture: "atheria:textures/entity/pnj/kamel.png",
+			Type: "RESOURCE_LOCATION"
+		}
+	}
+}

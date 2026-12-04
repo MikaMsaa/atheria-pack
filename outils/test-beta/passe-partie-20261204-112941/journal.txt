@@ -1,0 +1,145 @@
+﻿11:29:45 pose : scripts et donnees serveur de main (139 scripts), robot, phases quetes
+11:29:46 lancement partie sur Atheria (Prism PID 26712), RAM libre 7588 Mo
+11:29:55 jeu PID 28764 a 10 s
+11:31:04 T+79s ecran ouvre net.minecraft.client.gui.screens.GenericMessageScreen (?)
+11:31:39 JALON moteur son (menu) a 113 s
+11:31:53 T+127s ecran ouvre net.minecraft.client.gui.screens.GenericMessageScreen (?)
+11:31:53 T+127s ecran ferme net.minecraft.client.gui.screens.GenericMessageScreen apres 1796369513.2 s
+11:31:53 T+127s ecran ouvre net.minecraft.client.gui.screens.GenericMessageScreen (?)
+11:31:53 T+127s ecran ferme net.minecraft.client.gui.screens.GenericMessageScreen apres 1796369513.3 s
+11:31:54 T+128s ecran ouvre net.minecraft.client.gui.screens.GenericMessageScreen (?)
+11:31:54 T+128s ecran ferme net.minecraft.client.gui.screens.GenericMessageScreen apres 1796369513.3 s
+11:32:14 T+149s ecran ouvre net.minecraft.client.gui.screens.ProgressScreen (?)
+11:32:14 T+149s ecran ferme net.minecraft.client.gui.screens.GenericMessageScreen apres 1796369534.0 s
+11:32:16 T+150s ecran ouvre net.minecraft.client.gui.screens.LevelLoadingScreen (?)
+11:32:16 T+150s ecran ferme net.minecraft.client.gui.screens.ProgressScreen apres 1796369535.6 s
+11:32:16 JALON chargement du monde a 151 s
+11:32:21 T+156s ecran ouvre net.minecraft.client.gui.screens.ReceivingLevelScreen (?)
+11:32:21 T+156s ecran ferme net.minecraft.client.gui.screens.LevelLoadingScreen apres 1796369541.6 s
+11:32:25 T+160s ecran ouvre net.minecraft.client.gui.screens.ReceivingLevelScreen (9 65 9)
+11:32:25 T+160s ecran ferme net.minecraft.client.gui.screens.ReceivingLevelScreen apres 1796369545.8 s
+11:32:37 T+171s coeur etape attente 2482 66 -2953 memoire ? i/s 0
+11:32:38 TAS utilise 4251 Mo ; processus 6435 Mo ; RAM libre 475 Mo
+11:32:38 T+172s ecran ferme net.minecraft.client.gui.screens.ReceivingLevelScreen apres 1.6 s
+11:32:40 T+174s ecran ouvre net.minecraft.client.gui.screens.TitleScreen (2482 66 -2953)
+11:32:40 T+174s ecran ferme net.minecraft.client.gui.screens.TitleScreen apres 0.0 s
+11:32:40 T+174s ecran ouvre fr.atheria.recit.client.EcranCinematique (2482 66 -2953)
+11:32:41 T+175s etape 0 audit
+11:32:41 T+175s AUDIT objets : 197 references, 0 inconnues :
+11:32:41 T+175s AUDIT commande KO [quete ch1 442B76F23894199F La sirène] execute if entity MikaMsaa[tag=choix_ch1_paf] run tag MikaMsaa add titre_citoyen_modele -> {<argument entities:net.minecraft.commands.arguments.EntityArgument@1571ed78>=com.mojang.brigadier.exceptions.CommandSyntaxException: Un espace blanc est attendu pour finir un argument, mais des données de fin ont été trouvées at position 26: ...y MikaMsaa<--[HERE]}
+11:32:41 T+175s AUDIT commande KO [quete ch1 442B76F23894199F La sirène] execute if entity MikaMsaa[tag=choix_ch1_passeurs] run tag MikaMsaa add titre_pas_les_codes -> {<argument entities:net.minecraft.commands.arguments.EntityArgument@1571ed78>=com.mojang.brigadier.exceptions.CommandSyntaxException: Un espace blanc est attendu pour finir un argument, mais des données de fin ont été trouvées at position 26: ...y MikaMsaa<--[HERE]}
+11:32:41 T+175s AUDIT commandes : 362 analysees, 2 incomprises
+11:32:43 T+178s etape 1 quetes prologue
+11:32:43 T+178s BOUCLE QUETES prologue (prologue), budget 8 min
+11:32:43 T+178s ecran ferme fr.atheria.recit.client.EcranCinematique apres 3.7 s
+11:32:43 T+178s etape 2 q prologue
+11:32:44 T+179s QUETE FINIE prologue 247825A47E0F3F2C « POV : tu es le tutoriel » recompenses reclamees 10
+11:32:44 T+179s QUETE prologue 2E40F2422797DDBE « Coupure d'eau - épisode 7 392 » essai 1
+11:32:44 T+179s donne 3 minecraft:potion
+11:32:45 T+180s etape 3 q-lecture prologue
+11:32:45 T+180s etape 4 suite prologue
+11:32:46 T+180s coeur etape suite prologue 2482 66 -2953 memoire ? i/s 5
+11:32:47 T+181s etape 5 q prologue
+11:32:47 T+181s QUETE FINIE prologue 2E40F2422797DDBE « Coupure d'eau - épisode 7 392 » recompenses reclamees 1
+11:32:47 T+181s QUETE prologue 0EA9C618A7CB9758 « Un toit, deux neurones » essai 1
+11:32:47 T+181s etape pose_porte ajoutee directement (source : script/evenement)
+11:32:48 T+183s etape 6 q-lecture prologue
+11:32:48 T+183s etape 7 suite prologue
+11:32:50 T+185s etape 8 q prologue
+11:32:50 T+185s QUETE FINIE prologue 0EA9C618A7CB9758 « Un toit, deux neurones » recompenses reclamees 2
+11:32:50 T+185s QUETE prologue 69990AA63A53D3F2 « Vinted : édition spores » essai 1
+11:32:50 T+185s donne 1 minecraft:mushroom_stew
+11:32:50 T+185s donne 1 minecraft:white_wool
+11:32:52 T+186s etape 9 q-lecture prologue
+11:32:53 T+187s etape 10 suite prologue
+11:32:54 T+188s etape 11 q prologue
+11:32:54 T+188s QUETE FINIE prologue 69990AA63A53D3F2 « Vinted : édition spores » recompenses reclamees 1
+11:32:54 T+188s QUETE prologue 6C83BA6C0C656BF4 « Premier contact » essai 1
+11:32:54 T+188s tue 1 spore:inf_human
+11:32:55 T+190s etape 12 q-lecture prologue
+11:32:56 T+191s etape 13 suite prologue
+11:32:56 T+191s coeur etape suite prologue 2482 66 -2953 memoire ? i/s 17
+11:32:57 T+192s etape 14 q prologue
+11:32:57 T+192s QUETE prologue 6C83BA6C0C656BF4 « Premier contact » essai 2
+11:32:57 T+192s tue 1 spore:inf_human
+11:32:59 T+193s etape 15 q-lecture prologue
+11:33:00 T+194s etape 16 suite prologue
+11:33:01 T+196s etape 17 q prologue
+11:33:01 T+196s QUETE prologue 6C83BA6C0C656BF4 « Premier contact » essai 3
+11:33:01 T+196s FORCE tache 2F6604960D36653B : bloquee apres 2 essais Premier contact / kill {"type":"kill","id":"2F6604960D36653B","entity":"spore:inf_human","value":1.0}
+11:33:02 T+197s etape 18 q-lecture prologue
+11:33:03 T+198s etape 19 suite prologue
+11:33:05 T+199s etape 20 q prologue
+11:33:05 T+199s QUETE FINIE prologue 6C83BA6C0C656BF4 « Premier contact » recompenses reclamees 2
+11:33:05 T+199s QUETE FINIE prologue 00BEB935AFC183BA « Tuto vertical : se soigner » recompenses reclamees 1
+11:33:05 T+199s QUETE prologue 1D2842C6CEC37265 « Mordu ? Y a pas de miracle » essai 1
+11:33:05 T+199s donne 1 atheria:antifongique
+11:33:06 T+200s etape 21 q-lecture prologue
+11:33:07 T+201s coeur etape q-lecture prologue 2482 66 -2953 memoire ? i/s 19
+11:33:07 T+201s etape 22 suite prologue
+11:33:08 T+203s etape 23 q prologue
+11:33:08 T+203s QUETE FINIE prologue 1D2842C6CEC37265 « Mordu ? Y a pas de miracle » recompenses reclamees 1
+11:33:08 T+203s QUETE prologue 60B69F76D22595C1 « Le masque, bien mis » essai 1
+11:33:08 T+203s donne 1 atheria:masque_artisanal
+11:33:08 T+203s donne 2 atheria:filtre
+11:33:09 T+204s etape 24 q-lecture prologue
+11:33:10 T+205s etape 25 suite prologue
+11:33:12 T+206s etape 26 q prologue
+11:33:12 T+206s QUETE FINIE prologue 60B69F76D22595C1 « Le masque, bien mis » recompenses reclamees 1
+11:33:12 T+206s QUETE prologue 1FDFF9385E09C2A1 « Les trois nuits » essai 1
+11:33:12 T+206s FORCE tache 1C9B40EC134D3AED : stat {"type":"stat","id":"1C9B40EC134D3AED","stat":"minecraft:time_since_death","value":72000.0} (Les trois nuits)
+11:33:12 T+207s etape 27 q-lecture prologue
+11:33:13 T+208s etape 28 suite prologue
+11:33:15 T+210s etape 29 q prologue
+11:33:15 T+210s QUETE FINIE prologue 1FDFF9385E09C2A1 « Les trois nuits » recompenses reclamees 3
+11:33:15 T+210s QUETE prologue 198383BA4980A89C « La voix » essai 1
+11:33:15 T+210s inventaire plein (7 places) : 22 piles hors histoire retirees
+11:33:15 T+210s donne 1 atheria:radio_portative
+11:33:15 T+210s etape radio_voix ajoutee directement (source : script/evenement)
+11:33:16 T+210s etape 30 q-lecture prologue
+11:33:16 T+210s coeur etape q-lecture prologue 2482 66 -2953 memoire ? i/s 28
+11:33:17 T+211s etape 31 suite prologue
+11:33:18 T+213s etape 32 q prologue
+11:33:18 T+213s QUETE FINIE prologue 198383BA4980A89C « La voix » recompenses reclamees 3
+11:33:18 T+213s QUETES plus rien d'ouvert dans prologue
+11:33:20 T+215s etape 33 q-lecture prologue
+11:33:20 T+215s QUETES prologue : rien de plus a faire
+11:33:20 T+215s FORCES 4 : etape pose_porte (donnee par un script ou un evenement, pas par un dialogue) pour Un toit, deux neurones | bloquee apres 2 essais Premier contact / kill {"type":"kill","id":"2F6604960D36653B","entity":"spore:inf_human","value":1.0} | stat {"type":"stat","id":"1C9B40EC134D3AED","stat":"minecraft:time_since_death","value":72000.0} (Les trois nuits) | etape radio_voix (donnee par un script ou un evenement, pas par un dialogue) pour La voix
+11:33:21 T+216s etape 34 quetes chapitre 1
+11:33:21 T+216s BOUCLE QUETES chapitre 1 (prologue,ch1), budget 12 min
+11:33:21 T+216s etape 35 q chapitre 1
+11:33:22 T+216s etape 36 q-lecture chapitre 1
+11:33:23 T+217s QUETES chapitre 1 : rien de plus a faire
+11:33:23 T+217s FORCES 4 : etape pose_porte (donnee par un script ou un evenement, pas par un dialogue) pour Un toit, deux neurones | bloquee apres 2 essais Premier contact / kill {"type":"kill","id":"2F6604960D36653B","entity":"spore:inf_human","value":1.0} | stat {"type":"stat","id":"1C9B40EC134D3AED","stat":"minecraft:time_since_death","value":72000.0} (Les trois nuits) | etape radio_voix (donnee par un script ou un evenement, pas par un dialogue) pour La voix
+11:33:23 T+217s etape 37 quetes chapitre 2
+11:33:23 T+217s BOUCLE QUETES chapitre 2 (prologue,ch1,ch2), budget 12 min
+11:33:23 T+217s etape 38 q chapitre 2
+11:33:24 T+218s etape 39 q-lecture chapitre 2
+11:33:25 T+219s QUETES chapitre 2 : rien de plus a faire
+11:33:25 T+219s FORCES 4 : etape pose_porte (donnee par un script ou un evenement, pas par un dialogue) pour Un toit, deux neurones | bloquee apres 2 essais Premier contact / kill {"type":"kill","id":"2F6604960D36653B","entity":"spore:inf_human","value":1.0} | stat {"type":"stat","id":"1C9B40EC134D3AED","stat":"minecraft:time_since_death","value":72000.0} (Les trois nuits) | etape radio_voix (donnee par un script ou un evenement, pas par un dialogue) pour La voix
+11:33:25 T+219s etape 40 quetes chapitre 3
+11:33:25 T+219s BOUCLE QUETES chapitre 3 (prologue,ch1,ch2,ch3), budget 10 min
+11:33:25 T+219s etape 41 q chapitre 3
+11:33:25 T+220s etape 42 q-lecture chapitre 3
+11:33:26 T+221s coeur etape q-lecture chapitre 3 2482 66 -2953 memoire ? i/s 19
+11:33:26 T+221s QUETES chapitre 3 : rien de plus a faire
+11:33:26 T+221s FORCES 4 : etape pose_porte (donnee par un script ou un evenement, pas par un dialogue) pour Un toit, deux neurones | bloquee apres 2 essais Premier contact / kill {"type":"kill","id":"2F6604960D36653B","entity":"spore:inf_human","value":1.0} | stat {"type":"stat","id":"1C9B40EC134D3AED","stat":"minecraft:time_since_death","value":72000.0} (Les trois nuits) | etape radio_voix (donnee par un script ou un evenement, pas par un dialogue) pour La voix
+11:33:26 T+221s etape 43 quetes chapitre 4
+11:33:26 T+221s BOUCLE QUETES chapitre 4 (prologue,ch1,ch2,ch3,ch4), budget 10 min
+11:33:26 T+221s etape 44 q chapitre 4
+11:33:28 T+222s etape 45 q-lecture chapitre 4
+11:33:29 T+223s QUETES chapitre 4 : rien de plus a faire
+11:33:29 T+223s FORCES 4 : etape pose_porte (donnee par un script ou un evenement, pas par un dialogue) pour Un toit, deux neurones | bloquee apres 2 essais Premier contact / kill {"type":"kill","id":"2F6604960D36653B","entity":"spore:inf_human","value":1.0} | stat {"type":"stat","id":"1C9B40EC134D3AED","stat":"minecraft:time_since_death","value":72000.0} (Les trois nuits) | etape radio_voix (donnee par un script ou un evenement, pas par un dialogue) pour La voix
+11:33:29 T+223s etape 46 quetes chapitre 5 et final
+11:33:29 T+223s BOUCLE QUETES chapitre 5 et final (prologue,ch1,ch2,ch3,ch4,ch5,final), budget 12 min
+11:33:29 T+223s etape 47 q chapitre 5 et final
+11:33:30 T+224s etape 48 q-lecture chapitre 5 et final
+11:33:30 T+225s QUETES chapitre 5 et final : rien de plus a faire
+11:33:30 T+225s FORCES 4 : etape pose_porte (donnee par un script ou un evenement, pas par un dialogue) pour Un toit, deux neurones | bloquee apres 2 essais Premier contact / kill {"type":"kill","id":"2F6604960D36653B","entity":"spore:inf_human","value":1.0} | stat {"type":"stat","id":"1C9B40EC134D3AED","stat":"minecraft:time_since_death","value":72000.0} (Les trois nuits) | etape radio_voix (donnee par un script ou un evenement, pas par un dialogue) pour La voix
+11:33:30 T+225s etape 49 fin
+11:33:30 T+225s RESUME 0 mesures, 0 dialogues ouverts, duree 3 min
+11:33:31 T+225s FIN
+11:33:31 T+225s FORCES 4 : etape pose_porte (donnee par un script ou un evenement, pas par un dialogue) pour Un toit, deux neurones | bloquee apres 2 essais Premier contact / kill {"type":"kill","id":"2F6604960D36653B","entity":"spore:inf_human","value":1.0} | stat {"type":"stat","id":"1C9B40EC134D3AED","stat":"minecraft:time_since_death","value":72000.0} (Les trois nuits) | etape radio_voix (donnee par un script ou un evenement, pas par un dialogue) pour La voix
+11:33:39 jeu quitte proprement
+11:33:41 RESULTAT fini ; jalons moteur son (menu)=113s, chargement du monde=151s
+11:33:41 FIN_PILOTE

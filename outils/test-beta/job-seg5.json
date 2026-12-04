@@ -1,0 +1,23 @@
+{
+    "nom":  "beta-seg5-situations2-perf",
+    "fil":  "test-beta",
+    "type":  "script",
+    "script":  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+    "arguments":  [
+                      "-Mode",
+                      "partie",
+                      "-MaxMin",
+                      "32",
+                      "-Instance",
+                      "Atheria",
+                      "-Phases",
+                      "situations2,perf2,perf"
+                  ],
+    "verrou":  "file",
+    "client":  true,
+    "priorite":  5,
+    "ram_mo":  5500,
+    "duree_max_min":  38,
+    "attente_max_min":  720,
+    "note":  "Test beta, instance principale : mort, cadavre, peage, combat, puis mesures sans film"
+}

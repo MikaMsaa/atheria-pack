@@ -1,0 +1,168 @@
+[
+    {
+        "id":  "pc_pecheurs",
+        "x":  2424.5,
+        "y":  93,
+        "z":  5071.5,
+        "yaw":  -90.0,
+        "pitch":  13.7,
+        "temps":  1500,
+        "attente":  1000,
+        "cmds":  [
+                     "effect clear @moi minecraft:night_vision"
+                 ]
+    },
+    {
+        "id":  "pc_longoni",
+        "x":  2535.5,
+        "y":  94,
+        "z":  -3133.5,
+        "yaw":  0.0,
+        "pitch":  -3.2,
+        "temps":  11900,
+        "attente":  1000,
+        "cmds":  [
+                     "effect clear @moi minecraft:night_vision"
+                 ]
+    },
+    {
+        "id":  "pc_majicavo",
+        "x":  2343.5,
+        "y":  70,
+        "z":  -2128.5,
+        "yaw":  21.3,
+        "pitch":  -7.1,
+        "temps":  10500,
+        "attente":  1000,
+        "cmds":  [
+                     "effect clear @moi minecraft:night_vision"
+                 ]
+    },
+    {
+        "id":  "pc_rn1",
+        "x":  2762.5,
+        "y":  85,
+        "z":  -516.5,
+        "yaw":  -140.4,
+        "pitch":  4.3,
+        "temps":  9000,
+        "attente":  1000,
+        "cmds":  [
+                     "effect clear @moi minecraft:night_vision"
+                 ]
+    },
+    {
+        "id":  "pc_galeries",
+        "x":  2503.5,
+        "y":  57,
+        "z":  -2998.5,
+        "yaw":  -88,
+        "pitch":  2,
+        "temps":  6000,
+        "attente":  1000,
+        "cmds":  [
+                     "effect give @moi minecraft:night_vision 99999 0 true"
+                 ]
+    },
+    {
+        "id":  "pc_petiteterre",
+        "x":  4243.5,
+        "y":  85,
+        "z":  -719.5,
+        "yaw":  66.0,
+        "pitch":  22.3,
+        "temps":  12200,
+        "attente":  1000,
+        "cmds":  [
+                     "effect clear @moi minecraft:night_vision"
+                 ]
+    },
+    {
+        "id":  "pc_chm",
+        "x":  2887.5,
+        "y":  90,
+        "z":  -1262.5,
+        "yaw":  0.0,
+        "pitch":  -18.7,
+        "temps":  6500,
+        "attente":  1000,
+        "cmds":  [
+                     "effect clear @moi minecraft:night_vision"
+                 ]
+    },
+    {
+        "id":  "pc_centre",
+        "x":  3031.5,
+        "y":  79,
+        "z":  -1262.5,
+        "yaw":  0.0,
+        "pitch":  -7.4,
+        "temps":  10000,
+        "attente":  1000,
+        "cmds":  [
+                     "effect clear @moi minecraft:night_vision"
+                 ]
+    },
+    {
+        "id":  "pc_t_reveil",
+        "x":  2411.5,
+        "y":  66,
+        "z":  -2759.5,
+        "yaw":  0,
+        "pitch":  10,
+        "temps":  1000,
+        "mode":  "creative",
+        "gui":  "true",
+        "cmds":  [
+                     "effect clear @moi",
+                     "atheria_accueil reveil @moi forcer"
+                 ],
+        "attente":  300
+    },
+    {
+        "id":  "pc_t_chien1",
+        "temps":  1000,
+        "mode":  "creative",
+        "gui":  "true",
+        "attente":  400
+    },
+    {
+        "id":  "pc_t_chien_tiers",
+        "temps":  1000,
+        "mode":  "creative",
+        "tiers":  "dos",
+        "gui":  "true",
+        "attente":  200
+    },
+    {
+        "id":  "pc_t_photo",
+        "temps":  6000,
+        "mode":  "creative",
+        "gui":  "true",
+        "cmds":  [
+                     "atheria_accueil photo @moi"
+                 ],
+        "attente":  200
+    },
+    {
+        "id":  "pc_t_photo2",
+        "temps":  6000,
+        "mode":  "creative",
+        "gui":  "true",
+        "attente":  160
+    },
+    {
+        "id":  "pc_t_carte",
+        "temps":  6000,
+        "mode":  "creative",
+        "gui":  "true",
+        "cmds":  [
+                     "atheria_accueil carte @moi"
+                 ],
+        "attente":  200
+    },
+    {
+        "id":  "pc_t_titre",
+        "titre":  "true"
+    }
+]

@@ -1,0 +1,67 @@
+[Rendering]
+	#Render a translucent flashlight cone on the client.
+	visibleCone = true
+	#Render the local player's own cosmetic cone. Disabled by default because first-person rendering can look like a bright circle in the center of the screen.
+	showOwnCone = false
+	#Opacity of the soft outer flashlight cone.
+	# Default: 0.24
+	# Range: 0.0 ~ 0.6
+	coneOpacity = 0.24
+	#Opacity of the brighter inner flashlight beam.
+	# Default: 0.48
+	# Range: 0.0 ~ 0.8
+	coneCoreOpacity = 0.48
+	#Render a second wide, soft cone layer for an overbright bloom-style beam.
+	bloomCone = true
+	#If Veil is installed, project a deferred spot light along the beam for crisp dynamic lighting. Set realBeamLight=false in common config to disable the block/aux-light fallback when relying on Veil.
+	useVeilLighting = true
+	#Brightness multiplier of the Veil deferred flashlight light.
+	# Default: 3.0
+	# Range: 0.1 ~ 20.0
+	veilBrightness = 3.0
+	#Half-angle of the Veil flashlight cone in degrees.
+	# Default: 25.0
+	# Range: 1.0 ~ 80.0
+	veilConeAngleDegrees = 25.0
+	#Add a small omnidirectional Veil point light at the player's eye so they are never in pitch darkness immediately around themselves (fills in close-range coverage the spot cone cannot reach).
+	veilMuzzleLight = true
+	#Radius of the Veil muzzle (close-range) light in blocks.
+	# Default: 4.0
+	# Range: 0.5 ~ 16.0
+	veilMuzzleRadius = 4.0
+	#Brightness multiplier of the Veil muzzle light.
+	# Default: 1.0
+	# Range: 0.0 ~ 10.0
+	veilMuzzleBrightness = 1.0
+	#Add a Veil point light at the surface the beam lands on, so the bright spot spreads across the surrounding wall/floor instead of being a narrow cone hit.
+	veilImpactSplash = true
+	#Radius in blocks of the impact-splash light around where the beam lands.
+	# Default: 6.0
+	# Range: 0.5 ~ 24.0
+	veilImpactSplashRadius = 6.0
+	#Brightness multiplier of the impact-splash light. Keep this low (acts as fill around the spot, not a second highlight) to avoid bloom on the hit surface.
+	# Default: 0.6
+	# Range: 0.0 ~ 10.0
+	veilImpactSplashBrightness = 0.6
+	#Distance in blocks below which the impact splash fades out linearly. Prevents close-range bloom when the beam lands on a wall right in front of you. Set to 0 to disable the fade.
+	# Default: 8.0
+	# Range: 0.0 ~ 16.0
+	veilImpactSplashNearFade = 8.0
+	#Distance in blocks below which the main spot light dims linearly toward the floor multiplier. Tames the bright hotspot when looking down at a close floor or up at a close ceiling. Set to 0 to disable.
+	# Default: 8.0
+	# Range: 0.0 ~ 16.0
+	veilSpotNearFade = 8.0
+	#Minimum fraction of full brightness the spot is allowed to fall to when fully faded by veilSpotNearFade. 0.0 fades the spot to nothing at point-blank, 1.0 disables the fade.
+	# Default: 0.2
+	# Range: 0.0 ~ 1.0
+	veilSpotNearFadeFloor = 0.2
+	#If true, the post-process brightener shader is allowed to run when lightingStyle = HANDHELD_MOON. Disabled by default — the visible halo can read as lens bloom rather than 'a real flashlight is on'. Set true if you want the HandheldMoon-style overexposed look on top of the dynamic lighting.
+	postEnabled = false
+	#Brightness multiplier for the HANDHELD_MOON post-process shader. 0.0 disables the effect.
+	# Default: 2.8
+	# Range: 0.0 ~ 10.0
+	postBrightness = 2.8
+	#Shadow lift inside the HANDHELD_MOON cone, applied as a gamma/exposure boost (color^(1 - lift*falloff)) so dark pixels brighten while preserving chroma — avoids the desaturated 'black-and-white' look that a flat additive lift produced. 0.0 disables.
+	# Default: 0.35
+	# Range: 0.0 ~ 2.0
+	postLift = 0.35

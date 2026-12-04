@@ -1,0 +1,105 @@
+{
+ "pnj": {
+  "nom": "Brigadier Rayek"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "q_ch1_checkpoint_ok": {
+   "texte": "Bon. Scanner, fiche, tampon. Et tu touches à rien.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 100"
+    }
+   ]
+  },
+  "q_ch1_checkpoint_refus": {
+   "texte": "Ah, des papiers, évidemment. Dehors, la nuit tombe vite. Bon courage.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_refus_en_colere 100"
+    }
+   ]
+  },
+  "q_ch1_checkpoint": {
+   "lignes": [
+    {
+     "texte": "Papiers."
+    },
+    {
+     "nom": "Toi",
+     "texte": "J'en ai pas."
+    },
+    {
+     "texte": "Ok. Donc voilà le problème. Scanner, quarantaine, fiche, tampon. Et si t'es contaminé, ça ira beaucoup plus vite."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Vas-y, scanne-moi connard.",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "tag {joueur} add q_ch1_checkpoint"
+      },
+      {
+       "commande": "give {joueur} atheria:fiche_quarantaine 1"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ],
+     "aller": "q_ch1_checkpoint_ok"
+    },
+    {
+     "texte": "Je vais revenir avec tes papiers là mais me parle pas comme ça pd.",
+     "style": "refuser",
+     "aller": "q_ch1_checkpoint_refus",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches 100"
+    }
+   ]
+  },
+  "q_ch1_checkpoint_fait": {
+   "texte": "T'as ce qu'il te faut. Bouge.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+    }
+   ]
+  },
+  "repos": {
+   "texte": "Le guichet est fermé. Il est toujours fermé, le guichet.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} attendre 100"
+    }
+   ]
+  },
+  "debut": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "q_ch1_checkpoint"
+      ]
+     },
+     "aller": "q_ch1_checkpoint_fait"
+    },
+    {
+     "aller": "q_ch1_checkpoint"
+    }
+   ]
+  }
+ }
+}

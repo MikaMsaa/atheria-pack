@@ -1,0 +1,23 @@
+{
+    "nom":  "beta-seg7-be",
+    "fil":  "test-beta",
+    "type":  "script",
+    "script":  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+    "arguments":  [
+                      "-Mode",
+                      "partie",
+                      "-MaxMin",
+                      "14",
+                      "-Instance",
+                      "Atheria",
+                      "-Phases",
+                      "be"
+                  ],
+    "verrou":  "file",
+    "client":  true,
+    "priorite":  5,
+    "ram_mo":  5500,
+    "duree_max_min":  30,
+    "attente_max_min":  720,
+    "note":  "Test beta : verification Recit 1.1.2 / HUD 1.1.7 et analyse de Longoni"
+}

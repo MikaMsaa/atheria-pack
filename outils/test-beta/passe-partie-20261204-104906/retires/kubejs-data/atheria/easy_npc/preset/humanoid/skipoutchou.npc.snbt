@@ -1,0 +1,116 @@
+{
+	PresetMetadata: {
+		author: "Atheria",
+		category: "Atheria",
+		description: "PNJ de la campagne Atheria : Skipoutchou.",
+		entityTypeId: "easy_npc:humanoid",
+		name: "Skipoutchou",
+		variantType: "STEVE",
+		version: "1.0.0"
+	},
+	data: {
+		ActionData: {
+			ActionEventSet: {
+				ON_INTERACTION: [
+					{
+						Type: "OPEN_DEFAULT_DIALOG"
+					}
+				]
+			}
+		},
+		CustomName: '{"text": "Skipoutchou", "color": "#E8C66A"}',
+		DialogData: {
+			DialogDataSet: [
+				{
+					Buttons: [
+						{
+							Actions: [
+								{
+									Cmd: "/tag @initiator add q_ch3_skip",
+									PermLevel: 2,
+									Type: "COMMAND"
+								},
+								{
+									Cmd: "/give @initiator atheria:brassard_rouge 1",
+									PermLevel: 2,
+									Type: "COMMAND"
+								},
+								{
+									Cmd: "/playsound minecraft:entity.experience_orb.pickup master @initiator ~ ~ ~ 0.6 1.2",
+									PermLevel: 2,
+									Type: "COMMAND"
+								},
+								{
+									Type: "CLOSE_DIALOG"
+								}
+							],
+							Label: "b_q_ch3_skip",
+							Name: "Rejoindre les Goblini"
+						}
+					],
+					Conditions: [
+						{
+							Name: "acte_3",
+							Type: "PLAYER_TAG"
+						}
+					],
+					Label: "q_ch3_skip",
+					Name: "q_ch3_skip",
+					Priority: 10,
+					Texts: [
+						{
+							Text: "La voix, c'est un guet. Mais sur un truc elle ment pas : la porteuse existe. Je l'ai vue.\\n\\n— Pourquoi la chercher ?\\n\\nJ'étais infirmière au CHM pendant la Grande Chiasse. J'ai vu des toilettes être bouché en l'espace d'une heure. Je veux plus jamais entendre une salle entière suffoquer à cause de l'odeur."
+						}
+					]
+				},
+				{
+					Conditions: [
+						{
+							Name: "q_ch3_skip",
+							Type: "PLAYER_TAG"
+						}
+					],
+					Label: "q_ch3_skip_fait",
+					Name: "q_ch3_skip (fait)",
+					Priority: 11,
+					Texts: [
+						{
+							Text: "Tu veux encore rentrer en slip ?"
+						}
+					]
+				},
+				{
+					Label: "repos",
+					Name: "Repos",
+					Priority: 1,
+					Texts: [
+						{
+							Text: "Les Goblini, on a pas de chef. Enfin il est juste mort."
+						}
+					]
+				}
+			],
+			Type: "STANDARD"
+		},
+		EasyNPCVersion: 3,
+		Invulnerable: 1b,
+		ObjectiveData: {
+			ObjectiveDataSet: [
+				{
+					Type: "LOOK_AT_PLAYER"
+				},
+				{
+					Type: "LOOK_AT_RESET"
+				}
+			]
+		},
+		PersistenceRequired: 1b,
+		Tags: ["dialogue.skipoutchou"],
+		VariantType: "STEVE",
+		id: "easy_npc:humanoid",
+		SkinData: {
+			Texture: "atheria:textures/entity/pnj/skipoutchou.png",
+			Type: "RESOURCE_LOCATION"
+		}
+	}
+}

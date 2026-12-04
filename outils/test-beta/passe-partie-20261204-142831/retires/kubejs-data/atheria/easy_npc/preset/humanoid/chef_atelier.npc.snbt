@@ -1,0 +1,34 @@
+{
+	PresetMetadata: {
+		author: "Atheria",
+		category: "Atheria",
+		description: "Ateliers publics de Longoni : Mzé Chébani, chef d'atelier de la PAF (devant les box, lot Ateliers).",
+		entityTypeId: "easy_npc:humanoid",
+		name: "Mzé Chébani",
+		variantType: "STEVE",
+		version: "1.0.0"
+	},
+	data: {
+		CustomName: '{"text": "Mzé Chébani", "color": "#E8C66A"}',
+		EasyNPCVersion: 3,
+		Invulnerable: 1b,
+		ObjectiveData: {
+			ObjectiveDataSet: [
+				{
+					Type: "LOOK_AT_PLAYER"
+				},
+				{
+					Type: "LOOK_AT_RESET"
+				}
+			]
+		},
+		PersistenceRequired: 1b,
+		Tags: ["dialogue.chef_atelier", "atheria_pnj_carte"],
+		VariantType: "STEVE",
+		id: "easy_npc:humanoid",
+		SkinData: {
+			Texture: "atheria:textures/entity/pnj/chef_atelier.png",
+			Type: "RESOURCE_LOCATION"
+		}
+	}
+}
