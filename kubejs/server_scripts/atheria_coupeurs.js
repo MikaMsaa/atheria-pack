@@ -67,7 +67,7 @@ function atheriaCoupeursSnbt(stade, i, cible) {
     : '{Type:"MELEE_ATTACK",Prio:2,SpeedModifier:1.15d}'
   var skin = COUPEURS.skins[Math.floor(Math.random() * COUPEURS.skins.length)]
   var vie = 18 + stade * 3
-  return '{CustomName:\'{"text":"Coupeur de route","color":"#C84A3A"}\',' + atheriaPnjAffichage('NEVER') + ',EasyNPCVersion:3,PersistenceRequired:1b,EntityAttribute:{IsAttackableByPlayers:1b,IsAttackableByMonsters:1b,IsAttackableByFactions:1b,IsInvulnerable:0b,IsKnockbackResistant:0b,IsExplosionResistant:0b,HealthRegeneration:0.0d},Tags:["atheria_coupeur","atheria_coupeur_' + cible + '"],' +
+  return '{CustomName:\'{"text":"Coupeur de route","color":"#C84A3A"}\',' + atheriaPnjAffichage('NEVER') + ',EasyNPCVersion:3,PersistenceRequired:1b,EntityAttribute:{IsAttackableByPlayers:1b,IsAttackableByMonsters:1b,IsAttackableByFactions:1b,IsInvulnerable:0b,IsKnockbackResistant:0b,IsExplosionResistant:0b,HealthRegeneration:0.0d},Tags:["atheria_coupeur","atheria_coupeur_' + cible + '","atheria_ne_' + Math.floor(Date.now() / 60000) + '"],' +
     'VariantType:"STEVE",SkinData:{Type:"RESOURCE_LOCATION",Texture:"atheria:textures/entity/coupeurs/' + skin + '.png"},' +
     'HandItems:[' + atheriaCoupeursArme(stade, i) + ',' + atheriaCoupeursMainGauche(stade, i) + '],HandDropChances:[0.0f,0.0f],' +
     'ArmorItems:' + atheriaCoupeursTenue(stade, i + Math.floor(Math.random() * 3)) + ',ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],' +
@@ -232,7 +232,7 @@ ServerEvents.tick(event => {
   })
   // bande orpheline : son joueur s'est déconnecté (ou a changé de monde) et personne n'est à moins de 96 blocs -> elle repart
   if (server.tickCount % 600 == 107) {
-    var noms = {}
+    var noms = {}, partis = 0
     server.players.forEach(p => { noms[p.username] = p })
     server.overworld().getEntities().forEach(e => {
       if (!e.tags.contains('atheria_coupeur')) return
@@ -240,11 +240,21 @@ ServerEvents.tick(event => {
       e.tags.forEach(t => { var m = String(t).match(/^atheria_coupeur_(.+)$/); if (m) cible = m[1] })
       if (!cible) return   // Coupeurs de la scène du péage : gérés par atheria_peage_scene.js
       var q = noms[cible]
+      // bande restée dans le monde alors que son joueur n'a plus d'embuscade en cours (monde quitté en plein combat) : elle repart
+      if (q && !q.persistentData.getLong('atheria_coupeurs_fin')) { e.discard(); partis++; return }
+      // bande trop vieille (née il y a plus de 12 min, ou avant que l'heure de naissance soit notée) dont le joueur n'est
+      // plus là : elle repart même si d'autres joueurs sont près d'elle. Les Coupeurs des soirées live ne sont pas concernés.
+      if (!q && !e.tags.contains('atheria_live')) {
+        var ne = 0
+        e.tags.forEach(t => { var m2 = String(t).match(/^atheria_ne_(\d+)$/); if (m2) ne = parseInt(m2[1]) })
+        if (!ne || Date.now() / 60000 - ne > 12) { e.discard(); partis++; return }
+      }
       if (q && String(q.level.dimension) == 'minecraft:overworld' && e.distanceTo(q) <= 96) return
       var proche = false
       server.players.forEach(o => { if (String(o.level.dimension) == 'minecraft:overworld' && e.distanceTo(o) <= 96) proche = true })
-      if (!proche) e.discard()
+      if (!proche) { e.discard(); partis++ }
     })
+    if (partis) console.log('[Atheria coupeurs] ' + partis + ' Coupeur(s) sans embuscade en cours : repartis')
   }
   if (server.tickCount % 1200 != 307) return
   server.players.forEach(p => {

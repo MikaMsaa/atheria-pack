@@ -258,7 +258,13 @@ ServerEvents.tick(event => {
       else {
         // téléportation (/tp, zones, scripts) : un seul saut ; la triche dure plusieurs secondes de suite
         m.vite = v > 22 && v < 400 ? m.vite + 1 : 0
-        m.air = !p.onGround() && dy > -0.6 ? m.air + 1 : 0
+        // un joueur qui saute en boucle est en l'air à chaque relevé (un par seconde) : on ne compte que s'il n'y a
+        // aucun bloc dans les 3 blocs sous ses pieds (test bêta 04/12 : fausse alerte en sautant sur la route)
+        var haut = !p.onGround() && dy > -0.6
+        if (haut) {
+          for (var bk = 0; bk <= 3 && haut; bk++) if (!p.level.getBlockState(ATHERIA_BP.containing(p.x, p.y - bk, p.z)).isAir()) haut = false
+        }
+        m.air = haut ? m.air + 1 : 0
         if (m.vite == 3) atheriaAdminJournalAlerte(server, 'vitesse impossible à pied : ' + Math.round(v) + ' blocs/s pendant 3 s', nom, atheriaAdminJournalPos(p))
         if (m.air == 6) atheriaAdminJournalAlerte(server, 'reste en l\'air sans tomber depuis 6 s (vol ?)', nom, atheriaAdminJournalPos(p))
       }
