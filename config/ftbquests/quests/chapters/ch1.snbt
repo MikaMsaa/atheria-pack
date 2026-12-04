@@ -619,7 +619,7 @@
 					type: "item"
 				}
 				{
-					command: "/execute if entity {p}[tag=choix_ch1_paf] run tag {p} add titre_citoyen_modele"
+					command: "/execute as {p} if entity @s[tag=choix_ch1_paf] run tag @s add titre_citoyen_modele"
 					feedback_message: "Titre « Citoyen modèle » (PAF)"
 					id: "7BADB2BA12185E3B"
 					permission_level: 2
@@ -627,7 +627,7 @@
 					type: "command"
 				}
 				{
-					command: "/execute if entity {p}[tag=choix_ch1_passeurs] run tag {p} add titre_pas_les_codes"
+					command: "/execute as {p} if entity @s[tag=choix_ch1_passeurs] run tag @s add titre_pas_les_codes"
 					feedback_message: "Titre « Il n'a pas les codes » (Passeurs)"
 					id: "48EB3DE7662284C1"
 					permission_level: 2
