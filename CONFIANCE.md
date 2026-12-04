@@ -35,9 +35,12 @@ SHA-256 est listée dans [`index.toml`](index.toml) : tu peux la comparer avec c
    le jeu tout de suite avec la bonne valeur, avant le chargement des mods (quelques secondes, au lieu d'un second
    chargement complet). Il te pose la question d'abord, sauf si tu as coché « Régler la mémoire du jeu tout seul »
    (`relance_memoire=auto` dans `config/atheria-confiance.properties`).
-   - **Avec Prism et ce choix coché**, la valeur est aussi gardée dans ton instance : deux lignes seulement
-     (`OverrideMemory` et `MaxMemAlloc`) du fichier `instance.cfg` de l'instance Atheria, avec une copie d'origine
+   - **Avec Prism et ce choix coché**, la valeur est aussi gardée dans ton instance : les lignes
+     `OverrideMemory` et `MaxMemAlloc` du fichier `instance.cfg` de l'instance Atheria, avec une copie d'origine
      `instance.cfg.atheria-avant`. Prism la prend en compte à son prochain démarrage : plus aucune relance ensuite.
+     Le pack y ajoute aussi quelques options Java qui libèrent de la mémoire sans changer les images (`OverrideJavaArgs`,
+     `JvmArgs`) : seulement celles qui manquent, jamais une des tiennes retirée ou changée, et plus jamais si tu les
+     modifies toi-même.
      Si tu changes la mémoire toi-même dans Prism, le pack le voit et n'y touche plus jamais
      (`manuel=oui` dans `atheria_reglages/memoire-lanceur.properties`). Plus que la valeur conseillée, c'est accepté.
    - **Avec Modrinth App**, rien n'est écrit dans l'appli (ses réglages sont dans sa propre base de données) : la
