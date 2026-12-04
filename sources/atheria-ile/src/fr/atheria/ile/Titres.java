@@ -2,6 +2,8 @@ package fr.atheria.ile;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.text.Normalizer;
 import java.text.Normalizer.Form;
 import java.util.ArrayList;
@@ -51,6 +53,46 @@ final class Titres {
    private static Component[] vSous;
 
    private Titres() {
+   }
+
+   /**
+    * 0.7.6 : répare un texte UTF-8 relu une fois en Windows-1252 (« Savane sÃ¨che » -> « Savane sèche »).
+    * regions.json garde 13 noms abîmés ainsi depuis le 15/11 ; on ne touche pas au fichier (son empreinte et les noms
+    * servent à la génération), on répare seulement ce qui est affiché. Un texte déjà propre ressort tel quel.
+    */
+   static String reparer(String s) {
+      if (s == null || s.indexOf('\u00C3') < 0 && s.indexOf('\u00C2') < 0 && s.indexOf('\u00C5') < 0) {
+         return s;
+      }
+
+      StringBuilder b = new StringBuilder(s.length());
+      int i = 0;
+
+      while (i < s.length()) {
+         char c = s.charAt(i);
+         if (c >= '\u00C2' && c <= '\u00C5' && i + 1 < s.length()) {
+            int o = octet1252(s.charAt(i + 1));
+            if (o >= 0x80 && o <= 0xBF) {
+               b.append(new String(new byte[]{(byte)c, (byte)o}, StandardCharsets.UTF_8));
+               i += 2;
+               continue;
+            }
+         }
+
+         b.append(c);
+         i++;
+      }
+
+      return b.toString();
+   }
+
+   private static int octet1252(char c) {
+      if (c < 0x100) {
+         return c;
+      } else {
+         byte[] o = String.valueOf(c).getBytes(Charset.forName("windows-1252"));
+         return o.length == 1 && o[0] != '?' ? o[0] & 0xFF : -1;
+      }
    }
 
    static String accents(String var0) {
@@ -215,6 +257,9 @@ final class Titres {
             var13 = var22.getAsJsonObject(var31);
          } else if (var22.has(var29.titre) && var22.get(var29.titre).isJsonObject()) {
             var13 = var22.getAsJsonObject(var29.titre);
+         } else if (var22.has(reparer(var31)) && var22.get(reparer(var31)).isJsonObject()) {
+            // 0.7.6 : une cle ecrite proprement (« Savane sèche ») trouve aussi un nom de region abime (« Savane sÃ¨che »)
+            var13 = var22.getAsJsonObject(reparer(var31));
          }
 
          if (var13 != null) {
@@ -226,6 +271,20 @@ final class Titres {
       paquets = new ReseauIle.TitreLieu[entrees.length];
       vTitres = new Component[entrees.length];
       vSous = new Component[entrees.length];
+
+      int abimes = 0;
+      for (Titres.Entree var33 : entrees) {
+         String t = reparer(var33.titre);
+         String st = reparer(var33.sousTitre);
+         if (!t.equals(var33.titre) || !st.equals(var33.sousTitre)) {
+            abimes++;
+            var33.titre = t;
+            var33.sousTitre = st;
+         }
+      }
+      if (abimes > 0) {
+         CarteIle.LOG.warn("[atheria_ile] titres d'entree : {} titre(s) avec des accents mal encodes dans regions.json (ex. « sÃ¨che »), repares a l'affichage", abimes);
+      }
 
       for (int var26 = 0; var26 < entrees.length; var26++) {
          Titres.Entree var30 = entrees[var26];

@@ -34,6 +34,24 @@ au démarrage = titres 5 ms, plateaux + relief 29 ms, biomes 24 ms, Lost Cities 
 Le gel à l'arrivée passe de 2,4 s à 2,2 s : le mod de l'île n'en était qu'une partie, le reste est
 le « démarrage à froid » de tous les mods au premier joueur (KubeJS, Easy NPC, Lost Cities…).
 
+## 0.7.6 (4/12/2026) : accents des titres d'entrée
+
+Bug vu au test bêta en solo : le titre d'entrée de la savane s'affichait « Savane sÃ¨che ».
+Cause : `config/atheria_ile/regions.json` garde depuis le 15/11 13 textes abîmés (UTF-8 relu une fois
+en Windows-1252) : « Savane sÃ¨che », « CÃ´te calcaire », « Sommet gelÃ© du BÃ©nara », « ÃŽle du volcan »…
+Le code lit bien le fichier en UTF-8. Sur le serveur, les titres « personnalisés » écrits à la main
+cachaient le problème ; une copie du fichier sans ces titres (le solo) l'affichait.
+
+- `Titres.reparer()` (nouveau) : chaque titre et sous-titre est réparé juste avant d'être envoyé
+  aux joueurs ; un texte déjà propre ressort tel quel. Le log le signale au démarrage
+  (`[atheria_ile] titres d'entree : N titre(s) avec des accents mal encodes …`).
+- Un titre personnalisé dont la clé est écrite proprement (« Savane sèche ») est aussi trouvé.
+- **Le fichier `regions.json` n'est pas modifié** : son empreinte et les noms des régions servent à la
+  génération du terrain (graine des palmiers, cache des exclusions). Seul l'affichage change.
+
+Essai dans le cloud (serveur avec les fichiers de la carte du 15/11, client du pack) : 6 titres réparés
+au démarrage, titre « Savane sèche » vu en jeu à l'entrée de la savane.
+
 ## Construire
 
 ```
@@ -49,4 +67,4 @@ ajouter la classe touchée à `classes-modifiees.txt`. `COMPLET=1` fabrique un j
 ## Mettre sur le serveur
 
 Seulement sur le signal de Mika : remplacer `mods/atheria-ile.jar` par le jar construit (celui posé sur le serveur est gardé dans `dist/`)
-(garder le nom `atheria-ile.jar`), puis redémarrer.
+(garder le nom `atheria-ile.jar`), puis redémarrer. `dist/atheria-ile-0.7.6.jar` est prêt pour la prochaine mise à jour du serveur (pas encore posé au 4/12).
