@@ -3,7 +3,7 @@
 // au hameau (cinématique Atheria Récit « intro », 21 s) part dès que le client signale la fin de la vidéo.
 // L'intro automatique d'Atheria Récit est coupée par config/atheria_recit_sans_intro.txt ;
 // c'est ce script qui la lance. /recit intro la rejoue comme avant.
-var INTRO_VIDEO = { maxMs: 240000, attente: {}, video: {}, signalMaxMs: 40000 }
+var INTRO_VIDEO = { maxMs: 240000, attente: {}, video: {}, lancee: {}, ouverte: {}, signalMaxMs: 40000, absenteMs: 30000 }
 // Mika 3/12 : la caméra du zoom d'arrivée traversait le mur. Le nouveau joueur est posé au centre de la case 0,
 // tourné vers la caméra (intro.json), dès la connexion (les morceaux autour se chargent pendant la vidéo)
 // puis de nouveau juste avant le zoom.
@@ -15,6 +15,8 @@ function atheriaIntroPlacer(p) {
 function atheriaIntroLancer(p, raison) {
   if (!INTRO_VIDEO.attente[p.username]) return
   delete INTRO_VIDEO.attente[p.username]
+  delete INTRO_VIDEO.lancee[p.username]
+  delete INTRO_VIDEO.ouverte[p.username]
   p.persistentData.putBoolean('atheria_intro_lancee', true)
   p.addTag('atheria_intro_vue') // lu par le mod atheria_accueil : plus de vidéo à attendre aux connexions suivantes
   p.server.runCommandSilent('scoreboard players set ' + p.username + ' atheria_intro_reprise 0')
@@ -66,12 +68,37 @@ PlayerEvents.loggedOut(event => {
   var p = event.player
   delete INTRO_VIDEO.attente[p.username]
   delete INTRO_VIDEO.video[p.username]
+  delete INTRO_VIDEO.lancee[p.username]
+  delete INTRO_VIDEO.ouverte[p.username]
   p.removeTag('atheria_monde_pret')
   p.server.runCommandSilent('scoreboard players set ' + p.username + ' atheria_intro_reprise 0')
   p.server.runCommandSilent('scoreboard players set ' + p.username + ' atheria_intro_premiere 0')
 })
 
-NetworkEvents.dataReceived('atheria_video_finie', event => atheriaIntroLancer(event.player, 'vidéo finie'))
+// Audit 4/12 (D11) : au banc, un écran vidéo s'est ouvert et fermé avant que le serveur lance l'intro ; le client a dit
+// « vidéo finie », la partie en direct est partie à 16 s, puis la vidéo est arrivée par-dessus à 40 s (sans signal
+// « monde prêt »). Désormais : « finie » ne compte qu'une fois la vidéo lancée par le serveur ; un écran vidéo ouvert
+// avant compte comme lancé (pas de seconde vidéo) ; la fermeture de l'écran vidéo lance la partie en direct ; et si
+// aucun écran vidéo ne s'ouvre dans les 30 s après le lancement (lecteur absent), la partie en direct part quand même.
+NetworkEvents.dataReceived('atheria_video_finie', event => {
+  var p = event.player
+  if (INTRO_VIDEO.video[p.username]) { console.info('[Atheria intro] ' + p.username + ' : « vidéo finie » ignoré (vidéo pas encore lancée)'); return }
+  atheriaIntroLancer(p, 'vidéo finie')
+})
+NetworkEvents.dataReceived('atheria_video_ouverte', event => {
+  var n = event.player.username
+  if (!INTRO_VIDEO.attente[n]) return
+  INTRO_VIDEO.ouverte[n] = true
+  if (INTRO_VIDEO.video[n]) { delete INTRO_VIDEO.video[n]; INTRO_VIDEO.lancee[n] = Date.now(); console.info('[Atheria intro] ' + n + ' : écran vidéo ouvert par le client') }
+})
+NetworkEvents.dataReceived('atheria_video_fermee', event => {
+  var p = event.player
+  if (INTRO_VIDEO.attente[p.username] && INTRO_VIDEO.lancee[p.username] && INTRO_VIDEO.ouverte[p.username]) atheriaIntroLancer(p, 'écran vidéo fermé')
+})
+// signal « monde prêt » de secours envoyé par client_scripts/atheria_intro_video.js (si atheria_accueil ne l'a pas envoyé)
+NetworkEvents.dataReceived('atheria_monde_pret', event => {
+  if (!event.player.tags.contains('atheria_monde_pret')) event.player.addTag('atheria_monde_pret')
+})
 
 ServerEvents.tick(event => {
   // lancement de la vidéo quand le client est prêt (vérifié toutes les 5 ticks)
@@ -85,6 +112,7 @@ ServerEvents.tick(event => {
       delete INTRO_VIDEO.video[n]
       console.info('[Atheria intro] ' + n + ' : vidéo lancée (' + (pret ? 'client prêt' : 'sans signal du client') + ', ' + Math.round((Date.now() - v.depuis) / 1000) + ' s)')
       event.server.runCommandSilent('scoreboard players set ' + n + ' ' + v.objectif + ' 1')
+      INTRO_VIDEO.lancee[n] = Date.now()
     })
   }
   var noms = Object.keys(INTRO_VIDEO.attente)
@@ -93,5 +121,6 @@ ServerEvents.tick(event => {
     var p = event.server.playerList.getPlayerByName(n)
     if (!p) { delete INTRO_VIDEO.attente[n]; return }
     if (Date.now() - INTRO_VIDEO.attente[n] > INTRO_VIDEO.maxMs) atheriaIntroLancer(p, 'délai maximum')
+    else if (INTRO_VIDEO.lancee[n] && !INTRO_VIDEO.ouverte[n] && Date.now() - INTRO_VIDEO.lancee[n] > INTRO_VIDEO.absenteMs) atheriaIntroLancer(p, 'aucun écran vidéo')
   })
 })
