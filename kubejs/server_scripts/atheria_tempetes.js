@@ -23,6 +23,16 @@ function atheriaTempeteDehors(joueur) {
   return joueur.level.canSeeSky(new BP(Math.floor(joueur.x), Math.floor(joueur.y + 1.7), Math.floor(joueur.z)))
 }
 
+// Audit qualité 4/12 (vision long terme) : la tempête ne doit jamais punir quelqu'un qui n'a aucun moyen de s'en protéger.
+// Pas d'air toxique dans les zones sûres (hameau d'arrivée, Longoni, chemin de la RN1 : « les zones safes doivent être
+// vraiment safe ») ni pour un nouveau venu qui n'a pas encore passé le contrôle de Rayek (il ne peut pas encore trouver
+// de masque). Les cendres restent visibles : l'ambiance est la même, seul le poison est retiré.
+function atheriaTempeteAbrite(p) {
+  if (typeof atheriaZoneSure === 'function' && atheriaZoneSure(p.level, Math.floor(p.x), Math.floor(p.z)) != null) return true
+  if (typeof atheriaZoneArrivee === 'function' && !atheriaZoneArrivee(p)) return true
+  return false
+}
+
 function atheriaTempeteDebut(server) {
   var data = server.persistentData
   data.putLong('atheria_tempete_fin', Date.now() + TEMPETE.dureeMin * 60 * 1000)
@@ -39,7 +49,10 @@ function atheriaTempeteFin(server) {
   server.persistentData.putLong('atheria_tempete_derniere', Date.now())
   atheriaTempeteScore(server, 0)
   server.runCommandSilent('weather clear')
-  server.players.forEach(p => atheriaHud(p, { t: 'tempete', actif: false }))
+  server.players.forEach(p => {
+    atheriaHud(p, { t: 'tempete', actif: false })
+    if (p.persistentData.getBoolean('atheria_air_tempete')) { p.persistentData.putBoolean('atheria_air_tempete', false); atheriaHud(p, { t: 'air', fin: true }) }
+  })
 }
 
 // Un joueur qui arrive pendant une tempête la voit à l'écran
@@ -66,7 +79,11 @@ ServerEvents.tick(event => {
       if (p.isSpectator() || p.isCreative() || !atheriaTempeteDehors(p)) return
       server.runCommandSilent('execute at ' + p.username + ' run particle minecraft:white_ash ~ ~3 ~ 12 4 12 0.02 400 normal ' + p.username)
       server.runCommandSilent('execute at ' + p.username + ' run particle minecraft:ash ~ ~2 ~ 8 3 8 0.01 200 normal ' + p.username)
-      if (!airBiome(p)) airRespirer(p)
+      if (airBiome(p)) return
+      var d = p.persistentData
+      if (!atheriaTempeteAbrite(p)) { d.putBoolean('atheria_air_tempete', true); airRespirer(p); return }
+      // à l'abri : la jauge d'air disparaît si elle était affichée
+      if (d.getBoolean('atheria_air_tempete')) { d.putBoolean('atheria_air_tempete', false); atheriaHud(p, { t: 'air', fin: true }) }
     })
     return
   }
