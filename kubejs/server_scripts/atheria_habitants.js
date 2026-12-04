@@ -17,6 +17,18 @@ var HAB_AFFICHAGE = Java.loadClass('de.markusbordihn.easynpc.data.display.Displa
 var HAB_NOM_VISIBLE = Java.loadClass('de.markusbordihn.easynpc.data.display.NameVisibilityType')
 // En ligne seulement sur le signal de Mika (25/11 : « pas encore » pour Longoni) : false = aucun habitant n'apparaît.
 var HAB_EN_LIGNE = true
+// Un peu de vie au poste (test bêta 4/12 : une file de statues qui fixent toutes le joueur) : un habitant arrivé à son repère
+// fait de temps en temps un geste court qui va avec ce qu'il fait là (emotes du pack, atheria_emotes.js). false = aucun geste.
+var HAB_VIE = true
+var HAB_GESTES = {
+  file: ['sp_attendre', 'attendre', 'bailler', 'se_gratter', 'regarder_au_loin', 'sp_regarder_derriere', 'sp_pencher_la_tete', 's_essuyer_le_front', 'sp_tousser', 'sp_se_gratter_la_tete'],
+  feu: ['sp_se_chauffer_au_feu', 'se_chauffer', 'sp_parler_a_voix_basse', 'sp_parler_en_gesticulant', 'rire', 'bailler', 'sp_oui_de_la_tete'],
+  garde: ['regarder_au_loin', 'visiere', 'sp_attendre', 'sp_poings_sur_les_hanches', 'sp_regarder_derriere', 'bailler'],
+  travail: ['examiner_sol', 's_essuyer_le_front', 'fouiller_poches', 'sp_fouiller_dans_un_tas', 'sp_reflechir', 'se_gratter'],
+  repas: ['manger', 'bien_mange', 'sp_boire', 'sp_parler_en_gesticulant', 'sp_oui_de_la_tete', 'rire'],
+  abri: ['avoir_peur', 'trembler', 'sp_avoir_peur', 'sp_regarder_derriere'],
+  attente: ['sp_attendre', 'attendre', 'bailler', 'se_gratter', 'regarder_au_loin', 'sp_pencher_la_tete', 'sp_hausser_les_epaules', 'reflechir']
+}
 var HAB = { villes: {}, etat: {}, horloge: 0, pres: 72, loin: 96, ms: 0 }
 var HabBP = Java.loadClass('net.minecraft.core.BlockPos')
 var HabAABB = Java.loadClass('net.minecraft.world.phys.AABB')
@@ -445,6 +457,14 @@ function atheriaHabTick(v, server) {
       } else cle = liste[rang % liste.length]
       var r = v.reperes[cle]
       var tx = r[0] + 0.5, ty = r[1], tz = r[2] + 0.5
+      // plus d'habitants que de repères dans le groupe (test bêta 4/12 : 19 personnes pour 6 places au feu de Coconi, 15 pour
+      // 6 à la file d'eau de Longoni) : ils se retrouvaient exactement au même point, l'un dans l'autre. Les suivants se
+      // placent autour du repère, sur une place libre, chacun à un angle différent
+      if (sorte != 'ronde' && sorte != 'jeu' && sorte != 'dormir' && rang >= liste.length) {
+        var tourR = Math.floor(rang / liste.length), angR = rang * 2.399963, rayR = 1.3 + 0.7 * (tourR - 1)
+        var oxR = tx + Math.cos(angR) * rayR, ozR = tz + Math.sin(angR) * rayR
+        if (atheriaHabLibre(level, Math.floor(oxR), Math.floor(ty), Math.floor(ozR))) { tx = oxR; tz = ozR }
+      }
       if (sorte == 'jeu') {
         var j = e.jeu[h[0]]
         if (!j || now - j.t > 10000) j = e.jeu[h[0]] = { x: tx + Math.floor(Math.random() * 9) - 4, z: tz + Math.floor(Math.random() * 9) - 4, t: now }
@@ -582,6 +602,16 @@ function atheriaHabTick(v, server) {
         else if (sorte == 'dormir') { ent.discard(); return }
         // setPositionAndRotation : nom KubeJS de moveTo(x, y, z, lacet, tangage) ; sous l'ancien nom l'appel échouait en silence
         else if (r[3] != null && sorte != 'jeu') { try { ent.setPositionAndRotation(ent.x, ent.y, ent.z, r[3], 0); ent.setYHeadRot(r[3]) } catch (err) {} }
+        if (HAB_VIE && sorte != 'ronde' && sorte != 'jeu' && typeof atheriaEmoteJouer == 'function') {
+          e.geste = e.geste || {}
+          var gq = e.geste[h[0]]
+          if (gq == null) e.geste[h[0]] = now + 4000 + Math.floor(Math.random() * 16000)
+          else if (now >= gq) {
+            var gl = (alerte.horde || alerte.tempete) && sorte == 'abri' ? HAB_GESTES.abri : groupe == 'feu' ? HAB_GESTES.feu : HAB_GESTES[sorte] || (v.metiers[h[3]].garde ? HAB_GESTES.garde : HAB_GESTES.attente)
+            atheriaEmoteJouer(ent, gl[Math.floor(Math.random() * gl.length)], 100, 0)
+            e.geste[h[0]] = now + 12000 + Math.floor(Math.random() * 20000)
+          }
+        }
         e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now, c: cle, d: 0 }
         return
       }
