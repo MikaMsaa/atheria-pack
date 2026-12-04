@@ -14,7 +14,9 @@ var COUPEURS = {
   distanceSpawnMin: 600,    // pas d'embuscade près de Longoni et du point d'arrivée
   delaiReponse: 20,         // secondes pour payer
   laissezPasserMin: 120,
-  peage: [0, 0, 8, 12, 16, 20],
+  // audit qualité 4/12 (usure sur 30 jours) : au stade 5 le péage (20) coûtait plus qu'un contrat du jour (14) ;
+  // plafonné à 12 pour rester un choix, pas une taxe
+  peage: [0, 0, 6, 8, 10, 12],
   nombre: [0, 0, 3, 4, 6, 8],
   tireurs: [0, 0, 0, 1, 2, 3], // postés en hauteur quand le terrain le permet
   vieMin: 4,                // minutes avant qu'ils repartent
@@ -167,6 +169,24 @@ ServerEvents.tick(event => {
   })
 })
 
+// Audit qualité 4/12 : gagner le combat vaut autant que payer. Quand le dernier Coupeur d'une embuscade tombe,
+// le joueur visé a 2 heures de paix (« on fera passer le mot »), comme avec un péage payé.
+function atheriaCoupeursVictoire(mort) {
+  var cible = null
+  mort.tags.forEach(t => { t = '' + t; if (t.indexOf('atheria_coupeur_') == 0) cible = t.substring(16) })
+  if (!cible) return
+  // le Coupeur qui meurt n'est déjà plus vivant (vie à 0) : il ne compte pas
+  var vivants = 0
+  mort.level.getEntities().forEach(x => { if (x.isAlive() && x.tags.contains('atheria_coupeur_' + cible)) vivants++ })
+  if (vivants > 0) return
+  var p = mort.server.getPlayerList().getPlayerByName(cible)
+  if (!p) return
+  var d = p.persistentData
+  d.putLong('atheria_laissez_passer', Date.now() + COUPEURS.laissezPasserMin * 60 * 1000)
+  d.remove('atheria_coupeurs_fin')
+  atheriaHudBanniere(p, 'fin', 'Coupeurs repoussés', 'Tranquille pour deux heures', '« Lui, on le laisse passer. Faites tourner. »')
+}
+
 // butin : de quoi rendre le combat rentable, sans fusil ni blindage (ils ne lâchent pas leur équipement)
 EntityEvents.death('easy_npc:humanoid', event => {
   var e = event.entity
@@ -177,6 +197,7 @@ EntityEvents.death('easy_npc:humanoid', event => {
   if (Math.random() < 0.4) lacher('tacz:ammo', 6 + Math.floor(Math.random() * 7), ',components:{"minecraft:custom_data":{AmmoId:"tacz:9mm"}}')
   if (Math.random() < 0.25) lacher('firstaid:bandage', 1 + Math.floor(Math.random() * 2))
   if (Math.random() < 0.1) lacher('atheria:bidon_essence', 1)
+  atheriaCoupeursVictoire(e)
   var src = event.source, p = src ? src.player : null
   if (p && p.isPlayer()) {
     p.addXP(15)
