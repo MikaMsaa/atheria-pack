@@ -204,7 +204,12 @@ function pnjqTour(server) {
       for (var k = 1; k < trouves.length; k++) { trouves[k].discard(); PNJQ.stats.doubles++; pnjqNote('DOUBLE retiré ' + tag) }
       var e = trouves[0]
       var ex = e.x - lieu[0], ey = e.y - lieu[1], ez = e.z - lieu[2]
-      if (ex * ex + ez * ez > PNJQ.ecart * PNJQ.ecart || Math.abs(ey) > 1.5 || e.isPassenger()) {
+      // un PNJ vivant (atheria_pnj_vie.js) se déplace dans sa laisse : il n'est remis à sa place qu'au-delà
+      var laisse = PNJQ.ecart
+      try { if (rang == 0 && typeof VIE != 'undefined' && VIE.fiches[tag]) laisse = VIE.fiches[tag].laisse } catch (x) {}
+      // pendant l'embuscade du péage (atheria_peage_scene.js), Vinicius et Bacar bougent librement
+      try { if (typeof PEAGE != 'undefined' && PEAGE.scene && (tag == PEAGE.vinicius || tag == PEAGE.bacar)) laisse = 60 } catch (x) {}
+      if (ex * ex + ez * ez > laisse * laisse || Math.abs(ey) > (laisse > PNJQ.ecart ? 4 : 1.5) || e.isPassenger()) {
         pnjqNote('REMIS ' + tag + ' de ' + Math.round(e.x) + ' ' + Math.round(e.y) + ' ' + Math.round(e.z) + ' vers ' + lieu[0] + ' ' + lieu[1] + ' ' + lieu[2])
         pnjqPoser(e, lieu); PNJQ.stats.remis++
       } else if (!d.contains(tag)) {
@@ -212,6 +217,8 @@ function pnjqTour(server) {
       }
       if (!PNJQ.tuables[tag] && !e.isInvulnerable()) e.setInvulnerable(true)
       if (PNJQ.peaux[tag]) pnjqPeau(e, PNJQ.peaux[tag], lieu, tag)
+      // gilet de la PAF (Rayek, Kayssi) ou des Coupeurs (Vinicius), une fois par version de tenue (atheria_equipement_pnj.js)
+      if (typeof atheriaEqpPnjQuete == 'function') atheriaEqpPnjQuete(e, tag)
     })
   })
 }

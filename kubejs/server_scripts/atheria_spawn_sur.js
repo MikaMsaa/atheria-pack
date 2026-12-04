@@ -1,4 +1,4 @@
-// Atheria - zone sûre du spawn (Mika 24/11 : « le spawn n'est pas du tout protégé, les mobs hostiles y spawnent,
+// Atheria - zone sûre du spawn (Mika 4/12 : ni faim ni soif au hameau, aucun monstre à moins de 32 blocs) (Mika 24/11 : « le spawn n'est pas du tout protégé, les mobs hostiles y spawnent,
 // on peut prendre des dégâts »). Hameau d'arrivée autour du point d'apparition 2407 66 -2759, toute hauteur, surface seulement.
 // Dans la zone : 1) aucun monstre n'apparaît (naturel, hordes, infectés Spore, cages, œufs, commandes) ;
 // 2) un monstre qui y entre est retiré sans butin ; 3) les joueurs n'y prennent aucun dégât (chute, mobs, PvP, gaz,
@@ -15,7 +15,10 @@ var ZONES_SURES = [
   { nom: 'longoni', rects: [[2315, -3141, 2623, -2969], [2440, -2968, 2535, -2961], [2536, -2968, 2623, -2964]], invulnerable: false },
   // chemin sûr du hameau à la Porte RN1, le long de la RN1 éclairée : aucun monstre, les animaux restent
   { nom: 'chemin_rn1', rects: [[2418, -2800, 2462, -2725], [2440, -2845, 2490, -2800], [2470, -2915, 2505, -2845], [2440, -2957, 2535, -2915]],
-    invulnerable: false, monstresSeulement: true }
+    invulnerable: false, monstresSeulement: true },
+  // abords du hameau (Mika 4/12 : « les mobs hostiles ne pourront jamais approcher le hameau ni y spawn ») :
+  // 32 blocs autour du hameau, aucun monstre n'y apparaît et celui qui y entre est retiré ; les animaux restent
+  { nom: 'hameau_abords', rects: [[2352, -2818, 2476, -2694]], invulnerable: false, monstresSeulement: true }
 ]
 
 function atheriaZoneSure(level, x, z) {
@@ -95,6 +98,20 @@ ServerEvents.tick(event => {
       p.persistentData.remove('atheria_spawn_sur')
       if (!ARRIVEE.attente[p.username] && !(typeof atheriaCineProtege == 'function' && atheriaCineProtege(p))) p.setInvulnerable(false)
     }
+  })
+})
+
+// Hameau (Mika 4/12) : ni faim ni soif ne baissent tant que le joueur y est (fatigue remise à zéro à chaque tick,
+// faim vanilla et soif de Thirst Was Taken ; les jauges ne remontent pas toutes seules, on les garde telles quelles)
+var AtheriaSoifAttache = null
+try { AtheriaSoifAttache = Java.loadClass('dev.ghen.thirst.foundation.common.capability.ModAttachment').PLAYER_THIRST.get() } catch (err) {
+  console.warn('[Atheria zones sûres] soif introuvable : ' + err)
+}
+ServerEvents.tick(event => {
+  event.server.players.forEach(p => {
+    if (p.isSpectator() || p.isCreative() || !atheriaDansSpawnSur(p.level, p.x, p.z)) return
+    try { p.foodData.setExhaustion(0) } catch (err) {}
+    if (AtheriaSoifAttache != null) try { p.getData(AtheriaSoifAttache).setExhaustion(0) } catch (err) {}
   })
 })
 

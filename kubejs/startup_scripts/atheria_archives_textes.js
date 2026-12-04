@@ -281,7 +281,7 @@ global.ATHERIA_TEXTES = {
  "atheria:carnet_survivant": {
   "titre": "Carnet de survivant (signé « R. »)",
   "lignes": [
-   "Jour 1. Si tu lis ça, t'as trouvé ma planque. Garde-la. L'eau, tu la fais bouillir. Les portes, tu les fermes. Et la nuit, tu sors pas. Si quelqu'un te dit que les champignons c'est « juste une phase », recule doucement. J'ai entendu une voix à la radio. Je vais voir. Si je reviens pas, en fais pas une théorie du complot sur Discord. - R."
+   "Jour 1. Si tu lis ça, t'as trouvé ma planque. Garde-la. L'eau, tu la fais bouillir. Les portes, tu les fermes. Et la nuit, tu sors pas. Si quelqu'un te dit que les champignons c'est « juste une phase », recule doucement. J'ai entendu une voix à la radio. Je vais voir. Si je reviens pas, en fais pas une théorie du complot sur Discord. — R."
   ]
  }
 }

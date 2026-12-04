@@ -82,3 +82,31 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
     console.error('[Atheria touches] ' + e)
   }
 })
+
+// Fracture Point (4/12) : ses touches par défaut tombaient sur des touches déjà prises (N zoom, B sac, H TaCZ).
+// Rangées une seule fois, y compris chez les joueurs déjà installés : F4 vision nocturne ou thermique (K est l'arbre de compétences),
+// Origine (Home) relever ou baisser les lunettes, sac à dos Fracture Point sans touche (on garde Sophisticated Backpacks).
+var ATHERIA_TOUCHES_FP = {
+  'key.warborn.toggle_special_vision': 'key.keyboard.f4',
+  'key.warborn.toggle_helmet_top': 'key.keyboard.home',
+  'key.warborn.open_backpack': ATHERIA_LIBRE
+}
+var atheriaTouchesFpFait = false
+NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post', event => {
+  if (atheriaTouchesFpFait) return
+  atheriaTouchesFpFait = true
+  try {
+    if (JsonIO.read('kubejs/config/atheria_touches_fp.json')) return
+    var Input = Java.loadClass('com.mojang.blaze3d.platform.InputConstants')
+    var KeyMapping = Java.loadClass('net.minecraft.client.KeyMapping')
+    Client.options.keyMappings.forEach(k => {
+      var cible = ATHERIA_TOUCHES_FP[String(k.getName())]
+      if (cible) Client.options.setKey(k, Input.getKey(cible))
+    })
+    KeyMapping.resetMapping()
+    Client.options.save()
+    JsonIO.write('kubejs/config/atheria_touches_fp.json', { fait: true })
+  } catch (e) {
+    console.error('[Atheria touches FP] ' + e)
+  }
+})

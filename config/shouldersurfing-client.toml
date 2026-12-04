@@ -368,7 +368,7 @@
 
 	[perspective.temporary_first_person_in_constrained_spaces]
 		#Whether to switch to first person temporarily when space constrained.
-		enabled = false
+		enabled = true
 		#The minium time in ticks the temporary first will be active when entering a constrained space.
 		# Default: 60
 		# Range: > 0
@@ -386,7 +386,7 @@
 			#The x-axis camera offset threshold. When the x-axis camera offset falls below the configured threshold, the perspective will switch to temporary first person.
 			# Default: 0.1
 			# Range: 0.0 ~ 1.7976931348623157E308
-			offset_x = 0.1
+			offset_x = 0.25
 			#The y-axis camera offset threshold. When the y-axis camera offset falls below the configured threshold, the perspective will switch to temporary first person.
 			# Default: 0.0
 			# Range: 0.0 ~ 1.7976931348623157E308
@@ -394,7 +394,7 @@
 			#The z-axis camera offset threshold. When the z-axis camera offset falls below the configured threshold, the perspective will switch to temporary first person.
 			# Default: 0.1
 			# Range: 0.0 ~ 1.7976931348623157E308
-			offset_z = 0.1
+			offset_z = 1.2
 
 [player]
 	#The angle at which the player will no longer be rendered when looking up. Set to 0 to disable.
