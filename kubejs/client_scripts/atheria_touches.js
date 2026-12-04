@@ -84,10 +84,10 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
 })
 
 // Fracture Point (4/12) : ses touches par défaut tombaient sur des touches déjà prises (N zoom, B sac, H TaCZ).
-// Rangées une seule fois, y compris chez les joueurs déjà installés : F4 vision nocturne ou thermique (K est l'arbre de compétences),
+// Rangées une seule fois, y compris chez les joueurs déjà installés : Fin vision nocturne ou thermique (K est l'arbre de compétences, F4 le Guide du survivant),
 // Origine (Home) relever ou baisser les lunettes, sac à dos Fracture Point sans touche (on garde Sophisticated Backpacks).
 var ATHERIA_TOUCHES_FP = {
-  'key.warborn.toggle_special_vision': 'key.keyboard.f4',
+  'key.warborn.toggle_special_vision': 'key.keyboard.end',
   'key.warborn.toggle_helmet_top': 'key.keyboard.home',
   'key.warborn.open_backpack': ATHERIA_LIBRE
 }
@@ -130,5 +130,26 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
     JsonIO.write('kubejs/config/atheria_touches_zoom.json', { fait: true })
   } catch (e) {
     console.error('[Atheria touches zoom] ' + e)
+  }
+})
+
+// Vision nocturne (4/12) : F4 ouvre déjà le Guide du survivant (atheria_guide.js, touche lue directement), donc la vision
+// passe sur Fin, à côté d'Origine qui relève les lunettes. Une seule fois, seulement si elle était encore sur F4.
+var atheriaTouchesVisionAttente = 70
+NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post', event => {
+  if (atheriaTouchesVisionAttente <= 0 || --atheriaTouchesVisionAttente > 0) return
+  try {
+    if (JsonIO.read('kubejs/config/atheria_touches_vision.json')) return
+    var Input = Java.loadClass('com.mojang.blaze3d.platform.InputConstants')
+    var KeyMapping = Java.loadClass('net.minecraft.client.KeyMapping')
+    Client.options.keyMappings.forEach(k => {
+      if (String(k.getName()) != 'key.warborn.toggle_special_vision') return
+      if (String(k.saveString()) == 'key.keyboard.f4') Client.options.setKey(k, Input.getKey('key.keyboard.end'))
+    })
+    KeyMapping.resetMapping()
+    Client.options.save()
+    JsonIO.write('kubejs/config/atheria_touches_vision.json', { fait: true })
+  } catch (e) {
+    console.error('[Atheria touches vision] ' + e)
   }
 })

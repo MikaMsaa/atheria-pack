@@ -42,7 +42,7 @@ var ATHERIA_DESCRIPTIONS = {
 "firstaid:defibrillator": "Défibrillateur. À terre, maintiens Utiliser 3 secondes pour te réanimer seul.",
 "militaristic_armor:stimpack": "Stimpack militaire. Soin rapide en plein combat.",
 "militaristic_armor:mre": "Ration de combat. Un repas complet qui ne périme pas.",
-"fracturepoint:simple_nvg_goggles": "Lunettes de vision nocturne. À glisser sur un casque compatible avec une batterie, puis touche F4 pour les allumer.",
+"fracturepoint:simple_nvg_goggles": "Lunettes de vision nocturne. À glisser sur un casque compatible avec une batterie, puis touche Fin pour les allumer.",
 "fracturepoint:nvg_goggles": "Lunettes de vision nocturne militaires, image plus nette. À glisser sur un casque compatible.",
 "fracturepoint:nvg_battery": "Batterie pour lunettes de vision nocturne.",
 "fracturepoint:thermal_goggles": "Lunettes thermiques : les corps chauds ressortent dans le noir.",
