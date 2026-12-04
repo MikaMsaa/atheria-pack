@@ -132,13 +132,13 @@ atheriaHabitantsVille('mamoudzou', {
   },
   // [id, prénom, skin unique, métier, arme (facultatif)]
   habitants: [
-    ['m01', 'Kamal', 'pillard_07_masque_sac_a_dos', 'pillard'],
-    ['m02', 'Raïssa', 'pillard_08_masque_pied_de_biche', 'pillard'],
+    ['m01', 'Sidi', 'pillard_07_masque_sac_a_dos', 'pillard'],
+    ['m02', 'Latufa', 'pillard_08_masque_pied_de_biche', 'pillard'],
     ['m03', 'Bouna', 'pillard_09_masque_ferrailleur', 'pillard'],
     ['m04', 'Chamsia', 'pillard_10_masque_grimpeuse', 'pillard'],
     ['m05', 'Tava', 'pillard_11_masque_eclaireur', 'pillard'],
     ['m06', 'Dhoul', 'pillard_12_masque_porteur', 'pillard'],
     ['m07', 'Docteure Amina', 'survivant_01_cache_chm', 'survivant', 'couteau'],
-    ['m08', 'Halidi', 'survivant_02_cache_toits', 'survivant', 'hachette']
+    ['m08', 'Soufiane', 'survivant_02_cache_toits', 'survivant', 'hachette']
   ]
 })
