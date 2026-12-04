@@ -6,9 +6,16 @@
 //     de bloc), fumée et feu ; le bruit attire une horde depuis la forêt, l'objectif devient « Tiens 60 s ou fuis » ;
 //  4. Vinicius tombe : ralenti de 2 s (seulement si tous les joueurs en ligne sont au péage, sinon caméra seule),
 //     puis Bacar lève les mains et vient parler au joueur (nœud q_ch2_peage_vaincu de bacar_b.json).
-// En alliance, la scène se joue une fois pour tous les membres présents à moins de 48 blocs. Un joueur mort, parti à
-// plus de 90 blocs ou déconnecté sort de la scène ; quand il n'en reste aucun, tout est nettoyé (Coupeurs, horde, fûts).
-// Une seule scène à la fois sur le serveur. /atheria_peage lancer <joueur> | arreter | etat
+// Jeu à plusieurs (Mika 4/12 : « anticiper le jeu multijoueur pour toutes les quêtes et PNJ ») :
+//  - en alliance, la scène se joue une fois pour tous les membres présents à moins de 48 blocs ;
+//  - un joueur qui arrive en retard (alliance ou pas, revenu après une mort, reconnecté) entre dans la scène dès qu'il
+//    est à moins de 40 blocs du péage : bannière, compteur, et un Coupeur de plus sort des cabines tant qu'il en reste ;
+//  - un deuxième joueur qui refuse de payer pendant la scène la rejoint au lieu d'être ignoré ;
+//  - tous ceux qui ont combattu (présents quand Vinicius tombe, ou plus tôt dans la scène) peuvent aller voir Bacar ;
+//  - Vinicius déjà mort (il revient un jour de jeu plus tard, atheria_campagne.js) : son retour est avancé, il sort de
+//    derrière les cabines ; la scène n'est jamais refusée en silence (le refus rend le choix au joueur).
+// Un joueur mort, parti à plus de 90 blocs ou déconnecté sort de la scène ; quand il n'en reste aucun, tout est nettoyé
+// (Coupeurs, horde, fûts). Une seule scène à la fois sur le serveur. /atheria_peage lancer <joueur> | arreter | etat
 var PEAGE = {
   centre: [1616.5, 69, -40.5],
   vinicius: 'dialogue.vinicius',
@@ -18,6 +25,7 @@ var PEAGE = {
   futs: [1623.5, 69, -46.5],
   horde: { x: [1596, 1640], z: -74, nombre: 14, duree: 60 },
   rayonEquipe: 48,
+  rayonRetard: 40,
   rayonFuite: 90,
   scene: null
 }
@@ -52,10 +60,54 @@ function peageBanniere(server, sc, titre, texte) {
   peageJoueurs(server, sc).forEach(p => { try { atheriaHudBanniere(p, 'danger', 'Péage de la RN1', titre, texte) } catch (x) {} })
 }
 
+// un joueur peut entrer dans la scène : vivant, ni créatif ni spectateur
+function peageJouable(p) {
+  return p && p.isAlive() && !p.isSpectator() && !p.isCreative()
+}
+
+// un joueur entre dans la scène en cours (retard, deuxième refus, retour après une mort)
+function peageRejoindre(server, sc, p) {
+  var n = String(p.username)
+  if (sc.joueurs.indexOf(n) >= 0) return
+  sc.joueurs.push(n)
+  if (sc.tous.indexOf(n) < 0) sc.tous.push(n)
+  if (sc.vinMort) {
+    peageBanniere1(p, 'Vinicius est tombé', sc.hordeFin && server.tickCount < sc.hordeFin ? 'La horde arrive. Tiens bon.' : 'Bacar a levé les mains.')
+    if (peageDroitBacar(p)) p.addTag('peage_vaincu')
+  } else {
+    peageBanniere1(p, 'Abats Vinicius', 'Les Coupeurs tiennent le péage.')
+    // un Coupeur de plus pour chaque joueur qui arrive, tant qu'il reste une cabine
+    if (sc.phase != 'intro' && sc.total < PEAGE.cabines.length) peageUnCoupeur(server, sc, sc.total, n)
+  }
+  console.info('[PEAGE] ' + n + ' rejoint la scène')
+}
+
+function peageBanniere1(p, titre, texte) {
+  try { atheriaHudBanniere(p, 'danger', 'Péage de la RN1', titre, texte) } catch (x) {}
+}
+
+// la lettre de Vinicius est une étape du chapitre 2 : seulement pour qui en est là (l'alliance partage l'avancée)
+function peageDroitBacar(p) {
+  return p.tags.contains('acte_2') || p.tags.contains('q_ch2_peage')
+}
+
+// Vinicius mort plus tôt (retour prévu un jour de jeu après) : il revient tout de suite, derrière les cabines
+function peageRappelerVinicius(server) {
+  var data = server.persistentData
+  if (!data.contains('atheria_vinicius')) return null
+  try {
+    data.getCompound('atheria_vinicius').putLong('retour', 0)
+    atheriaViniciusRetour(server)
+  } catch (x) { console.warn('[PEAGE] retour de Vinicius : ' + x); return null }
+  var v = peageTrouver(server.overworld(), PEAGE.vinicius)
+  if (v) { try { v.teleportTo(PEAGE.repli[0], PEAGE.repli[1], PEAGE.repli[2]) } catch (x) {} }
+  return v
+}
+
 function peageLancer(server, chef) {
-  if (PEAGE.scene) return 'une scène est déjà en cours'
+  if (PEAGE.scene) { peageRejoindre(server, PEAGE.scene, chef); return null }
   var level = server.overworld()
-  var vin = peageTrouver(level, PEAGE.vinicius)
+  var vin = peageTrouver(level, PEAGE.vinicius) || peageRappelerVinicius(server)
   if (!vin) return 'Vinicius absent (mort, ou pas chargé)'
   // l'alliance présente
   var eq = null
@@ -69,7 +121,7 @@ function peageLancer(server, chef) {
     if (eq && e2 && eq.id == e2.id) noms.push(String(q.username))
   })
   var t = server.tickCount
-  var sc = { joueurs: noms, debut: t, phase: 'intro', coupeurs: [], total: 0, horde: 0, hordeFin: 0, explose: false, fini: false, vin: String(vin.uuid) }
+  var sc = { joueurs: noms, tous: noms.slice(), debut: t, phase: 'intro', coupeurs: [], total: 0, horde: 0, hordeFin: 0, explose: false, fini: false, vin: String(vin.uuid) }
   PEAGE.scene = sc
   // pendant la scène seulement, Vinicius peut être abattu (hors scène il reste intouchable, comme les autres PNJ de quête)
   peageVinTouchable(vin, true)
@@ -99,16 +151,20 @@ function peageCoupeurs(server, sc) {
   if (PEAGE.scene !== sc) return
   var stade = 3
   try { stade = Math.max(2, atheriaCoupeursStade(server.getPlayerList().getPlayerByName(sc.joueurs[0]))) } catch (x) {}
+  sc.stade = stade
   var n = Math.min(PEAGE.cabines.length, 3 + sc.joueurs.length + (stade >= 4 ? 1 : 0))
-  for (var i = 0; i < n; i++) {
-    var c = PEAGE.cabines[i]
-    // les deux premiers sont des tireurs, quel que soit le stade : la scène doit montrer des tirs
-    var snbt = atheriaCoupeursSnbt(Math.max(stade, 4), i < 2 ? 0 : 9, sc.joueurs[i % sc.joueurs.length])
-    snbt = snbt.replace('Tags:["atheria_coupeur",', 'Tags:["atheria_coupeur","atheria_peage_scene",')
-    server.runCommandSilent('execute in minecraft:overworld positioned ' + c[0] + ' ' + c[1] + ' ' + c[2] + ' summon easy_npc:humanoid run data merge entity @s ' + snbt)
-  }
-  sc.total = n
+  for (var i = 0; i < n; i++) peageUnCoupeur(server, sc, i, sc.joueurs[i % sc.joueurs.length])
   peageCmd(server, 'playsound minecraft:entity.pillager.celebrate hostile ' + peageSel(64) + ' ' + PEAGE.centre.join(' ') + ' 1 0.8')
+}
+
+function peageUnCoupeur(server, sc, i, cible) {
+  var c = PEAGE.cabines[i % PEAGE.cabines.length]
+  // les deux premiers sont des tireurs, quel que soit le stade : la scène doit montrer des tirs
+  var snbt = atheriaCoupeursSnbt(Math.max(sc.stade || 3, 4), i < 2 ? 0 : 9, cible)
+  // pas de marque atheria_coupeur_<joueur> : ce n'est pas une embuscade de la route (pas de laissez-passer en fin)
+  snbt = snbt.replace(/Tags:\["atheria_coupeur","atheria_coupeur_[^"]*"\]/, 'Tags:["atheria_coupeur","atheria_peage_scene"]')
+  server.runCommandSilent('execute in minecraft:overworld positioned ' + c[0] + ' ' + c[1] + ' ' + c[2] + ' summon easy_npc:humanoid run data merge entity @s ' + snbt)
+  sc.total = i + 1
 }
 
 function peageVivants(level, tag) {
@@ -182,7 +238,8 @@ function peageViniciusMort(server, sc, x, y, z) {
     sc.bacar = String(b.uuid)
     try { atheriaEmoteJouer(b, 'sp_calmer', 200, 0) } catch (x) {}
     peageBanniere(server, sc, 'Vinicius est tombé', 'Bacar lève les mains. Les Coupeurs décrochent.')
-    sc.joueurs.forEach(n => { var p = server.getPlayerList().getPlayerByName(n); if (p) p.addTag('peage_vaincu') })
+    // tous ceux qui ont combattu, même tombés ou partis un instant, s'ils sont en ligne et en sont à ce chapitre
+    sc.tous.forEach(n => { var p = server.getPlayerList().getPlayerByName(n); if (p && peageDroitBacar(p)) p.addTag('peage_vaincu') })
     peageFuite(server)
     // un Coupeur en fuite tire au hasard dans les fûts : l'explosion arrive quand même, et la horde avec
     if (!sc.explose) server.scheduleInTicks(50, () => { if (PEAGE.scene === sc && !sc.explose) peageExplosion(server, sc) })
@@ -218,7 +275,13 @@ function peageFuite(server) {
     } catch (x) {}
   })
   server.scheduleInTicks(20 * 7, () => peageCmd(server, 'execute as @e[tag=atheria_peage_scene,tag=atheria_coupeur] at @s run particle minecraft:poof ~ ~1 ~ 0.3 0.6 0.3 0.02 12'))
-  server.scheduleInTicks(20 * 7 + 2, () => peageCmd(server, 'kill @e[tag=atheria_peage_scene,tag=atheria_coupeur]'))
+  // retirés sans mourir : un /kill déclenchait leur butin de mort (bons, munitions) pour des Coupeurs que personne n'a tués
+  server.scheduleInTicks(20 * 7 + 2, () => {
+    var l = server.overworld()
+    l.getEntities(null, new (peageJ().AABB)(c[0] - 120, c[1] - 40, c[2] - 120, c[0] + 120, c[1] + 40, c[2] + 120)).forEach(e => {
+      if (e.tags.contains('atheria_peage_scene') && e.tags.contains('atheria_coupeur')) e.discard()
+    })
+  })
 }
 
 function peageVinTouchable(v, oui) {
@@ -254,9 +317,13 @@ function peageTour(server) {
   // qui est encore dans la scène
   sc.joueurs = sc.joueurs.filter(n => {
     var p = server.getPlayerList().getPlayerByName(n)
-    return p && p.isAlive() && p.distanceToSqr(c[0], c[1], c[2]) < PEAGE.rayonFuite * PEAGE.rayonFuite
+    return peageJouable(p) && p.distanceToSqr(c[0], c[1], c[2]) < PEAGE.rayonFuite * PEAGE.rayonFuite
   })
   if (sc.joueurs.length == 0) { peageNettoyer(server, 'plus aucun joueur'); return }
+  // retardataires : quiconque s'approche du péage pendant la scène y entre (les Coupeurs attaquent tout le monde)
+  if (t % 20 == 12) server.players.forEach(q => {
+    if (peageJouable(q) && sc.joueurs.indexOf(String(q.username)) < 0 && q.distanceToSqr(c[0], c[1], c[2]) < PEAGE.rayonRetard * PEAGE.rayonRetard) peageRejoindre(server, sc, q)
+  })
   if (t - sc.debut > 20 * 60 * 8) { peageNettoyer(server, 'durée maximale'); return }
   if (t - sc.debut < 236) return   // la cinématique dure 11,6 s
   if (sc.phase == 'intro') { sc.phase = 'combat'; peageBanniere(server, sc, 'Abats Vinicius', 'Les Coupeurs sortent des cabines.') }
@@ -279,15 +346,23 @@ function peageTour(server) {
   if (t % 20 == 2) {
     var texte, prog, coul = 'rouge'
     if (sc.hordeFin && t < sc.hordeFin) { var s = Math.ceil((sc.hordeFin - t) / 20); texte = 'Horde : tiens ' + s + ' s' + (sc.vinMort ? ' · Vinicius est à terre' : ' · ' + reste + ' Coupeur' + (reste > 1 ? 's' : '')); prog = s / PEAGE.horde.duree }
-    else if (sc.vinMort) { texte = sc.bacarParle ? 'Le péage est à toi' : (sc.hordeFin ? 'Va voir Bacar, il a levé les mains' : 'Vinicius est à terre'); prog = null; coul = 'ambre' }
+    else if (sc.vinMort) { texte = sc.hordeFin ? 'Va voir Bacar, il a levé les mains' : 'Vinicius est à terre'; prog = null; coul = 'ambre' }
     else { texte = 'Abats Vinicius · ' + reste + ' Coupeur' + (reste > 1 ? 's' : '') + ' sur ' + sc.total; prog = sc.total ? reste / sc.total : null }
-    peageJoueurs(server, sc).forEach(p => { try { atheriaHudAction(p, 'minecraft:crossbow', texte, coul, prog) } catch (x) {} })
+    // chacun son texte : celui qui a déjà parlé à Bacar a fini, les autres doivent encore aller le voir
+    peageJoueurs(server, sc).forEach(p => {
+      var tx = texte
+      if (sc.vinMort && !(sc.hordeFin && t < sc.hordeFin)) tx = p.tags.contains('peage_vaincu') ? 'Va voir Bacar, il a levé les mains' : 'Le péage est à toi'
+      try { atheriaHudAction(p, 'minecraft:crossbow', tx, coul, prog) } catch (x) {}
+    })
     // la horde suit les joueurs
     if (sc.horde && t % 60 == 2) {
-      var cible = peageJoueurs(server, sc)[0]
+      // chacun vers le joueur le plus proche : une alliance dispersée est attaquée de partout, pas un seul joueur
+      var js = peageJoueurs(server, sc)
       level.getEntities(null, new (peageJ().AABB)(c[0] - 90, c[1] - 20, c[2] - 90, c[0] + 90, c[1] + 20, c[2] + 90)).forEach(m => {
         if (!m.isAlive() || !m.tags.contains('atheria_peage_horde') || m.getTarget() != null) return
-        try { m.getNavigation().moveTo(cible.x, cible.y, cible.z, 1.1) } catch (x) {}
+        var cible = null
+        js.forEach(q => { if (!cible || m.distanceToSqr(q) < m.distanceToSqr(cible)) cible = q })
+        try { if (cible) m.getNavigation().moveTo(cible.x, cible.y, cible.z, 1.1) } catch (x) {}
       })
     }
   }
@@ -306,7 +381,7 @@ function peageTour(server) {
   if (sc.vinMort && sc.bacar && !sc.bacarParle && sc.explose && sc.hordeFin && t > sc.hordeFin + 20 * 7) {
     var b = peageTrouver(level, PEAGE.bacar)
     var proche = null
-    peageJoueurs(server, sc).forEach(p => { if (b && p.distanceToSqr(b) < 4.5 * 4.5 && (!proche || p.distanceToSqr(b) < proche.distanceToSqr(b))) proche = p })
+    peageJoueurs(server, sc).forEach(p => { if (b && p.tags.contains('peage_vaincu') && p.distanceToSqr(b) < 4.5 * 4.5 && (!proche || p.distanceToSqr(b) < proche.distanceToSqr(b))) proche = p })
     if (b && proche) {
       sc.bacarParle = true
       server.runCommandSilent('execute as ' + proche.username + ' at @s run tp @s ~ ~ ~ facing entity ' + String(b.uuid) + ' eyes')
@@ -316,7 +391,7 @@ function peageTour(server) {
     } else if (b && t % 40 == 2) {
       // il vient lui-même, les mains levées, vers le joueur le plus proche
       var loin = null
-      peageJoueurs(server, sc).forEach(p => { if (!loin || p.distanceToSqr(b) < loin.distanceToSqr(b)) loin = p })
+      peageJoueurs(server, sc).forEach(p => { if (p.tags.contains('peage_vaincu') && (!loin || p.distanceToSqr(b) < loin.distanceToSqr(b))) loin = p })
       try {
         if (loin) b.getNavigation().moveTo(loin.x, loin.y, loin.z, 0.6)
         if (t % 120 == 2) atheriaEmoteJouer(b, 'sp_calmer', 90, 0)
@@ -342,7 +417,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
     return
   }
   if (!e.tags.contains(PEAGE.vinicius)) return
-  if (sc.vinMort) { event.setCanceled(true); return }
+  if (sc.vinMort) { if (!sc.achever) event.setCanceled(true); return }
   if (event.getAmount() < e.getHealth()) return
   try {
     e.setHealth(1)
@@ -351,7 +426,8 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
     peageViniciusMort(e.server, sc, e.x, e.y, e.z)
     e.server.scheduleInTicks(sc.ralenti ? 44 : 88, () => {
       var v = peageTrouver(e.server.overworld(), PEAGE.vinicius)
-      if (v) { peageCmd(e.server, 'kill ' + v.uuid) }
+      // le coup de grâce passe la protection ci-dessus (sans ça il restait à genoux, Mika 4/12)
+      if (v) { sc.achever = true; try { v.kill() } catch (x) { peageCmd(e.server, 'kill ' + v.uuid) } sc.achever = false }
     })
   } catch (x) { console.warn('[PEAGE] chute de Vinicius : ' + x) }
   event.setCanceled(true)
@@ -372,7 +448,13 @@ ServerEvents.commandRegistry(event => {
       var p = A.PLAYER.getResult(ctx, 'joueur')
       var refus = null
       try { refus = peageLancer(ctx.source.server, p) } catch (e) { refus = 'erreur ' + e; PEAGE.scene = null }
-      if (refus) { console.info('[PEAGE] refus : ' + refus); return 0 }
+      if (refus) {
+        // jamais un refus muet : le joueur garde son choix (Bacar le lui reproposera) et sait pourquoi rien ne se passe
+        console.info('[PEAGE] refus : ' + refus)
+        p.removeTag('q_ch2_peage')
+        try { atheriaHudAction(p, 'minecraft:crossbow', 'Bacar hausse les épaules : reviens plus tard', 'ambre', null) } catch (x) {}
+        return 0
+      }
       return 1
     })))
     .then(Commands.literal('arreter').executes(ctx => { peageNettoyer(ctx.source.server, 'commande'); return 1 }))

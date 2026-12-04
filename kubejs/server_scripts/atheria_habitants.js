@@ -182,6 +182,9 @@ function atheriaHabSnbt(v, h) {
     ? '{Type:"FLOAT",Prio:0},{Type:"OPEN_DOOR",Prio:1},{Type:"CLOSE_DOOR",Prio:1},' + attaque + ',{Type:"ATTACK_MONSTER",Prio:2},' + '{Type:"HURT_BY_TARGET",Prio:1},' + '{Type:"LOOK_AT_PLAYER",Prio:7}'
     : '{Type:"FLOAT",Prio:0},{Type:"OPEN_DOOR",Prio:1},{Type:"CLOSE_DOOR",Prio:1},{Type:"FLEE_MONSTER",Prio:1},' + (riposte ? attaque + ',' : '') + (m.fuite ? '{Type:"FLEE_PLAYER",Prio:1},' : '') + '{Type:"LOOK_AT_PLAYER",Prio:7},{Type:"LOOK_RANDOM_AROUND",Prio:8}'
   var main = arme ? HAB_ARMES[arme] : '{}'
+  // PAF de Longoni, Coupeurs de Majicavo et du péage : gilet (et casque) ; le tireur a un couteau à la ceinture (atheria_equipement_pnj.js)
+  var tenue = typeof atheriaEqpTenueHabitant == 'function' ? atheriaEqpTenueHabitant(v.nom, h[3]) : null
+  var armure = tenue ? atheriaEqpTenue(tenue, atheriaEqpNum(h[0])) : null, gauche = tenue && arme == 'pistolet' ? atheriaEqpCouteau() : '{}'
   var attr = '{id:"minecraft:generic.follow_range",base:64.0d},{id:"minecraft:generic.movement_speed",base:0.3d}' +
     (m.enfant ? ',{id:"minecraft:generic.scale",base:0.72d}' : '') + (m.garde ? ',{id:"minecraft:generic.attack_damage",base:5.0d}' : riposte ? ',{id:"minecraft:generic.attack_damage",base:3.0d}' : '')
   // prénom affiché seulement sous le réticule du joueur (Mika 01/12), jamais « Humanoid » au-dessus de chacun
@@ -189,7 +192,7 @@ function atheriaHabSnbt(v, h) {
     // monstres: false (survivants cachés des villes mortes et de Mamoudzou) : les infectés ne s'en prennent pas à eux
     'EntityAttribute:{IsAttackableByPlayers:1b,IsAttackableByMonsters:' + (v.monstres === false ? '0b' : '1b') + ',IsAttackableByFactions:1b,IsInvulnerable:0b,IsKnockbackResistant:0b,IsExplosionResistant:0b,HealthRegeneration:0.0d},' +
     'VariantType:"STEVE",SkinData:{Type:"RESOURCE_LOCATION",Texture:"atheria:textures/entity/habitants/' + h[2] + '.png"},' +
-    'HandItems:[' + main + ',{}],HandDropChances:[0.0f,0.0f],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],' +
+    'HandItems:[' + main + ',' + gauche + '],HandDropChances:[0.0f,0.0f],' + (armure ? 'ArmorItems:' + armure + ',' : '') + 'ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],' +
     'attributes:[' + attr + '],ObjectiveData:{ObjectiveDataSet:[' + obj + ']}}'
 }
 
@@ -520,6 +523,8 @@ function atheriaHabTick(v, server) {
       }
       // prénom sous le réticule seulement (Mika 01/12) ; un habitant d'une version précédente est remis au réglage, une fois
       if (!ent.persistentData.getBoolean('ahab_nom')) { ent.setDisplayAttribute(HAB_AFFICHAGE.NAME_VISIBILITY, HAB_NOM_VISIBLE.MOUSE_OVER); ent.setCustomNameVisible(false); ent.persistentData.putBoolean('ahab_nom', true) }
+      // tenue des gardes (PAF, Coupeurs) : un habitant d'une version précédente est rhabillé, une fois par version de tenue
+      if (typeof atheriaEqpHabitant == 'function') atheriaEqpHabitant(ent, v.nom, h[3], atheriaHabArme(v, h) == 'pistolet', h[0])
       // un civil ne se bat pas contre les infectés : il fuit (FLEE_MONSTER) et les gardes le défendent ; il ne riposte qu'aux joueurs
       var cm = ent.getTarget()
       if (cm != null && !cm.isPlayer() && !v.metiers[h[3]].garde) ent.setTarget(null)

@@ -217,6 +217,8 @@ function pnjqTour(server) {
       }
       if (!PNJQ.tuables[tag] && !e.isInvulnerable()) e.setInvulnerable(true)
       if (PNJQ.peaux[tag]) pnjqPeau(e, PNJQ.peaux[tag], lieu, tag)
+      // gilet de la PAF (Rayek, Kayssi) ou des Coupeurs (Vinicius), une fois par version de tenue (atheria_equipement_pnj.js)
+      if (typeof atheriaEqpPnjQuete == 'function') atheriaEqpPnjQuete(e, tag)
     })
   })
 }

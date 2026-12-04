@@ -262,13 +262,46 @@ PlayerEvents.loggedOut(event => {
 // particules autour du vide). La cinématique quete_rayek_scanner est calée sur ces temps. /atheria_scanner <joueur>
 // ticks : le geste commence 3,5 s après l'appel et dure 7,1 s ; Rayek retourne à sa guérite quand la caméra part sur
 // Longoni (12 s), pour ne pas rester planté sous le nez du joueur quand il reprend la main
-var VIE_SCAN = { depart: 70, geste: 142, fin: 244 }
+// À plusieurs (Mika 4/12) : un seul scan à la fois. Celui qui accepte pendant le scan d'un autre attend son tour (« Un à
+// la fois ») ; il est placé et filmé quand c'est à lui. Un joueur parti à plus de 30 blocs de la porte sort de la file
+// (son passage est déjà validé, il n'a juste pas la scène). Celui qui vient d'être scanné et reste sur la marque est
+// prié d'avancer ; au bout de 10 s, le suivant passe quand même. La photo PAF (atheria_accueil.js) attend la fin de la file.
+var VIE_SCAN = { depart: 70, geste: 142, fin: 244, actif: null, file: [], place: [2485.5, 66, -2952.5], regard: '2479.5 67.6 -2953.5', rayonFile: 30 }
 
-function vieScanner(server, nom) {
+function vieScanEnAttente(nom) { return VIE_SCAN.actif == nom || VIE_SCAN.file.indexOf(nom) >= 0 }
+
+function vieScanSuivant(server) {
+  VIE_SCAN.actif = null
+  while (VIE_SCAN.file.length) {
+    var n = VIE_SCAN.file.shift(), q = server.getPlayerList().getPlayerByName(n)
+    if (!q) continue
+    var dx = q.x - VIE_SCAN.place[0], dz = q.z - VIE_SCAN.place[2]
+    if (dx * dx + dz * dz > VIE_SCAN.rayonFile * VIE_SCAN.rayonFile) continue
+    VIE_SCAN.actif = n
+    server.scheduleInTicks(30, () => vieScanner(server, n, 0))
+    return
+  }
+}
+
+function vieScanner(server, nom, attente) {
   var tag = 'dialogue.brigadier_rayek', f = VIE.fiches[tag]
   var st = VIE.etats[tag] || (VIE.etats[tag] = { mode: 'routine', i: 0, jusqua: 0, salues: {} })
   var p0 = server.getPlayerList().getPlayerByName(nom)
-  if (!p0) return
+  if (!p0) { if (VIE_SCAN.actif == nom) vieScanSuivant(server); return }
+  if (VIE_SCAN.actif && VIE_SCAN.actif != nom && server.getPlayerList().getPlayerByName(VIE_SCAN.actif)) {
+    if (VIE_SCAN.file.indexOf(nom) < 0) VIE_SCAN.file.push(nom)
+    atheriaHudAction(p0, 'atheria:scanner_paf', 'Rayek lève la main : « Un à la fois. Reste là, j\'arrive. »', '')
+    return
+  }
+  VIE_SCAN.actif = nom
+  // la marque est encore occupée par le joueur d'avant : on lui demande d'avancer, 10 s au plus
+  attente = attente || 0
+  var occupe = false
+  server.players.forEach(o => { if (o.username != nom && Math.abs(o.x - VIE_SCAN.place[0]) < 0.9 && Math.abs(o.z - VIE_SCAN.place[2]) < 0.9 && Math.abs(o.y - VIE_SCAN.place[1]) < 2) { occupe = true; if (attente % 60 == 0) atheriaHudAction(o, '', 'Rayek : « Avance, laisse passer le suivant. »', '') } })
+  if (occupe && attente < 200) { server.scheduleInTicks(20, () => vieScanner(server, nom, attente + 20)); return }
+  // sur la marque, face à la guérite, et la scène (avant : actions du dialogue, qui ne savaient pas attendre leur tour)
+  server.runCommandSilent('tp ' + nom + ' ' + VIE_SCAN.place.join(' ') + ' facing ' + VIE_SCAN.regard)
+  server.runCommandSilent('recit cinematique quete_rayek_scanner ' + nom)
   var e = vieTrouver(server.overworld(), tag, f, st)
   var debut = server.tickCount, lance = false
   st.mode = 'scene'; st.jusqua = debut + VIE_SCAN.fin + 20
@@ -279,7 +312,7 @@ function vieScanner(server, nom) {
   var cible = p => [p.x + fx * 1.5, p.z + fz * 1.5]
   var tour = () => {
     var p = server.getPlayerList().getPlayerByName(nom), t = server.tickCount - debut
-    if (!p || (e && !e.isAlive())) { st.mode = 'retour'; st.i = 0; st.jusqua = 0; return }
+    if (!p || (e && !e.isAlive())) { st.mode = 'retour'; st.i = 0; st.jusqua = 0; vieScanSuivant(server); return }
     var g = t - VIE_SCAN.depart
     if (g < 0) {
       // il vient à un pas et demi du joueur, sans courir
@@ -316,7 +349,7 @@ function vieScanner(server, nom) {
       }
       if (g >= 104 && g < 106) son(p, 'minecraft:block.note_block.chime', 0.55, 1.5)   // résultat à l'écran
       if (g >= VIE_SCAN.geste + 4 && g < VIE_SCAN.geste + 6 && e) vieGeste(e, 'sp_oui_de_la_tete', 0)   // c'est bon, il passe
-      if (t >= VIE_SCAN.fin) { st.mode = 'retour'; st.i = 0; st.jusqua = 0; return }
+      if (t >= VIE_SCAN.fin) { st.mode = 'retour'; st.i = 0; st.jusqua = 0; vieScanSuivant(server); return }
     }
     server.scheduleInTicks(2, tour)
   }
