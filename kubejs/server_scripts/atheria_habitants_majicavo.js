@@ -193,7 +193,7 @@ atheriaHabitantsVille('majicavo', {
     ['m17', 'Mlanao', 'coupeur_25_armurier', 'armurier'],
     ['m18', 'Nouria', 'coupeur_26_balafree', 'chef', 'hache'],
     ['m19', 'Soilihi', 'pillard_01_pillard_capuche', 'pillard'],
-    ['m20', 'Mariama', 'pillard_02_fouilleuse_ruines', 'pillard'],
+    ['m20', 'Hanefa', 'pillard_02_fouilleuse_ruines', 'pillard'],
     ['m21', 'Abdou', 'pillard_03_recuperateur_cuivre', 'pillard'],
     ['m22', 'Faïza', 'pillard_04_rodeuse', 'pillard'],
     ['m23', 'Combo', 'pillard_05_vieux_chiffonnier', 'pillard'],
