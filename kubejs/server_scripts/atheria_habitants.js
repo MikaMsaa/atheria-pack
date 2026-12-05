@@ -20,15 +20,7 @@ var HAB_EN_LIGNE = true
 // Un peu de vie au poste (test bêta 4/12 : une file de statues qui fixent toutes le joueur) : un habitant arrivé à son repère
 // fait de temps en temps un geste court qui va avec ce qu'il fait là (emotes du pack, atheria_emotes.js). false = aucun geste.
 var HAB_VIE = true
-var HAB_GESTES = {
-  file: ['sp_attendre', 'attendre', 'bailler', 'se_gratter', 'regarder_au_loin', 'sp_regarder_derriere', 'sp_pencher_la_tete', 's_essuyer_le_front', 'sp_tousser', 'sp_se_gratter_la_tete'],
-  feu: ['sp_se_chauffer_au_feu', 'se_chauffer', 'sp_parler_a_voix_basse', 'sp_parler_en_gesticulant', 'rire', 'bailler', 'sp_oui_de_la_tete'],
-  garde: ['regarder_au_loin', 'visiere', 'sp_attendre', 'sp_poings_sur_les_hanches', 'sp_regarder_derriere', 'bailler'],
-  travail: ['examiner_sol', 's_essuyer_le_front', 'fouiller_poches', 'sp_fouiller_dans_un_tas', 'sp_reflechir', 'se_gratter'],
-  repas: ['manger', 'bien_mange', 'sp_boire', 'sp_parler_en_gesticulant', 'sp_oui_de_la_tete', 'rire'],
-  abri: ['avoir_peur', 'trembler', 'sp_avoir_peur', 'sp_regarder_derriere'],
-  attente: ['sp_attendre', 'attendre', 'bailler', 'se_gratter', 'regarder_au_loin', 'sp_pencher_la_tete', 'sp_hausser_les_epaules', 'reflechir']
-}
+// Les gestes eux-mêmes (par lieu, métier, moment, temps) sont dans atheria_vie_pnj.js (Mika 5/12 : PNJ vivants et cohérents).
 var HAB = { villes: {}, etat: {}, horloge: 0, pres: 72, loin: 96, ms: 0 }
 var HabBP = Java.loadClass('net.minecraft.core.BlockPos')
 var HabAABB = Java.loadClass('net.minecraft.world.phys.AABB')
@@ -574,13 +566,15 @@ function atheriaHabTick(v, server) {
         if (!cb.isAlive() || cb.isCreative() || cb.isSpectator() || ent.distanceToSqr(cb) > 784 || !al || now - al > 30000) ent.setTarget(null)
       }
       if (v.territoire && v.metiers[h[3]].garde) atheriaHabTerritoire(v, v.metiers[h[3]], level, ent)
-      if (!v.metiers[h[3]].garde && v.monstres !== false && atheriaHabFuirMonstres(level, ent, now, e, h[0])) { delete e.prog[h[0]]; var sf = e.suivi[h[0]]; e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now, c: sf && sf.c }; return }
+      if (!v.metiers[h[3]].garde && v.monstres !== false && atheriaHabFuirMonstres(level, ent, now, e, h[0])) { delete e.prog[h[0]]; if (e.vie && typeof atheriaVieBouge == 'function') atheriaVieBouge(ent, e.vie[h[0]], now); var sf = e.suivi[h[0]]; e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now, c: sf && sf.c }; return }
       // fuyards (pillards) : un joueur à moins de 10 blocs, ils détalent à l'opposé, puis reprennent leur routine
-      if (v.metiers[h[3]].fuite && atheriaHabFuir(level, ent, now, e, h[0])) { delete e.prog[h[0]]; return }
+      if (v.metiers[h[3]].fuite && atheriaHabFuir(level, ent, now, e, h[0])) { delete e.prog[h[0]]; if (e.vie && typeof atheriaVieBouge == 'function') atheriaVieBouge(ent, e.vie[h[0]], now); return }
       // un ordre de marche toutes les 5 s, jamais tous ensemble
       if ((HAB.horloge + i) % 5) return
       e.etape = e.etape || {}
-      if (ent.getTarget && ent.getTarget() != null) { e.etape[h[0]] = 'cible'; delete e.prog[h[0]]; return }
+      if (ent.getTarget && ent.getTarget() != null) { e.etape[h[0]] = 'cible'; delete e.prog[h[0]]; if (e.vie && typeof atheriaVieBouge == 'function') atheriaVieBouge(ent, e.vie[h[0]], now); return }
+      // pause de ronde ou fin d'un geste de jeu : il ne repart qu'après
+      if (e.pause && e.pause[h[0]] > now) { e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now, c: cle }; return }
       var dx = ent.x - tx, dz = ent.z - tz, dist = Math.sqrt(dx * dx + dz * dz)
       e.etape[h[0]] = c + ' ' + cle + ' a ' + Math.round(dist)
       // progrès vers le repère (enfermé par des blocs, dans un trou, poussé en rond, ralenti) : 40 s sans gagner 2 blocs,
@@ -602,19 +596,21 @@ function atheriaHabTick(v, server) {
         else if (sorte == 'dormir') { ent.discard(); return }
         // setPositionAndRotation : nom KubeJS de moveTo(x, y, z, lacet, tangage) ; sous l'ancien nom l'appel échouait en silence
         else if (r[3] != null && sorte != 'jeu') { try { ent.setPositionAndRotation(ent.x, ent.y, ent.z, r[3], 0); ent.setYHeadRot(r[3]) } catch (err) {} }
-        if (HAB_VIE && sorte != 'ronde' && sorte != 'jeu' && typeof atheriaEmoteJouer == 'function') {
-          e.geste = e.geste || {}
-          var gq = e.geste[h[0]]
-          if (gq == null) e.geste[h[0]] = now + 4000 + Math.floor(Math.random() * 16000)
-          else if (now >= gq) {
-            var gl = (alerte.horde || alerte.tempete) && sorte == 'abri' ? HAB_GESTES.abri : groupe == 'feu' ? HAB_GESTES.feu : HAB_GESTES[sorte] || (v.metiers[h[3]].garde ? HAB_GESTES.garde : HAB_GESTES.attente)
-            atheriaEmoteJouer(ent, gl[Math.floor(Math.random() * gl.length)], 100, 0)
-            e.geste[h[0]] = now + 12000 + Math.floor(Math.random() * 20000)
+        // un peu de vie à sa place (atheria_vie_pnj.js) ; en ronde, une courte pause pour regarder autour ; un enfant au bout
+        // de sa course fait un geste de jeu et reste le temps de le finir
+        if (HAB_VIE && typeof atheriaVieHabitant == 'function') {
+          e.pause = e.pause || {}
+          if (sorte == 'ronde') { var pz = atheriaVieRonde(v, h, ent, level, moment, now, e); if (pz) e.pause[h[0]] = now + pz }
+          else {
+            atheriaVieHabitant(v, h, ent, ents, sorte, groupe, moment, alerte, level, now, e)
+            if (sorte == 'jeu' && e.vie && e.vie[h[0]] && e.vie[h[0]].fin > now) { e.pause[h[0]] = e.vie[h[0]].fin; e.jeu[h[0]].t = e.vie[h[0]].fin - 7000 }
           }
         }
         e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now, c: cle, d: 0 }
         return
       }
+      // il se remet en marche : son geste s'arrête (jamais d'emote en glissant)
+      if (e.vie && typeof atheriaVieBouge == 'function') atheriaVieBouge(ent, e.vie[h[0]], now)
       // Easy NPC ne trouve pas de chemin au-delà de ~64 blocs : loin du but, il marche de repère en repère
       var but = dist > (v.reseau ? 20 : 40) ? atheriaHabEtape(v, ent, tx, tz, dist, ty) : null
       if (but) ent.getNavigation().moveTo(but[0] + 0.5, but[1], but[2] + 0.5, sorte == 'abri' ? 1.15 : 0.75)

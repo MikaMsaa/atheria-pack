@@ -8,7 +8,10 @@
    "texte": "C'est pas un plat ça, on dirait que ça a été cuisiné par Mika.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches 100"
+     "commande": "atheria_emote {pnj} manger"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_refus_en_colere 0 0 80"
     }
    ]
   },

@@ -15,7 +15,7 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_03": {
   "titre": "Archive 03 - Carnet de Rayade : dernières pages",
   "lignes": [
-   "Kamel, si tu lis ça, j'ai enfin capté pourquoi la voix tourne encore. Les gars de la PAF ont réparé l'antenne aujourd'hui. Ils m'ont grillé en train de les mater. Je leur ai demandé pourquoi ils balancent un message qui envoie les gens crever devant un hôpital foutu. Ils m'ont dit de rentrer à Longoni, tranquille. J'ai pas couru. Je crois que c'est le premier truc intelligent que je fais depuis des semaines. Pardon de t'avoir laissé sans nouvelles, frérot."
+   "Kamel, si tu lis ça, j'ai enfin capté pourquoi la voix tourne encore. Les bougs de la PAF ont réparé l'antenne aujourd'hui. Ils m'ont grillé en train de les mater. Je leur ai demandé pourquoi ils balancent un message qui envoie les gens crever devant un hôpital foutu. Ils m'ont dit de rentrer à Longoni, tranquille. J'ai pas couru. Je crois que c'est le premier truc intelligent que je fais depuis des semaines. Pardon de t'avoir laissé sans nouvelles mon reuf."
   ]
  },
  "atheria:archive_04": {
@@ -171,7 +171,7 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_26": {
   "titre": "Archive 26 - Carnet d'un chauffeur de taxi",
   "lignes": [
-   "Jour 1 du bouchon : trois heures. Jour 4 : toujours là, wallah. Jour 9 : j'ai fini la série que ma femme m'avait conseillée. Pas ouf la fin. Jour 13 : plus de batterie. Jour 17 : le gars à l'arrière s'est mis à respirer chelou. Jour 18 : je lui ai dit de descendre. Il a pas répondu. Jour 20 : je crois qu'il est descendu. Je suis pas sûr. J'ouvre plus les portes."
+   "Jour 1 du bouchon : trois heures. Jour 4 : toujours là. Jour 9 : j'ai fini la série que ma femme m'avait conseillée. Pas ouf la fin. Jour 13 : plus de batterie. Jour 17 : le gars à l'arrière s'est mis à respirer chelou. Jour 18 : je lui ai dit de descendre. Il a pas répondu. Jour 20 : je crois qu'il est descendu. Je suis pas sûr. J'ouvre plus les portes."
   ]
  },
  "atheria:archive_27": {
@@ -281,7 +281,7 @@ global.ATHERIA_TEXTES = {
  "atheria:carnet_survivant": {
   "titre": "Carnet de survivant (signé « R. »)",
   "lignes": [
-   "Jour 1. Si tu lis ça, t'as trouvé ma planque. Garde-la, elle est bien. L'eau, tu la fais bouillir. Les portes, tu les fermes. Et la nuit, tu sors pas, frère, même pour pisser. Si quelqu'un te dit que les champignons c'est « juste une phase », tu recules doucement. J'ai entendu une voix à la radio. Je vais voir. Si je reviens pas, me fais pas une théorie du complot sur Discord. — R."
+   "Jour 1. Si tu lis ça, c'est que t'as trouvé mon ghetto. Garde-le, il est bien. L'eau, tu la fais bouillir. Les portes, tu les fermes. Et la nuit, tu sors pas, même pour pisser. Si quelqu'un te dit que le mouhogo te rajeunit ou une merde de ce genre, vesqui-le. J'ai entendu une voix à la radio. Je vais voir. Si j'reviens pas ça veut dire que j'ai canné — R."
   ]
  }
 }
