@@ -8,7 +8,7 @@
    "texte": "Négocier, j'adore. Allez, on commence par vider tes poches.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 100"
+     "commande": "atheria_emote {pnj} marchander 100"
     }
    ]
   },
@@ -16,7 +16,7 @@
    "texte": "Vas-y, fais le tour. Tous les autres chemins passent chez les Dakouanes. Tu vas revenir, t'inquiète.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_refus_en_colere 100"
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
     }
    ]
   },
@@ -45,7 +45,7 @@
        "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
       },
       {
-       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+       "commande": "atheria_emote {joueur} marchander 60"
       }
      ],
      "aller": "q_ch2_peage_ok"
@@ -63,7 +63,10 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches 100"
+     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches"
+    },
+    {
+     "commande": "atheria_emote {pnj} compter_billets 100 2"
     }
    ]
   },
@@ -71,7 +74,7 @@
    "texte": "Tu veux encore rentrer en slip ?",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+     "commande": "atheria_emote {pnj} rire"
     }
    ]
   },
@@ -79,7 +82,7 @@
    "texte": "La RN1, c'est à Kavelia.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} attendre 100"
+     "commande": "atheria_emote {pnj} sp_provoquer"
     }
    ]
   },

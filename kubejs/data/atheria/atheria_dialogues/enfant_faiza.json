@@ -5,7 +5,12 @@
  "debut": "debut",
  "noeuds": {
   "repos": {
-   "texte": "Lumière rouge, toujours. Les Dakouane ne la voient pas, ou ils font semblant. Éteins ta lampe ici, s'il te plaît."
+   "texte": "Lumière rouge, toujours. Les Dakouane ne la voient pas, ou ils font semblant. Éteins ta lampe ici, s'il te plaît.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_chut"
+    }
+   ]
   },
   "debut": {
    "aiguillage": [

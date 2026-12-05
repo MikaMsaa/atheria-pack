@@ -8,7 +8,7 @@
    "texte": "Bon. Scanner, fiche, tampon. Et tu touches à rien.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 100"
+     "commande": "atheria_emote {pnj} sp_consulter_tablette 100"
     }
    ]
   },
@@ -16,7 +16,7 @@
    "texte": "Ah, des papiers, évidemment. Dehors, la nuit tombe vite. Bon courage.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_refus_en_colere 100"
+     "commande": "atheria_emote {pnj} sp_montrer_l_heure"
     }
    ]
   },
@@ -48,7 +48,7 @@
        "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
       },
       {
-       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+       "commande": "atheria_emote {joueur} sp_bras_tendus 60"
       }
      ],
      "aller": "q_ch1_checkpoint_ok"
@@ -66,7 +66,10 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches 100"
+     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_parler_las 0 2"
     }
    ]
   },
@@ -74,7 +77,7 @@
    "texte": "T'as ce qu'il te faut. Bouge.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
     }
    ]
   },
@@ -82,7 +85,7 @@
    "texte": "Le guichet est fermé. Il est toujours fermé, le guichet.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} attendre 100"
+     "commande": "atheria_emote {pnj} sp_montrer_l_heure"
     }
    ]
   },

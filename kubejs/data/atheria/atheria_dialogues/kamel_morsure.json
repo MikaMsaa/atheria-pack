@@ -19,6 +19,9 @@
       },
       {
        "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_triste"
       }
      ],
      "fin": true
@@ -26,7 +29,7 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_nausee 100"
+     "commande": "atheria_emote {pnj} assis_blessure 120"
     }
    ]
   },
@@ -34,7 +37,7 @@
    "texte": "T'as ce qu'il te faut. Bouge.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+     "commande": "atheria_emote {pnj} sp_tousser"
     }
    ]
   },
@@ -42,7 +45,7 @@
    "texte": "…",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} blesse 200"
+     "commande": "atheria_emote {pnj} trembler_assis 200"
     }
    ]
   },

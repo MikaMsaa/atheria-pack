@@ -25,6 +25,9 @@
       },
       {
        "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_ecouter_cassette 100"
       }
      ],
      "fin": true
@@ -32,7 +35,10 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} reflechir 60 1"
+     "commande": "atheria_emote {pnj} sp_assis_au_feu 100"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_ecouter_cassette 60 1"
     }
    ]
   },
@@ -40,7 +46,7 @@
    "texte": "T'es pas censé me voir toi normalement.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+     "commande": "atheria_emote {pnj} sp_chut"
     }
    ]
   },
@@ -48,7 +54,7 @@
    "texte": "…",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} se_chauffer 200"
+     "commande": "atheria_emote {pnj} sp_se_chauffer_au_feu 200"
     }
    ]
   },

@@ -1,5 +1,5 @@
 // Atheria - emotes des PNJ et des joueurs pendant les dialogues.
-// /atheria_emote <cible> <emote> [durée en ticks] [ligne]
+// /atheria_emote <cible> <emote> [durée en ticks] [ligne] [délai en ticks]
 //   ligne : l'emote attend que le dialogue ouvert affiche cette réplique (0 = la première, tout de suite).
 //   cible : UUID d'un PNJ (« {pnj} » dans un dialogue Récit), nom d'un joueur (« {joueur} ») ou @s.
 // Le serveur ne fait qu'annoncer « tel personnage joue telle emote » aux joueurs proches ; le mod client
@@ -25,19 +25,23 @@ function atheriaEmoteJouer(entite, emote, duree, ligne) {
 
 ServerEvents.commandRegistry(event => {
   var Commands = event.commands, A = event.arguments
-  var lancer = (ctx, duree, ligne) => {
+  var lancer = (ctx, duree, ligne, delai) => {
     var e = A.ENTITY.getResult(ctx, 'cible'), emote = A.STRING.getResult(ctx, 'emote')
+    // délai (ticks) : deux gestes sur la même réplique s'enchaînent au lieu de s'écraser
+    if (delai > 0) { e.server.scheduleInTicks(delai, () => { if (e.isAlive()) atheriaEmoteJouer(e, emote, duree, ligne) }); return 1 }
     return atheriaEmoteJouer(e, emote, duree, ligne) > 0 ? 1 : 0
   }
   // cible : sélecteur ou UUID (« {pnj} » dans un dialogue Récit), nom du joueur (« {joueur} »), @s
   event.register(Commands.literal('atheria_emote').requires(src => src.hasPermission(2))
     .then(Commands.argument('cible', A.ENTITY.create(event))
       .then(Commands.argument('emote', A.STRING.create(event))
-        .executes(ctx => lancer(ctx, 0, 0))
+        .executes(ctx => lancer(ctx, 0, 0, 0))
         .then(Commands.argument('duree', A.INTEGER.create(event))
-          .executes(ctx => lancer(ctx, A.INTEGER.getResult(ctx, 'duree'), 0))
+          .executes(ctx => lancer(ctx, A.INTEGER.getResult(ctx, 'duree'), 0, 0))
           .then(Commands.argument('ligne', A.INTEGER.create(event))
-            .executes(ctx => lancer(ctx, A.INTEGER.getResult(ctx, 'duree'), A.INTEGER.getResult(ctx, 'ligne'))))))))
+            .executes(ctx => lancer(ctx, A.INTEGER.getResult(ctx, 'duree'), A.INTEGER.getResult(ctx, 'ligne'), 0))
+            .then(Commands.argument('delai', A.INTEGER.create(event))
+              .executes(ctx => lancer(ctx, A.INTEGER.getResult(ctx, 'duree'), A.INTEGER.getResult(ctx, 'ligne'), A.INTEGER.getResult(ctx, 'delai')))))))))
 })
 
 // Emotes d'action vues par les autres.
