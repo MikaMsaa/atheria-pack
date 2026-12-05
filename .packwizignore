@@ -16,6 +16,11 @@ config/inventoryprofilesnext/Test Atheria/
 config/xaeropatreon.txt
 README.md
 CONFIANCE.md
+# Signature des mises à jour et nouveautés : lues par l'installateur sur GitHub, hors de l'index
+NOUVEAUTES.txt
+atheria-signature.txt
+signature/
+.github/
 transfert-serveur/
 # Données et scripts lus seulement par le serveur : jamais envoyés aux joueurs
 # (moitié moins de fichiers à télécharger, et l'anti-triche et les dialogues ne sont plus lisibles chez eux).
@@ -61,3 +66,5 @@ config/drippyloadingscreen/
 config/konkrete/
 kubejs/assets/fancymenu/
 kubejs/assets/drippyloadingscreen/
+# Code source des mods maison (outils de construction) : sur GitHub pour ne pas le perdre, jamais envoyé aux joueurs
+sources/

@@ -3,7 +3,7 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_01": {
   "titre": "Archive 01 - Carnet de Rayade : les premières règles",
   "lignes": [
-   "Si tu trouves ce carnet, garde-le. Si tu me trouves aussi, rends-le-moi. Enfin, si je suis encore vivant, hein. Ce qu'il te faut : de l'eau bouillie, un toit, une porte qui ferme, et une sortie que tu retrouves même de nuit. Et mets un masque : les spores, elles s'en foutent que t'y croies ou pas."
+   "Si tu trouves ce carnet, garde-le. Si tu me trouves aussi, rends-le-moi. Enfin, si je suis encore vivant, hein. Ce qu'il te faut : de l'eau bouillie, un toit, une porte et une sortie que tu retrouves même de nuit. Et mets un masque : les spores, elles s'en foutent que t'y croies ou pas."
   ]
  },
  "atheria:archive_02": {
@@ -15,7 +15,7 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_03": {
   "titre": "Archive 03 - Carnet de Rayade : dernières pages",
   "lignes": [
-   "Kamel, si tu lis ça, j'ai enfin compris pourquoi la voix tourne encore. Les gars de la PAF ont réparé l'antenne aujourd'hui. Ils ont vu que je les regardais. Je leur ai demandé pourquoi ils balancent un message qui envoie les gens vers un hôpital foutu. Ils m'ont dit de rentrer à Longoni. J'ai pas couru. Je crois que c'est le premier truc intelligent que je fais depuis des semaines. Désolé de t'avoir laissé sans nouvelles."
+   "Kamel, si tu lis ça, j'ai enfin capté pourquoi la voix tourne encore. Les bougs de la PAF ont réparé l'antenne aujourd'hui. Ils m'ont grillé en train de les mater. Je leur ai demandé pourquoi ils balancent un message qui envoie les gens crever devant un hôpital foutu. Ils m'ont dit de rentrer à Longoni, tranquille. J'ai pas couru. Je crois que c'est le premier truc intelligent que je fais depuis des semaines. Pardon de t'avoir laissé sans nouvelles mon reuf."
   ]
  },
  "atheria:archive_04": {
@@ -27,7 +27,7 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_05": {
   "titre": "Archive 05 - Lettre de Rayade à Kamel",
   "lignes": [
-   "Kamel, je sais que t'aimes pas quand je garde des trucs pour moi. Je t'ai rien dit parce que j'avais pas de preuve. J'ai trouvé un relais avec le logo Somaco. La voix, c'est pas une survivante qui appelle à l'aide, c'est un enregistrement. Quelqu'un choisit quand ça passe. Je monte au Bénara vérifier. Si je reviens pas, va pas juste demander à Rayek. Il va te sortir une fiche."
+   "Kamel, je sais que t'aimes pas quand je garde des trucs pour moi. Je t'ai rien dit parce que j'avais pas de preuve, voilà. Wallah, j'ai trouvé un relais avec le logo Somaco dessus. La voix, c'est pas une survivante qui appelle à l'aide, c'est un enregistrement. Y a quelqu'un qui choisit quand ça passe. Je monte au Bénara vérifier. Si je reviens pas, va pas juste demander à Rayek, il va te sortir une fiche et un tampon."
   ]
  },
  "atheria:archive_06": {
@@ -56,13 +56,13 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_09": {
   "titre": "Archive 09 - Carnet d'un chasseur en forêt",
   "lignes": [
-   "&oLe barrage voulait toutes mes munitions. J'ai fait le tour par la forêt. J'ai perdu deux heures, une chaussure et j'ai failli perdre mon bras. Mais j'ai gardé mes balles. Dans la forêt, faut regarder par terre et écouter le vent. Les Chimiks ont compris que les gens courent dès qu'ils ont peur. Et ils en profitent. Si quelqu'un trouve ce carnet : prenez pas le sentier à l'est, le pont s'est effondré.&r"
+   "&oLe barrage voulait toutes mes balles. Ils sont fous ou quoi ? J'ai fait le tour par la forêt. J'ai perdu deux heures, une chaussure, et j'ai failli y laisser mon bras. Mais mes balles, je les ai gardées. Dans la forêt, tu regardes par terre et t'écoutes le vent, c'est tout. Les Chimiks ont capté que les gens courent dès qu'ils flippent, et ils en profitent. Toi qui lis ça : prends pas le sentier à l'est, le pont est tombé.&r"
   ]
  },
  "atheria:archive_10": {
   "titre": "Archive 10 - Lettre d'une mère à son fils",
   "lignes": [
-   "Mon fils, je sais que t'es entré à la PAF pour la ration et le lit. Mange quand tu peux. Dors quand ils te laissent. Si ton chef te fait signer un papier que t'as pas lu, demande à le lire. Je sais, tu vas me dire que t'es plus un enfant. On peut être un adulte et avoir peur quand même. Et si tu croises quelqu'un qui te connaît, fais pas semblant de pas le reconnaître."
+   "Mon fils, je sais que t'es rentré à la PAF pour la ration et le lit. Mange quand tu peux. Dors quand ils te laissent. Si ton chef te fait signer un papier, tu le lis avant, tu m'entends ? Je sais, tu vas me dire que t'es plus un bébé. On peut être un homme et avoir peur quand même, mon cœur. Et si tu croises quelqu'un du quartier, fais pas comme si tu le connaissais pas. Maman t'aime."
   ]
  },
  "atheria:archive_11": {
@@ -82,7 +82,7 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_13": {
   "titre": "Archive 13 - Journal de l'opérateur radio",
   "lignes": [
-   "Ordre du Commandant : maintenir la diffusion. Pas intercepter les voyageurs. Les laisser venir. Compter les arrivées au CHM et signaler toute personne qui a des dessins de racines. J'ai demandé si la porteuse était dangereuse. Le capitaine a pas répondu. Dans la marge, au stylo bleu : « GTA 6 sort le mois prochain, cette fois je le sens. » C'est daté de l'An 14. Le reste du journal est signé trois fois par Pax."
+   "Ordre du Commandant : on garde la diffusion. On intercepte pas les voyageurs. On les laisse venir. On compte les arrivées au CHM et on signale tous ceux qui ont des dessins de racines. J'ai demandé si la porteuse était dangereuse. Le capitaine m'a calculé zéro. Dans la marge, au stylo bleu : « GTA 6 sort le mois prochain, cette fois je le sens. » C'est daté de l'An 14. Le reste du journal est signé trois fois par Pax."
   ]
  },
  "atheria:archive_14": {
@@ -95,31 +95,31 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_15": {
   "titre": "Archive 15 - Journal d'Idriss, stagiaire (1/5)",
   "lignes": [
-   "Jour 3. J'ai eu un badge temporaire, deux blouses et l'accès au bâtiment A. Mon tuteur dit que Somaco « valorise les jeunes talents ». Je suis arrivé à 7 h 45 ; la réunion commençait à 7 h 30. J'ai déjà entendu « opportunité » quatre fois et « salaire » zéro fois. Je reste positif. Ça fera une ligne sur le CV."
+   "Jour 3. J'ai eu un badge temporaire, deux blouses et l'accès au bâtiment A. Mon tuteur dit que Somaco « valorise les jeunes talents ». Je suis arrivé à 7 h 45, la réunion commençait à 7 h 30. Bien joué moi. J'ai déjà entendu « opportunité » quatre fois et « salaire » zéro fois. Je reste positif, hein. Ça fera une ligne sur le CV."
   ]
  },
  "atheria:archive_16": {
   "titre": "Archive 16 - Journal d'Idriss, stagiaire (2/5)",
   "lignes": [
-   "Jour 11. On m'a demandé de descendre des cartons au sous-sol. C'est marqué « substrat de culture » dessus et faut que ça reste au froid. Un chercheur m'a dit de pas les ouvrir. J'ai demandé si c'était dangereux. Il m'a dit que c'était pas dans ma fiche de poste. J'ai fait comme si ça me rassurait."
+   "Jour 11. On m'a demandé de descendre des cartons au sous-sol. Y a marqué « substrat de culture » dessus, faut que ça reste au froid. Un chercheur m'a dit de pas les ouvrir. Je lui ai demandé si c'était dangereux. Il m'a répondu que c'était pas dans ma fiche de poste. Super. J'ai fait genre ça me rassurait."
   ]
  },
  "atheria:archive_17": {
   "titre": "Archive 17 - Journal d'Idriss, stagiaire (3/5)",
   "lignes": [
-   "Jour 18. Une alarme s'est déclenchée. Personne m'a dit quoi faire, mais trois cadres m'ont demandé si j'avais « bien compris les consignes ». Y a une salle où les portes s'ouvrent que de l'intérieur, et avec deux badges. Mon tuteur dit que c'est pour la biosécurité. J'ai commencé à regarder les offres d'emploi ailleurs. Puis j'ai vu les salaires. Je vais peut-être rester encore un peu."
+   "Jour 18. Une alarme a sonné. Personne m'a dit quoi faire, mais trois cadres sont venus me demander si j'avais « bien compris les consignes ». Quelles consignes, frère ? Y a une salle où les portes s'ouvrent que de l'intérieur, et avec deux badges. Mon tuteur dit que c'est pour la biosécurité. J'ai commencé à regarder les offres d'emploi ailleurs. Puis j'ai vu les salaires. Bon, je reste encore un peu."
   ]
  },
  "atheria:archive_18": {
   "titre": "Archive 18 - Journal d'Idriss, stagiaire (4/5)",
   "lignes": [
-   "Jour 22. J'ai vu quelqu'un derrière une vitre. Rien à voir avec les photos des brochures. Le chercheur a dit « sujet » et elle a tapé une fois contre la vitre. J'ai pas bougé. Après, j'ai demandé s'il fallait faire un rapport d'incident. Il m'a dit : « T'étais pas là. » Je crois que je me barre demain. Ça fait deux semaines que je me dis ça."
+   "Jour 22. J'ai vu quelqu'un derrière une vitre. Rien à voir avec les photos des brochures. Le chercheur a dit « sujet » et elle a tapé une fois contre la vitre. J'étais figé, j'ai pas bougé. Après, j'ai demandé s'il fallait faire un rapport d'incident. Il m'a fait : « T'étais pas là. » Je crois que je me casse demain. Ça fait deux semaines que je me dis ça."
   ]
  },
  "atheria:archive_19": {
   "titre": "Archive 19 - Journal d'Idriss, stagiaire (5/5)",
   "lignes": [
-   "Jour 24. La sirène tourne depuis ce matin. On m'a enfermé dans le bâtiment B avec un badge qui marche plus. J'ai enfin retrouvé mon tuteur. Il est debout face au mur, il bouge pas, et y a un truc qui bouge sous sa blouse. Mon contrat finit vendredi. Si je sors, je demande une attestation de stage. S'ils peuvent pas, qu'ils me payent au moins mes heures sup."
+   "Jour 24. La sirène tourne depuis ce matin. Ils m'ont enfermé dans le bâtiment B avec un badge qui marche plus. J'ai enfin retrouvé mon tuteur. Il est debout face au mur, il bouge plus, et y a un truc qui bouge sous sa blouse. Mon contrat finit vendredi. Si je sors d'ici, je demande mon attestation de stage. Et s'ils peuvent pas, qu'ils me payent au moins mes heures sup, sérieux."
   ]
  },
  "atheria:archive_20": {
@@ -132,13 +132,13 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_21": {
   "titre": "Archive 21 - Le registre des Enfants du Choléra",
   "lignes": [
-   "On demande pas aux Comocos de revenir. On leur demande de pas nous oublier. Ils gardent en eux les rues, les voix, les noms qu'on dit plus. Respirer fait pas de nous des innocents. Qu'eux respirent plus fait pas d'eux des perdus. On écrit ici ce que le réseau prend, pour qu'il prenne pas tout."
+   "On demande pas aux Comocos de revenir. On leur demande de pas nous oublier. Ils gardent en eux les rues, les voix, les noms qu'on dit plus. Respirer, ça fait pas de nous des innocents. Qu'eux respirent plus, ça fait pas d'eux des perdus. On écrit ici ce que le réseau prend, pour qu'il prenne pas tout."
   ]
  },
  "atheria:archive_22": {
   "titre": "Archive 22 - Dessin de Hajar",
   "lignes": [
-   "Au crayon : un hôpital avec une porte rouge ; un lac vert ; une femme en blouse blanche ; un arbre dont les racines montent vers le ciel. Au dos, d'une écriture bien appliquée : « Elle disait que les racines, c'est pas des chaînes. Ça sert à tenir quand le vent veut tout emporter. »"
+   "Au crayon : un hôpital avec une porte rouge, un lac vert, une dame en blouse blanche, un arbre avec les racines qui montent vers le ciel. Au dos, en grosses lettres bien appliquées : « Elle disait que les racines c'est pas des chaînes. Ça sert à tenir quand le vent il veut tout emporter. »"
   ]
  },
  "atheria:archive_23": {
@@ -171,7 +171,7 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_26": {
   "titre": "Archive 26 - Carnet d'un chauffeur de taxi",
   "lignes": [
-   "Jour 1 du bouchon : trois heures. Jour 4 : toujours là. Jour 9 : j'ai fini la série que ma femme m'avait conseillée. Jour 13 : plus de batterie. Jour 17 : le gars à l'arrière s'est mis à respirer bizarre. Jour 18 : je lui ai demandé de descendre. Il a pas répondu. Jour 20 : je crois qu'il est descendu. Je suis pas sûr. J'ouvre plus les portes."
+   "Jour 1 du bouchon : trois heures. Jour 4 : toujours là. Jour 9 : j'ai fini la série que ma femme m'avait conseillée. Pas ouf la fin. Jour 13 : plus de batterie. Jour 17 : le gars à l'arrière s'est mis à respirer chelou. Jour 18 : je lui ai dit de descendre. Il a pas répondu. Jour 20 : je crois qu'il est descendu. Je suis pas sûr. J'ouvre plus les portes."
   ]
  },
  "atheria:archive_27": {
@@ -183,29 +183,29 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_28": {
   "titre": "Archive 28 - Note griffonnée : ils entendent la respiration",
   "lignes": [
-   "Les Chimiks entendent pas que les pas. Ils t'entendent quand tu retiens ton souffle, quand ton sac frotte, quand tu changes de pied sur les graviers. On a essayé un leurre sonore. Ça marche une fois. La deuxième fois, ils ont suivi le leurre, et nous avec. Si t'as le choix entre une arme chargée et une sortie silencieuse, prends la sortie."
+   "Les Chimiks entendent pas que tes pas. Ils t'entendent quand tu retiens ton souffle, quand ton sac frotte, quand tu changes de pied sur les graviers. On a essayé un leurre sonore. Ça marche une fois. La deuxième fois, ils ont suivi le leurre, et nous avec. Écoute-moi bien : si t'as le choix entre une arme chargée et une sortie silencieuse, tu prends la sortie."
   ]
  },
  "atheria:archive_29": {
   "titre": "Archive 29 - Dernière story d'un randonneur au Bénara",
   "lignes": [
    "&6Story archivée - 17:42&r",
-   "« La vue est de ouf. On voit tout Longoni, même les grues. »",
+   "« La vue est de ouf, on voit tout Longoni, même les grues ! »",
    "Photo suivante : une antenne, ciel gris, une silhouette dans les arbres.",
-   "Texte ajouté : « Y a des gens qui marchent vers moi depuis dix minutes. Je change de chemin. »",
+   "Texte ajouté : « Y a des gens qui marchent vers moi depuis dix minutes, je change de chemin hein. »",
    "Dernière image : des feuilles par terre, le téléphone dans la boue, un audio de 11 secondes. On entend quelqu'un respirer, puis plus rien."
   ]
  },
  "atheria:archive_30": {
   "titre": "Archive 30 - Dernière émission du campus, An 0",
   "lignes": [
-   "Ici le campus Somaco. Les canaux officiels sont coupés. On a isolé le labo central et arrêté les transferts d'échantillons. Les lots de manioc concernés doivent pas sortir des zones de stockage. Toute personne avec des filaments noirs, qui répond plus ou qui a des mouvements involontaires doit être éloignée des espaces communs. On demande une évacuation médicale. Je répète : on demande une évacuation médicale. Le message s'arrête en pleine phrase."
+   "Ici le campus Somaco. Les canaux officiels sont coupés. On a isolé le labo central et arrêté les transferts d'échantillons. Les lots de manioc concernés sortent pas des zones de stockage. Tous ceux qui ont des filaments noirs, qui répondent plus ou qui ont des mouvements involontaires, vous les éloignez des espaces communs. On demande une évacuation médicale. Je répète, on demande une évacuation médicale. S'il vous plaît, quelqu'un... Le message s'arrête en pleine phrase."
   ]
  },
  "atheria:archive_31": {
   "titre": "Archive 31 - Les cassettes de Salto",
   "lignes": [
-   "&oSi vous avez trouvé cette bande, c'est que j'ai pas réussi à sortir Hajar moi-même. Elle s'appelle Hajar. Dans les dossiers, c'est le Sujet 007, mais ce numéro, c'est pas elle. Je l'ai laissé parce que je pensais pouvoir continuer les recherches et réparer le projet de l'intérieur. Je me suis trompée. Hajar peut vivre avec le champignon, mais le champignon réagit à la peur et à l'enfermement. La mettez pas en cage pour fabriquer de l'espoir. Vous en tirerez que des morts.&r"
+   "&oSi t'as trouvé cette bande, c'est que j'ai pas réussi à sortir Hajar moi-même. Elle s'appelle Hajar. Dans les dossiers, c'est le Sujet 007, mais ce numéro, c'est pas elle. Je l'ai laissée là parce que je croyais pouvoir réparer le projet de l'intérieur. Je me suis plantée. Hajar peut vivre avec le champignon, mais le champignon réagit à la peur et à l'enfermement. La mettez pas en cage pour fabriquer de l'espoir. Vous en tirerez que des morts.&r"
   ]
  },
  "atheria:archive_32": {
@@ -220,7 +220,7 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_33": {
   "titre": "Archive 33 - Journal personnel de Pax",
   "lignes": [
-   "J'ai jamais voulu commander. J'étais juste le dernier à rester quand tout le monde s'est barré. Je sais ce que la faim fait à un groupe. L'égalité, c'est facile quand les réserves sont pleines. Si Hajar peut donner trois cents doses, faut les mettre là où elles gardent le plus de monde en vie. Longoni a des murs, un port, une organisation. Les autres ont de bonnes intentions. Moi, je dirige pas avec de bonnes intentions. Je dirige avec un registre."
+   "J'ai jamais voulu commander. J'étais juste le dernier à rester quand tout le monde s'est barré. Je sais ce que la faim fait à un groupe. L'égalité, c'est facile quand les réserves sont pleines. Si Hajar peut donner trois cents doses, elles vont là où elles gardent le plus de monde en vie. Longoni a des murs, un port, une organisation. Les autres ont de bonnes intentions. Moi, je dirige pas avec de bonnes intentions. Je dirige avec un registre."
   ]
  },
  "atheria:archive_34": {
@@ -233,7 +233,7 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_35": {
   "titre": "Archive 35 - Liste de courses de la fin du monde",
   "lignes": [
-   "Eau potable. Riz. Manioc pas contaminé. Bandages. Piles. Munitions, si quelqu'un sait où en trouver. Un savon. Une couverture pour maman. Un Labubu violet pour Arda, si quelqu'un en voit un. Oublie pas le sel. Oublie pas de rentrer avant la nuit. Oublie pas Arda."
+   "Eau potable. Riz. Manioc pas contaminé. Bandages. Piles. Des balles, si quelqu'un sait où en trouver. Un savon. Une couverture pour maman. Un Labubu violet pour Arda, si t'en vois un. Oublie pas le sel. Oublie pas de rentrer avant la nuit. Oublie pas Arda."
   ]
  },
  "atheria:archive_36": {
@@ -268,20 +268,20 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_39": {
   "titre": "Archive 39 - Note de Kayssi à elle-même",
   "lignes": [
-   "Je me disais que je suivais les ordres parce qu'il fallait bien que quelqu'un tienne le mur. C'était pas faux. C'est juste devenu une excuse pour pas regarder ce qui se passait derrière. J'ai signé des arrestations sans connaître les noms. J'ai vu Rayade sur le registre après sa mort et j'ai continué ma ronde. S'il me reste un choix à faire, c'est d'arrêter de laisser Pax décider à ma place ce que ça veut dire, protéger les gens."
+   "Je me disais que je suivais les ordres parce qu'il fallait bien que quelqu'un tienne le mur. C'était pas faux. C'est juste devenu une excuse pour pas regarder ce qui se passait derrière. J'ai signé des arrestations sans connaître les noms. J'ai vu Rayade sur le registre après sa mort et j'ai continué ma ronde, comme une conne. S'il me reste un choix à faire, c'est d'arrêter de laisser Pax décider à ma place ce que ça veut dire, protéger les gens."
   ]
  },
  "atheria:archive_40": {
   "titre": "Archive 40 - Le dernier dessin",
   "lignes": [
-   "Dessin de Hajar : deux rives reliées par un trait fin. Sur la première, un mur de conteneurs ; sur la deuxième, une pousse de manioc. Entre les deux, la mer. Au dos : « Je sais pas si je peux sauver tout le monde. Je voudrais juste qu'on arrête de me demander de mourir pour le prouver. »",
+   "Dessin de Hajar : deux rives reliées par un trait fin. D'un côté, un mur de conteneurs. De l'autre, une pousse de manioc. Entre les deux, la mer. Au dos : « Je sais pas si je peux sauver tout le monde. Je voudrais juste qu'on arrête de me demander de mourir pour le prouver. »",
    "Plus bas, avec un autre stylo : « Si tu lis ça, laisse une place vide sur le mur. Quelqu'un d'autre pourra dessiner après. »"
   ]
  },
  "atheria:carnet_survivant": {
   "titre": "Carnet de survivant (signé « R. »)",
   "lignes": [
-   "Jour 1. Si tu lis ça, t'as trouvé ma planque. Garde-la. L'eau, tu la fais bouillir. Les portes, tu les fermes. Et la nuit, tu sors pas. Si quelqu'un te dit que les champignons c'est « juste une phase », recule doucement. J'ai entendu une voix à la radio. Je vais voir. Si je reviens pas, en fais pas une théorie du complot sur Discord. — R."
+   "Jour 1. Si tu lis ça, c'est que t'as trouvé mon ghetto. Garde-le, il est bien. L'eau, tu la fais bouillir. Les portes, tu les fermes. Et la nuit, tu sors pas, même pour pisser. Si quelqu'un te dit que le mouhogo te rajeunit ou une merde de ce genre, vesqui-le. J'ai entendu une voix à la radio. Je vais voir. Si j'reviens pas ça veut dire que j'ai canné — R."
   ]
  }
 }

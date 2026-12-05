@@ -8,7 +8,7 @@
    "texte": "Assieds-toi. Dis-moi tout, depuis le début.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 100"
+     "commande": "atheria_emote {pnj} sp_montrer_en_bas"
     }
    ]
   },
@@ -16,7 +16,7 @@
    "texte": "En tout cas, la grange est ouverte. On parlera quand t'auras dormi.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_hausser_les_epaules 100"
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules"
     }
    ]
   },
@@ -63,7 +63,10 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} regarder_au_loin 60 2"
+     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_triste 0 2"
     }
    ]
   },
@@ -71,7 +74,7 @@
    "texte": "Tu veux quoi toi ?",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+     "commande": "atheria_emote {pnj} sp_pencher_la_tete"
     }
    ]
   },
@@ -79,7 +82,7 @@
    "texte": "Ici, si tu veux pas être utile tu dégages.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} attendre 100"
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
     }
    ]
   },

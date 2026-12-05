@@ -8,7 +8,7 @@
    "texte": "Prends la clé et la lampe. Dans les galeries, si tu marches dans le noir, t'es mort.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 100"
+     "commande": "atheria_emote {pnj} sp_bras_tendus"
     }
    ]
   },
@@ -16,7 +16,7 @@
    "texte": "Alors garde le carnet. Tu reviendras quand t'auras compris ce que la PAF t'a raconté.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_hausser_les_epaules 100"
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules"
     }
    ]
   },
@@ -51,7 +51,7 @@
        "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
       },
       {
-       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+       "commande": "atheria_emote {joueur} sp_main_sur_le_c_ur"
       }
      ],
      "aller": "q_ch1_kamel_ok"
@@ -69,7 +69,13 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_a_voix_basse 100"
+     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_choc 0 0 80"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_parler_a_voix_basse 0 2"
     }
    ]
   },
@@ -77,7 +83,7 @@
    "texte": "T'as ce qu'il te faut. Bouge.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
     }
    ]
   },
@@ -85,7 +91,7 @@
    "texte": "J'aime trop RnBoi.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} attendre 100"
+     "commande": "atheria_emote {pnj} sp_ecouter_cassette 120"
     }
    ]
   },

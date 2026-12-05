@@ -18,21 +18,29 @@ SHA-256 est listée dans [`index.toml`](index.toml) : tu peux la comparer avec c
 
 À chaque lancement du jeu, avant le chargement des mods :
 
-1. il lit le fichier public [`pack.toml`](pack.toml) sur GitHub ;
-2. s'il a changé, il ouvre la fenêtre « Atheria » (bordereau de ravitaillement) ;
-3. cette fenêtre lance **packwiz-installer 0.5.14**, un outil libre ([code source](https://github.com/packwiz/packwiz-installer)).
+1. il lit le fichier public [`pack.toml`](pack.toml) sur GitHub, à une version précise du dépôt (un « commit ») :
+   tout ce qui suit installe exactement cette version, même si quelqu'un changeait les fichiers pendant ce temps ;
+2. s'il a changé, il vérifie la **signature de Mika** ([`atheria-signature.txt`](atheria-signature.txt), voir plus bas).
+   Sans signature valide, la mise à jour est refusée et le jeu démarre avec tes fichiers actuels ;
+3. il ouvre la fenêtre « Atheria » (bordereau de ravitaillement), avec les nouveautés de la version ;
+4. cette fenêtre lance **packwiz-installer 0.5.14**, un outil libre ([code source](https://github.com/packwiz/packwiz-installer)).
    Sa version est figée : l'outil est livré dans `atheria-maj.jar` et son empreinte est vérifiée avant chaque
    lancement. Rien d'exécutable n'est téléchargé en dehors des fichiers du pack ;
-4. packwiz télécharge seulement ce qui a changé et vérifie l'empreinte de chaque fichier
+5. packwiz télécharge seulement ce qui a changé et vérifie l'empreinte de chaque fichier
    (liste complète dans [`index.toml`](index.toml)). Un fichier dont l'empreinte ne correspond pas est refusé.
+   Si un site demande d'attendre (trop de téléchargements à la fois) ou si la connexion coupe, il réessaie tout seul
+   deux fois, et reprend là où il s'était arrêté.
 
-5. si ton lanceur donne au jeu moins de mémoire que le pack n'en demande (5120 Mo sur un PC de 13 Go ou plus), il relance
+6. si ton lanceur donne au jeu moins de mémoire que le pack n'en demande (5120 Mo sur un PC de 13 Go ou plus), il relance
    le jeu tout de suite avec la bonne valeur, avant le chargement des mods (quelques secondes, au lieu d'un second
    chargement complet). Il te pose la question d'abord, sauf si tu as coché « Régler la mémoire du jeu tout seul »
    (`relance_memoire=auto` dans `config/atheria-confiance.properties`).
-   - **Avec Prism et ce choix coché**, la valeur est aussi gardée dans ton instance : deux lignes seulement
-     (`OverrideMemory` et `MaxMemAlloc`) du fichier `instance.cfg` de l'instance Atheria, avec une copie d'origine
+   - **Avec Prism et ce choix coché**, la valeur est aussi gardée dans ton instance : les lignes
+     `OverrideMemory` et `MaxMemAlloc` du fichier `instance.cfg` de l'instance Atheria, avec une copie d'origine
      `instance.cfg.atheria-avant`. Prism la prend en compte à son prochain démarrage : plus aucune relance ensuite.
+     Le pack y ajoute aussi quelques options Java qui libèrent de la mémoire sans changer les images (`OverrideJavaArgs`,
+     `JvmArgs`) : seulement celles qui manquent, jamais une des tiennes retirée ou changée, et plus jamais si tu les
+     modifies toi-même.
      Si tu changes la mémoire toi-même dans Prism, le pack le voit et n'y touche plus jamais
      (`manuel=oui` dans `atheria_reglages/memoire-lanceur.properties`). Plus que la valeur conseillée, c'est accepté.
    - **Avec Modrinth App**, rien n'est écrit dans l'appli (ses réglages sont dans sa propre base de données) : la
@@ -41,6 +49,14 @@ SHA-256 est listée dans [`index.toml`](index.toml) : tu peux la comparer avec c
    - **Moins de 4 Go (4096 Mo), le jeu ne démarre pas**, même si c'est toi qui as baissé la valeur : une partie avec
      si peu de mémoire serait pleine de saccades. Une fenêtre propose « Relancer avec la bonne valeur » ou « Quitter »,
      et dit quoi mettre dans ton lanceur. Un PC de moins de 6 Go de mémoire en tout ne peut pas faire tourner Atheria.
+
+### La signature de Mika
+
+Chaque mise à jour est signée avec une clé secrète que Mika garde **en dehors de GitHub**. L'installateur contient la
+clé publique correspondante ([`signature/cle-publique.pem`](signature/cle-publique.pem)) et vérifie la signature de
+`pack.toml`, qui contient lui-même l'empreinte de chaque fichier du pack. Résultat : même quelqu'un qui volerait le
+compte GitHub ne pourrait pas te faire installer un pack modifié. Tu peux vérifier toi-même avec
+[`signature/verifier.sh`](signature/verifier.sh).
 
 Sans internet, le jeu démarre avec les fichiers déjà installés.
 Pour couper la mise à jour : crée un fichier vide `atheria-maj.desactive` dans le dossier de l'instance.

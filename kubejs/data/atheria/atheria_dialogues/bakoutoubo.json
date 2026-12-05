@@ -33,10 +33,19 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_bonjour 100"
+     "tag": "bakoutoubo_rencontre"
     },
     {
-     "tag": "bakoutoubo_rencontre"
+     "commande": "atheria_emote {pnj} saluer"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 0 1"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant 0 2"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_calmer 0 4"
     }
    ],
    "suite": "menu"
@@ -80,7 +89,7 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules"
     }
    ]
   },
@@ -93,7 +102,13 @@
    "suite": "equipes",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+     "commande": "atheria_emote {pnj} sp_montrer_du_doigt"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 0 1"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_se_gratter_la_tete 0 2"
     }
    ]
   },
@@ -105,13 +120,19 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_faire_signe 100"
-    },
-    {
      "commande": "atheria_repere {joueur} porte_rn1"
     },
     {
      "commande": "atheria_repere {joueur} infirmerie"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_indiquer_gauche"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_parler_las 0 1"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 0 2"
     }
    ],
    "suite": "menu"
@@ -124,10 +145,16 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_a_voix_basse 100"
+     "commande": "atheria_repere {joueur} eniy"
     },
     {
-     "commande": "atheria_repere {joueur} eniy"
+     "commande": "atheria_emote {pnj} sp_parler_a_voix_basse"
+    },
+    {
+     "commande": "atheria_emote {pnj} compter_billets 60 1"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_en_haut 0 2"
     }
    ],
    "suite": "menu"
@@ -141,7 +168,13 @@
    "suite": "menu",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+     "commande": "atheria_emote {pnj} sp_reflechir"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 0 1"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_non_de_la_tete 0 2"
     }
    ]
   },
@@ -152,7 +185,7 @@
    "suite": "menu",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_bonjour 100"
+     "commande": "atheria_emote {pnj} sp_faire_coucou"
     }
    ]
   }
