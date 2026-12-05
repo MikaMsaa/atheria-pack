@@ -12,18 +12,20 @@ ClientEvents.tick(event => {
     p.sendData(video ? 'atheria_video_ouverte' : 'atheria_video_fermee', {})
   }
   if (atheriaVideo.joueur !== p) { atheriaVideo.joueur = p; atheriaVideo.vue = false; atheriaVideo.envoye = false; atheriaVideo.pret = 0; atheriaVideo.enJeu = 0; atheriaVideo.mondePret = false }
-  // « monde prêt » de secours (audit 4/12, D11) : atheria_accueil le donne dès que le jeu tourne sans à-coup (12 s au plus).
-  // S'il n'a pas pu (écran ouvert par-dessus la carte de chargement), on le donne 14 s après la fin des écrans de chargement.
+  // « monde prêt » de secours (audit 4/12, D11) : atheria_accueil le donne quand le jeu a fini de charger (cadence stable, 60 s au plus).
+  // S'il n'a pas pu, on le donne 70 s après la fin des écrans de chargement. (5/12 : à 14 s, ce secours lançait la vidéo
+  // en plein chargement, avant le signal du mod ; elle saccadait pendant ses 20 premières secondes.)
   if (!atheriaVideo.mondePret) {
     if (/ReceivingLevelScreen|LevelLoadingScreen|ConnectScreen/.test(Client.screen ? '' + Client.screen : '')) atheriaVideo.enJeu = 0
-    else if (++atheriaVideo.enJeu >= 280) { atheriaVideo.mondePret = true; p.sendData('atheria_monde_pret', {}) }
+    else if (++atheriaVideo.enJeu >= 1400) { atheriaVideo.mondePret = true; p.sendData('atheria_monde_pret', {}) }
   }
   if (atheriaVideo.envoye) return
   var ecran = Client.screen ? '' + Client.screen : ''
   if (/conditionalvideos|watermedia/i.test(ecran)) { atheriaVideo.vue = true; return }
   if (/ReceivingLevelScreen|LevelLoadingScreen|ConnectScreen/.test(ecran)) return
   atheriaVideo.pret++
-  if (atheriaVideo.vue || atheriaVideo.pret > 600) {
+  // 5/12 : 2400 ticks (la vidéo peut maintenant partir jusqu'à 80 s après l'arrivée, plus ~10 s d'ouverture du lecteur)
+  if (atheriaVideo.vue || atheriaVideo.pret > 2400) {
     p.sendData('atheria_video_finie', {})
     atheriaVideo.envoye = true
   }
