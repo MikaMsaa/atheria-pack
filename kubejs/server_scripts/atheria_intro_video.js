@@ -1,9 +1,9 @@
 // Atheria - enchaînement de l'intro (Mika 22/11 : « Vidéo puis direct au hameau »).
 // 1re connexion : Conditional Videos joue la vidéo d'intro (firstJoin), puis la partie en direct
-// au hameau (cinématique Atheria Récit « intro », 21 s) part dès que le client signale la fin de la vidéo.
+// au hameau part dès que le client signale la fin de la vidéo : écran noir, puis les yeux s'ouvrent (5/12 : sans zoom).
 // L'intro automatique d'Atheria Récit est coupée par config/atheria_recit_sans_intro.txt ;
 // c'est ce script qui la lance. /recit intro la rejoue comme avant.
-var INTRO_VIDEO = { maxMs: 240000, attente: {}, video: {}, lancee: {}, ouverte: {}, signalMaxMs: 40000, absenteMs: 30000 }
+var INTRO_VIDEO = { maxMs: 240000, attente: {}, video: {}, lancee: {}, ouverte: {}, signalMaxMs: 80000 /* 5/12 : le client attend la fin du chargement, jusqu'à 60 s (atheria_accueil 1.0.8) */, absenteMs: 30000 }
 // Mika 3/12 : la caméra du zoom d'arrivée traversait le mur. Le nouveau joueur est posé au centre de la case 0,
 // tourné vers la caméra (intro.json), dès la connexion (les morceaux autour se chargent pendant la vidéo)
 // puis de nouveau juste avant le zoom.
@@ -21,17 +21,16 @@ function atheriaIntroLancer(p, raison) {
   p.addTag('atheria_intro_vue') // lu par le mod atheria_accueil : plus de vidéo à attendre aux connexions suivantes
   p.server.runCommandSilent('scoreboard players set ' + p.username + ' atheria_intro_reprise 0')
   console.info('[Atheria intro] ' + p.username + ' : partie en direct (' + raison + ')')
-  if (typeof atheriaCineFin == 'function') atheriaCineFin(p) // Récit protège la partie en direct, la vidéo est finie
+  // Mika 5/12 : « le zoom d'arrivée façon GTA, ce sera pour toutes les prochaines connexions ; là les paupières sont
+  // plus importantes, c'est la découverte du monde ». Après la vidéo : plus de zoom, écran noir (tenu par le mod
+  // atheria_accueil) puis les yeux s'ouvrent dans la case 0. Le joueur reste protégé le temps du réveil et du plan
+  // vers le chien (5,5 s + 3,4 s).
+  if (typeof atheriaCineProteger == 'function') atheriaCineProteger(p, 12)
   atheriaIntroPlacer(p)
-  var nomZoom = p.username
-  // deux ticks pour que le client ait la nouvelle position avant que le zoom la prenne pour origine
-  p.server.scheduleInTicks(2, () => {
-    if (p.server.playerList.getPlayerByName(nomZoom)) p.server.runCommandSilent('recit cinematique intro ' + nomZoom)
-  })
-  // didacticiel (atheria_didacticiel.js) : les bannières attendent la fin du zoom d'arrivée (6 s) + 20 s
+  // didacticiel (atheria_didacticiel.js) : les bannières attendent la fin du réveil (6 s) + 20 s
   p.persistentData.putLong('atheria_dida_depuis', Date.now() + 6000)
   // réveil dans la case 0 et chien du hameau (atheria_accueil.js), après le zoom
-  if (typeof atheriaAccueilReveil == 'function') atheriaAccueilReveil(p)
+  if (typeof atheriaAccueilReveil == 'function') atheriaAccueilReveil(p, 2) // 2 ticks : le client a la position de la case avant le noir
 }
 
 PlayerEvents.loggedIn(event => {
@@ -52,7 +51,7 @@ PlayerEvents.loggedIn(event => {
   // Mika 3/12 : la vidéo partait pendant que le jeu finissait de charger (JEI, MTS, Distant Horizons) et saccadait.
   // Le mod atheria_accueil garde l'écran de chargement jusqu'à ce que le jeu tourne sans à-coup, puis pose le tag
   // atheria_monde_pret : c'est là qu'on lance la vidéo (1re fois : atheria_intro_premiere, non passable ;
-  // reprise après une coupure : atheria_intro_reprise, passable). Sans signal au bout de 40 s, on la lance quand même.
+  // reprise après une coupure : atheria_intro_reprise, passable). Sans signal au bout de 80 s, on la lance quand même.
   // firstJoin.json est désactivé.
   p.server.runCommandSilent('scoreboard objectives add atheria_intro_premiere dummy')
   p.server.runCommandSilent('scoreboard players set ' + p.username + ' atheria_intro_reprise 0')

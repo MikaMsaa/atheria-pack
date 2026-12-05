@@ -14,9 +14,10 @@ var ACCUEIL = {
   photo: {}
 }
 
-function atheriaAccueilReveil(p) {
+function atheriaAccueilReveil(p, ticks) {
   var nom = p.username
-  p.server.scheduleInTicks(ACCUEIL.zoomTicks, () => {
+  // ticks : délai avant le réveil (par défaut la durée d'un zoom d'arrivée ; 5/12 : l'intro n'a plus de zoom)
+  p.server.scheduleInTicks(ticks == null ? ACCUEIL.zoomTicks : ticks, () => {
     if (p.server.playerList.getPlayerByName(nom)) p.server.runCommandSilent('atheria_accueil reveil ' + nom)
   })
 }

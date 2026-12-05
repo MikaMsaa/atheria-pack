@@ -280,6 +280,8 @@ function atheriaHabRamener(level, e, id, ent, tx, ty, tz, pourquoi) {
   e.ramenes = e.ramenes || {}
   e.ramenes[pourquoi || '?'] = (e.ramenes[pourquoi || '?'] || 0) + 1
   e.ramenesQui = e.ramenesQui || {}; e.ramenesQui[id] = (e.ramenesQui[id] || 0) + 1
+  // trace (test bêta 05/12) : chaque retour forcé est noté, pour retrouver les trajets qui coincent
+  console.info('[Atheria habitants] ramene ' + id + ' ' + (pourquoi || '?') + ' de ' + Math.round(ent.x) + ' ' + Math.round(ent.y) + ' ' + Math.round(ent.z) + ' vers ' + Math.round(tx) + ' ' + Math.round(ty) + ' ' + Math.round(tz) + ' etape ' + ((e.etape && e.etape[id]) || '?'))
   if (ent.isPassenger()) ent.stopRiding()
   if (ent.isLeashed()) ent.dropLeash(true, true)
   ent.getNavigation().stop()
@@ -632,7 +634,8 @@ function atheriaHabTick(v, server) {
         s.relance = true; ent.getNavigation().stop()
         if (sorte == 'jeu') delete e.jeu[h[0]]
       }
-      else if (now - s.t > 15000 && !atheriaHabProche(level, ent.x, ent.y, ent.z, 32) && !atheriaHabProche(level, tx, ty, tz, 32)) {
+      // test bêta 05/12 : « personne pour le voir » = aucun joueur à 80 blocs (à 32, un joueur voyait le saut à 35-60 blocs)
+      else if (now - s.t > 15000 && !atheriaHabProche(level, ent.x, ent.y, ent.z, 80) && !atheriaHabProche(level, tx, ty, tz, 80)) {
         if (sorte == 'dormir') ent.discard()
         else atheriaHabRamener(level, e, h[0], ent, tx, ty, tz, 'sans_temoin')
       }
