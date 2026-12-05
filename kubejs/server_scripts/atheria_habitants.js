@@ -72,9 +72,9 @@ function atheriaHabGroupe(v, groupe) {
 
 // étape vers un but lointain : le repère praticable à moins de 36 blocs qui rapproche le plus du but
 var HAB_PERCHE = /^(mirador|c40guet|poste_|guet_|cellule)/
-function atheriaHabEtape(v, ent, tx, tz, dist, ty) {
+function atheriaHabEtape(v, ent, tx, tz, dist, ty, court) {
   // réseau de marche relevé sur la carte (atheria_habitants_<ville>_reseau.js) : prochaine étape du plus court chemin
-  if (v.reseau) { var g = atheriaHabEtapeReseau(v, ent, tx, ty == null ? ent.y : ty, tz); if (g) return g; if (g === false) return null }
+  if (v.reseau) { var g = atheriaHabEtapeReseau(v, ent, tx, ty == null ? ent.y : ty, tz, court); if (g) return g; if (g === false) return null }
   // d'abord les repères de plein air (rondes, portes, places, feux, champs), sinon n'importe lequel
   if (!v.cles) {
     v.cles = Object.keys(v.reperes).filter(k => !HAB_PERCHE.test(k))
@@ -107,7 +107,7 @@ function atheriaHabNoeud(R, x, y, z) {
   })
   return best
 }
-function atheriaHabEtapeReseau(v, ent, tx, ty, tz) {
+function atheriaHabEtapeReseau(v, ent, tx, ty, tz, court) {
   var R = v.reseau, de = atheriaHabNoeud(R, ent.x, ent.y, ent.z), vers = atheriaHabNoeud(R, tx, ty, tz)
   if (de < 0 || vers < 0 || de == vers) return null
   var cle = de + '>' + vers, ch = v.chemins[cle]
@@ -137,6 +137,8 @@ function atheriaHabEtapeReseau(v, ent, tx, ty, tz) {
   // déjà au plus près par le réseau : marche directe (ou montée), sans passer par un autre repère
   if (ch && !ch.length) return false
   if (!ch) return null
+  // à l'arrêt depuis 10 s (le chemin vers une étape lointaine n'a pas été trouvé) : l'étape voisine seulement
+  if (court) return R.pos[ch[0]]
   // la plus lointaine des prochaines étapes à 24 pas de marche au plus
   var pick = ch[0], pas = 0, prev = de
   for (var j = 0; j < ch.length; j++) {
@@ -658,7 +660,13 @@ function atheriaHabTick(v, server) {
       // il se remet en marche : son geste s'arrête (jamais d'emote en glissant)
       if (e.vie && typeof atheriaVieBouge == 'function') atheriaVieBouge(ent, e.vie[h[0]], now)
       // Easy NPC ne trouve pas de chemin au-delà de ~64 blocs : loin du but, il marche de repère en repère
-      var but = dist > (v.reseau ? 20 : 40) ? atheriaHabEtape(v, ent, tx, tz, dist, ty) : null
+      var but = dist > (v.reseau ? 20 : 40) ? atheriaHabEtape(v, ent, tx, tz, dist, ty, e.suivi[h[0]] && e.suivi[h[0]].relance) : null
+      // un trajet du réseau peut d'abord s'éloigner du but (contourner un immeuble) : chaque nouvelle étape atteinte compte
+      // comme un progrès (12 au plus par trajet, pour qu'un habitant poussé en rond finisse quand même par être ramené)
+      if (but && pg) {
+        var bk = but[0] + ',' + but[2]
+        if (pg.b != bk) { if (pg.b != null && (pg.n = (pg.n || 0) + 1) <= 12) pg.t = now; pg.b = bk }
+      }
       if (but) ent.getNavigation().moveTo(but[0] + 0.5, but[1], but[2] + 0.5, sorte == 'abri' ? 1.15 : 0.75)
       else ent.getNavigation().moveTo(tx, ty, tz, sorte == 'abri' ? 1.15 : 0.75)
       // coincé (moins d'un bloc en 30 s) et personne pour le voir : il rejoint son repère directement
