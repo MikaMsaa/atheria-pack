@@ -129,7 +129,7 @@ NetworkEvents.dataReceived('atheria_bug', event => {
       return
     }
     var n = d.getInt('n'), att = BUGMEM.attente[nom]
-    if (!att || att.n != n || Date.now() > att.jusqua || !p.hasPermissions(2)) return
+    if (!att || att.n != n || Date.now() > att.jusqua) return
     var dossier = 'captures/' + atheriaBugMemNumero(n)
     if (t == 'meta') {
       BUGMEM_FU['writeStringToFile(java.io.File,java.lang.String,java.lang.String,boolean)'](atheriaBugFichier(dossier + '/client.txt'),
@@ -231,8 +231,8 @@ function atheriaBugMemoire(p, n, r) {
   BUGMEM_FU['writeStringToFile(java.io.File,java.lang.String,java.lang.String,boolean)'](atheriaBugFichier(fichier), t.join('\n') + '\n', 'UTF-8', false)
   var coups = lignes.filter(l => l[1].indexOf('COUP REÇU') == 0).length
   var resume = { memoire: BUG.dossier + '/' + fichier, marque_f8: !!avecMarque, coups_recus_avant: coups }
-  // les testeurs envoient leurs captures
-  if (p.hasPermissions(2)) {
+  // tous les joueurs envoient leurs captures (Mika 5/12 : voir aussi ce que le joueur voyait ; avant : opérateurs seulement)
+  {
     BUGMEM.attente[nom] = { n: n, jusqua: now + 120000, octets: 0, images: {} }
     resume.captures = BUG.dossier + '/captures/' + atheriaBugMemNumero(n) + '/'
     atheriaHud(p, { t: 'bug_captures', n: n })
