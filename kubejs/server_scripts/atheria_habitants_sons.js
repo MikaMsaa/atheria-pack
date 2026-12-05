@@ -59,13 +59,14 @@ function vieAlea(a, b) { return a + Math.random() * (b - a) }
 
 // une voix stable par habitant (hauteur tirée de son id), plus aiguë pour les enfants
 function vieVoix(v, h) {
-  var n = 0, s = '' + h[0]
-  for (var i = 0; i < s.length; i++) n = (n * 31 + s.charCodeAt(i)) % 1000
+  // rang de l'habitant dans sa ville (charCodeAt renvoie un caractère sous Rhino : NaN, plus aucune voix)
+  var n = (Math.max(0, v.habitants.indexOf(h)) * 37) % 1000
   if (v.metiers[h[3]].enfant) return 1.35 + (n % 15) / 100
   return 0.8 + (n % 32) / 100
 }
 
 function vieJouer(server, son, cat, x, y, z, vol, hauteur) {
+  if (!isFinite(vol) || !isFinite(hauteur)) hauteur = isFinite(hauteur) ? hauteur : 1, vol = isFinite(vol) ? vol : 0.3
   server.runCommandSilent('execute in minecraft:overworld positioned ' + x.toFixed(1) + ' ' + y.toFixed(1) + ' ' + z.toFixed(1) +
     ' run playsound ' + son + ' ' + cat + ' @a[distance=..24] ~ ~1.6 ~ ' + vol.toFixed(2) + ' ' + Math.max(0.5, Math.min(2, hauteur)).toFixed(2))
 }
