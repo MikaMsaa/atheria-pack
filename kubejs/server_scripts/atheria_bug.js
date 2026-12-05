@@ -162,7 +162,7 @@ function atheriaBugEnvoyer(ctx, categorie, texte) {
   try {
     var n = atheriaBugEnregistrer(p, categorie, texte)
     BUG.dernier[p.username] = now
-    atheriaHudAction(p, 'minecraft:writable_book', 'Merci ! Retour n°' + n + ' enregistré, avec tes ' + BUGMEM.secondes + ' dernières secondes et tes captures d\'écran.', 'vert')
+    atheriaHudAction(p, 'minecraft:writable_book', 'Merci ! Retour n°' + n + ' enregistré, avec tes ' + BUGMEM.secondes + ' dernières secondes de jeu.', 'vert')
     // bêta du 5/12 : les testeurs croyaient que rien n'était parti ; une ligne reste aussi dans la discussion
     try { p.tell(Text.green('Retour n°' + n + ' bien reçu, merci.')) } catch (e) {}
     return 1

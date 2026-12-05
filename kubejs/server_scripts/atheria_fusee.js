@@ -11,27 +11,43 @@ function fuseeListe(server) {
 }
 function fuseeGarder(server, l) { server.persistentData.putString(FUSEE.cle, l.map(e => e.join(',')).join(';')) }
 
-ItemEvents.rightClicked('atheria:fusee_eclairante', event => {
-  var p = event.player
-  if (!p || p.level.isClientSide()) return
-  event.success()
+// essai du 5/12 au soir : en visant un bloc (le sol, un mur : ce que fait un joueur), le clic ne passait pas partout ;
+// la fusée s'allume donc aussi sur un clic droit contre un bloc
+function fuseeAllumer(p, item) {
   try {
-    if (p.getCooldowns().isOnCooldown(event.item.getItem())) return
-    var x = Math.floor(p.x), y = Math.floor(p.y) + 1, z = Math.floor(p.z), b = p.level.getBlock(x, y, z)
-    if (('' + b.id) != 'minecraft:air') { b = p.level.getBlock(x, y - 1, z); y-- }
+    if (!item || ('' + item.getId()) != 'atheria:fusee_eclairante') return
+    if (p.getCooldowns().isOnCooldown(item.getItem())) return
+    // posee aux pieds (essai du 5/12 : a hauteur de tete, fumee et etincelles remplissaient l'ecran) ; sinon a hauteur de tete
+    var x = Math.floor(p.x), y = Math.floor(p.y), z = Math.floor(p.z), b = p.level.getBlock(x, y, z)
+    if (('' + b.id) != 'minecraft:air') { b = p.level.getBlock(x, y + 1, z); y++ }
     if (('' + b.id) != 'minecraft:air') { atheriaHudAction(p, 'atheria:fusee_eclairante', 'Pas la place de l\'allumer ici.', 'ambre'); return }
     var l = fuseeListe(p.server)
     if (l.length >= FUSEE.max) { atheriaHudAction(p, 'atheria:fusee_eclairante', 'Trop de fusées brûlent déjà sur l\'île. Attends un peu.', 'ambre'); return }
     b.set('minecraft:light', { level: '15' })
     l.push(['' + p.level.dimension, x, y, z, Date.now() + FUSEE.duree])
     fuseeGarder(p.server, l)
-    p.getCooldowns().addCooldown(event.item.getItem(), 20)
-    if (!p.isCreative()) event.item.shrink(1)
+    p.getCooldowns().addCooldown(item.getItem(), 20)
+    if (!p.isCreative()) item.shrink(1)
     var u = '' + p.uuid
     p.server.runCommandSilent('execute at ' + u + ' run playsound minecraft:entity.firework_rocket.launch player @a ~ ~ ~ 1.2 0.7')
     atheriaHudAction(p, 'atheria:fusee_eclairante', 'Fusée allumée : 2 minutes de lumière. Elle s\'entend de loin.', 'ambre')
     if (typeof bruitAttirer == 'function') bruitAttirer(p.level, x, y, z, 32, 'explosion')
   } catch (e) { console.warn('[Atheria fusée] ' + e) }
+}
+
+ItemEvents.rightClicked('atheria:fusee_eclairante', event => {
+  var p = event.player
+  if (!p || p.level.isClientSide()) return
+  event.success()
+  fuseeAllumer(p, event.item)
+})
+
+BlockEvents.rightClicked(event => {
+  var p = event.player
+  if (!p || p.level.isClientSide() || ('' + event.hand) != 'MAIN_HAND') return
+  var item = p.mainHandItem
+  if (!item || item.isEmpty() || ('' + item.getId()) != 'atheria:fusee_eclairante') return
+  fuseeAllumer(p, item)
 })
 
 function fuseeNiveau(server, dim) {
@@ -62,8 +78,8 @@ ServerEvents.tick(event => {
       reste.push(e)
       if (!charge) return
       var pre = 'execute in ' + dim + ' run '
-      server.runCommandSilent(pre + 'particle minecraft:dust{color:[1.0,0.15,0.1],scale:2.0} ' + (x + 0.5) + ' ' + (y + 0.3) + ' ' + (z + 0.5) + ' 0.25 0.6 0.25 0 14 force')
-      server.runCommandSilent(pre + 'particle minecraft:campfire_cosy_smoke ' + (x + 0.5) + ' ' + (y + 0.8) + ' ' + (z + 0.5) + ' 0.1 0.3 0.1 0.02 2 force')
+      server.runCommandSilent(pre + 'particle minecraft:dust{color:[1.0,0.15,0.1],scale:0.9} ' + (x + 0.5) + ' ' + (y + 0.15) + ' ' + (z + 0.5) + ' 0.12 0.15 0.12 0 10 force')
+      server.runCommandSilent(pre + 'particle minecraft:smoke ' + (x + 0.5) + ' ' + (y + 0.4) + ' ' + (z + 0.5) + ' 0.08 0.2 0.08 0.01 4 force')
     } catch (err) { console.warn('[Atheria fusée] ' + err) }
   })
   if (reste.length != l.length) fuseeGarder(server, reste)
