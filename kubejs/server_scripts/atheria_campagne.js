@@ -537,6 +537,9 @@ function atheriaHordePoint(server, level, e) {
   var cx = e.getDouble('x'), cz = e.getDouble('z'), r = e.getInt('r')
   for (var essai = 0; essai < 12; essai++) {
     var ang = Math.random() * Math.PI * 2, dist = r + 4 + Math.random() * 16
+    // lieu avec un côté d'attaque (sirène : dehors, à l'est du mur) : arc de 120° de ce côté, plus loin, pour que la
+    // horde arrive à découvert au lieu d'apparaître sous les yeux des défenseurs (et jamais dans l'enceinte)
+    if (e.contains('arc')) { ang = e.getDouble('arc') + (Math.random() - 0.5) * 2.1; dist = r + 26 + Math.random() * 20 }
     var x = Math.floor(cx + Math.cos(ang) * dist), z = Math.floor(cz + Math.sin(ang) * dist)
     if (!level.isLoaded(ATHERIA_BP.containing(x, 64, z))) continue   // jamais de chargement forcé de tronçon
     var y = atheriaHauteur(level, x, z)
