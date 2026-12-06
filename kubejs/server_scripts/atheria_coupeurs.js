@@ -137,6 +137,8 @@ function atheriaCoupeursArreter(p) {
   // prix par tête ; un joueur qui a déjà son laissez-passer ne paie pas une deuxième fois
   var tetes = groupe.filter(q => q == p || !(q.persistentData.getLong('atheria_laissez_passer') > now)).length
   var stade = atheriaCoupeursStade(p), prix = COUPEURS.peage[Math.min(5, stade)] * tetes
+  // un bandana de Coupeur sur soi : « t'es de la famille ? » le prix est divisé par deux (audit 6/12 : une utilité par objet)
+  if (atheriaCompter(p, 'atheria:bandana_coupeur') > 0) prix = Math.ceil(prix / 2)
   groupe.forEach(q => atheriaCoupeursDemander(q, p.username, prix, groupe.length))
 }
 
