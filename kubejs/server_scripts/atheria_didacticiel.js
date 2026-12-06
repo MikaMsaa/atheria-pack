@@ -19,7 +19,7 @@ var DIDA = {
   joueursSec: 240,       // audit 4/12 (D04) : la protection des 5 h devient une leçon à 4 min au lieu d'un message dès la 1re connexion
   textes: {
     soif: ['La soif', 'L\'eau des rivières rend malade : fais-la bouillir sur un feu avant de la boire.'],
-    blessures: ['Les blessures', 'Chaque partie du corps se soigne à part. Bandages et attelles : clic droit, puis choisis la partie. J montre tes blessures.'],
+    blessures: ['Les blessures', 'Chaque partie du corps se soigne à part. Bandages et attelles : clic droit, puis choisis la partie. [[keybinds.show_wounds]] montre tes blessures. Tête ou torse à zéro : tu tombes à terre, un autre joueur peut te relever.'],
     bruit: ['Le bruit', 'Un coup de feu s\'entend de loin et attire les infectés. Le couteau, lui, est silencieux.'],
     radio: ['La radio', 'Les nouvelles de l\'île arrivent maintenant à droite de l\'écran : largages, primes, contrats. Rien à faire, écoute.'],
     air: ['L\'air contaminé', 'Ici, l\'air empoisonne. Un masque avec un filtre te laisse respirer, le temps que le filtre tienne.'],

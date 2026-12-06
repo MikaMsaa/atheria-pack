@@ -144,6 +144,22 @@ var VIE_P = {
     geste: [['s_essuyer_le_front', 0, 3], ['sp_secouer_poussiere', 0, 2], ['sp_montrer_devant', 0, 1], ['sp_parler_en_gesticulant', 0, 2, 'social'], ['sp_s_etirer', 0, 1]],
     accueil: ['sp_pencher_la_tete']
   },
+  // lot F (5/12) : la vie à la maison (étages des dortoirs, tentes) et les clients du marché
+  logis: {
+    pAct: 0.7,
+    act: [['balayer', 240, 3], ['sp_serpilliere', 240, 2], ['sp_essuyer_table', 200, 2], ['sp_lire_journal', 260, 2], ['sp_lire_assis', 300, 2], ['sp_assis_detendu', 300, 2],
+      ['sp_ecouter_cassette', 240, 1], ['sp_ecrire', 160, 1], ['sp_manger_assis', 220, 1, 'matin'], ['somnoler_assis', 240, 1, 'soir']],
+    geste: [['sp_s_etirer', 0, 2], ['bailler', 0, 2], ['sp_boire', 0, 2], ['sp_parler_en_gesticulant', 0, 3, 'social'], ['sp_parler_a_voix_basse', 0, 2, 'social'], ['rire', 0, 1],
+      ['s_essuyer_le_front', 0, 1], ['sp_se_toucher_le_visage', 0, 1]],
+    accueil: ['sp_pencher_la_tete', 'sp_faire_signe']
+  },
+  chaland: {
+    pAct: 0.5,
+    act: [['examiner_objet', 180, 4], ['marchander', 180, 3], ['compter_billets', 140, 2], ['sp_reflechir', 120, 1]],
+    geste: [['sp_montrer_devant', 0, 3], ['sp_donner_billets', 0, 2], ['sp_hausser_les_epaules', 0, 2], ['sp_non_de_la_tete', 0, 2], ['sp_oui_de_la_tete', 0, 2],
+      ['sp_parler_en_gesticulant', 0, 3, 'social'], ['rire', 0, 1], ['sp_pencher_la_tete', 0, 1]],
+    accueil: ['sp_pencher_la_tete', 'sp_faire_signe']
+  },
   fouille: {
     pAct: 0.7,
     act: [['sp_fouiller_dans_un_tas', 200, 4], ['deterrer', 120, 2], ['examiner_sol', 160, 2], ['examiner_objet', 160, 2]],
@@ -359,6 +375,7 @@ function atheriaVieVoisin(o, rayon, now) {
 function atheriaVieProfilHabitant(m, sorte, groupe, moment, alerte, skin) {
   var g = String(groupe || '')
   if ((alerte.horde || alerte.tempete) && (sorte == 'abri' || g == 'abri' || g == 'cache')) return 'abri'
+  if (sorte == 'couche') return 'sommeil'
   if (m.enfant || sorte == 'jeu') return 'enfant'
   if (alerte.tempete && m.garde) return 'tempete'
   if (/feu/.test(g)) return moment == 'soir' || moment == 'nuit' ? 'veillee' : 'feu'
@@ -370,6 +387,8 @@ function atheriaVieProfilHabitant(m, sorte, groupe, moment, alerte, skin) {
   if (/cuisine|fourneau/.test(g)) return 'cuisine'
   if (/mirador|guet|tour|c40guet/.test(g)) return 'mirador'
   if (/atelier|forge|groupes/.test(g)) return /mecano|technicien/.test(skin) || /groupes/.test(g) ? 'mecano' : 'atelier'
+  if (/chaland|client/.test(g)) return 'chaland'
+  if (/logis|foyer/.test(g)) return 'logis'
   if (/etal|magasin|marche/.test(g)) return 'etal'
   if (/guichet|bureau/.test(g)) return 'guichet'
   if (/champs|foin|grange/.test(g)) return 'champs'
@@ -382,15 +401,35 @@ function atheriaVieProfilHabitant(m, sorte, groupe, moment, alerte, skin) {
   return 'attente'
 }
 
+// Dormeur (sorte « couche ») : couché en continu sur son couchage, sans salut ni tirage. Une emote n'est envoyée qu'aux
+// joueurs à portée : chacun la reçoit à son arrivée (ou quand le dormeur vient de réapparaître), puis elle est relancée
+// pour lui seul avant sa fin (10 min). Le dormeur ne se relève donc pour personne. Au matin, atheriaVieBouge l'arrête.
+function atheriaVieDormir(ent, etat, now) {
+  try {
+    var js = ent.server.getPlayerList().getPlayers(), portee = typeof ATHERIA_EMOTE_PORTEE != 'undefined' ? ATHERIA_EMOTE_PORTEE : 64
+    if (etat.dodoEnt != ent.getId()) { etat.dodoEnt = ent.getId(); etat.dodo = {} }
+    for (var i = 0; i < js.size(); i++) {
+      var p = js.get(i), u = '' + p.uuid
+      if (p.level != ent.level || p.distanceToSqr(ent) > portee * portee) { delete etat.dodo[u]; continue }
+      if (etat.dodo[u] && now < etat.dodo[u]) continue
+      p.sendData('atheria_emote', { id: ent.getId(), e: 'sp_dormir', d: 12000, l: 0 })
+      etat.dodo[u] = now + 11500 * 50
+    }
+  } catch (x) {}
+  etat.fin = now + 6000; etat.joue = true
+}
+
 // Appelé par atheria_habitants.js pour un habitant arrivé à son repère (ou un enfant au bout de sa course).
 function atheriaVieHabitant(v, h, ent, ents, sorte, groupe, moment, alerte, level, now, e) {
   e.vie = e.vie || {}
   var etat = atheriaVieEtat(e.vie, h[0])
   var voisins = []
   for (var k in ents) { if (ents[k] && k != h[0]) voisins.push({ ent: ents[k], etat: atheriaVieEtat(e.vie, k) }) }
+  var profil = atheriaVieProfilHabitant(v.metiers[h[3]], sorte, groupe, moment, alerte, String(h[2]))
+  if (profil == 'sommeil') { atheriaVieDormir(ent, etat, now); return }
   atheriaVieTour({
     ent: ent, etat: etat, now: now, level: level, moment: moment, groupe: v.nom, voisins: voisins,
-    profil: atheriaVieProfilHabitant(v.metiers[h[3]], sorte, groupe, moment, alerte, String(h[2])), skin: String(h[2])
+    profil: profil, skin: String(h[2])
   })
 }
 

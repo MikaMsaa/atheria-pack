@@ -12,7 +12,12 @@ var ZONES_SURES = [
   { nom: 'hameau', rects: [[2384, -2786, 2444, -2726]], invulnerable: true },
   // Longoni, dans les murs (mêmes rectangles que ses habitants, atheria_habitants_longoni.js)
   // Longoni, dans l'enceinte de 3 blocs (fil carte 25/11, provisoire : essai en jeu le soir même)
-  { nom: 'longoni', rects: [[2315, -3141, 2623, -2969], [2440, -2968, 2535, -2961], [2536, -2968, 2623, -2964]], invulnerable: false },
+  // Bêta du 5/12 (Mika : « on arrive quand même à prendre des dégâts (chutes, plantes) dans Longoni ») : comme au hameau,
+  // les joueurs n'y prennent plus aucun dégât (chute, plantes, feu, noyade, PvP, First Aid compris).
+  { nom: 'longoni', rects: [[2315, -3141, 2623, -2969], [2440, -2968, 2535, -2961], [2536, -2968, 2623, -2964]], invulnerable: true },
+  // abords de Longoni (bêta du 5/12 : « aucun mob hostile ne doit spawn dans l'enceinte ») : 32 blocs autour des murs,
+  // aucun monstre n'apparaît et celui qui y entre est retiré, comme autour du hameau ; les animaux restent
+  { nom: 'longoni_abords', rects: [[2283, -3173, 2655, -2929]], invulnerable: false, monstresSeulement: true },
   // chemin sûr du hameau à la Porte RN1, le long de la RN1 éclairée : aucun monstre, les animaux restent
   { nom: 'chemin_rn1', rects: [[2418, -2800, 2462, -2725], [2440, -2845, 2490, -2800], [2470, -2915, 2505, -2845], [2440, -2957, 2535, -2915]],
     invulnerable: false, monstresSeulement: true },
@@ -109,7 +114,9 @@ try { AtheriaSoifAttache = Java.loadClass('dev.ghen.thirst.foundation.common.cap
 }
 ServerEvents.tick(event => {
   event.server.players.forEach(p => {
-    if (p.isSpectator() || p.isCreative() || !atheriaDansSpawnSur(p.level, p.x, p.z)) return
+    if (p.isSpectator() || p.isCreative()) return
+    var zf = atheriaZoneSure(p.level, p.x, p.z)
+    if (zf == null || zf.nom !== 'hameau') return // la faim et la soif ne sont figées qu'au hameau, pas à Longoni
     try { p.foodData.setExhaustion(0) } catch (err) {}
     if (AtheriaSoifAttache != null) try { p.getData(AtheriaSoifAttache).setExhaustion(0) } catch (err) {}
   })

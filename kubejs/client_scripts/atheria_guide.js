@@ -67,10 +67,8 @@ NativeEvents.onEvent('LOWEST', 'net.neoforged.neoforge.client.event.ScreenEvent$
     var nom = '' + ecran
     var Button = Java.loadClass('net.minecraft.client.gui.components.Button')
     var Texte = Java.loadClass('net.minecraft.network.chat.Component')
-    if (/\.PauseScreen@/.test(nom)) {
-      event.addListener(Button.builder(Texte.literal('GUIDE'), b => atheriaOuvrirGuide(null)).bounds(Math.floor(ecran.width / 2) - 76, Math.floor(ecran.height / 4) + 170, 74, 16).build())
-      event.addListener(Button.builder(Texte.literal('CARNET'), b => atheriaOuvrirCarnet()).bounds(Math.floor(ecran.width / 2) + 2, Math.floor(ecran.height / 4) + 170, 74, 16).build())
-    } else if (/\.InventoryScreen@/.test(nom)) {
+    // Menu pause : Guide et Carnet sont posés par atheria_menu.js, avec le reste du menu (Mika 6/12)
+    if (/\.InventoryScreen@/.test(nom)) {
       event.addListener(Button.builder(Texte.literal('?'), b => atheriaOuvrirGuide(null)).bounds(ecran.getGuiLeft() + 156, ecran.getGuiTop() - 16, 16, 14).build())
       event.addListener(Button.builder(Texte.literal('✎'), b => atheriaOuvrirCarnet()).tooltip(Java.loadClass('net.minecraft.client.gui.components.Tooltip').create(Texte.literal('Carnet du survivant'))).bounds(ecran.getGuiLeft() + 138, ecran.getGuiTop() - 16, 16, 14).build())
     }

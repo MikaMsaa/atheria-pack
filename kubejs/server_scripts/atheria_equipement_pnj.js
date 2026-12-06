@@ -146,7 +146,9 @@ EntityEvents.death('easy_npc:humanoid', event => {
 //  - Majicavo et le péage : les Coupeurs (gilet camouflé ; casque pour les guetteurs des miradors et le chef du barrage ;
 //    Kavelia et le chef sans casque, on leur parle).
 var EQP_HABITANTS = {
-  longoni: { garde_sas: 'paf', garde_quai: 'paf', soldat: 'paf', sentinelle: 'paf', convoi: 'paf', magasinier: 'paf_dialogue' },
+  longoni: { garde_sas: 'paf', garde_quai: 'paf', soldat: 'paf', sentinelle: 'paf', convoi: 'paf', magasinier: 'paf_dialogue',
+    // lot F (5/12) : porte RN1 et tours casquées ; rondes et plantons tête nue (on voit qui est qui)
+    garde_porte: 'paf', guetteur: 'paf', patrouille_route: 'paf_dialogue', patrouille_port: 'paf_dialogue', planton: 'paf_dialogue' },
   majicavo: {
     sentinelle: 'coupeur_casque', vigie: 'coupeur_casque', chef_barrage: 'coupeur_casque', geolier: 'coupeur', garde_prison: 'coupeur',
     peager: 'coupeur', armurier: 'coupeur', chef: 'coupeur_dialogue', kavelia: 'coupeur_dialogue'

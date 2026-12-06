@@ -4,4 +4,4 @@ Une action de base : tu t'agrippes au bord d'un bloc et tu te déplaces le long,
 
 ## Comment faire
 
-1. Appuie sur <key name="key.parcool.hang"/> près du bord d'un bloc
+1. Maintiens <key name="key.parcool.hang"/> près du bord d'un bloc
