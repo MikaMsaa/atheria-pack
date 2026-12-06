@@ -11,6 +11,11 @@ try {
     try { if (global.atheriaRelais.tache) global.atheriaRelais.tache(ev) } catch (e) { console.error('[Atheria relais] tâche : ' + e) }
     return ER.pass()
   })
+  // quête finie : page « Histoire / Annexe, pourquoi, reçu » (atheria_quetes_clarte.js, Mika 7/12)
+  EvC.QUEST.register(ev => {
+    try { if (global.atheriaRelais.fin) global.atheriaRelais.fin(ev) } catch (e) { console.error('[Atheria relais] quête finie : ' + e) }
+    return ER.pass()
+  })
   EvS.QUEST.register(ev => {
     try { if (global.atheriaRelais.quete) global.atheriaRelais.quete(ev) } catch (e) { console.error('[Atheria relais] quête : ' + e) }
     return ER.pass()
