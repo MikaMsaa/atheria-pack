@@ -94,12 +94,27 @@ function atheriaPortageSaut(p, actif) {
   }
 }
 
+// le jeu n'envoie jamais au porteur lui-même la liste de ses passagers (il ne se « suit » pas) :
+// sans ce paquet, son propre écran laisse le porté couché par terre là où il l'a ramassé
+function atheriaPortageSynchro(porteur) {
+  try {
+    var P = Java.loadClass('net.minecraft.network.protocol.game.ClientboundSetPassengersPacket')
+    porteur.connection.send(new P(porteur))
+  } catch (e) { console.error('[Atheria portage] synchro : ' + e) }
+}
+
 function atheriaPortagePrendre(porteur, porte) {
   var refus = atheriaPortageRefus(porteur, porte)
   if (refus) { atheriaHudAction(porteur, 'minecraft:barrier', refus, 'rouge'); return false }
   if (!porte['startRiding(net.minecraft.world.entity.Entity,boolean)'](porteur, true)) return false
   PORTAGE.liens[String(porteur.uuid)] = String(porte.uuid)
+  // à terre, First Aid le tient allongé (pose de nage) ; en passager le jeu ne met plus sa pose à jour :
+  // on le remet en pose debout, le client le couche lui-même en travers des épaules (sinon il serait tourné deux fois)
+  try { porte.setPose(Java.loadClass('net.minecraft.world.entity.Pose').STANDING) } catch (e) { }
+  atheriaPortageSynchro(porteur)
   porteur.persistentData.putInt('atheria_portage_accroupi', 0)
+  porteur.persistentData.putDouble('atheria_portage_sol', porteur.y)
+  porteur.persistentData.putInt('atheria_portage_suspendu', 0)
   var server = porteur.server
   atheriaPortageSaut(porteur, true)
   porteur.potionEffects.add('minecraft:slowness', 60, PORTAGE.lenteur, false, false)
@@ -109,6 +124,19 @@ function atheriaPortagePrendre(porteur, porte) {
   if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(porteur, 'portage', 0)
   console.info('[Atheria portage] ' + porteur.username + ' porte ' + porte.username)
   return true
+}
+
+// parkour (ParCool : s'accrocher, grimper, saut de mur) : le porteur monte bien plus haut qu'un saut ralenti
+// (0,4 bloc) ou reste suspendu en l'air sans tomber. Mesuré toutes les 5 ticks depuis son dernier appui au sol.
+function atheriaPortageGrimpe(p) {
+  var d = p.persistentData
+  if (p.onGround() || p.isInWater()) { d.putDouble('atheria_portage_sol', p.y); d.putInt('atheria_portage_suspendu', 0); return false }
+  if (!d.contains('atheria_portage_sol')) d.putDouble('atheria_portage_sol', p.y)
+  if (p.y - d.getDouble('atheria_portage_sol') > 1.3) return true
+  var vy = p.getDeltaMovement().y()
+  var n = Math.abs(vy) < 0.03 ? d.getInt('atheria_portage_suspendu') + 1 : 0
+  d.putInt('atheria_portage_suspendu', n)
+  return n >= 4
 }
 
 // pose le porté au sol derrière le porteur, sur un bloc où il ne s'étouffe pas
@@ -122,12 +150,16 @@ function atheriaPortagePoser(porteur, raison) {
   if (!porte) return
   porte.sendData('atheria_portage', { etat: 'fin' })
   if (atheriaMemeJoueur(porte.getVehicle(), porteur)) porte.stopRiding()
+  atheriaPortageSynchro(porteur)
   if (String(porte.level.dimension) == String(porteur.level.dimension)) {
     var yaw = (typeof lcRegard === 'function' ? lcRegard(porteur)[0] : porteur.getYaw()) * Math.PI / 180
     var x = porteur.x + Math.sin(yaw) * 0.9, z = porteur.z - Math.cos(yaw) * 0.9, y = porteur.y
     var BP = Java.loadClass('net.minecraft.core.BlockPos')
     var lvl = porteur.level, pos = BP.containing(x, y, z)
     if (!lvl.getBlockState(pos).getCollisionShape(lvl, pos).isEmpty() || !lvl.getBlockState(pos.above()).getCollisionShape(lvl, pos.above()).isEmpty()) { x = porteur.x; z = porteur.z }
+    // porteur en l'air (échelle, saut, parkour) : le porté est posé à son dernier appui au sol, pas lâché dans le vide
+    var sol = porteur.persistentData.getDouble('atheria_portage_sol')
+    if (!porteur.onGround() && porteur.persistentData.contains('atheria_portage_sol') && sol < y && y - sol < 6) { x = porteur.x; z = porteur.z; y = sol }
     porte.teleportTo(x, y, z)
   }
   if (raison) atheriaHudAction(porteur, 'minecraft:leather_chestplate', raison, 'ambre')
@@ -161,6 +193,18 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.AttackEntityEve
   event.setCanceled(true)
 })
 
+// porté : sa boîte de passager dépasse au-dessus du porteur (tête vers 3,4 blocs). Sous un plafond bas, une porte ou
+// un tunnel, le jeu le croirait dans le mur et l'étoufferait : pas de dégât d'étouffement tant qu'il est porté
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent', event => {
+  try {
+    var e = event.getEntity()
+    if (!e || !e.isPlayer() || e.level.isClientSide()) return
+    var v = e.getVehicle()
+    if (!v || !v.isPlayer() || String(event.getSource().getMsgId()) != 'inWall') return
+    event.setCanceled(true)
+  } catch (err) { }
+})
+
 ServerEvents.tick(event => {
   var server = event.server
   if (server.tickCount % PORTAGE.periode != 3) return
@@ -171,13 +215,16 @@ ServerEvents.tick(event => {
     var porte = server.getPlayerList().getPlayer(UUID.fromString(PORTAGE.liens[k]))
     if (!porteur) { delete PORTAGE.liens[k]; if (porte && porte.isPassenger()) porte.stopRiding(); return }
     var raison = null
+    // l'état du porteur passe avant : à terre ou en véhicule, le jeu le décroche déjà de son dos
     if (!porte) raison = 'Il n\'est plus là.'
-    else if (!atheriaMemeJoueur(porte.getVehicle(), porteur)) raison = porte.isAlive() ? '' : 'Il n\'a pas tenu.'
     else if (!porte.isAlive()) raison = 'Il n\'a pas tenu.'
-    else if (!atheriaATerre(porte)) raison = 'Il revient à lui : tu le poses.'
     else if (!porteur.isAlive() || atheriaATerre(porteur)) raison = 'Tu t\'effondres : il glisse de ton dos.'
     else if (porteur.isPassenger()) raison = 'Tu le poses pour monter.'
+    else if (!atheriaMemeJoueur(porte.getVehicle(), porteur)) raison = ''
+    else if (!atheriaATerre(porte)) raison = 'Il revient à lui : tu le poses.'
     else if (porteur.onClimbable()) raison = 'Impossible de grimper en le portant : tu le poses.'
+    else if (porteur.isSleeping()) raison = 'Tu le poses pour dormir.'
+    else if (atheriaPortageGrimpe(porteur)) raison = 'Impossible de grimper en le portant : tu le poses.'
     else if (porteur.isInWater() && porteur.isUnderWater()) raison = 'Trop profond pour le porter.'
     else if (typeof atheriaCineProtege === 'function' && (atheriaCineProtege(porteur) || atheriaCineProtege(porte))) raison = ''
     if (raison !== null) { atheriaPortagePoser(porteur, raison); return }
@@ -202,6 +249,22 @@ ServerEvents.tick(event => {
     // texte avec les touches du joueur : le client remplace {sneak} et {use} par ses vraies touches
     p.sendData('atheria_portage', { etat: 'astuce', nom: String(cible.username), refus: atheriaPortageRefus(p, cible) })
   })
+})
+
+// mort de l'un des deux : le message juste, avant que la réapparition ne brouille l'état
+EntityEvents.death(event => {
+  try {
+    var e = event.entity
+    if (!e || !e.isPlayer()) return
+    var k = String(e.uuid)
+    if (PORTAGE.liens[k]) { atheriaPortagePoser(e, ''); return }
+    Object.keys(PORTAGE.liens).forEach(c => {
+      if (PORTAGE.liens[c] != k) return
+      var porteur = e.server.getPlayerList().getPlayer(Java.loadClass('java.util.UUID').fromString(c))
+      if (porteur) atheriaPortagePoser(porteur, 'Il n\'a pas tenu.')
+      else delete PORTAGE.liens[c]
+    })
+  } catch (err) { console.error('[Atheria portage] mort : ' + err) }
 })
 
 PlayerEvents.loggedOut(event => {

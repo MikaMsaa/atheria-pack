@@ -12,6 +12,8 @@ var PORTAGE_CLIENT = {
   Quat: Java.loadClass('org.joml.Quaternionf'),
   vus: {},
   tic: 0,
+  vueAvant: null, vueDos: false,
+  CameraType: Java.loadClass('net.minecraft.client.CameraType'),
   emotes: null
 }
 try { PORTAGE_CLIENT.emotes = Java.loadClass('fr.atheria.emotes.Emotes') } catch (e) { }
@@ -26,6 +28,9 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.RenderPlayerEvent$Pre'
     var p = event.getEntity(), v = p.getVehicle()
     if (!v || !v.isPlayer()) return
     var C = PORTAGE_CLIENT, pt = event.getPartialTick()
+    // porteur local à la première personne : le corps sur son dos ne se dessine pas (il couperait l'écran en
+    // gros blocs dès qu'on tourne la tête) ; l'action en bas de l'écran rappelle qui il porte
+    if (v.getId() == Client.player.getId() && Client.options.getCameraType().isFirstPerson()) { event.setCanceled(true); return }
     var yaw = atheriaPortageClientLerp(v.yBodyRotO, v.yBodyRot, pt)
     // le porté est tourné de profil par rapport au porteur (tête d'un côté, jambes de l'autre)
     p.yBodyRotO = p.yBodyRot = yaw + 90
@@ -62,8 +67,19 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
   // aucune erreur ne doit sortir d'ici : une exception dans le tick client ferme le jeu
   try {
     var mc = Client
+    if (!mc.level || !mc.player) return
+    // porté : sa caméra serait au-dessus de la tête du porteur, loin de son corps couché sur les épaules.
+    // On passe en vue de dos le temps du portage (il se voit sur le dos de l'autre), puis on rend sa vue.
+    var veh = mc.player.getVehicle(), porte = !!(veh && veh.isPlayer())
+    if (porte && PORTAGE_CLIENT.vueDos && mc.options.getCameraType().isFirstPerson()) {
+      PORTAGE_CLIENT.vueAvant = mc.options.getCameraType()
+      mc.options.setCameraType(PORTAGE_CLIENT.CameraType.THIRD_PERSON_BACK)
+    } else if (!porte && PORTAGE_CLIENT.vueAvant) {
+      mc.options.setCameraType(PORTAGE_CLIENT.vueAvant)
+      PORTAGE_CLIENT.vueAvant = null
+    }
     PORTAGE_CLIENT.tic = (PORTAGE_CLIENT.tic + 1) % 10
-    if (PORTAGE_CLIENT.tic != 0 || !mc.level || !mc.player || !PORTAGE_CLIENT.emotes) return
+    if (PORTAGE_CLIENT.tic != 0 || !PORTAGE_CLIENT.emotes) return
     var premiere = mc.options.getCameraType().isFirstPerson()
     mc.level.players.forEach(p => {
       var v = p.getVehicle()
@@ -108,3 +124,33 @@ NetworkEvents.dataReceived('atheria_portage', event => {
     console.error('[Atheria portage] message : ' + e)
   }
 })
+
+// porteur (ou porté) : pas de course ni de parkour. Le client décide de sa vitesse : on relâche la touche de course
+// avant le calcul du mouvement, et on refuse les actions ParCool (course rapide, s'accrocher, grimper, glissade...).
+function atheriaPortageCharge(p) {
+  if (!p) return false
+  if (p.isPassenger() && p.getVehicle().isPlayer()) return true
+  var r = false
+  p.getPassengers().forEach(q => { if (q.isPlayer()) r = true })
+  return r
+}
+NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Pre', event => {
+  try {
+    var mc = Client
+    if (!mc.player || !atheriaPortageCharge(mc.player)) return
+    mc.options.keySprint.setDown(false)
+    if (mc.player.isSprinting()) mc.player.setSprinting(false)
+  } catch (e) { }
+})
+function atheriaPortageParcool(event) {
+  try {
+    var p = event.getPlayer()
+    if (!p || !atheriaPortageCharge(p)) return
+    if (String(event.getAction().getClass().getSimpleName()) == 'Breakfall') return
+    event.setCanceled(true)
+  } catch (e) { }
+}
+try {
+  NativeEvents.onEvent('com.alrex.parcool.api.action.ParCoolActionEvent$TryToStart', event => atheriaPortageParcool(event))
+  NativeEvents.onEvent('com.alrex.parcool.api.action.ParCoolActionEvent$TryToContinue', event => atheriaPortageParcool(event))
+} catch (e) { console.warn('[Atheria portage] ParCool absent : ' + e) }
