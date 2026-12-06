@@ -51,7 +51,8 @@
       {
        "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
       }
-     ]
+     ],
+     "style": "accepter"
     },
     {
      "texte": "Toi aussi t'entends la radio ?",
@@ -76,7 +77,8 @@
     },
     {
      "texte": "Je repasse plus tard.",
-     "fin": true
+     "fin": true,
+     "style": "refuser"
     }
    ]
   },
@@ -192,7 +194,8 @@
      "si": {
       "tag": "contrat_guetteur",
       "quete_finie": "18E3F63CE79A6298"
-     }
+     },
+     "style": "accepter"
     },
     {
      "texte": "T'as du boulot pour moi ?",
@@ -204,7 +207,8 @@
       {
        "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
       }
-     ]
+     ],
+     "style": "accepter"
     },
     {
      "texte": "Redis-moi pour le Bénara.",
@@ -215,7 +219,8 @@
     },
     {
      "texte": "Rien, je passais.",
-     "fin": true
+     "fin": true,
+     "style": "refuser"
     }
    ],
    "actions": [

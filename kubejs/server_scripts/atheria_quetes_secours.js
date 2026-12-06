@@ -176,14 +176,23 @@ function secoursLire(p) {
   try { return brut ? JSON.parse(brut) : {} } catch (e) { return {} }
 }
 
+// compte ce que le joueur porte : inventaire ET sacs à dos (tenus ou portés sur le dos, Mika 6/12 : un objet rangé dans
+// le sac n'est pas perdu) ; qautoSources vient de atheria_quetes_auto.js
 function secoursCompter(p) {
-  var inv = p.inventory, n = {}
-  for (var i = 0; i < inv.getContainerSize(); i++) {
-    var st = inv.getItem(i)
-    if (st.isEmpty()) continue
+  var n = {}
+  var piles = []
+  if (typeof qautoSources === 'function') {
+    try { qautoSources(p).forEach(x => piles.push(x.pile)) } catch (e) { piles = [] }
+  }
+  if (!piles.length) {
+    var inv = p.inventory
+    for (var i = 0; i < inv.getContainerSize(); i++) piles.push(inv.getItem(i))
+  }
+  piles.forEach(st => {
+    if (st.isEmpty()) return
     var id = String(st.id)
     if (SECOURS.taches[id] || SECOURS.toujours[id]) n[id] = (n[id] || 0) + st.getCount()
-  }
+  })
   return n
 }
 
