@@ -22,18 +22,19 @@ var FIL = {
   appelSec: 60,
   maxJeuTicks: 6 * 3600 * 20,
   groupe: '655C988475622574',
-  // étapes de l'histoire que l'on sait situer : lieu, PNJ (tag dialogue.*) et sa phrase d'appel
+  // étapes de l'histoire que l'on sait situer : lieu, PNJ (tag dialogue.*), sa phrase d'appel, et la consigne du zoom
+  // (une ligne au centre bas de l'écran, même police et même bandeau que « Un chien t'attend devant la porte. Suis-le. »)
   etapes: {
-    '1B0324F1DEFCFC25': [2480, -2954, 'Brigadier Rayek, Porte RN1', 'dialogue.brigadier_rayek', 'Toi, là ! Le contrôle, c\'est ici. Approche.'],
-    '0B4512FBF20C6FD8': [2360, -3012, 'Docteure Saouda, infirmerie', 'dialogue.docteure_saouda', 'C\'est toi, le nouveau ? Viens, que je t\'examine.'],
-    '731C1C8D4812CD82': [2367, -3087, 'Mzé Chébani, les Ateliers', 'dialogue.chef_atelier', 'Karibou ! Viens voir les Ateliers, c\'est ouvert à tout le monde.'],
-    '5C69C7C8BACB3868': [2526, -3114, 'Eniy, camp des conteneurs', 'dialogue.eniy', 'Hé, client ! Approche, j\'ai des affaires pour toi.'],
-    '3DC562D7135D9519': [2504, -3118, 'Tableau d\'échange, marché gris', null, null],
-    '157159353B183695': [2556, -3067, 'Panneau des exécutions, quai', null, null],
-    '48311CE445AC1AFC': [2316, -2060, 'Majicavo', null, null],
-    '452E341A6D89534B': [2158, -2762, 'Kamel, entrée des galeries', 'dialogue.kamel_galeries', 'Psst. Par ici. Pas trop fort.'],
-    '14946FF15EA452ED': [2158, -2762, 'Kamel, entrée des galeries', 'dialogue.kamel_galeries', null],
-    '39FBED3BC64098C7': [2360, -3054, 'Brigadière Kayssi, QG de Longoni', 'dialogue.brigadiere_kayssi', 'Toi. Entre, j\'ai à te parler.']
+    '1B0324F1DEFCFC25': [2480, -2954, 'Brigadier Rayek, Porte RN1', 'dialogue.brigadier_rayek', 'Toi, là ! Le contrôle, c\'est ici. Approche.', 'Le Brigadier Rayek t\'attend au contrôle de la Porte RN1.'],
+    '0B4512FBF20C6FD8': [2360, -3012, 'Docteure Saouda, infirmerie', 'dialogue.docteure_saouda', 'C\'est toi, le nouveau ? Viens, que je t\'examine.', 'La Docteure Saouda doit t\'examiner à l\'infirmerie.'],
+    '731C1C8D4812CD82': [2367, -3087, 'Mzé Chébani, les Ateliers', 'dialogue.chef_atelier', 'Karibou ! Viens voir les Ateliers, c\'est ouvert à tout le monde.', 'Mzé Chébani t\'ouvre les Ateliers. Va le voir.'],
+    '5C69C7C8BACB3868': [2526, -3114, 'Eniy, camp des conteneurs', 'dialogue.eniy', 'Hé, client ! Approche, j\'ai des affaires pour toi.', 'Eniy fait ses affaires au camp des conteneurs. Va le voir.'],
+    '3DC562D7135D9519': [2504, -3118, 'Tableau d\'échange, marché gris', null, null, 'Le tableau d\'échange : ici, les survivants troquent entre eux.'],
+    '157159353B183695': [2556, -3067, 'Panneau des exécutions, quai', null, null, 'Va lire le panneau des exécutions, sur le quai.'],
+    '48311CE445AC1AFC': [2316, -2060, 'Majicavo', null, null, 'La patrouille n\'est pas rentrée de Majicavo.'],
+    '452E341A6D89534B': [2158, -2762, 'Kamel, entrée des galeries', 'dialogue.kamel_galeries', 'Psst. Par ici. Pas trop fort.', 'Kamel t\'attend à l\'entrée des galeries. Discrètement.'],
+    '14946FF15EA452ED': [2158, -2762, 'Kamel, entrée des galeries', 'dialogue.kamel_galeries', null, 'Kamel t\'attend à l\'entrée des galeries.'],
+    '39FBED3BC64098C7': [2360, -3054, 'Brigadière Kayssi, QG de Longoni', 'dialogue.brigadiere_kayssi', 'Toi. Entre, j\'ai à te parler.', 'La Brigadière Kayssi veut te voir au QG.']
   },
   zoom: { min: 12, max: 110, glisse: 2.6, arret: 1.4, recul: 4.5 },
   etat: {}               // nom -> { cle, depuis (ms de jeu sans avancée), rappels, prochainAppel }
@@ -139,7 +140,7 @@ function atheriaFilScenario(p, l) {
           { duree: FIL.zoom.glisse, doux: true, regard: regard, points: [{ pos: rel(S) }, { pos: rel(M) }, { pos: rel(E) }] },
           { duree: FIL.zoom.arret, doux: true, regard: regard, points: [{ pos: rel(E) }, { pos: rel(lcAdd(E, [-ax, 0, -az], 0.6)) }] }
         ],
-        evenements: [{ t: lcR(FIL.zoom.glisse - 0.6), texte: l[2], duree: FIL.zoom.arret + 0.4 }, { t: lcR(total - 0.45), fondu: 'fermeture', duree: 0.45 }]
+        evenements: [{ t: lcR(total - 0.45), fondu: 'fermeture', duree: 0.45 }]
       }
     }
   }
@@ -158,15 +159,113 @@ function atheriaFilZoom(p, e) {
   ZOOM.Donnees.CINEMATIQUES.put(nom, new ZOOM.Cine(json, r.duree, 'toujours', ZOOM.JsonParser.parseString(json).getAsJsonObject()))
   if (!ZOOM.Protection.lancerCinematique(p, nom)) return false
   if (typeof atheriaCineProteger == 'function') atheriaCineProteger(p, 1)
+  // la consigne, comme pour le chien : même police, même bandeau, même place (atheria_indice.js côté client) ;
+  // elle reste un peu après le zoom, le temps de la lire en reprenant la main
+  // comme le chien : la ligne arrive quand le joueur retrouve sa vue (fin du zoom), 6,5 s
+  p.sendData('atheria_indice', { texte: l[5] || l[2], delai: r.duree + 0.6, duree: 6.5 })
+  // puis la piste lumineuse au sol, du joueur vers le lieu, dès que la cinématique a rendu la main
+  var nomJ = String(p.username), hex = e.hex, server = p.server
+  var essai = n => server.scheduleInTicks(n == 0 ? Math.ceil(r.duree * 20) + 14 : 10, () => {
+    var q = server.getPlayerList().getPlayerByName(nomJ)
+    if (!q) return
+    if (ZOOM.Protection.protege(q)) { if (n < 12) essai(n + 1); return }
+    atheriaFilPiste(q, hex)
+  })
+  essai(0)
   console.info('[Atheria fil rouge] ' + p.username + ' : zoom sur ' + l[2])
   return true
 }
+
+// PISTE LUMINEUSE (Mika 6/12 : « en plus du /objectif, quelque chose de plus intuitif encore ») : des points de lumière
+// ambre se posent au sol, l'un après l'autre, du joueur vers le lieu, sur une trentaine de blocs, visibles par lui seul.
+// Dans Longoni elle suit les rues (réseau de marche des habitants : pas à travers les murs) ; ailleurs, la ligne droite
+// posée sur le terrain. Elle part : à la fin du zoom de repérage, à chaque rappel, et quand le joueur maintient Tab
+// (l'objectif du HUD s'affiche déjà sur Tab ; la piste s'y ajoute, au plus toutes les 3,5 s).
+FIL.BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
+FIL.piste = { longueur: 34, pas: 1.4, derniere: {} }
+
+function atheriaFilSolPiste(level, x, y, z) {
+  // sol marchable le plus proche de y (6 blocs au-dessus, 8 en dessous) : un bloc plein surmonté de 2 blocs libres
+  var bx = Math.floor(x), bz = Math.floor(z), by = Math.floor(y)
+  for (var k = 0; k <= 8; k++) {
+    var cands = k == 0 ? [by] : [by + k, by - k]
+    for (var c = 0; c < cands.length; c++) {
+      var yy = cands[c]
+      if (k > 6 && yy > by) continue
+      var bp = new FIL.BlockPos(bx, yy - 1, bz)
+      if (level.getBlockState(bp).isAir()) continue
+      if (!level.getBlockState(bp.above()).getCollisionShape(level, bp.above()).isEmpty()) continue
+      if (!level.getBlockState(bp.above(2)).getCollisionShape(level, bp.above(2)).isEmpty()) continue
+      return yy
+    }
+  }
+  return null
+}
+
+// points de passage : rues de Longoni si le joueur et le lieu sont sur le réseau, sinon ligne droite
+function atheriaFilPassages(p, l) {
+  var pts = [[p.x, p.y, p.z]]
+  var v = (typeof HAB === 'object' && HAB.villes) ? HAB.villes.longoni : null
+  if (v && v.reseau && typeof atheriaHabEtapeReseau === 'function') {
+    var ty = lcSol(p.level, l[0], l[1])
+    var cur = { x: p.x, y: p.y, z: p.z }, parcouru = 0
+    for (var i = 0; i < 6 && parcouru < FIL.piste.longueur + 10; i++) {
+      var nx = atheriaHabEtapeReseau(v, cur, l[0] + 0.5, ty, l[1] + 0.5, false)
+      if (!nx) break
+      var q = [nx[0] + 0.5, nx[1], nx[2] + 0.5], o = pts[pts.length - 1]
+      parcouru += Math.sqrt((q[0] - o[0]) * (q[0] - o[0]) + (q[2] - o[2]) * (q[2] - o[2]))
+      pts.push(q); cur = { x: q[0], y: q[1], z: q[2] }
+    }
+    if (pts.length > 1) { pts.push([l[0] + 0.5, ty, l[1] + 0.5]); return pts }
+  }
+  pts.push([l[0] + 0.5, p.y, l[1] + 0.5])
+  return pts
+}
+
+function atheriaFilPiste(p, hex) {
+  var l = FIL.etapes[hex]
+  if (!l || p.isPassenger() || (typeof ZOOM === 'object' && ZOOM.Protection.protege(p))) return false
+  if (atheriaFilDistance(p, l) < 6) return false
+  var nomJ = String(p.username), maint = Date.now()
+  if ((FIL.piste.derniere[nomJ] || 0) > maint - 3500) return false
+  FIL.piste.derniere[nomJ] = maint
+  var level = p.level, pts = atheriaFilPassages(p, l), points = [], reste = FIL.piste.longueur
+  var y = p.y
+  for (var i = 1; i < pts.length && reste > 0; i++) {
+    var a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dz = b[2] - a[2], d = Math.sqrt(dx * dx + dz * dz)
+    if (d < 0.01) continue
+    for (var t = (i == 1 ? 1.6 : 0); t < d && reste > 0; t += FIL.piste.pas) {
+      var x = a[0] + dx * t / d, z = a[2] + dz * t / d
+      var yy = atheriaFilSolPiste(level, x, y, z)
+      if (yy == null) { reste = 0; break }   // vide, eau profonde, falaise : la piste s'arrête là, la boussole prend le relais
+      y = yy
+      points.push([x, yy, z]); reste -= FIL.piste.pas
+    }
+  }
+  if (!points.length) return false
+  // le client la dessine lui-même (atheria_indice.js) : visible même avec les particules réglées au minimum
+  FIL.piste.trace = points   // pour /test et le banc
+  p.sendData('atheria_piste_points', { p: points.map(c => c[0].toFixed(2) + ',' + (c[1] + 0.12).toFixed(2) + ',' + c[2].toFixed(2)).join(';') })
+  return true
+}
+
+NetworkEvents.dataReceived('atheria_piste', event => {
+  var p = event.player
+  try {
+    if (p.isSpectator()) return
+    var e = atheriaFilEtape(p)
+    if (e && e.quete && FIL.etapes[e.hex]) atheriaFilPiste(p, e.hex)
+  } catch (x) {
+    console.error('[Atheria fil rouge] piste ' + p.username + ' : ' + x)
+  }
+})
 
 function atheriaFilRappel(p, e) {
   var l = FIL.etapes[e.hex], texte = 'Objectif : ' + (e.titre || 'la suite de l\'histoire')
   if (l) {
     var d = atheriaFilDistance(p, l)
-    texte += d > 12 ? ' · ' + l[2] + ', à ' + d + ' m. Suis le losange de la boussole.' : ' · ' + l[2] + ', tu y es.'
+    texte += d > 12 ? ' · ' + l[2] + ', à ' + d + ' m. Suis la piste au sol.' : ' · ' + l[2] + ', tu y es.'
+    if (d > 12) atheriaFilPiste(p, e.hex)
   } else texte += ' · maintiens Tab pour le revoir.'
   p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + p.username + ' ~ ~ ~ 0.45 0.8')
   atheriaHudAction(p, 'atheria:carnet_survivant', texte, 'ambre')
@@ -231,7 +330,7 @@ ServerEvents.tick(event => {
   })
 })
 
-PlayerEvents.loggedOut(event => { delete FIL.etat[event.player.username] })
+PlayerEvents.loggedOut(event => { delete FIL.etat[event.player.username]; delete FIL.piste.derniere[event.player.username] })
 
 // /objectif : le joueur redemande où aller (même ligne que le rappel)
 ServerEvents.commandRegistry(event => {
