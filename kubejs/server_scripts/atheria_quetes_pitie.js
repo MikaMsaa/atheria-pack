@@ -14,7 +14,9 @@ var PITIE = {
     ['6FAA6F14DCE6D3BD', '03B326E2255AD908', 'atheria:batterie', 4],
     ['6FAA6F14DCE6D3BD', '78D368E916DC522D', 'atheria:bidon_essence', 3],
     ['7C42030B69105FC6', '46923B619D82D81E', 'atheria:bidon_essence', 3],
-    ['4B23934C2C40F8A5', '61BA1E1BBD1634F3', 'atheria:photo_famille', 2],
+    // « fouiller les coffres des taxis abandonnés » : la photo tombe dans un coffre près d'une épave (véhicule MTS à
+    // 32 blocs ou moins) ; si le joueur n'en trouve pas, elle finit par tomber ailleurs après 8 coffres
+    ['4B23934C2C40F8A5', '61BA1E1BBD1634F3', 'atheria:photo_famille', 2, null, { pres: 'mts:builder_existing', rayon: 32, repli: 8 }],
     ['6D2175E423E205B2', '1ACCD454FE56AC5A', 'atheria:antifongique', 4]
   ],
   vus: 'atheria_pitie_vus',      // positions des coffres déjà comptés (les 300 derniers)
@@ -83,7 +85,15 @@ PlayerEvents.chestOpened(event => {
     if (pitieManque(p, r) <= 0) { p.persistentData.remove(k); return }
     if (dedans[r[2]]) { p.persistentData.remove(k); return }
     var n = p.persistentData.getInt(k) + 1
-    if (n < r[3]) { p.persistentData.putInt(k, n); return }
+    if (r[5]) {
+      // compteur général (repli) + compteur des coffres près d'une épave
+      var kp = k + '_pres', np = p.persistentData.getInt(kp)
+      var R = r[5].rayon, AABB = Java.loadClass('net.minecraft.world.phys.AABB'), pres = false
+      p.level.getEntities(null, new AABB(p.x - R, p.y - 16, p.z - R, p.x + R, p.y + 16, p.z + R)).forEach(e => { if (String(e.type) == r[5].pres) pres = true })
+      if (pres) np++
+      if (np < r[3] && n < r[5].repli) { p.persistentData.putInt(k, n); p.persistentData.putInt(kp, np); return }
+      p.persistentData.remove(kp)
+    } else if (n < r[3]) { p.persistentData.putInt(k, n); return }
     var slot = pitieLibre(inv)
     if (slot < 0) return   // coffre plein d'objets d'Atheria : ce sera le suivant
     inv.setItem(slot, Item.of(r[2]))
