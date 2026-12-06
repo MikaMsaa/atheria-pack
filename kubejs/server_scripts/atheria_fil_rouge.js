@@ -33,7 +33,8 @@ var FIL = {
     '157159353B183695': [2556, -3067, 'Panneau des exécutions, quai', null, null, 'Va lire le panneau des exécutions, sur le quai.', 70.6],
     '48311CE445AC1AFC': [2530, -2020, 'Majicavo, maisons de la patrouille', null, null, 'La patrouille n\'est pas rentrée de Majicavo.', 67.6],
     '452E341A6D89534B': [2158, -2762, 'Kamel, entrée des galeries', 'dialogue.kamel_galeries', 'Psst. Par ici. Pas trop fort.', 'Kamel t\'attend à l\'entrée des galeries. Discrètement.'],
-    '14946FF15EA452ED': [2158, -2762, 'Kamel, entrée des galeries', 'dialogue.kamel_galeries', null, 'Kamel t\'attend à l\'entrée des galeries.'],
+    // la caisse d'abord (entrepôt de la PAF, au port), puis Kamel la reçoit en main propre (atheria_remises_pnj.js)
+    '14946FF15EA452ED': [2465, -3069, 'Entrepôt de la PAF, port', null, null, 'La caisse de médicaments est dans l\'entrepôt de la PAF, au port. Ensuite, porte-la à Kamel.', 67.6],
     '39FBED3BC64098C7': [2360, -3054, 'Brigadière Kayssi, QG de Longoni', 'dialogue.brigadiere_kayssi', 'Toi. Entre, j\'ai à te parler.', 'La Brigadière Kayssi veut te voir au QG.'],
     // audit des chapitres 1 et 2 (Mika 6/12 : « après Rayek on voit Eniy et c'est tout ») : toutes les étapes situées
     '2ED5CAB404CB326D': [2530, -2020, 'Maisons de Majicavo', null, null, 'Dossier CAF : fouille les maisons. Photo, justificatif et RIB finissent toujours par tomber.', 67.6],
