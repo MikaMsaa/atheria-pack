@@ -29,12 +29,13 @@ var FIL = {
     '0B4512FBF20C6FD8': [2360, -3012, 'Docteure Saouda, infirmerie', 'dialogue.docteure_saouda', 'C\'est toi, le nouveau ? Viens, que je t\'examine.', 'La Docteure Saouda doit t\'examiner à l\'infirmerie.'],
     '731C1C8D4812CD82': [2367, -3087, 'Mzé Chébani, les Ateliers', 'dialogue.chef_atelier', 'Karibou ! Viens voir les Ateliers, c\'est ouvert à tout le monde.', 'Mzé Chébani t\'ouvre les Ateliers. Va le voir.'],
     '5C69C7C8BACB3868': [2526, -3114, 'Eniy, camp des conteneurs', 'dialogue.eniy', 'Hé, client ! Approche, j\'ai des affaires pour toi.', 'Eniy fait ses affaires au camp des conteneurs. Va le voir.'],
-    '3DC562D7135D9519': [2504, -3118, 'Tableau d\'échange, marché gris', null, null, 'Le marché gris d\'Eniy : à côté de son stand, le tableau d\'échange sert à troquer entre survivants.', 65.6, 'dialogue.eniy'],
+    // 7/12 : le tableau est à 21 blocs du stand d'Eniy (pas « à côté ») : le plan montre le tableau seul, de face
+    '3DC562D7135D9519': [2504, -3118, 'Tableau d\'échange, marché gris', null, null, 'Le tableau d\'échange du marché gris, sous l\'auvent du conteneur orange : on y troque entre survivants.', 65.6],
     '157159353B183695': [2543, -3064, 'Panneau des exécutions, quai', null, null, 'Va lire le panneau des exécutions, sur le quai.', 67.5],
     '48311CE445AC1AFC': [2530, -2020, 'Majicavo, maisons de la patrouille', null, null, 'La patrouille n\'est pas rentrée de Majicavo.', 67.6],
     '452E341A6D89534B': [2158, -2762, 'Kamel, entrée des galeries', 'dialogue.kamel_galeries', 'Psst. Par ici. Pas trop fort.', 'Kamel t\'attend à l\'entrée des galeries. Discrètement.'],
     // la caisse d'abord (entrepôt de la PAF, au port), puis Kamel la reçoit en main propre (atheria_remises_pnj.js)
-    '14946FF15EA452ED': [2465, -3069, 'Entrepôt de la PAF, port', null, null, 'La caisse de médicaments est dans l\'entrepôt de la PAF, au port. Ensuite, porte-la à Kamel.', 67.6],
+    '14946FF15EA452ED': [2465, -3069, 'Entrepôt de la PAF, port', null, null, 'La caisse de médicaments est dans l\'entrepôt de la PAF, au port. Ensuite, porte-la à Kamel.', 66.6],
     '39FBED3BC64098C7': [2360, -3054, 'Brigadière Kayssi, QG de Longoni', 'dialogue.brigadiere_kayssi', 'Toi. Entre, j\'ai à te parler.', 'La Brigadière Kayssi veut te voir au QG.'],
     // audit des chapitres 1 et 2 (Mika 6/12 : « après Rayek on voit Eniy et c'est tout ») : toutes les étapes situées
     '2ED5CAB404CB326D': [2530, -2020, 'Maisons de Majicavo', null, null, 'Dossier CAF : fouille les maisons. Photo, justificatif et RIB finissent toujours par tomber.', 67.6],
@@ -189,15 +190,20 @@ function atheriaFilVoit(level, a, b) {
 // avance doucement de 0,9 bloc ; tout le trajet dans l'air et rien entre la caméra et la cible.
 function atheriaFilPlan(level, C, lieu) {
   // un PNJ en plan taille ; un lieu (tableau, panneau, mur) un peu plus large et un peu plus haut, pour le voir en entier
-  var angles = [0, 25, -25, 50, -50, 75, -75, 105, -105, 135, -135, 165, -165], dists = lieu ? [5.6, 4.6, 3.6] : [3.6, 4.6, 2.8], h = lieu ? 0.9 : 0.75   // PNJ : un peu au-dessus des yeux, pour voir par-dessus un comptoir (Eniy, 6/12)
-  for (var d = 0; d < dists.length; d++) for (var i = 0; i < angles.length; i++) {
+  // 7/12 (Rayek filmé de dos sur le PC) : un PNJ se filme de face ou de trois quarts, jamais de dos ; un lieu, de partout
+  var angles = lieu ? [0, 25, -25, 50, -50, 75, -75, 105, -105, 135, -135, 165, -165] : [0, 20, -20, 40, -40, 60, -60, 80, -80]
+  var dists = lieu ? [5.6, 4.6, 3.6, 2.8] : [3.6, 4.6, 2.8, 5.6, 2.2]
+  // 7/12 (entrepôt de la PAF : caisses devant le coffre) : un lieu encombré se filme aussi d'un peu plus haut, en plongée
+  var hauteurs = lieu ? [0.9, 1.9, 2.9] : [0.75]   // PNJ : un peu au-dessus des yeux, pour voir par-dessus un comptoir (Eniy, 6/12)
+  for (var ih = 0; ih < hauteurs.length; ih++) for (var d = 0; d < dists.length; d++) for (var i = 0; i < angles.length; i++) {
+    var h = hauteurs[ih]
     var a = angles[i] * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a)
     var vx = C[3] * ca - C[4] * sa, vz = C[3] * sa + C[4] * ca
     var R = dists[d]
     var A = [C[0] + vx * (R + 0.9), C[1] + h, C[2] + vz * (R + 0.9)]
     var B = [C[0] + vx * R, C[1] + h - 0.15, C[2] + vz * R]
     var k = lieu ? 1.2 : 0.4   // un lieu est souvent un bloc (tableau, panneau) : on vise devant ; un PNJ, presque ses yeux
-    var vise = [C[0] + vx * k, C[1], C[2] + vz * k]
+    var vise = [C[0] + vx * k, C[1] + (ih > 0 ? 0.9 : 0), C[2] + vz * k]
     if (atheriaFilVoit(level, A, B) && atheriaFilVoit(level, A, vise) && atheriaFilVoit(level, B, vise)) return { A: A, B: B, vise: vise }
   }
   return null
@@ -300,6 +306,30 @@ function atheriaFilZoom(p, e) {
   if (!p.level.getEntitiesOfClass(ZOOM.Monstre, p.getBoundingBox().inflate(12)).isEmpty()) return false
   var r = atheriaFilScenario(p, l)
   if (!r) return false
+  // 7/12 : le PNJ visé reprend l'orientation de sa place (un salut ou un geste l'avait tourné : Rayek filmé de dos)
+  if (l[3] && typeof PNJQ === 'object') {
+    try {
+      p.level.getEntities(p, p.getBoundingBox().inflate(FIL.zoom.max + 10)).forEach(x => {
+        if (!x.tags.contains(l[3])) return
+        PNJQ.places.forEach(pl => {
+          if (pl[0] != l[3] || Math.abs(pl[1] - x.x) > 6 || Math.abs(pl[3] - x.z) > 6) return
+          x.setYRot(pl[4]); x.setYHeadRot(pl[4]); x.setYBodyRot(pl[4])
+        })
+      })
+    } catch (er) { }
+  }
+  // 7/12 : Saouda, Kayssi, Eniy filmés dans le noir. Lieu sombre : vision de nuit le temps du plan (retirée pendant le
+  // fondu de sortie, avant que l'image revienne au joueur ; rien si le joueur en avait déjà une ; 30 s données, car sous
+  // 10 s restantes la vision de nuit clignote)
+  try {
+    var C0 = atheriaFilCible(p, l)
+    var lum = C0 ? p.level.getMaxLocalRawBrightness(new FIL.BlockPos(Math.floor(C0[0]), Math.floor(C0[1]), Math.floor(C0[2]))) : 15
+    if (lum < 13 && !p.hasEffect(FIL.NuitVue)) {
+      var nomV = String(p.username), srv = p.server
+      srv.runCommandSilent('effect give ' + nomV + ' minecraft:night_vision 30 0 true')
+      srv.scheduleInTicks(Math.max(1, Math.floor((r.duree - 0.5) * 20)), () => srv.runCommandSilent('effect clear ' + nomV + ' minecraft:night_vision'))
+    }
+  } catch (er) { console.warn('[Atheria fil rouge] lumière : ' + er) }
   var json = JSON.stringify(r.s), nom = 'fil_' + ('' + p.username).toLowerCase()
   ZOOM.Donnees.CINEMATIQUES.put(nom, new ZOOM.Cine(json, r.duree, 'toujours', ZOOM.JsonParser.parseString(json).getAsJsonObject()))
   if (!ZOOM.Protection.lancerCinematique(p, nom)) return false
@@ -327,6 +357,7 @@ function atheriaFilZoom(p, e) {
 // posée sur le terrain. Elle part : à la fin du zoom de repérage, à chaque rappel, et quand le joueur maintient Tab
 // (l'objectif du HUD s'affiche déjà sur Tab ; la piste s'y ajoute, au plus toutes les 3,5 s).
 FIL.BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
+FIL.NuitVue = Java.loadClass('net.minecraft.world.effect.MobEffects').NIGHT_VISION
 FIL.piste = { longueur: 34, pas: 1.4, derniere: {} }
 
 function atheriaFilSolPiste(level, x, y, z) {
