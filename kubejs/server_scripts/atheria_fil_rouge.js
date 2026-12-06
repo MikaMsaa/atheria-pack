@@ -29,34 +29,34 @@ var FIL = {
     '0B4512FBF20C6FD8': [2360, -3012, 'Docteure Saouda, infirmerie', 'dialogue.docteure_saouda', 'C\'est toi, le nouveau ? Viens, que je t\'examine.', 'La Docteure Saouda doit t\'examiner à l\'infirmerie.'],
     '731C1C8D4812CD82': [2367, -3087, 'Mzé Chébani, les Ateliers', 'dialogue.chef_atelier', 'Karibou ! Viens voir les Ateliers, c\'est ouvert à tout le monde.', 'Mzé Chébani t\'ouvre les Ateliers. Va le voir.'],
     '5C69C7C8BACB3868': [2526, -3114, 'Eniy, camp des conteneurs', 'dialogue.eniy', 'Hé, client ! Approche, j\'ai des affaires pour toi.', 'Eniy fait ses affaires au camp des conteneurs. Va le voir.'],
-    '3DC562D7135D9519': [2504, -3118, 'Tableau d\'échange, marché gris', null, null, 'Le tableau d\'échange : ici, les survivants troquent entre eux.'],
-    '157159353B183695': [2556, -3067, 'Panneau des exécutions, quai', null, null, 'Va lire le panneau des exécutions, sur le quai.'],
-    '48311CE445AC1AFC': [2316, -2060, 'Majicavo', null, null, 'La patrouille n\'est pas rentrée de Majicavo.'],
+    '3DC562D7135D9519': [2504, -3118, 'Tableau d\'échange, marché gris', null, null, 'Le tableau d\'échange : ici, les survivants troquent entre eux.', 65.6],
+    '157159353B183695': [2556, -3067, 'Panneau des exécutions, quai', null, null, 'Va lire le panneau des exécutions, sur le quai.', 70.6],
+    '48311CE445AC1AFC': [2530, -2020, 'Majicavo, maisons de la patrouille', null, null, 'La patrouille n\'est pas rentrée de Majicavo.', 67.6],
     '452E341A6D89534B': [2158, -2762, 'Kamel, entrée des galeries', 'dialogue.kamel_galeries', 'Psst. Par ici. Pas trop fort.', 'Kamel t\'attend à l\'entrée des galeries. Discrètement.'],
     '14946FF15EA452ED': [2158, -2762, 'Kamel, entrée des galeries', 'dialogue.kamel_galeries', null, 'Kamel t\'attend à l\'entrée des galeries.'],
     '39FBED3BC64098C7': [2360, -3054, 'Brigadière Kayssi, QG de Longoni', 'dialogue.brigadiere_kayssi', 'Toi. Entre, j\'ai à te parler.', 'La Brigadière Kayssi veut te voir au QG.'],
     // audit des chapitres 1 et 2 (Mika 6/12 : « après Rayek on voit Eniy et c'est tout ») : toutes les étapes situées
-    '2ED5CAB404CB326D': [2530, -2020, 'Maisons de Majicavo', null, null, 'Dossier CAF : fouille les maisons. Photo, justificatif et RIB finissent toujours par tomber.'],
-    '06C4167A8B705FE2': [2618, -3055, 'Chantier du mur est', null, null, 'Corvée : 32 pierres taillées et 16 lingots de fer pour le mur est. Remis dès que tu les as sur toi.'],
-    '268A32CB5BC72FD1': [2375, -3058, 'Bureau de Pax, QG de Longoni', null, null, 'Trois archives : le registre au bureau de Pax, une lettre dans les galeries, une copie chez Eniy.'],
+    '2ED5CAB404CB326D': [2530, -2020, 'Maisons de Majicavo', null, null, 'Dossier CAF : fouille les maisons. Photo, justificatif et RIB finissent toujours par tomber.', 67.6],
+    '06C4167A8B705FE2': [2618, -3055, 'Chantier du mur est', null, null, 'Corvée : 32 pierres taillées et 16 lingots de fer pour le mur est. Remis dès que tu les as sur toi.', 69],
+    '268A32CB5BC72FD1': [2375, -3058, 'Bureau de Pax, QG de Longoni', null, null, 'Trois archives : le registre au bureau de Pax, une lettre dans les galeries, une copie chez Eniy.', 68.6],
     '75904C602107C24C': [2360, -3054, 'Brigadière Kayssi, QG de Longoni', 'dialogue.brigadiere_kayssi', null, 'Si tu choisis la PAF, la clé des galeries va à Kayssi.'],
     '241F0E35768EBFE6': [2158, -2762, 'Kamel, entrée des galeries', 'dialogue.kamel_galeries', null, 'Si tu choisis les Passeurs, va prévenir Kamel aux galeries.'],
-    '442B76F23894199F': [2618, -3055, 'Mur est de Longoni', null, null, 'Un soir, la sirène sonnera. Ce soir-là, sois au mur est de Longoni.'],
-    '1A91DBAE0D5C0377': [2618, -3055, 'Mur est de Longoni', null, null, 'Tiens une nuit au mur est de Longoni, puis repousse les infectés qui traînent.'],
+    '442B76F23894199F': [2618, -3055, 'Mur est de Longoni', null, null, 'Un soir, la sirène sonnera. Ce soir-là, sois au mur est de Longoni.', 69],
+    '1A91DBAE0D5C0377': [2618, -3055, 'Mur est de Longoni', null, null, 'Tiens une nuit au mur est de Longoni, puis repousse les infectés qui traînent.', 69],
     '5EE4AF7A9B368826': [2362, -3060, 'Kamel, cellule du QG', 'dialogue.kamel_cellule', 'Hé. Par ici. Sors-moi de là.', 'Kamel est en cellule au QG de Pax. Il te faut une clé.'],
     '141EFC1DB5DCC20B': [1896, 82, 'Kamel, sous le pont de Dembeni', 'dialogue.kamel_pont', 'T\'es venu. Descends, on parle.', 'Kamel se cache sous le pont de la RN1, à Dembeni.'],
     '7C42030B69105FC6': [2770, -575, 'Station Total de la RN1', null, null, 'Deux bidons d\'essence : la station Total de la RN1 en garde toujours.'],
     '5A1F31911D79EF4B': [1617, -41, 'Péage de Bacar B.', 'dialogue.bacar_b', 'Halte. Ici, on paie ou on fait demi-tour.', 'Le péage de Bacar B. bloque la RN1.'],
     '3E45848D24FB189D': [1047, -65, 'Kamel, feu de camp des ruines', 'dialogue.kamel_feu', 'Viens t\'asseoir. Le feu tient encore.', 'Kamel a allumé un feu dans les ruines. Rejoins-le.'],
-    '6F26794CE1DF2F33': [-1049, 1206, 'Station radio, route du Bénara', null, null, 'La station radio de la route du Bénara. Rayade y est passé.'],
-    '64B1FD805D59CE63': [-1049, 1206, 'Tombe de Rayade, station radio', null, null, 'Pose une stèle ou un panneau sur la tombe de Rayade.'],
+    '6F26794CE1DF2F33': [-1049, 1206, 'Station radio, route du Bénara', null, null, 'La station radio de la route du Bénara. Rayade y est passé.', 116.6],
+    '64B1FD805D59CE63': [-1049, 1206, 'Tombe de Rayade, station radio', null, null, 'Pose une stèle ou un panneau sur la tombe de Rayade.', 116.6],
     '7D1746460F94FFA8': [-936, 1248, 'Kamel, col après la station radio', 'dialogue.kamel_morsure', null, 'Kamel est tombé au col, près du taxi jaune. Va le voir.'],
     '6D2175E423E205B2': [-936, 1248, 'Kamel, col après la station radio', 'dialogue.kamel_morsure', null, 'Un antifongique pour Kamel. Ça lui laisse un peu de temps.'],
     '2909F01C0F07507F': [-1026, -830, 'Zaida, le Refuge de Coconi', 'dialogue.zaida', 'Toi, t\'es pas d\'ici. Entre, vite.', 'Zaida tient le Refuge de Coconi, derrière le barrage.'],
     '5A8B4FD3F0FF2C27': [-950, -990, 'Iwania, Coconi', 'dialogue.iwania', null, 'Iwania, à Coconi. La photo du taxi est pour elle.'],
     '0721B568A986E09C': [-808, -932, 'Angellow, Coconi', 'dialogue.angellow', null, 'Angellow traîne au petit camp à l\'est de Coconi.'],
     '787E9EDF134DE7C1': [-1010, -860, 'Le Refuge de Coconi', 'dialogue.zaida', null, 'Le Refuge se prépare à la lune de sang : rondins, fer et poudre.'],
-    '28153527678D4A6C': [-1010, -860, 'Le Refuge de Coconi', null, null, 'Tiens une nuit au Refuge de Coconi, puis repousse les infectés.']
+    '28153527678D4A6C': [-1010, -860, 'Le Refuge de Coconi', null, null, 'Tiens une nuit au Refuge de Coconi, puis repousse les infectés.', 73.6]
   },
   zoom: { min: 12, max: 110, glisse: 2.6, arret: 1.4, recul: 4.5 },
   etat: {}               // nom -> { cle, depuis (ms de jeu sans avancée), rappels, prochainAppel }
@@ -113,6 +113,12 @@ function atheriaFilDistance(p, l) {
 }
 
 // point visé : le PNJ s'il est chargé (sa tête), sinon le sol du lieu + 1,6
+// Ce que la caméra doit montrer : [x, y des yeux, z, avant x, avant z] (avant = d'où l'on regarde la cible).
+// Retours de Mika (6/12, bêta) : « les cinématiques ne montrent pas de manière correcte ce qui doit être vu ».
+// Causes trouvées sur la vraie carte : la hauteur des lieux venait de la carte des hauteurs (le toit des conteneurs pour
+// le tableau du marché gris, -64 quand le tronçon n'était pas chargé), le regard du PNJ variait avec ses gestes, et le
+// vol de caméra passait en hauteur, au-dessus des toits, loin de ce qu'il fallait voir. Désormais : hauteur donnée à la
+// main (l[6]) pour les lieux, place et orientation fixes des PNJ (atheria_pnj_quete.js), et un plan composé à la main.
 function atheriaFilCible(p, l) {
   var pnj = null
   if (l[3]) {
@@ -123,50 +129,124 @@ function atheriaFilCible(p, l) {
       if (d < best) { best = d; pnj = x }
     })
   }
+  var dx = p.x - (l[0] + 0.5), dz = p.z - (l[1] + 0.5), dl = Math.sqrt(dx * dx + dz * dz) || 1
   if (pnj) {
-    // on arrive face à lui, pas dans son dos : direction de son regard, tirée vers le joueur
-    var yaw = 0
-    try { yaw = Number(pnj.getYRot()) } catch (e) { try { yaw = Number(pnj.yaw) } catch (e2) {} }
+    // orientation de sa place (fixe), pas celle du moment : un geste ou un salut le fait tourner
+    var yaw = null
+    if (typeof PNJQ === 'object') PNJQ.places.forEach(pl => { if (pl[0] == l[3] && Math.abs(pl[1] - pnj.x) < 6 && Math.abs(pl[3] - pnj.z) < 6) yaw = pl[4] })
+    if (yaw == null) { try { yaw = Number(pnj.getYRot()) } catch (e) { yaw = 0 } }
     var a = yaw * Math.PI / 180
-    return [pnj.x, pnj.y + 1.6, pnj.z, -Math.sin(a), Math.cos(a)]
+    return [pnj.x, pnj.y + 1.55, pnj.z, -Math.sin(a), Math.cos(a), true]
   }
-  return [l[0] + 0.5, lcSol(p.level, l[0], l[1]) + 1.6, l[1] + 0.5]
+  // PNJ pas encore chargé chez le serveur : sa place fixe (atheria_pnj_quete.js), à hauteur de ses yeux
+  if (l[3] && typeof PNJQ === 'object') {
+    var pl = null
+    PNJQ.places.forEach(q => { if (q[0] == l[3] && Math.abs(q[1] - l[0]) < 12 && Math.abs(q[3] - l[1]) < 12) pl = q })
+    if (pl) { var b = pl[4] * Math.PI / 180; return [pl[1], pl[2] + 1.55, pl[3], -Math.sin(b), Math.cos(b), true] }
+  }
+  var y = l[6]
+  if (y == null) {
+    var sol = lcSol(p.level, l[0], l[1])
+    if (sol <= -60) return null   // tronçon pas chargé : on ne sait pas où regarder, pas de zoom
+    y = sol + 1.6
+  }
+  // un tableau, un panneau : on le regarde de face (propriété « facing » du bloc visé)
+  try {
+    var st = p.level.getBlockState(new FIL.BlockPos(l[0], Math.floor(y), l[1]))
+    var f = null
+    st.getProperties().forEach(pr => { if (String(pr.getName()) == 'facing') f = String(st.getValue(pr)) })
+    var dirs = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] }
+    if (f && dirs[f]) return [l[0] + 0.5, y, l[1] + 0.5, dirs[f][0], dirs[f][1]]
+  } catch (e) { }
+  return [l[0] + 0.5, y, l[1] + 0.5, dx / dl, dz / dl]
+}
+
+// Pour un plan composé, plus strict que lcLibre : un bloc compte dès qu'il se voit (forme visible), même sans collision
+// (décor, pancartes, plantes hautes) ; seul le bloc de lumière invisible est transparent. Sinon la caméra se posait dans
+// un décor ou regardait un tableau par derrière (essai sur la vraie carte, 6/12).
+function atheriaFilPlein(level, x, y, z) {
+  var pos = new FIL.BlockPos(Math.floor(x), Math.floor(y), Math.floor(z))
+  var st = level.getBlockState(pos)
+  if (st.isAir() || String(st.getBlock().getDescriptionId()) == 'block.minecraft.light') return false
+  if (!st.getFluidState().isEmpty()) return true
+  return !st.getShape(level, pos).isEmpty()
+}
+function atheriaFilLibre(level, p) {
+  var m = 0.35
+  return !atheriaFilPlein(level, p[0], p[1], p[2]) && !atheriaFilPlein(level, p[0] + m, p[1], p[2]) && !atheriaFilPlein(level, p[0] - m, p[1], p[2]) &&
+    !atheriaFilPlein(level, p[0], p[1] + m, p[2]) && !atheriaFilPlein(level, p[0], p[1] - m, p[2]) &&
+    !atheriaFilPlein(level, p[0], p[1], p[2] + m) && !atheriaFilPlein(level, p[0], p[1], p[2] - m)
+}
+function atheriaFilVoit(level, a, b) {
+  var dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2]
+  var n = Math.max(1, Math.ceil(Math.sqrt(dx * dx + dy * dy + dz * dz) / 0.4))
+  for (var i = 0; i <= n; i++) if (!atheriaFilLibre(level, [a[0] + dx * i / n, a[1] + dy * i / n, a[2] + dz * i / n])) return false
+  return true
+}
+
+// Le plan de la cible : la caméra devant elle (de face d'abord, puis de plus en plus de côté, faute de place), à hauteur d'homme, qui
+// avance doucement de 0,9 bloc ; tout le trajet dans l'air et rien entre la caméra et la cible.
+function atheriaFilPlan(level, C, lieu) {
+  // un PNJ en plan taille ; un lieu (tableau, panneau, mur) un peu plus large et un peu plus haut, pour le voir en entier
+  var angles = [0, 25, -25, 50, -50, 75, -75, 105, -105, 135, -135, 165, -165], dists = lieu ? [5.6, 4.6, 3.6] : [3.6, 4.6, 2.8], h = lieu ? 0.9 : 0.35
+  for (var d = 0; d < dists.length; d++) for (var i = 0; i < angles.length; i++) {
+    var a = angles[i] * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a)
+    var vx = C[3] * ca - C[4] * sa, vz = C[3] * sa + C[4] * ca
+    var R = dists[d]
+    var A = [C[0] + vx * (R + 0.9), C[1] + h, C[2] + vz * (R + 0.9)]
+    var B = [C[0] + vx * R, C[1] + h - 0.15, C[2] + vz * R]
+    var k = lieu ? 1.2 : 0.4   // un lieu est souvent un bloc (tableau, panneau) : on vise devant ; un PNJ, presque ses yeux
+    var vise = [C[0] + vx * k, C[1], C[2] + vz * k]
+    if (atheriaFilVoit(level, A, B) && atheriaFilVoit(level, A, vise) && atheriaFilVoit(level, B, vise)) return { A: A, B: B, vise: vise }
+  }
+  return null
 }
 
 function atheriaFilScenario(p, l) {
   var level = p.level, P = [p.x, p.y, p.z], C = atheriaFilCible(p, l)
+  if (!C) return null
   var rel = v => [lcR(v[0] - P[0]), lcR(v[1] - P[1]), lcR(v[2] - P[2])]
   var dx = C[0] - P[0], dz = C[2] - P[2], dh = Math.sqrt(dx * dx + dz * dz)
   if (dh < FIL.zoom.min || dh > FIL.zoom.max) return null
-  var ux = dx / dh, uz = dz / dh
-  // direction d'arrivée (du lieu vers la caméra) : vers le joueur, ou devant le PNJ en penchant côté joueur
-  var ax = -ux, az = -uz
-  if (C.length > 3) { ax = C[3] - ux * 0.6; az = C[4] - uz * 0.6; var al = Math.sqrt(ax * ax + az * az) || 1; ax /= al; az /= al }
-  // départ : au-dessus de l'épaule, un peu derrière ; arrivée : à quelques blocs du lieu, côté joueur ; on monte par
-  // paliers (0, 4, 8, 14 blocs) jusqu'à trouver un trajet tout dans l'air (par-dessus les toits si besoin)
-  var hausses = [0, 4, 8, 14]
-  for (var i = 0; i < hausses.length; i++) {
-    var h = hausses[i]
-    var S = [P[0] - ux * 1.2, P[1] + 2.1, P[2] - uz * 1.2]
-    var E = [C[0] + ax * FIL.zoom.recul, C[1] + 0.6 + h * 0.6, C[2] + az * FIL.zoom.recul]
-    var M = [(S[0] + E[0]) / 2, Math.max(S[1], E[1]) + h, (S[2] + E[2]) / 2]
-    if (!lcChemin(level, [S, M, E])) continue
-    if (!lcTrajet(level, E, [C[0] + ax * 0.8, C[1], C[2] + az * 0.8])) continue
-    var regard = rel(C), total = FIL.zoom.glisse + FIL.zoom.arret
-    return {
-      duree: total,
-      s: {
-        _aide: 'Zoom de repérage du fil rouge (kubejs/server_scripts/atheria_fil_rouge.js) pour ' + p.username,
-        passable: 'toujours', origine: 'joueur', attente: 0, entree: 0.5, bandes: true, debut_noir: false, eviter_sol: false, montrer_joueur: true,
-        plans: [
-          { duree: FIL.zoom.glisse, doux: true, regard: regard, points: [{ pos: rel(S) }, { pos: rel(M) }, { pos: rel(E) }] },
-          { duree: FIL.zoom.arret, doux: true, regard: regard, points: [{ pos: rel(E) }, { pos: rel(lcAdd(E, [-ax, 0, -az], 0.6)) }] }
-        ],
-        evenements: [{ t: lcR(total - 0.45), fondu: 'fermeture', duree: 0.45 }]
-      }
-    }
+  // la cible doit être affichée chez le joueur : au-delà de sa distance d'affichage, la caméra filmait le vide
+  // (tronçons pas encore chargés, coupe du monde à l'écran ; essai du 6/12 avec une distance de 5)
+  var vd = 32
+  try { vd = Number(p.clientInformation().viewDistance()) } catch (e) { }
+  if (dh > (vd - 1.5) * 16) return null
+  var plan = atheriaFilPlan(level, C, !C[5])
+  if (!plan) return null
+  // le point regardé est toujours dans l'air, devant la cible : le mod Récit ramène la caméra vers ce point dès qu'un
+  // bloc les sépare (c'est ce qui faisait traverser les conteneurs et coller l'objectif au tableau, essai du 6/12)
+  var ux = dx / dh, uz = dz / dh, regard = rel(plan.vise)
+  var S = [P[0] - ux * 1.2, P[1] + 2.1, P[2] - uz * 1.2]
+  var base = { _aide: 'Zoom de repérage du fil rouge (kubejs/server_scripts/atheria_fil_rouge.js) pour ' + p.username,
+    passable: 'toujours', origine: 'joueur', attente: 0, entree: 0.5, bandes: true, debut_noir: false, eviter_sol: false, montrer_joueur: true }
+  // proche et à découvert (la cible se voit depuis tout le trajet, qui reste bas) : la caméra y glisse
+  var M = [(S[0] + plan.A[0]) / 2, Math.max(S[1], plan.A[1]) + 1.5, (S[2] + plan.A[2]) / 2]
+  if (dh <= 50 && atheriaFilVoit(level, S, M) && atheriaFilVoit(level, M, plan.A) && atheriaFilVoit(level, plan.vise, S) && atheriaFilVoit(level, plan.vise, M)) {
+    var g = Math.min(FIL.zoom.glisse, 1.2 + dh / 25), arret = 2.0, total = g + arret
+    base.plans = [
+      { duree: g, doux: true, regard: regard, points: [{ pos: rel(S) }, { pos: rel(M) }, { pos: rel(plan.A) }] },
+      { duree: arret, doux: true, regard: regard, points: [{ pos: rel(plan.A) }, { pos: rel(plan.B) }] }
+    ]
+    base.evenements = [{ t: lcR(total - 0.45), fondu: 'fermeture', duree: 0.45 }]
+    return { duree: total, s: base }
   }
-  return null
+  // sinon un plan de coupe, comme au cinéma : la caméra se tourne vers le lieu (regard posé tout près du joueur, dans
+  // l'air), fondu, plan fixe sur la cible, fondu
+  var tourne = 0.8, vue = 2.6, total2 = tourne + vue
+  var pres = [P[0] + ux * 1.6, P[1] + 1.6, P[2] + uz * 1.6]
+  if (!atheriaFilLibre(level, pres)) pres = [P[0], P[1] + 1.6, P[2]]
+  base.plans = [
+    { duree: tourne, doux: true, regard: rel(pres), points: [{ pos: rel(S) }, { pos: rel(lcAdd(S, [ux, 0.1, uz], 0.5)) }] },
+    { duree: vue, doux: true, regard: regard, points: [{ pos: rel(plan.A) }, { pos: rel(plan.B) }] }
+  ]
+  base.evenements = [
+    { t: lcR(tourne - 0.35), fondu: 'fermeture', duree: 0.35 },
+    { t: tourne, fondu: 'ouverture', duree: 0.4 },
+    { t: lcR(total2 - 0.45), fondu: 'fermeture', duree: 0.45 }
+  ]
+  return { duree: total2, s: base }
 }
 
 // lance le zoom de repérage ; renvoie true s'il est parti
