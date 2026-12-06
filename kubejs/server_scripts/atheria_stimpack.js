@@ -27,19 +27,30 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingEntityUse
 // parties du corps à chaque tick : le soin est effacé aussitôt, l'objet est consommé pour rien. De plus son délai est
 // une variable de monde, commune à tous les joueurs. On remplace son effet : soin par la voie normale (heal, que
 // First Aid répartit sur les parties blessées), Régénération II 5 s, une dose consommée, délai de 6 s par joueur.
+// Mika 6/12 « les stimpacks militaires ne fonctionnent toujours pas » : event.success() SORT du gestionnaire (KubeJS),
+// tout ce qui le suivait (soin, régénération, dose consommée) ne se faisait jamais. On le fait maintenant en dernier.
 ItemEvents.rightClicked('militaristic_armor:stimpack', event => {
   var p = event.player
   if (!p || p.level.isClientSide()) return
   var stack = event.item
-  event.success()
-  if (p.getCooldowns().isOnCooldown(stack.getItem())) return
-  if (p.getHealth() >= p.getMaxHealth() - 0.5) { p.setStatusMessage(Text.gray('Tu n\'es pas blessé.')); return }
-  p.getCooldowns().addCooldown(stack.getItem(), 120)
-  p.heal(6)
-  var u = '' + p.uuid
-  p.server.runCommandSilent('effect give ' + u + ' minecraft:regeneration 5 1 true')
-  p.server.runCommandSilent('execute at ' + u + ' run playsound minecraft:entity.item.break player @a ~ ~ ~ 0.6 1.4')
-  if (!p.isCreative()) stack.shrink(1)
+  try {
+    if (p.getCooldowns().isOnCooldown(stack.getItem())) {
+      // rien
+    } else if (p.getHealth() >= p.getMaxHealth() - 0.5) {
+      p.setStatusMessage(Text.gray('Tu n\'es pas blessé.'))
+    } else {
+      p.getCooldowns().addCooldown(stack.getItem(), 120)
+      p.heal(6)
+      var u = '' + p.uuid
+      p.server.runCommandSilent('effect give ' + u + ' minecraft:regeneration 5 1 true')
+      p.server.runCommandSilent('execute at ' + u + ' run playsound minecraft:entity.item.break player @a ~ ~ ~ 0.6 1.4')
+      if (!p.isCreative()) stack.shrink(1)
+      p.setStatusMessage(Text.green('Stimpack injecté.'))
+    }
+  } catch (e) {
+    console.error('[Atheria stimpack] ' + e)
+  }
+  event.success()   // en dernier : empêche l'effet d'origine de l'objet (effacé par First Aid)
 })
 
 // Trop de stimpacks : ceux de Create Fallout tombaient dans beaucoup de coffres et sont changés en stimpacks
