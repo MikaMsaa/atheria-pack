@@ -131,6 +131,14 @@ NetworkEvents.dataReceived('atheria_bug', event => {
     var n = d.getInt('n'), att = BUGMEM.attente[nom]
     if (!att || att.n != n || Date.now() > att.jusqua) return
     var dossier = 'captures/' + atheriaBugMemNumero(n)
+    // mesures du PC (mod atheria_reglages, Mika 6/12) : ajoutées à la fin du fichier du retour
+    if (t == 'perf') {
+      att.perf = (att.perf || 0) + 1
+      if (att.perf > 4) return
+      BUGMEM_FU['writeStringToFile(java.io.File,java.lang.String,java.lang.String,boolean)'](atheriaBugFichier('memoire/' + atheriaBugMemNumero(n) + '.txt'),
+        (d.getInt('i') == 0 ? '\n' : '') + d.getString('texte'), 'UTF-8', true)
+      return
+    }
     if (t == 'meta') {
       BUGMEM_FU['writeStringToFile(java.io.File,java.lang.String,java.lang.String,boolean)'](atheriaBugFichier(dossier + '/client.txt'),
         'Client de ' + nom + ' : ' + d.getString('client') + '\nCaptures annoncées : ' + d.getInt('images') + '\n', 'UTF-8', false)
@@ -236,6 +244,8 @@ function atheriaBugMemoire(p, n, r) {
     BUGMEM.attente[nom] = { n: n, jusqua: now + 120000, octets: 0, images: {} }
     resume.captures = BUG.dossier + '/captures/' + atheriaBugMemNumero(n) + '/'
     atheriaHud(p, { t: 'bug_captures', n: n })
+    // mesures du PC (processeur, mémoire, réglages, images/s seconde par seconde, journal du jeu) : mod atheria_reglages
+    try { p.sendData('atheria_bug_perf', { n: n }) } catch (e) { console.warn('[Atheria bug] demande des mesures : ' + e) }
   }
   return resume
 }

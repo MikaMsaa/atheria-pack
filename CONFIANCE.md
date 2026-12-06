@@ -33,9 +33,9 @@ SHA-256 est listée dans [`index.toml`](index.toml) : tu peux la comparer avec c
 
 6. si ton lanceur donne au jeu moins de mémoire que le pack n'en demande (5120 Mo sur un PC de 13 Go ou plus), il relance
    le jeu tout de suite avec la bonne valeur, avant le chargement des mods (quelques secondes, au lieu d'un second
-   chargement complet). Il te pose la question d'abord, sauf si tu as coché « Régler la mémoire du jeu tout seul »
-   (`relance_memoire=auto` dans `config/atheria-confiance.properties`).
-   - **Avec Prism et ce choix coché**, la valeur est aussi gardée dans ton instance : les lignes
+   chargement complet), sans rien te demander. Une mémoire suffisante, même réglée par toi, n'est jamais touchée.
+   (Avant le 6/12 il y avait une case à cocher ; `relance_memoire` vaut maintenant toujours `auto`.)
+   - **Avec Prism**, la valeur est aussi gardée dans ton instance : les lignes
      `OverrideMemory` et `MaxMemAlloc` du fichier `instance.cfg` de l'instance Atheria, avec une copie d'origine
      `instance.cfg.atheria-avant`. Prism la prend en compte à son prochain démarrage : plus aucune relance ensuite.
      Le pack y ajoute aussi quelques options Java qui libèrent de la mémoire sans changer les images (`OverrideJavaArgs`,
@@ -47,8 +47,8 @@ SHA-256 est listée dans [`index.toml`](index.toml) : tu peux la comparer avec c
      relance rapide reste, ou tu mets la valeur une fois dans Paramètres de l'instance > Java et mémoire. Un tuto en
      images (4 étapes) s'ouvre depuis la fenêtre « mémoire » ou en jeu : Options > Réglages auto Atheria > « Tuto mémoire ».
    - **Moins de 4 Go (4096 Mo), le jeu ne démarre pas**, même si c'est toi qui as baissé la valeur : une partie avec
-     si peu de mémoire serait pleine de saccades. Une fenêtre propose « Relancer avec la bonne valeur » ou « Quitter »,
-     et dit quoi mettre dans ton lanceur. Un PC de moins de 6 Go de mémoire en tout ne peut pas faire tourner Atheria.
+     si peu de mémoire serait pleine de saccades. Le jeu se relance tout seul avec la bonne valeur ; si c'est impossible,
+     une fenêtre dit quoi mettre dans ton lanceur. Un PC de moins de 6 Go de mémoire en tout ne peut pas faire tourner Atheria.
 
 ### La signature de Mika
 
@@ -107,9 +107,13 @@ Comme dans tout jeu en ligne, le serveur voit ce que tu fais en jeu. En plus :
 - pour l'outil `/bug`, le serveur garde en mémoire **les 90 dernières secondes de jeu** de chaque joueur
   (position, vie, combats, messages et commandes, blocs posés). Cette mémoire s'efface en continu et n'est écrite
   que quand quelqu'un fait `/bug`, pour aider Mika à corriger le problème ;
-- **captures pour /bug** (bêta-testeurs, désactivé par défaut) : si tu l'acceptes, le jeu garde les 5 dernières
-  images **du jeu seulement** (jamais ton bureau ni une autre fenêtre). Elles partent au serveur Atheria uniquement
-  quand tu fais `/bug`. Un voyant « REC » est allumé quand c'est actif.
+- **captures pour /bug** (activé par défaut, tu peux le couper à l'accueil ou dans le fichier ci-dessous) : le jeu
+  garde les 5 dernières images **du jeu seulement** (jamais ton bureau ni une autre fenêtre). Elles partent au serveur
+  Atheria uniquement quand tu fais `/bug`. Un voyant « REC » est allumé quand c'est actif ;
+- **mesures du PC pour /bug** : quand tu fais `/bug`, et seulement à ce moment, le jeu joint ses mesures pour aider à
+  comprendre le problème : images par seconde des 2 dernières minutes, gels, mémoire du jeu et du PC, processeur,
+  carte graphique, lanceur, réglages du jeu, ping et dernières erreurs du journal du jeu (les chemins qui
+  contiendraient ton nom de compte Windows sont masqués).
 
 **Ce que les admins peuvent voir.** Les admins du serveur (op) ont des outils de modération : regarder
 l'inventaire ou le coffre de l'Ender d'un joueur connecté (pour vérifier une triche ou rendre un objet perdu), et
@@ -133,7 +137,7 @@ Tu peux le modifier à tout moment avec le Bloc-notes ; le jeu le relit tout seu
 |---|---|---|
 | `optimisation_auto` | `oui` / `non` | `oui` |
 | `micro_ouvert` | `oui` / `non` | `oui` |
-| `relance_memoire` | `demander` / `auto` | `demander` |
-| `captures_bug` | `oui` / `non` | `non` |
+| `relance_memoire` | `auto` (toujours, depuis l'installateur 1.1.6) | `auto` |
+| `captures_bug` | `oui` / `non` | `oui` (depuis l'installateur 1.1.6) |
 
 Une question, un doute ? Demande à Mika sur le serveur ou sur Discord.
