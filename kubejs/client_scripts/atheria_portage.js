@@ -135,7 +135,7 @@ NetworkEvents.dataReceived('atheria_portage', event => {
 // qu'il faut s'accroupir pour le stabiliser ». Sous le viseur, juste sous l'invite de First Aid (titre à H/2-2,
 // détail à H/2+12, barre et chrono jusqu'à H/2+46 quand on tient un soin), une ligne avec les VRAIES touches.
 // Le client sait lui-même qui est à terre (First Aid synchronise l'état des autres joueurs). Le refus éventuel
-// (alliance, 5 premières heures, zone sûre) vient du serveur, qui l'envoie toutes les secondes à moins de 6 blocs.
+// (seulement physique : déjà porté, échelle, eau, cinématique) vient du serveur, qui l'envoie toutes les secondes à moins de 6 blocs.
 // Masquée pendant une consigne au centre bas (atheria_indice.js, 64 % de la hauteur) : pas de chevauchement.
 var PORTAGE_VISEE = {
   refus: {}, cible: null, vu: 0, erreur: false, portee2: 16,

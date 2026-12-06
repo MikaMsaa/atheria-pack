@@ -10,8 +10,8 @@
 // On le pose tout seul (au sol, derrière soi, sur un bloc libre) quand : le porté se relève (soigné) ou meurt, le porteur
 // tombe à terre, meurt ou se déconnecte, monte à une échelle, nage, monte dans un véhicule, change de monde, ou qu'une
 // cinématique commence pour l'un des deux. Une déconnexion du porté libère le porteur.
-// Anti-enlèvement : un joueur qui n'est pas de ton alliance ne se porte pas pendant ses 5 premières heures ni les tiennes
-// (PvP coupé), ni dans une zone sûre ou une station sûre, ni pendant une cinématique. Un allié, partout.
+// Mika 7/12 : on peut porter N'IMPORTE QUEL joueur à terre, en toute circonstance (alliance ou non, 5 premières heures,
+// zone sûre) : seule la main vide est exigée. Restent les empêchements physiques (déjà porté, échelle, eau, cinématique).
 var PORTAGE = {
   periode: 5,
   poserTicks: 30,             // accroupi 1,5 s
@@ -52,12 +52,6 @@ function atheriaPorteur(p) {
   return v && v.isPlayer() && PORTAGE.liens[String(v.uuid)] == String(p.uuid) ? v : null
 }
 
-function atheriaPortageZoneSure(p) {
-  if (typeof atheriaZoneSure === 'function' && atheriaZoneSure(p.level, p.x, p.z) != null) return true
-  if (typeof atheriaStationSure === 'function' && atheriaStationSure(p.x, p.y, p.z)) return true
-  return false
-}
-
 // raison du refus, ou '' si c'est possible
 function atheriaPortageRefus(porteur, porte) {
   if (PORTAGE.liens[String(porteur.uuid)]) return 'Tu portes déjà quelqu\'un.'
@@ -65,12 +59,6 @@ function atheriaPortageRefus(porteur, porte) {
   if (porte.isPassenger()) return 'Quelqu\'un le porte déjà.'
   if (typeof atheriaCineProtege === 'function' && (atheriaCineProtege(porteur) || atheriaCineProtege(porte))) return 'Pas maintenant.'
   if (porteur.onClimbable() || porteur.isInWater()) return 'Il faut avoir les pieds au sec et sur le sol.'
-  var allie = typeof atheriaMemeAlliance === 'function' && atheriaMemeAlliance(porteur, porte)
-  if (!allie) {
-    if (typeof atheriaPvpProtectionMin === 'function' && (atheriaPvpProtectionMin(porteur) > 0 || atheriaPvpProtectionMin(porte) > 0))
-      return 'Pendant les 5 premières heures, on ne porte que les gens de son alliance.'
-    if (atheriaPortageZoneSure(porte)) return 'Ici, personne n\'emmène quelqu\'un qui n\'est pas de son alliance.'
-  }
   return ''
 }
 
