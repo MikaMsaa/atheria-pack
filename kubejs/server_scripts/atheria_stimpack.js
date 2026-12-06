@@ -39,6 +39,15 @@ ItemEvents.rightClicked('militaristic_armor:stimpack', event => {
     } else if (p.getHealth() >= p.getMaxHealth() - 0.5) {
       p.setStatusMessage(Text.gray('Tu n\'es pas blessé.'))
     } else {
+      // test PC 6/12 : une injection retirait 2 doses (l'effet d'origine du mod retire aussi la sienne). On note le
+      // nombre avant, et au tick suivant on rend ce qui a été retiré en trop : une injection = une dose, toujours.
+      var avant = p.getInventory().countItem(stack.getItem()), objet = stack.getItem(), creatif = p.isCreative()
+      p.server.scheduleInTicks(2, () => {
+        try {
+          var attendu = creatif ? avant : avant - 1, n = p.getInventory().countItem(objet)
+          if (n < attendu) p.give(Item.of('militaristic_armor:stimpack', attendu - n))
+        } catch (e) { console.error('[Atheria stimpack] dose : ' + e) }
+      })
       p.getCooldowns().addCooldown(stack.getItem(), 120)
       p.heal(6)
       var u = '' + p.uuid
