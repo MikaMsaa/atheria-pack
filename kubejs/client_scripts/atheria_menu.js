@@ -22,14 +22,33 @@ function atheriaAjouterRejoindre(event, ecran, x, y) {
   }))
 }
 
-// APPARENCE : ouvre la garde-robe Essential (skins et cosmétiques), placée entre MULTIJOUEUR et OPTIONS
+// APPARENCE : ouvre la garde-robe Essential (skins et cosmétiques), au menu principal comme en pleine partie.
+// Mika 6/12 : le clic plantait le jeu (kick puis crash) quand Essential n'avait pas encore démarré : il ne se charge
+// qu'au lancement qui suit son installation par atheria-maj. Le mod atheria_accueil (1.0.10+) ouvre la garde-robe ou,
+// à défaut, explique qu'elle s'active au prochain lancement. Sans lui, essai prudent : jamais d'erreur non rattrapée.
+function atheriaOuvrirApparence(ecran) {
+  try {
+    if (Platform.isLoaded('atheria_accueil')) {
+      Java.loadClass('fr.atheria.accueil.client.MenuAtheria').ouvrirApparence(ecran)
+      return
+    }
+  } catch (e) {
+    console.warn('[Atheria menu] apparence via atheria_accueil : ' + e)
+  }
+  try {
+    Client.setScreen(new (Java.loadClass('gg.essential.gui.wardrobe.Wardrobe'))())
+  } catch (e) {
+    console.warn('[Atheria menu] garde-robe Essential indisponible : ' + e)
+    Client.player && Client.player.displayClientMessage(Java.loadClass('net.minecraft.network.chat.Component')
+      .literal('La garde-robe s\'active au prochain lancement du jeu.'), true)
+  }
+}
+
 function atheriaAjouterApparence(event, ecran, x, y) {
   var ImageButton = Java.loadClass('net.minecraft.client.gui.components.ImageButton')
   var WidgetSprites = Java.loadClass('net.minecraft.client.gui.components.WidgetSprites')
   var images = new WidgetSprites('atheria:menu_apparence', 'atheria:menu_apparence_survol')
-  event.addListener(new ImageButton(x, y, 120, 16, images, b => {
-    Client.setScreen(new (Java.loadClass('gg.essential.gui.wardrobe.Wardrobe'))())
-  }))
+  event.addListener(new ImageButton(x, y, 120, 16, images, b => atheriaOuvrirApparence(ecran)))
 }
 
 // Menu pause épuré (Mika 6/12 : « le plus propre possible et le moins chargé ») : six boutons au style du jeu,
@@ -62,7 +81,7 @@ function atheriaMenuPause(event) {
   placer(reprendre, 0, 0, true)
   var guide = Button.builder(Texte.literal('Guide'), b => atheriaOuvrirGuide(null)).bounds(0, 0, 98, 20).build()
   var carnet = Button.builder(Texte.literal('Carnet'), b => atheriaOuvrirCarnet()).bounds(0, 0, 98, 20).build()
-  var apparence = Button.builder(Texte.literal('Apparence'), b => Client.setScreen(new (Java.loadClass('gg.essential.gui.wardrobe.Wardrobe'))())).bounds(0, 0, 98, 20).build()
+  var apparence = Button.builder(Texte.literal('Apparence'), b => atheriaOuvrirApparence(ecran)).bounds(0, 0, 98, 20).build()
   event.addListener(guide); event.addListener(carnet); event.addListener(apparence)
   placer(guide, 0, 1); placer(carnet, 1, 1); placer(apparence, 0, 2)
   if (garde["'menu.options'"]) placer(garde["'menu.options'"], 1, 2)
