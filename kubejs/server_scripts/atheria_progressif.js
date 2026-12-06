@@ -96,6 +96,14 @@ ServerEvents.tick(event => {
         var enAttente = (typeof ARRIVEE !== 'undefined' && ARRIVEE.attente[p.username]) || (typeof INTRO_VIDEO !== 'undefined' && INTRO_VIDEO.attente[p.username])
         var sec = d.getInt('atheria_prog_sec')
         if (!enAttente && sec < PROG.debutantSec) d.putInt('atheria_prog_sec', sec + PROG.periode / 20)
+        // Mika 6/12 (joueur qui ne lit rien) : tant qu'il n'a pas parlé à Bakoutoubo, rien d'autre ne lui dit quoi faire.
+        // Rappel discret après 3 min de jeu, puis toutes les 5 min, 4 fois au plus.
+        var vus = d.getInt('atheria_rappel_bakou')
+        if (!enAttente && !p.tags.contains('bakoutoubo_rencontre') && sec >= 180 && vus < 4 && sec >= d.getInt('atheria_rappel_bakou_sec')) {
+          d.putInt('atheria_rappel_bakou', vus + 1)
+          d.putInt('atheria_rappel_bakou_sec', sec + 300)
+          atheriaHudBanniere(p, 'astuce', 'Le hameau', '', 'Le vieux Bakoutoubo t\'attend devant les cases, près de là où tu t\'es réveillé. Va lui parler : le chien te montre le chemin.')
+        }
       }
       atheriaProgEnvoyer(p, false)
     } catch (e) {
