@@ -163,7 +163,9 @@ ServerEvents.tick(event => {
       var periode = BASE.soinTicks[niv]
       if (periode > 0 && server.tickCount % periode < BASE.periode && p.getHealth() < p.getMaxHealth() && food.getFoodLevel() >= 6) {
         var calme = p.getLastHurtByMobTimestamp() <= 0 || p.tickCount - p.getLastHurtByMobTimestamp() > 400
-        if (calme && !p.isSleeping()) p.heal(1)
+        // un joueur à terre ne se relève pas grâce à la base : il faut qu'on vienne le soigner
+        var aTerre = typeof atheriaATerre === 'function' && atheriaATerre(p)
+        if (calme && !aTerre && !p.isSleeping()) p.heal(1)
       }
     } catch (e) {
       console.error('[Atheria base] ' + p.username + ' : ' + e)

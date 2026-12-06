@@ -8,8 +8,10 @@
 var PORTAGE_CLIENT = {
   // réglages de position (blocs) : hauteur sous la place de passager, décalage vers l'arrière du porteur,
   // décalage le long du corps couché (pour centrer le corps sur les épaules)
-  dy: -0.62, recul: 0.18, long: -0.9,
+  dy: -0.9, recul: 0.3, pivot: 0.9, bascule: 90,
+  Quat: Java.loadClass('org.joml.Quaternionf'),
   vus: {},
+  tic: 0,
   emotes: null
 }
 try { PORTAGE_CLIENT.emotes = Java.loadClass('fr.atheria.emotes.Emotes') } catch (e) { }
@@ -23,38 +25,47 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.RenderPlayerEvent$Pre'
   try {
     var p = event.getEntity(), v = p.getVehicle()
     if (!v || !v.isPlayer()) return
-    var pt = event.getPartialTick()
+    var C = PORTAGE_CLIENT, pt = event.getPartialTick()
     var yaw = atheriaPortageClientLerp(v.yBodyRotO, v.yBodyRot, pt)
-    // le porté tourne avec le porteur, couché en travers (90° de son axe)
+    // le porté est tourné de profil par rapport au porteur (tête d'un côté, jambes de l'autre)
     p.yBodyRotO = p.yBodyRot = yaw + 90
     p.yHeadRotO = p.yHeadRot = yaw + 90
     var ps = event.getPoseStack()
     ps.pushPose()
-    var r = yaw * Math.PI / 180, rc = (yaw + 90) * Math.PI / 180
-    // arrière du porteur : -(direction du regard) ; le long du corps couché : direction (yaw + 90)
-    var dx = Math.sin(r) * PORTAGE_CLIENT.recul - (-Math.sin(rc)) * PORTAGE_CLIENT.long
-    var dz = -Math.cos(r) * PORTAGE_CLIENT.recul - Math.cos(rc) * PORTAGE_CLIENT.long
-    ps.translate(dx, PORTAGE_CLIENT.dy + (v.isCrouching() ? 0.25 : 0), dz)
-    PORTAGE_CLIENT.vus[p.getId()] = true
+    C.vus[p.getId()] = true
+    var r = yaw * Math.PI / 180
+    // avant du porteur (repère du monde) : (-sin, 0, cos)
+    var fx = -Math.sin(r), fz = Math.cos(r)
+    ps.translate(-fx * C.recul, C.dy + (v.isCrouching() ? -0.2 : 0), -fz * C.recul)
+    // couché ventre sur les épaules : rotation de 90° autour de l'axe avant du porteur, pivot au bassin
+    ps.translate(0, C.pivot, 0)
+    ps.mulPose(new C.Quat().rotationAxis(C.bascule * Math.PI / 180, fx, 0, fz))
+    ps.translate(0, -C.pivot, 0)
   } catch (e) {
     console.error('[Atheria portage] dessin : ' + e)
   }
 })
 
 NativeEvents.onEvent('net.neoforged.neoforge.client.event.RenderPlayerEvent$Post', event => {
-  var p = event.getEntity()
-  if (!PORTAGE_CLIENT.vus[p.getId()]) return
-  delete PORTAGE_CLIENT.vus[p.getId()]
-  event.getPoseStack().popPose()
+  try {
+    var p = event.getEntity()
+    if (!PORTAGE_CLIENT.vus[p.getId()]) return
+    delete PORTAGE_CLIENT.vus[p.getId()]
+    event.getPoseStack().popPose()
+  } catch (e) {
+    console.error('[Atheria portage] dessin fin : ' + e)
+  }
 })
 
 // gestes, rafraîchis chaque seconde (l'emote se prolonge sans recommencer)
 NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post', event => {
-  var mc = Client
-  if (!mc.level || !mc.player || mc.level.getGameTime() % 10 != 0 || !PORTAGE_CLIENT.emotes) return
+  // aucune erreur ne doit sortir d'ici : une exception dans le tick client ferme le jeu
   try {
+    var mc = Client
+    PORTAGE_CLIENT.tic = (PORTAGE_CLIENT.tic + 1) % 10
+    if (PORTAGE_CLIENT.tic != 0 || !mc.level || !mc.player || !PORTAGE_CLIENT.emotes) return
     var premiere = mc.options.getCameraType().isFirstPerson()
-    mc.level.players().forEach(p => {
+    mc.level.players.forEach(p => {
       var v = p.getVehicle()
       if (!v || !v.isPlayer()) return
       PORTAGE_CLIENT.emotes.jouer(p.getId(), 'porte_dos', 30)
