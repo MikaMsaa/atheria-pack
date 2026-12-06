@@ -50,6 +50,7 @@ function atheriaPrimeMeurtre(tueur, victime) {
     victime.persistentData.remove('atheria_meurtres')
     victime.removeTag('atheria_recherche')
     server.runCommandSilent('give ' + tueur.username + ' atheria:bon_caf ' + prime)
+    if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(tueur, 'prime', prime)
     atheriaRadio(server, '« ' + atheriaNom(victime) + ' ne fera plus de victimes. ' + tueur.username + ' touche la prime de ' + prime + ' bons CAF. »')
     if (typeof atheriaJournal === 'function') atheriaJournal(server, 'atheria:bon_caf', tueur.username + ' a abattu ' + atheriaNom(victime) + ' et touché la prime de ' + prime + ' bons CAF.', 'or')
     return

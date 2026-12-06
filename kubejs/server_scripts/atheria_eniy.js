@@ -190,6 +190,7 @@ function atheriaEniyAcheter(p, cle, ecran) {
   if (dispo < prix) { atheriaEniyDire(p, ecran, a[1] + ' : ' + prix + ' bons. Il t\'en manque ' + (prix - dispo) + '. Eniy ne fait pas crédit.', 'red'); return 0 }
   if (atheriaRetirer(p, 'atheria:bon_caf', prix) !== prix) { atheriaEniyDire(p, ecran, 'Paiement refusé.', 'red'); return 0 }
   p.server.runCommandSilent('give ' + p.username + ' ' + a[2] + ' ' + a[3])
+  if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'eniy_achat_' + a[0], -prix)
   var v = atheriaEniyVentes(p.server); v.putInt(a[0], v.getInt(a[0]) + 1); p.server.persistentData.put('atheria_eniy', v)
   var ach = atheriaEniyAchats(p); ach.putInt(a[0], ach.getInt(a[0]) + 1); p.persistentData.put('atheria_eniy_achats', ach)
   var reste = atheriaEniyReste(a, p.server)
@@ -209,9 +210,14 @@ function atheriaEniyVendre(p, ecran) {
     lignes.push(lots * r[3] + ' ' + r[1] + ' : ' + gain + ' bons')
   })
   if (total == 0) { atheriaEniyDire(p, ecran, 'Eniy : « T\'as rien qui m\'intéresse. Des spores, des fragments, de la chair, et tout ce qui vient des Zamani : c\'est ça qui se vend. »', 'gray'); return 0 }
-  p.server.runCommandSilent('give ' + p.username + ' atheria:bon_caf ' + total)
+  // rachat dégressif par semaine (atheria_economie.js) : au-delà de 120 bons de rachat, Eniy paie moins
+  var r = typeof atheriaEcoRachat === 'function' ? atheriaEcoRachat(p, total) : { paye: total, reduit: false }
+  total = r.paye
+  if (total > 0) p.server.runCommandSilent('give ' + p.username + ' atheria:bon_caf ' + total)
+  if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'eniy_rachat', total)
+  if (typeof atheriaAoAvancer === 'function') atheriaAoAvancer(p, 'eniy', total)
   if (!ecran) lignes.forEach(l => p.tell(Text.gray(l)))
-  atheriaEniyDire(p, ecran, 'Eniy te tend ' + total + ' bons. « Le marché te remercie. »', 'yellow')
+  atheriaEniyDire(p, ecran, 'Eniy te tend ' + total + ' bons. ' + (r.reduit ? '« Je croule sous ta marchandise cette semaine. Je paie moins jusqu\'à lundi. »' : '« Le marché te remercie. »'), 'yellow')
   return 1
 }
 

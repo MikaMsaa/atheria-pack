@@ -15,7 +15,7 @@
 			order: -10
 			rotation: 0.0d
 			width: 19.6d
-			x: 8.0d
+			x: 10.0d
 			y: -0.15d
 		}
 		{
@@ -25,7 +25,7 @@
 			order: -20
 			rotation: 0.0d
 			width: 63.6d
-			x: 8.0d
+			x: 10.0d
 			y: -0.15d
 		}
 	]
@@ -103,7 +103,73 @@
 			y: 0.0d
 		}
 		{
+			icon: {
+				id: "minecraft:anvil"
+			}
 			dependencies: ["0B4512FBF20C6FD8"]
+			id: "731C1C8D4812CD82"
+			rewards: [
+				{
+					count: 4
+					id: "009B5170299D6616"
+					item: {
+						count: 1
+						id: "atheria:bon_caf"
+					}
+					type: "item"
+				}
+				{
+					command: "/tag {p} add atelier_vu"
+					feedback_message: "Avancée partagée avec ton équipe"
+					id: "2F720D9E0BC52C51"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				id: "23959705A01AE355"
+				stage: "atelier_vu"
+				type: "gamestage"
+			}]
+			x: 3.0d
+			y: -3.0d
+		}
+		{
+			icon: {
+				id: "atheria:bon_caf"
+			}
+			dependencies: ["5C69C7C8BACB3868"]
+			id: "3DC562D7135D9519"
+			rewards: [
+				{
+					count: 3
+					id: "48868C9DCF6ED7C8"
+					item: {
+						count: 1
+						id: "atheria:bon_caf"
+					}
+					type: "item"
+				}
+				{
+					command: "/tag {p} add q_ch1_tableau"
+					feedback_message: "Avancée partagée avec ton équipe"
+					id: "35FB0F4A2294C610"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				id: "34961279C915F683"
+				stage: "q_ch1_tableau"
+				type: "gamestage"
+			}]
+			x: 5.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["3DC562D7135D9519"]
 			id: "2ED5CAB404CB326D"
 			rewards: [
 				{
@@ -149,11 +215,11 @@
 					type: "item"
 				}
 			]
-			x: 4.0d
+			x: 6.0d
 			y: -1.5d
 		}
 		{
-			dependencies: ["0B4512FBF20C6FD8"]
+			dependencies: ["731C1C8D4812CD82"]
 			icon: {
 				id: "atheria:jeton_eniy"
 			}
@@ -172,10 +238,10 @@
 				type: "gamestage"
 			}]
 			x: 4.0d
-			y: 1.5d
+			y: -3.0d
 		}
 		{
-			dependencies: ["0B4512FBF20C6FD8"]
+			dependencies: ["3DC562D7135D9519"]
 			id: "06C4167A8B705FE2"
 			rewards: [
 				{
@@ -212,7 +278,7 @@
 					type: "item"
 				}
 			]
-			x: 4.0d
+			x: 6.0d
 			y: 0.0d
 		}
 		{
@@ -268,7 +334,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 8.0d
 			y: -0.75d
 		}
 		{
@@ -308,7 +374,7 @@
 				item: { count: 1, id: "atheria:archive_02" }
 				type: "item"
 			}]
-			x: 6.0d
+			x: 8.0d
 			y: 0.75d
 		}
 		{
@@ -330,7 +396,7 @@
 				stage: "q_ch1_kamel"
 				type: "gamestage"
 			}]
-			x: 8.0d
+			x: 10.0d
 			y: 0.0d
 		}
 		{
@@ -378,7 +444,7 @@
 				item: { count: 1, id: "atheria:caisse_medocs" }
 				type: "item"
 			}]
-			x: 10.0d
+			x: 12.0d
 			y: -1.5d
 		}
 		{
@@ -424,7 +490,7 @@
 					type: "item"
 				}
 			]
-			x: 10.0d
+			x: 12.0d
 			y: 1.5d
 		}
 		{
@@ -452,7 +518,7 @@
 				stage: "q_ch1_kayssi"
 				type: "gamestage"
 			}]
-			x: 12.0d
+			x: 14.0d
 			y: 0.0d
 		}
 		{
@@ -519,7 +585,7 @@
 				item: { count: 1, id: "atheria:cle_galeries" }
 				type: "item"
 			}]
-			x: 14.0d
+			x: 16.0d
 			y: -1.5d
 		}
 		{
@@ -587,7 +653,7 @@
 				id: "733D21DB13693196"
 				type: "checkmark"
 			}]
-			x: 14.0d
+			x: 16.0d
 			y: 1.5d
 		}
 		{
@@ -642,7 +708,7 @@
 				stage: "sirene_tenue"
 				type: "gamestage"
 			}]
-			x: 16.0d
+			x: 18.0d
 			y: 0.0d
 		}
 		{
@@ -680,7 +746,7 @@
 					value: 15L
 				}
 			]
-			x: 16.0d
+			x: 18.0d
 			y: 2.0d
 		}
 	]

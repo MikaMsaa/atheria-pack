@@ -13,8 +13,8 @@
 [weather_settings]
 	#Change the frequency of rain/snow/storms based on the season
 	change_weather_frequency = true
-	#Generate snow and ice during the Winter season
-	generate_snow_ice = true
+	#Generate snow and ice during the Winter season (Atheria : coupé, pas de neige à Mayotte ; la boucle sur tous les tronçons coûtait ~3 % du tick serveur au test de charge du 6/12)
+	generate_snow_ice = false
 
 [time_settings]
 	#The starting sub season for new worlds.

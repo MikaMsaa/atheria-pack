@@ -18,13 +18,29 @@ function bruitEstInfecte(mob) {
   return id.indexOf('spore:') == 0 || id.indexOf('hordes:') == 0 || BRUIT_ZOMBIES.indexOf(id) >= 0
 }
 
+// La nuit, le bruit porte plus loin et les infectés sont plus nombreux à venir (Mika 6/12 : hordes attirées par le bruit,
+// plus fortes la nuit) ; les soirs de horde (The Hordes, #horde du tableau atheria), encore plus.
+var BRUIT_NUIT = { debut: 13000, fin: 23000, facteur: 1.5, horde: 1.75 }
+function bruitFacteur(level) {
+  var h = level.getDayTime() % 24000
+  if (h < BRUIT_NUIT.debut || h > BRUIT_NUIT.fin) return 1
+  try {
+    var sb = level.getServer().getScoreboard(), obj = sb.getObjective('atheria')
+    if (obj && sb.getOrCreatePlayerScore(Java.loadClass('net.minecraft.world.scores.ScoreHolder').forNameOnly('#horde'), obj).get() > 0) return BRUIT_NUIT.horde
+  } catch (e) { }
+  return BRUIT_NUIT.facteur
+}
+
 function bruitAttirer(level, x, y, z, portee, genre) {
+  var facteur = bruitFacteur(level)
+  portee = Math.round(portee * facteur)
+  var maxMobs = Math.round(BRUIT_MAX_MOBS * Math.min(facteur, 1.5))
   var Mob = Java.loadClass('net.minecraft.world.entity.Mob')
   var AABB = Java.loadClass('net.minecraft.world.phys.AABB')
   var zone = new AABB(x - portee, y - BRUIT_HAUTEUR, z - portee, x + portee, y + BRUIT_HAUTEUR, z + portee)
   var attires = []
   var mobs = level['getEntitiesOfClass(java.lang.Class,net.minecraft.world.phys.AABB)'](Mob, zone)
-  for (var i = 0; i < mobs.size() && attires.length < BRUIT_MAX_MOBS; i++) {
+  for (var i = 0; i < mobs.size() && attires.length < maxMobs; i++) {
     var mob = mobs.get(i)
     if (!bruitEstInfecte(mob)) continue
     if (mob.isNoAi() || mob.getTarget() != null) continue
@@ -84,3 +100,28 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.level.ExplosionEvent$Detonate
     console.error('[Atheria bruit] ' + e)
   }
 })
+
+// Véhicules (Mika 6/12) : un moteur qui roule s'entend de loin. Toutes les 5 s, un joueur assis dans un véhicule MTS
+// qui a parcouru au moins 12 blocs attire les infectés autour de lui (40 blocs, 60 la nuit). Les montures Zamani
+// (jurassicreborn) ne font pas de bruit de moteur.
+var BRUIT_VEHICULE = { periode: 100, distanceMin: 12, portee: 40 }
+var bruitVehPos = {}
+ServerEvents.tick(event => {
+  var server = event.server
+  if (server.tickCount % BRUIT_VEHICULE.periode != 37) return
+  server.players.forEach(p => {
+    var k = '' + p.username
+    try {
+      var v = p.isPassenger() ? p.getVehicle() : null
+      if (!v || ('' + v.getType()).indexOf('jurassicreborn') >= 0 || ('' + v.getType()).indexOf('mts') < 0) { delete bruitVehPos[k]; return }
+      var avant = bruitVehPos[k]
+      bruitVehPos[k] = { x: p.getX(), z: p.getZ(), d: '' + p.level.dimension }
+      if (!avant || avant.d != bruitVehPos[k].d) return
+      if (Math.hypot(p.getX() - avant.x, p.getZ() - avant.z) < BRUIT_VEHICULE.distanceMin) return
+      bruitAttirer(p.level, p.getX(), p.getY(), p.getZ(), BRUIT_VEHICULE.portee, 'vehicule')
+    } catch (e) {
+      console.error('[Atheria bruit] véhicule de ' + k + ' : ' + e)
+    }
+  })
+})
+PlayerEvents.loggedOut(event => { delete bruitVehPos['' + event.player.username] })

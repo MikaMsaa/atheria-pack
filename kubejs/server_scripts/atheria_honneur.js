@@ -127,6 +127,7 @@ function atheriaHonneurPayer(p, e) {
   if (typeof d === 'number') d = atheriaHonneurDu(e, p.username)
   if (d.bons <= 0 && !d.objets.length) { delete e.dus[p.username]; return }
   if (d.bons > 0) p.server.runCommandSilent('give ' + p.username + ' atheria:bon_caf ' + d.bons)
+  if (d.bons > 0) if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'honneur', d.bons)
   d.objets.forEach(o => p.server.runCommandSilent('give ' + p.username + ' ' + o[0] + ' ' + o[1]))
   var pourquoi = d.textes && d.textes.length ? d.textes.join(', ') + '.' : ''
   atheriaHudBanniere(p, 'quete', 'Tableau d\'honneur', 'Ta récompense de la semaine',
@@ -227,6 +228,7 @@ function atheriaHonneurPrimeAbattu(k, v) {
   delete e.cibles[v.username]
   atheriaHonneurEcrire(server, e)
   server.runCommandSilent('give ' + k.username + ' atheria:bon_caf ' + c.prime)
+  if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(k, 'prime_honneur', c.prime)
   HONNEUR.prime.butin.forEach(o => server.runCommandSilent('give ' + k.username + ' ' + o[0] + ' ' + o[1]))
   atheriaHudRadioTous(server, 'primes', '« ' + k.username + ' a abattu ' + v.username + ' et touche sa prime de la semaine : ' + c.prime + ' bons CAF. »')
   atheriaHudBanniere(k, 'quete', 'Prime touchée', v.username + ' est tombé', c.prime + ' bons CAF et un butin de prime.')

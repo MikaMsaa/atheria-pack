@@ -143,7 +143,8 @@ ClientEvents.tick(event => {
 })
 
 // zone : '' (rien), refuge, ruines, danger, rouge, gaz
-NetworkEvents.dataReceived('atheria_ambiance', event => {
+NetworkEvents.dataReceived('atheria_ambiance', event => { try { atheriaSonsAmbiance(event) } catch (e) { console.error('[Atheria sons] ' + e) } })
+function atheriaSonsAmbiance(event) {
   var s = ATHERIA_SONS, z = String(event.data.getString('z') || '')
   if (z == s.zone) return
   console.info('[Atheria sons] ambiance : ' + (s.zone || 'aucune') + ' -> ' + (z || 'aucune'))
@@ -151,10 +152,11 @@ NetworkEvents.dataReceived('atheria_ambiance', event => {
   s.prochainLit = 0
   s.dernierAccent = -1
   s.prochainAccent = s.tick + Math.floor(atheriaSonsAleatoire(300, 900))
-})
+}
 
 // musique de soirée : m = tension, calme, course (début), fin (une piste puis rien), stop (plus rien après la piste en cours)
-NetworkEvents.dataReceived('atheria_musique', event => {
+NetworkEvents.dataReceived('atheria_musique', event => { try { atheriaSonsRecuMusique(event) } catch (e) { console.error('[Atheria sons] ' + e) } })
+function atheriaSonsRecuMusique(event) {
   var s = ATHERIA_SONS, m = String(event.data.getString('m') || '')
   if (m == 'stop') {
     // on laisse finir la piste en cours plutôt que de la couper net
@@ -172,4 +174,4 @@ NetworkEvents.dataReceived('atheria_musique', event => {
   console.info('[Atheria sons] musique de soirée : ' + m)
   if (!ATHERIA_SONS_BASE.musiques[m] || s.humeur == m) return
   s.humeur = m; s.fin = false; s.prochainePiste = s.tick + 60
-})
+}
