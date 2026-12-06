@@ -139,6 +139,18 @@ BlockEvents.broken(event => {
   event.cancel()
 })
 
+// Mika 6/12 : « en posant un bloc, il disparaît et ne revient pas dans l'inventaire ». Le serveur rend bien l'objet
+// quand la pose est refusée, mais le client l'a déjà retiré de sa main et n'est pas prévenu : on lui renvoie
+// tout l'inventaire au tick suivant.
+function atheriaProtectionResync(p) {
+  try {
+    if (!p || !p.isPlayer() || !p.server) return
+    p.server.scheduleInTicks(1, () => {
+      try { p.inventoryMenu.sendAllDataToRemote(); p.containerMenu.sendAllDataToRemote() } catch (e) { }
+    })
+  } catch (e) { }
+}
+
 BlockEvents.placed(event => {
   try {
     var b = event.block, p = event.entity
@@ -146,6 +158,7 @@ BlockEvents.placed(event => {
     if (!zone || atheriaProtectionLibre(p)) return
     if (PROTECTION.poseLibre.test('' + b.id)) return
     atheriaProtectionAvis(p, 'Ici, on ne pose rien, sauf une torche ou un sac de couchage. Ta base, monte-la hors de l\'enceinte.')
+    atheriaProtectionResync(p)
   } catch (e) { console.warn('[Atheria protection] pose : ' + e); return }
   event.cancel()
 })
@@ -156,6 +169,7 @@ function atheriaProtectionObjet(p, item, x, z) {
   if (atheriaProtectionLibre(p)) return false
   if (!atheriaProtegeA(p.level.dimension, x, z) && !atheriaProtegeA(p.level.dimension, p.x, p.z)) return false
   atheriaProtectionAvis(p, 'Pas de seau ni de feu ici : ce lieu reste comme il est.')
+  atheriaProtectionResync(p)
   return true
 }
 
