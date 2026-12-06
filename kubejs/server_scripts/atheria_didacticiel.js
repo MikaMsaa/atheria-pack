@@ -101,6 +101,12 @@ ServerEvents.tick(event => {
     try {
       if (p.isSpectator() || p.isCreative()) return
       var data = p.persistentData
+      // bêta 6/12 (n°5 « pourquoi j'ai froid ») : le givre à l'écran s'explique, 2 fois max, 10 min d'écart
+      if (p.getTicksFrozen() > 60 && data.getInt('atheria_froid_vus') < 2 && Date.now() > data.getLong('atheria_froid_prochain')) {
+        data.putInt('atheria_froid_vus', data.getInt('atheria_froid_vus') + 1)
+        data.putLong('atheria_froid_prochain', Date.now() + 600000)
+        atheriaHudBanniere(p, 'astuce', 'Astuce', 'Le froid', 'Tu gèles : de la neige poudreuse ou un infecté du froid est tout près. Éloigne-toi, le givre part tout seul.')
+      }
       if (data.getBoolean('atheria_dida_fini')) return
       if (!atheriaDidaPret(p)) return
       var sec = data.getInt('atheria_dida_sec') + DIDA.periode / 20

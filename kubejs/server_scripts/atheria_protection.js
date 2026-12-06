@@ -145,7 +145,7 @@ BlockEvents.placed(event => {
     var zone = atheriaProtegeA(b.level.dimension, b.x, b.z)
     if (!zone || atheriaProtectionLibre(p)) return
     if (PROTECTION.poseLibre.test('' + b.id)) return
-    atheriaProtectionAvis(p, 'Ici, on ne pose rien, sauf une torche ou un sac de couchage.')
+    atheriaProtectionAvis(p, 'Ici, on ne pose rien, sauf une torche ou un sac de couchage. Ta base, monte-la hors de l\'enceinte.')
   } catch (e) { console.warn('[Atheria protection] pose : ' + e); return }
   event.cancel()
 })
