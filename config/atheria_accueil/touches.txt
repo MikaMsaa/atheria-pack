@@ -1,6 +1,7 @@
 # Touches du pack Atheria. Appliquees une fois par numero de version (Atheria Accueil).
 # Monter le numero apres tout changement de touches voulu pour tous les joueurs.
 # Version 2 (6/12) : touches de Mika (instance Prism Atheria), sauf ParCool (clic droit pour s'accrocher, demande de Mika du 6/12).
+# Doublons separes (choix de Mika du 6/12) : vision nocturne Fin, lunettes Origine, sac Fracture Point sans touche, zoom cinematique bouton 5 de la souris.
 # Ne changer ces touches pour les joueurs qu'avec l'accord de Mika.
 version=2
 key_key.attack:key.mouse.left
@@ -188,7 +189,7 @@ key_key.sophisticatedbackpacks.toggle_upgrade_1:key.keyboard.z:ALT
 key_railways.keyinfo.bogey_menu:key.keyboard.left.alt
 key_railways.keyinfo.cycle_menu:key.keyboard.left.alt
 key_key.carry.desc:key.keyboard.unknown
-key_key.cinematiczoom.zoom:key.keyboard.c
+key_key.cinematiczoom.zoom:key.mouse.5
 key_key.ftbteams.open_gui:key.keyboard.unknown
 key_key.conditionalvideos.skip:key.keyboard.unknown
 key_key.ftbquests.quests:key.keyboard.unknown
@@ -290,9 +291,9 @@ key_key.parcool.horizontal_wall_run:key.mouse.right
 key_key.parcool.hide_in_block:key.keyboard.unknown
 key_key.parcool.open_setting_skilltree:key.keyboard.p:ALT
 key_key.parcool.enable:key.keyboard.unknown:CONTROL
-key_key.warborn.open_backpack:key.keyboard.b
-key_key.warborn.toggle_special_vision:key.keyboard.n
-key_key.warborn.toggle_helmet_top:key.keyboard.h
+key_key.warborn.open_backpack:key.keyboard.unknown
+key_key.warborn.toggle_special_vision:key.keyboard.end
+key_key.warborn.toggle_helmet_top:key.keyboard.home
 key_key.presencefootsteps.settings:key.keyboard.f10
 key_gui.xaero_pac_key_open_menu:key.keyboard.apostrophe
 key_key.firstperson.toggle:key.keyboard.f6
