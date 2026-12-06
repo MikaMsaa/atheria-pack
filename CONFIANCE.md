@@ -33,9 +33,9 @@ SHA-256 est listée dans [`index.toml`](index.toml) : tu peux la comparer avec c
 
 6. si ton lanceur donne au jeu moins de mémoire que le pack n'en demande (5120 Mo sur un PC de 13 Go ou plus), il relance
    le jeu tout de suite avec la bonne valeur, avant le chargement des mods (quelques secondes, au lieu d'un second
-   chargement complet). Il te pose la question d'abord, sauf si tu as coché « Régler la mémoire du jeu tout seul »
-   (`relance_memoire=auto` dans `config/atheria-confiance.properties`).
-   - **Avec Prism et ce choix coché**, la valeur est aussi gardée dans ton instance : les lignes
+   chargement complet), sans rien te demander. Une mémoire suffisante, même réglée par toi, n'est jamais touchée.
+   (Avant le 6/12 il y avait une case à cocher ; `relance_memoire` vaut maintenant toujours `auto`.)
+   - **Avec Prism**, la valeur est aussi gardée dans ton instance : les lignes
      `OverrideMemory` et `MaxMemAlloc` du fichier `instance.cfg` de l'instance Atheria, avec une copie d'origine
      `instance.cfg.atheria-avant`. Prism la prend en compte à son prochain démarrage : plus aucune relance ensuite.
      Le pack y ajoute aussi quelques options Java qui libèrent de la mémoire sans changer les images (`OverrideJavaArgs`,
@@ -47,8 +47,8 @@ SHA-256 est listée dans [`index.toml`](index.toml) : tu peux la comparer avec c
      relance rapide reste, ou tu mets la valeur une fois dans Paramètres de l'instance > Java et mémoire. Un tuto en
      images (4 étapes) s'ouvre depuis la fenêtre « mémoire » ou en jeu : Options > Réglages auto Atheria > « Tuto mémoire ».
    - **Moins de 4 Go (4096 Mo), le jeu ne démarre pas**, même si c'est toi qui as baissé la valeur : une partie avec
-     si peu de mémoire serait pleine de saccades. Une fenêtre propose « Relancer avec la bonne valeur » ou « Quitter »,
-     et dit quoi mettre dans ton lanceur. Un PC de moins de 6 Go de mémoire en tout ne peut pas faire tourner Atheria.
+     si peu de mémoire serait pleine de saccades. Le jeu se relance tout seul avec la bonne valeur ; si c'est impossible,
+     une fenêtre dit quoi mettre dans ton lanceur. Un PC de moins de 6 Go de mémoire en tout ne peut pas faire tourner Atheria.
 
 ### La signature de Mika
 
