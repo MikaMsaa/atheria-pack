@@ -45,8 +45,33 @@ function atheriaAoLire(server) {
   var brut = String(server.persistentData.getString('atheria_alliances_obj') || ''), e = null
   try { e = brut ? JSON.parse(brut) : null } catch (x) { e = null }
   var w = atheriaEniySemaine()
+  if (e && e.semaine != w) atheriaAoClassement(server, e)
   if (!e || e.semaine != w) e = { semaine: w, equipes: {} }
   return e
+}
+
+// Classement de la semaine finie (audit 6/12 : l'habitué veut voir où il en est face aux autres) : contrats remplis,
+// puis avancée moyenne. Annoncé à la radio et au journal de l'île, gardé pour la note des contrats.
+function atheriaAoClassement(server, e) {
+  try {
+    // atheriaAoLire est appelé souvent : une seule annonce par semaine finie
+    if (String(server.persistentData.getString('atheria_alliances_classement_sem')) == String(e.semaine)) return
+    server.persistentData.putString('atheria_alliances_classement_sem', String(e.semaine))
+    var liste = Object.keys(e.equipes || {}).map(id => {
+      var f = e.equipes[id], faits = 0, avance = 0
+      f.c.forEach(c => { if (c.fini) faits++; avance += Math.min(1, c.n / Math.max(1, c.but)) })
+      return { nom: f.nom, faits: faits, avance: avance / Math.max(1, f.c.length) }
+    }).filter(x => x.avance > 0)
+    if (liste.length == 0) return
+    liste.sort((a, b) => b.faits - a.faits || b.avance - a.avance)
+    var texte = liste.slice(0, 3).map((x, i) => (i + 1) + '. ' + x.nom + ' (' + x.faits + '/' + ALLIANCE_OBJ.parSemaine + ')').join('   ')
+    server.persistentData.putString('atheria_alliances_classement', texte)
+    if (typeof atheriaHudRadioTous === 'function') atheriaHudRadioTous(server, 'primes', 'Classement des alliances de la semaine : ' + texte)
+    if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:gold_ingot', 'Alliance de la semaine : ' + liste[0].nom, 'or')
+    console.info('[Atheria alliances] classement : ' + texte)
+  } catch (x) {
+    console.error('[Atheria alliances] classement : ' + x)
+  }
 }
 
 function atheriaAoEcrire(server, e) {
@@ -136,6 +161,8 @@ function atheriaAoMontrer(p) {
   atheriaAoEcrire(p.server, e)
   var lignes = f.c.map(c => (c.fini ? '[fait] ' : '[' + c.n + '/' + c.but + '] ') + atheriaAoTexte(c))
   lignes.push('Chaque contrat : ' + ALLIANCE_OBJ.bons + ' bons par membre. Les trois : une caisse d\'alliance. Nouveaux contrats lundi.')
+  var classement = String(p.server.persistentData.getString('atheria_alliances_classement') || '')
+  if (classement) lignes.push('Semaine dernière : ' + classement)
   atheriaHudNoteDemandee(p, 'Alliance ' + eq.nom, lignes.join('\n'), f.c.filter(c => c.fini).length + '/' + f.c.length)
   return 1
 }

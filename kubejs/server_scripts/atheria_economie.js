@@ -32,6 +32,8 @@ function atheriaEcoFichier(jour) {
 function atheriaEcoNoter(p, source, montant) {
   try {
     if (!montant) return
+    // bilan de session (atheria_bilan.js) : bons gagnés depuis la connexion
+    if (montant > 0 && String(source) != 'solde' && p && p.persistentData) p.persistentData.putInt('atheria_bilan_bons', p.persistentData.getInt('atheria_bilan_bons') + Math.round(montant))
     var l = { t: Date.now(), j: String(p.username || p), s: String(source), m: Math.round(montant) }
     ECO_FU['writeStringToFile(java.io.File,java.lang.String,java.lang.String,boolean)'](atheriaEcoFichier(atheriaEcoJour()), JSON.stringify(l) + '\n', 'UTF-8', true)
   } catch (e) {
