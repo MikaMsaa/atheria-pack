@@ -113,6 +113,9 @@ NetworkEvents.dataReceived('atheria_portage', event => {
     var acc = atheriaPortageTouche(o.keyShift), use = atheriaPortageTouche(o.keyUse)
     if (etat == 'astuce') {
       var refus = String(d.getString('refus'))
+      PORTAGE_VISEE.refus[String(d.getString('nom'))] = { texte: refus, quand: Date.now() }
+      // déjà affichée sous le viseur : pas de doublon en bas de l'écran
+      if (PORTAGE_VISEE.cible && Date.now() - PORTAGE_VISEE.vu < 1500) return
       var vide = d.getInt('main') == 1
       atheriaPortageAction('minecraft:leather_chestplate', refus ? d.getString('nom') + ' est à terre. ' + refus
         : d.getString('nom') + ' est à terre. ' + (vide ? '' : 'Vide ta main, puis ') + acc + ' + ' + use + ' sur lui : le porter sur ton dos.', refus ? 'ambre' : '')
@@ -125,6 +128,69 @@ NetworkEvents.dataReceived('atheria_portage', event => {
     }
   } catch (e) {
     console.error('[Atheria portage] message : ' + e)
+  }
+})
+
+// Mika 7/12 : « la touche devrait aussi s'afficher quand on le vise en étant proche de lui, comme First Aid qui dit
+// qu'il faut s'accroupir pour le stabiliser ». Sous le viseur, juste sous l'invite de First Aid (titre à H/2-2,
+// détail à H/2+12, barre et chrono jusqu'à H/2+46 quand on tient un soin), une ligne avec les VRAIES touches.
+// Le client sait lui-même qui est à terre (First Aid synchronise l'état des autres joueurs). Le refus éventuel
+// (alliance, 5 premières heures, zone sûre) vient du serveur, qui l'envoie toutes les secondes à moins de 6 blocs.
+// Masquée pendant une consigne au centre bas (atheria_indice.js, 64 % de la hauteur) : pas de chevauchement.
+var PORTAGE_VISEE = {
+  refus: {}, cible: null, vu: 0, erreur: false, portee2: 16,
+  FA: null, FACli: null, EHR: Java.loadClass('net.minecraft.world.phys.EntityHitResult')
+}
+try { PORTAGE_VISEE.FA = Java.loadClass('ichttt.mods.firstaid.common.util.CommonUtils') } catch (e) { }
+try { PORTAGE_VISEE.FACli = Java.loadClass('ichttt.mods.firstaid.client.ClientEventHandler') } catch (e) { }
+
+function atheriaPortageVisee(mc) {
+  var me = mc.player, h = mc.hitResult
+  if (!me || !h || !PORTAGE_VISEE.FA || !(h instanceof PORTAGE_VISEE.EHR)) return null
+  var q = h.getEntity()
+  if (!q || !q.isPlayer() || q.getId() == me.getId() || q.isPassenger() || !q.isAlive()) return null
+  if (me.distanceToSqr(q) > PORTAGE_VISEE.portee2) return null
+  if (atheriaPortageCharge(me) || me.isSpectator()) return null
+  try {
+    var mm = PORTAGE_VISEE.FA.getExistingDamageModel(me)
+    if (mm != null && mm.isUnconscious()) return null
+    var m = PORTAGE_VISEE.FA.getExistingDamageModel(q)
+    return (m != null && m.isUnconscious()) ? q : null
+  } catch (e) { return null }
+}
+
+NativeEvents.onEvent('net.neoforged.neoforge.client.event.RenderGuiEvent$Post', event => {
+  if (PORTAGE_VISEE.erreur) return
+  try {
+    var mc = Client
+    PORTAGE_VISEE.cible = null
+    if (!mc.player || mc.options.hideGui || mc.screen != null) return
+    var q = atheriaPortageVisee(mc)
+    if (!q) return
+    PORTAGE_VISEE.cible = q; PORTAGE_VISEE.vu = Date.now()
+    if (typeof INDICE !== 'undefined' && INDICE.texte && Date.now() >= INDICE.debut) return
+    var nom = String(q.getGameProfile().getName())
+    var r = PORTAGE_VISEE.refus[nom], refus = (r && Date.now() - r.quand < 4000) ? String(r.texte) : ''
+    var o = mc.options, acc = atheriaPortageTouche(o.keyShift), use = atheriaPortageTouche(o.keyUse)
+    var vide = mc.player.getMainHandItem().isEmpty()
+    var texte = refus ? 'Porter : ' + refus
+      : (vide ? '' : 'Main vide, puis ') + acc + ' + ' + use + ' : le porter sur ton dos'
+    var g = event.getGuiGraphics(), w = g.guiWidth(), hh = g.guiHeight()
+    var y = Math.floor(hh / 2) + 26
+    var F = PORTAGE_VISEE.FACli
+    if (F) {
+      try {
+        if (!F.hasInteractionPrompt()) y = Math.floor(hh / 2) + 12
+        else if (F.getInteractionHoldDurationSeconds() > 0) y = Math.floor(hh / 2) + 50
+      } catch (e) { }
+    }
+    var c = (refus ? 0xFFE0A040 : 0xFFB8E0A8) | 0
+    var tw = mc.font.width(texte)
+    g.fill(Math.floor(w / 2 - tw / 2) - 4, y - 2, Math.floor(w / 2 + tw / 2) + 4, y + 10, 0x66000000)
+    g['drawCenteredString(net.minecraft.client.gui.Font,java.lang.String,int,int,int)'](mc.font, texte, Math.floor(w / 2), y, c)
+  } catch (e) {
+    PORTAGE_VISEE.erreur = true
+    console.error('[Atheria portage] visée : ' + e)
   }
 })
 
