@@ -16,7 +16,8 @@ var MASQUES = {
   ecart: 20,       // distance avant qu'un PNJ fraîchement caché disparaisse
   // tag du PNJ -> le joueur qui a l'un de ces tags ne le voit plus
   regles: {
-    'dialogue.kamel_galeries': ['q_ch1_kamel'],
+    // il reste aux galeries jusqu'au choix du chapitre 1 (on lui livre la caisse, on vient le prévenir) : arrêté ou parti ensuite
+    'dialogue.kamel_galeries': ['choix_ch1_paf', 'choix_ch1_passeurs'],
     // un seul des deux Kamel du chapitre 2 existe pour l'alliance : celui de la voie qu'elle a choisie
     'dialogue.kamel_cellule': ['q_ch2_kamel', 'choix_ch1_passeurs'],
     'dialogue.kamel_pont': ['q_ch2_kamel', 'choix_ch1_paf'],

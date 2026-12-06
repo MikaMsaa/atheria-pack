@@ -12,7 +12,7 @@
 //  Un joueur à la fois par tick (tous les joueurs passent en 2 s), seulement les tâches ouvertes de son alliance.
 var QAUTO = {
   periode: 40,
-  choix: { '75904C602107C24C': true, '7EF891538C7A0155': true, '5EE4AF7A9B368826': true },   // 5EE4 : la clé ouvre la cellule (atheria_kamel_cellule.js)
+  choix: { '75904C602107C24C': true, '7EF891538C7A0155': true, '5EE4AF7A9B368826': true, '14946FF15EA452ED': true },   // 5EE4 : la clé ouvre la cellule (atheria_kamel_cellule.js) ; 1494 : la caisse se donne à Kamel (atheria_remises_pnj.js)
   J: null,
   taches: null,
   noms: {}
