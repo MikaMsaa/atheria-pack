@@ -92,6 +92,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
 // Joueurs : invulnérables tant qu'ils sont dans la zone (bloque aussi First Aid, qui répartit les dégâts avant les
 // événements de dégâts). Le drapeau n'est retiré qu'aux joueurs à qui la zone l'a donné (marque atheria_spawn_sur).
 ServerEvents.tick(event => {
+  if (event.server.tickCount % 4 != 1) return // 5 fois par seconde suffit (test de charge 6/12)
   event.server.players.forEach(p => {
     if (p.isSpectator() || p.isCreative()) return
     var dedans = atheriaDansSpawnSur(p.level, p.x, p.z)
@@ -113,6 +114,7 @@ try { AtheriaSoifAttache = Java.loadClass('dev.ghen.thirst.foundation.common.cap
   console.warn('[Atheria zones sûres] soif introuvable : ' + err)
 }
 ServerEvents.tick(event => {
+  if (event.server.tickCount % 4 != 2) return // fatigue remise à zéro 5 fois par seconde : moins de 4 points perdus entre deux (test de charge 6/12)
   event.server.players.forEach(p => {
     if (p.isSpectator() || p.isCreative()) return
     var zf = atheriaZoneSure(p.level, p.x, p.z)
