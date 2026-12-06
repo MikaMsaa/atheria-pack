@@ -15,7 +15,7 @@
 var PORTAGE = {
   periode: 5,
   poserTicks: 30,             // accroupi 1,5 s
-  rayonAstuce: 4,
+  rayonAstuce: 6,
   lenteur: 1,                 // lenteur II
   saut: -0.12,                // force de saut retirée (0,42 au départ) : on ne grimpe plus un bloc entier d'un bond
   liens: {}                   // porteur (uuid) -> porté (uuid)
@@ -237,17 +237,23 @@ ServerEvents.tick(event => {
     porteur.setSprinting(false)
   })
   // astuce : un joueur debout, main vide, près d'un joueur à terre que personne ne porte
-  if (server.tickCount % 40 != 3) return
+  // Mika 6/12 « la touche pour porter le joueur ne s'affiche pas » : montrée en continu tant qu'on est à côté
+  // (avant : une fois toutes les 20 s, 4 blocs, main vide seulement), et le joueur à terre sait qu'on peut le porter
+  if (server.tickCount % 20 != 3) return
   server.players.forEach(p => {
-    if (!p.isAlive() || PORTAGE.liens[String(p.uuid)] || atheriaATerre(p) || !p.getMainHandItem().isEmpty()) return
+    if (!p.isAlive() || PORTAGE.liens[String(p.uuid)]) return
+    if (atheriaATerre(p)) {
+      if (!p.isPassenger() && server.tickCount % 200 == 3) p.sendData('atheria_portage', { etat: 'a_terre' })
+      return
+    }
     var r2 = PORTAGE.rayonAstuce * PORTAGE.rayonAstuce, cible = null
     p.level.getPlayers().forEach(q => { if (!cible && !atheriaMemeJoueur(q, p) && !q.isPassenger() && q.distanceToSqr(p) <= r2 && atheriaATerre(q)) cible = q })
     if (!cible) return
     var d = p.persistentData
-    if (Date.now() - d.getLong('atheria_portage_astuce') < 20000) return
+    if (Date.now() - d.getLong('atheria_portage_astuce') < 2500) return
     d.putLong('atheria_portage_astuce', Date.now())
     // texte avec les touches du joueur : le client remplace {sneak} et {use} par ses vraies touches
-    p.sendData('atheria_portage', { etat: 'astuce', nom: String(cible.username), refus: atheriaPortageRefus(p, cible) })
+    p.sendData('atheria_portage', { etat: 'astuce', nom: String(cible.username), refus: atheriaPortageRefus(p, cible), main: p.getMainHandItem().isEmpty() ? 1 : 0 })
   })
 })
 

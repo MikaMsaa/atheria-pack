@@ -113,8 +113,11 @@ NetworkEvents.dataReceived('atheria_portage', event => {
     var acc = atheriaPortageTouche(o.keyShift), use = atheriaPortageTouche(o.keyUse)
     if (etat == 'astuce') {
       var refus = String(d.getString('refus'))
+      var vide = d.getInt('main') == 1
       atheriaPortageAction('minecraft:leather_chestplate', refus ? d.getString('nom') + ' est à terre. ' + refus
-        : d.getString('nom') + ' est à terre. ' + acc + ' + ' + use + ' main vide : le porter sur ton dos.', refus ? 'ambre' : '')
+        : d.getString('nom') + ' est à terre. ' + (vide ? '' : 'Vide ta main, puis ') + acc + ' + ' + use + ' sur lui : le porter sur ton dos.', refus ? 'ambre' : '')
+    } else if (etat == 'a_terre') {
+      atheriaPortageAction('minecraft:leather_chestplate', 'Tu es à terre. Un allié peut te soigner, ou te porter sur son dos (' + acc + ' + ' + use + ', main vide).', '')
     } else if (etat == 'porte') {
       atheriaPortageAction('minecraft:leather_chestplate', 'Tu portes ' + d.getString('nom') + '. Maintiens ' + acc + ' pour le poser.', 'vert')
     } else if (etat == 'porte_par') {
