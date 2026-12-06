@@ -29,7 +29,7 @@ var FIL = {
     '0B4512FBF20C6FD8': [2360, -3012, 'Docteure Saouda, infirmerie', 'dialogue.docteure_saouda', 'C\'est toi, le nouveau ? Viens, que je t\'examine.', 'La Docteure Saouda doit t\'examiner à l\'infirmerie.'],
     '731C1C8D4812CD82': [2367, -3087, 'Mzé Chébani, les Ateliers', 'dialogue.chef_atelier', 'Karibou ! Viens voir les Ateliers, c\'est ouvert à tout le monde.', 'Mzé Chébani t\'ouvre les Ateliers. Va le voir.'],
     '5C69C7C8BACB3868': [2526, -3114, 'Eniy, camp des conteneurs', 'dialogue.eniy', 'Hé, client ! Approche, j\'ai des affaires pour toi.', 'Eniy fait ses affaires au camp des conteneurs. Va le voir.'],
-    '3DC562D7135D9519': [2504, -3118, 'Tableau d\'échange, marché gris', null, null, 'Le tableau d\'échange : ici, les survivants troquent entre eux.', 65.6],
+    '3DC562D7135D9519': [2504, -3118, 'Tableau d\'échange, marché gris', null, null, 'Le marché gris d\'Eniy : à côté de son stand, le tableau d\'échange sert à troquer entre survivants.', 65.6, 'dialogue.eniy'],
     '157159353B183695': [2556, -3067, 'Panneau des exécutions, quai', null, null, 'Va lire le panneau des exécutions, sur le quai.', 70.6],
     '48311CE445AC1AFC': [2530, -2020, 'Majicavo, maisons de la patrouille', null, null, 'La patrouille n\'est pas rentrée de Majicavo.', 67.6],
     '452E341A6D89534B': [2158, -2762, 'Kamel, entrée des galeries', 'dialogue.kamel_galeries', 'Psst. Par ici. Pas trop fort.', 'Kamel t\'attend à l\'entrée des galeries. Discrètement.'],
@@ -202,6 +202,56 @@ function atheriaFilPlan(level, C, lieu) {
   return null
 }
 
+// PNJ à montrer avec le lieu (l[7]) : l'entité chargée, sinon sa place fixe ; [x, yeux, z]
+function atheriaFilSecond(p, tag) {
+  var e = null, best = 1e9
+  p.level.getEntities(p, p.getBoundingBox().inflate(FIL.zoom.max + 10)).forEach(x => {
+    if (!x.tags.contains(tag)) return
+    var d = x.distanceTo(p)
+    if (d < best) { best = d; e = x }
+  })
+  var r = null
+  if (typeof PNJQ === 'object') PNJQ.places.forEach(q => {
+    if (q[0] != tag) return
+    if (e && (Math.abs(q[1] - e.x) > 6 || Math.abs(q[3] - e.z) > 6)) return
+    var b = q[4] * Math.PI / 180
+    r = [e ? e.x : q[1], (e ? e.y : q[2]) + 1.55, e ? e.z : q[3], -Math.sin(b), Math.cos(b), true]
+  })
+  if (!r && e) { var a = Number(e.getYRot()) * Math.PI / 180; r = [e.x, e.y + 1.55, e.z, -Math.sin(a), Math.cos(a), true] }
+  return r
+}
+
+// Plan « par-dessus l'épaule » du PNJ qui tient le lieu (Eniy devant son marché) : lui au premier plan, le lieu derrière.
+function atheriaFilPlanEpaule(level, T, E2) {
+  var dx = E2[0] - T[0], dz = E2[2] - T[2], d = Math.sqrt(dx * dx + dz * dz) || 1
+  var ux = dx / d, uz = dz / d
+  var cotes = [1, -1]
+  for (var c = 0; c < cotes.length; c++) for (var r = 2.6; r <= 4.2; r += 0.8) {
+    var lx = -uz * cotes[c] * 1.3, lz = ux * cotes[c] * 1.3
+    var A = [E2[0] + ux * (r + 0.6) + lx, E2[1] + 0.45, E2[2] + uz * (r + 0.6) + lz]
+    var B = [E2[0] + ux * r + lx, E2[1] + 0.35, E2[2] + uz * r + lz]
+    // regard : entre le PNJ et le lieu, plus près du PNJ, pour qu'ils tiennent tous deux dans l'image
+    var vise = [E2[0] - ux * Math.min(4, d * 0.3), (E2[1] + T[1]) / 2, E2[2] - uz * Math.min(4, d * 0.3)]
+    if (atheriaFilVoit(level, A, B) && atheriaFilVoit(level, A, vise) && atheriaFilVoit(level, B, vise) && atheriaFilVoit(level, B, [T[0] + ux * 1.2, T[1], T[2] + uz * 1.2]))
+      return { A: A, B: B, vise: vise }
+  }
+  // sinon un plan d'ensemble : la caméra recule jusqu'à voir les deux à la fois (le plus près possible)
+  var M = [(T[0] + E2[0]) / 2, (T[1] + E2[1]) / 2, (T[2] + E2[2]) / 2]
+  var ft = [T[0] + (T[3] || 0) * 1.2, T[1], T[2] + (T[4] || 0) * 1.2]
+  for (var R = Math.max(6, d * 0.7); R <= Math.max(16, d * 1.3); R += 2) for (var h = 1.5; h <= 4.5; h += 1.5) for (var a = 0; a < 360; a += 20) {
+    var ar = a * Math.PI / 180, vx = Math.cos(ar), vz = Math.sin(ar)
+    var A2 = [M[0] + vx * (R + 0.6), M[1] + h + 0.1, M[2] + vz * (R + 0.6)]
+    var B2 = [M[0] + vx * R, M[1] + h, M[2] + vz * R]
+    if (atheriaFilVoit(level, A2, B2) && atheriaFilVoit(level, B2, ft) && atheriaFilVoit(level, B2, [E2[0], E2[1], E2[2]]) && atheriaFilVoit(level, A2, M))
+      return { A: A2, B: B2, vise: M }
+  }
+  return null
+}
+
+// Retours de Mika sur les essais du 6/12 : « on ne voit pas Eniy », « la caméra avait trop de mouvements brusques et
+// rapides ». Règle des cinématiques (Mika 3/12) : caméra lente, 1 à 5 blocs/s, rotation douce, jamais de virage sec.
+// Le zoom est donc un seul plan posé : la vue du joueur s'assombrit sans bouger, puis un plan fixe sur la cible (avec le
+// PNJ qui la tient, quand il y en a un), qui avance d'à peine un demi-bloc en 4 s, et fondu retour au joueur.
 function atheriaFilScenario(p, l) {
   var level = p.level, P = [p.x, p.y, p.z], C = atheriaFilCible(p, l)
   if (!C) return null
@@ -213,40 +263,32 @@ function atheriaFilScenario(p, l) {
   var vd = 32
   try { vd = Number(p.clientInformation().viewDistance()) } catch (e) { }
   if (dh > (vd - 1.5) * 16) return null
-  var plan = atheriaFilPlan(level, C, !C[5])
-  if (!plan) return null
-  // le point regardé est toujours dans l'air, devant la cible : le mod Récit ramène la caméra vers ce point dès qu'un
-  // bloc les sépare (c'est ce qui faisait traverser les conteneurs et coller l'objectif au tableau, essai du 6/12)
-  var ux = dx / dh, uz = dz / dh, regard = rel(plan.vise)
-  var S = [P[0] - ux * 1.2, P[1] + 2.1, P[2] - uz * 1.2]
-  var base = { _aide: 'Zoom de repérage du fil rouge (kubejs/server_scripts/atheria_fil_rouge.js) pour ' + p.username,
-    passable: 'toujours', origine: 'joueur', attente: 0, entree: 0.5, bandes: true, debut_noir: false, eviter_sol: false, montrer_joueur: true }
-  // proche et à découvert (la cible se voit depuis tout le trajet, qui reste bas) : la caméra y glisse
-  var M = [(S[0] + plan.A[0]) / 2, Math.max(S[1], plan.A[1]) + 1.5, (S[2] + plan.A[2]) / 2]
-  if (dh <= 50 && atheriaFilVoit(level, S, M) && atheriaFilVoit(level, M, plan.A) && atheriaFilVoit(level, plan.vise, S) && atheriaFilVoit(level, plan.vise, M)) {
-    var g = Math.min(FIL.zoom.glisse, 1.2 + dh / 25), arret = 2.0, total = g + arret
-    base.plans = [
-      { duree: g, doux: true, regard: regard, points: [{ pos: rel(S) }, { pos: rel(M) }, { pos: rel(plan.A) }] },
-      { duree: arret, doux: true, regard: regard, points: [{ pos: rel(plan.A) }, { pos: rel(plan.B) }] }
-    ]
-    base.evenements = [{ t: lcR(total - 0.45), fondu: 'fermeture', duree: 0.45 }]
-    return { duree: total, s: base }
+  var plan = null
+  if (l[7]) {
+    // Mika 6/12 : « on ne voit pas Eniy ». Le PNJ qui tient le lieu est toujours à l'image : avec le lieu si un plan
+    // les montre tous les deux, sinon lui seul, de face (le texte dit où est le lieu).
+    var E2 = atheriaFilSecond(p, l[7])
+    if (E2) { plan = atheriaFilPlanEpaule(level, C, E2); if (!plan) plan = atheriaFilPlan(level, E2, false) }
   }
-  // sinon un plan de coupe, comme au cinéma : la caméra se tourne vers le lieu (regard posé tout près du joueur, dans
-  // l'air), fondu, plan fixe sur la cible, fondu
-  var tourne = 0.8, vue = 2.6, total2 = tourne + vue
-  var pres = [P[0] + ux * 1.6, P[1] + 1.6, P[2] + uz * 1.6]
-  if (!atheriaFilLibre(level, pres)) pres = [P[0], P[1] + 1.6, P[2]]
-  base.plans = [
-    { duree: tourne, doux: true, regard: rel(pres), points: [{ pos: rel(S) }, { pos: rel(lcAdd(S, [ux, 0.1, uz], 0.5)) }] },
-    { duree: vue, doux: true, regard: regard, points: [{ pos: rel(plan.A) }, { pos: rel(plan.B) }] }
-  ]
-  base.evenements = [
-    { t: lcR(tourne - 0.35), fondu: 'fermeture', duree: 0.35 },
-    { t: tourne, fondu: 'ouverture', duree: 0.4 },
-    { t: lcR(total2 - 0.45), fondu: 'fermeture', duree: 0.45 }
-  ]
-  return { duree: total2, s: base }
+  if (!plan) plan = atheriaFilPlan(level, C, !C[5])
+  if (!plan) return null
+  // départ : la vue du joueur telle quelle (yeux, même direction), immobile pendant le fondu au noir
+  var reg = lcRegard(p), ya = reg[0] * Math.PI / 180, pa = reg[1] * Math.PI / 180
+  var oeil = [P[0] + Math.sin(ya) * 1.6, P[1] + 2.0, P[2] - Math.cos(ya) * 1.6]   // derrière l'épaule, comme la vue du jeu
+  var devant = [oeil[0] - Math.sin(ya) * Math.cos(pa) * 6, oeil[1] - Math.sin(pa) * 6, oeil[2] + Math.cos(ya) * Math.cos(pa) * 6]
+  var noir = 0.7, vue = 4.2, total = noir + vue
+  var base = { _aide: 'Zoom de repérage du fil rouge (kubejs/server_scripts/atheria_fil_rouge.js) pour ' + p.username,
+    passable: 'toujours', origine: 'joueur', attente: 0, entree: 0.5, bandes: true, debut_noir: false, eviter_sol: false, montrer_joueur: true,
+    plans: [
+      { duree: noir, doux: true, regard: rel(devant), points: [{ pos: rel(oeil) }, { pos: rel(oeil) }] },
+      { duree: vue, doux: true, regard: rel(plan.vise), points: [{ pos: rel(plan.A) }, { pos: rel(plan.B) }] }
+    ],
+    evenements: [
+      { t: 0, fondu: 'fermeture', duree: noir },
+      { t: noir, fondu: 'ouverture', duree: 0.9 },
+      { t: lcR(total - 0.9), fondu: 'fermeture', duree: 0.9 }
+    ] }
+  return { duree: total, s: base }
 }
 
 // lance le zoom de repérage ; renvoie true s'il est parti
