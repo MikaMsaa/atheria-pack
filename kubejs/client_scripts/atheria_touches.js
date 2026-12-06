@@ -83,55 +83,9 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
   }
 })
 
-// Fracture Point (4/12) : ses touches par défaut tombaient sur des touches déjà prises (N zoom, B sac, H TaCZ).
-// Rangées une seule fois, y compris chez les joueurs déjà installés : Fin vision nocturne ou thermique (K est l'arbre de compétences, F4 le Guide du survivant),
-// Origine (Home) relever ou baisser les lunettes, sac à dos Fracture Point sans touche (on garde Sophisticated Backpacks).
-var ATHERIA_TOUCHES_FP = {
-  'key.warborn.toggle_special_vision': 'key.keyboard.end',
-  'key.warborn.toggle_helmet_top': 'key.keyboard.home',
-  'key.warborn.open_backpack': ATHERIA_LIBRE
-}
-var atheriaTouchesFpFait = false
-NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post', event => {
-  if (atheriaTouchesFpFait) return
-  atheriaTouchesFpFait = true
-  try {
-    if (JsonIO.read('kubejs/config/atheria_touches_fp.json')) return
-    var Input = Java.loadClass('com.mojang.blaze3d.platform.InputConstants')
-    var KeyMapping = Java.loadClass('net.minecraft.client.KeyMapping')
-    Client.options.keyMappings.forEach(k => {
-      var cible = ATHERIA_TOUCHES_FP[String(k.getName())]
-      if (cible) Client.options.setKey(k, Input.getKey(cible))
-    })
-    KeyMapping.resetMapping()
-    Client.options.save()
-    JsonIO.write('kubejs/config/atheria_touches_fp.json', { fait: true })
-  } catch (e) {
-    console.error('[Atheria touches FP] ' + e)
-  }
-})
-
-// Zoom des cinématiques (4/12) : passe sur le bouton 5 de la souris. C sert déjà à descendre du microraptor et N à changer de main.
-// Une seule fois, et seulement si le joueur l'avait encore sur C ou N (on ne touche pas à un choix personnel).
-var atheriaTouchesZoomAttente = 60
-NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post', event => {
-  if (atheriaTouchesZoomAttente <= 0 || --atheriaTouchesZoomAttente > 0) return
-  try {
-    if (JsonIO.read('kubejs/config/atheria_touches_zoom.json')) return
-    var Input = Java.loadClass('com.mojang.blaze3d.platform.InputConstants')
-    var KeyMapping = Java.loadClass('net.minecraft.client.KeyMapping')
-    Client.options.keyMappings.forEach(k => {
-      if (String(k.getName()) != 'key.cinematiczoom.zoom') return
-      var actuelle = String(k.saveString())
-      if (actuelle == 'key.keyboard.c' || actuelle == 'key.keyboard.n') Client.options.setKey(k, Input.getKey('key.mouse.5'))
-    })
-    KeyMapping.resetMapping()
-    Client.options.save()
-    JsonIO.write('kubejs/config/atheria_touches_zoom.json', { fait: true })
-  } catch (e) {
-    console.error('[Atheria touches zoom] ' + e)
-  }
-})
+// Fracture Point et zoom des cinématiques (4/12) : anciens rangements retirés le 6/12. Les touches pour tous les joueurs
+// viennent de config/atheria_accueil/touches.txt (Atheria Accueil, une fois par version), qui reprend les touches de Mika.
+// Ces rangements auraient défait ses touches sur une installation neuve.
 
 // Vision nocturne (4/12) : F4 ouvre déjà le Guide du survivant (atheria_guide.js, touche lue directement), donc la vision
 // passe sur Fin, à côté d'Origine qui relève les lunettes. Une seule fois, seulement si elle était encore sur F4.
