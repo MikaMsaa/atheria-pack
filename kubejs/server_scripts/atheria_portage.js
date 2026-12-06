@@ -1,0 +1,244 @@
+// Atheria - porter un joueur à terre (Mika 6/12 : « pouvoir porter un joueur, coéquipier ou non, pendant qu'il est à
+// terre, avec une animation ; le porter sur son dos te donne un effet de lenteur »).
+// À terre = First Aid l'a mis K.-O. (knockdownMode ALWAYS : tête ou torse à zéro). Le porté est installé en travers des
+// épaules du porteur (il monte sur lui : position fluide pour tout le monde) ; le dessin et les gestes sont faits par
+// client_scripts/atheria_portage.js et les emotes porter_dos / porte_dos.
+//  - PRENDRE : accroupi, main vide, clic droit sur le joueur à terre (la touche réelle du joueur est montrée à l'écran
+//    quand on s'approche d'un joueur à terre) ;
+//  - POSER : rester accroupi une seconde et demie. Le porté peut aussi descendre de lui-même (sa touche Accroupir) ;
+//  - le porteur est ralenti (lenteur II), ne saute plus aussi haut, ne peut ni tirer ni frapper : les mains sont prises.
+// On le pose tout seul (au sol, derrière soi, sur un bloc libre) quand : le porté se relève (soigné) ou meurt, le porteur
+// tombe à terre, meurt ou se déconnecte, monte à une échelle, nage, monte dans un véhicule, change de monde, ou qu'une
+// cinématique commence pour l'un des deux. Une déconnexion du porté libère le porteur.
+// Anti-enlèvement : un joueur qui n'est pas de ton alliance ne se porte pas pendant ses 5 premières heures ni les tiennes
+// (PvP coupé), ni dans une zone sûre ou une station sûre, ni pendant une cinématique. Un allié, partout.
+var PORTAGE = {
+  periode: 5,
+  poserTicks: 30,             // accroupi 1,5 s
+  rayonAstuce: 4,
+  lenteur: 1,                 // lenteur II
+  saut: -0.12,                // force de saut retirée (0,42 au départ) : on ne grimpe plus un bloc entier d'un bond
+  liens: {}                   // porteur (uuid) -> porté (uuid)
+}
+
+var PORTAGE_FA = { cu: undefined }
+function atheriaATerre(p) {
+  if (!p || !p.isPlayer() || !p.isAlive()) return false
+  if (PORTAGE_FA.cu === undefined) {
+    try { PORTAGE_FA.cu = Java.loadClass('ichttt.mods.firstaid.common.util.CommonUtils') } catch (e) { PORTAGE_FA.cu = null }
+  }
+  if (!PORTAGE_FA.cu) return false
+  try {
+    var m = PORTAGE_FA.cu.getExistingDamageModel(p)
+    return m != null && m.isUnconscious()
+  } catch (e) {
+    return false
+  }
+}
+
+function atheriaPortageDe(p) {
+  var k = PORTAGE.liens[String(p.uuid)]
+  if (!k) return null
+  return p.server.getPlayerList().getPlayer(Java.loadClass('java.util.UUID').fromString(k))
+}
+
+// les objets Java ne se comparent pas avec == en JavaScript : on compare les UUID
+function atheriaMemeJoueur(a, b) {
+  return a != null && b != null && String(a.uuid) == String(b.uuid)
+}
+
+function atheriaPorteur(p) {
+  var v = p.getVehicle()
+  return v && v.isPlayer() && PORTAGE.liens[String(v.uuid)] == String(p.uuid) ? v : null
+}
+
+function atheriaPortageZoneSure(p) {
+  if (typeof atheriaZoneSure === 'function' && atheriaZoneSure(p.level, p.x, p.z) != null) return true
+  if (typeof atheriaStationSure === 'function' && atheriaStationSure(p.x, p.y, p.z)) return true
+  return false
+}
+
+// raison du refus, ou '' si c'est possible
+function atheriaPortageRefus(porteur, porte) {
+  if (PORTAGE.liens[String(porteur.uuid)]) return 'Tu portes déjà quelqu\'un.'
+  if (atheriaATerre(porteur) || porteur.isPassenger() || porteur.isSpectator()) return 'Pas dans cet état.'
+  if (porte.isPassenger()) return 'Quelqu\'un le porte déjà.'
+  if (typeof atheriaCineProtege === 'function' && (atheriaCineProtege(porteur) || atheriaCineProtege(porte))) return 'Pas maintenant.'
+  if (porteur.onClimbable() || porteur.isInWater()) return 'Il faut avoir les pieds au sec et sur le sol.'
+  var allie = typeof atheriaMemeAlliance === 'function' && atheriaMemeAlliance(porteur, porte)
+  if (!allie) {
+    if (typeof atheriaPvpProtectionMin === 'function' && (atheriaPvpProtectionMin(porteur) > 0 || atheriaPvpProtectionMin(porte) > 0))
+      return 'Pendant les 5 premières heures, on ne porte que les gens de son alliance.'
+    if (atheriaPortageZoneSure(porte)) return 'Ici, personne n\'emmène quelqu\'un qui n\'est pas de son alliance.'
+  }
+  return ''
+}
+
+function atheriaPortageCommande(server, c) {
+  server.runCommandSilent(c)
+}
+
+// modificateur de saut posé et retiré directement (une commande ne trouve plus le joueur pendant sa déconnexion)
+var PORTAGE_ATTR = { id: null }
+function atheriaPortageSaut(p, actif) {
+  try {
+    var RL = Java.loadClass('net.minecraft.resources.ResourceLocation'), AM = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier')
+    var Attrs = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes')
+    if (!PORTAGE_ATTR.id) PORTAGE_ATTR.id = RL.parse('atheria:portage')
+    var inst = p.getAttribute(Attrs.JUMP_STRENGTH)
+    if (!inst) return
+    inst['removeModifier(net.minecraft.resources.ResourceLocation)'](PORTAGE_ATTR.id)
+    if (actif) inst.addTransientModifier(new AM(PORTAGE_ATTR.id, PORTAGE.saut, Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation').ADD_VALUE))
+  } catch (e) {
+    console.error('[Atheria portage] saut : ' + e)
+  }
+}
+
+function atheriaPortagePrendre(porteur, porte) {
+  var refus = atheriaPortageRefus(porteur, porte)
+  if (refus) { atheriaHudAction(porteur, 'minecraft:barrier', refus, 'rouge'); return false }
+  if (!porte['startRiding(net.minecraft.world.entity.Entity,boolean)'](porteur, true)) return false
+  PORTAGE.liens[String(porteur.uuid)] = String(porte.uuid)
+  porteur.persistentData.putInt('atheria_portage_accroupi', 0)
+  var server = porteur.server
+  atheriaPortageSaut(porteur, true)
+  porteur.potionEffects.add('minecraft:slowness', 60, PORTAGE.lenteur, false, false)
+  server.runCommandSilent('playsound minecraft:item.armor.equip_leather player @a ' + porteur.x + ' ' + porteur.y + ' ' + porteur.z + ' 0.8 0.8')
+  porteur.sendData('atheria_portage', { etat: 'porte', nom: String(porte.username) })
+  porte.sendData('atheria_portage', { etat: 'porte_par', nom: String(porteur.username) })
+  if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(porteur, 'portage', 0)
+  console.info('[Atheria portage] ' + porteur.username + ' porte ' + porte.username)
+  return true
+}
+
+// pose le porté au sol derrière le porteur, sur un bloc où il ne s'étouffe pas
+function atheriaPortagePoser(porteur, raison) {
+  var k = String(porteur.uuid), porte = atheriaPortageDe(porteur)
+  delete PORTAGE.liens[k]
+  var server = porteur.server
+  atheriaPortageSaut(porteur, false)
+  atheriaPortageCommande(server, 'effect clear ' + porteur.username + ' minecraft:slowness')
+  porteur.sendData('atheria_portage', { etat: 'fin' })
+  if (!porte) return
+  porte.sendData('atheria_portage', { etat: 'fin' })
+  if (atheriaMemeJoueur(porte.getVehicle(), porteur)) porte.stopRiding()
+  if (String(porte.level.dimension) == String(porteur.level.dimension)) {
+    var yaw = (typeof lcRegard === 'function' ? lcRegard(porteur)[0] : porteur.getYaw()) * Math.PI / 180
+    var x = porteur.x + Math.sin(yaw) * 0.9, z = porteur.z - Math.cos(yaw) * 0.9, y = porteur.y
+    var BP = Java.loadClass('net.minecraft.core.BlockPos')
+    var lvl = porteur.level, pos = BP.containing(x, y, z)
+    if (!lvl.getBlockState(pos).getCollisionShape(lvl, pos).isEmpty() || !lvl.getBlockState(pos.above()).getCollisionShape(lvl, pos.above()).isEmpty()) { x = porteur.x; z = porteur.z }
+    porte.teleportTo(x, y, z)
+  }
+  if (raison) atheriaHudAction(porteur, 'minecraft:leather_chestplate', raison, 'ambre')
+  console.info('[Atheria portage] ' + porteur.username + ' pose ' + porte.username + (raison ? ' (' + raison + ')' : ''))
+}
+
+// prendre : accroupi, main vide, clic droit sur un joueur à terre
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$EntityInteract', event => {
+  try {
+    var p = event.getEntity(), t = event.getTarget()
+    if (p.level.isClientSide() || String(event.getHand()) != 'MAIN_HAND') return
+    if (!t || !t.isPlayer() || !p.isShiftKeyDown() || !p.getMainHandItem().isEmpty()) return
+    if (String(p.getOffhandItem().id).indexOf('firstaid:') == 0) return   // soin en main gauche : First Aid s'en charge
+    if (!atheriaATerre(t)) return
+    if (atheriaPortagePrendre(p, t)) event.setCanceled(true)
+  } catch (e) {
+    console.error('[Atheria portage] prise : ' + e)
+  }
+})
+
+// mains prises : pas de tir ni de coup
+NativeEvents.onEvent('com.tacz.guns.api.event.common.GunShootEvent', event => {
+  var p = event.getShooter()
+  if (!p || !p.isPlayer() || p.level.isClientSide() || !PORTAGE.liens[String(p.uuid)]) return
+  event.setCanceled(true)
+  atheriaHudAction(p, 'minecraft:leather_chestplate', 'Tu as les mains prises : pose-le d\'abord.', 'ambre')
+})
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.AttackEntityEvent', event => {
+  var p = event.getEntity()
+  if (!p || p.level.isClientSide() || !PORTAGE.liens[String(p.uuid)]) return
+  event.setCanceled(true)
+})
+
+ServerEvents.tick(event => {
+  var server = event.server
+  if (server.tickCount % PORTAGE.periode != 3) return
+  // porteurs en cours
+  Object.keys(PORTAGE.liens).forEach(k => {
+    var UUID = Java.loadClass('java.util.UUID')
+    var porteur = server.getPlayerList().getPlayer(UUID.fromString(k))
+    var porte = server.getPlayerList().getPlayer(UUID.fromString(PORTAGE.liens[k]))
+    if (!porteur) { delete PORTAGE.liens[k]; if (porte && porte.isPassenger()) porte.stopRiding(); return }
+    var raison = null
+    if (!porte) raison = 'Il n\'est plus là.'
+    else if (!atheriaMemeJoueur(porte.getVehicle(), porteur)) raison = porte.isAlive() ? '' : 'Il n\'a pas tenu.'
+    else if (!porte.isAlive()) raison = 'Il n\'a pas tenu.'
+    else if (!atheriaATerre(porte)) raison = 'Il revient à lui : tu le poses.'
+    else if (!porteur.isAlive() || atheriaATerre(porteur)) raison = 'Tu t\'effondres : il glisse de ton dos.'
+    else if (porteur.isPassenger()) raison = 'Tu le poses pour monter.'
+    else if (porteur.onClimbable()) raison = 'Impossible de grimper en le portant : tu le poses.'
+    else if (porteur.isInWater() && porteur.isUnderWater()) raison = 'Trop profond pour le porter.'
+    else if (typeof atheriaCineProtege === 'function' && (atheriaCineProtege(porteur) || atheriaCineProtege(porte))) raison = ''
+    if (raison !== null) { atheriaPortagePoser(porteur, raison); return }
+    // poser : accroupi 1,5 s
+    var d = porteur.persistentData, n = porteur.isShiftKeyDown() ? d.getInt('atheria_portage_accroupi') + PORTAGE.periode : 0
+    d.putInt('atheria_portage_accroupi', n)
+    if (n >= PORTAGE.poserTicks) { atheriaPortagePoser(porteur, ''); return }
+    if (n > 0) atheriaHudAction(porteur, 'minecraft:leather_chestplate', 'Tu le poses...', '', n / PORTAGE.poserTicks)
+    if (server.tickCount % 40 < PORTAGE.periode) porteur.potionEffects.add('minecraft:slowness', 60, PORTAGE.lenteur, false, false)
+    porteur.setSprinting(false)
+  })
+  // astuce : un joueur debout, main vide, près d'un joueur à terre que personne ne porte
+  if (server.tickCount % 40 != 3) return
+  server.players.forEach(p => {
+    if (!p.isAlive() || PORTAGE.liens[String(p.uuid)] || atheriaATerre(p) || !p.getMainHandItem().isEmpty()) return
+    var r2 = PORTAGE.rayonAstuce * PORTAGE.rayonAstuce, cible = null
+    p.level.getPlayers().forEach(q => { if (!cible && !atheriaMemeJoueur(q, p) && !q.isPassenger() && q.distanceToSqr(p) <= r2 && atheriaATerre(q)) cible = q })
+    if (!cible) return
+    var d = p.persistentData
+    if (Date.now() - d.getLong('atheria_portage_astuce') < 20000) return
+    d.putLong('atheria_portage_astuce', Date.now())
+    // texte avec les touches du joueur : le client remplace {sneak} et {use} par ses vraies touches
+    p.sendData('atheria_portage', { etat: 'astuce', nom: String(cible.username), refus: atheriaPortageRefus(p, cible) })
+  })
+})
+
+PlayerEvents.loggedOut(event => {
+  var p = event.player, k = String(p.uuid)
+  if (PORTAGE.liens[k]) atheriaPortagePoser(p, '')
+  // porté qui part : on retrouve son porteur par le lien (sa monture est déjà retirée à ce moment)
+  Object.keys(PORTAGE.liens).forEach(c => {
+    if (PORTAGE.liens[c] != k) return
+    var porteur = p.server.getPlayerList().getPlayer(Java.loadClass('java.util.UUID').fromString(c))
+    if (porteur) atheriaPortagePoser(porteur, 'Il n\'est plus là.')
+    else delete PORTAGE.liens[c]
+  })
+})
+
+// changement de monde : la monture saute de toute façon
+PlayerEvents.respawned(event => {
+  var p = event.player
+  if (PORTAGE.liens[String(p.uuid)]) atheriaPortagePoser(p, '')
+})
+
+// une cinématique qui commence pose tout de suite (appelée aussi par atheria_cinematiques_protection.js si présent)
+function atheriaPortageLibrer(p) {
+  if (PORTAGE.liens[String(p.uuid)]) atheriaPortagePoser(p, '')
+  var porteur = atheriaPorteur(p)
+  if (porteur) atheriaPortagePoser(porteur, '')
+}
+
+ServerEvents.loaded(event => { PORTAGE.liens = {} })
+// sécurité : un ancien modificateur (version d'essai, arrêt brutal) ne reste jamais
+PlayerEvents.loggedIn(event => { atheriaPortageSaut(event.player, false) })
+
+ServerEvents.commandRegistry(event => {
+  var Commands = event.commands, Arg = event.arguments
+  event.register(Commands.literal('atheria_portage').requires(s => s.hasPermission(2))
+    .then(Commands.literal('prendre').then(Commands.argument('porteur', Arg.PLAYER.create(event)).then(Commands.argument('porte', Arg.PLAYER.create(event))
+      .executes(ctx => atheriaPortagePrendre(Arg.PLAYER.getResult(ctx, 'porteur'), Arg.PLAYER.getResult(ctx, 'porte')) ? 1 : 0))))
+    .then(Commands.literal('poser').then(Commands.argument('porteur', Arg.PLAYER.create(event))
+      .executes(ctx => { atheriaPortagePoser(Arg.PLAYER.getResult(ctx, 'porteur'), ''); return 1 })))
+    .then(Commands.literal('etat').executes(ctx => { console.info('[Atheria portage] liens ' + JSON.stringify(PORTAGE.liens)); return 1 })))
+})

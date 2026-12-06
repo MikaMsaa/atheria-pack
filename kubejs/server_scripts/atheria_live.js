@@ -124,6 +124,7 @@ function atheriaLivePayer(p, m) {
   var d = m.dus[p.username]
   if (!d) return false
   if (d.bons > 0) p.server.runCommandSilent('give ' + p.username + ' atheria:bon_caf ' + d.bons)
+  if (d.bons > 0) if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'live', d.bons)
   d.objets.forEach(o => p.server.runCommandSilent('give ' + p.username + ' ' + o[0] + ' ' + o[1]))
   d.tags.forEach(t => p.addTag(t))
   atheriaHudBanniere(p, 'quete', 'Soirée live', d.textes.length ? d.textes[0] : 'Ta récompense', (d.bons > 0 ? d.bons + ' bons CAF' : '') + (d.objets.length ? (d.bons > 0 ? ', ' : '') + 'un insigne et l\'objet de la soirée' : '') + '.')
@@ -227,6 +228,7 @@ function atheriaLiveConnexion(p) {
   if (manquees.length) {
     var bons = manquees.length * LIVE.bonsConsolation
     server.runCommandSilent('give ' + p.username + ' atheria:bon_caf ' + bons)
+    if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'live_consolation', bons)
     server.scheduleInTicks(300, () => atheriaHudAction(p, 'atheria:bon_caf', 'Tu as manqué ' + (manquees.length > 1 ? manquees.length + ' soirées' : '« ' + manquees[0].titre + ' »') + ' : ' + bons + ' bons de consolation.', 'ambre'))
   }
   if (change) atheriaLiveMemoireEcrire(server, m)

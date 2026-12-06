@@ -169,6 +169,7 @@ function atheriaCoupeursRepondre(p, payer, silence) {
   groupe.forEach(q => { q.persistentData.remove('atheria_peage_fin'); if (typeof atheriaHud === 'function') atheriaHud(q, { t: 'ecran', genre: 'fermer' }) })
   if (payer) {
     if (atheriaCompter(p, 'atheria:bon_caf') >= prix && atheriaRetirer(p, 'atheria:bon_caf', prix) === prix) {
+      if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'peage_coupeurs', -prix)
       groupe.forEach(q => {
         q.persistentData.putLong('atheria_laissez_passer', Date.now() + COUPEURS.laissezPasserMin * 60 * 1000)
         atheriaHudBanniere(q, 'fin', 'Péage payé', q == p ? 'En règle pour deux heures' : p.username + ' a payé pour le groupe', '« Merci pour l\'entretien des routes. On fera passer le mot. »')

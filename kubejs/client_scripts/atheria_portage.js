@@ -1,0 +1,99 @@
+// Atheria - dessin du portage d'un joueur à terre (serveur : server_scripts/atheria_portage.js, Mika 6/12).
+// Le porté monte sur le porteur (lien de monture, synchronisé par le jeu : tous les clients le voient sans paquet).
+// Ici, pour chaque porté visible :
+//  - il est couché en travers des épaules du porteur (First Aid le garde allongé), tourné avec lui ;
+//  - les gestes : le porteur tient le porté d'un bras (emote porter_dos), le porté pend, inerte (emote porte_dos).
+//    À la première personne, on ne joue pas le geste du porteur sur soi (la caméra pencherait vers le sol).
+//  - l'astuce envoyée par le serveur affiche les VRAIES touches du joueur (Accroupir, Utiliser), même réassignées.
+var PORTAGE_CLIENT = {
+  // réglages de position (blocs) : hauteur sous la place de passager, décalage vers l'arrière du porteur,
+  // décalage le long du corps couché (pour centrer le corps sur les épaules)
+  dy: -0.62, recul: 0.18, long: -0.9,
+  vus: {},
+  emotes: null
+}
+try { PORTAGE_CLIENT.emotes = Java.loadClass('fr.atheria.emotes.Emotes') } catch (e) { }
+
+function atheriaPortageClientLerp(a, b, t) {
+  var d = ((b - a) % 360 + 540) % 360 - 180
+  return a + d * t
+}
+
+NativeEvents.onEvent('net.neoforged.neoforge.client.event.RenderPlayerEvent$Pre', event => {
+  try {
+    var p = event.getEntity(), v = p.getVehicle()
+    if (!v || !v.isPlayer()) return
+    var pt = event.getPartialTick()
+    var yaw = atheriaPortageClientLerp(v.yBodyRotO, v.yBodyRot, pt)
+    // le porté tourne avec le porteur, couché en travers (90° de son axe)
+    p.yBodyRotO = p.yBodyRot = yaw + 90
+    p.yHeadRotO = p.yHeadRot = yaw + 90
+    var ps = event.getPoseStack()
+    ps.pushPose()
+    var r = yaw * Math.PI / 180, rc = (yaw + 90) * Math.PI / 180
+    // arrière du porteur : -(direction du regard) ; le long du corps couché : direction (yaw + 90)
+    var dx = Math.sin(r) * PORTAGE_CLIENT.recul - (-Math.sin(rc)) * PORTAGE_CLIENT.long
+    var dz = -Math.cos(r) * PORTAGE_CLIENT.recul - Math.cos(rc) * PORTAGE_CLIENT.long
+    ps.translate(dx, PORTAGE_CLIENT.dy + (v.isCrouching() ? 0.25 : 0), dz)
+    PORTAGE_CLIENT.vus[p.getId()] = true
+  } catch (e) {
+    console.error('[Atheria portage] dessin : ' + e)
+  }
+})
+
+NativeEvents.onEvent('net.neoforged.neoforge.client.event.RenderPlayerEvent$Post', event => {
+  var p = event.getEntity()
+  if (!PORTAGE_CLIENT.vus[p.getId()]) return
+  delete PORTAGE_CLIENT.vus[p.getId()]
+  event.getPoseStack().popPose()
+})
+
+// gestes, rafraîchis chaque seconde (l'emote se prolonge sans recommencer)
+NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post', event => {
+  var mc = Client
+  if (!mc.level || !mc.player || mc.level.getGameTime() % 10 != 0 || !PORTAGE_CLIENT.emotes) return
+  try {
+    var premiere = mc.options.getCameraType().isFirstPerson()
+    mc.level.players().forEach(p => {
+      var v = p.getVehicle()
+      if (!v || !v.isPlayer()) return
+      PORTAGE_CLIENT.emotes.jouer(p.getId(), 'porte_dos', 30)
+      if (!(premiere && v.getId() == mc.player.getId())) PORTAGE_CLIENT.emotes.jouer(v.getId(), 'porter_dos', 30)
+    })
+  } catch (e) {
+    console.error('[Atheria portage] gestes : ' + e)
+  }
+})
+
+// messages du serveur, avec les touches réelles du joueur
+var PORTAGE_HUD = null
+try { PORTAGE_HUD = Java.loadClass('fr.atheria.hud.AtheriaHud') } catch (e) { }
+
+function atheriaPortageTouche(k) {
+  try { return String(k.getTranslatedKeyMessage().getString()) } catch (e) { return '?' }
+}
+
+function atheriaPortageAction(icone, texte, couleur) {
+  if (!PORTAGE_HUD) { Client.player.displayClientMessage(Text.of(texte), true); return }
+  var CT = Java.loadClass('net.minecraft.nbt.CompoundTag'), d = new CT()
+  d.putString('t', 'action'); d.putString('icone', icone); d.putString('texte', texte); d.putString('couleur', couleur || '')
+  PORTAGE_HUD.recevoir(d)
+}
+
+NetworkEvents.dataReceived('atheria_portage', event => {
+  try {
+    var d = event.data, etat = String(d.getString('etat')), o = Client.options
+    var acc = atheriaPortageTouche(o.keyShift), use = atheriaPortageTouche(o.keyUse)
+    if (etat == 'astuce') {
+      var refus = String(d.getString('refus'))
+      atheriaPortageAction('minecraft:leather_chestplate', refus ? d.getString('nom') + ' est à terre. ' + refus
+        : d.getString('nom') + ' est à terre. ' + acc + ' + ' + use + ' main vide : le porter sur ton dos.', refus ? 'ambre' : '')
+    } else if (etat == 'porte') {
+      atheriaPortageAction('minecraft:leather_chestplate', 'Tu portes ' + d.getString('nom') + '. Maintiens ' + acc + ' pour le poser.', 'vert')
+    } else if (etat == 'porte_par') {
+      atheriaPortageAction('minecraft:leather_chestplate', d.getString('nom') + ' te porte. ' + acc + ' pour descendre.', '')
+    }
+  } catch (e) {
+    console.error('[Atheria portage] message : ' + e)
+  }
+})

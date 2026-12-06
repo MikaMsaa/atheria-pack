@@ -137,6 +137,7 @@ ServerEvents.tick(event => {
     if (k <= 0) return
     var gain = k * AP.gainHeure
     server.runCommandSilent('give ' + p.username + ' atheria:bon_caf ' + gain)
+    if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'avantpostes', gain)
     atheriaHudRadio(p, 'avantpostes', 'Les avant-postes de ton alliance rapportent ' + gain + ' bons CAF.')
   })
 })

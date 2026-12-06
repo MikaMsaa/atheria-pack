@@ -22,7 +22,11 @@ var BUTIN_PALIERS = {
     [5, 0.20, 'atheria:inject/munitions_militaires'],
     [5, 0.10, 'atheria:inject/equipement_militaire'],
     [5, 0.04, 'atheria:inject/arme_longue'],
-    [5, 0.06, 'atheria:inject/explosifs']
+    [5, 0.06, 'atheria:inject/explosifs'],
+    // armes lourdes arrivées chaque lundi (calendrier atheria_calendrier_armes.js) : celles encore verrouillées
+    // sont retirées par atheria_armes_lourdes.js, il ne reste que les vagues déjà arrivées
+    [4, 0.01, 'atheria:inject/arme_lourde'],
+    [5, 0.02, 'atheria:inject/arme_lourde']
   ],
   // une rangée par ligne de cases (z), de l'ouest à l'est ; lettre a..f = palier 0..5, suivie du nombre de cases et « ; »
   grille: (
@@ -136,8 +140,23 @@ function atheriaBonusQuetes(p) {
   return b
 }
 
+// Plafond selon la semaine de la saison (Mika 6/12, « 30 jours de jeu » : le haut de gamme ne doit pas tomber trop tôt).
+// Avant l'ouverture (bêta) : pas de plafond. Semaine 1 (19/12 au 27/12) : palier 4 au plus, même au cœur de Mamoudzou
+// avec le chapitre 4 fini ; à partir du lundi 28/12 (première vague d'armes lourdes) : palier 5.
+// [date (heure de La Réunion), plafond à partir de cette date]
+var BUTIN_SAISON = [
+  ['2026-12-19T00:00:00+04:00', 4],
+  ['2026-12-28T00:00:00+04:00', 5]
+]
+function atheriaPlafondSaison(ms) {
+  var t = ms == null ? Date.now() : ms, plafond = BUTIN_PALIERS.max
+  BUTIN_SAISON.forEach(v => { if (t >= Date.parse(v[0])) plafond = v[1] })
+  return plafond
+}
+
 function atheriaPalierButin(p) {
-  return Math.min(BUTIN_PALIERS.max, atheriaPalierLieu(Math.floor(p.x), Math.floor(p.y), Math.floor(p.z)) + atheriaBonusQuetes(p))
+  var brut = atheriaPalierLieu(Math.floor(p.x), Math.floor(p.y), Math.floor(p.z)) + atheriaBonusQuetes(p)
+  return Math.min(BUTIN_PALIERS.max, atheriaPlafondSaison(), brut)
 }
 
 LootJS.modifiers(event => {
