@@ -132,6 +132,8 @@ function atheriaCoupeursMembres(server, chef) {
 
 function atheriaCoupeursArreter(p) {
   var groupe = atheriaCoupeursGroupe(p), now = Date.now()
+  // carte de survivant avec la mention « Péage RN1 réglé » : les hommes de Bacar laissent passer (une fois par jour)
+  if (typeof atheriaSurvPeage === 'function' && atheriaSurvPeage(p, groupe)) { p.persistentData.putLong('atheria_coupeurs_dernier', now); return }
   // prix par tête ; un joueur qui a déjà son laissez-passer ne paie pas une deuxième fois
   var tetes = groupe.filter(q => q == p || !(q.persistentData.getLong('atheria_laissez_passer') > now)).length
   var stade = atheriaCoupeursStade(p), prix = COUPEURS.peage[Math.min(5, stade)] * tetes
