@@ -4,7 +4,7 @@
 
 		[action.parcool.fast_run]
 			#Allowed Values: DOWN_KEY, TOGGLE, ALWAYS
-			input = "DOWN_KEY"
+			input = "ALWAYS"
 
 		[action.parcool.horizontal_wall_run]
 			#Allowed Values: DOWN_KEY, TOGGLE, ALWAYS
@@ -12,7 +12,7 @@
 
 		[action.parcool.fast_swim]
 			#Allowed Values: DOWN_KEY, TOGGLE, ALWAYS
-			input = "DOWN_KEY"
+			input = "ALWAYS"
 
 		[action.parcool.crawl]
 			#Allowed Values: DOWN_KEY, TOGGLE, ALWAYS
@@ -20,7 +20,7 @@
 
 		[action.parcool.hang_on]
 			#Allowed Values: DOWN_KEY, TOGGLE, ALWAYS
-			input = "ALWAYS"
+			input = "DOWN_KEY"
 
 		[action.parcool.hang_down]
 			#Allowed Values: DOWN_KEY, TOGGLE, ALWAYS
