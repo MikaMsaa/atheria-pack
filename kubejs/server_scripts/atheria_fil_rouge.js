@@ -180,7 +180,7 @@ function atheriaFilLibre(level, p) {
 }
 function atheriaFilVoit(level, a, b) {
   var dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2]
-  var n = Math.max(1, Math.ceil(Math.sqrt(dx * dx + dy * dy + dz * dz) / 0.4))
+  var n = Math.max(1, Math.ceil(Math.sqrt(dx * dx + dy * dy + dz * dz) / 0.12))   // pas fin : une vitre (2 pixels) se voyait au travers (essai du 6/12)
   for (var i = 0; i <= n; i++) if (!atheriaFilLibre(level, [a[0] + dx * i / n, a[1] + dy * i / n, a[2] + dz * i / n])) return false
   return true
 }
@@ -189,7 +189,7 @@ function atheriaFilVoit(level, a, b) {
 // avance doucement de 0,9 bloc ; tout le trajet dans l'air et rien entre la caméra et la cible.
 function atheriaFilPlan(level, C, lieu) {
   // un PNJ en plan taille ; un lieu (tableau, panneau, mur) un peu plus large et un peu plus haut, pour le voir en entier
-  var angles = [0, 25, -25, 50, -50, 75, -75, 105, -105, 135, -135, 165, -165], dists = lieu ? [5.6, 4.6, 3.6] : [3.6, 4.6, 2.8], h = lieu ? 0.9 : 0.35
+  var angles = [0, 25, -25, 50, -50, 75, -75, 105, -105, 135, -135, 165, -165], dists = lieu ? [5.6, 4.6, 3.6] : [3.6, 4.6, 2.8], h = lieu ? 0.9 : 0.75   // PNJ : un peu au-dessus des yeux, pour voir par-dessus un comptoir (Eniy, 6/12)
   for (var d = 0; d < dists.length; d++) for (var i = 0; i < angles.length; i++) {
     var a = angles[i] * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a)
     var vx = C[3] * ca - C[4] * sa, vz = C[3] * sa + C[4] * ca
@@ -487,4 +487,14 @@ ServerEvents.commandRegistry(event => {
     atheriaFilRappel(p, e)
     return 1
   }))
+  // staff et tournages (kit 60 i/s du PC) : /atheria_fil_zoom <joueur> <quête> rejoue le zoom de repérage d'une étape
+  var A = event.arguments
+  event.register(event.commands.literal('atheria_fil_zoom').requires(s => s.hasPermission(2))
+    .then(event.commands.argument('joueur', A.PLAYER.create(event))
+      .then(event.commands.argument('quete', A.WORD.create(event)).executes(ctx => {
+        var p = A.PLAYER.getResult(ctx, 'joueur'), hex = String(A.WORD.getResult(ctx, 'quete')).toUpperCase()
+        var ok = !!FIL.etapes[hex] && atheriaFilZoom(p, { hex: hex, quete: hex, avance: 0 })
+        console.info('[Atheria fil rouge] zoom ' + hex + ' pour ' + p.username + ' : ' + (ok ? 'parti' : 'refusé'))
+        return ok ? 1 : 0
+      }))))
 })
