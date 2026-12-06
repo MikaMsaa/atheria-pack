@@ -127,7 +127,7 @@ function atheriaLivePayer(p, m) {
   if (d.bons > 0) if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'live', d.bons)
   d.objets.forEach(o => p.server.runCommandSilent('give ' + p.username + ' ' + o[0] + ' ' + o[1]))
   d.tags.forEach(t => p.addTag(t))
-  atheriaHudBanniere(p, 'quete', 'Soirée live', d.textes.length ? d.textes[0] : 'Ta récompense', (d.bons > 0 ? d.bons + ' bons CAF' : '') + (d.objets.length ? (d.bons > 0 ? ', ' : '') + 'un insigne et l\'objet de la soirée' : '') + '.')
+  atheriaHudBanniere(p, 'quete', 'Récompense', d.textes.length ? d.textes[0] : 'Ta récompense', (d.bons > 0 ? d.bons + ' bons CAF' : '') + (d.objets.length ? (d.bons > 0 ? ', ' : '') + 'un insigne et l\'objet de la soirée' : '') + '.')
   delete m.dus[p.username]
   return true
 }
@@ -165,10 +165,11 @@ function atheriaLiveTerminer(server, e, recompenser) {
     if (d) d.textes.unshift(def.titre + ' : ' + (i + 1) + (i ? 'e' : 'er') + ', ' + LIVE.points[i] + ' points d\'honneur')
     if (i == 0 && def.titreGagnant) atheriaLiveDonner(server, m, x[0], 0, [], ['titre_' + def.titreGagnant[0]], null)
   })
-  m.soirees.push({ nom: e.nom, titre: def.titre, fin: Date.now(), presents: Object.keys(presents) })
+  // sansConsolation (première nuit de horde) : pas de part pour les absents, ce n'est pas une soirée annoncée
+  if (!def.sansConsolation) m.soirees.push({ nom: e.nom, titre: def.titre, fin: Date.now(), presents: Object.keys(presents) })
   var podium = classement.slice(0, 3).map(x => x[0])
   var resume = podium.length ? podium[0] + ' gagne' + (podium.length > 1 ? ' devant ' + podium.slice(1).join(' et ') : '') : 'personne n\'a marqué de points'
-  if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:firework_rocket', 'Soirée « ' + def.titre + ' » : ' + resume + '.', 'or')
+  if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:firework_rocket', (def.surtitre ? def.titre : 'Soirée « ' + def.titre + ' »') + ' : ' + resume + '.', 'or')
   atheriaHudRadioTous(server, def.radio || 'semaine', 'C\'est fini. ' + resume.charAt(0).toUpperCase() + resume.substring(1) + '. Merci à tous les présents.', def.titre + ' :')
   server.players.forEach(p => atheriaLivePayer(p, m))
   atheriaLiveMemoireEcrire(server, m)
@@ -194,7 +195,7 @@ ServerEvents.tick(event => {
         e.phase = 'encours'
         e.t0 = Date.now()
         var c0 = atheriaLiveCtx(server, e)
-        c0.banniere('evenement', 'Soirée live', def.titre, def.consigne || def.annonce)
+        c0.banniere('evenement', def.surtitre || 'Soirée live', def.titre, def.consigne || def.annonce)
         if (def.debut) def.debut(c0)
         atheriaLiveMusique(server, e, LIVE_MUSIQUES[e.nom] || 'tension')
       }

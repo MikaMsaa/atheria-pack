@@ -123,6 +123,8 @@ function atheriaEchEnvoyer(p, onglet, message, ok) {
 function atheriaEchOuvrir(p, onglet) {
   atheriaEchExpirer(p.server)
   p.persistentData.putLong('atheria_echange_ecran', Date.now())
+  // quête « Le marché gris » (chapitre 1, visite de Longoni) : avoir ouvert le tableau une fois
+  if (!p.tags.contains('q_ch1_tableau')) p.addTag('q_ch1_tableau')
   return atheriaEchEnvoyer(p, onglet, '', false)
 }
 
