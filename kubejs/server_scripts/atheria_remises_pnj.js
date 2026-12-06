@@ -12,6 +12,16 @@ var REMISES = {
     ['r_cle_kayssi', '75904C602107C24C', '0EC6', 'atheria:cle_galeries', ['choix_ch1_paf', 'choix_ch1_passeurs']],
     ['r_prevenir_kamel', '241F0E35768EBFE6', '733D21DB13693196', null, ['choix_ch1_paf', 'choix_ch1_passeurs']]
   ],
+  // achats chez un PNJ que le récit impose : [tag lu par le dialogue, quête, tâche, objet] ; tag tant que l'étape attend
+  // l'objet et que le joueur ne l'a pas. La copie de la cassette « version Eniy » (archive 6) s'achète 10 bons chez Eniy :
+  // elle traînait gratuitement dans un coffre de son stand.
+  achats: [
+    ['r_archive6_eniy', '268A32CB5BC72FD1', '1845AEABEFFAC34D', 'atheria:archive_06']
+  ],
+  // objets retirés d'un coffre précis à l'ouverture : [x, y, z, objet]
+  retraits: [
+    [2522, 64, -3115, 'atheria:archive_06']
+  ],
   J: null
 }
 
@@ -52,6 +62,25 @@ PlayerEvents.tick(event => {
     var a = p.tags.contains(r[0])
     if (ok && !a) p.tags.add(r[0])
     if (!ok && a) p.tags.remove(r[0])
+  })
+  REMISES.achats.forEach(r => {
+    var ok = false
+    try { ok = remisePossible(p, [r[0], r[1], r[2], null, []]) && pitieCompte(p, r[3]) == 0 } catch (e) { }
+    var a = p.tags.contains(r[0])
+    if (ok && !a) p.tags.add(r[0])
+    if (!ok && a) p.tags.remove(r[0])
+  })
+})
+
+PlayerEvents.chestOpened(event => {
+  var b = null
+  try { var i = event.getInventory().getInfo().getInfoPos(); b = [Number(i.getX()), Number(i.getY()), Number(i.getZ())] } catch (e) { }
+  if (!b) return
+  REMISES.retraits.forEach(r => {
+    if (b[0] != r[0] || b[1] != r[1] || b[2] != r[2]) return
+    var inv = event.getInventory()
+    for (var k = 0; k < inv.getContainerSize(); k++) if (String(inv.getItem(k).id) === r[3]) inv.removeItemNoUpdate(k)
+    inv.setChanged()
   })
 })
 
