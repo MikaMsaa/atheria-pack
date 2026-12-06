@@ -107,9 +107,13 @@ Comme dans tout jeu en ligne, le serveur voit ce que tu fais en jeu. En plus :
 - pour l'outil `/bug`, le serveur garde en mémoire **les 90 dernières secondes de jeu** de chaque joueur
   (position, vie, combats, messages et commandes, blocs posés). Cette mémoire s'efface en continu et n'est écrite
   que quand quelqu'un fait `/bug`, pour aider Mika à corriger le problème ;
-- **captures pour /bug** (bêta-testeurs, désactivé par défaut) : si tu l'acceptes, le jeu garde les 5 dernières
-  images **du jeu seulement** (jamais ton bureau ni une autre fenêtre). Elles partent au serveur Atheria uniquement
-  quand tu fais `/bug`. Un voyant « REC » est allumé quand c'est actif.
+- **captures pour /bug** (activé par défaut, tu peux le couper à l'accueil ou dans le fichier ci-dessous) : le jeu
+  garde les 5 dernières images **du jeu seulement** (jamais ton bureau ni une autre fenêtre). Elles partent au serveur
+  Atheria uniquement quand tu fais `/bug`. Un voyant « REC » est allumé quand c'est actif ;
+- **mesures du PC pour /bug** : quand tu fais `/bug`, et seulement à ce moment, le jeu joint ses mesures pour aider à
+  comprendre le problème : images par seconde des 2 dernières minutes, gels, mémoire du jeu et du PC, processeur,
+  carte graphique, lanceur, réglages du jeu, ping et dernières erreurs du journal du jeu (les chemins qui
+  contiendraient ton nom de compte Windows sont masqués).
 
 **Ce que les admins peuvent voir.** Les admins du serveur (op) ont des outils de modération : regarder
 l'inventaire ou le coffre de l'Ender d'un joueur connecté (pour vérifier une triche ou rendre un objet perdu), et
@@ -133,7 +137,7 @@ Tu peux le modifier à tout moment avec le Bloc-notes ; le jeu le relit tout seu
 |---|---|---|
 | `optimisation_auto` | `oui` / `non` | `oui` |
 | `micro_ouvert` | `oui` / `non` | `oui` |
-| `relance_memoire` | `demander` / `auto` | `demander` |
-| `captures_bug` | `oui` / `non` | `non` |
+| `relance_memoire` | `auto` (toujours, depuis l'installateur 1.1.6) | `auto` |
+| `captures_bug` | `oui` / `non` | `oui` (depuis l'installateur 1.1.6) |
 
 Une question, un doute ? Demande à Mika sur le serveur ou sur Discord.
