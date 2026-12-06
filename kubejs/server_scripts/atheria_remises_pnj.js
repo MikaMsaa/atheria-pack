@@ -20,7 +20,8 @@ var REMISES = {
   ],
   // objets retirés d'un coffre précis à l'ouverture : [x, y, z, objet]
   retraits: [
-    [2522, 64, -3115, 'atheria:archive_06']
+    [2522, 64, -3115, 'atheria:archive_06'],
+    [2556, 70, -3067, 'atheria:archive_02']   // la liste vient du panneau des exécutions (atheria_panneau_executions.js)
   ],
   J: null
 }

@@ -30,7 +30,7 @@ var FIL = {
     '731C1C8D4812CD82': [2367, -3087, 'Mzé Chébani, les Ateliers', 'dialogue.chef_atelier', 'Karibou ! Viens voir les Ateliers, c\'est ouvert à tout le monde.', 'Mzé Chébani t\'ouvre les Ateliers. Va le voir.'],
     '5C69C7C8BACB3868': [2526, -3114, 'Eniy, camp des conteneurs', 'dialogue.eniy', 'Hé, client ! Approche, j\'ai des affaires pour toi.', 'Eniy fait ses affaires au camp des conteneurs. Va le voir.'],
     '3DC562D7135D9519': [2504, -3118, 'Tableau d\'échange, marché gris', null, null, 'Le marché gris d\'Eniy : à côté de son stand, le tableau d\'échange sert à troquer entre survivants.', 65.6, 'dialogue.eniy'],
-    '157159353B183695': [2556, -3067, 'Panneau des exécutions, quai', null, null, 'Va lire le panneau des exécutions, sur le quai.', 70.6],
+    '157159353B183695': [2543, -3064, 'Panneau des exécutions, quai', null, null, 'Va lire le panneau des exécutions, sur le quai.', 67.5],
     '48311CE445AC1AFC': [2530, -2020, 'Majicavo, maisons de la patrouille', null, null, 'La patrouille n\'est pas rentrée de Majicavo.', 67.6],
     '452E341A6D89534B': [2158, -2762, 'Kamel, entrée des galeries', 'dialogue.kamel_galeries', 'Psst. Par ici. Pas trop fort.', 'Kamel t\'attend à l\'entrée des galeries. Discrètement.'],
     // la caisse d'abord (entrepôt de la PAF, au port), puis Kamel la reçoit en main propre (atheria_remises_pnj.js)
