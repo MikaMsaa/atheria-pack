@@ -775,7 +775,12 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
     // dans les murs, aucun dégât ne passe (Easy NPC laisse passer les coups d'un joueur en créatif, entre autres)
     var q = atheriaHabQui(t)
     var mid = '' + event.getSource().type().msgId()
-    if (q && mid != 'genericKill' && mid != 'outOfWorld' && atheriaHabDansMurs(HAB.villes[q.n], t.x, t.z)) event.setCanceled(true)
+    if (q && mid != 'genericKill' && mid != 'outOfWorld' && atheriaHabDansMurs(HAB.villes[q.n], t.x, t.z)) {
+      event.setCanceled(true)
+      // bêta 6/12 (n°3) : « les coups sur la PAF ne font aucun dégât » ; le joueur sait maintenant pourquoi
+      if (a && a.isPlayer() && !a.isCreative() && typeof atheriaProtectionAvis == 'function')
+        atheriaProtectionAvis(a, 'Dans l\'enceinte, personne ne tombe sous tes coups. Mais la garde t\'a vu, et elle riposte.')
+    }
     // survivants cachés (monstres: false) : aucun infecté ne les blesse, Spore compris (Easy NPC ne retient que les monstres vanilla)
     if (q && HAB.villes[q.n].monstres === false && a && !a.isPlayer() && !a.tags.contains('ahab')) event.setCanceled(true)
     if (a && a.isPlayer()) atheriaHabAlerte(t, a)
