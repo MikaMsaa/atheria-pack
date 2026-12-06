@@ -5,10 +5,9 @@ var ATHERIA_GUIDE_TOUCHE = 293 // F4, libre dans le jeu de base et dans le pack
 var ATHERIA_LIVRETS = { 'mts:mts.handbook_car': 'vehicules', 'mts:mts.handbook_plane': 'aeronefs' }
 var ATHERIA_AIDES_FICHIER = 'kubejs/config/atheria_aides.json'
 var ATHERIA_AIDES = [
-  { id: 'arme', objet: /^tacz:modern_kinetic_gun/, texte: 'Arme : R recharger, G mode de tir, clic droit viser. Chaque tir attire les infectés.' },
+  // arme et parkour : leçons en bannière avec les vraies touches du joueur (server_scripts/atheria_didacticiel_bases.js)
   { id: 'soin', objet: /^firstaid:/, texte: 'Soins : clic droit avec l\'objet, puis choisis la partie du corps. J montre tes blessures.' },
-  { id: 'create', objet: /^create:/, texte: 'Create : survole un objet dans l\'inventaire et maintiens Z pour voir comment il marche.' },
-  { id: 'parkour', objet: /^parcool:/, texte: 'Parkour : CTRL pour courir vite, V pour t\'accrocher, Alt pour glisser, F pour amortir une chute.' }
+  { id: 'create', objet: /^create:/, texte: 'Create : survole un objet dans l\'inventaire et maintiens Z pour voir comment il marche.' }
 ]
 var atheriaGuideAppuye = false
 var atheriaAides = null
