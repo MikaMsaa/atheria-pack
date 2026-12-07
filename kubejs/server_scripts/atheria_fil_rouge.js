@@ -500,6 +500,12 @@ ServerEvents.tick(event => {
         } else atheriaFilRappel(p, e)
       }
       atheriaFilAppel(p, e, now)
+      // 7/12 (Mika : « un joueur qui lit peu ou pas du tout ») : pendant sa première heure, la piste au sol repart
+      // toute seule toutes les 40 s vers l'étape, sans Tab à tenir ; ensuite seulement sur Tab, au zoom et aux rappels
+      if (FIL.etapes[e.hex] && typeof atheriaProgDebutant === 'function' && atheriaProgDebutant(p)) {
+        s.piste = (s.piste || 0) + 1
+        if (s.piste % 2 == 0 && atheriaFilDistance(p, FIL.etapes[e.hex]) > 12) atheriaFilPiste(p, e.hex)
+      }
     } catch (x) {
       console.error('[Atheria fil rouge] ' + p.username + ' : ' + x)
     }

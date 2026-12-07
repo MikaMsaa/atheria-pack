@@ -19,7 +19,7 @@ var CLARTE = {
 }
 
 function clarteNet(s) {
-  return String(s == null ? '' : s).replace(/[§&][0-9a-fk-or]/g, '').replace(/★/g, '').replace(/\s+/g, ' ').trim()
+  return String(s == null ? '' : s).replace(/[§&][0-9a-fk-or]/g, '').replace(/[★▶]/g, '').replace(/\(commence ici\)/g, '').replace(/\s+/g, ' ').trim()
 }
 
 // Nom d'objet : le serveur n'a pas les traductions, le HUD remplace [[objet:id]] par le nom dans la langue du joueur
@@ -50,6 +50,7 @@ function clarteSurtitre(q) {
   var nom = clarteTitre(ch).replace(/^(Chapitre \d+) ?:.*$/, '$1')
   // court : le tampon « VALIDÉ » de la page se pose à droite du surtitre
   if (g == CLARTE.histoire) return 'Histoire · ' + nom
+  try { if (ch.getGroup().isDefaultGroup()) return 'Prologue' } catch (e) {}   // 7/12 : le prologue est en tête du livre, hors groupe
   return 'Annexe · ' + nom
 }
 
@@ -105,7 +106,37 @@ function clarteRecu(q, server) {
   })
   if (!recu.length) return ''
   if (recu.length > 4) recu = recu.slice(0, 4).concat(['…'])
-  return 'Reçu : ' + recu.join(', ') + ' (déjà dans ton inventaire).'
+  return 'Reçu : ' + recu.join(', ') + ' (dans ton inventaire, ou à tes pieds s\'il est plein).'
+}
+
+// 7/12 (joueurs qui lisent peu) : les objets reçus, pour les dessiner en grand sous la page (« id*n;… », 4 au plus)
+function clarteObjetsRecus(q) {
+  var l = []
+  q.getRewards().forEach(r => {
+    if (l.length >= 4) return
+    var type = ''
+    try { type = String(r.getType().getTypeForNBT()) } catch (e) {}
+    try {
+      if (type == 'item') {
+        var st = r.getItem(), id = String(st.getItem().builtInRegistryHolder().key().location()), n = 1
+        try { n = Number(r.getCount()) } catch (e) {}
+        if (id == 'tacz:ammo') {
+          var cal = String(st.getComponents().get(Java.loadClass('net.minecraft.core.component.DataComponents').CUSTOM_DATA).copyTag().getString('AmmoId'))
+          if (cal) id = 'tacz:ammo[custom_data={AmmoId:"' + cal + '"}]'
+        }
+        l.push(id + '*' + n)
+      } else if (type == 'xp' || type == 'xp_levels') l.push('minecraft:experience_bottle*1')
+    } catch (e) {}
+  })
+  // ce qui a validé la quête, dessiné à gauche (« objet de la tâche » > « objets reçus ») : le pourquoi sans lire
+  var t0 = ''
+  try {
+    var t = q.getTasksAsList().get(0), ty = String(t.getType().getTypeForNBT())
+    if (ty == 'item') t0 = String(t.getItemStack().getItem().builtInRegistryHolder().key().location()) + '*' + Number(t.getMaxProgress())
+    else if (ty == 'kill') t0 = 'minecraft:iron_sword*1'
+    else if (ty == 'structure' || ty == 'biome') t0 = 'minecraft:compass*1'
+  } catch (e) {}
+  return (t0 ? t0 + '>' : '') + l.join(';')
 }
 
 function clarteFin(ev) {
@@ -119,6 +150,7 @@ function clarteFin(ev) {
     if (!titre) return
     var sur = clarteSurtitre(q)
     var texte = [clartePourquoi(q, membres.size() > 1), clarteRecu(q, server)].filter(s => s).join(' ')
+    var objets = clarteObjetsRecus(q)
     if (!texte) texte = 'Ton livre de quêtes est à jour.'
     membres.forEach(p => {
       var k = String(p.uuid), now = server.tickCount, r = CLARTE.recents[k]
@@ -128,7 +160,7 @@ function clarteFin(ev) {
         r.tus++
         return
       }
-      atheriaHudBanniere(p, 'quete', sur, titre, texte)
+      atheriaHudBanniere(p, 'quete', sur, titre, texte, objets)
     })
   } catch (e) {
     console.error('[Atheria quêtes clarté] ' + e)
@@ -147,7 +179,7 @@ ServerEvents.tick(event => {
     var p = null
     server.players.forEach(x => { if (String(x.uuid) == k) p = x })
     if (p) atheriaHudBanniere(p, 'quete', 'Quêtes accomplies', r.tus == 1 ? 'Une autre quête accomplie' : r.tus + ' autres quêtes accomplies',
-      'Le détail est dans ton livre de quêtes. Les récompenses sont déjà dans ton inventaire.')
+      'Le détail est dans ton livre de quêtes. Les récompenses sont dans ton inventaire, ou à tes pieds s\'il était plein.')
   })
 })
 
