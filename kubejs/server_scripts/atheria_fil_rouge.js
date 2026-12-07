@@ -60,7 +60,7 @@ var FIL = {
     '787E9EDF134DE7C1': [-1010, -860, 'Le Refuge de Coconi', 'dialogue.zaida', null, 'Le Refuge se prépare à la lune de sang : rondins, fer et poudre.'],
     '28153527678D4A6C': [-1010, -860, 'Le Refuge de Coconi', null, null, 'Tiens une nuit au Refuge de Coconi, puis repousse les infectés.', 73.6]
   },
-  zoom: { min: 12, max: 110, glisse: 2.6, arret: 1.4, recul: 4.5 },
+  zoom: { min: 12, max: 110, glisse: 3.4, arret: 2.8, recul: 4.5 },   // 7/12 : 6 s (4 s, « trop court pour se repérer »)
   etat: {}               // nom -> { cle, depuis (ms de jeu sans avancée), rappels, prochainAppel }
 }
 try {
@@ -133,10 +133,14 @@ function atheriaFilCible(p, l) {
   }
   var dx = p.x - (l[0] + 0.5), dz = p.z - (l[1] + 0.5), dl = Math.sqrt(dx * dx + dz * dz) || 1
   if (pnj) {
-    // orientation de sa place (fixe), pas celle du moment : un geste ou un salut le fait tourner
+    // 7/12 (banc + vidéo PC : Mzé de profil, Rayek de dos) : l'orientation de sa tête, celle que les joueurs voient
+    // (Mzé regarde à 90 alors que sa place dit 0 ; le forcer côté serveur ne passe pas chez les clients). Le zoom part à
+    // 12 m au moins, donc pas pendant un salut à un joueur tout proche. Sa place seulement à défaut.
     var yaw = null
-    if (typeof PNJQ === 'object') PNJQ.places.forEach(pl => { if (pl[0] == l[3] && Math.abs(pl[1] - pnj.x) < 6 && Math.abs(pl[3] - pnj.z) < 6) yaw = pl[4] })
-    if (yaw == null) { try { yaw = Number(pnj.getYRot()) } catch (e) { yaw = 0 } }
+    try { yaw = Number(pnj.getYHeadRot()) } catch (e) { }
+    if (yaw == null || isNaN(yaw)) { try { yaw = Number(pnj.getYRot()) } catch (e) { } }
+    if ((yaw == null || isNaN(yaw)) && typeof PNJQ === 'object') PNJQ.places.forEach(pl => { if (pl[0] == l[3] && Math.abs(pl[1] - pnj.x) < 6 && Math.abs(pl[3] - pnj.z) < 6) yaw = pl[4] })
+    if (yaw == null || isNaN(yaw)) yaw = 0
     var a = yaw * Math.PI / 180
     return [pnj.x, pnj.y + 1.55, pnj.z, -Math.sin(a), Math.cos(a), true]
   }
@@ -158,7 +162,7 @@ function atheriaFilCible(p, l) {
     var f = null
     st.getProperties().forEach(pr => { if (String(pr.getName()) == 'facing') f = String(st.getValue(pr)) })
     var dirs = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] }
-    if (f && dirs[f]) return [l[0] + 0.5, y, l[1] + 0.5, dirs[f][0], dirs[f][1]]
+    if (f && dirs[f]) return [l[0] + 0.5, y, l[1] + 0.5, dirs[f][0], dirs[f][1], false, true]   // petit objet de face
   } catch (e) { }
   return [l[0] + 0.5, y, l[1] + 0.5, dx / dl, dz / dl]
 }
@@ -192,9 +196,12 @@ function atheriaFilPlan(level, C, lieu) {
   // un PNJ en plan taille ; un lieu (tableau, panneau, mur) un peu plus large et un peu plus haut, pour le voir en entier
   // 7/12 (Rayek filmé de dos sur le PC) : un PNJ se filme de face ou de trois quarts, jamais de dos ; un lieu, de partout
   var angles = lieu ? [0, 25, -25, 50, -50, 75, -75, 105, -105, 135, -135, 165, -165] : [0, 20, -20, 40, -40, 60, -60, 80, -80]
-  var dists = lieu ? [5.6, 4.6, 3.6, 2.8] : [3.6, 4.6, 2.8, 5.6, 2.2]
+  // 7/12 (vidéo PC v2 : au marché gris, un mur de bois, pas de tableau reconnaissable) : un petit objet de face
+  // (tableau, panneau : C[6]) se filme de près, presque à sa hauteur, pour remplir l'image
+  var petit = !!C[6]
+  var dists = petit ? [3.0, 3.8, 2.4, 4.6] : lieu ? [5.6, 4.6, 3.6, 2.8] : [3.6, 4.6, 2.8, 5.6, 2.2]
   // 7/12 (entrepôt de la PAF : caisses devant le coffre) : un lieu encombré se filme aussi d'un peu plus haut, en plongée
-  var hauteurs = lieu ? [0.9, 1.9, 2.9] : [0.75]   // PNJ : un peu au-dessus des yeux, pour voir par-dessus un comptoir (Eniy, 6/12)
+  var hauteurs = petit ? [0.35, 0.9, 1.6] : lieu ? [0.9, 1.9, 2.9] : [0.75]   // PNJ : un peu au-dessus des yeux, pour voir par-dessus un comptoir (Eniy, 6/12)
   for (var ih = 0; ih < hauteurs.length; ih++) for (var d = 0; d < dists.length; d++) for (var i = 0; i < angles.length; i++) {
     var h = hauteurs[ih]
     var a = angles[i] * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a)
@@ -202,8 +209,8 @@ function atheriaFilPlan(level, C, lieu) {
     var R = dists[d]
     var A = [C[0] + vx * (R + 0.9), C[1] + h, C[2] + vz * (R + 0.9)]
     var B = [C[0] + vx * R, C[1] + h - 0.15, C[2] + vz * R]
-    var k = lieu ? 1.2 : 0.4   // un lieu est souvent un bloc (tableau, panneau) : on vise devant ; un PNJ, presque ses yeux
-    var vise = [C[0] + vx * k, C[1] + (ih > 0 ? 0.9 : 0), C[2] + vz * k]
+    var k = petit ? 1.05 : lieu ? 1.2 : 0.4   // un lieu est souvent un bloc (tableau, panneau) : on vise devant ; un PNJ, presque ses yeux
+    var vise = [C[0] + vx * k, C[1] + (ih > 0 && !petit ? 0.9 : 0), C[2] + vz * k]
     if (atheriaFilVoit(level, A, B) && atheriaFilVoit(level, A, vise) && atheriaFilVoit(level, B, vise)) return { A: A, B: B, vise: vise }
   }
   return null
@@ -283,7 +290,7 @@ function atheriaFilScenario(p, l) {
   var reg = lcRegard(p), ya = reg[0] * Math.PI / 180, pa = reg[1] * Math.PI / 180
   var oeil = [P[0] + Math.sin(ya) * 1.6, P[1] + 2.0, P[2] - Math.cos(ya) * 1.6]   // derrière l'épaule, comme la vue du jeu
   var devant = [oeil[0] - Math.sin(ya) * Math.cos(pa) * 6, oeil[1] - Math.sin(pa) * 6, oeil[2] + Math.cos(ya) * Math.cos(pa) * 6]
-  var noir = 0.7, vue = 4.2, total = noir + vue
+  var noir = 0.7, vue = FIL.zoom.glisse + FIL.zoom.arret, total = noir + vue   // 7/12 : 6,2 s de vue (4,2 avant)
   var base = { _aide: 'Zoom de repérage du fil rouge (kubejs/server_scripts/atheria_fil_rouge.js) pour ' + p.username,
     passable: 'toujours', origine: 'joueur', attente: 0, entree: 0.5, bandes: true, debut_noir: false, eviter_sol: false, montrer_joueur: true,
     plans: [
@@ -298,23 +305,49 @@ function atheriaFilScenario(p, l) {
   return { duree: total, s: base }
 }
 
+// 7/12 (joueurs qui lisent peu : « la cible ne se reconnaît pas ») : la cible du zoom luit d'un contour or le temps
+// du plan et de l'indice. PNJ : contour de son entité. Objet (tableau, panneau…) : une copie lumineuse du bloc posée
+// pile dessus (block_display, contour or), retirée ensuite. Rien n'est modifié dans le monde.
+FIL.NbtUtils = Java.loadClass('net.minecraft.nbt.NbtUtils')
+function atheriaFilLueur(p, l, duree) {
+  var srv = p.server, ticks = Math.ceil((duree + 7) * 20)
+  if (l[3]) {
+    p.level.getEntities(p, p.getBoundingBox().inflate(FIL.zoom.max + 10)).forEach(x => {
+      if (!x.tags.contains(l[3])) return
+      srv.runCommandSilent('effect give ' + String(x.uuid) + ' minecraft:glowing ' + Math.ceil(ticks / 20) + ' 0 true')
+    })
+    return
+  }
+  if (l[6] == null) return
+  var bp = new FIL.BlockPos(l[0], Math.floor(l[6]), l[1]), st = p.level.getBlockState(bp)
+  if (st.isAir()) return
+  var etat = String(FIL.NbtUtils.writeBlockState(st))
+  srv.runCommandSilent('execute in ' + String(p.level.dimension) + ' run summon minecraft:block_display ' + (bp.x - 0.01) + ' ' + (bp.y - 0.01) + ' ' + (bp.z - 0.01) +
+    ' {block_state:' + etat + ',Glowing:1b,glow_color_override:15779678,Tags:["fil_lueur"],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.02f,1.02f,1.02f]}}')
+  srv.scheduleInTicks(ticks, () => srv.runCommandSilent('kill @e[type=minecraft:block_display,tag=fil_lueur,x=' + bp.x + ',y=' + bp.y + ',z=' + bp.z + ',distance=..2]'))
+}
+
 // lance le zoom de repérage ; renvoie true s'il est parti
 function atheriaFilZoom(p, e) {
   var l = FIL.etapes[e.hex]
   if (!l || typeof ZOOM !== 'object' || typeof lcChemin !== 'function') return false
   if (ZOOM.Protection.protege(p) || p.isPassenger() || p.isInWater() || !p.onGround()) return false
   if (!p.level.getEntitiesOfClass(ZOOM.Monstre, p.getBoundingBox().inflate(12)).isEmpty()) return false
+  // 7/12 (vidéo PC v2, Saouda de nuit) : à la tombée de la nuit, le bandeau « NUIT DE HORDE » et l'alerte rouge
+  // tombaient en même temps que le zoom. Pas de zoom pendant le crépuscule (environ 90 s) : il part juste après.
+  var heure = Number(p.level.getDayTime()) % 24000
+  if (heure >= 12000 && heure < 13800) return false
   var r = atheriaFilScenario(p, l)
   if (!r) return false
-  // 7/12 : le PNJ visé reprend l'orientation de sa place (un salut ou un geste l'avait tourné : Rayek filmé de dos)
-  if (l[3] && typeof PNJQ === 'object') {
+  // 7/12 (vidéo PC v2 : Mzé de profil) : son geste en cours (forger, faire le guet…) le tourne : coupé, puis un signe
+  // de la main vers la caméra quand l'image arrive sur lui (atheria_pnj_ambiance.js n'en relance pas pendant une
+  // cinématique). Le tourner de force ne tient pas : Easy NPC lui rend son orientation (essai banc).
+  if (l[3] && typeof atheriaEmoteJouer === 'function') {
     try {
       p.level.getEntities(p, p.getBoundingBox().inflate(FIL.zoom.max + 10)).forEach(x => {
         if (!x.tags.contains(l[3])) return
-        PNJQ.places.forEach(pl => {
-          if (pl[0] != l[3] || Math.abs(pl[1] - x.x) > 6 || Math.abs(pl[3] - x.z) > 6) return
-          x.setYRot(pl[4]); x.setYHeadRot(pl[4]); x.setYBodyRot(pl[4])
-        })
+        atheriaEmoteJouer(x, 'stop', 0, 0)
+        p.server.scheduleInTicks(Math.ceil((r.duree - FIL.zoom.arret) * 20), () => { try { if (x.isAlive()) atheriaEmoteJouer(x, 'sp_faire_signe', 0, 0) } catch (e2) { } })
       })
     } catch (er) { }
   }
@@ -330,6 +363,7 @@ function atheriaFilZoom(p, e) {
       srv.scheduleInTicks(Math.max(1, Math.floor((r.duree - 0.5) * 20)), () => srv.runCommandSilent('effect clear ' + nomV + ' minecraft:night_vision'))
     }
   } catch (er) { console.warn('[Atheria fil rouge] lumière : ' + er) }
+  try { atheriaFilLueur(p, l, r.duree) } catch (er) { console.warn('[Atheria fil rouge] lueur : ' + er) }
   var json = JSON.stringify(r.s), nom = 'fil_' + ('' + p.username).toLowerCase()
   ZOOM.Donnees.CINEMATIQUES.put(nom, new ZOOM.Cine(json, r.duree, 'toujours', ZOOM.JsonParser.parseString(json).getAsJsonObject()))
   if (!ZOOM.Protection.lancerCinematique(p, nom)) return false
@@ -535,3 +569,6 @@ ServerEvents.commandRegistry(event => {
         return ok ? 1 : 0
       }))))
 })
+
+// une lueur restée d'un arrêt du serveur pendant un zoom : retirée au démarrage
+ServerEvents.loaded(event => { event.server.runCommandSilent('kill @e[type=minecraft:block_display,tag=fil_lueur]') })
