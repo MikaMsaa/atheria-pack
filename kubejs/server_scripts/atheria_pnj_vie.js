@@ -10,7 +10,7 @@
 // bouger dans le rayon « laisse » et les remet à leur place au-delà.
 // Rien n'est joué pendant une cinématique ni avant la fin de l'intro du joueur.
 
-var VIE = {
+var PNJVIE = {
   periode: 10,
   portee: 40,          // un joueur à moins de 40 blocs : le PNJ vit
   fiches: {
@@ -52,8 +52,8 @@ var VIE = {
 }
 
 function vieJ() {
-  if (!VIE.J) VIE.J = { AABB: Java.loadClass('net.minecraft.world.phys.AABB') }
-  return VIE.J
+  if (!PNJVIE.J) PNJVIE.J = { AABB: Java.loadClass('net.minecraft.world.phys.AABB') }
+  return PNJVIE.J
 }
 
 function vieDist2(a, x, z) { var dx = a.x - x, dz = a.z - z; return dx * dx + dz * dz }
@@ -120,24 +120,136 @@ function vieDisponible(p) {
   // pas pendant l'arrivée (terrain qui charge), la vidéo d'intro ni les 6 premières secondes après la connexion
   try { if (ARRIVEE.attente[p.username]) return false } catch (x) {}
   try { if (INTRO_VIDEO.attente[p.username] || INTRO_VIDEO.video[p.username]) return false } catch (x) {}
-  var c = VIE.connexions[p.username]
+  var c = PNJVIE.connexions[p.username]
   if (c && Date.now() - c < 6000) return false
   return true
 }
+
+// Tous les PNJ de quête (Mika 8/12 : « étendre les PNJ pas Minecraft à tous les PNJ des quêtes »). Les deux fiches
+// écrites à la main ci-dessus (Bakoutoubo, Rayek) restent telles quelles ; chaque autre PNJ « dialogue.* » posé par le
+// gardien (PNJQ.places) reçoit une fiche générique :
+//  - routine : construite au premier passage d'un joueur, à partir de ce qu'il y a autour de sa place (feu de camp ->
+//    il se réchauffe, tonneau ou coffre -> il fouille, établi ou enclume -> il bricole, pupitre ou étagère -> il lit,
+//    four ou chaudron -> il cuisine), au plus deux postes à moins de « laisse » blocs, puis sa place ;
+//  - accueil : la première fois qu'un joueur passe près de lui (tag pnj_vu_<nom>, posé aussi quand le joueur lui parle
+//    de lui-même), il lui fait signe, vient à sa rencontre et ouvre le dialogue ; chacun son tour à plusieurs ;
+//  - adieu : un signe de la main quand le joueur s'en va.
+// Réglages par PNJ dans PNJVIE_AUTO.reglages ; les PNJ d'une scène (péage), les objets (terminal, coffre-fort, émetteur,
+// cache) et Kamel mordu n'ont pas de fiche.
+var PNJVIE_AUTO = {
+  sans: ['vinicius', 'bacar_b', 'kamel_morsure', 'terminal_du_labo_7', 'coffre_fort_de_salto', 'emetteur_du_benara', 'cache_finale'],
+  // laisse (blocs), vitesse, accueil:false (pas d'approche), ouvre:false (fait signe mais n'ouvre pas le dialogue),
+  // fixe:true (pas de tournée, il reste à sa place), geste (à sa place), signe, rayon.
+  // Avec une laisse de 1 à 3, il ne vient pas jusqu'au joueur : il lui fait signe et lui parle de sa place.
+  reglages: {
+    hajar: { accueil: false, laisse: 2, geste: 'sp_ecrire_dessiner' },          // timide : elle dessine, on vient à elle
+    kamel_cellule: { laisse: 2, fixe: true, geste: 'sp_assis_bras_croises', rayon: 8 }, // derrière les barreaux : il reste assis
+    le_foundi_flat: { laisse: 3, geste: 'sp_lire_assis', signe: 'sp_chut' },        // il compte, il bouge peu
+    eniy: { ouvre: false, geste: 'compter_billets' },                              // son dialogue ouvre la boutique
+    routouba: { laisse: 3, geste: 'regarder_au_loin' },                            // il garde le barrage
+    docteure_saouda: { geste: 'sp_ecrire' },
+    brigadiere_kayssi: { geste: 'sp_poings_sur_les_hanches', signe: 'sp_calmer' }
+  },
+  // bloc -> geste joué devant
+  postes: [
+    [/campfire|fire_pit|brazier/, 'se_chauffer', 120],
+    [/barrel|chest|lootr|crate|sack|basket|drawer|cabinet|locker/, 'sp_fouiller_dans_un_tas', 90],
+    [/crafting_table|anvil|smithing|grindstone|workbench|stonecutter|toolbox/, 'aiguiser', 100],
+    [/lectern|bookshelf|cartography|desk/, 'lire', 110],
+    [/furnace|smoker|cauldron|stove|oven|cooking_pot|skillet/, 'cuisiner', 110]
+  ]
+}
+
+function vieAutoFiches() {
+  if (typeof PNJQ == 'undefined') return
+  PNJQ.places.forEach(l => {
+    var tag = l[0], m = String(tag).match(/^dialogue\.(.+)$/)
+    if (!m || PNJVIE.fiches[tag] || PNJVIE_AUTO.sans.indexOf(m[1]) >= 0) return
+    var r = PNJVIE_AUTO.reglages[m[1]] || {}
+    PNJVIE.fiches[tag] = {
+      auto: true, nom: m[1], regard: l[4],
+      place: [l[1], l[2], l[3]],
+      laisse: r.laisse || 6,
+      vitesse: r.vitesse || 0.45,
+      geste: r.geste || 'regarder_alentour',
+      fixe: !!r.fixe,
+      routine: null,
+      accueil: r.accueil === false ? null : {
+        rayon: r.rayon || 10, sauf: 'pnj_vu_' + m[1], dialogue: m[1], signe: r.signe || 'sp_faire_signe', ouvre: r.ouvre !== false
+      },
+      adieu: { distance: 9, geste: 'sp_au_revoir' }
+    }
+  })
+}
+vieAutoFiches()
+
+// un poste : la case libre (pieds et tête dans l'air, sol dessous) à côté du bloc, la plus proche de la place
+function vieAutoPoste(level, f, bx, by, bz) {
+  var best = null, bd = 1e9
+  ;[[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(o => {
+    var x = bx + o[0], z = bz + o[1]
+    for (var dy = -1; dy <= 1; dy++) {
+      var y = by + dy
+      var pieds = level.getBlockState(ATHERIA_BP.containing(x, y, z)), tete = level.getBlockState(ATHERIA_BP.containing(x, y + 1, z))
+      var sol = level.getBlockState(ATHERIA_BP.containing(x, y - 1, z))
+      if (!pieds.isAir() || !tete.isAir() || !sol.isSolid()) continue
+      var d = vieDist2({ x: x + 0.5, z: z + 0.5 }, f.place[0], f.place[2])
+      if (d > f.laisse * f.laisse || d >= bd) continue
+      bd = d
+      best = [x + 0.5, y, z + 0.5, Math.atan2(-(bx - x), bz - z) * 180 / Math.PI]
+    }
+  })
+  return best
+}
+
+function vieAutoRoutine(level, f) {
+  var px = Math.floor(f.place[0]), py = Math.floor(f.place[1]), pz = Math.floor(f.place[2]), R = Math.min(f.laisse, 7)
+  var trouves = []
+  if (f.fixe) R = -1   // fixe : seulement sa place
+  for (var x = px - R; x <= px + R; x++) for (var z = pz - R; z <= pz + R; z++) for (var y = py - 1; y <= py + 2; y++) {
+    var id = String(level.getBlock(x, y, z).id)
+    for (var i = 0; i < PNJVIE_AUTO.postes.length; i++) {
+      var pp = PNJVIE_AUTO.postes[i]
+      if (!pp[0].test(id)) continue
+      if (trouves.some(t => t.g == pp[1])) break     // un poste de chaque sorte
+      var pos = vieAutoPoste(level, f, x, y, z)
+      if (pos) trouves.push({ g: pp[1], d: pp[2], pos: pos, dist: (x - px) * (x - px) + (z - pz) * (z - pz) })
+      break
+    }
+  }
+  trouves.sort((a, b) => a.dist - b.dist)
+  var r = trouves.slice(0, 2).map(t => [t.pos[0], t.pos[1], t.pos[2], t.pos[3], t.g, t.d])
+  r.push([f.place[0], f.place[1], f.place[2], f.regard, f.geste, 140])
+  f.routine = r
+  console.info('[PNJVIE] ' + f.nom + ' : routine ' + r.map(p => p[4]).join(', '))
+}
+
+// un joueur qui parle de lui-même à un PNJ l'a rencontré : plus d'accueil pour lui
+ItemEvents.entityInteracted(event => {
+  try {
+    var p = event.player, e = event.target
+    if (!p || !e || String(e.type).indexOf('easy_npc') < 0) return
+    e.tags.forEach(t => {
+      var m = String(t).match(/^dialogue\.(.+)$/)
+      if (m && PNJVIE.fiches[String(t)] && PNJVIE.fiches[String(t)].auto) p.addTag('pnj_vu_' + m[1])
+    })
+  } catch (x) {}
+})
 
 function vieTour(server) {
   var level = server.overworld(), joueurs = []
   server.players.forEach(p => { if (String(p.level.dimension) == 'minecraft:overworld') joueurs.push(p) })
   if (joueurs.length == 0) return
   var t = server.tickCount
-  Object.keys(VIE.fiches).forEach(tag => {
-    var f = VIE.fiches[tag], st = VIE.etats[tag] || (VIE.etats[tag] = { mode: 'routine', i: 0, jusqua: 0, salues: {} })
-    var proches = joueurs.filter(p => vieDist2(p, f.place[0], f.place[2]) < VIE.portee * VIE.portee)
+  Object.keys(PNJVIE.fiches).forEach(tag => {
+    var f = PNJVIE.fiches[tag], st = PNJVIE.etats[tag] || (PNJVIE.etats[tag] = { mode: 'routine', i: 0, jusqua: 0, salues: {} })
+    var proches = joueurs.filter(p => vieDist2(p, f.place[0], f.place[2]) < PNJVIE.portee * PNJVIE.portee)
     // un joueur parti loin sans lui avoir parlé sera de nouveau accueilli à son retour
     Object.keys(st.salues).forEach(n => { if (!proches.some(p => p.username == n)) delete st.salues[n] })
     if (proches.length == 0) { st.e = null; return }
     var e = vieTrouver(level, tag, f, st)
     if (!e) return
+    if (!f.routine) vieAutoRoutine(level, f)
 
     // accueil : le joueur le plus proche qui ne l'a jamais rencontré
     if (f.accueil && (st.mode == 'routine' || st.mode == 'retour')) {
@@ -159,7 +271,7 @@ function vieTour(server) {
         } else {
           vieGeste(e, f.accueil.signe, 40); vieCri(server, nouveau, f.accueil.cri)
         }
-        console.info('[VIE] ' + tag + ' accueille ' + nouveau.username)
+        console.info('[PNJVIE] ' + tag + ' accueille ' + nouveau.username)
         return
       }
     }
@@ -202,9 +314,11 @@ function vieTour(server) {
       }
       vieArreter(e); vieRegarderVers(e, p)
       st.mode = 'parle'; st.jusqua = t + 20 * 60 * 3
-      console.info('[VIE] ' + tag + ' parle à ' + p.username)
+      console.info('[PNJVIE] ' + tag + ' parle à ' + p.username)
       // le joueur se tourne vers lui (la caméra du dialogue part de la vue du joueur), puis le dialogue s'ouvre
       server.runCommandSilent('execute as ' + p.username + ' at @s run tp @s ~ ~ ~ facing entity ' + vieUuid(e) + ' eyes')
+      if (f.auto) p.addTag(f.accueil.sauf)
+      if (f.accueil.ouvre === false) { vieGeste(e, f.accueil.signe, 40); st.mode = 'retour'; st.i = 0; st.jusqua = t + 60; return }
       server.runCommandSilent('recit dialogue ' + f.accueil.dialogue + ' ' + p.username + ' ' + vieUuid(e))
       return
     }
@@ -245,15 +359,15 @@ function vieTour(server) {
 
 ServerEvents.tick(event => {
   var server = event.server
-  if (server.tickCount % VIE.periode != 3 || server.players.isEmpty()) return
-  try { vieTour(server) } catch (e) { console.error('[VIE] ' + e) }
+  if (server.tickCount % PNJVIE.periode != 3 || server.players.isEmpty()) return
+  try { vieTour(server) } catch (e) { console.error('[PNJVIE] ' + e) }
 })
 
-PlayerEvents.loggedIn(event => { VIE.connexions[event.player.username] = Date.now() })
+PlayerEvents.loggedIn(event => { PNJVIE.connexions[event.player.username] = Date.now() })
 
 PlayerEvents.loggedOut(event => {
-  delete VIE.connexions[event.player.username]
-  Object.keys(VIE.etats).forEach(k => { delete VIE.etats[k].salues[event.player.username] })
+  delete PNJVIE.connexions[event.player.username]
+  Object.keys(PNJVIE.etats).forEach(k => { delete PNJVIE.etats[k].salues[event.player.username] })
 })
 
 // Scanner de la PAF (porte RN1) : Rayek vient se planter devant le joueur, sort son appareil et le passe de la tête
@@ -284,8 +398,8 @@ function vieScanSuivant(server) {
 }
 
 function vieScanner(server, nom, attente) {
-  var tag = 'dialogue.brigadier_rayek', f = VIE.fiches[tag]
-  var st = VIE.etats[tag] || (VIE.etats[tag] = { mode: 'routine', i: 0, jusqua: 0, salues: {} })
+  var tag = 'dialogue.brigadier_rayek', f = PNJVIE.fiches[tag]
+  var st = PNJVIE.etats[tag] || (PNJVIE.etats[tag] = { mode: 'routine', i: 0, jusqua: 0, salues: {} })
   var p0 = server.getPlayerList().getPlayerByName(nom)
   if (!p0) { if (VIE_SCAN.actif == nom) vieScanSuivant(server); return }
   if (VIE_SCAN.actif && VIE_SCAN.actif != nom && server.getPlayerList().getPlayerByName(VIE_SCAN.actif)) {
@@ -371,12 +485,12 @@ function vieLibre(level, x, y, z) {
 // /atheria_vie_route <joueur> prépare la scène, l'action « cinematique » du dialogue la lance. En cas de souci : le
 // fichier quete_bakoutoubo_route d'origine (origine fixe) sert de secours.
 function vieRoute(server, p) {
-  var tag = 'dialogue.bakoutoubo', f = VIE.fiches[tag], nom = String(p.username)
-  var st = VIE.etats[tag] || (VIE.etats[tag] = { mode: 'routine', i: 0, jusqua: 0, salues: {} })
+  var tag = 'dialogue.bakoutoubo', f = PNJVIE.fiches[tag], nom = String(p.username)
+  var st = PNJVIE.etats[tag] || (PNJVIE.etats[tag] = { mode: 'routine', i: 0, jusqua: 0, salues: {} })
   try {
     var e = vieTrouver(server.overworld(), tag, f, st)
     if (!e || p.distanceToSqr(e) > 12 * 12) throw 'Bakoutoubo trop loin'
-    if (!VIE.R) VIE.R = { D: Java.loadClass('fr.atheria.recit.Donnees'), C: Java.loadClass('fr.atheria.recit.Donnees$Cinematique'), P: Java.loadClass('fr.atheria.recit.Protection'), JP: Java.loadClass('com.google.gson.JsonParser') }
+    if (!PNJVIE.R) PNJVIE.R = { D: Java.loadClass('fr.atheria.recit.Donnees'), C: Java.loadClass('fr.atheria.recit.Donnees$Cinematique'), P: Java.loadClass('fr.atheria.recit.Protection'), JP: Java.loadClass('com.google.gson.JsonParser') }
     var level = server.overworld(), bx = e.x, by = e.y, bz = e.z
     var r3 = v => Math.round(v * 100) / 100
     // un seul plan (Mika 3/12 : caméra lente et posée) : grue au-dessus du hameau qui s'élève en avançant vers la Porte
@@ -396,8 +510,8 @@ function vieRoute(server, p) {
     // la scène prend la place de quete_bakoutoubo_route : l'action « cinematique » du dialogue, juste après, la lance
     // (c'est elle qui ferme le dialogue) ; le fichier d'origine est gardé comme secours
     var json = JSON.stringify(sc), cle = 'quete_bakoutoubo_route'
-    if (!VIE.routeSecours) VIE.routeSecours = VIE.R.D.CINEMATIQUES.get(cle)
-    VIE.R.D.CINEMATIQUES.put(cle, new VIE.R.C(json, 7.0, 'toujours', VIE.R.JP.parseString(json).getAsJsonObject()))
+    if (!PNJVIE.routeSecours) PNJVIE.routeSecours = PNJVIE.R.D.CINEMATIQUES.get(cle)
+    PNJVIE.R.D.CINEMATIQUES.put(cle, new PNJVIE.R.C(json, 7.0, 'toujours', PNJVIE.R.JP.parseString(json).getAsJsonObject()))
     // il se tourne vers la porte (nord-est) et regarde au loin ; il revient au joueur pour le dernier plan
     server.scheduleInTicks(16, () => { if (e.isAlive()) { vieRegarderVers(e, { x: 2479, z: -2954 }); vieGeste(e, 'regarder_au_loin', 130) } })
     server.scheduleInTicks(146, () => {
@@ -405,8 +519,8 @@ function vieRoute(server, p) {
       if (q && e.isAlive()) { vieRegarderVers(e, q); vieGeste(e, 'sp_oui_de_la_tete', 0) }
     })
   } catch (x) {
-    console.warn('[VIE] route : ' + x)
-    try { if (VIE.routeSecours) VIE.R.D.CINEMATIQUES.put('quete_bakoutoubo_route', VIE.routeSecours) } catch (x2) {}
+    console.warn('[PNJVIE] route : ' + x)
+    try { if (PNJVIE.routeSecours) PNJVIE.R.D.CINEMATIQUES.put('quete_bakoutoubo_route', PNJVIE.routeSecours) } catch (x2) {}
   }
 }
 
