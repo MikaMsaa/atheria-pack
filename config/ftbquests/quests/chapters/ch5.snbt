@@ -155,6 +155,7 @@
 				id: "minecraft:oak_boat"
 			}
 			id: "7D7FA6D4F03CF70E"
+			max_completable_dependents: 1
 			shape: "diamond"
 			tasks: [{
 				id: "1071FE6B31D877A8"
@@ -167,6 +168,17 @@
 			dependencies: ["7D7FA6D4F03CF70E"]
 			id: "260DEED43C02DC33"
 			rewards: [
+				{
+					id: "6975431B2399A4AB"
+					item: {
+						components: {
+							"minecraft:custom_name": "{\"text\":\"Canot de la barge\",\"italic\":false}"
+						}
+						count: 1
+						id: "minecraft:spruce_boat"
+					}
+					type: "item"
+				}
 				{
 					count: 15
 					id: "75D7647334FFBC49"
@@ -208,6 +220,7 @@
 					id: "29079480FD1EAEDF"
 					permission_level: 2
 					silent: true
+					auto: "invisible"
 					type: "command"
 				}
 			]
@@ -243,6 +256,17 @@
 			}
 			id: "23DE5676485339A9"
 			rewards: [
+				{
+					id: "9D5DFF968E546B4F"
+					item: {
+						components: {
+							"minecraft:custom_name": "{\"text\":\"Kwassa des Passeurs\",\"italic\":false}"
+						}
+						count: 1
+						id: "minecraft:spruce_boat"
+					}
+					type: "item"
+				}
 				{
 					count: 15
 					id: "4E4C546A16534BBD"
@@ -284,6 +308,7 @@
 					id: "520773D736D93920"
 					permission_level: 2
 					silent: true
+					auto: "invisible"
 					type: "command"
 				}
 			]
@@ -299,6 +324,17 @@
 			dependencies: ["7D7FA6D4F03CF70E"]
 			id: "699EF5DA33366EE8"
 			rewards: [
+				{
+					id: "868D9E45894DD0CB"
+					item: {
+						components: {
+							"minecraft:custom_name": "{\"text\":\"Pirogue du Sud\",\"italic\":false}"
+						}
+						count: 1
+						id: "minecraft:spruce_boat"
+					}
+					type: "item"
+				}
 				{
 					count: 15
 					id: "0661C1B21E415DC5"
@@ -340,6 +376,7 @@
 					id: "20548C5ED78D59A9"
 					permission_level: 2
 					silent: true
+					auto: "invisible"
 					type: "command"
 				}
 				{
@@ -348,6 +385,7 @@
 					id: "29A9E3D23738FCB2"
 					permission_level: 2
 					silent: true
+					auto: "invisible"
 					type: "command"
 				}
 			]
@@ -384,6 +422,7 @@
 					id: "539414A61850EA3E"
 					permission_level: 2
 					silent: true
+					auto: "invisible"
 					type: "command"
 				}
 				{
@@ -392,6 +431,7 @@
 					id: "5AF755FAB3FB8AAC"
 					permission_level: 2
 					silent: true
+					auto: "invisible"
 					type: "command"
 				}
 			]
@@ -604,6 +644,7 @@
 					id: "6CC2626D2751F90E"
 					permission_level: 2
 					silent: true
+					auto: "invisible"
 					type: "command"
 				}
 			]
@@ -670,6 +711,7 @@
 					id: "041FD77033FF412C"
 					permission_level: 2
 					silent: true
+					auto: "invisible"
 					type: "command"
 				}
 				{
@@ -678,6 +720,7 @@
 					id: "5E20B90916D8D195"
 					permission_level: 2
 					silent: true
+					auto: "invisible"
 					type: "command"
 				}
 			]
@@ -978,6 +1021,7 @@
 					id: "006DFADE41F94F78"
 					permission_level: 2
 					silent: true
+					auto: "invisible"
 					type: "command"
 				}
 			]

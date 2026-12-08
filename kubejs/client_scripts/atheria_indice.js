@@ -38,9 +38,14 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.RenderGuiEvent$Post', 
     var g = event.getGuiGraphics(), f = mc.font
     var w = g.guiWidth(), h = g.guiHeight()
     var echelle = w >= 400 ? 1.6 : 1.25
-    var tw = f.width(INDICE.texte) * echelle, th = f.lineHeight * echelle
+    // 7/12 (contrôle des zooms sur le PC de Mika) : une consigne longue débordait des deux côtés de l'écran ; elle passe
+    // sur deux lignes (ou plus), coupées aux mots, jamais plus large que 80 % de l'écran
+    var lignes = f.split(INDICE.texte, Math.floor(w * 0.8 / echelle))
+    var tw = 0
+    for (var i = 0; i < lignes.size(); i++) tw = Math.max(tw, f['width(net.minecraft.util.FormattedCharSequence)'](lignes.get(i)) * echelle)
+    var lh = f.lineHeight * echelle, th = lh + (lignes.size() - 1) * (lh + 2 * echelle)
     var y = h * 0.64
-    var bx = Math.floor(w / 2 - tw / 2 - 28), bw = Math.floor(tw + 56), by = Math.floor(y - th * 0.55), bh = Math.floor(th * 2.1)
+    var bx = Math.floor(w / 2 - tw / 2 - 28), bw = Math.floor(tw + 56), by = Math.floor(y - lh * 0.55), bh = Math.floor(th + lh * 1.1)
     var fondA = Math.floor(a * 0.55 * 255), bord = 40
     g.fill(bx, by, bx + bw, by + bh, fondA << 24)
     for (var k = 0; k < bord; k += 2) {
@@ -50,13 +55,16 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.RenderGuiEvent$Post', 
     }
     var alpha = Math.max(4, Math.floor(a * 255))
     var pose = g.pose()
-    pose.pushPose()
-    pose['translate(float,float,float)'](w / 2 - tw / 2, y, 0)
-    pose.scale(echelle, echelle, 1)
-    var ds = 'drawString(net.minecraft.client.gui.Font,net.minecraft.network.chat.Component,int,int,int,boolean)'
-    g[ds](f, INDICE.texte, 1, 1, (alpha << 24) | 0, false)
-    g[ds](f, INDICE.texte, 0, 0, (alpha << 24) | 0xF2E6CF, false)
-    pose.popPose()
+    var ds = 'drawString(net.minecraft.client.gui.Font,net.minecraft.util.FormattedCharSequence,int,int,int,boolean)'
+    for (var j = 0; j < lignes.size(); j++) {
+      var l = lignes.get(j), lw = f['width(net.minecraft.util.FormattedCharSequence)'](l) * echelle
+      pose.pushPose()
+      pose['translate(float,float,float)'](w / 2 - lw / 2, y + j * (lh + 2 * echelle), 0)
+      pose.scale(echelle, echelle, 1)
+      g[ds](f, l, 1, 1, (alpha << 24) | 0, false)
+      g[ds](f, l, 0, 0, (alpha << 24) | 0xF2E6CF, false)
+      pose.popPose()
+    }
   } catch (e) {
     INDICE.erreur = true
     console.error('[Atheria indice] dessin : ' + e)

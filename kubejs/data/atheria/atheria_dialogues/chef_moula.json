@@ -18,7 +18,40 @@
   "debut": {
    "aiguillage": [
     {
+     "si": {
+      "tag": [
+       "q_ch2_zaid"
+      ]
+     },
+     "aller": "moula_repas"
+    },
+    {
      "aller": "repos"
+    }
+   ]
+  },
+  "moula_repas": {
+   "texte": "Toi, t'as la tête de quelqu'un qui a pas mangé chaud depuis Longoni.",
+   "choix": [
+    {
+     "texte": "Montrer ma carte (repas chaud du jour)",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "atheria_carte repas {joueur}"
+      }
+     ],
+     "fin": true
+    },
+    {
+     "texte": "Plus tard.",
+     "style": "refuser",
+     "fin": true
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_bras_tendus"
     }
    ]
   }

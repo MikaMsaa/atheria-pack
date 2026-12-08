@@ -75,6 +75,23 @@
     {
      "commande": "atheria_emote {pnj} sp_montrer_devant"
     }
+   ],
+   "choix": [
+    {
+     "texte": "Montrer ma carte (kit de soins du jour)",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "atheria_carte soins {joueur}"
+      }
+     ],
+     "fin": true
+    },
+    {
+     "texte": "Rien, je passais.",
+     "style": "refuser",
+     "fin": true
+    }
    ]
   },
   "repos": {
