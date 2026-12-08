@@ -606,7 +606,8 @@ EntityEvents.spawned(event => {
 
 ServerEvents.tick(event => {
   var server = event.server
-  if (server.tickCount % 100 === 0) {   // toutes les 5 s : horloge Atheria, puis la horde marche vers le lieu
+  // serveur vide : l'horloge Atheria s'arrête avec l'heure du jour (atheria_cycle.js, Mika 7/12)
+  if (server.tickCount % 100 === 0 && server.getPlayerCount() > 0) {   // toutes les 5 s : horloge Atheria, puis la horde marche vers le lieu
     server.persistentData.putLong('atheria_horloge', atheriaTemps(server) + 100)
     for (var id in ATHERIA_EVT) {
       var k = 'atheria_evt_' + id

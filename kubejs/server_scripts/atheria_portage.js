@@ -10,12 +10,12 @@
 // On le pose tout seul (au sol, derrière soi, sur un bloc libre) quand : le porté se relève (soigné) ou meurt, le porteur
 // tombe à terre, meurt ou se déconnecte, monte à une échelle, nage, monte dans un véhicule, change de monde, ou qu'une
 // cinématique commence pour l'un des deux. Une déconnexion du porté libère le porteur.
-// Anti-enlèvement : un joueur qui n'est pas de ton alliance ne se porte pas pendant ses 5 premières heures ni les tiennes
-// (PvP coupé), ni dans une zone sûre ou une station sûre, ni pendant une cinématique. Un allié, partout.
+// Mika 7/12 : on peut porter N'IMPORTE QUEL joueur à terre, en toute circonstance (alliance ou non, 5 premières heures,
+// zone sûre) : seule la main vide est exigée. Restent les empêchements physiques (déjà porté, échelle, eau, cinématique).
 var PORTAGE = {
   periode: 5,
   poserTicks: 30,             // accroupi 1,5 s
-  rayonAstuce: 4,
+  rayonAstuce: 6,
   lenteur: 1,                 // lenteur II
   saut: -0.12,                // force de saut retirée (0,42 au départ) : on ne grimpe plus un bloc entier d'un bond
   liens: {}                   // porteur (uuid) -> porté (uuid)
@@ -52,12 +52,6 @@ function atheriaPorteur(p) {
   return v && v.isPlayer() && PORTAGE.liens[String(v.uuid)] == String(p.uuid) ? v : null
 }
 
-function atheriaPortageZoneSure(p) {
-  if (typeof atheriaZoneSure === 'function' && atheriaZoneSure(p.level, p.x, p.z) != null) return true
-  if (typeof atheriaStationSure === 'function' && atheriaStationSure(p.x, p.y, p.z)) return true
-  return false
-}
-
 // raison du refus, ou '' si c'est possible
 function atheriaPortageRefus(porteur, porte) {
   if (PORTAGE.liens[String(porteur.uuid)]) return 'Tu portes déjà quelqu\'un.'
@@ -65,12 +59,6 @@ function atheriaPortageRefus(porteur, porte) {
   if (porte.isPassenger()) return 'Quelqu\'un le porte déjà.'
   if (typeof atheriaCineProtege === 'function' && (atheriaCineProtege(porteur) || atheriaCineProtege(porte))) return 'Pas maintenant.'
   if (porteur.onClimbable() || porteur.isInWater()) return 'Il faut avoir les pieds au sec et sur le sol.'
-  var allie = typeof atheriaMemeAlliance === 'function' && atheriaMemeAlliance(porteur, porte)
-  if (!allie) {
-    if (typeof atheriaPvpProtectionMin === 'function' && (atheriaPvpProtectionMin(porteur) > 0 || atheriaPvpProtectionMin(porte) > 0))
-      return 'Pendant les 5 premières heures, on ne porte que les gens de son alliance.'
-    if (atheriaPortageZoneSure(porte)) return 'Ici, personne n\'emmène quelqu\'un qui n\'est pas de son alliance.'
-  }
   return ''
 }
 
@@ -237,17 +225,23 @@ ServerEvents.tick(event => {
     porteur.setSprinting(false)
   })
   // astuce : un joueur debout, main vide, près d'un joueur à terre que personne ne porte
-  if (server.tickCount % 40 != 3) return
+  // Mika 6/12 « la touche pour porter le joueur ne s'affiche pas » : montrée en continu tant qu'on est à côté
+  // (avant : une fois toutes les 20 s, 4 blocs, main vide seulement), et le joueur à terre sait qu'on peut le porter
+  if (server.tickCount % 20 != 3) return
   server.players.forEach(p => {
-    if (!p.isAlive() || PORTAGE.liens[String(p.uuid)] || atheriaATerre(p) || !p.getMainHandItem().isEmpty()) return
+    if (!p.isAlive() || PORTAGE.liens[String(p.uuid)]) return
+    if (atheriaATerre(p)) {
+      if (!p.isPassenger() && server.tickCount % 200 == 3) p.sendData('atheria_portage', { etat: 'a_terre' })
+      return
+    }
     var r2 = PORTAGE.rayonAstuce * PORTAGE.rayonAstuce, cible = null
     p.level.getPlayers().forEach(q => { if (!cible && !atheriaMemeJoueur(q, p) && !q.isPassenger() && q.distanceToSqr(p) <= r2 && atheriaATerre(q)) cible = q })
     if (!cible) return
     var d = p.persistentData
-    if (Date.now() - d.getLong('atheria_portage_astuce') < 20000) return
+    if (Date.now() - d.getLong('atheria_portage_astuce') < 2500) return
     d.putLong('atheria_portage_astuce', Date.now())
     // texte avec les touches du joueur : le client remplace {sneak} et {use} par ses vraies touches
-    p.sendData('atheria_portage', { etat: 'astuce', nom: String(cible.username), refus: atheriaPortageRefus(p, cible) })
+    p.sendData('atheria_portage', { etat: 'astuce', nom: String(cible.username), refus: atheriaPortageRefus(p, cible), main: p.getMainHandItem().isEmpty() ? 1 : 0 })
   })
 })
 

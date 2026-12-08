@@ -97,6 +97,19 @@ ServerEvents.commandRegistry(event => {
     atheriaHud(p, { t: 'carte_allies', json: JSON.stringify(atheriaCarteAllies(p)) })
     return 1
   }))
+  // Mika 6/12 : se téléporter depuis la carte, comme avec la carte de Xaero (opérateurs seulement : clic droit sur la
+  // carte > « Me téléporter ici »). Le serveur trouve le sol au point visé (le tronçon se charge si besoin).
+  event.register(Commands.literal('carte_tp').requires(src => src.hasPermission(2))
+    .then(Commands.argument('x', Arg.INTEGER.create(event)).then(Commands.argument('z', Arg.INTEGER.create(event)).executes(ctx => {
+      var p = ctx.source.player
+      if (!p) return 0
+      var x = Arg.INTEGER.getResult(ctx, 'x'), z = Arg.INTEGER.getResult(ctx, 'z')
+      var HM = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
+      var y = p.level.getChunk(x >> 4, z >> 4).getHeight(HM.MOTION_BLOCKING_NO_LEAVES, x & 15, z & 15) + 1
+      if (y <= p.level.getMinBuildHeight() + 1) y = p.level.getHeight(HM.MOTION_BLOCKING_NO_LEAVES, x, z) + 1
+      p.teleportTo(x + 0.5, y, z + 0.5)
+      return 1
+    }))))
   // opérateurs : tout révéler ou tout effacer pour un joueur (essais)
   event.register(Commands.literal('atheria_carte').requires(src => src.hasPermission(2))
     .then(Commands.argument('joueur', Arg.PLAYER.create(event))

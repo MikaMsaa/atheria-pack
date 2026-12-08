@@ -299,6 +299,16 @@ function atheriaHabEnferme(v, level, ent) {
   return !ok
 }
 
+// Mika 6/12 « parfois les PNJ ont un bug visuel où ils glitchent » : ce sont les sauts de rattrapage (habitant coincé
+// ramené d'un coup jusqu'à 25 blocs plus loin, sous les yeux du joueur). Tant qu'un joueur est à moins de 48 blocs du
+// départ ou de l'arrivée, il cherche un nouveau chemin au lieu de sauter, pendant 2 min au plus.
+function atheriaHabSautVu(level, ent, tx, ty, tz, depuis) {
+  if (depuis > 120000) return false
+  if (!atheriaHabProche(level, ent.x, ent.y, ent.z, 48) && !atheriaHabProche(level, tx, ty, tz, 48)) return false
+  if (Math.floor(depuis / 1000) % 10 == 0) ent.getNavigation().stop()   // nouveau chemin toutes les 10 s
+  return true
+}
+
 // ramène un habitant à son repère : détaché (laisse, bateau, wagonnet, véhicule), arrêté, posé sur une place libre ; sans
 // place libre il est retiré et réapparaîtra plus tard sur un repère libre
 function atheriaHabRamener(level, e, id, ent, tx, ty, tz, pourquoi) {
@@ -568,7 +578,8 @@ function atheriaHabTick(v, server) {
       // garde-fou (Mika 30/11 : jamais bloqués) : quelle que soit la raison, un habitant immobile depuis 30 s hors de son
       // repère et sans combat en cours le rejoint
       var s0 = e.suivi[h[0]]
-      if (s0 && now - s0.t > 30000 && Math.abs(s0.x - ent.x) + Math.abs(s0.z - ent.z) <= 1 && !(ent.getTarget && ent.getTarget() != null)) {
+      if (s0 && now - s0.t > 30000 && Math.abs(s0.x - ent.x) + Math.abs(s0.z - ent.z) <= 1 && !(ent.getTarget && ent.getTarget() != null)
+          && !atheriaHabSautVu(level, ent, tx, ty, tz, now - s0.t)) {
         if (sorte == 'dormir') { ent.discard(); return }
         // loin du but : un saut d'une étape du réseau de marche, pas une disparition jusqu'au bout du trajet
         // (sauf au coucher : un seul saut jusqu'au sac, plutôt qu'une suite de sauts dans la nuit)
@@ -620,7 +631,7 @@ function atheriaHabTick(v, server) {
       if (!pg || pg.k != pk) pg = e.prog[h[0]] = { k: pk, best: dist, t: now }
       else if (dist < pg.best - 2) { pg.best = dist; pg.t = now }
       var arrive = dist < 1.8 || (dist < 5 && now - pg.t > 40000)
-      if (!arrive && now - pg.t > 40000) {
+      if (!arrive && now - pg.t > 40000 && !atheriaHabSautVu(level, ent, tx, ty, tz, now - pg.t)) {
         if (sorte == 'dormir') { ent.discard(); return }
         var b1 = dist > 24 && sorte != 'couche' ? atheriaHabEtape(v, ent, tx, tz, dist, ty) : null
         if (b1) atheriaHabRamener(level, e, h[0], ent, b1[0] + 0.5, b1[1], b1[2] + 0.5, 'progres40')
