@@ -8,7 +8,7 @@
    "texte": "Mets ce brassard comme un eldien. Chez nous, ça veut dire que tu soignes d'abord et tu poses les questions après.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 100"
+     "commande": "atheria_emote {pnj} sp_bras_tendus"
     }
    ]
   },
@@ -16,7 +16,7 @@
    "texte": "Faudra choisir à un moment. Ça arrive toujours.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_taper_sur_la_table 100"
+     "commande": "atheria_emote {pnj} sp_taper_sur_la_table"
     }
    ]
   },
@@ -30,7 +30,7 @@
      "texte": "Pourquoi tu la cherches ?"
     },
     {
-     "texte": "J'étais infirmière au CHM pendant la Grande Chiasse. J'ai vu des toilettes être bouché en l'espace d'une heure. Je veux plus jamais entendre une salle entière suffoquer à cause de l'odeur."
+     "texte": "J'étais infirmière au CHM pendant la Grande Chiasse. J'ai vu des toilettes être bouchées en l'espace d'une heure. Je veux plus jamais entendre une salle entière suffoquer à cause de l'odeur."
     }
    ],
    "choix": [
@@ -66,7 +66,10 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_se_prendre_la_tete 0 2"
     }
    ]
   },
@@ -74,7 +77,7 @@
    "texte": "Tu veux que j'te pique le fion ou quoi ?",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+     "commande": "atheria_emote {pnj} premiers_soins 60"
     }
    ]
   },
@@ -82,7 +85,7 @@
    "texte": "Les Goblini, on a pas de chef. Enfin il est juste mort.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} attendre 100"
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules"
     }
    ]
   },

@@ -25,6 +25,9 @@
       },
       {
        "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_bras_tendus 40"
       }
      ],
      "fin": true
@@ -32,7 +35,10 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} s_incliner 0 1"
+     "commande": "atheria_emote {pnj} sp_se_toucher_le_visage"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_main_sur_le_c_ur 60 1"
     }
    ]
   },
@@ -40,7 +46,7 @@
    "texte": "J'aime les hommes insistants.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_main_sur_le_c_ur 100"
+     "commande": "atheria_emote {pnj} rire"
     }
    ]
   },

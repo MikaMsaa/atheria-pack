@@ -31,10 +31,13 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+     "tag": "guetteur_rencontre"
     },
     {
-     "tag": "guetteur_rencontre"
+     "commande": "atheria_emote {pnj} sp_arme_securite 60"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_pencher_la_tete 0 1"
     }
    ],
    "choix": [
@@ -113,7 +116,10 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 0 1"
     }
    ]
   },
@@ -124,7 +130,7 @@
    "suite": "fin",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 100"
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
     }
    ]
   },
@@ -135,7 +141,7 @@
    "suite": "fin",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_hausser_les_epaules 100"
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules"
     }
    ]
   },
@@ -146,25 +152,31 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} parler_radio 100"
+     "commande": "tag @s add rep_guetteur_1"
     },
     {
-     "commande": "tag @s add rep_guetteur_1"
+     "commande": "atheria_emote {pnj} parler_radio 60"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_en_haut 0 1"
     }
    ],
    "suite": "fin"
   },
   "eau": {
    "lignes": [
-    "Le ruisseau au nord. Fais-la bouillir, sinon ton estomac vas le regretter toute la nuit.",
+    "Le ruisseau au nord. Fais-la bouillir, sinon ton estomac va le regretter toute la nuit.",
     "Tiens. J'en ai plus besoin."
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_boire 100"
+     "commande": "give @s minecraft:glass_bottle 2"
     },
     {
-     "commande": "give @s minecraft:glass_bottle 2"
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_boire 0 1"
     }
    ],
    "suite": "fin"
@@ -208,7 +220,7 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+     "commande": "atheria_emote {pnj} sp_faire_signe"
     }
    ]
   },
@@ -218,7 +230,7 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+     "commande": "atheria_emote {pnj} sp_chut"
     }
    ]
   }

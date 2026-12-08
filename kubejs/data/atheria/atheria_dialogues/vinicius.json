@@ -16,6 +16,9 @@
      "actions": [
       {
        "commande": "give {joueur} atheria:lettre_vinicius 1"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_bras_tendus 40"
       }
      ],
      "aller": "vinicius_lettre"
@@ -23,7 +26,10 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches 100"
+     "commande": "atheria_emote {pnj} sp_frimer"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_refus_en_colere 0 0 80"
     }
    ]
   },
@@ -35,7 +41,7 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} lire 100"
+     "commande": "atheria_emote {pnj} sp_bras_tendus"
     }
    ]
   },
@@ -43,7 +49,7 @@
    "texte": "\"Vinícius, balón de playa\" qu'ils disaient ces enfoirés.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} menacer 100"
+     "commande": "atheria_emote {pnj} tir_au_but"
     }
    ]
   },

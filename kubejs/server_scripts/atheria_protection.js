@@ -67,8 +67,29 @@ function atheriaProtectionIndex() {
 }
 
 // nom de la zone protégée au point (x, z) de l'Overworld, ou null (les villes mortes constructibles n'en font pas partie)
+// cache par tronçon (16x16) : appelée à chaque tick par chaque zombie (RemoveBlockGoal -> mobGriefing),
+// on ne refait la boucle que pour les tronçons coupés par le bord d'une zone (test de charge 6/12)
+var PROTECTION_TRONCONS = {}
+function atheriaProtegeTroncon(cx, cz) {
+  var cle = cx + ',' + cz, v = PROTECTION_TRONCONS[cle]
+  if (v !== undefined) return v
+  var l = atheriaProtectionIndex(), x1 = cx << 4, z1 = cz << 4, x2 = x1 + 15, z2 = z1 + 15
+  v = 0
+  for (var i = 0; i < l.length; i++) {
+    var r = l[i]
+    if (r[5]) continue
+    if (x2 < r[1] || x1 > r[3] || z2 < r[2] || z1 > r[4]) continue
+    if (x1 >= r[1] && x2 <= r[3] && z1 >= r[2] && z2 <= r[4]) { v = r[0]; break }
+    v = 1
+  }
+  PROTECTION_TRONCONS[cle] = v
+  return v
+}
 function atheriaProtegeA(dim, x, z) {
   if (('' + dim) != 'minecraft:overworld') return null
+  var t = atheriaProtegeTroncon(Math.floor(x) >> 4, Math.floor(z) >> 4)
+  if (t === 0) return null
+  if (t !== 1) return t
   var l = atheriaProtectionIndex()
   for (var i = 0; i < l.length; i++) {
     var r = l[i]
@@ -118,13 +139,26 @@ BlockEvents.broken(event => {
   event.cancel()
 })
 
+// Mika 6/12 : « en posant un bloc, il disparaît et ne revient pas dans l'inventaire ». Le serveur rend bien l'objet
+// quand la pose est refusée, mais le client l'a déjà retiré de sa main et n'est pas prévenu : on lui renvoie
+// tout l'inventaire au tick suivant.
+function atheriaProtectionResync(p) {
+  try {
+    if (!p || !p.isPlayer() || !p.server) return
+    p.server.scheduleInTicks(1, () => {
+      try { p.inventoryMenu.sendAllDataToRemote(); p.containerMenu.sendAllDataToRemote() } catch (e) { }
+    })
+  } catch (e) { }
+}
+
 BlockEvents.placed(event => {
   try {
     var b = event.block, p = event.entity
     var zone = atheriaProtegeA(b.level.dimension, b.x, b.z)
     if (!zone || atheriaProtectionLibre(p)) return
     if (PROTECTION.poseLibre.test('' + b.id)) return
-    atheriaProtectionAvis(p, 'Ici, on ne pose rien, sauf une torche ou un sac de couchage.')
+    atheriaProtectionAvis(p, 'Ici, on ne pose rien, sauf une torche ou un sac de couchage. Ta base, monte-la hors de l\'enceinte.')
+    atheriaProtectionResync(p)
   } catch (e) { console.warn('[Atheria protection] pose : ' + e); return }
   event.cancel()
 })
@@ -135,6 +169,7 @@ function atheriaProtectionObjet(p, item, x, z) {
   if (atheriaProtectionLibre(p)) return false
   if (!atheriaProtegeA(p.level.dimension, x, z) && !atheriaProtegeA(p.level.dimension, p.x, p.z)) return false
   atheriaProtectionAvis(p, 'Pas de seau ni de feu ici : ce lieu reste comme il est.')
+  atheriaProtectionResync(p)
   return true
 }
 
@@ -193,7 +228,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerInteractE
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.EntityMobGriefingEvent', event => {
   try {
     var e = event.getEntity()
-    if (e && !e.level.isClientSide() && atheriaProtegeA(e.level.dimension, e.x, e.z)) event.setCanGrief(false)
+    if (e && atheriaProtegeA(e.level.dimension, e.x, e.z)) event.setCanGrief(false)
   } catch (x) {}
 })
 

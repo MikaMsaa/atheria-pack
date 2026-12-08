@@ -1,4 +1,4 @@
-// Atheria - zone sûre du spawn (Mika 24/11 : « le spawn n'est pas du tout protégé, les mobs hostiles y spawnent,
+// Atheria - zone sûre du spawn (Mika 4/12 : ni faim ni soif au hameau, aucun monstre à moins de 32 blocs) (Mika 24/11 : « le spawn n'est pas du tout protégé, les mobs hostiles y spawnent,
 // on peut prendre des dégâts »). Hameau d'arrivée autour du point d'apparition 2407 66 -2759, toute hauteur, surface seulement.
 // Dans la zone : 1) aucun monstre n'apparaît (naturel, hordes, infectés Spore, cages, œufs, commandes) ;
 // 2) un monstre qui y entre est retiré sans butin ; 3) les joueurs n'y prennent aucun dégât (chute, mobs, PvP, gaz,
@@ -12,10 +12,18 @@ var ZONES_SURES = [
   { nom: 'hameau', rects: [[2384, -2786, 2444, -2726]], invulnerable: true },
   // Longoni, dans les murs (mêmes rectangles que ses habitants, atheria_habitants_longoni.js)
   // Longoni, dans l'enceinte de 3 blocs (fil carte 25/11, provisoire : essai en jeu le soir même)
-  { nom: 'longoni', rects: [[2315, -3141, 2623, -2969], [2440, -2968, 2535, -2961], [2536, -2968, 2623, -2964]], invulnerable: false },
+  // Bêta du 5/12 (Mika : « on arrive quand même à prendre des dégâts (chutes, plantes) dans Longoni ») : comme au hameau,
+  // les joueurs n'y prennent plus aucun dégât (chute, plantes, feu, noyade, PvP, First Aid compris).
+  { nom: 'longoni', rects: [[2315, -3141, 2623, -2969], [2440, -2968, 2535, -2961], [2536, -2968, 2623, -2964]], invulnerable: true },
+  // abords de Longoni (bêta du 5/12 : « aucun mob hostile ne doit spawn dans l'enceinte ») : 32 blocs autour des murs,
+  // aucun monstre n'apparaît et celui qui y entre est retiré, comme autour du hameau ; les animaux restent
+  { nom: 'longoni_abords', rects: [[2283, -3173, 2655, -2929]], invulnerable: false, monstresSeulement: true },
   // chemin sûr du hameau à la Porte RN1, le long de la RN1 éclairée : aucun monstre, les animaux restent
   { nom: 'chemin_rn1', rects: [[2418, -2800, 2462, -2725], [2440, -2845, 2490, -2800], [2470, -2915, 2505, -2845], [2440, -2957, 2535, -2915]],
-    invulnerable: false, monstresSeulement: true }
+    invulnerable: false, monstresSeulement: true },
+  // abords du hameau (Mika 4/12 : « les mobs hostiles ne pourront jamais approcher le hameau ni y spawn ») :
+  // 32 blocs autour du hameau, aucun monstre n'y apparaît et celui qui y entre est retiré ; les animaux restent
+  { nom: 'hameau_abords', rects: [[2352, -2818, 2476, -2694]], invulnerable: false, monstresSeulement: true }
 ]
 
 function atheriaZoneSure(level, x, z) {
@@ -84,6 +92,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
 // Joueurs : invulnérables tant qu'ils sont dans la zone (bloque aussi First Aid, qui répartit les dégâts avant les
 // événements de dégâts). Le drapeau n'est retiré qu'aux joueurs à qui la zone l'a donné (marque atheria_spawn_sur).
 ServerEvents.tick(event => {
+  if (event.server.tickCount % 4 != 1) return // 5 fois par seconde suffit (test de charge 6/12)
   event.server.players.forEach(p => {
     if (p.isSpectator() || p.isCreative()) return
     var dedans = atheriaDansSpawnSur(p.level, p.x, p.z)
@@ -95,6 +104,23 @@ ServerEvents.tick(event => {
       p.persistentData.remove('atheria_spawn_sur')
       if (!ARRIVEE.attente[p.username] && !(typeof atheriaCineProtege == 'function' && atheriaCineProtege(p))) p.setInvulnerable(false)
     }
+  })
+})
+
+// Hameau (Mika 4/12) : ni faim ni soif ne baissent tant que le joueur y est (fatigue remise à zéro à chaque tick,
+// faim vanilla et soif de Thirst Was Taken ; les jauges ne remontent pas toutes seules, on les garde telles quelles)
+var AtheriaSoifAttache = null
+try { AtheriaSoifAttache = Java.loadClass('dev.ghen.thirst.foundation.common.capability.ModAttachment').PLAYER_THIRST.get() } catch (err) {
+  console.warn('[Atheria zones sûres] soif introuvable : ' + err)
+}
+ServerEvents.tick(event => {
+  if (event.server.tickCount % 4 != 2) return // fatigue remise à zéro 5 fois par seconde : moins de 4 points perdus entre deux (test de charge 6/12)
+  event.server.players.forEach(p => {
+    if (p.isSpectator() || p.isCreative()) return
+    var zf = atheriaZoneSure(p.level, p.x, p.z)
+    if (zf == null || zf.nom !== 'hameau') return // la faim et la soif ne sont figées qu'au hameau, pas à Longoni
+    try { p.foodData.setExhaustion(0) } catch (err) {}
+    if (AtheriaSoifAttache != null) try { p.getData(AtheriaSoifAttache).setExhaustion(0) } catch (err) {}
   })
 })
 

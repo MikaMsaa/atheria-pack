@@ -29,10 +29,11 @@ var ENIY_ARTICLES = [
   ['308', 'Munitions .308 (x10)', 'tacz:ammo[minecraft:custom_data={AmmoId:"tacz:308"}]', 10, 26, 4, 'armes', 10, 2, false],
   ['grenade', 'Grenade à fragmentation', 'tacz_tactical_breaching:frag_grenade', 1, 30, 4, 'armes', 6, 1, false],
   ['masque', 'Masque à gaz', 'tacz_tactical_breaching:gas_mask', 1, 35, 2, 'equipement', 6, 1, false],
-  ['casque', 'Casque camouflé léger', 'militaristic_armor:light_camo_helmet', 1, 30, 2, 'equipement', 6, 1, false],
-  ['gilet', 'Gilet camouflé léger', 'militaristic_armor:light_camo_chestplate', 1, 45, 3, 'equipement', 4, 1, false],
-  ['plaque', 'Plaque de blindage légère', 'militaristic_armor:light_armor_plate', 1, 40, 3, 'equipement', 4, 1, false],
-  ['vision', 'Lunettes de vision nocturne', 'militaristic_armor:night_vision_goggles', 1, 120, 4, 'equipement', 2, 1, true],
+  ['casque', 'Casque camo forêt', 'fracturepoint:iz_helmet_forest', 1, 30, 2, 'equipement', 6, 1, false],
+  ['gilet', 'Gilet porte-plaques camo forêt', 'fracturepoint:iz_chestplate_forest', 1, 45, 3, 'equipement', 4, 1, false],
+  ['plaque', 'Plaque kevlar niveau IIIA', 'fracturepoint:kevlar_plate_level_iiia', 1, 40, 3, 'equipement', 4, 1, false],
+  ['vision', 'Lunettes de vision nocturne simples', 'fracturepoint:simple_nvg_goggles', 1, 120, 4, 'equipement', 2, 1, true],
+  ['batterie', 'Batterie de vision nocturne', 'fracturepoint:nvg_battery', 1, 20, 4, 'equipement', 6, 2, false],
   ['marmite', 'Marmite (Farmer\'s Delight)', 'farmersdelight:cooking_pot', 1, 15, 1, 'outils', 5, 1, false],
   ['sac', 'Sac à dos', 'sophisticatedbackpacks:backpack', 1, 20, 1, 'outils', 8, 1, false],
   ['coffre', 'Coffre-fort personnel', 'minecraft:ender_chest', 1, 60, 2, 'outils', 4, 1, false],
@@ -189,6 +190,7 @@ function atheriaEniyAcheter(p, cle, ecran) {
   if (dispo < prix) { atheriaEniyDire(p, ecran, a[1] + ' : ' + prix + ' bons. Il t\'en manque ' + (prix - dispo) + '. Eniy ne fait pas crédit.', 'red'); return 0 }
   if (atheriaRetirer(p, 'atheria:bon_caf', prix) !== prix) { atheriaEniyDire(p, ecran, 'Paiement refusé.', 'red'); return 0 }
   p.server.runCommandSilent('give ' + p.username + ' ' + a[2] + ' ' + a[3])
+  if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'eniy_achat_' + a[0], -prix)
   var v = atheriaEniyVentes(p.server); v.putInt(a[0], v.getInt(a[0]) + 1); p.server.persistentData.put('atheria_eniy', v)
   var ach = atheriaEniyAchats(p); ach.putInt(a[0], ach.getInt(a[0]) + 1); p.persistentData.put('atheria_eniy_achats', ach)
   var reste = atheriaEniyReste(a, p.server)
@@ -208,9 +210,14 @@ function atheriaEniyVendre(p, ecran) {
     lignes.push(lots * r[3] + ' ' + r[1] + ' : ' + gain + ' bons')
   })
   if (total == 0) { atheriaEniyDire(p, ecran, 'Eniy : « T\'as rien qui m\'intéresse. Des spores, des fragments, de la chair, et tout ce qui vient des Zamani : c\'est ça qui se vend. »', 'gray'); return 0 }
-  p.server.runCommandSilent('give ' + p.username + ' atheria:bon_caf ' + total)
+  // rachat dégressif par semaine (atheria_economie.js) : au-delà de 120 bons de rachat, Eniy paie moins
+  var r = typeof atheriaEcoRachat === 'function' ? atheriaEcoRachat(p, total) : { paye: total, reduit: false }
+  total = r.paye
+  if (total > 0) p.server.runCommandSilent('give ' + p.username + ' atheria:bon_caf ' + total)
+  if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'eniy_rachat', total)
+  if (typeof atheriaAoAvancer === 'function') atheriaAoAvancer(p, 'eniy', total)
   if (!ecran) lignes.forEach(l => p.tell(Text.gray(l)))
-  atheriaEniyDire(p, ecran, 'Eniy te tend ' + total + ' bons. « Le marché te remercie. »', 'yellow')
+  atheriaEniyDire(p, ecran, 'Eniy te tend ' + total + ' bons. ' + (r.reduit ? '« Je croule sous ta marchandise cette semaine. Je paie moins jusqu\'à lundi. »' : '« Le marché te remercie. »'), 'yellow')
   return 1
 }
 

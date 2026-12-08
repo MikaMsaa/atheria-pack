@@ -8,7 +8,7 @@
    "texte": "Le premier centime, c'est cadeau. Le deuxième, c'est le prix du marché.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 100"
+     "commande": "atheria_emote {pnj} compter_billets 60"
     }
    ]
   },
@@ -16,14 +16,14 @@
    "texte": "Tout le monde dit qu'il achète rien. Jusqu'au jour où il a faim.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_hausser_les_epaules 100"
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules"
     }
    ]
   },
   "q_ch1_eniy": {
    "lignes": [
     {
-     "texte": "Avant tout ça, je faisais du dropshipping. Maintenant je vends des infos, de l'essence, des médocs, et un chocolat tellement cher que même les Dakouanes peuvent pas se le payer. Franchement, mon business s'est jamais aussi bien porté."
+     "texte": "Avant tout ça, je faisais du dropshipping. Maintenant je vends des infos, de l'essence, des médocs, et une puff tellement chère que même les Dakouanes peuvent pas se la payer. Franchement, mon business s'est jamais aussi bien porté."
     }
    ],
    "choix": [
@@ -41,7 +41,7 @@
        "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
       },
       {
-       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+       "commande": "atheria_emote {joueur} sp_donner_billets"
       }
      ],
      "aller": "q_ch1_eniy_ok"
@@ -59,22 +59,22 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_a_voix_basse 100"
+     "commande": "atheria_emote {pnj} marchander 120"
     }
    ]
   },
   "q_ch1_eniy_fait": {
-   "texte": "Pourquoi t'en redemande j'ai plus rien à te donner moi.",
+   "texte": "Pourquoi t'en redemandes ? J'ai plus rien à te donner moi.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} compter_billets 100"
+     "commande": "atheria_emote {pnj} sp_non_de_la_tete"
     }
    ]
   },
   "eniy_colis": {
    "lignes": [
     {
-     "texte": "Bienvenue chez Eniydeal. Livraison à domicile, formation en ligne, chocolat bon marché. Tu prends quoi ?"
+     "texte": "Bienvenue chez Eniydeal. Livraison à domicile, formation en ligne, puff goût paff. Tu prends quoi ?"
     }
    ],
    "choix": [
@@ -112,7 +112,7 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} compter_billets 100"
+     "commande": "atheria_emote {pnj} sp_bras_tendus"
     }
    ]
   },
@@ -120,7 +120,7 @@
    "texte": "C'est fermé pour inventaire. Reviens quand t'auras les tales.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} compter_billets 100"
+     "commande": "atheria_emote {pnj} sp_accoude_devant 100"
     }
    ]
   },
@@ -183,7 +183,7 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} compter_billets 100"
+     "commande": "atheria_emote {pnj} sp_donner_billets"
     }
    ]
   }

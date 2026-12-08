@@ -1,0 +1,143 @@
+// Atheria - nuits de horde qui ont un sens (Mika 6/12 : « des hordes attirées par le bruit, plus fortes la nuit, avec une
+// récompense claire, sinon on finit par les fuir et elles deviennent pénibles »).
+// The Hordes lance une horde tous les 7 jours (config/hordes-common.toml) ; atheria_lunes.js met #horde à 1 pendant
+// ces nuits ; atheria_bruit.js fait porter le bruit plus loin (x1,75). Ici :
+//  - au début de la nuit, une bannière dit ce qui se passe et ce que ça rapporte ;
+//  - chaque infecté abattu pendant la nuit compte ; à l'aube, chacun touche ses bons : 1 bon pour 2 infectés
+//    (au plus 20), plus 8 bons « Tenu jusqu'à l'aube » s'il en a abattu au moins 5 sans mourir de la nuit ;
+//    le meilleur de la nuit est cité dans le journal de l'île ;
+//  - un joueur qui se déconnecte avant l'aube touche ce qu'il a gagné à sa reconnexion (dans les 2 jours) ;
+//  - pas pénible à la 40e heure : à l'aube, les infectés nés pendant la horde qui n'ont personne en vue sont retirés
+//    (ils ne brûlent pas au soleil et restaient plantés autour des bases pendant des jours).
+var HORDE = {
+  bonsParKills: 2,      // 1 bon pour 2 infectés
+  plafond: 20,
+  tenuMin: 5,
+  tenuBons: 8,
+  rayonGarde: 24,       // à l'aube, un infecté de la horde qui a une cible ou un joueur à moins de 24 blocs reste
+  etat: { active: false, jour: -1 }
+}
+
+function atheriaHordeActive(server) {
+  try {
+    var sb = server.getScoreboard(), obj = sb.getObjective('atheria')
+    if (!obj) return false
+    return sb.getOrCreatePlayerScore(Java.loadClass('net.minecraft.world.scores.ScoreHolder').forNameOnly('#horde'), obj).get() > 0
+  } catch (e) {
+    return false
+  }
+}
+
+function atheriaHordeJour(server) {
+  return Math.floor(server.overworld().getDayTime() / 24000)
+}
+
+// fiche de la nuit du joueur : { jour, kills, mort, paye }
+function atheriaHordeFiche(p, jour) {
+  var d = p.persistentData
+  if (d.getInt('atheria_horde_jour') != jour) {
+    d.putInt('atheria_horde_jour', jour)
+    d.putInt('atheria_horde_kills', 0)
+    d.putBoolean('atheria_horde_mort', false)
+    d.putBoolean('atheria_horde_paye', false)
+  }
+  return d
+}
+
+function atheriaHordePayer(p) {
+  var d = p.persistentData
+  if (d.getInt('atheria_horde_jour') < 0 || d.getBoolean('atheria_horde_paye') || !d.contains('atheria_horde_jour')) return 0
+  d.putBoolean('atheria_horde_paye', true)
+  var kills = d.getInt('atheria_horde_kills'), mort = d.getBoolean('atheria_horde_mort')
+  var bons = Math.min(HORDE.plafond, Math.floor(kills / HORDE.bonsParKills))
+  var tenu = kills >= HORDE.tenuMin && !mort
+  if (tenu) bons += HORDE.tenuBons
+  if (tenu) if (typeof atheriaAoAvancer === 'function') atheriaAoAvancer(p, 'horde', 1)
+  if (bons <= 0) return 0
+  atheriaEcoDonner(p, bons, 'horde')
+  atheriaHudBanniere(p, 'fin', 'Aube', tenu ? 'Tu as tenu' : 'La horde est passée',
+    kills + ' infecté' + (kills > 1 ? 's' : '') + ' abattu' + (kills > 1 ? 's' : '') + ' cette nuit : ' + bons + ' bons CAF' + (tenu ? ', dont ' + HORDE.tenuBons + ' pour avoir tenu jusqu\'au jour.' : '.'))
+  return bons
+}
+
+// retire les infectés de la horde qui traînent sans cible loin des joueurs
+function atheriaHordeNettoyer(server) {
+  var level = server.overworld(), retires = 0, r2 = HORDE.rayonGarde * HORDE.rayonGarde
+  var liste = []
+  level.getEntities().forEach(e => { if (e.tags.contains('atheria_horde_nuit')) liste.push(e) })
+  liste.forEach(e => {
+    if (!e.isAlive()) return
+    if (e.getTarget && e.getTarget() != null) return
+    var proche = false
+    level.getPlayers().forEach(p => { if (!proche && p.distanceToSqr(e) < r2) proche = true })
+    if (proche) { e.removeTag('atheria_horde_nuit'); return }
+    e.discard()
+    retires++
+  })
+  if (retires > 0) console.info('[Atheria horde] aube : ' + retires + ' infectés de la horde retirés')
+}
+
+ServerEvents.tick(event => {
+  var server = event.server
+  if (server.tickCount % 100 != 75) return
+  var active = atheriaHordeActive(server), jour = atheriaHordeJour(server)
+  if (active && !HORDE.etat.active) {
+    HORDE.etat.active = true
+    HORDE.etat.jour = jour
+    server.persistentData.putInt('atheria_horde_nuit', jour)
+    server.players.forEach(p => {
+      atheriaHordeFiche(p, jour)
+      atheriaHudBanniere(p, 'danger', 'Nuit de horde', 'Ils arrivent',
+        'Le bruit porte loin cette nuit. Chaque infecté abattu se paye à l\'aube, et tenir jusqu\'au jour rapporte plus.')
+    })
+  } else if (!active && HORDE.etat.active) {
+    HORDE.etat.active = false
+    var meilleur = null, max = 0
+    server.players.forEach(p => {
+      if (p.persistentData.getInt('atheria_horde_jour') != HORDE.etat.jour) return
+      var k = p.persistentData.getInt('atheria_horde_kills')
+      if (k > max) { max = k; meilleur = p }
+      atheriaHordePayer(p)
+    })
+    if (meilleur && max >= 10 && typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:zombie_head', meilleur.username + ' a abattu ' + max + ' infectés pendant la nuit de horde.', 'rouge', meilleur.username)
+    atheriaHordeNettoyer(server)
+  }
+})
+
+// reprise après un redémarrage pendant une nuit de horde
+ServerEvents.loaded(event => {
+  HORDE.etat.active = false
+  HORDE.etat.jour = event.server.persistentData.getInt('atheria_horde_nuit')
+})
+
+EntityEvents.spawned(event => {
+  var e = event.entity
+  if (!HORDE.etat.active || e.level.isClientSide() || !e.isLiving()) return
+  if (typeof bruitEstInfecte === 'function' && bruitEstInfecte(e)) e.addTag('atheria_horde_nuit')
+})
+
+EntityEvents.death(event => {
+  if (!HORDE.etat.active) return
+  var e = event.entity
+  if (e.isPlayer()) {
+    atheriaHordeFiche(e, HORDE.etat.jour).putBoolean('atheria_horde_mort', true)
+    return
+  }
+  var src = event.source, tueur = src ? src.actual : null
+  if (!tueur || !tueur.isPlayer() || typeof bruitEstInfecte !== 'function' || !bruitEstInfecte(e)) return
+  var d = atheriaHordeFiche(tueur, HORDE.etat.jour)
+  d.putInt('atheria_horde_kills', d.getInt('atheria_horde_kills') + 1)
+  var k = d.getInt('atheria_horde_kills')
+  if (k % 5 == 0) atheriaHudAction(tueur, 'minecraft:zombie_head', k + ' infectés cette nuit : ' + Math.min(HORDE.plafond, Math.floor(k / HORDE.bonsParKills)) + ' bons à l\'aube', 'ambre')
+})
+
+PlayerEvents.loggedIn(event => {
+  var p = event.player, server = p.server
+  var d = p.persistentData
+  if (!d.contains('atheria_horde_jour')) return
+  var jour = d.getInt('atheria_horde_jour')
+  // nuit finie pendant son absence (pas plus de 2 jours de jeu) : on paye ; nuit en cours : on reprend sa fiche
+  if (HORDE.etat.active && jour == HORDE.etat.jour) return
+  if (atheriaHordeJour(server) - jour <= 2) server.scheduleInTicks(200, () => { if (p.isAlive()) atheriaHordePayer(p) })
+  else d.putBoolean('atheria_horde_paye', true)
+})

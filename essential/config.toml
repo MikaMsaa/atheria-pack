@@ -29,7 +29,7 @@
 		coinspurchasecreatorcode = "__default__"
 		screenshotbrowseritemsperrow = 3
 		spspinnedgamerules = ""
-		showemotepagekeybindbanner = true
+		showemotepagekeybindbanner = false
 		coinsselectedcurrency = "USD"
 
 [emotes]
@@ -49,13 +49,13 @@
 [notifications]
 
 	[notifications.general]
-		disable_all_notifications = false
+		disable_all_notifications = true
 		update_notifications = false
 		screenshot_toast_duration = 1
-		message_sound = true
-		online_friend_alert = true
-		message_notifications = true
-		group_message_notifications = true
+		message_sound = false
+		online_friend_alert = false
+		message_notifications = false
+		group_message_notifications = false
 
 	[notifications.warnings]
 		link_opening_warning = true

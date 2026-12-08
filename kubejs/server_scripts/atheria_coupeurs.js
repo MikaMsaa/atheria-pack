@@ -18,7 +18,9 @@ var COUPEURS = {
   distanceSpawnMin: 600,    // pas d'embuscade près de Longoni et du point d'arrivée
   delaiReponse: 20,         // secondes pour payer
   laissezPasserMin: 120,
-  peage: [0, 0, 8, 12, 16, 20],
+  // audit qualité 4/12 (usure sur 30 jours) : au stade 5 le péage (20) coûtait plus qu'un contrat du jour (14) ;
+  // plafonné à 12 pour rester un choix, pas une taxe
+  peage: [0, 0, 6, 8, 10, 12],
   nombre: [0, 0, 3, 4, 6, 8],
   tireurs: [0, 0, 0, 1, 2, 3], // postés en hauteur quand le terrain le permet
   vieMin: 4,                // minutes avant qu'ils repartent
@@ -65,7 +67,7 @@ function atheriaCoupeursSnbt(stade, i, cible) {
     : '{Type:"MELEE_ATTACK",Prio:2,SpeedModifier:1.15d}'
   var skin = COUPEURS.skins[Math.floor(Math.random() * COUPEURS.skins.length)]
   var vie = 18 + stade * 3
-  return '{CustomName:\'{"text":"Coupeur de route","color":"#C84A3A"}\',' + atheriaPnjAffichage('MOUSE_OVER') + ',EasyNPCVersion:3,PersistenceRequired:1b,EntityAttribute:{IsAttackableByPlayers:1b,IsAttackableByMonsters:1b,IsAttackableByFactions:1b,IsInvulnerable:0b,IsKnockbackResistant:0b,IsExplosionResistant:0b,HealthRegeneration:0.0d},Tags:["atheria_coupeur","atheria_coupeur_' + cible + '"],' +
+  return '{CustomName:\'{"text":"Coupeur de route","color":"#C84A3A"}\',' + atheriaPnjAffichage('NEVER') + ',EasyNPCVersion:3,PersistenceRequired:1b,EntityAttribute:{IsAttackableByPlayers:1b,IsAttackableByMonsters:1b,IsAttackableByFactions:1b,IsInvulnerable:0b,IsKnockbackResistant:0b,IsExplosionResistant:0b,HealthRegeneration:0.0d},Tags:["atheria_coupeur","atheria_coupeur_' + cible + '","atheria_ne_' + Math.floor(Date.now() / 60000) + '"],' +
     'VariantType:"STEVE",SkinData:{Type:"RESOURCE_LOCATION",Texture:"atheria:textures/entity/coupeurs/' + skin + '.png"},' +
     'HandItems:[' + atheriaCoupeursArme(stade, i) + ',' + atheriaCoupeursMainGauche(stade, i) + '],HandDropChances:[0.0f,0.0f],' +
     'ArmorItems:' + atheriaCoupeursTenue(stade, i + Math.floor(Math.random() * 3)) + ',ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],' +
@@ -167,6 +169,7 @@ function atheriaCoupeursRepondre(p, payer, silence) {
   groupe.forEach(q => { q.persistentData.remove('atheria_peage_fin'); if (typeof atheriaHud === 'function') atheriaHud(q, { t: 'ecran', genre: 'fermer' }) })
   if (payer) {
     if (atheriaCompter(p, 'atheria:bon_caf') >= prix && atheriaRetirer(p, 'atheria:bon_caf', prix) === prix) {
+      if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'peage_coupeurs', -prix)
       groupe.forEach(q => {
         q.persistentData.putLong('atheria_laissez_passer', Date.now() + COUPEURS.laissezPasserMin * 60 * 1000)
         atheriaHudBanniere(q, 'fin', 'Péage payé', q == p ? 'En règle pour deux heures' : p.username + ' a payé pour le groupe', '« Merci pour l\'entretien des routes. On fera passer le mot. »')
@@ -230,7 +233,7 @@ ServerEvents.tick(event => {
   })
   // bande orpheline : son joueur s'est déconnecté (ou a changé de monde) et personne n'est à moins de 96 blocs -> elle repart
   if (server.tickCount % 600 == 107) {
-    var noms = {}
+    var noms = {}, partis = 0
     server.players.forEach(p => { noms[p.username] = p })
     server.overworld().getEntities().forEach(e => {
       if (!e.tags.contains('atheria_coupeur')) return
@@ -238,17 +241,45 @@ ServerEvents.tick(event => {
       e.tags.forEach(t => { var m = String(t).match(/^atheria_coupeur_(.+)$/); if (m) cible = m[1] })
       if (!cible) return   // Coupeurs de la scène du péage : gérés par atheria_peage_scene.js
       var q = noms[cible]
+      // bande restée dans le monde alors que son joueur n'a plus d'embuscade en cours (monde quitté en plein combat) : elle repart
+      if (q && !q.persistentData.getLong('atheria_coupeurs_fin')) { e.discard(); partis++; return }
+      // bande trop vieille (née il y a plus de 12 min, ou avant que l'heure de naissance soit notée) dont le joueur n'est
+      // plus là : elle repart même si d'autres joueurs sont près d'elle. Les Coupeurs des soirées live ne sont pas concernés.
+      if (!q && !e.tags.contains('atheria_live')) {
+        var ne = 0
+        e.tags.forEach(t => { var m2 = String(t).match(/^atheria_ne_(\d+)$/); if (m2) ne = parseInt(m2[1]) })
+        if (!ne || Date.now() / 60000 - ne > 12) { e.discard(); partis++; return }
+      }
       if (q && String(q.level.dimension) == 'minecraft:overworld' && e.distanceTo(q) <= 96) return
       var proche = false
       server.players.forEach(o => { if (String(o.level.dimension) == 'minecraft:overworld' && e.distanceTo(o) <= 96) proche = true })
-      if (!proche) e.discard()
+      if (!proche) { e.discard(); partis++ }
     })
+    if (partis) console.log('[Atheria coupeurs] ' + partis + ' Coupeur(s) sans embuscade en cours : repartis')
   }
   if (server.tickCount % 1200 != 307) return
   server.players.forEach(p => {
     if (atheriaCoupeursPeutArreter(p) && Math.random() < COUPEURS.chanceParMinute * (atheriaSemaine() == 'coupeurs' ? 2 : 1)) atheriaCoupeursArreter(p)
   })
 })
+
+// Audit qualité 4/12 : gagner le combat vaut autant que payer. Quand le dernier Coupeur d'une embuscade tombe,
+// le joueur visé a 2 heures de paix (« on fera passer le mot »), comme avec un péage payé.
+function atheriaCoupeursVictoire(mort) {
+  var cible = null
+  mort.tags.forEach(t => { t = '' + t; if (t.indexOf('atheria_coupeur_') == 0) cible = t.substring(16) })
+  if (!cible) return
+  // le Coupeur qui meurt n'est déjà plus vivant (vie à 0) : il ne compte pas
+  var vivants = 0
+  mort.level.getEntities().forEach(x => { if (x.isAlive() && x.tags.contains('atheria_coupeur_' + cible)) vivants++ })
+  if (vivants > 0) return
+  var p = mort.server.getPlayerList().getPlayerByName(cible)
+  if (!p) return
+  var d = p.persistentData
+  d.putLong('atheria_laissez_passer', Date.now() + COUPEURS.laissezPasserMin * 60 * 1000)
+  d.remove('atheria_coupeurs_fin')
+  atheriaHudBanniere(p, 'fin', 'Coupeurs repoussés', 'Tranquille pour deux heures', '« Lui, on le laisse passer. Faites tourner. »')
+}
 
 // butin : de quoi rendre le combat rentable, sans fusil ni blindage (ils ne lâchent pas leur équipement)
 EntityEvents.death('easy_npc:humanoid', event => {
@@ -260,6 +291,7 @@ EntityEvents.death('easy_npc:humanoid', event => {
   if (Math.random() < 0.4) lacher('tacz:ammo', 6 + Math.floor(Math.random() * 7), ',components:{"minecraft:custom_data":{AmmoId:"tacz:9mm"}}')
   if (Math.random() < 0.25) lacher('firstaid:bandage', 1 + Math.floor(Math.random() * 2))
   if (Math.random() < 0.1) lacher('atheria:bidon_essence', 1)
+  atheriaCoupeursVictoire(e)
   var src = event.source, p = src ? src.player : null
   if (p && p.isPlayer()) {
     p.addXP(15)

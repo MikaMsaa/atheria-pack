@@ -4,7 +4,8 @@
 //  - repères nommés (jamais de coordonnées dans les routines), métiers avec quatre moments (matin, journée, soir, nuit),
 //    habitants (prénom, skin unique, métier) ;
 //  - les habitants ne sont pas enregistrés dans le monde : ils apparaissent quand un joueur approche et disparaissent
-//    30 s après le départ du dernier joueur ; la nuit, les dormeurs rentrent puis disparaissent ;
+//    30 s après le départ du dernier joueur ; la nuit, les dormeurs rentrent puis disparaissent (consigne « dormir »),
+//    ou s'allongent à la vue sur un sac de couchage (consigne « couche », repères posés sur le pied du sac, Mika 5/12) ;
 //  - tempête de cendres : tout le monde à l'abri sauf les sentinelles ; horde : civils aux abris, gardes sur le mur
 //    (un métier peut avoir son propre abri « abri » et sa propre consigne de horde « horde ») ;
 //  - territoire (option) : les gardes attaquent un joueur entré sur le territoire (Coupeurs de Majicavo) ;
@@ -17,6 +18,10 @@ var HAB_AFFICHAGE = Java.loadClass('de.markusbordihn.easynpc.data.display.Displa
 var HAB_NOM_VISIBLE = Java.loadClass('de.markusbordihn.easynpc.data.display.NameVisibilityType')
 // En ligne seulement sur le signal de Mika (25/11 : « pas encore » pour Longoni) : false = aucun habitant n'apparaît.
 var HAB_EN_LIGNE = true
+// Un peu de vie au poste (test bêta 4/12 : une file de statues qui fixent toutes le joueur) : un habitant arrivé à son repère
+// fait de temps en temps un geste court qui va avec ce qu'il fait là (emotes du pack, atheria_emotes.js). false = aucun geste.
+var HAB_VIE = true
+// Les gestes eux-mêmes (par lieu, métier, moment, temps) sont dans atheria_vie_pnj.js (Mika 5/12 : PNJ vivants et cohérents).
 var HAB = { villes: {}, etat: {}, horloge: 0, pres: 72, loin: 96, ms: 0 }
 var HabBP = Java.loadClass('net.minecraft.core.BlockPos')
 var HabAABB = Java.loadClass('net.minecraft.world.phys.AABB')
@@ -67,9 +72,9 @@ function atheriaHabGroupe(v, groupe) {
 
 // étape vers un but lointain : le repère praticable à moins de 36 blocs qui rapproche le plus du but
 var HAB_PERCHE = /^(mirador|c40guet|poste_|guet_|cellule)/
-function atheriaHabEtape(v, ent, tx, tz, dist, ty) {
+function atheriaHabEtape(v, ent, tx, tz, dist, ty, court) {
   // réseau de marche relevé sur la carte (atheria_habitants_<ville>_reseau.js) : prochaine étape du plus court chemin
-  if (v.reseau) { var g = atheriaHabEtapeReseau(v, ent, tx, ty == null ? ent.y : ty, tz); if (g) return g }
+  if (v.reseau) { var g = atheriaHabEtapeReseau(v, ent, tx, ty == null ? ent.y : ty, tz, court); if (g) return g; if (g === false) return null }
   // d'abord les repères de plein air (rondes, portes, places, feux, champs), sinon n'importe lequel
   if (!v.cles) {
     v.cles = Object.keys(v.reperes).filter(k => !HAB_PERCHE.test(k))
@@ -102,7 +107,7 @@ function atheriaHabNoeud(R, x, y, z) {
   })
   return best
 }
-function atheriaHabEtapeReseau(v, ent, tx, ty, tz) {
+function atheriaHabEtapeReseau(v, ent, tx, ty, tz, court) {
   var R = v.reseau, de = atheriaHabNoeud(R, ent.x, ent.y, ent.z), vers = atheriaHabNoeud(R, tx, ty, tz)
   if (de < 0 || vers < 0 || de == vers) return null
   var cle = de + '>' + vers, ch = v.chemins[cle]
@@ -118,10 +123,22 @@ function atheriaHabEtapeReseau(v, ent, tx, ty, tz) {
       atheriaHabAdj(R, u).forEach(e => { var nd = dist[u] + e[1]; if (dist[e[0]] == null || nd < dist[e[0]]) { dist[e[0]] = nd; prec[e[0]] = u; pousser(nd, e[0]) } })
     }
     ch = null
-    if (dist[vers] != null) { ch = []; for (var c = vers; c != de; c = prec[c]) ch.unshift(c) }
+    var fin = vers
+    if (dist[vers] == null) {
+      // but hors d'atteinte à pied (étage d'un immeuble, chemin de ronde, tour) : on marche jusqu'au point atteignable
+      // le plus proche du but, à son pied ; de là l'habitant y monte (règle des postes perchés). Avant, il visait un
+      // repère « qui rapproche » pris au hasard des environs, parfois sous terre, puis il était replacé d'office.
+      var pv = R.pos[vers], bd2 = 1e9
+      Object.keys(dist).forEach(k => { var p = R.pos[+k], dx = p[0] - pv[0], dz = p[2] - pv[2], d2 = dx * dx + dz * dz + Math.abs(p[1] - pv[1]); if (d2 < bd2) { bd2 = d2; fin = +k } })
+    }
+    if (dist[fin] != null) { ch = []; for (var c = fin; c != de; c = prec[c]) ch.unshift(c) }
     v.chemins[cle] = ch
   }
-  if (!ch || !ch.length) return null
+  // déjà au plus près par le réseau : marche directe (ou montée), sans passer par un autre repère
+  if (ch && !ch.length) return false
+  if (!ch) return null
+  // à l'arrêt depuis 10 s (le chemin vers une étape lointaine n'a pas été trouvé) : l'étape voisine seulement
+  if (court) return R.pos[ch[0]]
   // la plus lointaine des prochaines étapes à 24 pas de marche au plus
   var pick = ch[0], pas = 0, prev = de
   for (var j = 0; j < ch.length; j++) {
@@ -174,6 +191,22 @@ function atheriaHabArme(v, h) {
 }
 function atheriaHabRiposte(v, h) { var m = v.metiers[h[3]]; return !m.enfant && !m.fuite && !HAB_FUIENT.test(h[3]) }
 
+// tailles (Mika 5/12 : « les PNJ femmes ne sont pas assez différenciées des hommes, ils se ressemblent tous ») : chacun la
+// sienne, toujours la même pour un habitant donné. Enfants 0,66 à 0,78 ; femmes 0,92 à 0,98 ; hommes 0,98 à 1,05.
+// HAB_SKINS_F : skins de femmes (atheria_habitants_genres.js, produit par l'outil des skins).
+function atheriaHabTaille(v, m, h) {
+  // calcul sur le rang de l'habitant, en nombres seulement, et écrit en centièmes entiers : au banc du 5/12, le calcul
+  // sur les lettres de son identifiant rendait « NaN » et tout le monde sortait minuscule
+  var rang = v.habitants.indexOf(h)
+  if (!(rang >= 0)) rang = 0
+  var c = (rang * 37 + 13) % 100
+  var femme = typeof HAB_SKINS_F != 'undefined' && HAB_SKINS_F[h[2]]
+  var v100 = m.enfant ? 66 + Math.floor(c * 12 / 100) : femme ? 92 + Math.floor(c * 6 / 100) : 98 + Math.floor(c * 7 / 100)
+  if (!(v100 >= 60 && v100 <= 110)) v100 = 100
+  var u = Math.floor(v100 / 100), d = Math.round(v100 - u * 100)
+  return u + '.' + (d < 10 ? '0' : '') + d
+}
+
 function atheriaHabSnbt(v, h) {
   var m = v.metiers[h[3]], arme = atheriaHabArme(v, h), riposte = atheriaHabRiposte(v, h)
   // tireurs (pistolet) : tir à distance ; territoire (Coupeurs) : ils rendent les coups
@@ -186,7 +219,7 @@ function atheriaHabSnbt(v, h) {
   var tenue = typeof atheriaEqpTenueHabitant == 'function' ? atheriaEqpTenueHabitant(v.nom, h[3]) : null
   var armure = tenue ? atheriaEqpTenue(tenue, atheriaEqpNum(h[0])) : null, gauche = tenue && arme == 'pistolet' ? atheriaEqpCouteau() : '{}'
   var attr = '{id:"minecraft:generic.follow_range",base:64.0d},{id:"minecraft:generic.movement_speed",base:0.3d}' +
-    (m.enfant ? ',{id:"minecraft:generic.scale",base:0.72d}' : '') + (m.garde ? ',{id:"minecraft:generic.attack_damage",base:5.0d}' : riposte ? ',{id:"minecraft:generic.attack_damage",base:3.0d}' : '')
+    ',{id:"minecraft:generic.scale",base:' + atheriaHabTaille(v, m, h) + 'd}' + (m.garde ? ',{id:"minecraft:generic.attack_damage",base:5.0d}' : riposte ? ',{id:"minecraft:generic.attack_damage",base:3.0d}' : '')
   // prénom affiché seulement sous le réticule du joueur (Mika 01/12), jamais « Humanoid » au-dessus de chacun
   return '{EasyNPCVersion:3,PersistenceRequired:1b,CustomName:' + atheriaPnjNom(h[1], '#D8D2C4') + ',CustomNameVisible:0b,' + atheriaPnjAffichage('MOUSE_OVER') + ',Tags:["ahab","ahab.' + v.nom + '","ahab.' + h[0] + '"],' +
     // monstres: false (survivants cachés des villes mortes et de Mamoudzou) : les infectés ne s'en prennent pas à eux
@@ -200,6 +233,10 @@ function atheriaHabSnbt(v, h) {
 function atheriaHabLibre(level, x, y, z) {
   var sol = level.getBlockState(new HabBP(x, y - 1, z)), a = level.getBlockState(new HabBP(x, y, z)), b = level.getBlockState(new HabBP(x, y + 1, z))
   return sol.isSolid() && !a.isSolid() && !b.isSolid() && a.getFluidState().isEmpty()
+}
+
+function atheriaHabSurSac(level, x, y, z) {
+  try { return ('' + level.getBlockState(new HabBP(x, y, z)).getBlock().getDescriptionId()).indexOf('sleeping_bag') >= 0 } catch (err) { return false }
 }
 
 // place sûre près d'un point (un joueur a pu murer ou noyer le repère) : le point lui-même, sinon la place libre la plus
@@ -268,6 +305,8 @@ function atheriaHabRamener(level, e, id, ent, tx, ty, tz, pourquoi) {
   e.ramenes = e.ramenes || {}
   e.ramenes[pourquoi || '?'] = (e.ramenes[pourquoi || '?'] || 0) + 1
   e.ramenesQui = e.ramenesQui || {}; e.ramenesQui[id] = (e.ramenesQui[id] || 0) + 1
+  // trace (test bêta 05/12) : chaque retour forcé est noté, pour retrouver les trajets qui coincent
+  console.info('[Atheria habitants] ramene ' + id + ' ' + (pourquoi || '?') + ' de ' + Math.round(ent.x) + ' ' + Math.round(ent.y) + ' ' + Math.round(ent.z) + ' vers ' + Math.round(tx) + ' ' + Math.round(ty) + ' ' + Math.round(tz) + ' etape ' + ((e.etape && e.etape[id]) || '?'))
   if (ent.isPassenger()) ent.stopRiding()
   if (ent.isLeashed()) ent.dropLeash(true, true)
   ent.getNavigation().stop()
@@ -285,7 +324,8 @@ function atheriaHabVerifier(v, level, forcer) {
   Object.keys(v.reperes).forEach(k => {
     var r = v.reperes[k], x = r[0], y = r[1], z = r[2]
     if (!level.isLoaded(new HabBP(x, y, z))) return
-    if (atheriaHabLibre(level, x, y, z)) { delete e.ecartes[k]; return }
+    // un couchage est posé exprès SUR un sac de couchage (bloc bas, « solide » pour le jeu) : on ne le déplace pas
+    if (atheriaHabLibre(level, x, y, z) || atheriaHabSurSac(level, x, y, z)) { delete e.ecartes[k]; return }
     for (var d = 1; d <= 6; d++) for (var dy = -2; dy <= 2; dy++) for (var dx = -d; dx <= d; dx++) for (var dz = -d; dz <= d; dz++) {
       if (Math.max(Math.abs(dx), Math.abs(dz)) != d) continue
       if (atheriaHabLibre(level, x + dx, y + dy, z + dz)) {
@@ -445,6 +485,14 @@ function atheriaHabTick(v, server) {
       } else cle = liste[rang % liste.length]
       var r = v.reperes[cle]
       var tx = r[0] + 0.5, ty = r[1], tz = r[2] + 0.5
+      // plus d'habitants que de repères dans le groupe (test bêta 4/12 : 19 personnes pour 6 places au feu de Coconi, 15 pour
+      // 6 à la file d'eau de Longoni) : ils se retrouvaient exactement au même point, l'un dans l'autre. Les suivants se
+      // placent autour du repère, sur une place libre, chacun à un angle différent
+      if (sorte != 'ronde' && sorte != 'jeu' && sorte != 'dormir' && rang >= liste.length) {
+        var tourR = Math.floor(rang / liste.length), angR = rang * 2.399963, rayR = 1.3 + 0.7 * (tourR - 1)
+        var oxR = tx + Math.cos(angR) * rayR, ozR = tz + Math.sin(angR) * rayR
+        if (atheriaHabLibre(level, Math.floor(oxR), Math.floor(ty), Math.floor(ozR))) { tx = oxR; tz = ozR }
+      }
       if (sorte == 'jeu') {
         var j = e.jeu[h[0]]
         if (!j || now - j.t > 10000) j = e.jeu[h[0]] = { x: tx + Math.floor(Math.random() * 9) - 4, z: tz + Math.floor(Math.random() * 9) - 4, t: now }
@@ -474,8 +522,27 @@ function atheriaHabTick(v, server) {
       ent.setPortalCooldown(300)
       if (!ent.getActiveEffects().isEmpty()) ent.removeAllEffects()
       var hz = v.zone, hors = Math.max(hz[0] - ent.x, ent.x - hz[2], hz[1] - ent.z, ent.z - hz[3])
+      // laisse (Mika 4/12 : il se téléportait au bord de sa zone et revenait à la charge) : un habitant qui poursuit un
+      // joueur hors de sa ville lâche prise à 4 blocs du bord et rentre à pied reprendre sa routine
+      if (hors > 4 && ent.getTarget() != null && ent.getTarget().isPlayer()) {
+        ent.setTarget(null); ent.getNavigation().stop()
+        if (e.alerte) delete e.alerte[h[0]]
+      }
       if (ent.isInWall() || hors > 16 || ent.isInLava()) {
         if (sorte == 'dormir') { ent.discard(); return }
+        // sorti de sa ville sous les yeux d'un joueur (poursuite, poussé, tombé) : jamais téléporté devant lui, il rentre
+        // à pied ; il ne sera reposé d'un coup qu'une fois seul (personne à 48 blocs) ou s'il s'est perdu très loin
+        if (!ent.isInWall() && !ent.isInLava() && hors <= 64 && atheriaHabProche(level, ent.x, ent.y, ent.z, 48)) {
+          if (ent.getTarget() != null) ent.setTarget(null)
+          if ((HAB.horloge + i) % 5 == 0) {
+            var rx = ent.x - tx, rz = ent.z - tz, rd = Math.sqrt(rx * rx + rz * rz)
+            var re = rd > (v.reseau ? 20 : 40) ? atheriaHabEtape(v, ent, tx, tz, rd, ty) : null
+            if (re) ent.getNavigation().moveTo(re[0] + 0.5, re[1], re[2] + 0.5, 0.9)
+            else ent.getNavigation().moveTo(tx, ty, tz, 0.9)
+          }
+          e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now }
+          return
+        }
         var so2 = hors > 16 ? null : atheriaHabSortie(v, level, ent)
         if (so2) atheriaHabRamener(level, e, h[0], ent, so2[0] + 0.5, so2[1], so2[2] + 0.5, ent.isInWall() ? 'mur' : 'lave')
         else atheriaHabRamener(level, e, h[0], ent, tx, ty, tz, ent.isInWall() ? 'mur' : ent.isInLava() ? 'lave' : 'hors')
@@ -504,7 +571,8 @@ function atheriaHabTick(v, server) {
       if (s0 && now - s0.t > 30000 && Math.abs(s0.x - ent.x) + Math.abs(s0.z - ent.z) <= 1 && !(ent.getTarget && ent.getTarget() != null)) {
         if (sorte == 'dormir') { ent.discard(); return }
         // loin du but : un saut d'une étape du réseau de marche, pas une disparition jusqu'au bout du trajet
-        var d0 = Math.sqrt((ent.x - tx) * (ent.x - tx) + (ent.z - tz) * (ent.z - tz)), b0 = d0 > 24 ? atheriaHabEtape(v, ent, tx, tz, d0, ty) : null
+        // (sauf au coucher : un seul saut jusqu'au sac, plutôt qu'une suite de sauts dans la nuit)
+        var d0 = Math.sqrt((ent.x - tx) * (ent.x - tx) + (ent.z - tz) * (ent.z - tz)), b0 = d0 > 24 && sorte != 'couche' ? atheriaHabEtape(v, ent, tx, tz, d0, ty) : null
         if (b0) atheriaHabRamener(level, e, h[0], ent, b0[0] + 0.5, b0[1], b0[2] + 0.5, 'immobile30')
         else atheriaHabRamener(level, e, h[0], ent, tx, ty, tz, 'immobile30')
       }
@@ -535,13 +603,15 @@ function atheriaHabTick(v, server) {
         if (!cb.isAlive() || cb.isCreative() || cb.isSpectator() || ent.distanceToSqr(cb) > 784 || !al || now - al > 30000) ent.setTarget(null)
       }
       if (v.territoire && v.metiers[h[3]].garde) atheriaHabTerritoire(v, v.metiers[h[3]], level, ent)
-      if (!v.metiers[h[3]].garde && v.monstres !== false && atheriaHabFuirMonstres(level, ent, now, e, h[0])) { delete e.prog[h[0]]; var sf = e.suivi[h[0]]; e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now, c: sf && sf.c }; return }
+      if (!v.metiers[h[3]].garde && v.monstres !== false && atheriaHabFuirMonstres(level, ent, now, e, h[0])) { delete e.prog[h[0]]; if (e.vie && typeof atheriaVieBouge == 'function') atheriaVieBouge(ent, e.vie[h[0]], now); var sf = e.suivi[h[0]]; e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now, c: sf && sf.c }; return }
       // fuyards (pillards) : un joueur à moins de 10 blocs, ils détalent à l'opposé, puis reprennent leur routine
-      if (v.metiers[h[3]].fuite && atheriaHabFuir(level, ent, now, e, h[0])) { delete e.prog[h[0]]; return }
+      if (v.metiers[h[3]].fuite && atheriaHabFuir(level, ent, now, e, h[0])) { delete e.prog[h[0]]; if (e.vie && typeof atheriaVieBouge == 'function') atheriaVieBouge(ent, e.vie[h[0]], now); return }
       // un ordre de marche toutes les 5 s, jamais tous ensemble
       if ((HAB.horloge + i) % 5) return
       e.etape = e.etape || {}
-      if (ent.getTarget && ent.getTarget() != null) { e.etape[h[0]] = 'cible'; delete e.prog[h[0]]; return }
+      if (ent.getTarget && ent.getTarget() != null) { e.etape[h[0]] = 'cible'; delete e.prog[h[0]]; if (e.vie && typeof atheriaVieBouge == 'function') atheriaVieBouge(ent, e.vie[h[0]], now); return }
+      // pause de ronde ou fin d'un geste de jeu : il ne repart qu'après
+      if (e.pause && e.pause[h[0]] > now) { e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now, c: cle }; return }
       var dx = ent.x - tx, dz = ent.z - tz, dist = Math.sqrt(dx * dx + dz * dz)
       e.etape[h[0]] = c + ' ' + cle + ' a ' + Math.round(dist)
       // progrès vers le repère (enfermé par des blocs, dans un trou, poussé en rond, ralenti) : 40 s sans gagner 2 blocs,
@@ -552,7 +622,7 @@ function atheriaHabTick(v, server) {
       var arrive = dist < 1.8 || (dist < 5 && now - pg.t > 40000)
       if (!arrive && now - pg.t > 40000) {
         if (sorte == 'dormir') { ent.discard(); return }
-        var b1 = dist > 24 ? atheriaHabEtape(v, ent, tx, tz, dist, ty) : null
+        var b1 = dist > 24 && sorte != 'couche' ? atheriaHabEtape(v, ent, tx, tz, dist, ty) : null
         if (b1) atheriaHabRamener(level, e, h[0], ent, b1[0] + 0.5, b1[1], b1[2] + 0.5, 'progres40')
         else atheriaHabRamener(level, e, h[0], ent, tx, ty, tz, 'progres40')
         return
@@ -562,12 +632,41 @@ function atheriaHabTick(v, server) {
         if (sorte == 'ronde') e.ronde[h[0]] = (e.ronde[h[0]] + 1) % liste.length
         else if (sorte == 'dormir') { ent.discard(); return }
         // setPositionAndRotation : nom KubeJS de moveTo(x, y, z, lacet, tangage) ; sous l'ancien nom l'appel échouait en silence
+        // couché (sorte « couche », Mika 5/12 : personne dans les maisons ni les tentes) : posé exactement sur son couchage,
+        // dans l'axe du sac, puis il dort à la vue (atheria_vie_pnj.js) au lieu de disparaître comme « dormir »
+        else if (sorte == 'couche' && rang < liste.length) {
+          // l'emote « dormir » couche le corps vers l'arrière : il se tient à cheval sur les deux cases du sac, dos à la
+          // tête du sac (le repère est le pied du sac, son angle regarde la tête)
+          try {
+            var ac = (r[3] || 0) * Math.PI / 180, lc = ((r[3] || 0) + 180) % 360
+            ent.getNavigation().stop(); ent.setDeltaMovement(HabVec3.ZERO)
+            ent.setPositionAndRotation(tx - 0.5 * Math.sin(ac), ty, tz + 0.5 * Math.cos(ac), lc, 0); ent.setYHeadRot(lc); ent.setYBodyRot(lc)
+          } catch (err) {}
+        }
         else if (r[3] != null && sorte != 'jeu') { try { ent.setPositionAndRotation(ent.x, ent.y, ent.z, r[3], 0); ent.setYHeadRot(r[3]) } catch (err) {} }
+        // un peu de vie à sa place (atheria_vie_pnj.js) ; en ronde, une courte pause pour regarder autour ; un enfant au bout
+        // de sa course fait un geste de jeu et reste le temps de le finir
+        if (HAB_VIE && typeof atheriaVieHabitant == 'function') {
+          e.pause = e.pause || {}
+          if (sorte == 'ronde') { var pz = atheriaVieRonde(v, h, ent, level, moment, now, e); if (pz) e.pause[h[0]] = now + pz }
+          else {
+            atheriaVieHabitant(v, h, ent, ents, sorte, groupe, moment, alerte, level, now, e)
+            if (sorte == 'jeu' && e.vie && e.vie[h[0]] && e.vie[h[0]].fin > now) { e.pause[h[0]] = e.vie[h[0]].fin; e.jeu[h[0]].t = e.vie[h[0]].fin - 7000 }
+          }
+        }
         e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now, c: cle, d: 0 }
         return
       }
+      // il se remet en marche : son geste s'arrête (jamais d'emote en glissant)
+      if (e.vie && typeof atheriaVieBouge == 'function') atheriaVieBouge(ent, e.vie[h[0]], now)
       // Easy NPC ne trouve pas de chemin au-delà de ~64 blocs : loin du but, il marche de repère en repère
-      var but = dist > (v.reseau ? 20 : 40) ? atheriaHabEtape(v, ent, tx, tz, dist, ty) : null
+      var but = dist > (v.reseau ? 20 : 40) ? atheriaHabEtape(v, ent, tx, tz, dist, ty, e.suivi[h[0]] && e.suivi[h[0]].relance) : null
+      // un trajet du réseau peut d'abord s'éloigner du but (contourner un immeuble) : chaque nouvelle étape atteinte compte
+      // comme un progrès (12 au plus par trajet, pour qu'un habitant poussé en rond finisse quand même par être ramené)
+      if (but && pg) {
+        var bk = but[0] + ',' + but[2]
+        if (pg.b != bk) { if (pg.b != null && (pg.n = (pg.n || 0) + 1) <= 12) pg.t = now; pg.b = bk }
+      }
       if (but) ent.getNavigation().moveTo(but[0] + 0.5, but[1], but[2] + 0.5, sorte == 'abri' ? 1.15 : 0.75)
       else ent.getNavigation().moveTo(tx, ty, tz, sorte == 'abri' ? 1.15 : 0.75)
       // coincé (moins d'un bloc en 30 s) et personne pour le voir : il rejoint son repère directement
@@ -576,6 +675,12 @@ function atheriaHabTick(v, server) {
       // PNJ ne prend pas les échelles)
       if (s) { s.c = cle; s.d = Math.round(dist) }
       if (dist < 10 && Math.abs(ent.y - ty) >= 2 && s && now - s.t > 4000) { ent.teleportTo(tx, ty, tz); e.suivi[h[0]] = { x: tx, z: tz, t: now }; return }
+      // même règle pour une étape du réseau à un autre niveau (le matin, descendre d'un étage sans escalier) : à l'arrêt
+      // depuis 4 s à moins de 20 blocs d'une étape située 2 blocs plus haut ou plus bas, il la rejoint
+      if (but && s && now - s.t > 4000 && Math.abs(ent.y - but[1]) >= 2) {
+        var ex = but[0] + 0.5 - ent.x, ez = but[2] + 0.5 - ent.z
+        if (ex * ex + ez * ez < 400) { ent.teleportTo(but[0] + 0.5, but[1], but[2] + 0.5); e.suivi[h[0]] = { x: but[0] + 0.5, z: but[2] + 0.5, t: now }; return }
+      }
       if (!s || Math.abs(s.x - ent.x) + Math.abs(s.z - ent.z) > 1) e.suivi[h[0]] = { x: ent.x, z: ent.z, t: now }
       // Mika 30/11 : un habitant ne doit jamais rester bloqué. 10 s sans avancer : nouveau chemin (et nouveau point s'il
       // flâne) ; 15 s et personne pour le voir : il rejoint son repère ; 30 s : il le rejoint même devant un joueur
@@ -583,7 +688,8 @@ function atheriaHabTick(v, server) {
         s.relance = true; ent.getNavigation().stop()
         if (sorte == 'jeu') delete e.jeu[h[0]]
       }
-      else if (now - s.t > 15000 && !atheriaHabProche(level, ent.x, ent.y, ent.z, 32) && !atheriaHabProche(level, tx, ty, tz, 32)) {
+      // test bêta 05/12 : « personne pour le voir » = aucun joueur à 80 blocs (à 32, un joueur voyait le saut à 35-60 blocs)
+      else if (now - s.t > 15000 && !atheriaHabProche(level, ent.x, ent.y, ent.z, 80) && !atheriaHabProche(level, tx, ty, tz, 80)) {
         if (sorte == 'dormir') ent.discard()
         else atheriaHabRamener(level, e, h[0], ent, tx, ty, tz, 'sans_temoin')
       }
@@ -658,7 +764,12 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
     // dans les murs, aucun dégât ne passe (Easy NPC laisse passer les coups d'un joueur en créatif, entre autres)
     var q = atheriaHabQui(t)
     var mid = '' + event.getSource().type().msgId()
-    if (q && mid != 'genericKill' && mid != 'outOfWorld' && atheriaHabDansMurs(HAB.villes[q.n], t.x, t.z)) event.setCanceled(true)
+    if (q && mid != 'genericKill' && mid != 'outOfWorld' && atheriaHabDansMurs(HAB.villes[q.n], t.x, t.z)) {
+      event.setCanceled(true)
+      // bêta 6/12 (n°3) : « les coups sur la PAF ne font aucun dégât » ; le joueur sait maintenant pourquoi
+      if (a && a.isPlayer() && !a.isCreative() && typeof atheriaProtectionAvis == 'function')
+        atheriaProtectionAvis(a, 'Dans l\'enceinte, personne ne tombe sous tes coups. Mais la garde t\'a vu, et elle riposte.')
+    }
     // survivants cachés (monstres: false) : aucun infecté ne les blesse, Spore compris (Easy NPC ne retient que les monstres vanilla)
     if (q && HAB.villes[q.n].monstres === false && a && !a.isPlayer() && !a.tags.contains('ahab')) event.setCanceled(true)
     if (a && a.isPlayer()) atheriaHabAlerte(t, a)

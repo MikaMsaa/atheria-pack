@@ -1,0 +1,23 @@
+{
+ "pnj": {
+  "nom": "Ibou"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "repos": {
+   "texte": "Trois Chimiks au nord, un qui tape sa tête contre le pilier. Je compte. Si tu en tues un, je dois tout recommencer.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
+    }
+   ]
+  },
+  "debut": {
+   "aiguillage": [
+    {
+     "aller": "repos"
+    }
+   ]
+  }
+ }
+}

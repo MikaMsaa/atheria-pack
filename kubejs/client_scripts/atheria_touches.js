@@ -15,7 +15,7 @@ var ATHERIA_TOUCHES = {
   // Armes : R recharger, G mode de tir, H inspecter, C ramper, O interagir, X mêlée, bouton 4 de la souris pour la lunette
   'key.tacz.melee.desc': 'key.keyboard.x',
   'key.tacz.zoom.desc': 'key.mouse.4',
-  'key.cinematiczoom.zoom': 'key.keyboard.n',
+  'key.cinematiczoom.zoom': 'key.mouse.5',
   // Soins
   'keybinds.show_wounds': 'key.keyboard.j',
   'keybinds.give_up': 'key.keyboard.backspace',
@@ -80,5 +80,30 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
     JsonIO.write(ATHERIA_TOUCHES_FICHIER, { fait: true })
   } catch (e) {
     console.error('[Atheria touches] ' + e)
+  }
+})
+
+// Fracture Point et zoom des cinématiques (4/12) : anciens rangements retirés le 6/12. Les touches pour tous les joueurs
+// viennent de config/atheria_accueil/touches.txt (Atheria Accueil, une fois par version), qui reprend les touches de Mika.
+// Ces rangements auraient défait ses touches sur une installation neuve.
+
+// Vision nocturne (4/12) : F4 ouvre déjà le Guide du survivant (atheria_guide.js, touche lue directement), donc la vision
+// passe sur Fin, à côté d'Origine qui relève les lunettes. Une seule fois, seulement si elle était encore sur F4.
+var atheriaTouchesVisionAttente = 70
+NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post', event => {
+  if (atheriaTouchesVisionAttente <= 0 || --atheriaTouchesVisionAttente > 0) return
+  try {
+    if (JsonIO.read('kubejs/config/atheria_touches_vision.json')) return
+    var Input = Java.loadClass('com.mojang.blaze3d.platform.InputConstants')
+    var KeyMapping = Java.loadClass('net.minecraft.client.KeyMapping')
+    Client.options.keyMappings.forEach(k => {
+      if (String(k.getName()) != 'key.warborn.toggle_special_vision') return
+      if (String(k.saveString()) == 'key.keyboard.f4') Client.options.setKey(k, Input.getKey('key.keyboard.end'))
+    })
+    KeyMapping.resetMapping()
+    Client.options.save()
+    JsonIO.write('kubejs/config/atheria_touches_vision.json', { fait: true })
+  } catch (e) {
+    console.error('[Atheria touches vision] ' + e)
   }
 })

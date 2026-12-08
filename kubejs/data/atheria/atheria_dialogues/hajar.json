@@ -39,6 +39,9 @@
       },
       {
        "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_bras_tendus 40"
       }
      ],
      "fin": true
@@ -46,7 +49,13 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_a_voix_basse 100"
+     "commande": "atheria_emote {pnj} sp_timide"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules 0 2"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_regarder_derriere 0 4"
     }
    ]
   },
@@ -54,7 +63,7 @@
    "texte": "Pourquoi tu reviens me voir ? Tu veux mon snap ou quoi ?",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_ecrire_dessiner 100"
+     "commande": "atheria_emote {pnj} sp_ecrire_dessiner 120"
     }
    ]
   },
@@ -62,7 +71,7 @@
    "texte": "…",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} lire 200"
+     "commande": "atheria_emote {pnj} sp_ecrire_dessiner 200"
     }
    ]
   },

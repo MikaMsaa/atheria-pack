@@ -62,6 +62,6 @@ atheriaHabitantsVille('crique', {
   habitants: [
     ['c01', 'Saïdali', 'passeur_01_contrebandier_caisses', 'travail', 'couteau'],
     ['c02', 'Nasrine', 'passeur_02_guetteuse_crique', 'guetteur', 'pistolet'],
-    ['c03', 'Vieux Bé', 'passeur_03_barreur', 'pecheur', 'couteau']
+    ['c03', 'Bé', 'passeur_03_barreur', 'pecheur', 'couteau']
   ]
 })

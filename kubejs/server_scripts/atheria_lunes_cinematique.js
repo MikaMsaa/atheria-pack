@@ -40,6 +40,9 @@ var LCINE = {
   Mob: Java.loadClass('net.minecraft.world.entity.Mob'),
   LightLayer: Java.loadClass('net.minecraft.world.level.LightLayer'),
   OEIL: 1.62,
+  // entrée en douceur (Récit 1.1, Mika 03/12) : la caméra quitte les yeux du joueur et rejoint le plan de la lune
+  // pendant que les bandes arrivent ; le film commence après. Les renforts sont décalés d'autant.
+  ENTREE: 1.5,
   CLE: 'atheria_lune_vue',
   ATTENTE_CONNEXION_MS: 30000,
   NUIT_LUNE: 13300,
@@ -125,7 +128,7 @@ function lcChemin(level, pts) {
 }
 // rien ne cache cette direction sur 64 blocs
 function lcVue(level, p, d) {
-  for (var s = 2; s <= 64; s += 1.5) if (lcPlein(level, p[0] + d[0] * s, p[1] + d[1] * s, p[2] + d[2] * s)) return false
+  for (var s = 2; s <= 160; s += 1.5) if (lcPlein(level, p[0] + d[0] * s, p[1] + d[1] * s, p[2] + d[2] * s)) return false
   return true
 }
 function lcSol(level, x, z) { return level.getHeight(LCINE.Heightmap.MOTION_BLOCKING_NO_LEAVES, Math.floor(x), Math.floor(z)) }
@@ -173,9 +176,9 @@ function lcPlanLune(level, P, lune) {
     var A = lcAdd(lcAdd(base, dos, e[0]), cote, e[1]); A[1] += 0.6
     var B = lcAdd(lcAdd(base, dos, e[0] * 0.65), cote, e[1] * 0.7); B[1] += 1.8
     if (!lcLibre(level, A) || !lcTrajet(level, A, B)) continue
-    // la lune cachée par un relief : on monte jusqu'à la voir (12 blocs au plus)
+    // la lune cachée par un relief ou un immeuble, jusqu'à 160 blocs : on monte jusqu'à la voir (30 blocs au plus)
     var monte = 0
-    while (monte < 12 && !lcVue(level, [B[0], B[1] + monte, B[2]], vise)) monte += 3
+    while (monte < 30 && !lcVue(level, [B[0], B[1] + monte, B[2]], vise)) monte += 3
     var C = [B[0], B[1] + monte, B[2]]
     if (monte > 0 && !lcTrajet(level, B, C)) { C = B; monte = 0 }
     var pts = monte > 0 ? [A, B, C] : [A, B]
@@ -227,8 +230,9 @@ function lcSiteRenfort(level, P, lune) {
       if (!level.getBlockState(new LCINE.BlockPos(Math.floor(x), y - 1, Math.floor(z))).getFluidState().isEmpty()) continue
       var lum = level.getBrightness(LCINE.LightLayer.BLOCK, new LCINE.BlockPos(Math.floor(x), y, Math.floor(z)))
       if (lum > 7) continue
-      // de préférence à l'opposé de la lune (le plan 2 se retourne vers l'ombre) et bien visible depuis le joueur
-      var s = (1 - (dx * lune[0])) * 2 + (lcTrajet(level, [E[0], E[1] + 2, E[2]], [x, y + 1.6, z]) ? 3 : 0) + Math.random() * 0.5
+      // de préférence du côté de la lune (Mika 04/12 : « elle ne montre pas les bons éléments ») : la nuit est noire,
+      // les infectés ne se voient qu'en silhouettes devant le ciel rouge ; et bien visible depuis le joueur
+      var s = (1 + (dx * lune[0])) * 2 + (lcTrajet(level, [E[0], E[1] + 2, E[2]], [x, y + 1.6, z]) ? 3 : 0) + Math.random() * 0.5
       if (s > score) { score = s; meilleur = { x: x, y: y, z: z } }
       break
     }
@@ -283,11 +287,15 @@ function lcPlanTour(level, P, depart) {
   return null
 }
 
-// Plan 3 : de derrière le joueur jusque dans ses yeux, à son regard exact
+// Plan 3 : de derrière le joueur jusqu'au-dessus de son épaule droite, dans l'axe de son regard. Récit 1.1 finit
+// le trajet tout seul (retour en douceur vers la caméra de jeu : yeux, ou épaule de Shoulder Surfing par défaut).
 function lcPlanRetour(level, P, lacet, tangage) {
-  var E = [P[0], P[1] + LCINE.OEIL, P[2]]
   var r = lacet * Math.PI / 180
   var avant = [-Math.sin(r), 0, Math.cos(r)]
+  var droite = [-Math.cos(r), 0, -Math.sin(r)]
+  var O = [P[0], P[1] + LCINE.OEIL, P[2]]
+  var E = lcAdd(lcAdd(O, avant, -2.4), droite, 0.7); E[1] += 0.3
+  if (!lcTrajet(level, O, E)) E = O
   var essais = [[4, 2.2], [2.8, 1.6], [1.6, 1], [0.8, 0.6], [0, 1.2]]
   for (var i = 0; i < essais.length; i++) {
     var A = lcAdd(E, avant, -essais[i][0]); A[1] += essais[i][1]
@@ -318,9 +326,8 @@ function lcScenario(p, idLune) {
   // 1. la lune
   var p1 = lcPlanLune(level, P, lune)
   plans.push({ duree: 4, doux: true, regard: rel(p1.regard), points: p1.pts.map(v => ({ pos: rel(v) })) })
-  ev.push({ t: 0, fondu: 'ouverture', duree: 1 })
-  ev.push({ t: 0.6, titre: info.nom, duree: 3 })
-  if (info.texte) ev.push({ t: 1.2, texte: info.texte, duree: 5.8 })
+  // pas de grand titre (Mika 04/12 : « le gros LUNE DE SANG gâche tout, le petit texte suffit »)
+  if (info.texte) ev.push({ t: 0.6, texte: info.texte, duree: 6.4 })
   t = 4
 
   // 2. autour du joueur
@@ -339,7 +346,7 @@ function lcScenario(p, idLune) {
         g = { c: [site.x, site.y, site.z], n: deja + total }
       }
     }
-    if (g) p2 = lcPlanCible(level, P, g.c, 2.2)
+    if (g) p2 = lcPlanCible(level, P, g.c, 0.5)
     ev.push({ t: t + 0.4, son: 'minecraft:entity.zombie.ambient', volume: 0.7, hauteur: 0.8 })
     ev.push({ t: t + 2.0, son: 'minecraft:entity.zombie.ambient', volume: 0.9, hauteur: 0.7 })
   } else if (info.genre == 'recolte') {
@@ -360,7 +367,7 @@ function lcScenario(p, idLune) {
   }
   t += 3.5
 
-  // 3. retour dans les yeux du joueur
+  // 3. retour derrière le joueur (Récit le ramène ensuite à la caméra de jeu)
   coupe(t)
   var rg = lcRegard(p)
   var p3 = lcPlanRetour(level, P, rg[0], rg[1])
@@ -369,8 +376,9 @@ function lcScenario(p, idLune) {
 
   var s = {
     _aide: 'Cinématique de lune calculée par kubejs/server_scripts/atheria_lunes_cinematique.js pour ' + p.username + ' (' + idLune + ')',
-    passable: 'toujours', origine: 'joueur', attente: 0, bandes: true, debut_noir: true, eviter_sol: false,
-    plans: plans, evenements: ev
+    // montrer_joueur : on voit le joueur sous la lune, comme en jeu à l'épaule
+    passable: 'toujours', origine: 'joueur', attente: 0, entree: LCINE.ENTREE, bandes: true, debut_noir: false, eviter_sol: false,
+    montrer_joueur: true, plans: plans, evenements: ev
   }
   return { scenario: s, duree: t, renfort: renfort, plan2: renfort ? 4 : -1 }
 }
@@ -381,7 +389,7 @@ function lcRenforts(server, level, r) {
   LCINE.renforts.push({ x: r.site.x, y: r.site.y, z: r.site.z, t: Date.now() })
   var types = (typeof ATHERIA_HORDE == 'object' && ATHERIA_HORDE.dakouane) ? ATHERIA_HORDE.dakouane : ['minecraft:zombie']
   r.vagues.forEach((n, i) => {
-    server.scheduleInTicks(Math.round((4.2 + i * 1.0) * 20), () => {
+    server.scheduleInTicks(Math.round((LCINE.ENTREE + 4.2 + i * 1.0) * 20), () => {
       for (var k = 0; k < n; k++) {
         var x = r.site.x + (Math.random() * 6 - 3), z = r.site.z + (Math.random() * 6 - 3)
         var y = lcSol(level, x, z)

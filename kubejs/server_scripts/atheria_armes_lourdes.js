@@ -18,10 +18,25 @@ function atheriaArmeVerrouillee(stack) {
   return id != '' && global.atheriaArmesVerrouillees().indexOf(id) >= 0
 }
 
+// Une arme lourde arrivée reste rare et se mérite (Mika 6/12, progression sur 30 jours) : elle ne sort que des coffres
+// de palier 4 ou 5 (lieux dangereux, voir atheria_butin_distance.js) et jamais d'une créature.
+var ARMES_LOURDES_PALIER = 4
+function atheriaArmeLourde(stack) {
+  var id = atheriaGunId(stack)
+  if (id == '') return false
+  for (var i = 0; i < global.ATHERIA_ARMES_LOURDES.length; i++) if (global.ATHERIA_ARMES_LOURDES[i][1].indexOf(id) >= 0) return true
+  return false
+}
+
 LootJS.modifiers(event => {
   var filtre = ItemFilter.custom(s => atheriaArmeVerrouillee(s))
   event.addTableModifier(LootType.CHEST).removeLoot(filtre)
   event.addTableModifier(LootType.ENTITY).removeLoot(filtre)
+  var lourde = ItemFilter.custom(s => atheriaArmeLourde(s))
+  event.addTableModifier(LootType.ENTITY).removeLoot(lourde)
+  event.addTableModifier(LootType.CHEST)
+    .matchPlayerCustom(j => typeof atheriaPalierButin !== 'function' || atheriaPalierButin(j) < ARMES_LOURDES_PALIER)
+    .removeLoot(lourde)
 })
 
 ServerEvents.recipes(event => {

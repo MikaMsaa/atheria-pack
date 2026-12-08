@@ -37,6 +37,7 @@ BlockEvents.placed(COFFRE_FORT, event => {
   var deja = Object.keys(c).filter(k => c[k] == moi)
   if (deja.length) {
     atheriaHudAction(p, COFFRE_FORT, 'Tu as déjà un coffre-fort posé. Casse l\'ancien pour le déplacer : rien ne se perd.', 'rouge')
+    if (typeof atheriaProtectionResync == 'function') atheriaProtectionResync(p)
     event.cancel()
     return
   }

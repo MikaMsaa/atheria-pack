@@ -3,7 +3,7 @@
 	#Max health of the Head
 	# Default: 4
 	# Range: > 2
-	maxHealthHead = 4
+	maxHealthHead = 6
 	#Max health of the Left Arm
 	# Default: 4
 	# Range: > 2
@@ -19,7 +19,7 @@
 	#Max health of the Body
 	# Default: 6
 	# Range: > 2
-	maxHealthBody = 6
+	maxHealthBody = 8
 	#Max health of the Right Arm
 	# Default: 4
 	# Range: > 2
@@ -113,7 +113,7 @@
 		#The time it takes for a single heal to trigger. Total time this item is active = this * totalHeals
 		# Default: 18
 		# Range: 1 ~ 32767
-		secondsPerHeal = 9
+		secondsPerHeal = 6
 		#The time it takes in the GUI to apply the item in milliseconds
 		# Default: 3000
 		# Range: 0 ~ 16000
@@ -188,6 +188,11 @@
 	armorEnchantmentMode = "LOCAL_ENCHANTMENTS"
 
 ["Command Settings"]
+	#Persistent toggle for /firstaid knockdown. ALWAYS: a collapsed head or body always downs the player.
+	#CHANCE: the downed chance is exp(-knockdownOverflowCoefficient * overflow / partMaxHealth), where overflow is the damage beyond the critical part's remaining health.
+	#NEVER: the player dies instead of going down.
+	#Allowed Values: ALWAYS, CHANCE, NEVER
+	knockdownMode = "ALWAYS"
 	#Persistent toggle for /firstaid pain (dynamic vs mild)
 	dynamicPainEnabled = true
 	#Pain level used when /firstaid pain mild is active
@@ -210,7 +215,7 @@
 	# Default: 0.4
 	# Range: 0.0 ~ 1.0
 	lowSuppressionMultiplier = 0.4
-	#Per-hit adrenaline gain multiplier; also set by /firstaid adrenaline gain
+	#Global adrenaline gain multiplier for hits and projectile near misses; also set by /firstaid adrenaline gain
 	# Default: 0.15
 	# Range: 0.01 ~ 1.0
 	suppressionGainMultiplier = 0.15
@@ -240,7 +245,7 @@
 	# Default: 0.1
 	# Range: 0.0 ~ 1.0
 	adrenalineFatigueDurationRatio = 0.1
-	#Minimum adrenaline intensity on encounter
+	#Minimum adrenaline intensity from seeing or being targeted by hostiles; does not affect adrenaline gained from hits
 	# Default: 0.2
 	# Range: 0.0 ~ 1.0
 	encounterBaseIntensity = 0.2
@@ -260,11 +265,11 @@
 	naturalRegenCriticalPriorityRatio = 0.85
 	#Persistent toggle for /firstaid medicineeffect (realistic/assisted/casual)
 	#Allowed Values: REALISTIC, ASSISTED, CASUAL
-	medicineEffectMode = "REALISTIC"
+	medicineEffectMode = "ASSISTED"
 	#Multiplier applied to medicine timing; command presets set this to realistic=1.0, assisted=0.5, casual=0.25
 	# Default: 1.0
 	# Range: 0.01 ~ 20.0
-	medicineTimingMultiplier = 1.0
+	medicineTimingMultiplier = 0.5
 	#Exact morphine activation delay in seconds
 	# Default: 10.0
 	# Range: 0.0 ~ 3600.0
@@ -295,10 +300,10 @@
 	addictionEnabled = true
 	# Default: 7.8
 	# Range: 0.0 ~ 100.0
-	morphineAddictionGain = 7.8
+	morphineAddictionGain = 3.9
 	# Default: 20.0
 	# Range: 0.0 ~ 100.0
-	morphineInjectorAddictionGain = 20.0
+	morphineInjectorAddictionGain = 10.0
 	# Default: 4
 	# Range: 1 ~ 16
 	bandageCraftYield = 4
@@ -322,7 +327,7 @@
 	defibrillatorCraftUses = 3
 	#Persistent toggle for /firstaid injurydebuff (normal/low/off)
 	#Allowed Values: NORMAL, LOW, OFF
-	injuryDebuffMode = "NORMAL"
+	injuryDebuffMode = "LOW"
 	#Damage and healing scale used when /firstaid injurydebuff low is active
 	# Default: 0.4
 	# Range: 0.0 ~ 1.0
@@ -341,6 +346,26 @@
 	suppressionEntityBlacklist = ["minecraft:potion"]
 	#If true, operators receive the FirstAid admin command tip when joining a world
 	commandTipsEnabled = false
+	#Highest adrenaline tier (0-5) that combat can build from hits, projectile near misses and nearby enemies; 0 keeps combat below tier I. Adrenaline and morphine injectors still reach full strength. Also set by /firstaid adrenaline maxlevel
+	# Default: 5
+	# Range: 0 ~ 5
+	adrenalineMaxLevel = 5
+	#Multiplier for adrenaline gained by hitting enemies, applied on top of suppressionGainMultiplier; 0 disables hit-driven adrenaline. Also set by /firstaid adrenaline attackgain
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	adrenalineAttackGainMultiplier = 1.0
+	#Minimum ticks between hit-driven adrenaline gains per player (20 ticks = 1 second); hits in the same tick such as sweeps, multishot and piercing always count once. Also set by /firstaid adrenaline attackcooldown
+	# Default: 0
+	# Range: 0 ~ 200
+	adrenalineAttackCooldownTicks = 0
+	#Ticks adrenaline is held after a hit before it starts to decay. Also set by /firstaid adrenaline attackhold
+	# Default: 40
+	# Range: 0 ~ 200
+	adrenalineAttackHoldTicks = 40
+	#Overflow sensitivity used by knockdownMode CHANCE; 0 always downs, higher values make heavy overkill hits lethal more often
+	# Default: 0.35
+	# Range: 0.0 ~ 5.0
+	knockdownOverflowCoefficient = 0.35
 
 ["Enchantment Handling"]
 	#Specifies the default modifier. This is only used if armorEnchantmentMode is LOCAL_ENCHANTMENTS, as this is used scale up the values to somewhat match what vanilla balances around (as vanilla balances around global enchantments)

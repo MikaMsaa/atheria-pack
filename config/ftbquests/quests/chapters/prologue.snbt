@@ -2,7 +2,7 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "prologue"
-	group: "655C988475622574"
+	group: "6044CFD50CE210E2"
 	icon: {
 		id: "atheria:carnet_survivant"
 	}
@@ -29,7 +29,7 @@
 			y: -0.35d
 		}
 	]
-	order_index: 0
+	order_index: -1
 	quest_links: [ ]
 	quests: [
 		{
@@ -124,6 +124,40 @@
 					item: {
 						count: 1
 						id: "atheria:archive_01"
+					}
+					type: "item"
+				}
+				{
+					count: 3
+					id: "5A0512B0E7701A01"
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+				}
+				{
+					id: "5A0512B0E7701A02"
+					item: {
+						count: 1
+						id: "minecraft:furnace"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "5A0512B0E7701A03"
+					item: {
+						count: 1
+						id: "minecraft:charcoal"
+					}
+					type: "item"
+				}
+				{
+					id: "5A0512B0E7701A04"
+					item: {
+						count: 1
+						id: "minecraft:oak_door"
 					}
 					type: "item"
 				}

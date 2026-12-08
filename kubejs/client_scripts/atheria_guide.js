@@ -5,10 +5,9 @@ var ATHERIA_GUIDE_TOUCHE = 293 // F4, libre dans le jeu de base et dans le pack
 var ATHERIA_LIVRETS = { 'mts:mts.handbook_car': 'vehicules', 'mts:mts.handbook_plane': 'aeronefs' }
 var ATHERIA_AIDES_FICHIER = 'kubejs/config/atheria_aides.json'
 var ATHERIA_AIDES = [
-  { id: 'arme', objet: /^tacz:modern_kinetic_gun/, texte: 'Arme : R recharger, G mode de tir, clic droit viser. Chaque tir attire les infectés.' },
+  // arme et parkour : leçons en bannière avec les vraies touches du joueur (server_scripts/atheria_didacticiel_bases.js)
   { id: 'soin', objet: /^firstaid:/, texte: 'Soins : clic droit avec l\'objet, puis choisis la partie du corps. J montre tes blessures.' },
-  { id: 'create', objet: /^create:/, texte: 'Create : survole un objet dans l\'inventaire et maintiens Z pour voir comment il marche.' },
-  { id: 'parkour', objet: /^parcool:/, texte: 'Parkour : CTRL pour courir vite, V pour t\'accrocher, Alt pour glisser, F pour amortir une chute.' }
+  { id: 'create', objet: /^create:/, texte: 'Create : survole un objet dans l\'inventaire et maintiens Z pour voir comment il marche.' }
 ]
 var atheriaGuideAppuye = false
 var atheriaAides = null
@@ -67,10 +66,8 @@ NativeEvents.onEvent('LOWEST', 'net.neoforged.neoforge.client.event.ScreenEvent$
     var nom = '' + ecran
     var Button = Java.loadClass('net.minecraft.client.gui.components.Button')
     var Texte = Java.loadClass('net.minecraft.network.chat.Component')
-    if (/\.PauseScreen@/.test(nom)) {
-      event.addListener(Button.builder(Texte.literal('GUIDE'), b => atheriaOuvrirGuide(null)).bounds(Math.floor(ecran.width / 2) - 76, Math.floor(ecran.height / 4) + 170, 74, 16).build())
-      event.addListener(Button.builder(Texte.literal('CARNET'), b => atheriaOuvrirCarnet()).bounds(Math.floor(ecran.width / 2) + 2, Math.floor(ecran.height / 4) + 170, 74, 16).build())
-    } else if (/\.InventoryScreen@/.test(nom)) {
+    // Menu pause : Guide et Carnet sont posés par atheria_menu.js, avec le reste du menu (Mika 6/12)
+    if (/\.InventoryScreen@/.test(nom)) {
       event.addListener(Button.builder(Texte.literal('?'), b => atheriaOuvrirGuide(null)).bounds(ecran.getGuiLeft() + 156, ecran.getGuiTop() - 16, 16, 14).build())
       event.addListener(Button.builder(Texte.literal('✎'), b => atheriaOuvrirCarnet()).tooltip(Java.loadClass('net.minecraft.client.gui.components.Tooltip').create(Texte.literal('Carnet du survivant'))).bounds(ecran.getGuiLeft() + 138, ecran.getGuiTop() - 16, 16, 14).build())
     }

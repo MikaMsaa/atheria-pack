@@ -139,6 +139,8 @@ function atheriaContratsAvancer(p, type, test, combien) {
       routeXp(p, CONTRATS.xpCompetence)
       atheriaHonneur(p, 'contrats', 1)
       p.server.runCommandSilent('give ' + p.username + ' atheria:bon_caf ' + gain)
+      if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'contrats', gain)
+      if (typeof atheriaAoAvancer === 'function') atheriaAoAvancer(p, 'contrats', 1)
       atheriaHudRadio(p, 'contrats', d[2] + '. ' + gain + ' bons CAF.', 'Contrat rempli :')
       p.server.runCommandSilent('playsound minecraft:entity.experience_orb.pickup master ' + p.username + ' ~ ~ ~ 0.7 1.1')
     } else if (d[4] > 1) {
@@ -150,6 +152,7 @@ function atheriaContratsAvancer(p, type, test, combien) {
   if (!etat.bonus && etat.liste.every(c => { var d = atheriaContratDef(c.cle); return d && c.fait >= d[4] })) {
     etat.bonus = true
     p.server.runCommandSilent('give ' + p.username + ' atheria:bon_caf ' + CONTRATS.bonus)
+    if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'contrats', CONTRATS.bonus)
     p.server.runCommandSilent('xp add ' + p.username + ' 200 points')
     routeXp(p, 40)
     atheriaHudRadio(p, 'contrats', 'Prime : ' + CONTRATS.bonus + ' bons CAF. Reviens demain.', 'Les trois contrats du jour sont remplis.')

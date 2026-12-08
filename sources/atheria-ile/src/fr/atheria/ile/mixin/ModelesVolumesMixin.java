@@ -1,0 +1,53 @@
+package fr.atheria.ile.mixin;
+
+import fr.atheria.ile.CarteIle;
+import fr.atheria.ile.PoseVolumes;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.TemplateStructurePiece;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin({TemplateStructurePiece.class})
+public abstract class ModelesVolumesMixin {
+   @Shadow
+   protected abstract ResourceLocation makeTemplateLocation();
+
+   private boolean atheriaIle$autorise(ChunkPos var1) {
+      CarteIle var2 = CarteIle.active();
+      return var2 != null && !var2.volumes.vide() && var2.volumes.chunkTouche(var1.x, var1.z) ? PoseVolumes.autorise(this.makeTemplateLocation()) : false;
+   }
+
+   @Inject(
+      method = {"postProcess"},
+      at = {@At("HEAD")}
+   )
+   private void atheriaIle$leverReserve(
+      WorldGenLevel var1, StructureManager var2, ChunkGenerator var3, RandomSource var4, BoundingBox var5, ChunkPos var6, BlockPos var7, CallbackInfo var8
+   ) {
+      if (this.atheriaIle$autorise(var6)) {
+         PoseVolumes.entrer();
+      }
+   }
+
+   @Inject(
+      method = {"postProcess"},
+      at = {@At("RETURN")}
+   )
+   private void atheriaIle$retablirReserve(
+      WorldGenLevel var1, StructureManager var2, ChunkGenerator var3, RandomSource var4, BoundingBox var5, ChunkPos var6, BlockPos var7, CallbackInfo var8
+   ) {
+      if (this.atheriaIle$autorise(var6)) {
+         PoseVolumes.sortir();
+      }
+   }
+}

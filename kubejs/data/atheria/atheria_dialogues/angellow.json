@@ -30,7 +30,7 @@
        "commande": "tag {joueur} add angellow_vu"
       },
       {
-       "commande": "atheria_emote {joueur} palm"
+       "commande": "atheria_emote {joueur} sp_se_prendre_la_tete"
       }
      ],
      "fin": true
@@ -38,7 +38,7 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} six_seven 120"
+     "commande": "atheria_emote {pnj} six_seven"
     }
    ]
   },
@@ -50,7 +50,10 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} s_incliner"
+     "commande": "atheria_emote {pnj} rire"
+    },
+    {
+     "commande": "atheria_emote {pnj} s_incliner 0 0 80"
     }
    ]
   },
@@ -62,7 +65,7 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} six_seven 40"
+     "commande": "atheria_emote {pnj} sp_frimer 120"
     }
    ]
   },
@@ -70,7 +73,7 @@
    "texte": "Six... seven.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} six_seven 60"
+     "commande": "atheria_emote {pnj} hocher_rythme 120"
     }
    ]
   },

@@ -3,11 +3,16 @@
 // Poches de gaz (Mika 23/11 : bien plus fréquentes, le mineur doit rester sur ses gardes toute la session, et
 // l'explosion tue sur le coup). Partout sous terre (sous le niveau 40, sans ciel), deux fois plus en profondeur.
 var MINE_NIVEAU_GAZ = 40
-var MINE_CHANCE_GAZ = 1 / 90        // roche cassée entre les niveaux 40 et 0
-var MINE_CHANCE_GAZ_PROFOND = 1 / 45 // sous le niveau 0
+// Audit qualité 4/12 (usure sur 30 jours, choix de Mika « Tout appliquer ») : un mineur casse des milliers de blocs,
+// à 1 sur 90 il tombait sur plusieurs poches par session et mourait sans faute visible. Poches 3 fois moins
+// fréquentes, un avertissement à l'ouverture, une seconde pour ranger sa flamme, et le cœur de l'explosion met à terre
+// (très gravement blessé) au lieu de tuer net. Le gaz reste dangereux : s'y attarder sans masque tue toujours.
+var MINE_CHANCE_GAZ = 1 / 270       // roche cassée entre les niveaux 40 et 0 (1 / 90 avant le 4/12)
+var MINE_CHANCE_GAZ_PROFOND = 1 / 135 // sous le niveau 0 (1 / 45 avant le 4/12)
 var MINE_CHANCE_FILON = 1 / 40
 var MINE_CHANCE_CASIER = 1 / 600
-var MINE_RAYON_MORTEL = 5           // dans ce rayon, l'explosion tue sur le coup
+var MINE_RAYON_MORTEL = 5           // dans ce rayon, l'explosion met à terre (MINE_DEGAT_COEUR)
+var MINE_DEGAT_COEUR = 17           // presque toute la vie : on se relève, mais il faut se soigner tout de suite
 var MINE_RAYON_SOUFFLE = 10         // au-delà, le souffle blesse encore
 var MINE_REPIT_TICKS = 2400 // 2 minutes entre deux poches pour un même joueur
 var MINE_FLAMME = /torch|lantern|campfire|flint_and_steel|fire_charge|lava_bucket|blaze/
@@ -60,7 +65,10 @@ function mineExplosion(serveur, niveau, x, y, z) {
     var d2 = p.distanceToSqr(x, y, z)
     if (d2 > MINE_RAYON_SOUFFLE * MINE_RAYON_SOUFFLE || p.isCreative() || p.isSpectator()) return
     if (d2 <= MINE_RAYON_MORTEL * MINE_RAYON_MORTEL) {
-      serveur.runCommandSilent('damage ' + p.username + ' 1000 minecraft:explosion')
+      serveur.runCommandSilent('damage ' + p.username + ' ' + MINE_DEGAT_COEUR + ' minecraft:explosion')
+      serveur.runCommandSilent('effect give ' + p.username + ' minecraft:darkness 10 0 true')
+      serveur.runCommandSilent('effect give ' + p.username + ' minecraft:slowness 10 3 true')
+      serveur.runCommandSilent('effect give ' + p.username + ' minecraft:nausea 10 0 true')
     } else {
       // Entre 5 et 10 blocs : blessé, sonné, mais vivant (de 14 à 6 points selon la distance)
       var deg = Math.round(14 - (Math.sqrt(d2) - MINE_RAYON_MORTEL) * 1.6)
@@ -112,6 +120,13 @@ function minePocheGaz(joueur, x, y, z) {
   cellules.push([ox, oy, oz])
   var touches = {}
   serveur.runCommandSilent('execute in ' + dim + ' run playsound minecraft:block.lava.extinguish block @a ' + x + ' ' + y + ' ' + z + ' 1.2 0.5')
+  // avertissement (audit 4/12) : le sifflement se voit et se lit, à temps pour reculer ou ranger sa flamme
+  serveur.runCommandSilent('execute in ' + dim + ' run particle minecraft:campfire_cosy_smoke ' + x + ' ' + y + ' ' + z + ' 0.3 0.3 0.3 0.02 12 force')
+  niveau.getPlayers().forEach(p => {
+    if (p.distanceToSqr(x, y, z) > 16 * 16) return
+    atheriaHudAction(p, 'tacz_tactical_breaching:gas_mask', mineTientFlamme(p) ? 'Ça siffle… du gaz ! Range ta flamme, vite.' : 'Ça siffle… du gaz ! Recule.', 'rouge')
+  })
+  var averti = {}
   var restant = MINE_GAZ_DUREE
   var DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]
   var tour = () => {
@@ -153,7 +168,12 @@ function minePocheGaz(joueur, x, y, z) {
       if (boum || p.isSpectator() || p.isCreative()) return
       var px = Math.floor(p.x), pz = Math.floor(p.z), py = Math.floor(p.y)
       if (!nuage[cle(px, py, pz)] && !nuage[cle(px, py + 1, pz)]) { delete touches[p.username]; return }
-      if (mineTientFlamme(p)) { boum = [p.x, p.y + 1, p.z]; return }
+      // une seconde de grâce pour ranger sa flamme avant que le gaz prenne feu
+      if (mineTientFlamme(p)) {
+        if (averti[p.username]) { boum = [p.x, p.y + 1, p.z]; return }
+        averti[p.username] = true
+        atheriaHudAction(p, 'minecraft:torch', 'Ta flamme ! Le gaz va s\'enflammer.', 'rouge')
+      } else delete averti[p.username]
       if (!touches[p.username]) {
         touches[p.username] = true
         atheriaHud(p, { t: 'gaz', x: p.x, y: p.y + 1, z: p.z, duree: restant * 20 + 20 })

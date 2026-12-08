@@ -8,7 +8,7 @@
    "texte": "C'est signé. Garde ce laissez-passer sur toi : sans ça, t'es juste un random de plus.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 100"
+     "commande": "atheria_emote {pnj} sp_ecrire"
     }
    ]
   },
@@ -16,7 +16,7 @@
    "texte": "Personne l'est. La porte reste ouverte si tu veux. La quarantaine aussi.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_hausser_les_epaules 100"
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules"
     }
    ]
   },
@@ -62,15 +62,18 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_calmer 100"
+     "commande": "atheria_emote {pnj} premiers_soins 80"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_calmer 0 1"
     }
    ]
   },
   "q_ch1_saouda_fait": {
-   "texte": "Encore toi ? Hé j'suis pas bénévole, casse toi.",
+   "texte": "Encore toi ? Hé j'suis pas bénévole, casse-toi.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_main_sur_le_c_ur 100"
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
     }
    ]
   },
@@ -78,7 +81,7 @@
    "texte": "Respire normal. Non, NORMAL.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} premiers_soins 100"
+     "commande": "atheria_emote {pnj} sp_se_laver_mains"
     }
    ]
   },

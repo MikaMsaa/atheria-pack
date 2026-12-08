@@ -22,14 +22,71 @@ function atheriaAjouterRejoindre(event, ecran, x, y) {
   }))
 }
 
-// APPARENCE : ouvre la garde-robe Essential (skins et cosmétiques), placée entre MULTIJOUEUR et OPTIONS
+// APPARENCE : ouvre la garde-robe Essential (skins et cosmétiques), au menu principal comme en pleine partie.
+// Mika 6/12 : le clic plantait le jeu (kick puis crash) quand Essential n'avait pas encore démarré : il ne se charge
+// qu'au lancement qui suit son installation par atheria-maj. Le mod atheria_accueil (1.0.10+) ouvre la garde-robe ou,
+// à défaut, explique qu'elle s'active au prochain lancement. Sans lui, essai prudent : jamais d'erreur non rattrapée.
+function atheriaOuvrirApparence(ecran) {
+  try {
+    if (Platform.isLoaded('atheria_accueil')) {
+      Java.loadClass('fr.atheria.accueil.client.MenuAtheria').ouvrirApparence(ecran)
+      return
+    }
+  } catch (e) {
+    console.warn('[Atheria menu] apparence via atheria_accueil : ' + e)
+  }
+  try {
+    Client.setScreen(new (Java.loadClass('gg.essential.gui.wardrobe.Wardrobe'))())
+  } catch (e) {
+    console.warn('[Atheria menu] garde-robe Essential indisponible : ' + e)
+    Client.player && Client.player.displayClientMessage(Java.loadClass('net.minecraft.network.chat.Component')
+      .literal('La garde-robe s\'active au prochain lancement du jeu.'), true)
+  }
+}
+
 function atheriaAjouterApparence(event, ecran, x, y) {
   var ImageButton = Java.loadClass('net.minecraft.client.gui.components.ImageButton')
   var WidgetSprites = Java.loadClass('net.minecraft.client.gui.components.WidgetSprites')
   var images = new WidgetSprites('atheria:menu_apparence', 'atheria:menu_apparence_survol')
-  event.addListener(new ImageButton(x, y, 120, 16, images, b => {
-    Client.setScreen(new (Java.loadClass('gg.essential.gui.wardrobe.Wardrobe'))())
-  }))
+  event.addListener(new ImageButton(x, y, 120, 16, images, b => atheriaOuvrirApparence(ecran)))
+}
+
+// Menu pause épuré (Mika 6/12 : « le plus propre possible et le moins chargé ») : six boutons au style du jeu,
+//   Reprendre la partie
+//   Guide        | Carnet
+//   Apparence    | Options...
+//   Sauvegarder et quitter
+// Tout le reste est retiré : Progrès, Statistiques, Donner son avis, Signaler un bug (site de Mojang), Ouvrir au LAN,
+// Mods, et les boutons ajoutés par Create, Supplementaries et Simple Blood (ce dernier arrive après : masqué au tick).
+var ATHERIA_PAUSE_GARDES = /'menu\.returnToGame'|'menu\.options'|'menu\.returnToMenu'|'menu\.disconnect'/
+function atheriaMenuPause(event) {
+  var ecran = event.getScreen()
+  var Button = Java.loadClass('net.minecraft.client.gui.components.Button')
+  var Texte = Java.loadClass('net.minecraft.network.chat.Component')
+  var garde = {}, retires = []
+  event.getListenersList().forEach(w => {
+    var t = '' + w
+    if (/StringWidget/.test(t)) return
+    var m = ''
+    try { m = '' + w.getMessage() } catch (e) {}
+    var k = m.match(ATHERIA_PAUSE_GARDES)
+    if (k && /^net\.minecraft\.client\.gui\.components\.Button@/.test(t)) garde[k[0]] = w
+    else retires.push(w)
+  })
+  var reprendre = garde["'menu.returnToGame'"]
+  if (!reprendre) return   // menu pause sans boutons (F3 + Échap) : on n'y touche pas
+  retires.forEach(w => event.removeListener(w))
+  var x = Math.floor(ecran.width / 2) - 102, y = reprendre.getY(), pas = 24
+  function placer(w, col, ligne, large) { w.setX(col == 1 ? x + 106 : x); w.setY(y + ligne * pas); w.setWidth(large ? 204 : 98) }
+  placer(reprendre, 0, 0, true)
+  var guide = Button.builder(Texte.literal('Guide'), b => atheriaOuvrirGuide(null)).bounds(0, 0, 98, 20).build()
+  var carnet = Button.builder(Texte.literal('Carnet'), b => atheriaOuvrirCarnet()).bounds(0, 0, 98, 20).build()
+  var apparence = Button.builder(Texte.literal('Apparence'), b => atheriaOuvrirApparence(ecran)).bounds(0, 0, 98, 20).build()
+  event.addListener(guide); event.addListener(carnet); event.addListener(apparence)
+  placer(guide, 0, 1); placer(carnet, 1, 1); placer(apparence, 0, 2)
+  if (garde["'menu.options'"]) placer(garde["'menu.options'"], 1, 2)
+  var quitter = garde["'menu.returnToMenu'"] || garde["'menu.disconnect'"]
+  if (quitter) placer(quitter, 0, 3, true)
 }
 
 // Priorité la plus basse : Create ajoute son bouton pendant ce même événement
@@ -37,8 +94,7 @@ NativeEvents.onEvent('LOWEST', 'net.neoforged.neoforge.client.event.ScreenEvent$
   try {
     // KubeJS interdit getClass() : le nom de la classe se lit dans le texte de l'objet
     if (ATHERIA_ECRAN_PAUSE.test('' + event.getScreen())) {
-      // En partie : centre, sous le dernier bouton du menu
-      atheriaAjouterApparence(event, event.getScreen(), Math.floor(event.getScreen().width / 2) - 31, Math.floor(event.getScreen().height / 4) + 150)
+      atheriaMenuPause(event)
       return
     }
     if (!ATHERIA_ECRAN_TITRE.test('' + event.getScreen())) return
@@ -57,11 +113,13 @@ NativeEvents.onEvent('LOWEST', 'net.neoforged.neoforge.client.event.ScreenEvent$
   }
 })
 
-// Simple Blood ajoute le sien après cet événement : on le rend invisible et inactif une fois l'écran ouvert
+// Simple Blood ajoute le sien après cet événement (accueil et menu pause) : invisible et inactif une fois l'écran ouvert
 NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post', event => {
   var ecran = Client.screen
-  if (!ecran || !ATHERIA_ECRAN_TITRE.test('' + ecran)) return
-  if (Platform.isLoaded('atheria_accueil')) return
+  if (!ecran) return
+  var pause = ATHERIA_ECRAN_PAUSE.test('' + ecran)
+  if (!pause && !ATHERIA_ECRAN_TITRE.test('' + ecran)) return
+  if (!pause && Platform.isLoaded('atheria_accueil')) return
   try {
     ecran.children().forEach(w => {
       if (/BloodButton@/.test('' + w) && w.visible) {

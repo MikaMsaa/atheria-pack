@@ -8,7 +8,7 @@
    "texte": "Réfléchis vite. C'est la clé de Kamel ou ta place ici. Pas les deux.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_oui_de_la_tete 100"
+     "commande": "atheria_emote {pnj} sp_montrer_l_heure"
     }
    ]
   },
@@ -16,14 +16,14 @@
    "texte": "Le Commandant aime pas attendre. L'offre tient tant qu'il change pas d'avis.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_refus_en_colere 100"
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules"
     }
    ]
   },
   "q_ch1_kayssi": {
    "lignes": [
     {
-     "texte": "Le Commandant Pax sait que t'aides Kamel. Il te propose une vraie place, à graille, un toit, un vrai gun. Tu nous passe la clé, et t'es des nôtres."
+     "texte": "Le Commandant Pax sait que t'aides Kamel. Il te propose une vraie place, à graille, un toit, un vrai gun. Tu nous passes la clé, et t'es des nôtres."
     }
    ],
    "choix": [
@@ -56,7 +56,7 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches 100"
+     "commande": "atheria_emote {pnj} sp_expliquer_table 120"
     }
    ]
   },
@@ -64,7 +64,7 @@
    "texte": "T'as ce qu'il te faut. Bouge.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_faire_signe 100"
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
     }
    ]
   },
@@ -95,6 +95,9 @@
       },
       {
        "commande": "execute as {joueur} if items entity @s container.* atheria:archive_33 run tellraw @s {\"text\":\"Kayssi combattra Pax au final.\",\"color\":\"gold\"}"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_bras_tendus 40"
       }
      ],
      "aller": "kayssi_allie"
@@ -116,6 +119,9 @@
       },
       {
        "commande": "execute as {joueur} if items entity @s container.* atheria:cassette_salto run scoreboard players add #pax_puissance atheria 1"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_bras_tendus 40"
       }
      ],
      "aller": "kayssi_merci"
@@ -123,19 +129,19 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_a_voix_basse 100"
+     "commande": "atheria_emote {pnj} sp_arme_securite 100"
     }
    ]
   },
   "kayssi_rayade": {
    "lignes": [
     {
-     "texte": "Je savais qu'il y avait des noms. Pas lesquels. J'ai signé des ordres sans trop poser de questions. J'avoue que j'ai été conne sur ce coup là."
+     "texte": "Je savais qu'il y avait des noms. Pas lesquels. J'ai signé des ordres sans trop poser de questions. J'avoue que j'ai été conne sur ce coup-là."
     }
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_a_voix_basse 100"
+     "commande": "atheria_emote {pnj} sp_se_prendre_la_tete"
     }
    ]
   },
@@ -147,7 +153,10 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} lire 80"
+     "commande": "atheria_emote {pnj} sp_lire_journal 80"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_refus_en_colere 0 0 80"
     }
    ]
   },
@@ -159,7 +168,7 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} regarder_au_loin 80"
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
     }
    ]
   },
@@ -171,7 +180,7 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_main_sur_le_c_ur 100"
+     "commande": "atheria_emote {pnj} sp_salut_militaire"
     }
    ]
   },
@@ -179,7 +188,7 @@
    "texte": "Circule. Le Commandant Pax n'aime pas les attroupements.",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} attendre 100"
+     "commande": "atheria_emote {pnj} sp_faire_signe"
     }
    ]
   },

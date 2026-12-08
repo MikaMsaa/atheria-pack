@@ -123,6 +123,8 @@ function atheriaEchEnvoyer(p, onglet, message, ok) {
 function atheriaEchOuvrir(p, onglet) {
   atheriaEchExpirer(p.server)
   p.persistentData.putLong('atheria_echange_ecran', Date.now())
+  // quête « Le marché gris » (chapitre 1, visite de Longoni) : avoir ouvert le tableau une fois
+  if (!p.tags.contains('q_ch1_tableau')) p.addTag('q_ch1_tableau')
   return atheriaEchEnvoyer(p, onglet, '', false)
 }
 
@@ -142,6 +144,9 @@ function atheriaEchVendre(p, prix) {
   var interdit = atheriaEchInterdit(main)
   if (interdit) return atheriaEchEnvoyer(p, 'miennes', interdit, false)
   if (prix < ECHANGE.prixMin || prix > ECHANGE.prixMax) return atheriaEchEnvoyer(p, 'miennes', 'Prix entre ' + ECHANGE.prixMin + ' et ' + ECHANGE.prixMax + ' bons.', false)
+  // plafond (atheria_economie.js) : pas plus de 2 fois le prix d'Eniy pour ce qu'il vend, 1,5 fois pour un exclusif
+  var plafond = typeof atheriaEcoPrixMaxEchange === 'function' ? atheriaEcoPrixMaxEchange(main) : 0
+  if (plafond > 0 && prix > plafond) return atheriaEchEnvoyer(p, 'miennes', 'Eniy vend la même chose moins cher : ' + plafond + ' bons au plus pour ce lot sur le tableau.', false)
   var d = atheriaEchDonnees(server), l = d.getList('offres', 10), moi = atheriaUuid(p), miennes = 0
   for (var i = 0; i < l.size(); i++) if (String(l.getCompound(i).getString('v')) == moi) miennes++
   if (miennes >= ECHANGE.parJoueur) return atheriaEchEnvoyer(p, 'miennes', 'Tu as déjà ' + ECHANGE.parJoueur + ' offres sur le tableau. Retires-en une d\'abord.', false)
@@ -176,6 +181,7 @@ function atheriaEchAcheter(p, id) {
   l.remove(t[0])
   d.put('offres', l)
   atheriaEchCrediter(d, vendeur, prix - atheriaEchFrais(prix), null)
+  if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'echange_achat', -prix)
   atheriaEchSauver(server, d)
   var objet = EchItemStack.parseOptional(server.registryAccess(), o.getCompound('o')), nom = String(o.getString('nom'))
   p.give(objet)
@@ -204,6 +210,7 @@ function atheriaEchEncaisser(p) {
   d.put('caisses', c); d.put('retours', r)
   atheriaEchSauver(server, d)
   if (bons > 0) p.server.runCommandSilent('give ' + p.username + ' atheria:bon_caf ' + bons)
+  if (bons > 0 && typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'echange_vente', bons)
   for (var i = 0; i < l.size(); i++) p.give(EchItemStack.parseOptional(server.registryAccess(), l.getCompound(i)))
   var texte = 'Tu encaisses ' + (bons > 0 ? bons + ' bons' : '') + (bons > 0 && l.size() ? ' et ' : '') + (l.size() ? l.size() + ' objet' + (l.size() > 1 ? 's' : '') + ' non vendu' + (l.size() > 1 ? 's' : '') : '') + '.'
   p.server.scheduleInTicks(2, () => atheriaEchEnvoyer(p, 'miennes', texte, true))

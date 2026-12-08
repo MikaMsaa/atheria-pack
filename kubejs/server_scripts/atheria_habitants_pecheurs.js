@@ -120,7 +120,7 @@ atheriaHabitantsVille('pecheurs', {
   },
   // [id, prénom, skin unique, métier, arme (facultatif)]
   habitants: [
-    ['p01', 'Attoumani', 'pecheur_01_piroguier_filet', 'pecheur', 'harpon'],
+    ['p01', 'Zaidou', 'pecheur_01_piroguier_filet', 'pecheur', 'harpon'],
     ['p02', 'Moana', 'pecheur_02_pecheuse_harpon', 'pecheur', 'harpon'],
     ['p03', 'Bako', 'pecheur_03_vieux_piroguier', 'pecheur', 'couteau'],
     ['p04', 'Zena', 'pecheur_04_secheuse_poisson', 'cuisine', 'couteau'],
@@ -128,9 +128,9 @@ atheriaHabitantsVille('pecheurs', {
     ['p06', 'Riama', 'pecheur_06_ramendeuse_filets', 'travail', 'couteau'],
     ['p07', 'Soumaila', 'pecheur_07_guetteur_ponton', 'garde', 'harpon'],
     ['p08', 'Mari', 'pecheur_08_plongeur', 'pecheur', 'harpon'],
-    ['p09', 'Hadidja', 'pecheur_09_marchande_sel', 'vendeur', 'baton'],
+    ['p09', 'Mdjouroiyi', 'pecheur_09_marchande_sel', 'vendeur', 'baton'],
     ['p10', 'Kali', 'enfant_pe_01_gamin_canne', 'enfant'],
     ['p11', 'Nema', 'enfant_pe_02_gamine_coquillages', 'enfant'],
-    ['p12', 'Tsiky', 'enfant_pe_03_petit_mousse', 'enfant']
+    ['p12', 'Tséki', 'enfant_pe_03_petit_mousse', 'enfant']
   ]
 })

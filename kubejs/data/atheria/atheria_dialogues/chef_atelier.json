@@ -34,10 +34,13 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_bonjour 100"
+     "commande": "tag {joueur} add atelier_vu"
     },
     {
-     "commande": "tag {joueur} add atelier_vu"
+     "commande": "atheria_emote {pnj} sp_bonjour"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_bras_tendus 0 2"
     }
    ],
    "choix": [
@@ -77,7 +80,7 @@
   "retour": {
    "lignes": [
     {
-     "texte": "Encore toi. Les établis ont pas bougé hein, ils sont collé au sol. J'ai vérifié."
+     "texte": "Encore toi. Les établis ont pas bougé hein, ils sont collés au sol. J'ai vérifié."
     }
    ],
    "choix": [
@@ -115,7 +118,7 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_bonjour 100"
+     "commande": "atheria_emote {pnj} rire"
     }
    ]
   },
@@ -160,7 +163,7 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+     "commande": "atheria_emote {pnj} sp_pencher_la_tete"
     }
    ]
   },
@@ -179,7 +182,13 @@
    "suite": "menu",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_reflechir 100"
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 0 1"
+    },
+    {
+     "commande": "atheria_emote {pnj} examiner_objet 60 2"
     }
    ]
   },
@@ -195,7 +204,10 @@
    "suite": "box",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+     "commande": "atheria_emote {pnj} sp_indiquer_gauche"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_non_de_la_tete 0 1"
     }
    ]
   },
@@ -211,7 +223,10 @@
    "suite": "box",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_chut 0 1"
     }
    ]
   },
@@ -227,7 +242,10 @@
    "suite": "box",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 100"
+     "commande": "atheria_emote {pnj} sp_indiquer_gauche"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_regarder_derriere 0 1"
     }
    ]
   },
@@ -243,7 +261,10 @@
    "suite": "menu",
    "actions": [
     {
-     "commande": "atheria_emote {pnj} lire 100"
+     "commande": "atheria_emote {pnj} sp_consulter_tablette 60"
+    },
+    {
+     "commande": "atheria_emote {pnj} rire 0 1"
     }
    ]
   },
@@ -273,7 +294,7 @@
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_fouiller_dans_un_tas 100"
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
     }
    ]
   }

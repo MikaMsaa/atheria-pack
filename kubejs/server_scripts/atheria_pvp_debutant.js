@@ -59,6 +59,9 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
 PlayerEvents.loggedIn(event => {
   var p = event.player
   var min = atheriaPvpProtectionMin(p)
+  // 1re session : rien à la connexion (vidéo, réveil, chien… déjà beaucoup) ; c'est la leçon « joueurs » du didacticiel
+  // qui l'explique après 4 minutes de jeu (audit 4/12, D04). Les connexions suivantes gardent le rappel.
+  if (!p.persistentData.getBoolean('atheria_dida_joueurs')) return
   if (min > 0) event.server.scheduleInTicks(200, () => {
     atheriaHudAction(p, 'minecraft:shield', 'Nouvel arrivant : aucun joueur ne peut te blesser pendant encore ' + atheriaPvpDuree(min) + ' de jeu.', 'vert')
   })

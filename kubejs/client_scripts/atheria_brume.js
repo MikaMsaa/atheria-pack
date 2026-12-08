@@ -16,13 +16,16 @@ ClientEvents.tick(event => {
 })
 
 NativeEvents.onEvent('net.neoforged.neoforge.client.event.ViewportEvent$RenderFog', event => {
-  var v = ATHERIA_BRUME.valeur
-  if (v < 0.01) return
-  var loin = event.getFarPlaneDistance()
-  var cible = Math.min(loin, 72)
-  event.setFarPlaneDistance(loin + (cible - loin) * v)
-  event.setNearPlaneDistance(event.getNearPlaneDistance() * (1 - v))
-  event.setCanceled(true)
+  // try obligatoire : une exception dans un NativeEvents client fait planter le jeu
+  try {
+    var v = ATHERIA_BRUME.valeur
+    if (!(v >= 0.01)) return
+    var loin = event.getFarPlaneDistance()
+    var cible = Math.min(loin, 72)
+    event.setFarPlaneDistance(loin + (cible - loin) * v)
+    event.setNearPlaneDistance(event.getNearPlaneDistance() * (1 - v))
+    event.setCanceled(true)
+  } catch (e) { ATHERIA_BRUME.valeur = 0 }
 })
 
-NetworkEvents.dataReceived('atheria_filtre', event => { ATHERIA_BRUME.filtre = !!event.data.getBoolean('p') })
+NetworkEvents.dataReceived('atheria_filtre', event => { try { ATHERIA_BRUME.filtre = !!event.data.getBoolean('p') } catch (e) {} })

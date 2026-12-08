@@ -49,6 +49,6 @@ atheriaHabitantsVille('quai_pt', {
   },
   // [id, prénom, skin unique, métier, arme (facultatif)]
   habitants: [
-    ['q01', 'Papa Djoumoi', 'passeur_06_batelier_petite_terre', 'pecheur', 'couteau']
+    ['q01', 'Djoumoi', 'passeur_06_batelier_petite_terre', 'pecheur', 'couteau']
   ]
 })

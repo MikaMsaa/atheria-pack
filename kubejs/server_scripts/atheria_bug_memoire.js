@@ -129,8 +129,16 @@ NetworkEvents.dataReceived('atheria_bug', event => {
       return
     }
     var n = d.getInt('n'), att = BUGMEM.attente[nom]
-    if (!att || att.n != n || Date.now() > att.jusqua || !p.hasPermissions(2)) return
+    if (!att || att.n != n || Date.now() > att.jusqua) return
     var dossier = 'captures/' + atheriaBugMemNumero(n)
+    // mesures du PC (mod atheria_reglages, Mika 6/12) : ajoutées à la fin du fichier du retour
+    if (t == 'perf') {
+      att.perf = (att.perf || 0) + 1
+      if (att.perf > 4) return
+      BUGMEM_FU['writeStringToFile(java.io.File,java.lang.String,java.lang.String,boolean)'](atheriaBugFichier('memoire/' + atheriaBugMemNumero(n) + '.txt'),
+        (d.getInt('i') == 0 ? '\n' : '') + d.getString('texte'), 'UTF-8', true)
+      return
+    }
     if (t == 'meta') {
       BUGMEM_FU['writeStringToFile(java.io.File,java.lang.String,java.lang.String,boolean)'](atheriaBugFichier(dossier + '/client.txt'),
         'Client de ' + nom + ' : ' + d.getString('client') + '\nCaptures annoncées : ' + d.getInt('images') + '\n', 'UTF-8', false)
@@ -231,11 +239,13 @@ function atheriaBugMemoire(p, n, r) {
   BUGMEM_FU['writeStringToFile(java.io.File,java.lang.String,java.lang.String,boolean)'](atheriaBugFichier(fichier), t.join('\n') + '\n', 'UTF-8', false)
   var coups = lignes.filter(l => l[1].indexOf('COUP REÇU') == 0).length
   var resume = { memoire: BUG.dossier + '/' + fichier, marque_f8: !!avecMarque, coups_recus_avant: coups }
-  // les testeurs envoient leurs captures
-  if (p.hasPermissions(2)) {
+  // tous les joueurs envoient leurs captures (Mika 5/12 : voir aussi ce que le joueur voyait ; avant : opérateurs seulement)
+  {
     BUGMEM.attente[nom] = { n: n, jusqua: now + 120000, octets: 0, images: {} }
     resume.captures = BUG.dossier + '/captures/' + atheriaBugMemNumero(n) + '/'
     atheriaHud(p, { t: 'bug_captures', n: n })
+    // mesures du PC (processeur, mémoire, réglages, images/s seconde par seconde, journal du jeu) : mod atheria_reglages
+    try { p.sendData('atheria_bug_perf', { n: n }) } catch (e) { console.warn('[Atheria bug] demande des mesures : ' + e) }
   }
   return resume
 }

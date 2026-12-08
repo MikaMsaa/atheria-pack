@@ -9,10 +9,10 @@
 // Claude relève le fichier régulièrement et prévient Mika ; les admins en ligne voient chaque retour arriver,
 // et ceux qui étaient absents voient à la connexion combien de retours sont arrivés depuis.
 // Les secondes d'avant le retour (et les captures des testeurs) : voir atheria_bug_memoire.js, touche F8 pour figer le moment.
-// Une attente de 20 s entre deux retours d'un même joueur évite les doublons. Rien dans le chat pour les joueurs.
+// Une attente de 20 s entre deux retours d'un même joueur évite les doublons. Une ligne de confirmation dans la discussion du joueur (5/12).
 var BUG = {
   dossier: 'atheria-bugs', jsonl: 'rapports.jsonl', tsv: 'rapports.tsv',
-  attenteMs: 20000, longueurMin: 8, longueurMax: 600, rayonHostiles: 24, portee: 24, dernier: {},
+  attenteMs: 20000, longueurMin: 3, longueurMax: 600, rayonHostiles: 24, portee: 24, dernier: {},
   // [catégorie, libellé, exemple]
   categories: [
     ['bug', 'Bug', 'un portail ne s\'ouvre pas, un objet disparaît'],
@@ -156,12 +156,15 @@ function atheriaBugEnvoyer(ctx, categorie, texte) {
   }
   if (('' + texte).trim().length < BUG.longueurMin) {
     atheriaHudAction(p, 'minecraft:writable_book', 'Décris un peu plus : ce que tu faisais, ce qui s\'est passé, ce que tu attendais.', 'ambre')
+    try { p.tell(Text.gold('Retour non envoyé : écris au moins un mot après /bug, par exemple /bug le chien ne bouge plus.')) } catch (e) {}
     return 0
   }
   try {
     var n = atheriaBugEnregistrer(p, categorie, texte)
     BUG.dernier[p.username] = now
-    atheriaHudAction(p, 'minecraft:writable_book', 'Merci ! Retour n°' + n + ' enregistré, avec tes ' + BUGMEM.secondes + ' dernières secondes' + (p.hasPermissions(2) ? ' et tes captures.' : '.'), 'vert')
+    atheriaHudAction(p, 'minecraft:writable_book', 'Merci ! Retour n°' + n + ' enregistré, avec tes ' + BUGMEM.secondes + ' dernières secondes de jeu.', 'vert')
+    // bêta du 5/12 : les testeurs croyaient que rien n'était parti ; une ligne reste aussi dans la discussion
+    try { p.tell(Text.green('Retour n°' + n + ' bien reçu, merci.')) } catch (e) {}
     return 1
   } catch (err) {
     console.error('[Atheria bug] ' + err)
