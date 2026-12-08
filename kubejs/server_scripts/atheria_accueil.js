@@ -58,7 +58,12 @@ function accueilJoueur(p, lent) {
     p.addTag('atheria_mention_caf')
   }
   // photo au checkpoint : une seule fois, près de Rayek (y compris pour ceux passés avant cette mise à jour)
-  if (!d.getBoolean('atheria_accueil_carte') && p.tags.contains('q_ch1_checkpoint') && !ACCUEIL.photo[p.username]) {
+  // (pas pendant la scène du scanner de Rayek : la photo attend que la caméra soit revenue)
+  var enScene = false
+  try { enScene = typeof atheriaCineProtege == 'function' && atheriaCineProtege(p) } catch (x) {}
+  // ni pendant qu'il attend son tour au scanner (à plusieurs, un scan à la fois : atheria_pnj_vie.js)
+  try { if (!enScene && typeof vieScanEnAttente == 'function' && vieScanEnAttente(p.username)) enScene = true } catch (x) {}
+  if (!enScene && !d.getBoolean('atheria_accueil_carte') && p.tags.contains('q_ch1_checkpoint') && !ACCUEIL.photo[p.username]) {
     var r = ACCUEIL.rayek, dx = p.x - r[0], dz = p.z - r[2]
     if (dx * dx + dz * dz < ACCUEIL.rayon * ACCUEIL.rayon) {
       var nom = p.username
@@ -67,7 +72,9 @@ function accueilJoueur(p, lent) {
       p.server.scheduleInTicks(70, () => {
         delete ACCUEIL.photo[nom]
         var q = p.server.playerList.getPlayerByName(nom)
-        if (q && !q.persistentData.getBoolean('atheria_accueil_carte')) {
+        var attend = false
+        try { attend = typeof vieScanEnAttente == 'function' && vieScanEnAttente(nom) } catch (x) {}
+        if (q && !attend && !q.persistentData.getBoolean('atheria_accueil_carte')) {
           q.persistentData.putBoolean('atheria_accueil_carte', true)
           p.server.runCommandSilent('atheria_accueil photo ' + nom)
         }

@@ -17,6 +17,24 @@ NetworkEvents.dataReceived('atheria_emote', event => {
   }
 })
 
+// PNJ animés par Fresh Animations (kubejs/assets/easy_npc/emf/cem/humanoid.jem) : pendant une emote, les animations EMF
+// de ce PNJ sont mises en pause, sinon elles écraseraient le geste. Les joueurs ne sont pas concernés (playerAnimator
+// et EMF Compat s'en occupent).
+try {
+  if (ATHERIA_EMOTES != null) {
+    var ATHERIA_EMF = Java.loadClass('traben.entity_model_features.EMFAnimationApi')
+    ATHERIA_EMF.registerPauseCondition(e => {
+      try {
+        if (e.isPlayer === undefined || e.isPlayer()) return false
+        var a = ATHERIA_EMOTES.pour(e)
+        return a != null && a.isActive()
+      } catch (x) { return false }
+    })
+  }
+} catch (e) {
+  console.error('[Atheria Emotes] EMF : ' + e)
+}
+
 // PNJ cachés pour ce joueur (kubejs/server_scripts/atheria_pnj_masques.js)
 var ATHERIA_MASQUES = null
 try {

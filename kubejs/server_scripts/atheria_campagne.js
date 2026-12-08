@@ -354,6 +354,8 @@ EntityEvents.death('easy_npc:humanoid', event => {
   var t = npc.saveWithoutId(atheriaTag())
   var garde = ['UUID', 'Health', 'DeathTime', 'HurtTime', 'HurtByTimestamp', 'Pos', 'Motion', 'Fire', 'FallDistance', 'active_effects', 'Passengers']
   for (var i = 0; i < garde.length; i++) t.remove(garde[i])
+  // tué pendant la scène du péage (seul moment où on peut l'abattre) : il revient intouchable, comme avant la scène
+  try { if (t.contains('EntityAttribute')) t.getCompound('EntityAttribute').putBoolean('IsAttackableByPlayers', false) } catch (x) {}
   var v = atheriaTag()
   v.put('npc', t)
   v.putDouble('x', npc.x); v.putDouble('y', npc.y); v.putDouble('z', npc.z)
