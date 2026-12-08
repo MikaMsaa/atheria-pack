@@ -289,6 +289,9 @@ function atheriaFilScenario(p, l) {
     if (E2) { plan = atheriaFilPlanEpaule(level, C, E2); if (!plan) plan = atheriaFilPlan(level, E2, false) }
   }
   if (!plan) plan = atheriaFilPlan(level, C, !C[5])
+  // 8/12 (vidéo PC v3-v4 : entrepôt de la PAF refusé) : un petit objet entouré de caisses n'a pas de place de près ;
+  // on le filme alors comme un lieu (plus loin, de plus haut, de tous les côtés), plutôt que pas du tout
+  if (!plan && C[6]) plan = atheriaFilPlan(level, C.slice(0, 6), true)
   if (!plan) return null
   // départ : la vue du joueur telle quelle (yeux, même direction), immobile pendant le fondu au noir
   var reg = lcRegard(p), ya = reg[0] * Math.PI / 180, pa = reg[1] * Math.PI / 180
@@ -333,9 +336,13 @@ function atheriaFilLueur(p, l, duree) {
   blocs.forEach(bp => {
     var st = p.level.getBlockState(bp)
     if (st.isAir()) return
-    var etat = String(FIL.NbtUtils.writeBlockState(st))
-    srv.runCommandSilent('execute in ' + dim + ' run summon minecraft:block_display ' + (bp.x - 0.01) + ' ' + (bp.y - 0.01) + ' ' + (bp.z - 0.01) +
-      ' {block_state:' + etat + ',Glowing:1b,glow_color_override:15779678,Tags:["fil_lueur"],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.02f,1.02f,1.02f]}}')
+    var etat = String(FIL.NbtUtils.writeBlockState(st)), o = 0.01, k = '1.02f'
+    // 8/12 (entrepôt de la PAF : coffre Lootr, aucun contour) : un coffre est dessiné à part (pas de modèle de bloc), sa
+    // copie ne se voit pas : un cube de verre à sa taille porte le contour à sa place
+    var rendu = ''; try { rendu = String(st.getRenderShape()) } catch (e) { }
+    if (rendu && rendu != 'MODEL') { etat = '{Name:"minecraft:glass"}'; o = -0.06; k = '0.88f' }
+    srv.runCommandSilent('execute in ' + dim + ' run summon minecraft:block_display ' + (bp.x - o) + ' ' + (bp.y - (o > 0 ? o : 0)) + ' ' + (bp.z - o) +
+      ' {block_state:' + etat + ',Glowing:1b,glow_color_override:15779678,Tags:["fil_lueur"],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[' + k + ',' + k + ',' + k + ']}}')
     n++
   })
   if (!n) return
