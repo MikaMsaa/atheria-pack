@@ -18,7 +18,8 @@
        "commande": "tag {joueur} add q_ch4_fundi"
       }
      ],
-     "aller": "fundi_sauver"
+     "aller": "fundi_sauver",
+     "style": "accepter"
     },
     {
      "texte": "Un remède",
@@ -42,7 +43,8 @@
        "commande": "scoreboard players add {joueur} aura_enfants 1"
       }
      ],
-     "aller": "fundi_sais_pas"
+     "aller": "fundi_sais_pas",
+     "style": "refuser"
     },
     {
      "texte": "Joyeux Anniversaire.",
@@ -54,7 +56,8 @@
        "commande": "tag {joueur} add fundi_hostile"
       }
      ],
-     "aller": "fundi_ratio"
+     "aller": "fundi_ratio",
+     "style": "accepter"
     }
    ],
    "actions": [

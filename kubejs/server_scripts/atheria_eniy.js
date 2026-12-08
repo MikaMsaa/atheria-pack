@@ -60,7 +60,10 @@ var ENIY_RACHAT = [
   ['jurassicreborn:bones/tyrannosaurus_skull', 'crânes fossiles', 8, 1, /^jurassicreborn:bones\/.*_skull$/],
   ['jurassicreborn:bones/velociraptor_claw', 'os fossiles', 2, 1, /^jurassicreborn:bones\//],
   ['jurassicreborn:meat/meat_triceratops', 'viandes de Zamani', 1, 4, /^jurassicreborn:meat\/meat_/],
-  ['minecraft:leather', 'cuirs', 1, 4]
+  ['minecraft:leather', 'cuirs', 1, 4],
+  // audit 6/12 (Mika : « une utilité à chaque objet ajouté ») : les curiosités et trophées se revendent
+  ['atheria:pass_culture_expire', 'Pass Culture expirés', 4, 1],
+  ['atheria:puff_eniy', 'Puffs dorés', 25, 1]
 ]
 
 // Ce que le joueur a d'une ligne de rachat (identifiant exact, ou motif pour toute une famille d'objets)
@@ -235,7 +238,9 @@ function atheriaEniyEcran(p, onglet, ecran) {
     rayons: Object.keys(ENIY_RAYONS).map(k => [k, ENIY_RAYONS[k]]),
     // [clé, nom, objet, nombre, prix, bloqué par le stade, rayon, promo, stock restant, reste pour le joueur, exclusif]
     articles: ENIY_ARTICLES.map(a => [a[0], a[1], a[2], a[3], atheriaEniyPrix(a, p), a[5] > stade, a[6], a[0] == promo, atheriaEniyReste(a, p.server), atheriaEniyResteJoueur(a, p), !!a[9]]),
-    rachat: ENIY_RACHAT.map(r => [r[0], r[1], r[2] * (r[0] == recherche ? 2 : 1), r[3], atheriaEniyCompterRachat(p, r), r[0] == recherche]),
+    // l'écran n'a la place que pour six bandes : ce que le joueur possède d'abord, puis ce qu'Eniy recherche
+    rachat: ENIY_RACHAT.map(r => [r[0], r[1], r[2] * (r[0] == recherche ? 2 : 1), r[3], atheriaEniyCompterRachat(p, r), r[0] == recherche])
+      .sort((x, y) => (y[4] > 0) - (x[4] > 0) || y[5] - x[5]),
     message: ecran ? ecran.message || '' : '',
     ok: ecran ? !!ecran.ok : false
   }

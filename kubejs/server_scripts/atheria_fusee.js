@@ -38,8 +38,9 @@ function fuseeAllumer(p, item) {
 ItemEvents.rightClicked('atheria:fusee_eclairante', event => {
   var p = event.player
   if (!p || p.level.isClientSide()) return
-  event.success()
+  // event.success() sort du gestionnaire (KubeJS) : il vient en dernier (même correctif que le stimpack, 6/12)
   fuseeAllumer(p, event.item)
+  event.success()
 })
 
 BlockEvents.rightClicked(event => {

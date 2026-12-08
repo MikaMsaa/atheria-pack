@@ -28,11 +28,11 @@
    ],
    "choix": [
     {
-     "texte": "On y va.",
+     "texte": "Ouvrir la cellule.",
      "style": "accepter",
      "actions": [
       {
-       "commande": "tag {joueur} add q_ch2_kamel"
+       "commande": "atheria_kamel_cellule {joueur}"
       },
       {
        "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
@@ -90,13 +90,45 @@
      "si": {
       "tag": [
        "acte_2",
-       "choix_ch1_paf"
+       "choix_ch1_paf",
+       "a_cle_cellule"
       ]
      },
      "aller": "q_ch2_kamel"
     },
     {
+     "si": {
+      "tag": [
+       "acte_2",
+       "choix_ch1_paf"
+      ]
+     },
+     "aller": "sans_cle"
+    },
+    {
      "aller": "repos"
+    }
+   ]
+  },
+  "sans_cle": {
+   "lignes": [
+    {
+     "texte": "Sans la clé, tu peux rien pour moi. Ces barreaux, c'est pas du carton."
+    },
+    {
+     "texte": "Kayssi la range dans son bureau, là, dans un des coffres. Sinon Eniy en vend une, comme tout le reste : 20 bons."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Je reviens avec la clé.",
+     "style": "accepter",
+     "aller": "q_ch2_kamel_refus"
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_refus_en_colere"
     }
    ]
   }

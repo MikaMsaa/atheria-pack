@@ -29,8 +29,10 @@ function atheriaHudAutour(niveau, x, y, z, rayon, donnees) {
 
 // Bannière en haut de l'écran (mod atheria_hud, étape 5) : genre = quete, evenement, danger, fin, signal, info.
 // sur : petit surtitre espacé ; titre : grand titre (facultatif) ; texte : une ou deux phrases.
-function atheriaHudBanniere(joueur, genre, sur, titre, texte) {
-  atheriaHud(joueur, { t: 'banniere', genre: genre, sur: sur || '', titre: titre || '', texte: texte || '' })
+function atheriaHudBanniere(joueur, genre, sur, titre, texte, objets) {
+  var d = { t: 'banniere', genre: genre, sur: sur || '', titre: titre || '', texte: texte || '' }
+  if (objets) d.objets = objets   // objets reçus d'une quête, dessinés en grand (HUD 1.1.15)
+  atheriaHud(joueur, d)
 }
 
 function atheriaHudBanniereTous(server, genre, sur, titre, texte) {

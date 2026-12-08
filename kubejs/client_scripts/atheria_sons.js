@@ -175,3 +175,20 @@ function atheriaSonsRecuMusique(event) {
   if (!ATHERIA_SONS_BASE.musiques[m] || s.humeur == m) return
   s.humeur = m; s.fin = false; s.prochainePiste = s.tick + 60
 }
+
+// Mika 6/12 : « les zombies ne spawnent pas dans les zones sûres mais on entend quand même leurs sons ». Les cris
+// viennent d'infectés restés dehors, au-delà de l'enceinte. En zone sûre (refuge), les cris d'ambiance des monstres
+// qui ne sont pas tout près sont coupés ; un monstre à moins de 8 blocs (à la porte) s'entend toujours.
+NativeEvents.onEvent('net.neoforged.neoforge.client.event.sound.PlaySoundEvent', event => {
+  try {
+    if (ATHERIA_SONS.zone != 'refuge') return
+    var s = event.getSound()
+    if (s == null || String(s.getSource()).toLowerCase() != 'hostile') return
+    var id = String(s.getLocation())
+    if (id.indexOf('ambient') < 0 && id.indexOf('growl') < 0 && id.indexOf('idle') < 0) return
+    var p = Client.player
+    if (!p) return
+    var dx = s.getX() - p.getX(), dy = s.getY() - p.getY(), dz = s.getZ() - p.getZ()
+    if (dx * dx + dy * dy + dz * dz > 64) event.setSound(null)
+  } catch (e) { }
+})

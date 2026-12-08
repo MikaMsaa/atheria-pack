@@ -100,7 +100,8 @@
        "commande": "atheria_emote {joueur} sp_bras_tendus 40"
       }
      ],
-     "aller": "kayssi_allie"
+     "aller": "kayssi_allie",
+     "style": "accepter"
     },
     {
      "texte": "Lui donner les cassettes",
@@ -124,7 +125,8 @@
        "commande": "atheria_emote {joueur} sp_bras_tendus 40"
       }
      ],
-     "aller": "kayssi_merci"
+     "aller": "kayssi_merci",
+     "style": "accepter"
     }
    ],
    "actions": [
@@ -214,6 +216,14 @@
     {
      "si": {
       "tag": [
+       "r_cle_kayssi"
+      ]
+     },
+     "aller": "cle"
+    },
+    {
+     "si": {
+      "tag": [
        "q_ch1_kayssi"
       ]
      },
@@ -229,6 +239,46 @@
     },
     {
      "aller": "repos"
+    }
+   ]
+  },
+  "cle": {
+   "lignes": [
+    {
+     "texte": "Alors ? Le Commandant attend. La clé des galeries."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Tenez. La clé des galeries.",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "atheria_remise r_cle_kayssi {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      }
+     ],
+     "aller": "cle_ok"
+    },
+    {
+     "texte": "Pas encore.",
+     "style": "refuser",
+     "aller": "q_ch1_kayssi_fait"
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_bras_tendus"
+    }
+   ]
+  },
+  "cle_ok": {
+   "texte": "Bon choix. Kamel dormira en cellule ce soir. Toi, t'as une place chez nous.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
     }
    ]
   }

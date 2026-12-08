@@ -35,7 +35,7 @@ var PNJQ = {
     ['dialogue.bacar_b', 1617.5, 70, -41.5, -90],   // Bacar B. : Guérite du péage de la RN1
     ['dialogue.vinicius', 1626.5, 69, -40.5, -90],   // Vinicius : Barrière du péage
     ['dialogue.kamel_pont', 1896.5, 63, 82.5, 90],   // Kamel (pont) : Sous le pont de la RN1 à Dembeni, rive est
-    ['dialogue.kamel_cellule', 2361.5, 67, -3060.5, 0],   // Kamel (cellule) : Cellule à barreaux du QG de Pax, Longoni
+    ['dialogue.kamel_cellule', 2363.6, 67, -3060.5, 90],   // Kamel (cellule) : cellule à barreaux du QG de Pax, côté est, tourné vers l'ouest (8/12 : déplacé de plus de 2 blocs pour être remis en place, et filmé de face dans la longueur de la cellule)
     ['dialogue.brigadiere_kayssi', 2359.5, 67, -3053.5, 180],   // Brigadière Kayssi : Bureau du QG de Pax, devant la cellule
     ['dialogue.docteure_saouda', 2359.5, 67, -3012.5, 180],   // Docteure Saouda : Accueil de l'infirmerie de Longoni
     ['dialogue.brigadier_rayek', 2479.5, 66, -2953.5, -90],   // Brigadier Rayek : Porte RN1 de Longoni, devant la guérite ouest
@@ -116,8 +116,15 @@ function pnjqPoser(ent, h) {
   try { if (ent.isPassenger()) ent.stopRiding() } catch (e) {}
   // moveTo(x, y, z, regard, 0) est introuvable pour Rhino sur une entité lue dans le monde : méthode KubeJS, sinon simple déplacement
   try { ent.setPositionAndRotation(h[0], h[1], h[2], h[3], 0) } catch (e) { ent.teleportTo(h[0], h[1], h[2]) }
-  try { ent.setYHeadRot(h[3]); ent.setYBodyRot(h[3]) } catch (e) {}
+  pnjqTourner(ent, h[3])
   try { ent.clearFire() } catch (e) {}
+}
+
+// 8/12 : setYBodyRot est introuvable pour Rhino sur un PNJ Easy NPC, et son objectif LOOK_AT_RESET rend la tête au
+// corps : sans les champs du corps, un PNJ gardait l'orientation de sa création, pas celle de sa place (banc + vidéo PC)
+function pnjqTourner(ent, lacet) {
+  try { ent.setPositionAndRotation(ent.x, ent.y, ent.z, lacet, ent.getXRot ? ent.getXRot() : 0) } catch (e) { try { ent.setYRot(lacet) } catch (e2) { } }
+  try { ent.yRotO = lacet; ent.yBodyRot = lacet; ent.yBodyRotO = lacet; ent.yHeadRot = lacet; ent.yHeadRotO = lacet } catch (e) { }
 }
 
 function pnjqPeau(e, texture, lieu, tag) {

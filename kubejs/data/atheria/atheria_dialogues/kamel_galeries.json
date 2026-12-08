@@ -100,6 +100,22 @@
     {
      "si": {
       "tag": [
+       "r_caisse_kamel"
+      ]
+     },
+     "aller": "caisse"
+    },
+    {
+     "si": {
+      "tag": [
+       "r_prevenir_kamel"
+      ]
+     },
+     "aller": "prevenir"
+    },
+    {
+     "si": {
+      "tag": [
        "q_ch1_kamel"
       ]
      },
@@ -115,6 +131,92 @@
     },
     {
      "aller": "repos"
+    }
+   ]
+  },
+  "caisse": {
+   "lignes": [
+    {
+     "texte": "La caisse ? Montre."
+    },
+    {
+     "texte": "Elle était pour les officiers. Sous les tentes, y a des gens qui toussent depuis trois jours. Dis-moi, toi, qui a le plus besoin de morphine."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Prends-la. Pour les tentes.",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "atheria_remise r_caisse_kamel {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      }
+     ],
+     "aller": "caisse_ok"
+    },
+    {
+     "texte": "Pas tout de suite.",
+     "style": "refuser",
+     "aller": "q_ch1_kamel_fait"
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_bras_tendus"
+    }
+   ]
+  },
+  "caisse_ok": {
+   "texte": "Ce soir, quelqu'un dormira sans tousser. Je l'oublierai pas.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_main_sur_le_c_ur"
+    }
+   ]
+  },
+  "prevenir": {
+   "lignes": [
+    {
+     "texte": "Kayssi t'a convoqué, hein. Je le vois à ta tête."
+    },
+    {
+     "texte": "Elle veut ma clé. Si tu la donnes, les galeries ferment et moi je dors au QG. À toi de voir."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Je suis avec toi. Garde tes galeries.",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "atheria_remise r_prevenir_kamel {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      }
+     ],
+     "aller": "prevenir_ok"
+    },
+    {
+     "texte": "J'ai pas encore décidé.",
+     "style": "refuser",
+     "aller": "q_ch1_kamel_fait"
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_pencher_la_tete"
+    }
+   ]
+  },
+  "prevenir_ok": {
+   "texte": "Alors oublie ton laissez-passer. À partir de maintenant, tu passes par en dessous, comme nous.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
     }
    ]
   }

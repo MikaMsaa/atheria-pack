@@ -1,3 +1,4 @@
+// Atheria - PNJ visibles seulement pendant leur étape (avant : seulement cachés après ; voir « etapes »)
 // Atheria - PNJ qui disparaissent pour ceux qui ont fini leur étape (Mika 2/12 : « les plusieurs Kamel, après avoir passé
 // une étape, disparaissent pour l'alliance ou le joueur ayant terminé la quête ; il reste visible pour ceux qui ne l'ont pas
 // encore faite »).
@@ -15,12 +16,23 @@ var MASQUES = {
   ecart: 20,       // distance avant qu'un PNJ fraîchement caché disparaisse
   // tag du PNJ -> le joueur qui a l'un de ces tags ne le voit plus
   regles: {
-    'dialogue.kamel_galeries': ['q_ch1_kamel'],
+    // il reste aux galeries jusqu'au choix du chapitre 1 (on lui livre la caisse, on vient le prévenir) : arrêté ou parti ensuite
+    'dialogue.kamel_galeries': ['choix_ch1_paf', 'choix_ch1_passeurs'],
     // un seul des deux Kamel du chapitre 2 existe pour l'alliance : celui de la voie qu'elle a choisie
     'dialogue.kamel_cellule': ['q_ch2_kamel', 'choix_ch1_passeurs'],
     'dialogue.kamel_pont': ['q_ch2_kamel', 'choix_ch1_paf'],
     'dialogue.kamel_feu': ['q_ch2_feu'],
     'dialogue.kamel_morsure': ['q_ch2_morsure']
+  },
+  // Mika 6/12 au soir : « tant qu'on n'est pas arrivé à la quête en question, il est invisible aux yeux des joueurs ».
+  // Tag du PNJ -> quêtes de son étape : il n'est visible que si l'une d'elles est ouverte pour l'alliance du joueur
+  // (débloquée et pas finie). Avant : invisible ; après : invisible (règles ci-dessus, ou plus aucune quête ouverte).
+  etapes: {
+    'dialogue.kamel_galeries': ['452E341A6D89534B', '14946FF15EA452ED', '241F0E35768EBFE6'],
+    'dialogue.kamel_cellule': ['5EE4AF7A9B368826'],
+    'dialogue.kamel_pont': ['141EFC1DB5DCC20B'],
+    'dialogue.kamel_feu': ['3E45848D24FB189D'],
+    'dialogue.kamel_morsure': ['7D1746460F94FFA8', '6D2175E423E205B2']
   },
   envoye: {},   // joueur -> liste envoyée (texte)
   caches: {}    // joueur -> { uuid: true } déjà cachés
@@ -35,13 +47,37 @@ function masquesPlaces() {
   return l
 }
 
+// l'étape du PNJ est-elle ouverte pour ce joueur (une de ses quêtes débloquée et pas finie) ?
+function masquesEtapeOuverte(p, tag) {
+  var ids = MASQUES.etapes[tag]
+  if (!ids) return true
+  if (!MASQUES.J) MASQUES.J = {
+    SQF: Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile'),
+    TD: Java.loadClass('dev.ftb.mods.ftbquests.quest.TeamData'),
+    QOB: Java.loadClass('dev.ftb.mods.ftbquests.quest.QuestObjectBase')
+  }
+  var f = MASQUES.J.SQF.INSTANCE, td = MASQUES.J.TD.get(p)
+  if (!td) return false
+  for (var i = 0; i < ids.length; i++) {
+    var q = f.getQuest(MASQUES.J.QOB.parseCodeString(ids[i]))
+    if (q && !td.isCompleted(q) && td.canStartTasks(q)) return true
+  }
+  return false
+}
+
 function masquesTour(server) {
   var places = masquesPlaces(), AABB = Java.loadClass('net.minecraft.world.phys.AABB')
   server.players.forEach(p => {
-    var n = String(p.username), deja = MASQUES.caches[n] || {}, liste = {}
+    var n = String(p.username), deja = MASQUES.caches[n] || {}, liste = {}, ouvertes = {}
     places.forEach(pl => {
       var tags = MASQUES.regles[pl[0]], cache = false
       for (var i = 0; i < tags.length; i++) if (p.tags.contains(tags[i])) { cache = true; break }
+      if (!cache) {
+        if (ouvertes[pl[0]] === undefined) {
+          try { ouvertes[pl[0]] = masquesEtapeOuverte(p, pl[0]) } catch (x) { ouvertes[pl[0]] = true }
+        }
+        cache = !ouvertes[pl[0]]
+      }
       if (!cache) return
       var dx = p.x - pl[1], dz = p.z - pl[3]
       if (dx * dx + dz * dz > MASQUES.portee * MASQUES.portee) return
