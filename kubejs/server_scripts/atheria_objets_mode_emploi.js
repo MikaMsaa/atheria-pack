@@ -10,7 +10,14 @@ var MODE_EMPLOI = {
     'ration_luxe', 'trousse_soins', 'poisson_seche', 'serum_zamani'],
   textes: {
     masque_artisanal: 'Garde ce masque dans ton sac : il filtre l\'air tout seul tant qu\'il te reste un filtre à charbon.',
-    filtre: 'Garde tes filtres dans ton sac : ton masque en visse un neuf dès que l\'ancien est usé.'
+    filtre: 'Garde tes filtres dans ton sac : ton masque en visse un neuf dès que l\'ancien est usé.',
+    // audit 6/12 (Mika : « une utilité à chaque objet ajouté »)
+    pass_culture_expire: 'Périmé depuis la fin du monde. Eniy le rachète quand même, 4 bons : il collectionne.',
+    puff_eniy: 'Le Puff doré d\'Eniy. Il te le rachète 25 bons, ou tu le gardes pour frimer.',
+    bandana_coupeur: 'Garde-le sur toi : les Coupeurs croient que t\'es de la famille et leur péage passe à moitié prix.',
+    insigne_soiree: 'Souvenir d\'une soirée tenue jusqu\'au bout. Il se garde, il ne s\'échange pas.',
+    sac_vivres: 'Ramène ce sac à la PAF, à la porte : il compte pour la soirée.',
+    caisse_paf: 'Ramène cette caisse au point de livraison du convoi.'
   },
   defaut: 'Cet objet ne s\'utilise pas d\'un clic. Garde-le sur toi : passe la souris dessus dans ton sac pour voir à quoi il sert.',
   dernier: {}

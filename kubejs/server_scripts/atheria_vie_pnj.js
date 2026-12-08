@@ -264,6 +264,7 @@ function atheriaVieTourner(ent, x, z) {
   try {
     var lacet = Math.atan2(-(x - ent.x), z - ent.z) * 180 / Math.PI
     ent.setPositionAndRotation(ent.x, ent.y, ent.z, lacet, 0); ent.setYHeadRot(lacet)
+    if (typeof pnjqTourner === 'function') pnjqTourner(ent, lacet)   // 8/12 : sinon le corps ne suit pas (Easy NPC)
   } catch (x2) {}
 }
 

@@ -2,7 +2,6 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "prologue"
-	group: "6044CFD50CE210E2"
 	icon: {
 		id: "atheria:carnet_survivant"
 	}
@@ -423,6 +422,7 @@
 					id: "5E226F82BC76F22D"
 					permission_level: 2
 					silent: true
+					auto: "invisible"
 					type: "command"
 				}
 				{
@@ -431,6 +431,7 @@
 					id: "2EDDB603404E53FF"
 					permission_level: 2
 					silent: true
+					auto: "invisible"
 					type: "command"
 				}
 			]

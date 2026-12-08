@@ -10,7 +10,8 @@
     {
      "commande": "atheria_emote {pnj} compter_billets 60"
     }
-   ]
+   ],
+   "suite": "eniy_colis"
   },
   "q_ch1_eniy_refus": {
    "texte": "Tout le monde dit qu'il achète rien. Jusqu'au jour où il a faim.",
@@ -79,20 +80,42 @@
    ],
    "choix": [
     {
-     "texte": "Voir la boutique",
-     "aller": "eniy_boutique"
-    },
-    {
-     "texte": "Prendre un colis à livrer à Coconi",
+     "texte": "Acheter",
+     "style": "accepter",
      "actions": [
       {
-       "commande": "give {joueur} atheria:colis 1"
+       "commande": "atheria_eniy {joueur} boutique acheter"
+      }
+     ],
+     "fin": true
+    },
+    {
+     "texte": "Vendre mon butin",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "atheria_eniy {joueur} boutique vendre"
+      }
+     ],
+     "fin": true
+    },
+    {
+     "texte": "Vendre une Puff à Eniy",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "atheria_vendre_puff {joueur}"
       }
      ],
      "fin": true
     },
     {
      "texte": "Acheter une clé de cellule (20 bons)",
+     "style": "accepter",
+     "si": {
+      "tag": "choix_ch1_paf",
+      "sans_tag": "q_ch2_kamel"
+     },
      "actions": [
       {
        "commande": "atheria_payer {joueur} 20 atheria:cle_cellule"
@@ -101,10 +124,13 @@
      "fin": true
     },
     {
-     "texte": "Vendre une Puff à Eniy",
+     "texte": "Prendre un colis à livrer à Coconi",
+     "si": {
+      "sans_tag": "choix_ch1_paf"
+     },
      "actions": [
       {
-       "commande": "atheria_vendre_puff {joueur}"
+       "commande": "give {joueur} atheria:colis 1"
       }
      ],
      "fin": true
@@ -126,6 +152,14 @@
   },
   "debut": {
    "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "r_archive6_eniy"
+      ]
+     },
+     "aller": "archive6"
+    },
     {
      "si": {
       "tag": [
@@ -155,35 +189,31 @@
     }
    ]
   },
-  "eniy_boutique": {
+  "archive6": {
    "lignes": [
     {
-     "texte": "Tout se négocie, sauf mes prix. Ils changent tous les lundis. Et je te rachète tes spores, tes fragments, même ta viande pourrie."
+     "texte": "Tu cherches la voix ? J'ai une copie de la cassette. Produit d'occasion, léger souffle vintage. 10 bons, non remboursable."
     }
    ],
    "choix": [
     {
-     "texte": "Ouvrir la boutique",
+     "texte": "Acheter la copie (10 bons)",
+     "style": "accepter",
      "actions": [
       {
-       "commande": "atheria_eniy {joueur} boutique acheter"
+       "commande": "atheria_payer {joueur} 10 atheria:archive_06"
       }
      ],
-     "fin": true
+     "aller": "eniy_colis"
     },
     {
-     "texte": "Vendre mon butin",
-     "actions": [
-      {
-       "commande": "atheria_eniy {joueur} boutique vendre"
-      }
-     ],
-     "fin": true
+     "texte": "Montre-moi le reste.",
+     "aller": "eniy_colis"
     }
    ],
    "actions": [
     {
-     "commande": "atheria_emote {pnj} sp_donner_billets"
+     "commande": "atheria_emote {pnj} compter_billets 60"
     }
    ]
   }
