@@ -45,7 +45,7 @@ var FIL = {
     '241F0E35768EBFE6': [2158, -2762, 'Kamel, entrée des galeries', 'dialogue.kamel_galeries', null, 'Si tu choisis les Passeurs, va prévenir Kamel aux galeries.'],
     '442B76F23894199F': [2618, -3055, 'Mur est de Longoni', null, null, 'Un soir, la sirène sonnera. Ce soir-là, sois au mur est de Longoni.', 69],
     '1A91DBAE0D5C0377': [2618, -3055, 'Mur est de Longoni', null, null, 'Tiens une nuit au mur est de Longoni, puis repousse les infectés qui traînent.', 69],
-    '5EE4AF7A9B368826': [2362, -3060, 'Kamel, cellule du QG', 'dialogue.kamel_cellule', 'Hé. Par ici. Sors-moi de là.', 'Kamel est en cellule au QG de Pax. Il te faut une clé.'],
+    '5EE4AF7A9B368826': [2363, -3060, 'Kamel, cellule du QG', 'dialogue.kamel_cellule', 'Hé. Par ici. Sors-moi de là.', 'Kamel est en cellule au QG de Pax. Il te faut une clé.'],
     '141EFC1DB5DCC20B': [1896, 82, 'Kamel, sous le pont de Dembeni', 'dialogue.kamel_pont', 'T\'es venu. Descends, on parle.', 'Kamel se cache sous le pont de la RN1, à Dembeni.'],
     '7C42030B69105FC6': [2770, -575, 'Station Total de la RN1', null, null, 'Deux bidons d\'essence : la station Total de la RN1 en garde toujours.'],
     '5A1F31911D79EF4B': [1617, -41, 'Péage de Bacar B.', 'dialogue.bacar_b', 'Halte. Ici, on paie ou on fait demi-tour.', 'Le péage de Bacar B. bloque la RN1.'],
@@ -202,7 +202,11 @@ function atheriaFilPlan(level, C, lieu) {
   var dists = petit ? [3.0, 3.8, 2.4, 4.6] : lieu ? [5.6, 4.6, 3.6, 2.8] : [3.6, 4.6, 2.8, 5.6, 2.2]
   // 7/12 (entrepôt de la PAF : caisses devant le coffre) : un lieu encombré se filme aussi d'un peu plus haut, en plongée
   var hauteurs = petit ? [0.35, 0.9, 1.6] : lieu ? [0.9, 1.9, 2.9] : [0.75]   // PNJ : un peu au-dessus des yeux, pour voir par-dessus un comptoir (Eniy, 6/12)
-  for (var ih = 0; ih < hauteurs.length; ih++) for (var d = 0; d < dists.length; d++) for (var i = 0; i < angles.length; i++) {
+  // 8/12 (vidéo PC v3 : Kayssi de trois quarts dos, Kamel de profil) : pour un PNJ, la face d'abord, quitte à
+  // filmer plus près ; l'angle ne s'ouvre que si aucune distance ne passe de face (bureau, cellule étroite)
+  var nA = angles.length, nD = dists.length
+  for (var ih = 0; ih < hauteurs.length; ih++) for (var j = 0; j < nA * nD; j++) {
+    var d = lieu ? Math.floor(j / nA) : j % nD, i = lieu ? j % nA : Math.floor(j / nD)
     var h = hauteurs[ih]
     var a = angles[i] * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a)
     var vx = C[3] * ca - C[4] * sa, vz = C[3] * sa + C[4] * ca
@@ -231,7 +235,7 @@ function atheriaFilSecond(p, tag) {
     var b = q[4] * Math.PI / 180
     r = [e ? e.x : q[1], (e ? e.y : q[2]) + 1.55, e ? e.z : q[3], -Math.sin(b), Math.cos(b), true]
   })
-  if (!r && e) { var a = Number(e.getYRot()) * Math.PI / 180; r = [e.x, e.y + 1.55, e.z, -Math.sin(a), Math.cos(a), true] }
+  if (!r && e) { var a = Number(e.getYHeadRot()) * Math.PI / 180; r = [e.x, e.y + 1.55, e.z, -Math.sin(a), Math.cos(a), true] }
   return r
 }
 
@@ -302,7 +306,7 @@ function atheriaFilScenario(p, l) {
       { t: noir, fondu: 'ouverture', duree: 0.9 },
       { t: lcR(total - 0.9), fondu: 'fermeture', duree: 0.9 }
     ] }
-  return { duree: total, s: base }
+  return { duree: total, s: base, B: plan.B }
 }
 
 // 7/12 (joueurs qui lisent peu : « la cible ne se reconnaît pas ») : la cible du zoom luit d'un contour or le temps
@@ -318,13 +322,30 @@ function atheriaFilLueur(p, l, duree) {
     })
     return
   }
-  if (l[6] == null) return
-  var bp = new FIL.BlockPos(l[0], Math.floor(l[6]), l[1]), st = p.level.getBlockState(bp)
-  if (st.isAir()) return
-  var etat = String(FIL.NbtUtils.writeBlockState(st))
-  srv.runCommandSilent('execute in ' + String(p.level.dimension) + ' run summon minecraft:block_display ' + (bp.x - 0.01) + ' ' + (bp.y - 0.01) + ' ' + (bp.z - 0.01) +
-    ' {block_state:' + etat + ',Glowing:1b,glow_color_override:15779678,Tags:["fil_lueur"],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.02f,1.02f,1.02f]}}')
-  srv.scheduleInTicks(ticks, () => srv.runCommandSilent('kill @e[type=minecraft:block_display,tag=fil_lueur,x=' + bp.x + ',y=' + bp.y + ',z=' + bp.z + ',distance=..2]'))
+  // 8/12 (vidéo PC v3) : la copie lumineuse devenait un carré noir pendant le fondu de sortie : retirée juste avant
+  var fin = Math.max(20, Math.floor((duree - 1.0) * 20))
+  var blocs = [], z = FIL.lueurZones[l[2]]
+  if (z) {
+    // un grand lieu (le mur est) : toute la face du mur visée luit, d'un seul contour (60 blocs au plus)
+    for (var x = z[0]; x <= z[3]; x++) for (var y = z[1]; y <= z[4]; y++) for (var w = z[2]; w <= z[5]; w++) if (blocs.length < 60) blocs.push(new FIL.BlockPos(x, y, w))
+  } else if (l[6] != null) blocs.push(new FIL.BlockPos(l[0], Math.floor(l[6]), l[1]))
+  var dim = String(p.level.dimension), n = 0
+  blocs.forEach(bp => {
+    var st = p.level.getBlockState(bp)
+    if (st.isAir()) return
+    var etat = String(FIL.NbtUtils.writeBlockState(st))
+    srv.runCommandSilent('execute in ' + dim + ' run summon minecraft:block_display ' + (bp.x - 0.01) + ' ' + (bp.y - 0.01) + ' ' + (bp.z - 0.01) +
+      ' {block_state:' + etat + ',Glowing:1b,glow_color_override:15779678,Tags:["fil_lueur"],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.02f,1.02f,1.02f]}}')
+    n++
+  })
+  if (!n) return
+  var c = blocs[0], rayon = z ? 12 : 2
+  srv.scheduleInTicks(fin, () => srv.runCommandSilent('execute in ' + dim + ' run kill @e[type=minecraft:block_display,tag=fil_lueur,x=' + c.x + ',y=' + c.y + ',z=' + c.z + ',distance=..' + rayon + ']'))
+}
+// lieux trop grands pour un seul bloc : boîte [x1, y1, z1, x2, y2, z2] de la face qui doit luire, par nom de lieu
+FIL.lueurZones = {
+  'Chantier du mur est': [2624, 66, -3058, 2624, 71, -3052],
+  'Mur est de Longoni': [2624, 66, -3058, 2624, 71, -3052]
 }
 
 // lance le zoom de repérage ; renvoie true s'il est parti
@@ -341,11 +362,13 @@ function atheriaFilZoom(p, e) {
   if (!r) return false
   // 7/12 (vidéo PC v2 : Mzé de profil) : son geste en cours (forger, faire le guet…) le tourne : coupé, puis un signe
   // de la main vers la caméra quand l'image arrive sur lui (atheria_pnj_ambiance.js n'en relance pas pendant une
-  // cinématique). Le tourner de force ne tient pas : Easy NPC lui rend son orientation (essai banc).
+  // cinématique). 8/12 (vidéo PC v3 : Kayssi de trois quarts dos, Kamel de profil) : il est aussi tourné vers la caméra.
+  // setYRot seul ne tient pas (Easy NPC rend la tête au corps) : les champs du corps et de la tête (pnjqTourner).
   if (l[3] && typeof atheriaEmoteJouer === 'function') {
     try {
       p.level.getEntities(p, p.getBoundingBox().inflate(FIL.zoom.max + 10)).forEach(x => {
         if (!x.tags.contains(l[3])) return
+        if (r.B && typeof pnjqTourner === 'function') pnjqTourner(x, Math.atan2(-(r.B[0] - x.x), r.B[2] - x.z) * 180 / Math.PI)
         atheriaEmoteJouer(x, 'stop', 0, 0)
         p.server.scheduleInTicks(Math.ceil((r.duree - FIL.zoom.arret) * 20), () => { try { if (x.isAlive()) atheriaEmoteJouer(x, 'sp_faire_signe', 0, 0) } catch (e2) { } })
       })
