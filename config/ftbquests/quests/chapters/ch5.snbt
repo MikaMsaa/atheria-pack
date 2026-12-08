@@ -155,6 +155,7 @@
 				id: "minecraft:oak_boat"
 			}
 			id: "7D7FA6D4F03CF70E"
+			max_completable_dependents: 1
 			shape: "diamond"
 			tasks: [{
 				id: "1071FE6B31D877A8"
@@ -167,6 +168,17 @@
 			dependencies: ["7D7FA6D4F03CF70E"]
 			id: "260DEED43C02DC33"
 			rewards: [
+				{
+					id: "6975431B2399A4AB"
+					item: {
+						components: {
+							"minecraft:custom_name": "{\"text\":\"Canot de la barge\",\"italic\":false}"
+						}
+						count: 1
+						id: "minecraft:spruce_boat"
+					}
+					type: "item"
+				}
 				{
 					count: 15
 					id: "75D7647334FFBC49"
@@ -245,6 +257,17 @@
 			id: "23DE5676485339A9"
 			rewards: [
 				{
+					id: "9D5DFF968E546B4F"
+					item: {
+						components: {
+							"minecraft:custom_name": "{\"text\":\"Kwassa des Passeurs\",\"italic\":false}"
+						}
+						count: 1
+						id: "minecraft:spruce_boat"
+					}
+					type: "item"
+				}
+				{
 					count: 15
 					id: "4E4C546A16534BBD"
 					item: {
@@ -301,6 +324,17 @@
 			dependencies: ["7D7FA6D4F03CF70E"]
 			id: "699EF5DA33366EE8"
 			rewards: [
+				{
+					id: "868D9E45894DD0CB"
+					item: {
+						components: {
+							"minecraft:custom_name": "{\"text\":\"Pirogue du Sud\",\"italic\":false}"
+						}
+						count: 1
+						id: "minecraft:spruce_boat"
+					}
+					type: "item"
+				}
 				{
 					count: 15
 					id: "0661C1B21E415DC5"

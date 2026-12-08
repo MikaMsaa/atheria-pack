@@ -1,6 +1,6 @@
 // Atheria - trouvailles : les objets de quête qui ne sont dans aucun coffre de la carte gelée (relevé du fil de la carte,
 // 2/12 : 523 régions lues). 28 coffres de quête sont posés à la main (lootr_inventory, un exemplaire par joueur), mais
-// il manque les archives 9, 13, 15 à 19, 29, 37 à 39 et la Puff 8. Sans elles : la branche « Contourner par la forêt »
+// il manque les archives 9, 13, 15 à 19, 29, 37 à 40 et les Puffs 8 et 10. Sans elles : la branche « Contourner par la forêt »
 // (chapitre 2) ne peut pas finir, le palier « 30 archives » est hors d'atteinte et la cache finale ne s'ouvre jamais.
 // La carte est gelée : rien n'est posé dessus. Ici, l'objet se trouve en jouant, au lieu prévu par le scénario :
 //  - « fouille » : ouvrir n'importe quel conteneur (coffre, tonneau, caisse, sac, meuble de rangement) dans la zone ;
@@ -10,7 +10,8 @@
 // l'objet tombe aux pieds du joueur. Objet perdu ensuite : /objets_perdus le rend (atheria_quetes_secours.js).
 // Le conteneur s'ouvre normalement : la trouvaille s'ajoute, elle ne remplace rien.
 // En entrant dans la zone, le joueur reçoit une fois un indice discret.
-// L'archive 40 n'est pas ici : elle est cachée par l'équipe ou donnée en live (scénario).
+// Ajoutées le 8/12 : la Puff 10 (cache finale, 30 archives trouvées) et l'archive 40 (rame de Hajar, après le final).
+// L'équipe peut toujours la donner en live : /atheria_trouvailles donner <joueur> a40.
 // Opérateurs : /atheria_trouvailles etat <joueur> | rendre <joueur> <id> (l'objet peut être retrouvé) | donner <joueur> <id>.
 
 var TROUVAILLES = {
@@ -44,7 +45,14 @@ var TROUVAILLES = {
     { id: 'a39', objet: 'atheria:archive_39', zone: [2448, -64, -3088, 2623, 320, -2961], tag: 'titre_verite_sortie',
       indice: 'Longoni a un peu changé. Quelqu\'un a glissé un truc dans une caisse du camp.' },
     // la Puff du phare
-    { id: 'p08', objet: 'atheria:puff_8', zone: [2904, 40, -2940, 2935, 130, -2909] }
+    { id: 'p08', objet: 'atheria:puff_8', zone: [2904, 40, -2940, 2935, 130, -2909] },
+    // la dernière cachette des Puffs (« cache finale » du scénario) : la cabane de la station de ski fantôme, ouverte
+    // seulement à qui a trouvé 30 archives (tag archives_30 posé par la quête « 30 archives »)
+    { id: 'p10', objet: 'atheria:puff_10', zone: [-292, 185, 1482, -259, 230, 1515], approche: [-276, 201, 1498, 5], tag: 'archives_30',
+      indice: 'La cache dont parlaient les archives. Ça doit être dans la cabane.' },
+    // « Le dernier dessin » de Hajar : laissé dans sa rame aux dessins une fois la saison finie (titre Survivant d'Atheria)
+    { id: 'a40', objet: 'atheria:archive_40', zone: [2097, 40, -2771, 2121, 70, -2747], approche: [2109, 55, -2759, 5], tag: 'titre_survivant_s1',
+      indice: 'Hajar est repassée par ici. Y a un dessin de plus contre la vitre de la rame.' }
   ],
   parId: {}
 }
