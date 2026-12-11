@@ -259,6 +259,8 @@ atheriaLiveDeclarer('convoi', {
     for (var k3 in d.caisses) {
       var c4 = d.caisses[k3]
       if (!convoiActive(c4) || vus[k3] || s - c4.vu < CONVOI.perduSec) continue
+      // au sol dans un secteur que plus personne ne charge : elle attend là où elle est tombée (la reposer en ferait des doubles)
+      if (c4.etat == 'sol' && !ctx.server.overworld().isPositionEntityTicking(ATHERIA_BP.containing(c4.x, c4.y || 64, c4.z))) continue
       var ancien = c4.qui ? ctx.trouver(c4.qui) : null
       if (ancien && !atheriaLiveFaux(ancien)) ctx.action(ancien, 'atheria:caisse_paf', 'Une caisse de la PAF ne se range pas : elle reste à vue.', 'rouge')
       c4.etat = 'sol'; c4.qui = ''; c4.vu = s

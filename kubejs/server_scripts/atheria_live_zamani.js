@@ -105,10 +105,23 @@ atheriaLiveDeclarer('zamani', {
     var d = ctx.d
     if (d.vaincue) return
     var reine = chasseReine(ctx)
+    if (reine == null) {
+      // Introuvable ne veut pas dire abattue : tant que personne n'est près d'elle, son tronçon est déchargé et elle
+      // n'est plus dans le monde chargé (la soirée se terminait seule quelques secondes après le début, tout le monde
+      // étant encore à Longoni). Elle attend là où elle a été vue ; elle n'est comptée perdue que si l'endroit est
+      // chargé et qu'elle n'y est plus depuis 10 s.
+      var charge = false
+      try { charge = d.vue && ctx.server.overworld().isPositionEntityTicking(ATHERIA_BP.containing(d.vue[0], 64, d.vue[1])) } catch (e) { charge = false }
+      if (!charge) { d.absente = 0; return }
+      d.absente = (d.absente || 0) + 1
+      if (d.absente < 10) return
+    }
     if (reine == null || reine.isCarcass()) {
       chasseVaincue(ctx, d.dernier ? ctx.trouver(d.dernier) : null)
       return
     }
+    d.absente = 0
+    d.vue = [Math.round(reine.x), Math.round(reine.z)]
     if (s % 2 == 0) ATHERIA_CARTE_CIBLES = [['La Reine', Math.round(reine.x), Math.round(reine.z)]]
     if (s > 0 && s % CHASSE.radioSec == 0) ctx.radio('La Reine a été vue vers X ' + Math.round(reine.x / 50) * 50 + ', Z ' + Math.round(reine.z / 50) * 50 + '. Il lui reste ' + Math.round(100 * reine.getHealth() / CHASSE.vie) + ' % de sa vie.', 'PAF :')
     if (reine.getHealth() < CHASSE.vie * CHASSE.brillanceVie && s % 10 == 0) reine.potionEffects.add('minecraft:glowing', 240, 0, false, false)

@@ -133,6 +133,8 @@ atheriaLiveDeclarer('puffs', {
       // un faux joueur d'essai « trouve » un Puff en passant à côté
       joueurs.forEach(p => { if (!pf.trouve && atheriaLiveFaux(p) && Math.abs(p.x - pf.x) < 3 && Math.abs(p.z - pf.z) < 3) puffsTrouve(ctx, pf, p) })
       if (pf.trouve || !proches.length) return
+      // qui est venu jusqu'à une cachette a participé, même s'il arrive deuxième : il aura l'insigne et les bons de présence
+      proches.forEach(p => ctx.inscrire(p))
       if (!pf.pose) {
         if (!pf.sur) {
           var c = puffsCachette(level, pf.x, pf.z)

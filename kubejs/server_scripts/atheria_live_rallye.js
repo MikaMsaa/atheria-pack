@@ -46,14 +46,19 @@ function rallyeCarburant(server, x, z) {
   try {
     var WW = Java.loadClass('mcinterface1211.WrapperWorld')
     var Phys = Java.loadClass('minecrafttransportsimulator.entities.instances.EntityVehicleF_Physics')
+    var Tank = Java.loadClass('minecrafttransportsimulator.entities.instances.EntityFluidTank')
     var l = WW.getWrapperFor(server.overworld()).getEntitiesExtendingType(Phys), n = 0
     for (var i = 0; i < l.size(); i++) {
       var v = l.get(i)
       var dx = v.position.x - x, dz = v.position.z - z
       if (dx * dx + dz * dz > RALLYE.rayonGrille * RALLYE.rayonGrille || v.fuelTank == null) continue
       var niveau = v.fuelTank.getFluidLevel()
+      // le carburant du moteur (essence ou diesel, atheria_contenu_routes.js) : de l'essence dans un diesel ne démarre pas.
+      // Un véhicule sans moteur n'est pas compté sur la grille.
+      var fluide = typeof routeFluide === 'function' ? routeFluide(v) : 'gasoline'
+      if (!fluide) continue
       if (niveau > RALLYE.carburant) v.fuelTank.drain(niveau - RALLYE.carburant, true)
-      else if (niveau < RALLYE.carburant) v.fuelTank.fill('gasoline', '', RALLYE.carburant - niveau, true)
+      else if (niveau < RALLYE.carburant) v.fuelTank.fill(fluide, Tank.WILDCARD_FLUID_MOD, RALLYE.carburant - niveau, true)
       n++
     }
     return n

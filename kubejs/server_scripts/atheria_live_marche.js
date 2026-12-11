@@ -96,7 +96,9 @@ function marcheAdjuger(ctx) {
   var gagnant = null
   for (var i = 0; i < ordre.length && !gagnant; i++) {
     var p = ctx.trouver(ordre[i][0])
-    if (p && marcheRetirer(p, ['atheria:bon_caf'], ordre[i][1])) gagnant = [p, ordre[i][1]]
+    // on vérifie le solde avant de prendre : marcheRetirer entame les piles même quand il n'y a pas le compte, et un
+    // enchérisseur à qui il manquait des bons les perdait sans avoir le lot
+    if (p && marcheCompter(p, ['atheria:bon_caf']) >= ordre[i][1] && marcheRetirer(p, ['atheria:bon_caf'], ordre[i][1])) gagnant = [p, ordre[i][1]]
   }
   if (!gagnant) {
     ctx.radio('Personne pour « ' + def[1] + ' » ? Tant pis, je le garde. Ça prendra de la valeur.', 'Eniy :')

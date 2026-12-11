@@ -149,7 +149,10 @@ atheriaLiveDeclarer('assaut', {
       ctx.radio('Renforts des Coupeurs par le camp nord : ' + m + ' de plus.', 'PAF :')
     }
     if (d.phase == 'assaut') {
-      if (d.abattus < d.defenseurs * ASSAUT.partOuverture && s - d.assaut < ASSAUT.ouvertureSec) return
+      // Les défenseurs posés hors des tronçons chargés n'apparaissent pas : le compte prévu peut dépasser le compte réel.
+      // Si plus un seul n'est debout alors que des assaillants sont dans la prison, la cellule s'ouvre aussi.
+      var nettoye = s - d.assaut > 20 && inscritsEnLigne.some(p => assautDans(p.x, p.z)) && !assautEntites(ctx, 'atheria_assaut').length
+      if (d.abattus < d.defenseurs * ASSAUT.partOuverture && s - d.assaut < ASSAUT.ouvertureSec && !nettoye) return
       var portes = assautOuvrirCellule(level)
       var c = ASSAUT.cellule
       ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + (c[0] + 0.5) + ' ' + c[1] + ' ' + (c[2] + 0.5) + ' summon easy_npc:humanoid run data merge entity @s ' + assautPrisonnierSnbt(ctx))
@@ -159,11 +162,21 @@ atheriaLiveDeclarer('assaut', {
     }
     var otage = assautEntites(ctx, 'atheria_otage')[0]
     if (!otage) {
+      // Introuvable ne veut pas dire mort : si tous les assaillants sont tombés et réapparus loin, son tronçon est
+      // déchargé et il n'est plus dans le monde chargé. Il attend là où il était ; il n'est compté perdu que si
+      // l'endroit est chargé et qu'il n'y est plus depuis 5 s.
+      var op = d.otagePos || ASSAUT.cellule, charge = false
+      try { charge = level.isPositionEntityTicking(ATHERIA_BP.containing(op[0], op[1], op[2])) } catch (x) { charge = false }
+      if (!charge) { d.otageAbsent = 0; return }
+      d.otageAbsent = (d.otageAbsent || 0) + 1
+      if (d.otageAbsent < 5) return
       ctx.radio('Soilihi est tombé. Il n\'y aura pas de deuxième essai. Repliez-vous.', 'PAF :')
       d.echec = true
       ctx.terminer()
       return
     }
+    d.otageAbsent = 0
+    d.otagePos = [Math.floor(otage.x), Math.floor(otage.y), Math.floor(otage.z)]
     if (d.phase == 'cellule') {
       var lib = inscritsEnLigne.filter(p => p.distanceTo(otage) <= ASSAUT.rayonSuivi)[0]
       if (!lib) return
