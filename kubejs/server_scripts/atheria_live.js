@@ -85,7 +85,12 @@ function atheriaLiveCtx(server, e) {
     trouver: nom => atheriaLiveTrouver(server, nom),
     score: (p, n) => { var k = typeof p === 'string' ? p : p.username; e.scores[k] = (e.scores[k] || 0) + n },
     fixerScore: (p, n) => { var k = typeof p === 'string' ? p : p.username; e.scores[k] = n },
-    inscrire: p => { if (e.inscrits.indexOf(p.username) < 0) e.inscrits.push(p.username) },
+    // à la première inscription, l'inventaire du joueur est copié dans le journal de dépannage (atheria_depannage.js)
+    inscrire: p => {
+      if (e.inscrits.indexOf(p.username) >= 0) return
+      e.inscrits.push(p.username)
+      try { if (typeof atheriaDepannageCopier === 'function') atheriaDepannageCopier(p, 'soirée ' + e.nom) } catch (err) { }
+    },
     inscrit: p => e.inscrits.indexOf(p.username) >= 0,
     radio: (texte, accent) => atheriaHudRadioTous(server, def.radio || 'semaine', texte, accent),
     banniere: (genre, sur, titre, texte, qui) => (qui || atheriaLiveJoueurs(server)).forEach(p => { if (atheriaLiveFaux(p)) return; atheriaHudBanniere(p, genre, sur, titre, texte) }),
