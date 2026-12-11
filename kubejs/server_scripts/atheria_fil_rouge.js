@@ -298,8 +298,12 @@ function atheriaFilScenario(p, l) {
   var oeil = [P[0] + Math.sin(ya) * 1.6, P[1] + 2.0, P[2] - Math.cos(ya) * 1.6]   // derrière l'épaule, comme la vue du jeu
   var devant = [oeil[0] - Math.sin(ya) * Math.cos(pa) * 6, oeil[1] - Math.sin(pa) * 6, oeil[2] + Math.cos(ya) * Math.cos(pa) * 6]
   var noir = 0.7, vue = FIL.zoom.glisse + FIL.zoom.arret, total = noir + vue   // 7/12 : 6,2 s de vue (4,2 avant)
+  // Revue du prologue (11/12, client réel) : avec « origine: 'joueur' », le client replaçait le plan par rapport à SA
+  // position au moment où le paquet arrivait. Un joueur qui marche a déjà avancé (retard réseau + image) : toute la
+  // caméra glissait d'autant, et le plan de Rayek montrait un mur sur la moitié de l'image. L'origine est maintenant
+  // le point exact où le serveur a calculé le plan : le cadrage ne dépend plus de ce que fait le joueur.
   var base = { _aide: 'Zoom de repérage du fil rouge (kubejs/server_scripts/atheria_fil_rouge.js) pour ' + p.username,
-    passable: 'toujours', origine: 'joueur', attente: 0, entree: 0.5, bandes: true, debut_noir: false, eviter_sol: false, montrer_joueur: true,
+    passable: 'toujours', origine: [P[0], P[1], P[2]], attente: 0, entree: 0.5, bandes: true, debut_noir: false, eviter_sol: false, montrer_joueur: true,
     plans: [
       { duree: noir, doux: true, regard: rel(devant), points: [{ pos: rel(oeil) }, { pos: rel(oeil) }] },
       { duree: vue, doux: true, regard: rel(plan.vise), points: [{ pos: rel(plan.A) }, { pos: rel(plan.B) }] }
@@ -360,6 +364,10 @@ function atheriaFilZoom(p, e) {
   var l = FIL.etapes[e.hex]
   if (!l || typeof ZOOM !== 'object' || typeof lcChemin !== 'function') return false
   if (ZOOM.Protection.protege(p) || p.isPassenger() || p.isInWater() || !p.onGround()) return false
+  // un coffre, un four, un établi ouvert : pas de plan par-dessus (il se jouerait derrière l'écran)
+  try { if (p.containerMenu != p.inventoryMenu) return false } catch (e0) { }
+  // une leçon du didacticiel vient de s'afficher (bannière de 10 s) : le zoom attend qu'elle soit partie
+  try { if (typeof DIDA !== 'undefined' && DIDA.dernier[p.username] && Date.now() - DIDA.dernier[p.username] < 10000) return false } catch (e1) { }
   if (!p.level.getEntitiesOfClass(ZOOM.Monstre, p.getBoundingBox().inflate(12)).isEmpty()) return false
   // 7/12 (vidéo PC v2, Saouda de nuit) : à la tombée de la nuit, le bandeau « NUIT DE HORDE » et l'alerte rouge
   // tombaient en même temps que le zoom. Pas de zoom pendant le crépuscule (environ 90 s) : il part juste après.
@@ -532,6 +540,42 @@ function atheriaFilAppel(p, e, now) {
   atheriaHudAction(p, 'minecraft:player_head', (nom ? nom + ' : ' : '') + '« ' + l[4] + ' »', 'ambre')
 }
 
+// Revue du prologue (11/12, troisième passage à pied derrière le chien) : le premier zoom n'était regardé que toutes
+// les 20 s, donc il pouvait partir n'importe où entre 110 et 25 blocs de la cible ; vers Rayek il est parti à 35
+// blocs, en même temps que la consigne du chien arrivé à la Porte. Le premier zoom d'une étape est maintenant regardé
+// toutes les 2 s (un simple calcul de distance tant que la cible est hors de portée) : il part dès que le joueur
+// entre dans les 110 blocs. Le reste (rappels, appels, piste) garde son rythme de 20 s.
+ServerEvents.tick(event => {
+  var server = event.server
+  if (server.tickCount % 40 != 13) return
+  server.players.forEach(p => {
+    try {
+      var s = FIL.etat[p.username]
+      if (!s || !s.hex || !FIL.etapes[s.hex]) return
+      if (p.persistentData.getInt('atheria_fil_zoom_' + s.hex) != 0) return
+      if (!s.libre) {
+        if (ZOOM.Protection.protege(p)) { s.x0 = p.x; s.z0 = p.z }
+        else if ((p.x - s.x0) * (p.x - s.x0) + (p.z - s.z0) * (p.z - s.z0) >= 4) s.libre = true
+        return
+      }
+      var d = atheriaFilDistance(p, FIL.etapes[s.hex])
+      if (d < FIL.zoom.min || d > FIL.zoom.max + 5) return
+      // « Maintenir Espace pour passer » : celui qui court en sautant tient déjà Espace, et le plan sautait aussitôt
+      // (vu au troisième passage). Tant qu'il a sauté dans les 2 dernières secondes, le zoom attend.
+      var sauts = 0
+      try { sauts = p.getStats().getValue(FIL.Stats.CUSTOM.get(FIL.Stats.JUMP)) } catch (e2) { }
+      if (s.sauts !== sauts) { s.sauts = sauts; return }
+      if (!atheriaFilDispo(p)) return
+      // l'étape gardée date du dernier contrôle (20 s au plus) : on la revérifie avant de lancer le plan
+      var e = atheriaFilEtape(p)
+      if (!e || !e.quete || e.hex + ':' + e.avance != s.cle) return
+      if (atheriaFilZoom(p, e)) p.persistentData.putInt('atheria_fil_zoom_' + e.hex, 1)
+    } catch (err) {
+      console.warn('[Atheria fil rouge] zoom rapide ' + p.username + ' : ' + err)
+    }
+  })
+})
+
 ServerEvents.tick(event => {
   var server = event.server
   if (server.tickCount % FIL.periode != 211 % FIL.periode) return
@@ -544,11 +588,19 @@ ServerEvents.tick(event => {
       var s = FIL.etat[p.username]
       var cle = e.hex + ':' + e.avance
       if (!s || s.cle != cle) {
-        FIL.etat[p.username] = s = { cle: cle, attente: 0, rappels: 0, prochainAppel: s ? s.prochainAppel : 0, seuil: FIL.premierSec }
+        // Revue du prologue (11/12) : le zoom du tableau d'échange partait pendant que la boutique d'Eniy était encore
+        // ouverte (la quête venait de se valider), et se jouait derrière l'écran. Après un changement d'étape en cours
+        // de jeu, le zoom attend que le joueur ait repris la main : il a fait deux pas depuis la fin du dialogue.
+        FIL.etat[p.username] = s = { cle: cle, hex: e.hex, attente: 0, rappels: 0, prochainAppel: s ? s.prochainAppel : 0, seuil: FIL.premierSec,
+          libre: !s, x0: p.x, z0: p.z }
+      }
+      if (!s.libre) {
+        if (ZOOM.Protection.protege(p)) { s.x0 = p.x; s.z0 = p.z }
+        else if ((p.x - s.x0) * (p.x - s.x0) + (p.z - s.z0) * (p.z - s.z0) >= 4) s.libre = true
       }
       // zoom de repérage : une fois par étape (gardé dans les données du joueur), et une fois de plus au 1er rappel
       var dz = p.persistentData.getInt('atheria_fil_zoom_' + e.hex)
-      if (dz == 0 && FIL.etapes[e.hex] && atheriaFilZoom(p, e)) p.persistentData.putInt('atheria_fil_zoom_' + e.hex, 1)
+      if (dz == 0 && s.libre && FIL.etapes[e.hex] && atheriaFilZoom(p, e)) p.persistentData.putInt('atheria_fil_zoom_' + e.hex, 1)
       s.attente += FIL.periode / 20
       if (s.attente >= s.seuil && s.rappels < FIL.maxRappels) {
         s.rappels++

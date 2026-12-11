@@ -19,7 +19,8 @@ var DIDA_BASES = {
     fabriquer: ['Fabriquer', '[[key.inventory]] ouvre ton sac : sa petite grille fabrique. Quatre planches donnent une table de fabrication pour les gros objets. Clique sur un objet de la liste à droite pour voir sa recette.'],
     manger: ['Manger', 'Ta faim baisse. Tiens de la nourriture et maintiens [[key.use]]. Le ventre vide, tu ne guéris plus.'],
     arme: ['Ton arme', '[[key.tacz.aim.desc]] pour viser, [[key.tacz.shoot.desc]] pour tirer, [[key.tacz.reload.desc]] pour recharger avec des munitions dans ton sac. [[key.tacz.fire_select.desc]] change le mode de tir. Tout est dans F4.'],
-    parkour: ['Le parkour', '[[key.parcool.fast_move]] en courant pour aller plus vite. [[key.parcool.hang]] contre un rebord pour t\'y accrocher. [[key.parcool.breakfall]] juste avant de toucher le sol amortit la chute.']
+    // 11/12 : la course rapide n'a pas de touche dans les réglages du pack, la leçon affichait « (touche non attribuée) »
+    parkour: ['Le parkour', 'En courant, [[key.parcool.hang]] contre un rebord pour t\'y accrocher. [[key.parcool.breakfall]] juste avant de toucher le sol amortit la chute.']
   }
 }
 
@@ -35,6 +36,7 @@ function atheriaDidaBasesAppris(p, id) {
 function atheriaDidaBasesMontre(p, id) {
   if (atheriaDidaBasesFait(p, id)) return true
   if (typeof atheriaDidaPret !== 'function' || !atheriaDidaPret(p)) return false
+  if (typeof ppasEnCours === 'function' && ppasEnCours(p)) return false   // premiers pas : pas de leçon avant le carnet
   var d = DIDA.dernier[p.username]
   var pause = typeof atheriaProgDebutant === 'function' && atheriaProgDebutant(p) ? DIDA.pauseDebutantSec : DIDA.pauseSec
   if (d && Date.now() - d < pause * 1000) return false

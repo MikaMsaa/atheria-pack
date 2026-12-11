@@ -121,8 +121,11 @@ function qautoSources(p) {
   return s
 }
 
+// Revue du prologue (11/12) : le serveur n'a pas les traductions, la ligne affichait « 1 × item.atheria.fiche_quarantaine »
+// (et un nom anglais pour les objets des autres mods). Le HUD remplace [[objet:id]] par le nom dans la langue du joueur.
 function qautoNom(st) {
-  try { return String(st.getHoverName().getString()) } catch (e) { return String(st.id) }
+  try { if (typeof clarteObjet === 'function') return clarteObjet(st) } catch (e) { }
+  try { return '[[objet:' + String(st.id) + ']]' } catch (e) { return 'objet' }
 }
 
 function qautoMatiere(t) {

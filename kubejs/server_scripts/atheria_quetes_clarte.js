@@ -65,7 +65,7 @@ function clartePourquoi(q, plusieurs) {
       var n = 1, nom = titre
       try { n = Number(t.getMaxProgress()) } catch (e) {}
       try { nom = clarteObjet(t.getItemStack()) } catch (e) {}
-      raisons.push((n > 1 ? n + ' × ' : '') + nom + (plusieurs ? ' sur toi ou un allié' : ' sur toi') + ' (sac compris), compté sans être retiré')
+      raisons.push((n > 1 ? n + ' × ' : '') + nom + (plusieurs ? ' sur toi ou un allié' : ' sur toi') + ' : tu le gardes')
     } else if (type == 'kill') raisons.push(titre ? titre.charAt(0).toLowerCase() + titre.slice(1) + ', c\'est fait' : 'les ennemis demandés sont tombés')
     else if (type == 'structure') raisons.push('tu es passé par ' + (titre || 'le lieu demandé'))
     else if (type == 'biome') raisons.push('tu es entré dans ' + (titre || 'la zone demandée'))
