@@ -123,7 +123,8 @@ ItemEvents.rightClicked('atheria:kit_siphon', event => {
   var joueur = event.player
   var v = routeVehiculeProche(joueur, ROUTE.rayonVehicule)
   if (v == null) { atheriaHudAction(joueur, 'atheria:kit_siphon', 'Clic droit sur le réservoir d\'une épave, ou près d\'un véhicule.', ''); return }
-  if (v.fuelTank.getFluidLevel() < 1000) { atheriaHudAction(joueur, 'atheria:kit_siphon', 'Pas assez de carburant à prendre dans ce véhicule.', ''); return }
+  // un bidon rend 3000 mB : il en faut autant dans le réservoir (avec 1000, un bidon siphonné puis reversé créait 2000 mB)
+  if (v.fuelTank.getFluidLevel() < ROUTE.siphonMb) { atheriaHudAction(joueur, 'atheria:kit_siphon', 'Pas assez de carburant dans ce véhicule pour remplir un bidon.', ''); return }
   if (('' + v.fuelTank.getFluid()) == 'lava') { atheriaHudAction(joueur, 'atheria:kit_siphon', 'Y a de la lave dans ce réservoir. Ton tuyau tiendra pas.', 'ambre'); return }
   v.fuelTank.drain(ROUTE.siphonMb, true)
   atheriaEmoteJouer(joueur, 'examiner_sol', 60)

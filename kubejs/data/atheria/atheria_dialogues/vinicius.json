@@ -18,6 +18,9 @@
        "commande": "give {joueur} atheria:lettre_vinicius 1"
       },
       {
+       "commande": "tag {joueur} add lettre_vinicius_prise"
+      },
+      {
        "commande": "atheria_emote {joueur} sp_bras_tendus 40"
       }
      ],
@@ -57,10 +60,15 @@
   "debut": {
    "aiguillage": [
     {
-     "aller": "vinicius"
+     "si": {
+      "tag": [
+       "lettre_vinicius_prise"
+      ]
+     },
+     "aller": "repos"
     },
     {
-     "aller": "repos"
+     "aller": "vinicius"
     }
    ]
   }

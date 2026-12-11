@@ -207,11 +207,10 @@
     {
      "si": {
       "tag": [
-       "acte_4",
-       "traversee_ok"
+       "r_journal_kayssi"
       ]
      },
-     "aller": "kayssi_bandes"
+     "aller": "journal"
     },
     {
      "si": {
@@ -220,6 +219,15 @@
       ]
      },
      "aller": "cle"
+    },
+    {
+     "si": {
+      "tag": [
+       "acte_4",
+       "traversee_ok"
+      ]
+     },
+     "aller": "kayssi_bandes"
     },
     {
      "si": {
@@ -279,6 +287,54 @@
    "actions": [
     {
      "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
+    }
+   ]
+  },
+  "journal": {
+   "lignes": [
+    {
+     "texte": "On me dit que t'es descendu dans le bunker. Si t'as trouvé quelque chose là-dessous, le Commandant veut le voir avant les Goblini."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Lui donner le journal de l'opérateur (Skipoutchou le saura)",
+     "style": "accepter",
+     "aller": "journal_ok",
+     "actions": [
+      {
+       "commande": "atheria_remise r_journal_kayssi {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "J'ai rien trouvé.",
+     "style": "refuser",
+     "aller": "q_ch1_kayssi_fait",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ]
+  },
+  "journal_ok": {
+   "texte": "Bien. Le Commandant saura que ça vient de toi. Les Goblini aussi, un jour ou l'autre.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
     }
    ]
   }

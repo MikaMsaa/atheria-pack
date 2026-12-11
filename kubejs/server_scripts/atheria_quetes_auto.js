@@ -12,9 +12,36 @@
 //  Un joueur à la fois par tick (tous les joueurs passent en 2 s), seulement les tâches ouvertes de son alliance.
 var QAUTO = {
   periode: 40,
-  choix: { '75904C602107C24C': true, '7EF891538C7A0155': true, '5EE4AF7A9B368826': true, '14946FF15EA452ED': true },   // 5EE4 : la clé ouvre la cellule (atheria_kamel_cellule.js) ; 1494 : la caisse se donne à Kamel (atheria_remises_pnj.js)
+  // 5EE4 : la clé ouvre la cellule (atheria_kamel_cellule.js) ; 1494 : la caisse se donne à Kamel (atheria_remises_pnj.js) ;
+  // 67F7 : payer le péage se fait devant Bacar ; 3347 : la branche cachée de « Le plan » (donner le journal à Kayssi).
+  // RÈGLE : toute quête à objets dont le parent n'autorise qu'une seule suite (max_completable_dependents) doit être ici,
+  // sinon porter l'objet fait le choix à la place du joueur.
+  choix: { '75904C602107C24C': true, '7EF891538C7A0155': true, '5EE4AF7A9B368826': true, '14946FF15EA452ED': true, '67F798064B271A21': true, '3347E7767A4459B5': true },
+  // 3. JALONS (contrôle du 11/12) : ces quêtes n'avaient qu'une case à cocher dans le livre, une fois leurs conditions
+  //    remplies (10, 20, 30, 40 archives ; 4, 8, 13 lieux ; 1, 5, 10 Puffs ; l'annonce des trois traversées). Elles se
+  //    valident maintenant seules dès qu'elles s'ouvrent. La valeur est un tag exigé en plus ('' : aucun) : le chapitre
+  //    des métiers s'ouvre quand le joueur a rencontré Mzé Chébani aux Ateliers.
+  jalons: {
+    '21C649E1838F4A16': '', '649CDF4FC34E8D8B': '', '6A67E27AF214767A': '', '1E61B49C80CEAA90': '',
+    '4C21CC3F93C2A292': '', '3BBB6988343BCC0C': '', '09EC281C705CD203': '',
+    '381A78573A7CB8D7': '', '4F4D0FCC196D01B4': '', '2BA5D82C7C0DC1C4': '',
+    '7D7FA6D4F03CF70E': '', '1DDFC65E144B2080': 'atelier_vu'
+  },
+  // 4. MATIÈRES (contrôle du 11/12) : fer, bois, poudre, soins, essence, rations, filtres... Ce ne sont pas des objets
+  //    de quête : le joueur en a besoin pour vivre. Avant, chaque lingot ramassé partait aussitôt vers la première
+  //    quête ouverte qui en demandait (six quêtes demandent du fer, 136 lingots en tout). Maintenant une quête ne prend
+  //    ses matières qu'en une seule fois, quand le joueur porte TOUT ce qu'elle demande encore (toutes ses tâches) :
+  //    la quête se finit d'un coup, rien ne part au compte-gouttes. Les objets de quête uniques (archives, papiers,
+  //    clés...) restent remis dès qu'ils sont ramassés. Mettre false pour revenir à l'ancien réglage.
+  courantsEnUneFois: true,
+  matieres: {
+    'atheria:bidon_essence': true, 'atheria:batterie': true, 'atheria:ration': true, 'atheria:filtre': true,
+    'atheria:trousse_soins': true, 'atheria:antifongique': true, 'atheria:echantillon_spore': true,
+    'atheria:kit_analyse': true, 'atheria:poisson_seche': true, 'atheria:filet': true
+  },
   J: null,
   taches: null,
+  jalonsListe: null,
   noms: {}
 }
 
@@ -24,7 +51,8 @@ function qautoJ() {
       SQF: Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile'),
       TD: Java.loadClass('dev.ftb.mods.ftbquests.quest.TeamData'),
       ItemTask: Java.loadClass('dev.ftb.mods.ftbquests.quest.task.ItemTask'),
-      Auto: Java.loadClass('dev.ftb.mods.ftbquests.quest.reward.RewardAutoClaim')
+      Auto: Java.loadClass('dev.ftb.mods.ftbquests.quest.reward.RewardAutoClaim'),
+      P: Java.loadClass('dev.ftb.mods.ftbquests.quest.QuestObjectBase')
     }
     try { QAUTO.J.SB = Java.loadClass('net.p3pp3rf1y.sophisticatedbackpacks.backpack.wrapper.BackpackWrapper') } catch (e) { QAUTO.J.SB = null }
     try { QAUTO.J.Curios = Java.loadClass('top.theillusivec4.curios.api.CuriosApi') } catch (e) { QAUTO.J.Curios = null }
@@ -39,7 +67,16 @@ function qautoTaches() {
   var l = []
   f.collect(J.ItemTask).forEach(t => {
     if (t.isOnlyFromCrafting() || t.isTaskScreenOnly()) return
-    if (QAUTO.choix[String(t.getQuest().getCodeString())]) return
+    var code = String(t.getQuest().getCodeString())
+    if (QAUTO.choix[code]) return
+    // remises à un PNJ (atheria_remises_pnj.js : choix, achats, livraisons de contrats)
+    if (typeof remisesQuetesManuelles === 'function' && remisesQuetesManuelles()[code]) return
+    if (t.consumesResources()) {
+      // garde-fous : on ne vide jamais seul la bourse du joueur, et une quête répétable ne prend jamais seule ses objets
+      // (elle recommencerait sans fin). Une telle quête doit avoir sa livraison dans atheria_remises_pnj.js.
+      if (String(t.getItemStack().id) === 'atheria:bon_caf') { console.warn('[Atheria quêtes auto] bons CAF jamais remis seuls : ' + code); return }
+      if (t.getQuest().canBeRepeated()) { console.warn('[Atheria quêtes auto] quête répétable sans livraison prévue, objets jamais remis seuls : ' + code); return }
+    }
     l.push(t)
   })
   QAUTO.taches = l; QAUTO.fichier = f
@@ -88,6 +125,23 @@ function qautoNom(st) {
   try { return String(st.getHoverName().getString()) } catch (e) { return String(st.id) }
 }
 
+function qautoMatiere(t) {
+  var id = String(t.getItemStack().id)
+  return id.indexOf('atheria:') != 0 || QAUTO.matieres[id] === true
+}
+
+// le joueur porte-t-il tout ce que la quête demande encore en matières ? (les objets de quête uniques ne comptent pas)
+function qautoLotComplet(td, q, sources) {
+  var IT = qautoJ().ItemTask, ok = true
+  q.getTasks().forEach(t => {
+    if (!ok || !(t instanceof IT) || td.isCompleted(t) || !t.consumesResources() || !qautoMatiere(t)) return
+    var manque = Number(t.getMaxProgress()) - Number(td.getProgress(t)), dispo = 0
+    sources.forEach(x => { if (!x.pile.isEmpty() && t.test(x.pile)) dispo += x.pile.getCount() })
+    if (dispo < manque) ok = false
+  })
+  return ok
+}
+
 function qautoJoueur(p) {
   var J = qautoJ(), td = J.TD.get(p)
   if (!td || td.isLocked()) return
@@ -103,6 +157,7 @@ function qautoJoueur(p) {
     sources.forEach(x => { if (!x.pile.isEmpty() && t.test(x.pile)) dispo += x.pile.getCount() })
     if (dispo <= 0) return
     if (t.consumesResources()) {
+      if (QAUTO.courantsEnUneFois && qautoMatiere(t) && !qautoLotComplet(td, q, sources)) return
       var prendre = Math.min(dispo, reste), pris = 0, nom = ''
       for (var i = 0; i < sources.length && pris < prendre; i++) {
         var x = sources[i]
@@ -120,6 +175,26 @@ function qautoJoueur(p) {
     } else if (Math.min(dispo, max) > fait) {
       td.setProgress(t, Math.min(dispo, max))
     }
+  })
+}
+
+// jalons : la case à cocher se coche seule dès que la quête est ouverte (et que le tag exigé est là)
+function qautoJalons(p) {
+  var J = qautoJ(), f = J.SQF.INSTANCE, td = J.TD.get(p)
+  if (!td || td.isLocked()) return
+  if (!QAUTO.jalonsListe || QAUTO.jalonsFichier !== f) {
+    QAUTO.jalonsListe = []
+    Object.keys(QAUTO.jalons).forEach(id => {
+      var q = f.getQuest(J.P.parseCodeString(id))
+      if (q) QAUTO.jalonsListe.push([q, QAUTO.jalons[id]]); else console.error('[Atheria quêtes auto] jalon introuvable : ' + id)
+    })
+    QAUTO.jalonsFichier = f
+  }
+  QAUTO.jalonsListe.forEach(j => {
+    var q = j[0]
+    if (td.isCompleted(q) || !td.canStartTasks(q)) return
+    if (j[1] && !p.tags.contains(j[1])) return
+    q.getTasks().forEach(t => { if (!td.isCompleted(t)) td.setProgress(t, t.getMaxProgress()) })
   })
 }
 
@@ -147,6 +222,7 @@ ServerEvents.tick(event => {
     var p = pl.get(i)
     if (p.isSpectator()) continue
     try { qautoJoueur(p) } catch (e) { console.error('[Atheria quêtes auto] ' + p.username + ' : ' + e) }
+    try { qautoJalons(p) } catch (e) { console.error('[Atheria quêtes auto] jalons ' + p.username + ' : ' + e) }
     if (server.tickCount % 600 == t) try { qautoReclamer(p) } catch (e) { console.error('[Atheria quêtes auto] récompenses ' + p.username + ' : ' + e) }
   }
 })

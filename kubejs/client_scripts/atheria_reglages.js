@@ -1,7 +1,9 @@
 // Atheria - réglages de la 1.0.6, appliqués une seule fois par installation (sons équilibrés, shader Unbound, touches).
 // Ensuite, chaque joueur garde ses réglages. Les nouvelles installations ont déjà ces sons dans options.txt.
 var ATHERIA_REGLAGES_FICHIER = 'kubejs/config/atheria_reglages_v1.json'
-var ATHERIA_SONS = { MUSIC: 0.4, RECORDS: 0.7, WEATHER: 0.65, BLOCKS: 0.7, HOSTILE: 0.9, NEUTRAL: 0.7, PLAYERS: 0.85, AMBIENT: 0.7 }
+// (nommé ATHERIA_VOLUMES_DEFAUT : les scripts client partagent leurs noms, et atheria_sons.js a son propre ATHERIA_SONS,
+// chargé après, qui écrasait cette table : le premier réglage plantait à chaque lancement chez les nouveaux joueurs)
+var ATHERIA_VOLUMES_DEFAUT = { MUSIC: 0.4, RECORDS: 0.7, WEATHER: 0.65, BLOCKS: 0.7, HOSTILE: 0.9, NEUTRAL: 0.7, PLAYERS: 0.85, AMBIENT: 0.7 }
 var ATHERIA_TOUCHES_106 = {
   'gui.xaero_instant_waypoint': 'key.keyboard.unknown',
   // Roulade et chute amortie sur Verr. Maj, le reste du parkour sur Alt : R et C restent à TaCZ, le clic droit à la visée
@@ -156,7 +158,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
     try {
       if (!JsonIO.read(ATHERIA_REGLAGES_FICHIER)) {
         var SoundSource = Java.loadClass('net.minecraft.sounds.SoundSource')
-        Object.keys(ATHERIA_SONS).forEach(nom => mc.options.getSoundSourceOptionInstance(SoundSource[nom]).set(ATHERIA_SONS[nom]))
+        Object.keys(ATHERIA_VOLUMES_DEFAUT).forEach(nom => mc.options.getSoundSourceOptionInstance(SoundSource[nom]).set(ATHERIA_VOLUMES_DEFAUT[nom]))
         var Input = Java.loadClass('com.mojang.blaze3d.platform.InputConstants')
         mc.options.keyMappings.forEach(k => {
           var cible = ATHERIA_TOUCHES_106[String(k.getName())]

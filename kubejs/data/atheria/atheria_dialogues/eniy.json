@@ -110,30 +110,8 @@
      "fin": true
     },
     {
-     "texte": "Acheter une clé de cellule (20 bons)",
-     "style": "accepter",
-     "si": {
-      "tag": "choix_ch1_paf",
-      "sans_tag": "q_ch2_kamel"
-     },
-     "actions": [
-      {
-       "commande": "atheria_payer {joueur} 20 atheria:cle_cellule"
-      }
-     ],
-     "fin": true
-    },
-    {
-     "texte": "Prendre un colis à livrer à Coconi",
-     "si": {
-      "sans_tag": "choix_ch1_paf"
-     },
-     "actions": [
-      {
-       "commande": "give {joueur} atheria:colis 1"
-      }
-     ],
-     "fin": true
+     "texte": "Ses autres affaires",
+     "aller": "eniy_plus"
     }
    ],
    "actions": [
@@ -216,6 +194,137 @@
      "commande": "atheria_emote {pnj} compter_billets 60"
     }
    ]
+  },
+  "eniy_plus": {
+   "lignes": [
+    {
+     "texte": "Le catalogue complet, alors. Regarde bien, tout est une affaire."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_bras_tendus"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Acheter une clé de cellule (20 bons)",
+     "style": "accepter",
+     "si": {
+      "tag": "choix_ch1_paf",
+      "sans_tag": "q_ch2_kamel"
+     },
+     "actions": [
+      {
+       "commande": "atheria_payer {joueur} 20 atheria:cle_cellule"
+      }
+     ],
+     "fin": true
+    },
+    {
+     "texte": "Prendre un colis à livrer à Coconi",
+     "si": {
+      "sans_tag": [
+       "choix_ch1_paf",
+       "l_eniy"
+      ]
+     },
+     "actions": [
+      {
+       "commande": "give {joueur} atheria:colis 1"
+      }
+     ],
+     "fin": true
+    },
+    {
+     "texte": "Lui remettre trois laissez-passer de la PAF",
+     "si": {
+      "tag": [
+       "l_eniy"
+      ]
+     },
+     "style": "accepter",
+     "aller": "papiers_ok",
+     "actions": [
+      {
+       "commande": "atheria_remise livrer_eniy {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      }
+     ]
+    },
+    {
+     "texte": "Acheter sa formation (50 bons)",
+     "si": {
+      "tag": [
+       "r_formation_eniy"
+      ]
+     },
+     "style": "accepter",
+     "aller": "formation_ok",
+     "actions": [
+      {
+       "commande": "atheria_remise r_formation_eniy {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      }
+     ]
+    },
+    {
+     "texte": "Lui céder mes cinq objets rares",
+     "si": {
+      "tag": [
+       "r_stocks_eniy"
+      ],
+      "sans_tag": [
+       "r_formation_eniy"
+      ]
+     },
+     "style": "accepter",
+     "aller": "stocks_ok",
+     "actions": [
+      {
+       "commande": "atheria_remise r_stocks_eniy {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      }
+     ]
+    },
+    {
+     "texte": "Retour",
+     "aller": "eniy_colis"
+    }
+   ]
+  },
+  "papiers_ok": {
+   "texte": "Trois laissez-passer. Je pose pas de questions, tu poses pas de questions. Tiens, ça ouvre des portes sous la ville.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_a_voix_basse"
+    }
+   ],
+   "suite": "eniy_colis"
+  },
+  "formation_ok": {
+   "texte": "Félicitations, t'es officiellement entrepreneur. Étape 1 : tu vends une formation. Étape 2 : tu recommences.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_bras_tendus"
+    }
+   ],
+   "suite": "eniy_colis"
+  },
+  "stocks_ok": {
+   "texte": "Du rare, du vrai. Ça part en vitrine à trois fois le prix. Tiens, pour le dérangement.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
+    }
+   ],
+   "suite": "eniy_colis"
   }
  }
 }

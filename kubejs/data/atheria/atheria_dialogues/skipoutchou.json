@@ -94,6 +94,84 @@
     {
      "si": {
       "tag": [
+       "r_plan_skip"
+      ]
+     },
+     "aller": "plan"
+    },
+    {
+     "si": {
+      "tag": [
+       "l_skipoutchou"
+      ]
+     },
+     "aller": "livraison"
+    },
+    {
+     "aller": "suite_normale"
+    }
+   ]
+  },
+  "plan": {
+   "lignes": [
+    {
+     "texte": "T'as le dossier, le journal et le kit ? Pose tout ça là. On va enfin savoir ce qu'ils ont fabriqué."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_en_bas"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Tout est là.",
+     "style": "accepter",
+     "aller": "plan_ok",
+     "actions": [
+      {
+       "commande": "atheria_remise r_plan_skip {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Pas encore.",
+     "style": "refuser",
+     "aller": "q_ch3_skip_refus",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ]
+  },
+  "plan_ok": {
+   "lignes": [
+    {
+     "texte": "Le Choléra la tue pas. Il vit en elle sans la détruire. Somaco a appelé ça une réussite."
+    },
+    {
+     "texte": "Elle s'appelle Hajar. On la trouve avant que Pax mette la main dessus."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_a_voix_basse"
+    }
+   ]
+  },
+  "suite_normale": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
        "q_ch3_skip"
       ]
      },
@@ -109,6 +187,54 @@
     },
     {
      "aller": "repos"
+    }
+   ]
+  },
+  "livraison": {
+   "lignes": [
+    {
+     "texte": "T'as ce qu'on t'a demandé ? Montre."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_en_bas"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Livrer ce que j'ai pour les Goblini.",
+     "style": "accepter",
+     "aller": "livraison_ok",
+     "actions": [
+      {
+       "commande": "atheria_remise livrer_skipoutchou {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "aller": "suite_normale",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ]
+  },
+  "livraison_ok": {
+   "texte": "C'est propre. Avec ça, l'infirmerie tient une semaine de plus.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
     }
    ]
   }

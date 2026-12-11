@@ -91,6 +91,39 @@
     {
      "si": {
       "tag": [
+       "r_payer_peage"
+      ]
+     },
+     "aller": "payer"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_ch2_peage"
+      ],
+      "sans_tag": "peage_franchi"
+     },
+     "aller": "payer_attente"
+    },
+    {
+     "si": {
+      "tag": [
+       "l_bacar"
+      ]
+     },
+     "aller": "livraison"
+    },
+    {
+     "si": {
+      "tag": [
+       "r_infos_bacar"
+      ]
+     },
+     "aller": "infos"
+    },
+    {
+     "si": {
+      "tag": [
        "q_ch2_peage"
       ]
      },
@@ -106,6 +139,173 @@
     },
     {
      "aller": "repos"
+    }
+   ]
+  },
+  "payer": {
+   "lignes": [
+    {
+     "texte": "Alors, t'as réfléchi ? Vingt-quatre balles sur le capot et la barrière se lève."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Tiens. Vingt-quatre balles.",
+     "style": "accepter",
+     "aller": "payer_ok",
+     "actions": [
+      {
+       "commande": "atheria_remise r_payer_peage {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Pas encore.",
+     "style": "refuser",
+     "aller": "q_ch2_peage_refus",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ]
+  },
+  "payer_ok": {
+   "texte": "Voilà. Tu vois, quand on veut. Passe, et roule pas trop vite, y a des trous.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
+    }
+   ]
+  },
+  "payer_attente": {
+   "texte": "Les poches vides, ça passe pas. Vingt-quatre balles, n'importe quel calibre. Sinon tu fais le tour par la forêt.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules"
+    }
+   ]
+  },
+  "apres_livraison": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "r_infos_bacar"
+      ]
+     },
+     "aller": "infos"
+    },
+    {
+     "aller": "q_ch2_peage_fait"
+    }
+   ]
+  },
+  "livraison": {
+   "lignes": [
+    {
+     "texte": "C'est pour Kavelia, les bidons ? Pose-les là."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_en_bas"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Livrer l'essence pour Kavelia.",
+     "style": "accepter",
+     "aller": "livraison_ok",
+     "actions": [
+      {
+       "commande": "atheria_remise livrer_bacar {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "aller": "apres_livraison",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ]
+  },
+  "livraison_ok": {
+   "texte": "Kavelia paye toujours ses fournisseurs. C'est ses clients qu'elle fait payer.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
+    }
+   ]
+  },
+  "infos": {
+   "lignes": [
+    {
+     "texte": "Tu veux savoir quels ponts tiennent et où passent les hordes ? Cinq bons. Une info, ça se paye. Comme tout."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Acheter ses infos (5 bons)",
+     "style": "accepter",
+     "aller": "infos_ok",
+     "actions": [
+      {
+       "commande": "atheria_remise r_infos_bacar {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Pas aujourd'hui.",
+     "style": "refuser",
+     "aller": "q_ch2_peage_fait",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ]
+  },
+  "infos_ok": {
+   "texte": "Tiens, la carte, et de quoi éclairer la route. Si tu te perds quand même, c'est plus mon problème.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
     }
    ]
   }

@@ -123,6 +123,21 @@
     {
      "si": {
       "tag": [
+       "l_rayek"
+      ]
+     },
+     "aller": "livraison"
+    },
+    {
+     "aller": "suite_normale"
+    }
+   ]
+  },
+  "suite_normale": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
        "q_ch1_checkpoint"
       ]
      },
@@ -130,6 +145,54 @@
     },
     {
      "aller": "q_ch1_checkpoint"
+    }
+   ]
+  },
+  "livraison": {
+   "lignes": [
+    {
+     "texte": "C'est pour la PAF, ce que tu trimballes ? Pose ça là, je fais le reçu."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_en_bas"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Livrer ce que la PAF a demandé.",
+     "style": "accepter",
+     "aller": "livraison_ok",
+     "actions": [
+      {
+       "commande": "atheria_remise livrer_rayek {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "aller": "suite_normale",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ]
+  },
+  "livraison_ok": {
+   "texte": "Reçu. Signé, tamponné, classé. La PAF te remercie, à sa façon.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
     }
    ]
   }
