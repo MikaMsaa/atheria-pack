@@ -1,4 +1,4 @@
-// Atheria - soirée live « La chasse aux Puffs » (dimanche 3/1, 21 h Paris ; doc « Soirées live d'Atheria »).
+// Atheria - soirée live « La chasse aux Puffs » (dimanche 10/1, 21 h Paris, date indicative décalée d'une semaine le 8/12 ; doc « Soirées live d'Atheria »).
 // Eniy a caché cinq Puffs dorés à travers le nord de l'île (un près de Longoni ou de Majicavo, deux à mi-distance,
 // deux loin). Ce ne sont pas les dix Puffs de collection (atheria:puff_1 à _10) : ceux-là restent une chasse secrète.
 // Déroulé (/live puffs start) :

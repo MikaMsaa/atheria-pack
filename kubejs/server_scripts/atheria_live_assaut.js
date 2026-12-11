@@ -1,4 +1,4 @@
-// Atheria - soirée live « L'assaut de Majicavo » (dimanche 10/1, 21 h Paris ; doc « Soirées live d'Atheria »).
+// Atheria - soirée live « L'assaut de Majicavo » (dimanche 17/1, 21 h Paris, date indicative décalée d'une semaine le 8/12 ; doc « Soirées live d'Atheria »).
 // Les Coupeurs détiennent Soilihi, infirmier du CHM, dans le bloc des cellules de la prison de Majicavo. Toutes les
 // alliances attaquent ensemble pour le libérer, puis le ramènent à la camionnette de la PAF, aux abords de Longoni.
 // Déroulé (/live assaut start) :

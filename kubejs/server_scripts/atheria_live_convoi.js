@@ -1,4 +1,4 @@
-// Atheria - soirée live « Le convoi de la PAF » (dimanche 27/12, 21 h Paris ; doc « Soirées live d'Atheria »).
+// Atheria - soirée live « Le convoi de la PAF » (dimanche 3/1, 21 h Paris, date indicative décalée d'une semaine le 8/12 ; doc « Soirées live d'Atheria »).
 // La PAF envoie des caisses de médicaments de Longoni au CHM de Mamoudzou, par la RN1 et Majicavo, le territoire des Coupeurs.
 // Déroulé (/live convoi start) :
 //  1. annonce radio 30 min avant ; à l'heure, 3 minutes de rassemblement à la Porte RN1 : tout joueur à moins de 45 blocs

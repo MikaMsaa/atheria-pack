@@ -1,4 +1,4 @@
-// Atheria - soirée live « La fermeture des portes » (samedi 2/1, 21 h Paris ; Acte III, doc « Soirées live d'Atheria »).
+// Atheria - soirée live « La fermeture des portes » (samedi 9/1, 21 h Paris, date indicative décalée d'une semaine le 8/12 ; Acte III, doc « Soirées live d'Atheria »).
 // Lore (script, chapitre 3) : une sirène à Longoni, un officier annonce que les frontières sont fermées « jusqu'à nouvel ordre »,
 // puis qu'il n'y a pas de formulaire de recours. La porte se ferme.
 // Déroulé (/live portes start) :

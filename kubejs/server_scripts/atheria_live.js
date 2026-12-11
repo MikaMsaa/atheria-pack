@@ -1,4 +1,4 @@
-// Atheria - soirées live du week-end (Mika 27/11 : « chaque samedi et dimanche à 21 h, heure de Paris, dès le dimanche 20/12 »).
+// Atheria - soirées live du week-end (Mika 27/11 : « chaque samedi et dimanche à 21 h, heure de Paris, dès le dimanche 20/12 » ; ouverture repoussée le 8/12 : dès le dimanche 27/12).
 // Cadre commun à toutes les soirées. Chaque soirée est un fichier atheria_live_<nom>.js qui appelle atheriaLiveDeclarer.
 // Une seule commande (opérateurs) : /live <nom> start [minutes] lance l'annonce radio (30 min par défaut, 0 = tout de suite),
 // puis la soirée se déroule seule : début, vagues, score, fin et récompenses.

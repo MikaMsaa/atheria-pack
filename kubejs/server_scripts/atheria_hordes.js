@@ -40,10 +40,16 @@ function atheriaHordeFiche(p, jour) {
     d.putInt('atheria_horde_kills', 0)
     d.putBoolean('atheria_horde_mort', false)
     d.putBoolean('atheria_horde_paye', false)
+    d.putInt('atheria_horde_verse', 0)
+    d.putBoolean('atheria_horde_tenu', false)
   }
   return d
 }
 
+// Paye ce qui est dû pour la nuit de la fiche. 11/12 : une nuit peut être coupée puis reprendre le même jour (le dernier
+// joueur se déconnecte en pleine horde, l'heure s'arrête, il revient : même nuit). On retient donc ce qui a déjà été versé
+// (atheria_horde_verse) et on ne paye que la différence : rien n'est payé deux fois, et les infectés abattus après la
+// reprise ne sont plus perdus (avant, la fiche restait marquée « payée » jusqu'au lendemain).
 function atheriaHordePayer(p) {
   var d = p.persistentData
   if (d.getInt('atheria_horde_jour') < 0 || d.getBoolean('atheria_horde_paye') || !d.contains('atheria_horde_jour')) return 0
@@ -52,12 +58,17 @@ function atheriaHordePayer(p) {
   var bons = Math.min(HORDE.plafond, Math.floor(kills / HORDE.bonsParKills))
   var tenu = kills >= HORDE.tenuMin && !mort
   if (tenu) bons += HORDE.tenuBons
-  if (tenu) if (typeof atheriaAoAvancer === 'function') atheriaAoAvancer(p, 'horde', 1)
-  if (bons <= 0) return 0
-  atheriaEcoDonner(p, bons, 'horde')
+  if (tenu && !d.getBoolean('atheria_horde_tenu')) {
+    d.putBoolean('atheria_horde_tenu', true)
+    if (typeof atheriaAoAvancer === 'function') atheriaAoAvancer(p, 'horde', 1)
+  }
+  var verse = d.getInt('atheria_horde_verse'), du = bons - verse
+  if (du <= 0) return 0
+  d.putInt('atheria_horde_verse', bons)
+  atheriaEcoDonner(p, du, 'horde')
   atheriaHudBanniere(p, 'fin', 'Aube', tenu ? 'Tu as tenu' : 'La horde est passée',
-    kills + ' infecté' + (kills > 1 ? 's' : '') + ' abattu' + (kills > 1 ? 's' : '') + ' cette nuit : ' + bons + ' bons CAF' + (tenu ? ', dont ' + HORDE.tenuBons + ' pour avoir tenu jusqu\'au jour.' : '.'))
-  return bons
+    kills + ' infecté' + (kills > 1 ? 's' : '') + ' abattu' + (kills > 1 ? 's' : '') + ' cette nuit : ' + du + ' bons CAF' + (verse > 0 ? ' de plus' : '') + (tenu && verse < HORDE.tenuBons ? ', dont ' + HORDE.tenuBons + ' pour avoir tenu jusqu\'au jour.' : '.'))
+  return du
 }
 
 // retire les infectés de la horde qui traînent sans cible loin des joueurs
@@ -86,7 +97,7 @@ ServerEvents.tick(event => {
     HORDE.etat.jour = jour
     server.persistentData.putInt('atheria_horde_nuit', jour)
     server.players.forEach(p => {
-      atheriaHordeFiche(p, jour)
+      atheriaHordeFiche(p, jour).putBoolean('atheria_horde_paye', false)
       atheriaHudBanniere(p, 'danger', 'Nuit de horde', 'Ils arrivent',
         'Le bruit porte loin cette nuit. Chaque infecté abattu se paye à l\'aube, et tenir jusqu\'au jour rapporte plus.')
     })
@@ -137,7 +148,11 @@ PlayerEvents.loggedIn(event => {
   if (!d.contains('atheria_horde_jour')) return
   var jour = d.getInt('atheria_horde_jour')
   // nuit finie pendant son absence (pas plus de 2 jours de jeu) : on paye ; nuit en cours : on reprend sa fiche
-  if (HORDE.etat.active && jour == HORDE.etat.jour) return
-  if (atheriaHordeJour(server) - jour <= 2) server.scheduleInTicks(200, () => { if (p.isAlive()) atheriaHordePayer(p) })
+  if (HORDE.etat.active && jour == HORDE.etat.jour) { d.putBoolean('atheria_horde_paye', false); return }
+  // 10 s plus tard : si la même nuit a repris entre-temps (il était le dernier joueur, l'heure s'était arrêtée), on attend l'aube
+  if (atheriaHordeJour(server) - jour <= 2) server.scheduleInTicks(200, () => {
+    if (HORDE.etat.active && jour == HORDE.etat.jour) { d.putBoolean('atheria_horde_paye', false); return }
+    if (p.isAlive()) atheriaHordePayer(p)
+  })
   else d.putBoolean('atheria_horde_paye', true)
 })

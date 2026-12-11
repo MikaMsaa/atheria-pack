@@ -8,18 +8,22 @@
 //    dates prévues (21 h, heure de Paris). Il ne descend jamais : l'équipe peut toujours ouvrir un acte plus tôt.
 // 2. Sirène et lune de sang : si l'équipe ne les a pas lancées avant leur date, elles démarrent toutes seules, au lieu
 //    par défaut si aucun lieu n'a été fixé. Annonce 30 min et 5 min avant. Ensuite, le rattrapage habituel s'ouvre.
-// 3. Bêta (avant l'ouverture du 19/12) : l'acte II est ouvert, et chaque événement démarre à la tombée de la nuit
+// 3. Bêta (avant le jour de l'ouverture) : l'acte II est ouvert, et chaque événement démarre à la tombée de la nuit
 //    dès qu'un joueur connecté a sa quête ouverte, pour que les testeurs puissent jouer les deux chapitres en entier.
 //    Si le monde de la bêta est gardé à l'ouverture, tout ce que la bêta a avancé est remis au calendrier.
+// 4. Dates (11/12) : tout se compte en jours depuis l'ouverture (startup_scripts/atheria_saison.js, samedi 26/12/2026 à
+//    21 h, heure de Paris). Avant, les dates étaient écrites ici en dur et restées sur l'ancienne ouverture du 19/12 :
+//    la sirène serait passée le 23/12 et l'acte II se serait ouvert le 25/12, avant même l'ouverture du serveur.
 var ACTES = {
-  ouverture: Date.UTC(2026, 11, 18, 23, 0),   // samedi 19/12, minuit à Paris
-  // [acte, date UTC] : vendredi 25/12, jeudi 31/12, vendredi 8/1, samedi 16/1, 21 h à Paris
-  dates: [[2, Date.UTC(2026, 11, 25, 20, 0)], [3, Date.UTC(2026, 11, 31, 20, 0)], [4, Date.UTC(2027, 0, 8, 20, 0)], [5, Date.UTC(2027, 0, 16, 20, 0)]],
+  ouverture: global.atheriaSaisonDate(0, -21),   // le jour de l'ouverture à minuit, heure de Paris : fin de la bêta
+  // [acte, date] : 6, 12, 20 et 28 jours après l'ouverture, à 21 h (vendredi 1/1, jeudi 7/1, vendredi 15/1, samedi 23/1/2027)
+  dates: [[2, global.atheriaSaisonDate(6)], [3, global.atheriaSaisonDate(12)], [4, global.atheriaSaisonDate(20)], [5, global.atheriaSaisonDate(28)]],
   acteBeta: 2,
   evenements: {
-    // la sirène tombe avant l'acte II (qui la demande), la lune de sang avant l'acte III
-    sirene: { date: Date.UTC(2026, 11, 23, 20, 0), quete: '442B76F23894199F', lieu: [2624, 66, -3055], r: 40, arc: 0, ou: 'au mur est de Longoni' },
-    lune_de_sang: { date: Date.UTC(2026, 11, 30, 20, 0), quete: '787E9EDF134DE7C1', lieu: [-1010, 70, -860], r: 48, ou: 'au Refuge de Coconi' }
+    // la sirène tombe avant l'acte II (qui la demande), la lune de sang avant l'acte III :
+    // 4 et 11 jours après l'ouverture, à 21 h (mercredi 30/12 et mercredi 6/1)
+    sirene: { date: global.atheriaSaisonDate(4), quete: '442B76F23894199F', lieu: [2624, 66, -3055], r: 40, arc: 0, ou: 'au mur est de Longoni' },
+    lune_de_sang: { date: global.atheriaSaisonDate(11), quete: '787E9EDF134DE7C1', lieu: [-1010, 70, -860], r: 48, ou: 'au Refuge de Coconi' }
   }
 }
 

@@ -1,4 +1,4 @@
-// Atheria - soirée live « Le grand marché d'Eniy » (samedi 26/12, 21 h Paris ; doc « Soirées live d'Atheria »).
+// Atheria - soirée live « Le grand marché d'Eniy » (samedi 2/1, 21 h Paris, date indicative décalée d'une semaine le 8/12 ; doc « Soirées live d'Atheria »).
 // Au camp des conteneurs de Longoni (zone sûre). Eniy met 5 objets introuvables aux enchères en bons CAF, un toutes les
 // 5 minutes ; entre deux lots, il lance un défi absurde (le premier qui lui apporte ce qu'il demande est payé).
 // Les joueurs tiennent aussi leurs propres stands : la radio le rappelle, l'échange se fait de la main à la main.

@@ -1,4 +1,4 @@
-// Atheria - soirée live « Le rallye de la RN1 » (dimanche 20/12, 21 h Paris ; doc « Soirées live d'Atheria »).
+// Atheria - soirée live « Le rallye de la RN1 » (dimanche 27/12, 21 h Paris, date indicative décalée d'une semaine le 8/12 ; doc « Soirées live d'Atheria »).
 // Course de véhicules de la Porte RN1 de Longoni jusqu'au Refuge de Coconi, par la RN1 : station Total, péage de Bacar,
 // ruines du camp de la RN1. Chacun vient avec son véhicule (ou en prend un à la grille : la PAF en prête une poignée).
 // Déroulé (/live rallye start) :

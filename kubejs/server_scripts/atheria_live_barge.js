@@ -1,4 +1,4 @@
-// Atheria - soirée live « La barge fantôme » (samedi 9/1, 21 h Paris ; Acte IV, doc « Soirées live d'Atheria »).
+// Atheria - soirée live « La barge fantôme » (samedi 16/1, 21 h Paris, date indicative décalée d'une semaine le 8/12 ; Acte IV, doc « Soirées live d'Atheria »).
 // Une barge partie de Petite-Terre dérive dans le lagon, entre Grande-Terre et Petite-Terre, envahie d'infectés.
 // Sa cale fermée garde une cargaison rare. Exploration en groupe, sans PvP imposé.
 // Déroulé (/live barge start) :

@@ -11,17 +11,23 @@ var LUNES_DE_SANG = [
   'enhancedcelestials2defaultlunarevents:super_blood_moon'
 ]
 
-// Vrai si un joueur connecte a sa horde ce soir (The Hordes compte les jours par joueur)
+// Vrai si un joueur connecte a sa horde ce soir (The Hordes compte les jours par joueur).
+// 11/12 : isHordeDay() de The Hordes 1.6.3f ne repond vrai qu'une fois la horde lancee (18000, minuit) : avant, #horde
+// restait a 0 du crepuscule a minuit. La lune de sang n'etait donc jamais retiree un soir de horde (controle fait entre
+// 11000 et 12400), et « La premiere nuit » (lancement entre 12500 et 15000 si #horde vaut 1) ne se lancait jamais.
+// On regarde maintenant le jour prevu de la horde de chaque joueur : prevue aujourd'hui ou en retard (elle partira ce
+// soir a 18000), ou deja en cours. Une fois lancee, The Hordes repousse le jour prevu d'une semaine.
 function nuitDeHorde(level) {
+  var jour = Math.floor(level.getDayTime() / 24000)
   try {
     var data = HordeSavedData.getData(level)
     for (var player of level.getPlayers()) {
-      if (data['getEvent(net.minecraft.server.level.ServerPlayer)'](player).isHordeDay(player)) return true
+      var ev = data['getEvent(net.minecraft.server.level.ServerPlayer)'](player)
+      if (ev && (ev.isActive() || jour >= ev.getNextDay())) return true
     }
     return false
   } catch (e) {
     // Repli : hordes tous les 7 jours (hordeSpawnDays = 7, sans variation)
-    var jour = Math.floor(level.getDayTime() / 24000)
     return jour > 0 && jour % 7 == 0
   }
 }
