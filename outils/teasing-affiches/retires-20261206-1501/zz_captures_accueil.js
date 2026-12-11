@@ -1,0 +1,99 @@
+// Captures des écrans de chargement (temporaire, PC, avec Distant Horizons). INERTE sans le fichier kubejs/capt/cmd.json : lit kubejs/capt/cmd.json, place la caméra, attend le chargement, capture.
+var CAPT = { n: -1, etat: 'attente', t: 0, init: false, tick: 0, cmd: null }
+function captCmd(c) {
+  var srv = Client.getSingleplayerServer(); if (!srv) return
+  srv.execute(() => { srv.getCommands().performPrefixedCommand(srv.createCommandSourceStack().withSuppressedOutput(), c) })
+}
+// commandes dont la sortie doit apparaitre dans le journal : lancees au nom du joueur, niveau 4
+function captCmdVu(c) {
+  var srv = Client.getSingleplayerServer(); if (!srv) return
+  srv.execute(() => { var sp = srv.getPlayerList().getPlayers().get(0); console.info('[CAPT] cmd joueur ' + c); srv.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4), c) })
+}
+function captPret(x, z, R) {
+  var cs = Client.level.getChunkSource(), cx = Math.floor(x) >> 4, cz = Math.floor(z) >> 4
+  for (var dx = -R; dx <= R; dx++) for (var dz = -R; dz <= R; dz++) if (!cs.hasChunk(cx + dx, cz + dz)) return false
+  return true
+}
+ClientEvents.tick(event => {
+  if (CAPT.etat == 'titre') {
+    CAPT.t++
+    if (CAPT.t % 60 == 0 && CAPT.t <= 1200) console.info('[CAPT] fps menu ' + Client.getFps())
+    if (CAPT.t == 300 || CAPT.t == 360) {
+      var Ecran0 = Java.loadClass('net.minecraft.client.Screenshot')
+      Ecran0.grab(Client.gameDirectory, 'capt_menu_' + CAPT.t + '.png', Client.getMainRenderTarget(), msg => {})
+      console.info('[CAPT] fini ' + CAPT.n + ' menu')
+    }
+    return
+  }
+  if (!Client.player || !Client.level || !Client.getSingleplayerServer()) return
+  CAPT.tick++
+  if (!CAPT.init) {
+    if (CAPT.tick % 100 != 1) return
+    var f = null
+    try { f = JsonIO.read('kubejs/capt/cmd.json') } catch (e) { f = null }
+    if (f == null) { CAPT.tick = 0; return }
+    if (CAPT.tick < 200) return
+    var nom = Client.player.getGameProfile().getName()
+    ;['gamemode spectator ' + nom, 'gamerule doDaylightCycle false', 'gamerule doWeatherCycle false', 'weather clear', 'gamerule doMobSpawning false'].forEach(c => captCmd(c))
+    Client.options.pauseOnLostFocus = false
+    CAPT.init = true
+    console.info('[CAPT] pret')
+  }
+  if (CAPT.tick % 20 == 0 && CAPT.etat == 'attente') {
+    var c = null
+    try { c = JsonIO.read('kubejs/capt/cmd.json') } catch (e) { c = null }
+    if (c != null && c.get('n') != null && c.get('id') != null && Number(c.get('n')) != CAPT.n) {
+      CAPT.n = Number(c.get('n')); CAPT.cmd = c
+      if (c.get('stop') != null) { Client.stop(); return }
+      if (c.get('titre') != null) {
+        Client.options.hideGui = false
+        Client.level.disconnect()
+        Client.disconnect()
+        var Titre = Java.loadClass('net.minecraft.client.gui.screens.TitleScreen')
+        Client.setScreen(new Titre())
+        CAPT.etat = 'titre'; CAPT.t = 0
+        return
+      }
+      var nom = Client.player.getGameProfile().getName()
+      var srv = Client.getSingleplayerServer(), temps = Number(c.get('temps') || 6000)
+      if (c.get('temps') != null) srv.execute(() => { srv.overworld().setDayTime(temps) })
+      captCmd('weather ' + (c.get('meteo') || 'clear'))
+      if (c.get('x') != null) captCmd('tp ' + nom + ' ' + c.get('x') + ' ' + c.get('y') + ' ' + c.get('z') + ' ' + c.get('yaw') + ' ' + c.get('pitch'))
+      Client.options.hideGui = ('' + c.get('gui')) != 'true'
+      captCmd('gamemode ' + (c.get('mode') || 'spectator') + ' ' + nom)
+      var Cam = Java.loadClass('net.minecraft.client.CameraType')
+      Client.options.setCameraType(('' + c.get('tiers')) == 'face' ? Cam.THIRD_PERSON_FRONT : c.get('tiers') != null ? Cam.THIRD_PERSON_BACK : Cam.FIRST_PERSON)
+      // PC : l'ecran titre s'affiche par-dessus le monde (lancement direct) ; on le ferme
+      if (Client.screen != null && ('' + c.get('gui')) != 'true') { console.info('[CAPT] ecran ferme ' + Client.screen); Client.setScreen(null) }
+      CAPT.etat = 'charge'; CAPT.t = 0
+      console.info('[CAPT] cmd ' + CAPT.n + ' ' + c.get('id'))
+    }
+  }
+  if (CAPT.etat == 'charge') {
+    CAPT.t++
+    var c = CAPT.cmd
+    var px = c.get('x') != null ? Number(c.get('x')) : Client.player.getX(), pz = c.get('z') != null ? Number(c.get('z')) : Client.player.getZ()
+    if (CAPT.t > 40 && captPret(px, pz, 6)) { CAPT.etat = 'pose'; CAPT.t = 0 }
+    if (CAPT.t > 2400) { CAPT.etat = 'pose'; CAPT.t = 0; console.info('[CAPT] chargement incomplet') }
+  } else if (CAPT.etat == 'pose') {
+    CAPT.t++
+    if (CAPT.t % 10 == 1 && CAPT.cmd.get('temps') != null) { var sv = Client.getSingleplayerServer(), tp = Number(CAPT.cmd.get('temps')); sv.execute(() => { sv.overworld().setDayTime(tp) }) }
+    if (CAPT.t == 5) {
+      // commandes de la prise (mobs, blocs) une fois les chunks chargés
+      var cmds = CAPT.cmd.get('cmds'), moi = Client.player.getGameProfile().getName()
+      if (cmds != null) for (var i = 0; i < cmds.size(); i++) { var cc = ('' + cmds.get(i)).replace('@moi', moi); if (cc.indexOf('atheria_accueil') == 0) captCmdVu(cc); else captCmd(cc) }
+    }
+    if (CAPT.t == 20 && ('' + CAPT.cmd.get('utiliser')) == 'true') {
+      var Main = Java.loadClass('net.minecraft.world.InteractionHand')
+      Client.gameMode.useItem(Client.player, Main.MAIN_HAND)
+    }
+    if (CAPT.t >= Number(CAPT.cmd.get('attente') || 300)) {
+      var Ecran = Java.loadClass('net.minecraft.client.Screenshot')
+      var id = '' + CAPT.cmd.get('id')
+      if (id.indexOf('pc_t') == 0) { var lst = [], it = Client.level.entitiesForRendering().iterator(); while (it.hasNext()) { var en = it.next(); if (en.distanceTo(Client.player) < 60) lst.push('' + en.getType().toString() + '@' + Math.round(en.getX()) + ',' + Math.round(en.getY()) + ',' + Math.round(en.getZ())) } console.info('[CAPT] entites ' + id + ' joueur ' + Client.player.blockPosition() + ' : ' + lst.join(' ')) ; console.info('[CAPT] ecran ' + id + ' ' + Client.screen) }
+      Ecran.grab(Client.gameDirectory, 'capt_' + id + '.png', Client.getMainRenderTarget(), msg => {})
+      console.info('[CAPT] fini ' + CAPT.n + ' ' + id)
+      CAPT.etat = 'attente'
+    }
+  }
+})

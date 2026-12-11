@@ -1,0 +1,33 @@
+﻿{
+    "nom":  "chienpnj3",
+    "fil":  "test-beta",
+    "type":  "script",
+    "script":  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+    "arguments":  [
+                      "-Mode",
+                      "partie",
+                      "-MaxMin",
+                      "25",
+                      "-Instance",
+                      "Atheria",
+                      "-Phases",
+                      "chienvoiture",
+                      "-JvmArgs",
+                      "Datheria.intro.solo=true -Datheria.hud.captures=oui",
+                      "-JarTest",
+                      "C:/Users/El-Afdal/Desktop/Atheria Zombie Edition/outils/test-beta/apparence/atheria_accueil-1.0.10.jar|atheria_accueil-1.0.9.jar",
+                      "-ScriptTest",
+                      "C:/Users/El-Afdal/Desktop/Atheria Zombie Edition/outils/test-beta/apparence/atheria_menu.js|atheria_menu.js",
+                      "-Modrinth",
+                      "Atheria-test-reglages",
+                      "-XmxMo",
+                      "5120"
+                  ],
+    "verrou":  "file",
+    "client":  true,
+    "priorite":  1,
+    "ram_mo":  1000,
+    "duree_max_min":  45,
+    "attente_max_min":  720,
+    "note":  "Apparence (menu Echap + direct en partie) et chien qui contourne des bateaux en travers de la route"
+}

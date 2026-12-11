@@ -1,0 +1,399 @@
+﻿INVENTAIRE DE LA PLACE SUR C: - mesure du 07/12/2026 vers 04 h (heure du PC), LECTURE SEULE (rien supprime, deplace ni lance)
+"Ajoute" = fichiers CREES apres le 30/11/2026 12:00 UTC (scan complet de C:, 1 740 676 fichiers).
+Complete trailer\rendu_final\place_disque_0712.md (mesure du trailer, meme nuit).
+
+RESUME
+- C: libre 9,01 Go (sur ~955 Go). D: libre 41,80 Go.
+- Les jeux (Forza Horizon 6 150 Go, RDR2 119 Go, EA FC 27 70 Go) sont anterieurs au 30/11 : pas la cause.
+- La perte vient du projet : ~198 Go de fichiers crees depuis le 30/11 dans Atheria Zombie Edition (une partie remplace des fichiers effaces depuis).
+
+POSTES AJOUTES DEPUIS LE 30/11 (>0,5 Go), par taille
+ 63,43 Go  trailer\rendu_final\scenes : scenes Blender du rendu final + ~87 scenes d'essais *_20261205 + copies *_avant_* + .blend1
+ ~50 Go    la carte copiee 6 fois en mondes de test (8,3 Go chacune, depuis le 30/11 22h) :
+             instances\Atheria\...\saves\beta-test 8,3 ; instances\Atheria-test-beta\...\saves\beta-test 8,3 ;
+             instances\Atheria-test-accueil\...\saves\captures-chargement-dh 8,3 et captures-chargement-dh.ancien 8,2 ;
+             outils\videos-60fps\srv\world-video 7,0 ; Modrinth Atheria-test-reglages\saves\beta-test 8,5 (05/12)
+ 24,10 Go  .git\objects\pack : un seul gros pack (23,77 Go) reecrit le 05/12 ; il REMPLACE l'ancien (22 Go le 30/11) -> net ~+2 Go
+ 15,59 Go  outils\test-beta : 153 dossiers passe-* (14,96 Go, des videos .mp4 surtout) + qc-0612, srv-copie-0612, memoire-pr82
+ 13,48 Go  trailer\style\brouillon\cache : .blend de brouillons (30/11-02/12), recalculables
+  8,82 Go  trailer\rendu_final\controle : images/scenes de controle
+  6,84 Go  trailer\copies\carte-gel-definitif-20261201 (carte du rendu final, a garder)
+  6,17 Go  outils\intro-video (plan00 2,50 ; tournage-final 2,25)
+  5,79 Go  Program Files (x86)\Microsoft : mises a jour Edge/EdgeCore/WebView/Copilot (Windows)
+  4,05 Go  trailer\rendu_final\tests : essais
+  3,88 Go  ProgramData\NVIDIA ... ota-artifacts : pilotes NVIDIA telecharges par l'appli NVIDIA (dont 0,81 Go installateur 621.47)
+  3,33 Go  outils\videos-60fps\sortie : videos 60 i/s
+  2,63 Go  trailer\assets\gel-20261201
+  2,34 Go  AppData\Local\Temp\claude : fichiers de travail de Claude (dont un clone git 0,52 Go dans deploy-1122)
+  1,17 Go  trailer\A REGARDER
+  0,87 Go  AppData\Local\Programs\Opera GX (mise a jour)
+  0,75 Go  instances\Atheria-test-accueil\minecraft\screenshots (captures DH)
+  0,73 Go  outils\videos-60fps\travail (dont branche-...\b.zip 0,60)
+  0,66 Go  AppData\Local\Claude-Data
+  0,57 Go  Program Files\Electronic Arts\EA Desktop (mise a jour)
+  0,51 Go  instances\Atheria-test-PR49
+  0,50 Go  Program Files (x86)\Google\GoogleUpdater\crx_cache
+
+DETAILS DEMANDES
+- Profil Modrinth Atheria-test-reglages (AppData\Roaming\ModrinthApp\profiles) : 30,27 Go (et non 41,7)
+    banc-essais-mondes 17,73 Go (23/11, ancien)  ; saves 9,08 Go -> Banc Mamoudzou 8,86 (23/11) + beta-test 8,54 (05-06/12)
+    mods 1,06 (06/12) ; mods.avant-0512 1,00 (23/11) ; xaero 0,47 ; screenshots 0,22 (23/11)
+    Distant_Horizons_server_data 0,01 ; logs 0,01 ; crash-reports ~0 ; .cache absent
+    Autres profils : Atheria New Horizons 7,02 ; 1.1.36-beta-installation 1,82
+- outils\test-beta : 23,45 Go. 153 passes = 14,96 Go (04/12 : 72 passes 7,23 Go ; 05/12 : 43, 4,95 ; 06/12 : 35, 2,58 ; 07/12 : 3, 0,20).
+    Plus grosses : passe-partie-20261204-204616 0,60 ; -20261206-090727 0,58 ; -20261204-233234 0,44 ; -20261204-163816 0,36 ;
+    -20261204-150444 0,34 ; -20261204-111911 0,30 ; -20261205-190952 0,29 ; -20261204-152202 0,25 ; -20261204-235156 0,24 ; -20261205-212510 0,22.
+    Contenu : surtout des films .mp4 + une copie des jars. Aucun script .ps1/.js de test-beta ne cite une passe precise.
+    En cours (07/12 nuit) : qc-0612 2,25 et srv-copie-0612 1,98 (QC multijoueur), passe-partie-20261207-* ; memoire-pr82 3,95 (06/12).
+- outils\videos-60fps : 12,77 Go = srv 8,34 (world-video 7,03, actif cette nuit) ; sortie 3,33 ; travail 0,79 ; plans 0,31.
+- .git : 24,27 Go. 3 packs (23,77 + 0,17 + 0,15), pas de .old, pas de pack en double. Objets en vrac 0,15 Go, 1 tmp_pack vide du 27/11.
+    Un gc ne libererait presque rien : la taille vient de l'historique (fichiers lourds deja commites).
+- Systeme : pagefile.sys 20,45 Go ; hiberfil.sys 5,54 Go ; corbeille ~0 ; points de restauration non lisibles (vssadmin demande l'admin).
+- Totaux actuels : projet 314,50 Go (trailer 160,04 ; outils 66,63 ; instances 60,44 ; .git 24,27) ; AppData 112,71 Go (ModrinthApp 42,56) ; MultiMC 19,66 ; Documents 14,94.
+
+=========== DONNEES BRUTES ===========
+Disque C: libre 9,01 Go ; D: libre 41,80 Go ; mesure du 07/12/2026 03:56
+
+=== PROJET : total actuel / cree depuis le 30/11 12h UTC (dossiers >= 1 Go) ===
+   24,30 Go  +  24,30 Go  .git
+   24,25 Go  +  24,25 Go  .git\objects
+   24,10 Go  +  24,10 Go  .git\objects\pack
+    1,08 Go  +   0,00 Go  client\mods
+   60,44 Go  +  36,89 Go  instances
+   16,41 Go  +   8,71 Go  instances\Atheria
+   15,37 Go  +   8,71 Go  instances\Atheria\minecraft
+    1,01 Go  +   0,00 Go  instances\Atheria\sauvegarde-avant-1.1.14-20261129
+    1,19 Go  +   0,03 Go  instances\AtheriaRecit
+    1,19 Go  +   0,03 Go  instances\AtheriaRecit\minecraft
+   20,03 Go  +  17,96 Go  instances\Atheria-test-accueil
+   19,99 Go  +  17,96 Go  instances\Atheria-test-accueil\minecraft
+   10,39 Go  +   8,56 Go  instances\Atheria-test-beta
+   10,35 Go  +   8,56 Go  instances\Atheria-test-beta\minecraft
+    2,16 Go  +   0,51 Go  instances\Atheria-test-PR49
+    2,12 Go  +   0,51 Go  instances\Atheria-test-PR49\minecraft
+    1,51 Go  +   0,00 Go  instances\Atheria-test-reglages
+    1,51 Go  +   0,00 Go  instances\Atheria-test-reglages\minecraft
+    1,58 Go  +   0,31 Go  instances\Atheria-Test-Sons
+    1,58 Go  +   0,31 Go  instances\Atheria-Test-Sons\minecraft
+    5,11 Go  +   0,40 Go  instances\Atheria-videos
+    5,07 Go  +   0,40 Go  instances\Atheria-videos\minecraft
+    1,85 Go  +   0,20 Go  instances\TestIntro
+    1,85 Go  +   0,20 Go  instances\TestIntro\minecraft
+   66,63 Go  +  34,47 Go  outils
+    1,57 Go  +   0,01 Go  outils\file-pc
+    1,38 Go  +   0,00 Go  outils\file-pc\travail
+   15,16 Go  +   6,17 Go  outils\intro-video
+    2,50 Go  +   2,50 Go  outils\intro-video\plan00
+    2,25 Go  +   2,25 Go  outils\intro-video\tournage-final
+    1,71 Go  +   0,39 Go  outils\minestrator
+    8,87 Go  +   0,00 Go  outils\mondes-cloud
+    8,61 Go  +   0,00 Go  outils\mondes-cloud\carte-gelee-20261122
+   23,45 Go  +  15,59 Go  outils\test-beta
+    3,95 Go  +   0,86 Go  outils\test-beta\memoire-pr82
+    2,25 Go  +   1,44 Go  outils\test-beta\qc-0612
+    1,98 Go  +   0,67 Go  outils\test-beta\srv-copie-0612
+   12,77 Go  +  11,49 Go  outils\videos-60fps
+    3,33 Go  +   3,33 Go  outils\videos-60fps\sortie
+    8,34 Go  +   7,21 Go  outils\videos-60fps\srv
+    1,33 Go  +   0,00 Go  serveur\mods
+  160,04 Go  + 102,09 Go  trailer
+    3,66 Go  +   1,17 Go  trailer\A REGARDER
+    1,24 Go  +   0,00 Go  trailer\A REGARDER\montage
+    1,38 Go  +   0,00 Go  trailer\animatique
+    1,02 Go  +   0,00 Go  trailer\animatique\v6
+    6,75 Go  +   2,63 Go  trailer\assets
+    2,64 Go  +   2,63 Go  trailer\assets\gel-20261201
+   24,90 Go  +   6,84 Go  trailer\copies
+    8,54 Go  +   0,00 Go  trailer\copies\carte-finale-20261118
+    6,99 Go  +   6,84 Go  trailer\copies\carte-gel-definitif-20261201
+    8,57 Go  +   0,00 Go  trailer\copies\carte-gelee-20261120
+   82,63 Go  +  77,26 Go  trailer\rendu_final
+   13,56 Go  +   8,82 Go  trailer\rendu_final\controle
+   63,43 Go  +  63,43 Go  trailer\rendu_final\scenes
+    4,62 Go  +   4,05 Go  trailer\rendu_final\tests
+    2,84 Go  +   0,34 Go  trailer\son
+    2,10 Go  +   0,34 Go  trailer\son\v6
+   33,42 Go  +  13,85 Go  trailer\style
+   25,37 Go  +  13,48 Go  trailer\style\brouillon
+    3,23 Go  +   0,00 Go  trailer\vfx
+    3,12 Go  +   0,00 Go  trailer\vfx\plans
+
+=== 60 plus gros fichiers (> 200 Mo) crees ou modifies depuis le 30/11, tout C: ===
+  46,02 Go  cree 2026-10-26 06:20  modif 2026-11-30 19:52  C:\XboxGames\Forza Horizon 6\Content\media\tracks\brio\GeoChunk2.minizip
+  23,77 Go  cree 2026-12-05 13:09  modif 2026-12-05 13:12  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\.git\objects\pack\pack-37297e67c4fc6c88b31b4dcc5d0d9e667cbe7bab.pack
+  20,45 Go  cree 2025-09-06 07:30  modif 2026-12-06 19:24  C:\pagefile.sys
+   5,78 Go  cree 2026-10-26 06:04  modif 2026-11-30 19:52  C:\XboxGames\Forza Horizon 6\Content\media\stripped\gs\swatchbins.zip
+   5,54 Go  cree 2025-09-06 07:32  modif 2026-12-04 14:18  C:\hiberfil.sys
+   1,78 Go  cree 2026-12-06 07:00  modif 2026-12-06 07:00  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C36rejeuverif_20261205.blend
+   1,78 Go  cree 2026-12-02 18:53  modif 2026-12-03 03:14  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C36_final.blend1
+   1,78 Go  cree 2026-12-02 18:53  modif 2026-12-03 03:21  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C36_final.blend
+   1,78 Go  cree 2026-12-02 21:26  modif 2026-12-02 19:13  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C36_final_avant_plafond.blend
+   1,78 Go  cree 2026-12-02 19:12  modif 2026-12-02 18:53  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C36_final_avant_face.blend
+   1,76 Go  cree 2026-12-02 06:54  modif 2026-12-02 06:54  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\style\brouillon\cache\C36_r0112_v9.blend
+   1,76 Go  cree 2026-12-02 01:43  modif 2026-12-02 01:43  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\style\brouillon\cache\C36_r0112.blend
+   1,76 Go  cree 2026-11-30 16:38  modif 2026-11-30 16:38  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\style\brouillon\cache\C36_anim30_p5.blend
+   1,76 Go  cree 2026-12-02 06:34  modif 2026-12-02 06:34  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\style\brouillon\cache\C36_r0112_v8.blend
+   1,52 Go  cree 2026-12-02 22:06  modif 2026-12-06 19:24  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\instances\Atheria\minecraft\saves\beta-test\data\DistantHorizons.sqlite
+   1,50 Go  cree 2026-11-24 15:55  modif 2026-12-04 02:48  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\instances\Atheria\minecraft\Distant_Horizons_server_data\Atheria+Zombie+Edition\gvcju2uj30goc@minecraft@@overworld\DistantHorizons.sqlite
+   1,50 Go  cree 2026-11-24 15:55  modif 2026-12-03 02:24  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\instances\Atheria-videos\minecraft\Distant_Horizons_server_data\Atheria+Zombie+Edition\gvcju2uj30goc@minecraft@@overworld\DistantHorizons.sqlite
+   1,49 Go  cree 2026-12-02 22:06  modif 2026-12-06 13:40  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\instances\Atheria-test-accueil\minecraft\saves\captures-chargement-dh\data\DistantHorizons.sqlite
+   1,47 Go  cree 2026-12-02 22:06  modif 2026-12-03 00:38  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\instances\Atheria-test-beta\minecraft\saves\beta-test\data\DistantHorizons.sqlite
+   1,45 Go  cree 2026-11-22 21:13  modif 2026-12-06 23:06  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\instances\Atheria-videos\minecraft\Distant_Horizons_server_data\Serveur+Minecraft\gvcju2uj30goc@minecraft@@overworld\DistantHorizons.sqlite
+   1,45 Go  cree 2026-12-01 22:49  modif 2026-12-01 22:49  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C24_final.blend
+   1,45 Go  cree 2026-11-22 21:13  modif 2026-12-05 06:54  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\instances\Atheria\minecraft\Distant_Horizons_server_data\Serveur+Minecraft\gvcju2uj30goc@minecraft@@overworld\DistantHorizons.sqlite
+   1,44 Go  cree 2026-12-02 22:00  modif 2026-12-02 22:05  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\instances\Atheria-test-accueil\minecraft\saves\captures-chargement-dh.ancien\data\DistantHorizons.sqlite
+   1,37 Go  cree 2026-12-02 13:50  modif 2026-12-02 19:42  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C47_final.blend
+   1,18 Go  cree 2026-12-01 05:03  modif 2026-12-01 05:26  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\outils\intro-video\tournage-final\session_final.mp4
+   1,03 Go  cree 2026-10-26 05:52  modif 2026-12-03 21:50  C:\XboxGames\Forza Horizon 6\AB03F40C-E85D-467B-8C67-3870B89BD2D1
+   0,82 Go  cree 2026-12-01 04:13  modif 2026-12-01 04:36  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\outils\intro-video\tournage-final\session_final_prise3.mp4
+   0,81 Go  cree 2026-10-26 05:53  modif 2026-11-30 19:51  C:\XboxGames\Forza Horizon 6\Content\media\_library\texturespg\characters.zip
+   0,78 Go  cree 2026-12-01 23:00  modif 2026-12-01 23:00  C:\ProgramData\NVIDIA Corporation\NVIDIA App\UpdateFramework\ota-artifacts\grd\ec913c398d1a43dba6334a63e10809a4\621.47-notebook-win10-win11-64bit-international-dch-whql-g.exe
+   0,75 Go  cree 2026-12-01 18:18  modif 2026-12-02 14:39  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C45_final.blend
+   0,75 Go  cree 2026-12-01 18:18  modif 2026-12-02 09:58  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C45_final.blend1
+   0,75 Go  cree 2026-12-02 14:34  modif 2026-12-02 09:58  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C45_final_avant_lampes.blend
+   0,75 Go  cree 2026-12-02 09:24  modif 2026-12-02 09:24  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C45_final_avant_lune.blend
+   0,72 Go  cree 2026-10-26 05:59  modif 2026-11-30 19:52  C:\XboxGames\Forza Horizon 6\Content\media\cars\_library\Textures.zip
+   0,66 Go  cree 2026-12-06 07:09  modif 2026-12-06 19:34  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C29cielAr_20261205.blend
+   0,66 Go  cree 2026-12-06 07:09  modif 2026-12-06 07:09  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C29cielAr_20261205.blend1
+   0,66 Go  cree 2026-12-06 07:17  modif 2026-12-06 07:17  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C29cielBr_20261205.blend1
+   0,66 Go  cree 2026-12-06 07:17  modif 2026-12-06 19:51  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C29cielBr_20261205.blend
+   0,66 Go  cree 2026-12-05 18:43  modif 2026-12-05 18:43  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C29nuages_20261205.blend
+   0,66 Go  cree 2026-12-05 13:16  modif 2026-12-05 13:16  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C29detail_20261205.blend
+   0,60 Go  cree 2026-12-06 22:33  modif 2026-12-06 22:42  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\outils\videos-60fps\travail\branche-7f8r8k-0233\b.zip
+   0,55 Go  cree 2026-12-05 11:39  modif 2026-12-05 11:39  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C10detail_20261205.blend
+   0,53 Go  cree 2026-12-05 12:27  modif 2026-12-05 12:27  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C06nuages_20261205.blend
+   0,53 Go  cree 2026-12-01 16:42  modif 2026-12-01 16:42  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C06_final.blend
+   0,53 Go  cree 2026-12-05 14:57  modif 2026-12-05 14:57  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C07nuages_20261205.blend
+   0,53 Go  cree 2026-12-06 08:15  modif 2026-12-06 08:15  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C07nuages2_20261205.blend
+   0,53 Go  cree 2026-12-05 04:07  modif 2026-12-05 04:07  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C07orage3_20261205.blend
+   0,53 Go  cree 2026-12-05 07:41  modif 2026-12-05 07:41  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C07orage4_20261205.blend
+   0,53 Go  cree 2026-12-05 02:24  modif 2026-12-05 02:24  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C07orage_20261205.blend
+   0,53 Go  cree 2026-12-05 03:13  modif 2026-12-05 03:13  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C07orage2_20261205.blend
+   0,53 Go  cree 2026-12-01 16:46  modif 2026-12-01 16:46  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C07_final.blend
+   0,52 Go  cree 2026-12-02 05:21  modif 2026-12-02 05:23  C:\Users\El-Afdal\AppData\Local\Temp\claude\d75113947d74750a\b76ba1bc-176b-4ea0-829d-eda06cc7db37\scratchpad\deploy-1122\clone\.git\objects\pack\pack-b197d9e8dbf455be54b2f28335919a6aca608f6d.pack
+   0,50 Go  cree 2026-12-04 01:25  modif 2026-12-04 01:25  C:\Program Files (x86)\Google\GoogleUpdater\crx_cache\d56318d1c92ddffd2bdda78924e8ea5c9ddab90c677302f1eba0ddbffeb64633
+   0,43 Go  cree 2026-12-06 09:40  modif 2026-12-06 09:40  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C12plus_20261205.blend
+   0,43 Go  cree 2026-12-06 20:21  modif 2026-12-06 20:21  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C12plus2_20261205.blend
+   0,42 Go  cree 2026-10-26 05:52  modif 2026-11-30 19:51  C:\XboxGames\Forza Horizon 6\Content\media\_library\Textures.zip
+   0,41 Go  cree 2026-12-02 00:56  modif 2026-12-02 00:56  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\controle\C12\C12_controle.blend1
+   0,41 Go  cree 2026-12-02 00:56  modif 2026-12-02 02:41  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\controle\C12\C12_controle.blend
+   0,41 Go  cree 2026-12-01 10:33  modif 2026-12-01 10:33  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C12_final.blend1
+   0,41 Go  cree 2026-12-02 09:19  modif 2026-12-02 09:19  C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\rendu_final\scenes\C12_final_avant_0212.blend
+
+Nombre total de fichiers > 200 Mo recents : 230, pour 200,99 Go
+
+=== Par extension, fichiers crees depuis le 30/11 dans le projet ===
+  73,44 Go     326 fichiers  .blend
+  41,47 Go    3234 fichiers  .mca
+  24,16 Go       6 fichiers  .pack
+  17,01 Go    5684 fichiers  .png
+  11,84 Go     728 fichiers  .mp4
+   9,56 Go      28 fichiers  .blend1
+   5,98 Go      10 fichiers  .sqlite
+   5,73 Go     382 fichiers  .jar
+   3,66 Go     218 fichiers  .bin
+   1,67 Go      16 fichiers  .mkv
+   1,23 Go      52 fichiers  .mov
+   0,81 Go       7 fichiers  .zip
+
+=== Detail Modrinth / test-beta / videos-60fps / .git ===
+=== Profil Modrinth test-reglages ===
+C:\Users\El-Afdal\AppData\Roaming\ModrinthApp\profiles\Atheria-test-reglages
+
+   Go Fichiers Cree        DerniereEcriture Nom                         
+   -- -------- ----        ---------------- ---                         
+17,73     3610 23/11 19:37 23/11 19:54      banc-essais-mondes          
+ 9,08     2050 23/11 16:28 23/11 20:06      saves                       
+ 1,06      222 06/12 18:28 07/12 01:59      mods                        
+    1      208 23/11 16:28 23/11 19:02      mods.avant-0512             
+ 0,47     1411 05/12 23:30 07/12 03:49      xaero                       
+ 0,22       63 23/11 16:28 23/11 20:04      screenshots                 
+ 0,16      814 23/11 16:29 23/11 20:05      xaero.avant-0512            
+ 0,09     7029 05/12 23:29 06/12 12:43      essential                   
+ 0,08     6604 23/11 16:28 23/11 20:04      essential.avant-0512        
+ 0,07      719 06/12 18:28 07/12 03:30      config                      
+ 0,07     3323 23/11 16:29 28/10 03:10      tacz                        
+ 0,05        8 23/11 19:56 23/11 19:52      banc-essais-captures        
+ 0,05     6594 06/12 18:28 07/12 03:27      kubejs                      
+ 0,03     2966 23/11 16:29 23/11 19:57      kubejs.avant-0512           
+ 0,03        2 05/12 23:30 04/12 09:45      videos                      
+ 0,01      310 06/12 18:28 05/12 23:30      emotes                      
+ 0,01       11 06/12 04:16 06/12 07:05      anciens-pk5                 
+ 0,01        4 23/11 16:29 28/10 09:22      mods-desactives             
+ 0,01       27 23/11 16:29 07/12 03:50      logs                        
+ 0,01        5 06/12 18:28 06/12 18:28      atheria_maj                 
+ 0,01        3 07/12 03:29 07/12 03:49      Distant_Horizons_server_data
+ 0,01      637 23/11 16:28 23/11 20:06      config.avant-0512           
+    0        7 06/12 18:28 07/12 03:16      atheria_reglages            
+    0       17 23/11 16:29 27/10 15:01      schematics.avant-0512       
+    0        5 06/12 18:28 15/11 08:17      resourcepacks               
+    0        5 23/11 16:28 23/11 16:29      resourcepacks.avant-0512    
+    0       17 05/12 23:30 27/10 15:01      schematics                  
+    0        1 06/12 21:40 06/12 22:59      atheria-economie            
+    0       26 05/12 23:45 06/12 00:06      atheria-bugs                
+    0        1 23/11 16:29 28/10 03:44      XaeroWaypoints_BACKUP240807 
+    0        2 06/12 18:28 07/12 03:28      shaderpacks                 
+    0        2 23/11 16:28 23/11 20:05      shaderpacks.avant-0512      
+    0        2 05/12 23:41 06/12 23:24      atheria-journal             
+    0        0 23/11 16:33                  moonlight-global-datapacks  
+    0        0 23/11 16:33                  emotes.avant-0512           
+    0        1 23/11 16:28 28/10 02:52      downloads                   
+    0        1 23/11 16:29 23/11 19:58      fancymenu_data              
+    0      188 23/11 16:28 07/12 03:28      dynamic-resource-pack-cache 
+    0      203 23/11 16:33 06/12 22:59      easy_npc                    
+    0       73 23/11 16:28 06/12 23:23      dynamic-data-pack-cache     
+    0        2 23/11 16:28 01/11 20:01      defaultconfigs.avant-0512   
+    0        0 23/11 16:28                  datapacks                   
+    0        5 23/11 16:28 11/11 04:53      data                        
+    0        2 23/11 16:28 07/12 03:16      crash-reports               
+    0        2 06/12 18:28 01/11 20:01      defaultconfigs              
+    0        1 23/11 16:29 28/10 03:10      local                       
+    0        8 23/11 16:28 23/11 06:51      debug                       
+
+
+
+  -- mondes dans saves --
+
+  Go Fichiers Cree        DerniereEcriture Nom               
+  -- -------- ----        ---------------- ---               
+8,86     1806 23/11 19:56 23/11 20:06      Banc Mamoudzou    
+8,54     5558 05/12 23:30 06/12 23:24      beta-test         
+0,14      145 23/11 16:29 23/11 17:51      ZZ Test Reglages 2
+0,08       99 23/11 16:29 23/11 13:14      ZZ Test Reglages  
+
+
+
+  -- gros sous-dossiers des mondes (>0,5 Go) --
+
+  Go Fichiers DerniereEcriture Chemin                
+  -- -------- ---------------- ------                
+8,15      580 23/11 20:05      \Banc Mamoudzou\region
+ 6,8      564 06/12 23:24      \beta-test\region     
+1,52       41 06/12 23:24      \beta-test\data       
+
+
+
+=== Tous les profils Modrinth ===
+
+   Go Fichiers Cree        DerniereEcriture Nom                                            
+   -- -------- ----        ---------------- ---                                            
+30,27    37213 23/11 16:28 07/12 03:50      Atheria-test-reglages                          
+ 7,02    14266 20/12 19:38 07/12 03:27      Atheria New Horizons                           
+ 1,82     9429 06/12 08:50 07/12 03:27      Atheria-Zombie-Edition-1.1.36-beta-installation
+
+
+
+=== outils\test-beta ===
+
+  Go Fichiers Cree        DerniereEcriture Nom                           
+  -- -------- ----        ---------------- ---                           
+3,95    15228 06/12 10:58 06/12 18:33      memoire-pr82                  
+2,25    16091 07/12 01:58 07/12 03:46      qc-0612                       
+1,98    22512 07/12 01:58 07/12 03:50      srv-copie-0612                
+ 0,1        5 06/12 10:33 06/12 11:27      apparence                     
+0,05        7 06/12 12:40 06/12 12:43      essential-mis-de-cote-20261206
+0,05     2964 06/12 21:51 06/12 23:18      pr89                          
+0,04       61 04/12 17:00 06/12 07:44      A REGARDER                    
+0,03     5857 06/12 21:34 06/12 22:14      pose-0612                     
+0,02      299 04/12 19:39 04/12 22:22      memoire                       
+0,01       13 05/12 11:21 07/12 03:11      anciens                       
+0,01       51 06/12 20:07 06/12 20:09      bugs-20261206                 
+   0        7 04/12 19:56 05/12 01:08      vehicules                     
+   0        7 04/12 10:04 03/12 04:38      ancien-joueur-monde-copie     
+   0        4 04/12 22:26 04/12 22:53      sauve-config-opt              
+
+
+
+Passes : 153 dossiers, 14.96 Go
+Plus ancienne : passe-installation-20261204-094418  Plus recente : passe-partie-20261207-032702
+Par jour (nom du dossier) :
+  20261204   72 passes    7,23 Go
+  20261205   43 passes    4,95 Go
+  20261206   35 passes    2,58 Go
+  20261207    3 passes    0,20 Go
+10 plus grosses passes :
+
+  Go Fichiers Cree        DerniereEcriture Nom                         
+  -- -------- ----        ---------------- ---                         
+ 0,6     3020 04/12 20:46 04/12 21:05      passe-partie-20261204-204616
+0,58     3086 06/12 09:07 06/12 09:24      passe-partie-20261206-090727
+0,44     3025 04/12 23:32 04/12 23:50      passe-partie-20261204-233234
+0,36     2994 04/12 16:38 04/12 16:47      passe-partie-20261204-163816
+0,34     3000 04/12 15:04 04/12 15:21      passe-partie-20261204-150444
+ 0,3     2990 04/12 11:19 04/12 11:28      passe-partie-20261204-111911
+0,29     3063 05/12 19:09 05/12 19:26      passe-partie-20261205-190952
+0,25     3000 04/12 15:22 04/12 15:37      passe-partie-20261204-152202
+0,24     2998 04/12 23:51 05/12 00:01      passe-partie-20261204-235156
+0,22     3020 05/12 21:25 05/12 21:36      passe-partie-20261205-212510
+
+
+
+Contenu type de la plus grosse passe :
+    164,14 Mo  passe-partie-20261204-204616\films\02_route_longoni.mp4
+     89,94 Mo  passe-partie-20261204-204616\films\01_arrivee_intro.mp4
+     43,25 Mo  passe-partie-20261204-204616\films\dlg_bakoutoubo.mp4
+     28,93 Mo  passe-partie-20261204-204616\films\hab_peage_journee.mp4
+     28,45 Mo  passe-partie-20261204-204616\films\hab_longoni_qg_journee.mp4
+     26,01 Mo  passe-partie-20261204-204616\films\hab_longoni_porte_matin.mp4
+     25,57 Mo  passe-partie-20261204-204616\sauve\atheria_accueil-1.0.6.jar
+     22,92 Mo  passe-partie-20261204-204616\films\hab_longoni_porte_soir.mp4
+Fichiers .ps1/.js qui citent un dossier passe- precis :
+=== outils\videos-60fps ===
+
+  Go Fichiers Cree        DerniereEcriture Nom    
+  -- -------- ----        ---------------- ---    
+8,34     9778 03/12 16:33 07/12 03:06      srv    
+3,33       33 03/12 16:48 07/12 03:07      sortie 
+0,79     7612 03/12 16:48 07/12 03:44      travail
+0,31     9018 03/12 16:29 07/12 03:45      plans  
+   0       26 03/12 16:28 04/12 02:21      commun 
+
+
+
+
+  Go Fichiers Cree        DerniereEcriture Nom        
+  -- -------- ----        ---------------- ---        
+7,03     1548 03/12 16:34 07/12 03:06      world-video
+0,98      193 03/12 16:33 07/12 02:44      mods       
+0,17      102 03/12 16:33 29/10 02:16      libraries  
+0,07     3323 03/12 16:33 01/11 07:55      tacz       
+0,04     3790 03/12 16:33 07/12 02:59      kubejs     
+0,04      693 03/12 16:33 07/12 02:59      config     
+
+
+
+=== .git ===
+   23,77 Go  cree 05/12 17:09  modif 05/12 17:12  pack-37297e67c4fc6c88b31b4dcc5d0d9e667cbe7bab.pack
+    0,17 Go  cree 06/12 21:34  modif 06/12 22:15  pack-09b70dc4834e9397d55665abffa81d81c5253e80.pack
+    0,15 Go  cree 05/12 17:13  modif 05/12 17:13  pack-af2a2bd8dd6f8f191ca0266bed2b7980d7b2a1a9.pack
+    0,00 Go  cree 06/12 21:34  modif 06/12 21:34  multi-pack-index
+    0,00 Go  cree 05/12 17:12  modif 05/12 17:12  pack-37297e67c4fc6c88b31b4dcc5d0d9e667cbe7bab.idx
+    0,00 Go  cree 27/11 17:41  modif 27/11 17:41  tmp_pack_TVUHWm
+    0,00 Go  cree 05/12 17:12  modif 05/12 17:12  pack-37297e67c4fc6c88b31b4dcc5d0d9e667cbe7bab.rev
+    0,00 Go  cree 06/12 21:34  modif 06/12 21:34  pack-09b70dc4834e9397d55665abffa81d81c5253e80.idx
+    0,00 Go  cree 06/12 21:34  modif 06/12 21:34  pack-09b70dc4834e9397d55665abffa81d81c5253e80.rev
+    0,00 Go  cree 05/12 17:13  modif 05/12 17:13  pack-af2a2bd8dd6f8f191ca0266bed2b7980d7b2a1a9.idx
+    0,00 Go  cree 05/12 17:13  modif 05/12 17:13  pack-af2a2bd8dd6f8f191ca0266bed2b7980d7b2a1a9.mtimes
+    0,00 Go  cree 05/12 17:13  modif 05/12 17:13  pack-af2a2bd8dd6f8f191ca0266bed2b7980d7b2a1a9.rev
+Fichiers .pack : 3 ; .old/.tmp/tmp_pack : 1
+Objets en vrac (hors pack) : 0.15 Go
+Autres gros dossiers .git :
+
+   Go Fichiers Cree        DerniereEcriture Nom      
+   -- -------- ----        ---------------- ---      
+24,25      159 07/11 17:51 07/12 03:23      objects  
+    0       15 04/12 09:24 07/12 01:59      worktrees
+    0       18 07/11 17:51 07/12 03:23      refs     
+    0       14 07/11 17:51 07/11 17:51      hooks    
+    0        2 07/11 17:51 06/12 21:34      info     
+
+
+
+count: 143
+size: 152.03 MiB
+in-pack: 40073
+packs: 3
+size-pack: 24.09 GiB
+prune-packable: 0
+garbage: 1
+size-garbage: 512.00 KiB

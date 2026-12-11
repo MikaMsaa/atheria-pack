@@ -1,0 +1,23 @@
+{
+ "nom": "beta-seg22-ram-5120",
+ "fil": "test-beta",
+ "type": "script",
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+ "arguments": [
+  "-Mode",
+  "partie",
+  "-MaxMin",
+  "25",
+  "-Instance",
+  "Atheria",
+  "-Phases",
+  "perf"
+ ],
+ "verrou": "file",
+ "client": true,
+ "priorite": 5,
+ "ram_mo": 5500,
+ "duree_max_min": 30,
+ "attente_max_min": 720,
+ "note": "Test beta : mesures des 4 lieux a 5120 Mo (reference du jour)"
+}

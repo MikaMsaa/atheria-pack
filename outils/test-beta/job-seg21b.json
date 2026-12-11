@@ -1,0 +1,25 @@
+{
+ "nom": "beta-seg21-jade-b",
+ "fil": "test-beta",
+ "type": "script",
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+ "arguments": [
+  "-Mode",
+  "partie",
+  "-MaxMin",
+  "25",
+  "-Instance",
+  "Atheria",
+  "-Phases",
+  "jade",
+  "-JarTest",
+  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\instances\\AtheriaRecit\\minecraft\\mods\\Jade-1.21.1-NeoForge-15.10.5.jar|Jade-1.21.1-NeoForge-15.10.6.jar"
+ ],
+ "verrou": "file",
+ "client": true,
+ "priorite": 5,
+ "ram_mo": 5500,
+ "duree_max_min": 30,
+ "attente_max_min": 720,
+ "note": "Test beta : meme essai avec Jade 15.10.5 a la place de 15.10.6"
+}

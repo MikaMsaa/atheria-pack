@@ -1,0 +1,29 @@
+{
+ "nom": "beta-opt2",
+ "fil": "test-beta",
+ "type": "script",
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+ "arguments": [
+  "-Mode",
+  "partie",
+  "-MaxMin",
+  "25",
+  "-Instance",
+  "Atheria",
+  "-Phases",
+  "perf2",
+  "-JvmArgs",
+  "XX:NativeMemoryTracking=summary -Datheria.vehicules.trace=true",
+  "-JarTest",
+  "C:/Users/El-Afdal/Desktop/Atheria Zombie Edition/outils/atheria-correctifs-mod/atheria_correctifs-1.0.4.jar|atheria_correctifs-1.0.2.jar",
+  "-XmxMo",
+  "4096"
+ ],
+ "verrou": "file",
+ "client": true,
+ "priorite": 5,
+ "ram_mo": 5500,
+ "duree_max_min": 30,
+ "attente_max_min": 720,
+ "note": "Test beta : optimisation 2 (DH rayon 32 sans generation, herbes en mode performance, tas 4096)"
+}

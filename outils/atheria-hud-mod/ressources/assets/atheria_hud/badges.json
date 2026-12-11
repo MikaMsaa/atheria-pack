@@ -1,0 +1,34 @@
+{
+  "_aide": "Badges des dialogues (planche A9 v2). « factions » : couleur de la bande du haut et nom affiché sous le nom du personnage. « pnj » : par nom de dialogue (sans tenir compte des majuscules ni des accents) : faction, et au besoin « nom » (nom court écrit sur le badge), « role » (remplace le nom de la faction) et « objet » (un objet à la place de la photo). Un personnage absent de la liste a un badge neutre, sans rôle. Le pack peut remplacer ce fichier : kubejs/assets/atheria_hud/badges.json.",
+  "factions": {
+    "marche_gris": { "couleur": "C0392B", "nom": "marché gris" },
+    "paf": { "couleur": "2B5C9E", "nom": "PAF" },
+    "coupeurs": { "couleur": "C98A2B", "nom": "Coupeurs de route" },
+    "passeurs": { "couleur": "5B6470", "nom": "Passeurs" },
+    "goblini": { "couleur": "2FA39A", "nom": "Goblini" },
+    "coconi": { "couleur": "6E9A3A", "nom": "Refuge de Coconi" },
+    "enfants": { "couleur": "9A9A94", "nom": "Enfants du Choléra" },
+    "pecheurs": { "couleur": "2F9EC4", "nom": "Pêcheurs du Sud" },
+    "objet": { "couleur": "4A4F55", "nom": "" }
+  },
+  "pnj": {
+    "Eniy": { "faction": "marche_gris" },
+    "Brigadier Rayek": { "faction": "paf", "nom": "Rayek", "role": "PAF · brigadier" },
+    "Brigadière Kayssi": { "faction": "paf", "nom": "Kayssi", "role": "PAF · brigadière" },
+    "Docteure Saouda": { "faction": "paf", "nom": "Saouda", "role": "PAF · médecin" },
+    "Bacar B.": { "faction": "coupeurs" },
+    "Vinicius": { "faction": "coupeurs" },
+    "Kamel": { "faction": "passeurs" },
+    "Skipoutchou": { "faction": "goblini" },
+    "Zaida": { "faction": "coconi" },
+    "Iwania": { "faction": "coconi" },
+    "Angellow": { "faction": "coconi" },
+    "Chef Moula": { "faction": "coconi", "nom": "Moula", "role": "Coconi · cuisine" },
+    "Le Foundi Flat": { "faction": "enfants", "nom": "Foundi Flat" },
+    "Jeffrey": { "faction": "pecheurs" },
+    "Bakoutoubo": { "role": "hameau du réveil" },
+    "Coffre-fort de Salto": { "faction": "objet", "nom": "Coffre-fort", "role": "labo de Salto", "objet": "minecraft:iron_door" },
+    "Émetteur du Bénara": { "faction": "objet", "nom": "Émetteur", "role": "mont Bénara", "objet": "minecraft:lightning_rod" },
+    "Terminal du labo 7": { "faction": "objet", "nom": "Terminal", "role": "labo 7", "objet": "minecraft:observer" }
+  }
+}

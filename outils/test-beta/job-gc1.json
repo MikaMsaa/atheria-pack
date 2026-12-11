@@ -1,0 +1,25 @@
+{
+ "nom": "beta-gc1",
+ "fil": "test-beta",
+ "type": "script",
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+ "arguments": [
+  "-Mode",
+  "partie",
+  "-MaxMin",
+  "25",
+  "-Instance",
+  "Atheria",
+  "-Phases",
+  "demosf",
+  "-JvmArgs",
+  "XX:+UnlockExperimentalVMOptions -XX:G1NewSizePercent=5 -XX:G1MaxNewSizePercent=20 -XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=20 -XX:+UseStringDeduplication -Datheria.relance=true"
+ ],
+ "verrou": "file",
+ "client": true,
+ "priorite": 5,
+ "ram_mo": 5500,
+ "duree_max_min": 30,
+ "attente_max_min": 720,
+ "note": "Memoire : tas Java qui se resserre"
+}

@@ -1,0 +1,27 @@
+{
+ "nom": "clic-avant",
+ "fil": "test-beta",
+ "type": "script",
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+ "arguments": [
+  "-Mode",
+  "partie",
+  "-MaxMin",
+  "20",
+  "-Instance",
+  "Atheria",
+  "-Phases",
+  "arrivee",
+  "-JvmArgs",
+  "XX:+UnlockExperimentalVMOptions -XX:G1NewSizePercent=5 -XX:G1MaxNewSizePercent=20 -XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=20 -XX:+UseStringDeduplication -Datheria.intro.solo=true",
+  "-Sans",
+  "agrandi,clics"
+ ],
+ "verrou": "file",
+ "client": true,
+ "priorite": 1,
+ "ram_mo": 3000,
+ "duree_max_min": 30,
+ "attente_max_min": 720,
+ "note": "Fenetre redimensionnee + clics pendant chargement, pack publie"
+}

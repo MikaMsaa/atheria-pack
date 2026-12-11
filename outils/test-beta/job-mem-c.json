@@ -1,0 +1,27 @@
+{
+ "nom": "beta-mem-c",
+ "fil": "test-beta",
+ "type": "script",
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+ "arguments": [
+  "-Mode",
+  "partie",
+  "-MaxMin",
+  "25",
+  "-Instance",
+  "Atheria",
+  "-Phases",
+  "perf",
+  "-JvmArgs",
+  "XX:NativeMemoryTracking=summary -Xlog:gc:file=gc-4096.log",
+  "-XmxMo",
+  "4096"
+ ],
+ "verrou": "file",
+ "client": true,
+ "priorite": 5,
+ "ram_mo": 5500,
+ "duree_max_min": 30,
+ "attente_max_min": 720,
+ "note": "Test beta : tas Java a 4096 Mo, journal du ramasse-miettes"
+}

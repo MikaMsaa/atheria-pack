@@ -1,0 +1,21 @@
+{
+    "nom":  "beta-multi-serveur",
+    "fil":  "test-beta",
+    "type":  "script",
+    "script":  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+    "arguments":  [
+                      "-Mode",
+                      "multi",
+                      "-MaxMin",
+                      "12",
+                      "-Instance",
+                      "Atheria"
+                  ],
+    "verrou":  "file",
+    "client":  true,
+    "priorite":  1,
+    "ram_mo":  3000,
+    "duree_max_min":  16,
+    "attente_max_min":  720,
+    "note":  "Test beta : connexion de 80 s au serveur Minestrator, sans rien toucher"
+}

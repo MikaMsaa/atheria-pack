@@ -1,0 +1,32 @@
+// Atheria - un clic droit sur un objet qui ne s'utilise pas dit pourquoi (bêta du 05/12, Mika : « beaucoup d'items ne
+// fonctionnent pas, surtout ceux ajoutés » ; les joueurs ne lisent pas les infobulles et cliquent).
+// Essai du 05/12 : tous les consommables se consomment ; restent les objets de quête, les pièces de dossier, les clés,
+// le masque et ses filtres, qui n'ont rien à faire d'un clic droit. Avant : aucun retour, l'objet avait l'air cassé.
+// Ce script ne touche qu'aux objets « atheria: » sans comportement ; tout le reste garde son clic.
+var MODE_EMPLOI = {
+  // objets qui ont déjà leur clic (campagne, fusée, véhicules, carte routière) ou qui se mangent : on ne dit rien
+  sans: ['carnet_survivant', 'radio_portative', 'boitier_ecoute', 'carte_caf', 'cendre_grise', 'fusee_eclairante', 'kit_siphon',
+    'pieces_vehicule', 'carte_routiere', 'bidon_essence', 'antifongique', 'decoction_fundi', 'chocolat_dubai', 'ration',
+    'ration_luxe', 'trousse_soins', 'poisson_seche', 'serum_zamani'],
+  textes: {
+    masque_artisanal: 'Garde ce masque dans ton sac : il filtre l\'air tout seul tant qu\'il te reste un filtre à charbon.',
+    filtre: 'Garde tes filtres dans ton sac : ton masque en visse un neuf dès que l\'ancien est usé.'
+  },
+  defaut: 'Cet objet ne s\'utilise pas d\'un clic. Garde-le sur toi : passe la souris dessus dans ton sac pour voir à quoi il sert.',
+  dernier: {}
+}
+
+ItemEvents.rightClicked(event => {
+  try {
+    var p = event.player
+    if (!p || p.level.isClientSide() || ('' + event.hand) != 'MAIN_HAND') return
+    var id = '' + event.item.id
+    if (id.indexOf('atheria:') != 0) return
+    var nom = id.substring(8)
+    if (nom.indexOf('archive_') == 0 || MODE_EMPLOI.sans.indexOf(nom) >= 0) return
+    var t = Date.now(), cle = '' + p.username
+    if (MODE_EMPLOI.dernier[cle] && t - MODE_EMPLOI.dernier[cle] < 4000) return
+    MODE_EMPLOI.dernier[cle] = t
+    atheriaHudAction(p, id, MODE_EMPLOI.textes[nom] || MODE_EMPLOI.defaut, '')
+  } catch (e) {}
+})

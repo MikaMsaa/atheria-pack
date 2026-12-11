@@ -1,0 +1,23 @@
+{
+ "pnj": {
+  "nom": "Sami"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "repos": {
+   "texte": "Avant, le Foundi m'avait mis zéro en histoire. Maintenant il dit que j'ai la meilleure collection de spores de la station. Je prends.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_content"
+    }
+   ]
+  },
+  "debut": {
+   "aiguillage": [
+    {
+     "aller": "repos"
+    }
+   ]
+  }
+ }
+}

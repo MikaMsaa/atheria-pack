@@ -1,0 +1,19 @@
+﻿{
+    "nom":  "memoire-pr82",
+    "fil":  "test-beta",
+    "type":  "script",
+    "script":  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\memoire-pr82\\memoire_pr82.ps1",
+    "arguments":  [
+                      "-Cas",
+                      "A4096,A6144,A3072,B0,B6144",
+                      "-MaxMinCas",
+                      "8"
+                  ],
+    "verrou":  "file",
+    "client":  true,
+    "priorite":  1,
+    "ram_mo":  1000,
+    "duree_max_min":  80,
+    "attente_max_min":  720,
+    "note":  "PR 82 memoire reglee toute seule : profil test 4096/6144/3072, profil neuf defaut/6144"
+}

@@ -1,4 +1,4 @@
-# Atheria Correctifs 1.0.2 : reprend les classes de la 1.0.0 (dossier ancien\, sorties du jar publie) et ajoute ConteneurCalmeMixin.
+﻿# Atheria Correctifs 1.0.2 : reprend les classes de la 1.0.0 (dossier ancien\, sorties du jar publie) et ajoute ConteneurCalmeMixin.
 # Quand les sources de la 1.0.0 seront la, les mettre dans src\ et retirer ancien\fr.
 $ErrorActionPreference = 'Stop'
 $Ici = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -27,13 +27,14 @@ $ErrorActionPreference = 'Stop'
 if ($code -ne 0) { throw "javac a echoue (code $code)" }
 $u8 = New-Object Text.UTF8Encoding $false
 $mj = Join-Path $Tmp 'atheria_correctifs.mixins.json'
-[IO.File]::WriteAllText($mj, [IO.File]::ReadAllText($mj).Replace('"mixins": ["FirstAidReloadMixin"]', '"mixins": ["FirstAidReloadMixin", "ConteneurCalmeMixin", "TronconTiqueursAcces", "VehiculesEndormisMixin"]'), $u8)
+[IO.File]::WriteAllText($mj, [IO.File]::ReadAllText($mj).Replace('"mixins": ["FirstAidReloadMixin"]', '"mixins": ["FirstAidReloadMixin", "ConteneurCalmeMixin", "TronconTiqueursAcces", "VehiculesEndormisMixin", "HordeConnexionMixin"],
+  "client": ["HudVehiculeMixin", "RenduVehiculesMixin"]'), $u8)
 $mt = Join-Path $Tmp 'META-INF\neoforge.mods.toml'
-$tx = [IO.File]::ReadAllText($mt).Replace('version = "1.0.0"', 'version = "1.0.2"'); $tx = [regex]::Replace($tx, 'joueurs\)\.', 'joueurs ; Create Deco : les conteneurs maritimes, une fois en place, sortent de la liste des blocs actifs ; Immersive Vehicles : les vehicules gares loin de tout joueur dorment).')
+$tx = [IO.File]::ReadAllText($mt).Replace('version = "1.0.0"', 'version = "1.0.5"'); $tx = [regex]::Replace($tx, 'joueurs\)\.', 'joueurs ; Create Deco : les conteneurs maritimes, une fois en place, sortent de la liste des blocs actifs ; Immersive Vehicles : les vehicules gares loin de tout joueur dorment ; « Health » du tableau de conduite traduit ; vehicules hors de vue non dessines).')
 [IO.File]::WriteAllText($mt, $tx, $u8)
 $manifest = Join-Path $env:TEMP "atheria-correctifs-manifest-$([guid]::NewGuid()).txt"
-[IO.File]::WriteAllText($manifest, "Implementation-Version: 1.0.2`nFMLModType: MOD`n")
-$Out = Join-Path $Ici 'atheria_correctifs-1.0.2.jar'
+[IO.File]::WriteAllText($manifest, "Implementation-Version: 1.0.5`nFMLModType: MOD`n")
+$Out = Join-Path $Ici 'atheria_correctifs-1.0.5.jar'
 & "$Jdk\jar.exe" --create --file $Out --manifest $manifest -C $Tmp .
 if ($LASTEXITCODE -ne 0) { throw "jar a echoue (code $LASTEXITCODE)" }
 Remove-Item $Tmp -Recurse -Force; Remove-Item $manifest -Force

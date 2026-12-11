@@ -1,0 +1,131 @@
+{
+	PresetMetadata: {
+		author: "Atheria",
+		category: "Atheria",
+		description: "PNJ de la campagne Atheria : Angellow.",
+		entityTypeId: "easy_npc:humanoid",
+		name: "Angellow",
+		variantType: "STEVE",
+		version: "1.0.0"
+	},
+	data: {
+		ActionData: {
+			ActionEventSet: {
+				ON_INTERACTION: [
+					{
+						Type: "OPEN_DEFAULT_DIALOG"
+					}
+				]
+			}
+		},
+		CustomName: '{"text": "Angellow", "color": "#E8C66A"}',
+		DialogData: {
+			DialogDataSet: [
+				{
+					Buttons: [
+						{
+							Actions: [
+								{
+									Cmd: "/tag @initiator add angellow_respect",
+									PermLevel: 2,
+									Type: "COMMAND"
+								},
+								{
+									Cmd: "angellow_respect",
+									Type: "OPEN_NAMED_DIALOG"
+								}
+							],
+							Label: "angellow_b0",
+							Name: "Lui faire le « 67 » avant lui"
+						},
+						{
+							Actions: [
+								{
+									Cmd: "/tag @initiator add angellow_vu",
+									PermLevel: 2,
+									Type: "COMMAND"
+								},
+								{
+									Type: "CLOSE_DIALOG"
+								}
+							],
+							Label: "angellow_b1",
+							Name: "Soupirer"
+						}
+					],
+					Conditions: [
+						{
+							Name: "q_ch2_zaid",
+							Type: "PLAYER_TAG"
+						}
+					],
+					Label: "angellow",
+					Name: "angellow",
+					Priority: 20,
+					Texts: [
+						{
+							Text: "Six... seven !"
+						}
+					]
+				},
+				{
+					Label: "angellow_respect",
+					Name: "angellow_respect",
+					Priority: -1,
+					Texts: [
+						{
+							Text: "...Mdrrr t'es bon."
+						}
+					]
+				},
+				{
+					Conditions: [
+						{
+							Name: "angellow_respect",
+							Type: "PLAYER_TAG"
+						}
+					],
+					Label: "angellow_fait",
+					Name: "angellow_fait",
+					Priority: 21,
+					Texts: [
+						{
+							Text: "…"
+						}
+					]
+				},
+				{
+					Label: "repos",
+					Name: "Repos",
+					Priority: 1,
+					Texts: [
+						{
+							Text: "Six... seven."
+						}
+					]
+				}
+			],
+			Type: "STANDARD"
+		},
+		EasyNPCVersion: 3,
+		Invulnerable: 1b,
+		ObjectiveData: {
+			ObjectiveDataSet: [
+				{
+					Type: "LOOK_AT_PLAYER"
+				},
+				{
+					Type: "LOOK_AT_RESET"
+				}
+			]
+		},
+		PersistenceRequired: 1b,
+		Tags: ["dialogue.angellow"],
+		VariantType: "STEVE",
+		id: "easy_npc:humanoid",
+		SkinData: {
+			Texture: "atheria:textures/entity/pnj/angellow.png",
+			Type: "RESOURCE_LOCATION"
+		}
+	}
+}

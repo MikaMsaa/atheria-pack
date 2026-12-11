@@ -168,6 +168,7 @@ ServerEvents.commandRegistry(event => {
       return 1
     })))
     .then(C.literal('audit').executes(ctx => { try { zbAudit(ctx.source.player) } catch (e) { zbLog('ERREUR audit ' + e) } return 1 }))
+    .then(C.literal('recettes').executes(ctx => { try { zbRecettes(ctx.source.server) } catch (e) { zbLog('ERREUR recettes ' + e) } return 1 }))
     .then(C.literal('forces').executes(ctx => { zbLog('FORCES ' + ZB.forces.length + ' : ' + ZB.forces.join(' | ')); return 1 }))
   )
 })
@@ -199,3 +200,39 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
     zbLog('DEGAT ENTRANT joueur : ' + s.getType() + ' par ' + (a ? a.getType() : 'personne') + ' montant ' + ev.getAmount())
   } catch (x) { zbLog('ERREUR degat entrant ' + x) }
 })
+
+// recettes : pour chaque objet demande par une quete, les recettes qui le produisent (type, ingredients) et les ingredients casses
+function zbRecettes(srv) {
+  var BR = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries'), ra = srv.registryAccess(), par = {}, n = 0, err = 0
+  srv.getRecipeManager().getRecipes().forEach(h => {
+    n++
+    var etape = 'valeur'
+    try {
+      var r = h.value(); etape = 'resultat'
+      var st = r.getResultItem(ra)
+      if (!st || st.isEmpty()) return
+      etape = 'identifiant'
+      var id = '' + st.getItem().builtInRegistryHolder().key().location(), ing = [], casse = false
+      if (!par[id]) par[id] = []
+      var x = { t: '?', id: '' + h.id(), ing: ing, casse: false }
+      par[id].push(x)
+      etape = 'type'; x.t = '' + r.getType()
+      etape = 'ingredients'
+      var li = r.getIngredients()
+      for (var k = 0; k < li.size(); k++) { var its = li.get(k).getItems(); if (its.length == 0) { if (!li.get(k).isEmpty()) x.casse = true; continue } ing.push(('' + its[0].getItem().builtInRegistryHolder().key().location()) + (its.length > 1 ? '(+' + (its.length - 1) + ')' : '')) }
+    } catch (e) { err++; if (err <= 4) zbLog('RECETTES erreur a l etape ' + etape + ' : ' + e) }
+  })
+  zbLog('RECETTES erreurs ' + err)
+  zbLog('RECETTES chargees ' + n)
+  var vus = {}
+  BETA_D.quetes.forEach(q => q.taches.forEach(t => {
+    if (t.type != 'item' || !t.item || vus[t.item]) return
+    vus[t.item] = 1
+    var l = par[t.item] || [], existe = true; try { existe = Item.exists(t.item) } catch (e) {}
+    var txt = l.slice(0, 3).map(x => x.t.replace('minecraft:', '') + (x.casse ? ' INGREDIENT VIDE' : '') + ' [' + x.ing.slice(0, 9).join(', ') + ']').join(' ; ')
+    zbLog('RECETTE ' + t.item + (existe ? '' : ' OBJET INCONNU') + ' : ' + l.length + ' recette(s) ' + txt)
+    // deuxieme niveau : les ingredients de la premiere recette ont-ils eux-memes une recette
+    if (l.length) { var sans = l[0].ing.map(x => x.replace(/\(\+\d+\)$/, '')).filter(x => !par[x]); if (sans.length) zbLog('RECETTE2 ' + t.item + ' ingredients sans recette (a trouver ou a acheter) : ' + sans.join(', ')) }
+  }))
+  zbLog('RECETTES FIN')
+}

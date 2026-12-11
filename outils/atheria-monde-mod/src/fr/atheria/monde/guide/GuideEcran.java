@@ -164,15 +164,15 @@ public class GuideEcran extends Screen {
     private Element creer(JsonObject b, int largeur) {
         String t = b.get("t").getAsString();
         return switch (t) {
-            case "titre" -> new Titre(b.get("texte").getAsString(), largeur);
-            case "p" -> new Paragraphe(b.get("texte").getAsString(), largeur, TEXTE, 0);
-            case "astuce" -> new Paragraphe(b.get("texte").getAsString(), largeur, 0xFFE9C98E, 8);
+            case "titre" -> new Titre(TouchesJoueur.texte(b.get("texte").getAsString()), largeur);
+            case "p" -> new Paragraphe(TouchesJoueur.texte(b.get("texte").getAsString()), largeur, TEXTE, 0);
+            case "astuce" -> new Paragraphe(TouchesJoueur.texte(b.get("texte").getAsString()), largeur, 0xFFE9C98E, 8);
             case "touches" -> new Touches(b.getAsJsonArray("lignes"), largeur);
             case "recette" -> new Fabrication(b.get("item").getAsString());
             case "materiaux" -> new Materiaux(b, largeur);
-            case "figure" -> new Figure(b.get("icone").getAsString(), b.get("texte").getAsString(), largeur);
+            case "figure" -> new Figure(b.get("icone").getAsString(), TouchesJoueur.texte(b.get("texte").getAsString()), largeur);
             case "image" -> new Illustration(b, largeur);
-            case "animation" -> new BoutonAnimation(b.get("id").getAsString(), b.get("texte").getAsString(), largeur);
+            case "animation" -> new BoutonAnimation(b.get("id").getAsString(), TouchesJoueur.texte(b.get("texte").getAsString()), largeur);
             default -> null;
         };
     }
@@ -451,7 +451,7 @@ public class GuideEcran extends Screen {
             largeurCap = max + 10;
             hauteur = 0;
             for (JsonElement l : lignes) {
-                List<FormattedCharSequence> t = font.split(Component.literal(l.getAsJsonArray().get(1).getAsString()), largeur - largeurCap - 8);
+                List<FormattedCharSequence> t = font.split(Component.literal(TouchesJoueur.texte(l.getAsJsonArray().get(1).getAsString())), largeur - largeurCap - 8);
                 textes.add(t);
                 hauteur += Math.max(15, t.size() * 11 + 4);
             }
@@ -595,7 +595,7 @@ public class GuideEcran extends Screen {
             int cible = b.has("largeur") ? Math.min(largeur, b.get("largeur").getAsInt()) : Math.min(largeur, 320);
             l = cible;
             h = cible * texH / texL;
-            legende = b.has("legende") ? font.split(Component.literal(b.get("legende").getAsString()), largeur) : List.of();
+            legende = b.has("legende") ? font.split(Component.literal(TouchesJoueur.texte(b.get("legende").getAsString())), largeur) : List.of();
             hauteur = h + 4 + legende.size() * 10;
         }
 

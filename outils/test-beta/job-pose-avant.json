@@ -1,0 +1,33 @@
+﻿{
+    "nom":  "pose-avant",
+    "fil":  "test-beta",
+    "type":  "script",
+    "script":  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+    "arguments":  [
+                      "-Mode",
+                      "partie",
+                      "-MaxMin",
+                      "20",
+                      "-Instance",
+                      "Atheria",
+                      "-Phases",
+                      "pose",
+                      "-JvmArgs",
+                      "Datheria.intro.solo=true -Datheria.hud.captures=oui",
+                      "-Modrinth",
+                      "Atheria-test-reglages",
+                      "-XmxMo",
+                      "5120",
+                      "-SansMods",
+                      "Essential",
+                      "-MainDir",
+                      "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pose-0612\\avant"
+                  ],
+    "verrou":  "file",
+    "client":  true,
+    "priorite":  1,
+    "ram_mo":  1000,
+    "duree_max_min":  35,
+    "attente_max_min":  720,
+    "note":  "Pose refusee a Longoni, scripts serveur avant le correctif (PR 87)"
+}

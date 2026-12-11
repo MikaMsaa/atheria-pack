@@ -1,0 +1,27 @@
+{
+ "nom": "beta-horde5",
+ "fil": "test-beta",
+ "type": "script",
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+ "arguments": [
+  "-Mode",
+  "partie",
+  "-MaxMin",
+  "25",
+  "-Instance",
+  "Atheria",
+  "-Phases",
+  "perf2",
+  "-JvmArgs",
+  "Dmixin.debug.export=true -Datheria.relance=true",
+  "-JarTest",
+  "C:/Users/El-Afdal/Desktop/Atheria Zombie Edition/outils/atheria-correctifs-mod/atheria_correctifs-1.0.5.jar|atheria_correctifs-1.0.4.jar"
+ ],
+ "verrou": "file",
+ "client": true,
+ "priorite": 5,
+ "ram_mo": 5500,
+ "duree_max_min": 30,
+ "attente_max_min": 720,
+ "note": "Correctif connexion The Hordes : le mixin se pose"
+}

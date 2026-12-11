@@ -1,0 +1,11 @@
+option batch abort
+option confirm off
+open Minestrator
+mkdir /zz-desactive/maj-1.1.37-a-poser
+cd /zz-desactive/maj-1.1.37-a-poser
+put "C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\outils\maj-serveur\maj-1.1.37-serveur.zip"
+put "C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\outils\maj-serveur\atheria-monde.jar"
+put "C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\outils\maj-serveur\atheria-recit.jar"
+put "C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\outils\maj-serveur\atheria_accueil-1.0.9.jar"
+ls
+exit

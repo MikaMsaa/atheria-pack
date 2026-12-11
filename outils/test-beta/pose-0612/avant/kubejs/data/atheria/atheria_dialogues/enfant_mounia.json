@@ -1,0 +1,23 @@
+{
+ "pnj": {
+  "nom": "Mounia"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "repos": {
+   "texte": "Le filtre, c'est une bouteille et du coton. Ça marche une fois sur deux. Je passe quand c'est la bonne fois.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} examiner_objet 80"
+    }
+   ]
+  },
+  "debut": {
+   "aiguillage": [
+    {
+     "aller": "repos"
+    }
+   ]
+  }
+ }
+}

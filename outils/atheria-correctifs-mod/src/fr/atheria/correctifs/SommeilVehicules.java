@@ -16,6 +16,8 @@ import minecrafttransportsimulator.entities.instances.EntityVehicleF_Physics;
 // (verifie chaque seconde) et fait de toute facon un tick toutes les 5 s (sol retire, eau qui monte...).
 public final class SommeilVehicules {
     private static final double RAYON = 24;
+    // interrupteur (mesures avant/apres, ou coupure sans retirer le mod) : false = tous les vehicules tiquent comme avant
+    public static volatile boolean ACTIF = true;
     // vehicule -> { prochaine verification (ms), 1 s'il dort }
     private static final Map<EntityVehicleF_Physics, long[]> ETAT = Collections.synchronizedMap(new WeakHashMap<>());
 
@@ -27,7 +29,7 @@ public final class SommeilVehicules {
         if (entite instanceof EntityVehicleF_Physics x) v = x;
         else if (entite instanceof APart p) v = p.vehicleOn;
         else return false;
-        if (v == null || !v.isValid) return false;
+        if (!ACTIF || v == null || !v.isValid) return false;
         long maintenant = System.currentTimeMillis();
         long[] e = ETAT.computeIfAbsent(v, k -> new long[] {0L, 0L});
         if (maintenant >= e[0]) {

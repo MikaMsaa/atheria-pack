@@ -1,0 +1,33 @@
+﻿{
+ "nom": "pk4",
+ "fil": "test-beta",
+ "type": "script",
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+ "arguments": [
+  "-Mode",
+  "partie",
+  "-MaxMin",
+  "30",
+  "-Instance",
+  "Atheria",
+  "-Phases",
+  "parkour",
+  "-JvmArgs",
+  "Datheria.intro.solo=true -Datheria.hud.captures=oui -Datheria.relance=true",
+  "-JarTest",
+  "C:/Users/El-Afdal/AppData/Local/Temp/claude/s/056452569433/scratchpad/recit113/atheria-recit.jar|atheria-recit.jar",
+  "-Sans",
+  "agrandi,clics",
+  "-Modrinth",
+  "Atheria-test-reglages",
+  "-XmxMo",
+  "5120"
+ ],
+ "verrou": "file",
+ "client": true,
+ "priorite": 1,
+ "ram_mo": 3000,
+ "duree_max_min": 65,
+ "attente_max_min": 720,
+ "note": "Modrinth : banc parkour, accroche automatique"
+}

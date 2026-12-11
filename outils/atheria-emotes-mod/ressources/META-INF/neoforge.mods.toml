@@ -1,0 +1,31 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "Tous droits réservés - Atheria Zombie Edition (usage privé du pack)"
+
+[[mods]]
+modId = "atheria_emotes"
+version = "1.0.3"
+displayName = "Atheria Emotes"
+authors = "Atheria"
+description = '''
+Fait jouer les emotes d'Emotecraft aux PNJ (Easy NPC) et aux joueurs pendant les dialogues.
+Cache aussi, pour un joueur seulement, les PNJ dont il a fini l'étape (les autres les voient toujours).
+Côté client seulement : le serveur envoie juste « tel personnage, telle emote » et la liste des PNJ à cacher.
+'''
+
+[[dependencies.atheria_emotes]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.atheria_emotes]]
+modId = "playeranimator"
+type = "required"
+versionRange = "[2.0.0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[mixins]]
+config = "atheria_emotes.mixins.json"

@@ -1,0 +1,29 @@
+{
+ "nom": "beta8",
+ "fil": "test-beta",
+ "type": "script",
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+ "arguments": [
+  "-Mode",
+  "partie",
+  "-MaxMin",
+  "55",
+  "-Instance",
+  "Atheria",
+  "-Phases",
+  "arrivee,beta5",
+  "-JvmArgs",
+  "XX:+UnlockExperimentalVMOptions -XX:G1NewSizePercent=5 -XX:G1MaxNewSizePercent=20 -XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=20 -XX:+UseStringDeduplication -Datheria.intro.solo=true -Datheria.hud.captures=oui",
+  "-JarTest",
+  "C:/Users/El-Afdal/Desktop/Atheria Zombie Edition/outils/atheria-accueil-mod/atheria_accueil-1.0.9.jar|atheria_accueil-1.0.8.jar;C:/Users/El-Afdal/Desktop/Atheria Zombie Edition/outils/atheria-hud-mod/atheria_hud-1.1.9.jar|atheria_hud-1.1.8.jar;C:/Users/El-Afdal/AppData/Local/Temp/claude/s/056452569433/scratchpad/recit113/atheria-recit.jar|atheria-recit.jar",
+  "-Sans",
+  "agrandi,clics"
+ ],
+ "verrou": "file",
+ "client": true,
+ "priorite": 1,
+ "ram_mo": 3000,
+ "duree_max_min": 65,
+ "attente_max_min": 720,
+ "note": "essai 7 : bandage/stimpack sur dalle, captures /bug, bulle PNJ, message objets"
+}

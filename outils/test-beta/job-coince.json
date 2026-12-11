@@ -1,0 +1,23 @@
+{
+ "nom": "beta-coince",
+ "fil": "test-beta",
+ "type": "script",
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+ "arguments": [
+  "-Mode",
+  "partie",
+  "-MaxMin",
+  "25",
+  "-Instance",
+  "Atheria",
+  "-Phases",
+  "coince"
+ ],
+ "verrou": "file",
+ "client": true,
+ "priorite": 1,
+ "ram_mo": 3000,
+ "duree_max_min": 30,
+ "attente_max_min": 720,
+ "note": "Endroits ou les habitants coincent"
+}

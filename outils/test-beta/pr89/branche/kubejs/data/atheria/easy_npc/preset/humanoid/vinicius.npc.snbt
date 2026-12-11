@@ -1,0 +1,95 @@
+{
+	PresetMetadata: {
+		author: "Atheria",
+		category: "Atheria",
+		description: "PNJ de la campagne Atheria : Vinicius.",
+		entityTypeId: "easy_npc:humanoid",
+		name: "Vinicius",
+		variantType: "STEVE",
+		version: "1.0.0"
+	},
+	data: {
+		ActionData: {
+			ActionEventSet: {
+				ON_INTERACTION: [
+					{
+						Type: "OPEN_DEFAULT_DIALOG"
+					}
+				]
+			}
+		},
+		CustomName: '{"text": "Vinicius", "color": "#E8C66A"}',
+		DialogData: {
+			DialogDataSet: [
+				{
+					Buttons: [
+						{
+							Actions: [
+								{
+									Cmd: "/give @initiator atheria:lettre_vinicius 1",
+									PermLevel: 2,
+									Type: "COMMAND"
+								},
+								{
+									Cmd: "vinicius_lettre",
+									Type: "OPEN_NAMED_DIALOG"
+								}
+							],
+							Label: "vinicius_b0",
+							Name: "Prendre sa lettre de réclamation"
+						}
+					],
+					Label: "vinicius",
+					Name: "vinicius",
+					Priority: 5,
+					Texts: [
+						{
+							Text: "Tu sais qui je suis ? Le Ballon d'Or, il était pour moi. Ils me l'ont volé. Je vais ressortir le costume rouge."
+						}
+					]
+				},
+				{
+					Label: "vinicius_lettre",
+					Name: "vinicius_lettre",
+					Priority: -1,
+					Texts: [
+						{
+							Text: "Poste-la. Il doit bien rester quelqu'un pour la lire quelque part."
+						}
+					]
+				},
+				{
+					Label: "repos",
+					Name: "Repos",
+					Priority: 1,
+					Texts: [
+						{
+							Text: "\"Vinícius, balón de playa\" qu'ils disaient ces enfoirés."
+						}
+					]
+				}
+			],
+			Type: "STANDARD"
+		},
+		EasyNPCVersion: 3,
+		Invulnerable: 0b,
+		ObjectiveData: {
+			ObjectiveDataSet: [
+				{
+					Type: "LOOK_AT_PLAYER"
+				},
+				{
+					Type: "LOOK_AT_RESET"
+				}
+			]
+		},
+		PersistenceRequired: 1b,
+		Tags: ["dialogue.vinicius"],
+		VariantType: "STEVE",
+		id: "easy_npc:humanoid",
+		SkinData: {
+			Texture: "atheria:textures/entity/pnj/vinicius.png",
+			Type: "RESOURCE_LOCATION"
+		}
+	}
+}

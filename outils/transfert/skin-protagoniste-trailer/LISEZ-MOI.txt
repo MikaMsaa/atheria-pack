@@ -1,0 +1,25 @@
+Skin du protagoniste du trailer (S) — copie du 06/12/2026, pour les affiches et teasers
+
+Personnage : S, « Steve Survivor » (choix de Mika du 14/11 : S = Steve Survivor, A = Alex Survivor, B = Crafting Dead/Tyreese).
+C'est le survivant au fusil des toits de Mamoudzou (C27 à C33) ; A est la femme rousse, B celui qui tombe.
+
+FICHIER VRAIMENT UTILISÉ dans les plans validés :
+  S_enrichi.png
+  original : C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\skins\enrichis\S_enrichi.png
+  sha256   : abd5f89fb90a713f2c4d438534d503535010b03de999a4d56a1313a5bc1485cc
+  Raison : tous les lanceurs finaux (C01 à C49, S1) ont ENRICHI=1, qui remplace S_steve_survivor.png par S_enrichi.png
+  (scripts\v6\p6_99_style.py). Le journal de C33 le confirme : « YEUX S : skin S_enrichi.png, ligne 4 ».
+
+Format : 64x64 RGBA, bras LARGES (4 px), modèle classique (Steve).
+Deuxième calque : oui, rempli (cheveux, barbe et équipement copiés en 2e couche pour le relief, rendu façon 3D Skin Layers).
+Yeux : peints sur le visage, rangée 4 du visage 8x8 (yeux bleus) ; pas de calque d'yeux séparé.
+Look : cheveux bruns, barbe, veste bleu-vert, deux sangles brunes croisées sur le torse (bandoulière), pantalon sombre.
+
+Équipement dans le trailer (ajouté par la scène, PAS dans le PNG) :
+  - fusil d'assaut (AK, modèle TaCZ) porté en bandoulière dans le dos (port « f3 »), et tenu épaulé/visée en C27 ;
+  - les sangles du torse sont peintes sur le skin.
+
+Autres fichiers de ce dossier :
+  S_enrichi_profondeur.png  carte de profondeur du relief (outil trailer, pas un skin)
+  S_steve_survivor_base.png skin de base avant enrichissement (sha256 a41e42be5c2cf94ebf4a0bafa65af763917ea76d1cbb8a52fc34a6485181bf32),
+                            même personnage, 2e calque plus léger. Pour l'affiche, prendre S_enrichi.png.

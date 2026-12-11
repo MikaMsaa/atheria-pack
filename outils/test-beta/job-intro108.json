@@ -1,0 +1,25 @@
+{
+ "nom": "beta-intro108",
+ "fil": "test-beta",
+ "type": "script",
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+ "arguments": [
+  "-Mode",
+  "multi",
+  "-MaxMin",
+  "12",
+  "-Instance",
+  "Atheria",
+  "-JarTest",
+  "C:/Users/El-Afdal/Desktop/Atheria Zombie Edition/outils/atheria-accueil-mod/atheria_accueil-1.0.8.jar|atheria_accueil-1.0.7.jar",
+  "-ScriptTest",
+  "C:/Users/El-Afdal/AppData/Local/Temp/claude/s/056452569433/scratchpad/pr/kubejs/client_scripts/atheria_intro_video.js|atheria_intro_video.js"
+ ],
+ "verrou": "file",
+ "client": true,
+ "priorite": 1,
+ "ram_mo": 3000,
+ "duree_max_min": 16,
+ "attente_max_min": 720,
+ "note": "Arrivee joueur neuf avec accueil 1.0.8"
+}

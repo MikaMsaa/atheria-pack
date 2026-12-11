@@ -1,0 +1,17 @@
+{
+    "type": "neoforge:add_spawns",
+    "biomes": [
+        "minecraft:mangrove_swamp",
+        "minecraft:swamp",
+        "minecraft:river",
+        "terralith:orchid_swamp"
+    ],
+    "spawners": [
+        {
+            "type": "jurassicreborn:alligatorgar",
+            "weight": 4,
+            "minCount": 1,
+            "maxCount": 3
+        }
+    ]
+}
