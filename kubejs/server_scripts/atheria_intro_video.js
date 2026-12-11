@@ -10,6 +10,12 @@ var INTRO_VIDEO = { maxMs: 240000, attente: {}, video: {}, lancee: {}, ouverte: 
 var INTRO_CASE0 = '2408.5 66 -2759.5 62 0'
 function atheriaIntroPlacer(p) {
   p.server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + INTRO_CASE0)
+  // 11/12 : l'arrivée protégée (atheria_arrivee.js, chargée avant ce script) a noté la position de connexion et y
+  // ramenait le joueur à chaque tick : il n'était pas dans la case 0 pendant le chargement. Elle le tient maintenant ici.
+  if (typeof ARRIVEE !== 'undefined' && ARRIVEE.attente[p.username]) {
+    var a = ARRIVEE.attente[p.username], c = INTRO_CASE0.split(' ')
+    a.x = Number(c[0]); a.y = Number(c[1]); a.z = Number(c[2])
+  }
 }
 
 function atheriaIntroLancer(p, raison) {
