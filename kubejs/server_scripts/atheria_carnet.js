@@ -67,7 +67,7 @@ function atheriaCarnetNoter(p, cle, nom) {
 // d'objets attendent donc leur tour : une à la fois, au calme (ni dialogue ni cinématique), 60 s après la précédente
 // et 45 s après une leçon du didacticiel. La file est gardée dans les données du joueur. Après la première heure,
 // rien ne change : la note sort tout de suite.
-var CARNET_FILE = { periode: 40, ecartMs: 60000, apresLeconMs: 45000, apresAideMs: 15000, dernier: {}, montre: {} }
+var CARNET_FILE = { periode: 40, ecartMs: 60000, ecartAncienMs: 12000, apresLeconMs: 45000, apresAideMs: 15000, dernier: {}, montre: {} }
 
 function atheriaCarnetMontrer(p, o) {
   if (!atheriaCarnetNoter(p, 'atheria_carnet_objets', o[1])) return
@@ -86,15 +86,18 @@ PlayerEvents.inventoryChanged(event => {
     var o = CARNET_OBJETS[i]
     if (!o[0].test(id)) continue
     if (atheriaCarnetListe(p, 'atheria_carnet_objets').indexOf(o[1]) >= 0) return
-    if (typeof atheriaProgDebutant === 'function' && atheriaProgDebutant(p)) {
-      var file = atheriaCarnetListe(p, 'atheria_carnet_file')
-      if (file.indexOf(o[1]) < 0) {
-        // première note de la file : elle laisse passer la fiche de quête (50 s)
-        if (!file.length) CARNET_FILE.dernier[p.username] = Date.now() - 10000
-        file.push(o[1])
-        p.persistentData.putString('atheria_carnet_file', file.join('|'))
-      }
-    } else atheriaCarnetMontrer(p, o)
+    // Revue du chapitre 1 (11/12) : après la première heure la note sortait à l'instant même, donc par-dessus la fiche
+    // de la quête qui venait de donner l'objet (arme et munitions de Kayssi : fiche, deux notes et radio ensemble).
+    // Tout le monde passe maintenant par la file : le débutant attend 60 s entre deux notes, les autres attendent
+    // seulement que les fiches de quête soient passées, puis 12 s entre deux notes.
+    var debutant = typeof atheriaProgDebutant === 'function' && atheriaProgDebutant(p)
+    var file = atheriaCarnetListe(p, 'atheria_carnet_file')
+    if (file.indexOf(o[1]) < 0) {
+      // première note de la file d'un débutant : elle laisse passer la fiche de quête (50 s)
+      if (!file.length && debutant) CARNET_FILE.dernier[p.username] = Date.now() - 10000
+      file.push(o[1])
+      p.persistentData.putString('atheria_carnet_file', file.join('|'))
+    }
     return
   }
 })
@@ -116,7 +119,13 @@ ServerEvents.tick(event => {
         if (typeof DIDA !== 'undefined' && DIDA.dernier[n] && now - DIDA.dernier[n] < CARNET_FILE.apresLeconMs) return
         // une aide des premiers pas (ligne au centre) vient de sortir : la note attend qu'elle soit lue
         if (typeof PPAS !== 'undefined' && PPAS.dernier[n] && now - PPAS.dernier[n] < CARNET_FILE.apresAideMs) return
+      } else {
+        if (typeof atheriaCineProtege === 'function' && atheriaCineProtege(p)) return
+        try { if (typeof ZOOM === 'object' && ZOOM.Protection.protege(p)) return } catch (e) { }
+        if (CARNET_FILE.dernier[n] && now - CARNET_FILE.dernier[n] < CARNET_FILE.ecartAncienMs) return
       }
+      // une fiche de quête est à l'écran : la note attend qu'elle soit passée
+      if (typeof atheriaFichesEnCours === 'function' && atheriaFichesEnCours(p)) return
       var nom = file.shift()
       p.persistentData.putString('atheria_carnet_file', file.join('|'))
       CARNET_FILE.dernier[n] = now

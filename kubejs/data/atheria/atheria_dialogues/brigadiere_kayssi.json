@@ -49,6 +49,9 @@
      "aller": "q_ch1_kayssi_refus",
      "actions": [
       {
+       "commande": "tag {joueur} add q_ch1_kayssi"
+      },
+      {
        "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
       }
      ]
@@ -240,7 +243,7 @@
     {
      "si": {
       "tag": [
-       "q_ch1_kamel"
+       "q_kayssi_convoque"
       ]
      },
      "aller": "q_ch1_kayssi"

@@ -82,6 +82,33 @@
    ],
    "choix": [
     {
+     "texte": "Déposer mes papiers pour le dossier CAF.",
+     "style": "accepter",
+     "si": {
+      "tag": "q_dossier_caf",
+      "sans_tag": "r_dossier_caf_complet"
+     },
+     "aller": "dossier_caf_attente",
+     "actions": [
+      {
+       "commande": "atheria_remise dossier_caf {joueur}"
+      }
+     ]
+    },
+    {
+     "texte": "Déposer mon dossier CAF. Il est complet.",
+     "style": "accepter",
+     "si": {
+      "tag": "r_dossier_caf_complet"
+     },
+     "aller": "dossier_caf_valide",
+     "actions": [
+      {
+       "commande": "atheria_remise dossier_caf {joueur}"
+      }
+     ]
+    },
+    {
      "texte": "Toucher l'allocation CAF",
      "style": "accepter",
      "si": {
@@ -193,6 +220,39 @@
    "actions": [
     {
      "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
+    }
+   ]
+  },
+  "dossier_caf_attente": {
+   "lignes": [
+    {
+     "texte": "Il manque le recto-verso du document qui existe plus."
+    },
+    {
+     "texte": "Le guichet ferme dans sept minutes. Ça fait six ans qu'il est fermé, mais l'horaire, c'est l'horaire."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_consulter_tablette 60"
+    }
+   ]
+  },
+  "dossier_caf_valide": {
+   "lignes": [
+    {
+     "texte": "Dossier validé."
+    },
+    {
+     "texte": "...Je croyais que c'était une légende."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_consulter_tablette 60"
     }
    ]
   }

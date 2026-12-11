@@ -43,8 +43,25 @@ var REMISES = {
     ichame: ['Ichame', 'au ponton des Pêcheurs du Sud', ['4C75AB', '4B521F']],
     foundi: ['le Foundi Flat', 'à la station des veilleurs', ['71F750']],
     bacar: ['Bacar B.', 'au péage de la RN1', ['21A3B8']],
-    eniy: ['Eniy', 'à son étal de Longoni', ['08AB34']]
+    eniy: ['Eniy', 'à son étal de Longoni', ['08AB34']],
+    // Revue du chapitre 1 (11/12) : la « Corvée de citoyenneté » (32 pierres taillées, 16 lingots de fer) partait toute
+    // seule de l'inventaire, n'importe où, alors que le repère envoyait à un « chantier » au-dessus de l'eau du port.
+    // C'est Mzé Chébani qui l'explique et qui reçoit les matériaux, aux Ateliers.
+    mze: ['Mzé Chébani', 'aux Ateliers de Longoni', ['06C416']]
   },
+  // étapes dont un dialogue doit savoir qu'elles sont en cours : [tag porté tant que la quête est ouverte et pas finie, quête]
+  ouvertes: [
+    ['q_corvee', '06C4167A8B705FE2'],
+    ['q_dossier_caf', '2ED5CAB404CB326D'],
+    // Kayssi ne fait sa proposition qu'une fois l'étape « Choix exclusif » ouverte (caisse livrée et archives réunies) :
+    // avant, elle la faisait dès la rencontre avec Kamel, et l'étape se validait toute seule plus tard, sans la voir.
+    ['q_kayssi_convoque', '39FBED3BC64098C7']
+  ],
+  // Dossier CAF (revue du chapitre 1) : les quatre papiers se remettent au Brigadier Rayek, un par un ou tous ensemble
+  // (/atheria_remise dossier_caf). Avant, chaque papier disparaissait de l'inventaire dès qu'il était ramassé, et les
+  // répliques de Rayek citées par la quête ne se jouaient jamais.
+  dossier: { quete: '2ED5CAB404CB326D', pret: 'r_dossier_caf', complet: 'r_dossier_caf_complet',
+    noms: { 'atheria:fiche_quarantaine': 'la fiche de quarantaine signée', 'atheria:photo_identite': 'la photo d\'identité', 'atheria:justificatif': 'le justificatif de domicile', 'atheria:rib': 'le RIB' } },
   rappel: {},   // joueur:pnj -> tick du dernier rappel à l'écran
   // achats chez un PNJ que le récit impose : [tag lu par le dialogue, quête, tâche, objet] ; tag tant que l'étape attend
   // l'objet et que le joueur ne l'a pas. La copie de la cassette « version Eniy » (archive 6) s'achète 10 bons chez Eniy :
@@ -140,6 +157,7 @@ function remisesQuetesManuelles() {
   Object.keys(l).forEach(k => l[k].forEach(q => { m[String(q.getCodeString())] = true }))
   REMISES.groupes.forEach(g => { m[g[1]] = true })
   REMISES.liste.forEach(r => { m[r[1]] = true })
+  m[REMISES.dossier.quete] = true
   REMISES.manuelles = m; REMISES.manuellesF = remisesJ().F.INSTANCE
   return m
 }
@@ -197,6 +215,55 @@ function remiseRappel(p, cle, texte) {
   if (typeof atheriaHudAction === 'function') atheriaHudAction(p, 'minecraft:bundle', texte, 'vert')
 }
 
+// ---------- dossier CAF ----------
+// où en est le dossier : papiers encore attendus que le joueur porte (sur_soi) ou n'a pas (manque) ; null si l'étape est fermée
+function remiseDossierEtat(p) {
+  var J = remisesJ(), f = J.F.INSTANCE, td = J.TD.get(p), D = REMISES.dossier
+  var q = f.getQuest(J.P.parseCodeString(D.quete))
+  if (!q || !td || td.isLocked() || td.isCompleted(q) || !td.canStartTasks(q)) return null
+  var sources = qautoSources(p), r = { sur_soi: [], manque: [], sources: sources }
+  q.getTasks().forEach(t => {
+    if (td.isCompleted(t) || !(t instanceof qautoJ().ItemTask)) return
+    var s = null
+    sources.forEach(x => { if (!s && !x.pile.isEmpty() && t.test(x.pile)) s = x })
+    if (s) r.sur_soi.push({ tache: t, source: s, id: String(s.pile.id) })
+    else {
+      var id = ''
+      Object.keys(D.noms).forEach(k => { try { if (!id && t.test(Item.of(k))) id = k } catch (e) { } })
+      r.manque.push(id)
+    }
+  })
+  return r
+}
+
+// Rayek prend les papiers que le joueur porte ; renvoie 2 si le dossier est complet, 1 si des papiers ont été pris, 0 sinon
+function remiseDossier(p) {
+  var D = REMISES.dossier, etat = remiseDossierEtat(p)
+  if (!etat) return 0
+  var J = remisesJ(), td = J.TD.get(p), pris = []
+  etat.sur_soi.forEach(x => {
+    x.source.prendre(1)
+    td.addProgress(x.tache, 1)
+    pris.push(D.noms[x.id] || x.id)
+  })
+  p.tags.remove(D.pret)
+  p.tags.remove(D.complet)
+  if (etat.manque.length == 0 && pris.length > 0) {
+    console.info('[Atheria remise] ' + p.username + ' : dossier CAF complet')
+    return 2
+  }
+  var manque = etat.manque.map(id => D.noms[id] || 'un papier')
+  // la ligne passe 8 s plus tard : envoyée tout de suite, elle s'affichait derrière le dialogue de Rayek (vrai jeu, 11/12)
+  var texteManque = (pris.length ? 'Remis à Rayek : ' + pris.join(', ') + '. ' : '') + 'Il manque encore : ' + manque.join(', ') + '.'
+  var nomJ = '' + p.username
+  p.server.scheduleInTicks(160, () => {
+    var j = p.server.getPlayerList().getPlayerByName(nomJ)
+    if (j && typeof atheriaHudAction === 'function') atheriaHudAction(j, 'minecraft:paper', texteManque, 'ambre')
+  })
+  console.info('[Atheria remise] ' + p.username + ' : dossier CAF, ' + pris.length + ' papier(s) remis, ' + manque.length + ' manquant(s)')
+  return pris.length ? 1 : 0
+}
+
 PlayerEvents.tick(event => {
   var p = event.player
   if (p.tickCount % 40 != 31) return
@@ -231,6 +298,26 @@ PlayerEvents.tick(event => {
       if (!pret && a) p.tags.remove(tag)
     })
   } catch (e) { console.error('[Atheria remise] livraisons ' + p.username + ' : ' + e) }
+  try {
+    var J2 = remisesJ(), f2 = J2.F.INSTANCE, td2 = J2.TD.get(p)
+    REMISES.ouvertes.forEach(o => {
+      var q = f2.getQuest(J2.P.parseCodeString(o[1]))
+      var ok = !!q && !!td2 && !td2.isLocked() && !td2.isCompleted(q) && td2.canStartTasks(q)
+      var a = p.tags.contains(o[0])
+      if (ok && !a) p.tags.add(o[0])
+      if (!ok && a) p.tags.remove(o[0])
+    })
+    var etatD = remiseDossierEtat(p), pret = !!etatD && etatD.sur_soi.length > 0, aD = p.tags.contains(REMISES.dossier.pret)
+    if (pret && !aD) p.tags.add(REMISES.dossier.pret)
+    if (!pret && aD) p.tags.remove(REMISES.dossier.pret)
+    // tout ce qui manque est sur lui : le dialogue de Rayek propose alors « dossier complet » (tag lu avant la remise,
+    // pour que la réplique « Dossier validé » ne dépende pas de l'ordre des commandes du dialogue)
+    var complet = pret && etatD.manque.length == 0, aC = p.tags.contains(REMISES.dossier.complet)
+    if (complet && !aC) p.tags.add(REMISES.dossier.complet)
+    if (!complet && aC) p.tags.remove(REMISES.dossier.complet)
+    // tous les papiers qui manquent sont sur lui : un rappel, une fois par quart d'heure
+    if (etatD && etatD.sur_soi.length > 0 && etatD.manque.length == 0) remiseRappel(p, 'dossier', 'Ton dossier CAF est complet. Porte-le au Brigadier Rayek, à la Porte RN1.')
+  } catch (e) { console.error('[Atheria remise] étapes ouvertes ' + p.username + ' : ' + e) }
   REMISES.achats.forEach(r => {
     var ok = false
     try { ok = remisePossible(p, [r[0], r[1], r[2], null, []]) && pitieCompte(p, r[3]) == 0 } catch (e) { }
@@ -291,6 +378,9 @@ ServerEvents.commandRegistry(event => {
       return 1
     })))
   })
+  racine.then(Commands.literal('dossier_caf').then(Commands.argument('joueur', Arguments.PLAYER.create(event)).executes(ctx => {
+    try { return remiseDossier(Arguments.PLAYER.getResult(ctx, 'joueur')) } catch (e) { console.error('[Atheria remise] dossier_caf : ' + e); return 0 }
+  })))
   Object.keys(REMISES.livraisons).forEach(k => {
     racine.then(Commands.literal('livrer_' + k).then(Commands.argument('joueur', Arguments.PLAYER.create(event)).executes(ctx => {
       try { return remiseLivrer(Arguments.PLAYER.getResult(ctx, 'joueur'), k) } catch (e) { console.error('[Atheria remise] livrer_' + k + ' : ' + e); return 0 }

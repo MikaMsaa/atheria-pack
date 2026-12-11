@@ -5,6 +5,7 @@
 // la liste s'affiche à l'écran (note du HUD), avec le nom de Rayade, et l'archive 2 est donnée à qui fait l'étape.
 // L'archive 2 n'est plus dans le coffre du bateau (REMISES.retraits, atheria_remises_pnj.js).
 var PANNEAU = {
+  enCours: {},
   pos: [2543, 67, -3064],
   poteau: [2543, 66, -3064],
   bloc: 'supplementaries:notice_board[facing=west]',
@@ -43,9 +44,20 @@ BlockEvents.rightClicked(event => {
   // l'archive 2 (la liste recopiée) pour qui fait l'étape et ne l'a pas encore
   try {
     var r = [null, PANNEAU.quete, PANNEAU.tache, null, []]
-    if (remisePossible(p, r) && pitieCompte(p, PANNEAU.objet) == 0) {
-      p.give(PANNEAU.objet)
-      console.info('[Atheria panneau] ' + p.username + ' lit le panneau des exécutions')
+    var nomJ = '' + p.username, now = Date.now()
+    if (remisePossible(p, r) && pitieCompte(p, PANNEAU.objet) == 0 && !(PANNEAU.enCours[nomJ] && now - PANNEAU.enCours[nomJ] < 21000)) {
+      // 11/12 (vrai jeu) : la liste, la page de l'archive, la page de la quête et le nouvel objectif arrivaient ensemble.
+      // La liste se lit d'abord (la note reste 17 s à l'écran) ; l'archive, donc la fiche de la quête, arrive 19 s plus tard (essai du 11/12 : à 15 s la fiche recouvrait encore la fin de la note).
+      // (attente gardée en mémoire : un joueur qui se déconnecte pendant ces 19 s reclique simplement au retour)
+      PANNEAU.enCours[nomJ] = now
+      var srv = p.server
+      srv.scheduleInTicks(380, () => {
+        delete PANNEAU.enCours[nomJ]
+        var j = srv.getPlayerList().getPlayerByName(nomJ)
+        if (!j) return
+        if (pitieCompte(j, PANNEAU.objet) == 0) j.give(PANNEAU.objet)
+        console.info('[Atheria panneau] ' + nomJ + ' lit le panneau des exécutions')
+      })
     }
   } catch (e) { console.error('[Atheria panneau] ' + e) }
   event.cancel()

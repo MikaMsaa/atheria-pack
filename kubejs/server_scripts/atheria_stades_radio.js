@@ -28,6 +28,8 @@ ServerEvents.tick(event => {
     // premier passage (joueur existant ou nouveau) : on note le stade sans rien dire
     if (annonce < 1) { d.putInt('atheria_stade_annonce', s); return }
     if (s <= annonce) return
+    // le stade monte souvent à la fin d'une quête : la radio attend que la fiche de quête soit passée (nouvel essai 10 s après)
+    if (typeof atheriaFichesEnCours === 'function' && atheriaFichesEnCours(p)) return
     d.putInt('atheria_stade_annonce', s)
     var texte = STADES_RADIO[s]
     if (texte && typeof atheriaHud === 'function') atheriaHud(p, { t: 'radio', src: 'balise', texte: texte, accent: '', tous: true })
