@@ -283,6 +283,9 @@ BlockEvents.placed(event => {
   var p = event.entity
   if (!p || !p.isPlayer()) return
   var id = String(event.block.id)
+  // pose refusée par la protection des lieux (atheria_protection.js annule l'événement de son côté) : rien n'est posé,
+  // donc rien n'est validé. Avant, une porte refusée dans le hameau validait quand même « Un toit, deux neurones ».
+  try { if (typeof atheriaProtectionRefuse === 'function' && atheriaProtectionRefuse(p, event.block)) return } catch (e) { console.warn('[Atheria campagne] pose : ' + e) }
   if (id.endsWith('_door')) p.addTag('pose_porte')
   else if (id.endsWith('_bed') || id.startsWith('comforts:')) p.addTag('pose_lit')
   else if (id.endsWith('chest') || id.endsWith('barrel')) p.addTag('pose_coffre')
