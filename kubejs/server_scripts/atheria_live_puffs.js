@@ -38,14 +38,23 @@ function puffsDebout(level, x, y, z) {
   return bas.isSolid() && bas.getFluidState().isEmpty() && !a.isSolid() && a.getFluidState().isEmpty() && !b.isSolid() && b.getFluidState().isEmpty()
 }
 
-// cherche une cachette au sol autour de la base (pas sur un toit, pas dans l'eau)
+// dans une zone que l'histoire tient fermée (l'intérieur du CHM avant la dernière nuit, la tour Somaco), ou à moins de
+// 3 blocs : personne ne pourrait le ramasser, et la chasse ne pourrait plus être finie
+function puffsFerme(x, y, z) {
+  if (typeof ZONES_HISTOIRE === 'undefined') return false
+  return ZONES_HISTOIRE.some(zh => !zh.hors && zh.cle != 'longoni' && zh.boites.some(b =>
+    x >= Math.min(b[0], b[3]) - 3 && x <= Math.max(b[0], b[3]) + 3 && y >= Math.min(b[1], b[4]) && y <= Math.max(b[1], b[4]) &&
+    z >= Math.min(b[2], b[5]) - 3 && z <= Math.max(b[2], b[5]) + 3))
+}
+
+// cherche une cachette au sol autour de la base (pas sur un toit, pas dans l'eau, pas dans une zone fermée)
 function puffsCachette(level, bx, bz) {
   var secours = null
   for (var essai = 0; essai < 30; essai++) {
     var x = bx + Math.floor(Math.random() * 17) - 8, z = bz + Math.floor(Math.random() * 17) - 8
     if (!level.isLoaded(ATHERIA_BP.containing(x, 64, z))) return null
     var y = atheriaHauteur(level, x, z)
-    if (y < 62 || !puffsDebout(level, x, y, z)) continue
+    if (y < 62 || puffsFerme(x, y, z) || !puffsDebout(level, x, y, z)) continue
     if (!secours) secours = [x, y, z]
     // sur un toit : bien plus haut que le sol à 5 blocs autour
     var autour = [[5, 0], [-5, 0], [0, 5], [0, -5]].map(o => atheriaHauteur(level, x + o[0], z + o[1]))
