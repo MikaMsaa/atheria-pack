@@ -40,6 +40,12 @@ BlockEvents.rightClicked(event => {
   if ('' + event.hand != 'MAIN_HAND') return
   var k = event.block, p = event.player, a = PANNEAU.pos
   if (!p || k.x != a[0] || k.y != a[1] || k.z != a[2] || String(k.level.dimension) != 'minecraft:overworld') return
+  atheriaPanneauClic(p)
+  event.cancel()
+})
+
+// le clic sur le panneau, par son bloc ou par le grand panneau dessiné autour (atheria_tableaux_decor.js)
+function atheriaPanneauClic(p) {
   atheriaHudNoteDemandee(p, PANNEAU.titre, PANNEAU.texte, 'Quai')
   // l'archive 2 (la liste recopiée) pour qui fait l'étape et ne l'a pas encore
   try {
@@ -60,5 +66,4 @@ BlockEvents.rightClicked(event => {
       })
     }
   } catch (e) { console.error('[Atheria panneau] ' + e) }
-  event.cancel()
-})
+}
