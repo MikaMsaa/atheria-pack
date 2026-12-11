@@ -67,11 +67,12 @@ function atheriaCarnetNoter(p, cle, nom) {
 // d'objets attendent donc leur tour : une à la fois, au calme (ni dialogue ni cinématique), 60 s après la précédente
 // et 45 s après une leçon du didacticiel. La file est gardée dans les données du joueur. Après la première heure,
 // rien ne change : la note sort tout de suite.
-var CARNET_FILE = { periode: 40, ecartMs: 60000, apresLeconMs: 45000, dernier: {} }
+var CARNET_FILE = { periode: 40, ecartMs: 60000, apresLeconMs: 45000, apresAideMs: 15000, dernier: {}, montre: {} }
 
 function atheriaCarnetMontrer(p, o) {
   if (!atheriaCarnetNoter(p, 'atheria_carnet_objets', o[1])) return
   routeXp(p, 10)
+  CARNET_FILE.montre[String(p.username)] = Date.now()
   atheriaHud(p, { t: 'note', titre: o[1], texte: o[2] })
   p.server.runCommandSilent('playsound minecraft:item.book.page_turn player ' + p.username + ' ~ ~ ~ 0.8 1')
   console.info('[Atheria carnet] ' + p.username + ' : note « ' + o[1] + ' »')
@@ -113,6 +114,8 @@ ServerEvents.tick(event => {
         if (!CARNET_FILE.dernier[n]) { CARNET_FILE.dernier[n] = now - 10000; return }
         if (CARNET_FILE.dernier[n] && now - CARNET_FILE.dernier[n] < CARNET_FILE.ecartMs) return
         if (typeof DIDA !== 'undefined' && DIDA.dernier[n] && now - DIDA.dernier[n] < CARNET_FILE.apresLeconMs) return
+        // une aide des premiers pas (ligne au centre) vient de sortir : la note attend qu'elle soit lue
+        if (typeof PPAS !== 'undefined' && PPAS.dernier[n] && now - PPAS.dernier[n] < CARNET_FILE.apresAideMs) return
       }
       var nom = file.shift()
       p.persistentData.putString('atheria_carnet_file', file.join('|'))

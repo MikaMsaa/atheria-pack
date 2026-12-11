@@ -26,6 +26,7 @@ var PPAS = {
   carnetAutoSec: 600,
   sansBakouSec: 900,
   ecartMs: 9000,                       // jamais deux lignes à moins de 9 s
+  ecartNoteMs: 15000,                  // ni une ligne et une note d'objet à moins de 15 s
   bakoutoubo: [2413.5, -2762.5],       // atheria_pnj_quete.js
   caseBoite: [2406, 2410, -2761, -2758],
   porte: [2410, 66, -2760],
@@ -70,6 +71,8 @@ function ppasMontrer(p, id) {
   if (PPAS.dernier[n] && now - PPAS.dernier[n] < PPAS.ecartMs) return false
   // une bannière du didacticiel vient de sortir : on attend qu'elle soit lue
   if (typeof DIDA !== 'undefined' && DIDA.dernier[n] && now - DIDA.dernier[n] < PPAS.ecartMs) return false
+  // une note d'objet (papier à gauche, atheria_carnet.js) vient de sortir : même attente
+  if (typeof CARNET_FILE !== 'undefined' && CARNET_FILE.montre && CARNET_FILE.montre[n] && now - CARNET_FILE.montre[n] < PPAS.ecartNoteMs) return false
   PPAS.dernier[n] = now
   ppasAppris(p, id)
   p.sendData('atheria_indice', { texte: PPAS.textes[id], delai: 0, duree: 7.5 })
