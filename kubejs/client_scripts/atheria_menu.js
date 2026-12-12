@@ -5,9 +5,9 @@ var ATHERIA_ECRAN_PAUSE = /\.PauseScreen@/
 var ATHERIA_FOND = 'atheria:textures/gui/fond_menu.png'
 var ATHERIA_VOILE = -1728053248 // noir à 60 %
 
-// REJOINDRE (Mika 22/11) : remplace MULTIJOUEUR et connecte directement au serveur Atheria (Minestrator).
+// REJOINDRE (Mika 22/11) : remplace MULTIJOUEUR. Adresse en lettres depuis le 12/12 (enregistrement SRV vers 5031.mystrator.com:28416 ; l'IP 91.197.6.18:28416 marche toujours) et connecte directement au serveur Atheria (Minestrator).
 // Le bouton MULTIJOUEUR est masqué dans la mise en page FancyMenu ; SOLO reste une partie normale.
-var ATHERIA_SERVEUR = { nom: 'Atheria Zombie Edition', adresse: '91.197.6.18:28416' }
+var ATHERIA_SERVEUR = { nom: 'Atheria Zombie Edition', adresse: 'AtheriaZombies.minesr.com' }
 function atheriaAjouterRejoindre(event, ecran, x, y) {
   var ImageButton = Java.loadClass('net.minecraft.client.gui.components.ImageButton')
   var WidgetSprites = Java.loadClass('net.minecraft.client.gui.components.WidgetSprites')
