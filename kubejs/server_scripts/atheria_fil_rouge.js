@@ -423,7 +423,8 @@ FIL.lueurZones = {
 // lance le zoom de repérage ; renvoie true s'il est parti
 function atheriaFilZoom(p, e) {
   if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return false   // pas de zoom pendant l'attaque de Longoni
-  var l = atheriaFilLieu(p, e.hex)
+  // pas de plan de repérage vers un coffre à fouiller (PR 90) : seulement vers les lieux fixes de l'histoire
+  var l = FIL.etapes[e.hex] ? atheriaFilLieu(p, e.hex) : null
   if (!l || typeof ZOOM !== 'object' || typeof lcChemin !== 'function') return false
   // étape en cours loin du PNJ (corvée) ou choix entre deux PNJ : pas de plan qui désigne l'un des deux
   if (!e.force && atheriaFilEnCours(p, e.hex)) return false
@@ -534,10 +535,47 @@ function atheriaFilPassages(p, l) {
   return pts
 }
 
+// 8/12 (test nouveau joueur, Mika : « un joueur qui lit peu ou pas du tout ») : les étapes « fouille les coffres »
+// (batterie, bidon, photo du bouchon, papiers du dossier CAF, antifongique : atheria_quetes_pitie.js) n'avaient pas de lieu,
+// donc ni piste ni distance. Leur lieu devient le coffre Lootr le plus proche que le joueur n'a pas encore ouvert (près
+// d'une épave pour la photo du bouchon), cherché dans les tronçons chargés autour de lui.
+FIL.fouille = { rayon: 4, cache: {}, ms: 8000 }
+function atheriaFilFouille(p, hex) {
+  if (typeof PITIE !== 'object' || typeof pitieManque !== 'function') return null
+  var r = null
+  PITIE.regles.forEach(x => { if (!r && x[0] == hex && pitieManque(p, x) > 0) r = x })
+  if (!r) return null
+  var nom = String(p.username), c = FIL.fouille.cache[nom], maint = Date.now()
+  if (c && c.hex == hex && c.t > maint - FIL.fouille.ms) return c.l
+  var vus = String(p.persistentData.getString(PITIE.vus) || ''), lv = p.level, src = lv.getChunkSource()
+  var epaves = []
+  if (r[5] && r[5].pres) {
+    var AABB = Java.loadClass('net.minecraft.world.phys.AABB'), R = FIL.fouille.rayon * 16 + 32
+    lv.getEntities(null, new AABB(p.x - R, p.y - 24, p.z - R, p.x + R, p.y + 24, p.z + R)).forEach(e => { if (String(e.type) == r[5].pres) epaves.push([e.x, e.z]) })
+  }
+  var mieux = null, cx0 = Math.floor(p.x) >> 4, cz0 = Math.floor(p.z) >> 4, n = FIL.fouille.rayon
+  for (var cx = cx0 - n; cx <= cx0 + n; cx++) for (var cz = cz0 - n; cz <= cz0 + n; cz++) {
+    var ch = src.getChunkNow(cx, cz)
+    if (!ch) continue
+    ch.getBlockEntities().values().forEach(be => {
+      var cle = null
+      try { cle = String(be.getInfoUUID()).substring(0, 13) } catch (e) { return }
+      if (!cle || vus.indexOf(cle) >= 0) return
+      var bp = be.getBlockPos(), dx = bp.x + 0.5 - p.x, dz = bp.z + 0.5 - p.z, d = dx * dx + dz * dz + (bp.y - p.y) * (bp.y - p.y) * 4
+      // la photo du bouchon : un coffre près d'une épave compte comme 4 fois plus proche
+      if (epaves.some(v => (v[0] - bp.x) * (v[0] - bp.x) + (v[1] - bp.z) * (v[1] - bp.z) < r[5].rayon * r[5].rayon)) d /= 16
+      if (!mieux || d < mieux.d) mieux = { d: d, x: bp.x, y: bp.y, z: bp.z }
+    })
+  }
+  var l = mieux ? [mieux.x, mieux.z, 'Coffre à fouiller', null, null, '', mieux.y + 0.5] : null
+  FIL.fouille.cache[nom] = { hex: hex, t: maint, l: l }
+  return l
+}
+
 function atheriaFilPiste(p, hex) {
   var l = atheriaFilLieu(p, hex)
   if (!l || p.isPassenger() || (typeof ZOOM === 'object' && ZOOM.Protection.protege(p))) return false
-  if (atheriaFilDistance(p, l) < 6) return false
+  if (atheriaFilDistance(p, l) < (FIL.etapes[hex] ? 6 : 2)) return false
   var nomJ = String(p.username), maint = Date.now()
   if ((FIL.piste.derniere[nomJ] || 0) > maint - 3500) return false
   FIL.piste.derniere[nomJ] = maint
@@ -566,7 +604,7 @@ NetworkEvents.dataReceived('atheria_piste', event => {
   try {
     if (p.isSpectator()) return
     var e = atheriaFilEtape(p)
-    if (e && e.quete && FIL.etapes[e.hex]) atheriaFilPiste(p, e.hex)
+    if (e && e.quete && atheriaFilLieu(p, e.hex)) atheriaFilPiste(p, e.hex)
   } catch (x) {
     console.error('[Atheria fil rouge] piste ' + p.username + ' : ' + x)
   }
@@ -631,9 +669,11 @@ function filDateTexte(ms) {
   return jours[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + mois[d.getUTCMonth()] + ', ' + d.getUTCHours() + ' h (heure de Paris)'
 }
 
+// lieu de l'étape : fixe (FIL.etapes, ou sa suite selon l'avancée) ou, pour une fouille, le coffre le plus proche pas
+// encore ouvert (PR 90, atheriaFilFouille)
 function atheriaFilLieu(p, hex) {
   var l = FIL.etapes[hex]
-  if (!l) return null
+  if (!l) return typeof atheriaFilFouille === 'function' ? atheriaFilFouille(p, hex) : null
   try { if (p && FIL.suites[hex]) return FIL.suites[hex](p) || l } catch (e) { }
   return l
 }
@@ -802,7 +842,7 @@ ServerEvents.tick(event => {
       // le lieu de l'étape vient de changer (la caisse est ramassée, une archive est trouvée) : la consigne suivante
       // s'affiche tout de suite, avec la piste, et le compte des rappels repart
       var lieuNom = (atheriaFilLieu(p, e.hex) || [0, 0, ''])[2]
-      if (s.lieu != null && s.lieu != lieuNom) {
+      if (s.lieu != null && s.lieu != lieuNom && FIL.etapes[e.hex] && atheriaFilLieu(p, e.hex)) {
         var ls = atheriaFilLieu(p, e.hex)
         p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + p.username + ' ~ ~ ~ 0.45 0.8')
         atheriaHudAction(p, 'atheria:carnet_survivant', ls[5] || ('Ensuite : ' + ls[2] + '.'), 'ambre')
@@ -849,9 +889,11 @@ ServerEvents.tick(event => {
       atheriaFilAppel(p, e, now)
       // 7/12 (Mika : « un joueur qui lit peu ou pas du tout ») : pendant sa première heure, la piste au sol repart
       // toute seule toutes les 40 s vers l'étape, sans Tab à tenir ; ensuite seulement sur Tab, au zoom et aux rappels
-      if (FIL.etapes[e.hex] && typeof atheriaProgDebutant === 'function' && atheriaProgDebutant(p)) {
+      if (typeof atheriaProgDebutant === 'function' && atheriaProgDebutant(p)) {
+        var lp = atheriaFilLieu(p, e.hex)
         s.piste = (s.piste || 0) + 1
-        if (s.piste % 2 == 0 && atheriaFilDistance(p, atheriaFilLieu(p, e.hex)) > 12 && !atheriaFilEnCours(p, e.hex)) atheriaFilPiste(p, e.hex)
+        // une fouille : la piste vers le coffre le plus proche, même à moins de 12 m (il est souvent à deux pas)
+        if (lp && s.piste % 2 == 0 && atheriaFilDistance(p, lp) > (FIL.etapes[e.hex] ? 12 : 4) && !atheriaFilEnCours(p, e.hex)) atheriaFilPiste(p, e.hex)
       }
     } catch (x) {
       console.error('[Atheria fil rouge] ' + p.username + ' : ' + x)
