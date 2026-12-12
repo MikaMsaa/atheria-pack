@@ -18,6 +18,8 @@ function atheriaHudRadio(joueur, src, texte, accent) {
 // tard (découverte progressive, atheria_progressif.js)
 function atheriaHudRadioTous(server, src, texte, accent) {
   server.players.forEach(p => atheriaHud(p, { t: 'radio', src: src, texte: texte, accent: accent || '', tous: true }))
+  // copie illustrée sur le Discord (atheria_discord.js) : le mod choisit les sources à recopier
+  if (typeof atheriaDiscord === 'function') atheriaDiscord(D => D.radio(src, accent || '', texte))
 }
 
 // Tous les joueurs de la dimension à moins de « rayon » blocs du point

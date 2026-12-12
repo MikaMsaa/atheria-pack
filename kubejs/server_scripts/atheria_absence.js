@@ -28,6 +28,8 @@ function atheriaJournal(server, icone, texte, couleur, auteur) {
     var j = atheriaJournalLire(server)
     j.faits.push({ t: Date.now(), i: icone || 'minecraft:paper', x: texte, c: couleur || 'ambre', a: auteur ? String(auteur) : '' })
     atheriaJournalEcrire(server, j)
+    // le même fait part en brève dans « Mayotte Dernière », le journal du soir sur Discord
+    if (typeof atheriaDiscord === 'function') atheriaDiscord(D => D.breve(texte))
   } catch (e) {
     console.warn('[Atheria absence] journal : ' + e)
   }
