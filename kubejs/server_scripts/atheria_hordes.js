@@ -96,6 +96,8 @@ ServerEvents.tick(event => {
     HORDE.etat.active = true
     HORDE.etat.jour = jour
     server.persistentData.putInt('atheria_horde_nuit', jour)
+    if (typeof atheriaDiscord === 'function') atheriaDiscord(D => D.danger('Nuit de horde sur l\'île',
+      'Le bruit porte loin cette nuit. Chaque infecté abattu se paye à l\'aube, et tenir jusqu\'au jour rapporte plus.'))
     server.players.forEach(p => {
       atheriaHordeFiche(p, jour).putBoolean('atheria_horde_paye', false)
       atheriaHudBanniere(p, 'danger', 'Nuit de horde', 'Ils arrivent',

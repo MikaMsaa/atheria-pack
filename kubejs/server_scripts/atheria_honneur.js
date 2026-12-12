@@ -113,6 +113,8 @@ function atheriaHonneurTourner(server, e) {
   if (noms.length) {
     atheriaHudRadioTous(server, 'primes', '« Têtes mises à prix cette semaine : ' + noms.map(n => n + ' (' + cibles[n].prime + ' bons)').join(', ') + '. Payé à qui les abat hors des zones sûres. »')
     noms.forEach(n => { if (journal) atheriaJournal(server, 'minecraft:skeleton_skull', n + ' est mis à prix pour la semaine : ' + cibles[n].prime + ' bons CAF sur sa tête.', 'rouge', n) })
+    if (journal && typeof atheriaDiscord === 'function') noms.forEach(n => atheriaDiscord(D => D.recherche(n, cibles[n].prime,
+      'Premier du tableau d\'honneur la semaine passée. Payé à qui l\'abat hors des zones sûres, jusqu\'à lundi.')))
   }
   e.cibles = cibles
   e.semaine = w
@@ -231,6 +233,7 @@ function atheriaHonneurPrimeAbattu(k, v) {
   if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(k, 'prime_honneur', c.prime)
   HONNEUR.prime.butin.forEach(o => server.runCommandSilent('give ' + k.username + ' ' + o[0] + ' ' + o[1]))
   atheriaHudRadioTous(server, 'primes', '« ' + k.username + ' a abattu ' + v.username + ' et touche sa prime de la semaine : ' + c.prime + ' bons CAF. »')
+  if (typeof atheriaDiscord === 'function') atheriaDiscord(D => D.primeTouchee(k.username, v.username, c.prime))
   atheriaHudBanniere(k, 'quete', 'Prime touchée', v.username + ' est tombé', c.prime + ' bons CAF et un butin de prime.')
   if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:skeleton_skull', k.username + ' a abattu ' + v.username + ', mis à prix pour la semaine, et touché ' + c.prime + ' bons CAF.', 'or')
 }
