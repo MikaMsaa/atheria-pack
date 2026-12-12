@@ -1,6 +1,6 @@
 // Atheria - arrivée d'un nouveau survivant (Mika 2/12), avec le mod atheria_accueil :
 //  - à la fin du zoom d'intro : réveil dans la case 0, puis le chien du hameau (visible par ce joueur seul)
-//    le mène à Bakoutoubo, puis à la porte RN1 de Longoni, et reste avec lui jusqu'à la fin du prologue ;
+//    le mène à Bakoutoubo, puis à la porte du district de Longoni, et reste avec lui jusqu'à la fin du prologue ;
 //  - au checkpoint de la PAF (tag q_ch1_checkpoint, près du brigadier Rayek) : photo d'identité et carte de survivant ;
 //  - la mention « Droits CAF » de la carte suit la quête « Dossier CAF ».
 // atheria_intro_video.js appelle atheriaAccueilReveil(p) quand la partie en direct de l'intro démarre.

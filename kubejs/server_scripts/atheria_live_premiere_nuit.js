@@ -4,7 +4,7 @@
 // soirée live n'est en cours (sinon : la nuit de horde suivante). Elle s'appuie sur le cadre des soirées (atheria_live.js) :
 // présence, récompenses, insigne, joueurs absents payés à la connexion, nettoyage.
 // Déroulé :
-//  1. haut-parleur de la PAF : une horde monte par la RN1, tous les survivants à la Porte RN1 ; six gardes de la PAF
+//  1. haut-parleur de la PAF : une horde monte par la RN1, tous les survivants à la porte du district ; six gardes de la PAF
 //     prennent position sur le chemin de ronde et devant la porte (immobiles, armés, invulnérables : ils tiennent la ligne
 //     sans la tenir seuls) ;
 //  2. chaque joueur qui arrive à la porte reçoit deux fusées éclairantes, une fois ;
@@ -22,7 +22,7 @@ var PNUIT = {
   rayonFusees: 40,
   bonusPorte: 100,
   pointsInfecte: 10,
-  // chemin de ronde au-dessus de la Porte RN1 (repères de ronde des habitants, vérifiés praticables) et devant la porte
+  // chemin de ronde au-dessus de la porte du district (repères de ronde des habitants, vérifiés praticables) et devant la porte
   postes: [[2470, 72, -2959, 'garde_01_sergent', 'Sergent Ali'], [2488, 72, -2959, 'garde_07_guetteuse', 'Faouzia'],
     [2507, 72, -2959, 'garde_03_veterane', 'Zaïnaba'], [2538, 71, -2962, 'garde_04_balafre', 'Saïd'],
     [2482, 66, -2962, 'garde_05_lunettes', 'Anli'], [2493, 66, -2962, 'garde_08_ancien', 'Mohamed']]
@@ -62,7 +62,7 @@ atheriaLiveDeclarer('premiere_nuit', {
   surtitre: 'Nuit de horde',
   radio: 'semaine',
   annonce: 'PAF, haut-parleur : horde en approche par la RN1.',
-  consigne: 'Une horde monte par la RN1. La PAF tient la Porte RN1 de Longoni : viens l\'aider jusqu\'au lever du jour.',
+  consigne: 'Une horde monte par la RN1. La PAF tient la porte du district de Longoni : viens l\'aider jusqu\'au lever du jour.',
   dureeMin: 15,
   sansConsolation: true,
   objets: [['atheria:ration', 2]],
@@ -76,7 +76,7 @@ atheriaLiveDeclarer('premiere_nuit', {
       ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + (pt[0] + 0.5) + ' ' + pt[1] + ' ' + (pt[2] + 0.5) +
         ' summon easy_npc:humanoid run data merge entity @s ' + pnuitDefenseurSnbt(ctx, i))
     }
-    ctx.radio('Horde en approche par la RN1. Tous les survivants valides à la Porte RN1. Montez sur le mur, les gardes tiennent la ligne avec vous.', 'PAF, haut-parleur :')
+    ctx.radio('Horde en approche par la RN1. Tous les survivants valides à la porte du district. Montez sur le mur, les gardes tiennent la ligne avec vous.', 'PAF, haut-parleur :')
     ctx.joueurs().forEach(p => { if (!atheriaLiveFaux(p) && typeof atheriaRepere === 'function') try { atheriaRepere(p, 'porte_rn1') } catch (e) {} })
   },
   seconde: (ctx, s) => {
@@ -109,10 +109,10 @@ atheriaLiveDeclarer('premiere_nuit', {
       if (m.getTarget() == null) m.getNavigation().moveTo(PORTES.porte[0] + 0.5, PORTES.porte[1], PORTES.porte[2] + 3.5, 1.0)
     })
     // état de la porte sous l'objectif, pour ceux qui sont là
-    if (s % 5 == 0) joueurs.forEach(p => { if (pnuitPresent(p)) ctx.action(p, 'minecraft:iron_door', 'Porte RN1 : ' + d.integrite + ' %. Vague ' + d.vagues + ' sur ' + PNUIT.vagues + '.', d.integrite > 40 ? 'vert' : 'rouge', d.integrite / 100) })
+    if (s % 5 == 0) joueurs.forEach(p => { if (pnuitPresent(p)) ctx.action(p, 'minecraft:iron_door', 'Porte du district : ' + d.integrite + ' %. Vague ' + d.vagues + ' sur ' + PNUIT.vagues + '.', d.integrite > 40 ? 'vert' : 'rouge', d.integrite / 100) })
     if (d.integrite <= 0) {
       d.tenue = false
-      ctx.radio('La Porte RN1 a cédé. La PAF recule derrière le second mur. Personne n\'a démérité : la prochaine nuit, on sera prêts.', 'PAF, haut-parleur :')
+      ctx.radio('La porte du district a cédé. La PAF recule derrière le second mur. Personne n\'a démérité : la prochaine nuit, on sera prêts.', 'PAF, haut-parleur :')
       ctx.terminer()
       return
     }

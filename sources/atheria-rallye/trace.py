@@ -156,7 +156,7 @@ def centrer(ch):
         out.append([round(x + X0 + 0.5 + px * lis[i], 1), int(ys[k, z, x]) + 1, round(z + Z0 + 0.5 + pz * lis[i], 1)])
     return out
 
-POINTS = [('Porte RN1 de Longoni', 2487, -2940), ('Station Total', 2850, -620), ('Peage de Bacar', 1616, -46), ('Camp de la RN1', 1047, -40), ('Carrefour de Coconi', -1190, -925)]
+POINTS = [('Porte du district de Longoni', 2487, -2940), ('Station Total', 2850, -620), ('Peage de Bacar', 1616, -46), ('Camp de la RN1', 1047, -40), ('Carrefour de Coconi', -1190, -925)]
 res = {'hauteur_libre': HREQ, 'troncons': []}
 for rmin in (1, 2, 3):
     tout = []; ok_tout = True

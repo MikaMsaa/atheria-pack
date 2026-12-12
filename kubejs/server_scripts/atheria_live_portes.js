@@ -5,13 +5,13 @@
 //  1. décret à la radio : les portes de Longoni ferment dans 20 minutes ; cinq groupes de réfugiés attendent autour de Longoni
 //     (repères sur la carte), chacun avec un sac de vivres ; quelques infectés rôdent autour d'eux ;
 //  2. un groupe suit le premier joueur qui l'approche à moins de 6 blocs (il le perd s'il s'éloigne de plus de 40 blocs
-//     pendant 15 s) ; un réfugié est sauvé quand il passe la Porte RN1 ou entre dans les murs ; un sac de vivres compte
+//     pendant 15 s) ; un réfugié est sauvé quand il passe la porte du district ou entre dans les murs ; un sac de vivres compte
 //     quand son porteur entre dans les murs ;
 //  3. à 20 minutes, la porte ferme : ceux qui sont dehors y restent ; puis 15 minutes de défense : six vagues d'infectés
-//     montent vers la Porte RN1 ; chaque infecté qui touche la porte l'abîme ; si elle tient, tous les défenseurs ont un bonus.
+//     montent vers la porte du district ; chaque infecté qui touche la porte l'abîme ; si elle tient, tous les défenseurs ont un bonus.
 // Score : 60 par réfugié ramené, 40 par sac de vivres, 10 par infecté de la horde abattu, 100 de bonus si la porte tient.
 var PORTES = {
-  porte: [2487, 66, -2958],             // la Porte RN1 côté intérieur (le mur sud de Longoni)
+  porte: [2487, 66, -2958],             // la porte du district côté intérieur (le mur sud de Longoni)
   rayonPorte: 8,
   ouvertureSec: 20 * 60,
   defenseSec: 15 * 60,
@@ -116,9 +116,9 @@ function portesVague(ctx, v) {
 atheriaLiveDeclarer('portes', {
   titre: 'La fermeture des portes',
   radio: 'semaine',
-  annonce: 'Communiqué de la PAF : un décret sera lu ce soir à la Porte RN1 de Longoni. Présence conseillée.',
-  rappel: 'Les survivants hors des murs de Longoni sont invités à se rapprocher de la Porte RN1.',
-  consigne: 'Les portes de Longoni ferment dans 20 minutes. Ramenez les réfugiés et leurs vivres, puis tenez la Porte RN1.',
+  annonce: 'Communiqué de la PAF : un décret sera lu ce soir à la porte du district de Longoni. Présence conseillée.',
+  rappel: 'Les survivants hors des murs de Longoni sont invités à se rapprocher de la porte du district.',
+  consigne: 'Les portes de Longoni ferment dans 20 minutes. Ramenez les réfugiés et leurs vivres, puis tenez la porte du district.',
   dureeMin: 40,
   objets: [['atheria:ration', 3], ['atheria:trousse_soins', 1]],
   titreGagnant: ['gardien_porte', 'Gardien de la Porte'],
@@ -167,7 +167,7 @@ atheriaLiveDeclarer('portes', {
             if (refs.some(r => r.distanceTo(p) <= PORTES.rayonApproche)) {
               d.suit[g] = p.username; d.loin[g] = 0
               ctx.inscrire(p)
-              ctx.action(p, 'minecraft:lead', refs.length + ' réfugiés te suivent. Ramène-les à la Porte RN1 avant la fermeture.', 'vert')
+              ctx.action(p, 'minecraft:lead', refs.length + ' réfugiés te suivent. Ramène-les à la porte du district avant la fermeture.', 'vert')
             }
           })
           return
@@ -217,7 +217,7 @@ atheriaLiveDeclarer('portes', {
       d.groupes.forEach((pt, g) => { if (!pt.fait) dehors += 2 + (g % 2) })
       ctx.server.runCommandSilent('execute as @a at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.75 0.6')
       ctx.radio('Les frontières sont fermées jusqu\'à nouvel ordre. Il n\'y a pas de formulaire de recours.' + (dehors ? ' ' + dehors + ' réfugiés restent dehors.' : ''), 'PAF, haut-parleur :')
-      ctx.banniere('danger', 'La fermeture des portes', 'Porte fermée', 'Une horde monte de la RN1. Tenez la Porte RN1 pendant 15 minutes.')
+      ctx.banniere('danger', 'La fermeture des portes', 'Porte fermée', 'Une horde monte de la RN1. Tenez la porte du district pendant 15 minutes.')
       return
     }
     // défense : six vagues, la porte s'abîme à chaque infecté qui la touche
@@ -243,7 +243,7 @@ atheriaLiveDeclarer('portes', {
     })
     if (d.integrite <= 0) {
       d.tenue = false
-      ctx.radio('La Porte RN1 a cédé. La PAF recule derrière le second mur.', 'PAF, haut-parleur :')
+      ctx.radio('La porte du district a cédé. La PAF recule derrière le second mur.', 'PAF, haut-parleur :')
       ctx.terminer()
       return
     }

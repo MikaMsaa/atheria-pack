@@ -32,7 +32,7 @@ var ZONES_HISTOIRE = [
     cle: 'longoni', nom: 'Longoni', passe: false,
     boites: [[2315, ZH_BAS, -3141, 2623, ZH_HAUT, -2969], [2440, ZH_BAS, -2968, 2535, ZH_HAUT, -2961], [2536, ZH_BAS, -2968, 2623, ZH_HAUT, -2964]],
     ouverte: p => atheriaZoneArrivee(p),
-    refus: 'Personne n\'entre sans passer le contrôle. Va voir le Brigadier Rayek, juste devant la porte de la RN1.'
+    refus: 'Personne n\'entre sans passer le contrôle. Va voir le Brigadier Rayek, juste devant la porte du district.'
   },
   {
     // hors: les boîtes sont la région où le joueur peut aller ; tout le reste de l'île est fermé

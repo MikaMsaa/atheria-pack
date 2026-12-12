@@ -18,7 +18,7 @@ var ZONES_SURES = [
   // abords de Longoni (bêta du 5/12 : « aucun mob hostile ne doit spawn dans l'enceinte ») : 32 blocs autour des murs,
   // aucun monstre n'apparaît et celui qui y entre est retiré, comme autour du hameau ; les animaux restent
   { nom: 'longoni_abords', rects: [[2283, -3173, 2655, -2929]], invulnerable: false, monstresSeulement: true },
-  // chemin sûr du hameau à la Porte RN1, le long de la RN1 éclairée : aucun monstre, les animaux restent
+  // chemin sûr du hameau à la porte du district, le long de la RN1 éclairée : aucun monstre, les animaux restent
   { nom: 'chemin_rn1', rects: [[2418, -2800, 2462, -2725], [2440, -2845, 2490, -2800], [2470, -2915, 2505, -2845], [2440, -2957, 2535, -2915]],
     invulnerable: false, monstresSeulement: true },
   // abords du hameau (Mika 4/12 : « les mobs hostiles ne pourront jamais approcher le hameau ni y spawn ») :

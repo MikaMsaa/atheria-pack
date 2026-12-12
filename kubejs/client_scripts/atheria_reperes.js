@@ -37,7 +37,7 @@ NetworkEvents.dataReceived('atheria_repere', event => {
 
 // Retours des testeurs du 25/11 : un repère posé par le didacticiel disparaît quand le joueur arrive (moins de 10 blocs).
 // Noms des repères du serveur (server_scripts/atheria_reperes.js) : seuls eux sont retirés, jamais ceux du joueur.
-var ATHERIA_REPERES_AUTO = ['Porte RN1 de Longoni', 'Infirmerie de Longoni', 'Eniy, camp des conteneurs']
+var ATHERIA_REPERES_AUTO = ['Porte du district de Longoni', 'Infirmerie de Longoni', 'Eniy, camp des conteneurs']
 var ATHERIA_REPERES_TICK = 0
 ClientEvents.tick(event => {
   if (ATHERIA_XAERO == null || ++ATHERIA_REPERES_TICK % 20) return
