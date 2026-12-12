@@ -26,7 +26,13 @@
 ["@key.shouldersurfing.swap_shoulder","Passer à l'autre épaule"],
 ["@key.cinematiczoom.zoom","Zoom cinématique (maintenir)"]]},
 {"t":"titre","texte":"Si tu meurs"},
-{"t":"p","texte":"Tes affaires restent sur ton corps : retourne les chercher, il reste en place une heure. Les autres joueurs peuvent te relever avant cela, voir le chapitre Soins."}
+{"t":"p","texte":"Tes affaires restent sur ton corps : retourne les chercher, il reste en place une heure. Les autres joueurs peuvent te relever avant cela, voir le chapitre Soins."},
+{"t":"titre","texte":"Les icônes de l'inventaire"},
+{"t":"p","texte":"En haut à gauche de ton inventaire, une grille d'icônes ouvre tes outils en un clic. Chaque rangée a son thème."},
+{"t":"image","tex":"atheria:textures/gui/guide/barre_rang1.png","l":288,"h":72,"largeur":96,"legende":"Mon aventure : quêtes, carnet de survie, carte de l'île, lieux découverts."},
+{"t":"image","tex":"atheria:textures/gui/guide/barre_rang2.png","l":288,"h":72,"largeur":96,"legende":"Sur l'île : contrats du jour, cette semaine, tableau d'honneur, avant-postes."},
+{"t":"image","tex":"atheria:textures/gui/guide/barre_rang3.png","l":288,"h":72,"largeur":96,"legende":"Moi et mon alliance : mon alliance, mes titres, objets de quête perdus."},
+{"t":"astuce","texte":"Passe la souris sur la grille : une fiche donne le nom et le rôle de chaque icône. Clique un nom pour l'ouvrir."}
 ]},
 
 {"id":"touches","titre":"Toutes les touches","icone":"minecraft:tripwire_hook",
