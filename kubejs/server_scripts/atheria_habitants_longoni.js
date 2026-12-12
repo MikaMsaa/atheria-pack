@@ -255,7 +255,7 @@ atheriaHabitantsVille('longoni', {
     tente_02: [2323, 65, -3032],
     tente_03: [2351, 66, -3033],
     tente_04: [2323, 65, -3001],
-    // lot F (5/12, Mika : « Longoni est vide en entrant par la porte RN1 ») : marché de l'entrée (étals, clients, feux), logis et
+    // lot F (5/12, Mika : « Longoni est vide en entrant par la porte du district ») : marché de l'entrée (étals, clients, feux), logis et
     // couchages des étages, halles, gardes à la porte, guetteurs sur les tours, plantons, rondes de la route et du port.
     // Couchages : pied du sac de couchage, regard vers la tête du sac. Relevés sur le miroir (outil lf/reperes_f.py).
     marche_01: [2476, 66, -2982, 270],
@@ -405,7 +405,7 @@ atheriaHabitantsVille('longoni', {
     artisan: { matin: 'repas:cantine', journee: 'travail:atelier', soir: 'travail:atelier', nuit: 'couche:couchage' },
     tente: { matin: 'file:eau', journee: 'poste:tente', soir: 'poste:tente', nuit: 'dormir:tente' },
     enfant: { matin: 'jeu:camp', journee: 'jeu:camp', soir: 'repas:cantine', nuit: 'couche:couchage', enfant: true },
-    // lot F : métiers visibles depuis la porte RN1. « couche » = poste couché, l'habitant dort à sa place au lieu de disparaître
+    // lot F : métiers visibles depuis la porte du district. « couche » = poste couché, l'habitant dort à sa place au lieu de disparaître
     tenancier: { matin: 'poste:marche', journee: 'poste:marche', soir: 'poste:marche', nuit: 'couche:couchage' },
     chaland: { matin: 'poste:chaland', journee: 'poste:chaland', soir: 'poste:feux', nuit: 'couche:couchage' },
     causeur: { matin: 'poste:feux', journee: 'poste:feux', soir: 'poste:feux', nuit: 'poste:feux' },
@@ -487,7 +487,7 @@ atheriaHabitantsVille('longoni', {
     ['l63', 'Anfane', 'enfant_pa_04_petit_bonnet', 'enfant'],
     ['l64', 'Soifia', 'enfant_pa_05_petite_capuche', 'enfant_refugie'],
     ['l65', 'Tadjidine', 'enfant_pa_06_gamin_lunettes', 'enfant_refugie'],
-    // lot F (5/12) : 35 habitants de plus, visibles dès la porte RN1 (marché, logis, halles, gardes postés et en ronde)
+    // lot F (5/12) : 35 habitants de plus, visibles dès la porte du district (marché, logis, halles, gardes postés et en ronde)
     ['l66', 'Zaina', 'habitant_65_vendeuse_tissus', 'tenancier'],
     ['l67', 'Mahamoud', 'habitant_66_vendeur_outils', 'tenancier'],
     ['l68', 'Soihiba', 'habitant_67_vendeuse_legumes', 'tenancier'],

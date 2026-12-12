@@ -3,7 +3,8 @@
 //   entrée (21 s)   le mur et ses gardes, l'avenue, la horde au bout, le titre ;
 //   vague (8 s)     la vedette de la vague, figée sur la RN1, filmée de près ; son nom et comment la combattre ;
 //   boss (11 s)     l'Obusier au bout de l'avenue, de loin puis en contre-plongée ;
-//   fin             victoire : l'aube sur le champ de bataille, les gardes, le podium ; défaite : la porte.
+//   fin             victoire : l'aube sur le champ de bataille, les gardes, le titre, le podium ; défaite : la porte.
+// Les titres sont en style « choc » (Récit 1.1.4, Mika 12/12 : « pas assez impactant visuellement »).
 // Pendant un film le joueur est invulnérable, invisible des monstres, et le reste 3 s après (atheria_cinematiques_protection.js).
 // Aucun film n'est passable : tout le monde reprend la main au même moment.
 // Les trajets de caméra sont en coordonnées du monde (origine 0 0 0) : ils ne dépendent pas de l'endroit où le joueur regarde.
@@ -61,7 +62,7 @@ function siegeCineIntro(ctx, p) {
   f.plan(5, [[2489.5, 94, -2996], [2489.5, 88, -2984], [2489.5, 84, -2973]], [2489.5, 66, -2905])
   f.ev.push({ t: 0, fondu: 'ouverture', duree: 1.2 })
   f.ev.push({ t: 0.3, son: 'minecraft:event.raid.horn', volume: 0.9, hauteur: 0.6 })
-  f.ev.push({ t: 0.9, texte: 'PAF, haut-parleur : horde en vue sur la RN1. Tous les survivants à la Porte RN1.', duree: 4 })
+  f.ev.push({ t: 0.9, texte: 'PAF, haut-parleur : horde en vue sur la RN1. Tous les survivants à la porte du district.', duree: 4 })
   // 2. le chemin de ronde : les gardes en position
   // Le point visé est en l'air, cinq blocs devant le mur : le mod Récit rapproche la caméra de ce qu'elle filme dès qu'un
   // bloc ou un personnage se trouve entre les deux. Visé sur le chemin de ronde, il collait la caméra au dos d'un garde.
@@ -80,7 +81,9 @@ function siegeCineIntro(ctx, p) {
   // 4. derrière la horde : la porte au loin, le titre
   f.plan(4.5, [[2482.5, 67.2, -2859], [2489.5, 68.2, -2857.5], [2496.5, 69.2, -2859]], [2488, 70, -2958], { })
   f.ev.push({ t: 14.4, son: 'minecraft:entity.ravager.roar', volume: 0.7, hauteur: 0.5 })
-  f.ev.push({ t: 14.6, titre: 'L\'ATTAQUE DE LONGONI', sous_titre: 'Tiens la Porte RN1', duree: 3.6 })
+  // titre « choc » du mod Récit 1.1.4 (grande affiche qui s'écrase à l'écran) ; un Récit plus ancien montre l'ancien titre discret
+  f.ev.push({ t: 14.6, titre: 'L\'ATTAQUE DE LONGONI', sur_titre: 'La PAF appelle tous les survivants', sous_titre: 'Tiens la porte du district', style: 'choc', duree: 3.9 })
+  f.ev.push({ t: 14.75, son: 'minecraft:entity.lightning_bolt.impact', volume: 0.7, hauteur: 0.5 })
   f.retour(p)
   SIEGE_CINE.introSec = Math.ceil(f.t)
   return siegeCineLancer(p, f.scenario(true), f.t)
@@ -115,7 +118,8 @@ function siegeCineVague(ctx, p, v, uuid, cible, duree) {
     if (uuid) pres.regard_entite = uuid
     f.plan(4.5, [[cible[0] - 8, cible[1] + 1.2, cible[2] - 12], [cible[0], cible[1] + 1.6, cible[2] - 14], [cible[0] + 8, cible[1] + 2.4, cible[2] - 12]], [cible[0], cible[1] + 6, cible[2]], pres)
     f.ev.push({ t: 4.7, son: 'minecraft:entity.ender_dragon.growl', volume: 1, hauteur: 0.5 })
-    f.ev.push({ t: 4.9, titre: 'L\'OBUSIER', sous_titre: 'Vague ' + (v + 1) + ' sur ' + SIEGE_VAGUES.length, duree: 2.2 })
+    f.ev.push({ t: 4.9, titre: 'L\'OBUSIER', sur_titre: 'Vague ' + (v + 1) + ' sur ' + SIEGE_VAGUES.length + ' · la dernière', style: 'choc', duree: 2.3 })
+    f.ev.push({ t: 5.05, son: 'minecraft:entity.lightning_bolt.impact', volume: 0.7, hauteur: 0.5 })
     f.ev.push({ t: 7.2, texte: vague.texte, duree: 4 })
     f.retour(p)
     return siegeCineLancer(p, f.scenario(false), f.t)
@@ -127,7 +131,8 @@ function siegeCineVague(ctx, p, v, uuid, cible, duree) {
   f.plan(5.5, [cam[0], cam[1]], [cible[0], cible[1] + 1.3, cible[2]], extra)
   var sons = { sauteurs: 'minecraft:entity.fox.screech', sirenes: 'minecraft:entity.ghast.scream', koros: 'minecraft:entity.ravager.roar', nids: 'minecraft:block.sculk_shrieker.shriek' }
   f.ev.push({ t: 0.4, son: sons[vague.cle] || 'minecraft:entity.zombie.ambient', volume: 1, hauteur: 0.6 })
-  f.ev.push({ t: 0.5, titre: vague.vedetteNom.toUpperCase(), sous_titre: 'Vague ' + (v + 1) + ' sur ' + SIEGE_VAGUES.length, duree: 2 })
+  f.ev.push({ t: 0.5, titre: vague.vedetteNom.toUpperCase(), sur_titre: 'Vague ' + (v + 1) + ' sur ' + SIEGE_VAGUES.length, style: 'choc', duree: 2.2 })
+  f.ev.push({ t: 0.65, son: 'minecraft:entity.lightning_bolt.impact', volume: 0.6, hauteur: 0.6 })
   f.ev.push({ t: 2.7, texte: vague.texte, duree: 4.6 })
   f.retour(p)
   return siegeCineLancer(p, f.scenario(false), f.t)
@@ -144,17 +149,19 @@ function siegeCineFin(ctx, p, victoire) {
     f.ev.push({ t: 0.8, texte: 'L\'Obusier est tombé. Le jour se lève sur Longoni.', duree: 4.6 })
     // 2. le mur et ses gardes, vus d'en bas ; le podium
     // (au-dessus des têtes : les joueurs sont rassemblés juste devant la porte, à hauteur d'homme l'un d'eux bouchait l'image)
-    f.plan(6.5, [[2489.5, 71, -2934], [2489.5, 72.2, -2941]], [2488.5, 74.2, -2953.5])
+    f.plan(9, [[2489.5, 71, -2934], [2489.5, 72.2, -2941]], [2488.5, 74.2, -2953.5])
     var cl = siegeClassement(ctx).slice(0, 3)
     var lignes = cl.map((x, i) => (i + 1) + '. ' + x[0] + ' : ' + x[1] + ' points, ' + ((d.j[x[0]] || {}).k || 0) + ' infectés')
-    lignes.push('Porte RN1 : ' + d.integrite + ' %')
-    f.ev.push({ t: 6.3, son: 'minecraft:ui.toast.challenge_complete', volume: 0.8, hauteur: 1 })
-    f.ev.push({ t: 6.5, carte: { titre: 'Longoni a tenu', lignes: lignes, icone: 'minecraft:shield' }, duree: 5.6 })
+    lignes.push('Porte du district : ' + d.integrite + ' %')
+    f.ev.push({ t: 6.2, titre: 'LE DISTRICT A TENU', sur_titre: 'Victoire', sous_titre: 'L\'Obusier est tombé', style: 'choc', duree: 3 })
+    f.ev.push({ t: 6.35, son: 'minecraft:ui.toast.challenge_complete', volume: 0.9, hauteur: 0.8 })
+    f.ev.push({ t: 9.4, carte: { titre: 'Les meilleurs défenseurs', lignes: lignes, icone: 'minecraft:shield' }, duree: 5.3 })
   } else {
     f.plan(6, [[2488.5, 67.4, -2949], [2488.5, 68.6, -2940], [2488.5, 70.5, -2928]], [2487.5, 69.5, -2955])
     f.ev.push({ t: 0, fondu: 'ouverture', duree: 1 })
     f.ev.push({ t: 0.3, son: 'minecraft:entity.zombie.break_wooden_door', volume: 1, hauteur: 0.5 })
-    f.ev.push({ t: 0.8, texte: 'La Porte RN1 a cédé. La PAF se replie derrière le second mur.', duree: 4.8 })
+    f.ev.push({ t: 0.7, titre: 'LA PORTE A CÉDÉ', sur_titre: 'District de Longoni', style: 'choc', duree: 2.7 })
+    f.ev.push({ t: 3.6, texte: 'La PAF se replie derrière le second mur.', duree: 2.3 })
   }
   f.retour(p)
   return siegeCineLancer(p, f.scenario(false), f.t) ? f.t : 0

@@ -1,9 +1,9 @@
 // Atheria - soirée live « Le rallye de la RN1 » (dimanche 27/12, 21 h Paris, date indicative ; doc « Soirées live d'Atheria »
 // et cahier des charges du 11/12 : Mika veut une course complète, avec bonus, pièges, équipages et voitures prêtées).
 //
-// De la Porte RN1 de Longoni au carrefour de Coconi par la RN1 : station Total, péage de Bacar, camp de la RN1. 9,3 km.
+// De la porte du district de Longoni au carrefour de Coconi par la RN1 : station Total, péage de Bacar, camp de la RN1. 9,3 km.
 // Déroulé (/live rallye start) :
-//  1. annonce radio 30 min avant. À l'heure, le paddock ouvre à la Porte RN1 : des voitures prêtées attendent sur la
+//  1. annonce radio 30 min avant. À l'heure, le paddock ouvre à la porte du district : des voitures prêtées attendent sur la
 //     grille, une étiquette au-dessus de chacune. On choisit en montant dedans : au volant on est pilote, sur un autre
 //     siège on est équipier. /rallye conduit au paddock depuis n'importe où (et on retrouve sa place à la fin) ;
 //  2. après 4 minutes (ou 20 s une fois tout le monde assis), tirage au sort de la grille, 3, 2, 1, départ ;
@@ -36,7 +36,7 @@ var RALLYE = {
   grilleIdx: 10, grillePas: 12, grilleEcart: 2.0,   // grille : deux files, un rang tous les 12 points du tracé
   horsDist: 25, horsSec: 5, sensAlerte: 4, sensSec: 10, bloqueSec: 6, immobileAlerte: 20, immobileSec: 60,
   absenceSec: 120, relaisSec: 10,
-  portes: ['Porte RN1 de Longoni', 'Station Total', 'Péage de Bacar', 'Camp de la RN1', 'Carrefour de Coconi'],
+  portes: ['Porte du district de Longoni', 'Station Total', 'Péage de Bacar', 'Camp de la RN1', 'Carrefour de Coconi'],
   ordre: ['berline', 'pickup', 'fourgon', 'ambulance'],
   // Toutes ont le même moteur. plafond : vitesse de pointe (blocs par seconde) ; aide : coup de pouce à la relance pour
   // les plus lourdes ; stock : bonus en réserve ; duree : part de la durée des pièges subis ; don : un bonus offert
@@ -419,7 +419,7 @@ function ralPaddock(ctx, s) {
   server.players.forEach(p => { if (ralValide(p)) surZone++ })
   var reste = RAL.finPaddock - s
   if (equipages > 0 && assis >= surZone && reste > RALLYE.pretSec && s >= 30) { RAL.finPaddock = s + RALLYE.pretSec; reste = RALLYE.pretSec }
-  if (reste == 60 && !RAL.dits.m1) { RAL.dits.m1 = true; ralRadio(server, 'Départ dans une minute à la Porte RN1 de Longoni. Tape /rallye pour venir choisir une voiture.') }
+  if (reste == 60 && !RAL.dits.m1) { RAL.dits.m1 = true; ralRadio(server, 'Départ dans une minute à la porte du district de Longoni. Tape /rallye pour venir choisir une voiture.') }
   // affichage : assis, où on en est ; à pied sur la zone, quoi faire
   server.players.forEach(p => {
     if (!ralValide(p)) return
@@ -787,9 +787,9 @@ function ralRaz(server) {
 atheriaLiveDeclarer('rallye', {
   titre: 'Le rallye de la RN1',
   radio: 'semaine',
-  annonce: 'Ce soir, course sur la RN1, de la Porte RN1 de Longoni au carrefour de Coconi. La PAF prête les voitures : seul ou en équipage, avec bonus et pièges.',
-  rappel: 'Rendez-vous à la Porte RN1 de Longoni, ou tape /rallye pour y être conduit. Tu retrouveras ta place après la course.',
-  consigne: 'Le paddock est ouvert à la Porte RN1 : monte dans la voiture de ton choix. Tape /rallye pour y être conduit.',
+  annonce: 'Ce soir, course sur la RN1, de la porte du district de Longoni au carrefour de Coconi. La PAF prête les voitures : seul ou en équipage, avec bonus et pièges.',
+  rappel: 'Rendez-vous à la porte du district de Longoni, ou tape /rallye pour y être conduit. Tu retrouveras ta place après la course.',
+  consigne: 'Le paddock est ouvert à la porte du district : monte dans la voiture de ton choix. Tape /rallye pour y être conduit.',
   dureeMin: 50,
   objets: [['atheria:pieces_vehicule', 2], ['atheria:bidon_essence', 1]],
   titreGagnant: ['roi_rn1', 'Roi de la RN1'],

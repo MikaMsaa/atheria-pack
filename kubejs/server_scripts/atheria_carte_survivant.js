@@ -48,7 +48,7 @@ function atheriaSurvService(p, cle) {
   var s = CARTE_SURV.services[cle]
   if (!s) return 0
   if (!atheriaSurvSurSoi(p)) {
-    atheriaHudAction(p, CARTE_SURV.objet, '« Ta carte de survivant ? Sans carte, rien. Le Brigadier Rayek t\'en refait une à la porte RN1. »', 'rouge')
+    atheriaHudAction(p, CARTE_SURV.objet, '« Ta carte de survivant ? Sans carte, rien. Le Brigadier Rayek t\'en refait une à la porte du district. »', 'rouge')
     return 0
   }
   if (!p.tags.contains(s.tag)) {

@@ -2,7 +2,7 @@
 // Les Coupeurs détiennent Soilihi, infirmier du CHM, dans le bloc des cellules de la prison de Majicavo. Toutes les
 // alliances attaquent ensemble pour le libérer, puis le ramènent à la camionnette de la PAF, aux abords de Longoni.
 // Déroulé (/live assaut start) :
-//  1. annonce radio 30 min avant ; à l'heure, 4 minutes de rassemblement à la Porte RN1 de Longoni (inscription) ;
+//  1. annonce radio 30 min avant ; à l'heure, 4 minutes de rassemblement à la porte du district de Longoni (inscription) ;
 //  2. assaut : la prison et le camp des Coupeurs se remplissent de défenseurs quand le premier inscrit approche ;
 //     trois renforts arrivent par le camp nord tant que des inscrits sont dans le territoire ;
 //  3. quand les deux tiers des défenseurs sont tombés (ou au bout de 10 minutes d'assaut), la porte de la cellule s'ouvre :
@@ -12,7 +12,7 @@
 // à moins de 64 blocs quand Soilihi arrive à la camionnette.
 var ASSAUT = {
   rassemblementSec: 240,
-  depart: ['Porte RN1 de Longoni', 2487, -2940], rayonDepart: 45,
+  depart: ['Porte du district de Longoni', 2487, -2940], rayonDepart: 45,
   prison: [2316, -2077],
   // territoire des Coupeurs : enceinte de la prison et camp nord (refonte du 27/11)
   territoire: [[2222, -2215, 2356, -2141], [2255, -2140, 2380, -2014]],
@@ -88,9 +88,9 @@ function assautOuvrirCellule(level) {
 atheriaLiveDeclarer('assaut', {
   titre: 'L\'assaut de Majicavo',
   radio: 'semaine',
-  annonce: 'La PAF demande du renfort : les Coupeurs détiennent Soilihi, un infirmier du CHM, à la prison de Majicavo. Rassemblement ce soir à la Porte RN1.',
-  rappel: 'Rendez-vous à la Porte RN1 de Longoni. Venez armés et soignés : la prison est pleine.',
-  consigne: 'Rassemblement à la Porte RN1 : 4 minutes. Prenez la prison, libérez Soilihi, ramenez-le à la camionnette de la PAF.',
+  annonce: 'La PAF demande du renfort : les Coupeurs détiennent Soilihi, un infirmier du CHM, à la prison de Majicavo. Rassemblement ce soir à la porte du district.',
+  rappel: 'Rendez-vous à la porte du district de Longoni. Venez armés et soignés : la prison est pleine.',
+  consigne: 'Rassemblement à la porte du district : 4 minutes. Prenez la prison, libérez Soilihi, ramenez-le à la camionnette de la PAF.',
   dureeMin: ASSAUT.dureeMin,
   objets: [['atheria:trousse_soins', 2], ['atheria:ration', 2]],
   titreGagnant: ['liberateur', 'Libérateur de Majicavo'],
@@ -112,7 +112,7 @@ atheriaLiveDeclarer('assaut', {
         ctx.action(p, 'minecraft:iron_sword', 'Inscrit pour l\'assaut. Départ dans ' + Math.max(0, ASSAUT.rassemblementSec - s) + ' s.', 'vert')
       })
       var reste = ASSAUT.rassemblementSec - s
-      if (reste == 60) ctx.radio('Plus qu\'une minute pour rejoindre la colonne à la Porte RN1.', 'PAF :')
+      if (reste == 60) ctx.radio('Plus qu\'une minute pour rejoindre la colonne à la porte du district.', 'PAF :')
       if (reste > 0) return
       var inscrits = joueurs.filter(p => ctx.inscrit(p))
       if (!inscrits.length) { ctx.radio('Personne pour l\'assaut. Soilihi attendra.', 'PAF :'); ctx.terminer(); return }

@@ -25,7 +25,7 @@ var FIL = {
   // étapes de l'histoire que l'on sait situer : lieu, PNJ (tag dialogue.*), sa phrase d'appel, et la consigne du zoom
   // (une ligne au centre bas de l'écran, même police et même bandeau que « Un chien t'attend devant la porte. Suis-le. »)
   etapes: {
-    '1B0324F1DEFCFC25': [2480, -2954, 'Brigadier Rayek, Porte RN1', 'dialogue.brigadier_rayek', 'Toi, là ! Le contrôle, c\'est ici. Approche.', 'Le Brigadier Rayek t\'attend au contrôle de la Porte RN1.'],
+    '1B0324F1DEFCFC25': [2480, -2954, 'Brigadier Rayek, porte du district', 'dialogue.brigadier_rayek', 'Toi, là ! Le contrôle, c\'est ici. Approche.', 'Le Brigadier Rayek t\'attend au contrôle de la porte du district.'],
     '0B4512FBF20C6FD8': [2360, -3012, 'Docteure Saouda, infirmerie', 'dialogue.docteure_saouda', 'C\'est toi, le nouveau ? Viens, que je t\'examine.', 'La Docteure Saouda doit t\'examiner à l\'infirmerie.'],
     '731C1C8D4812CD82': [2367, -3087, 'Mzé Chébani, les Ateliers', 'dialogue.chef_atelier', 'Karibou ! Viens voir les Ateliers, c\'est ouvert à tout le monde.', 'Mzé Chébani t\'ouvre les Ateliers. Va le voir.'],
     '5C69C7C8BACB3868': [2526, -3114, 'Eniy, camp des conteneurs', 'dialogue.eniy', 'Hé, client ! Approche, j\'ai des affaires pour toi.', 'Eniy fait ses affaires au camp des conteneurs. Va le voir.'],
@@ -42,7 +42,7 @@ var FIL = {
     // l'eau du port, au pied du mur est (rien à y faire, les matériaux partaient tout seuls de l'inventaire), et celui
     // du dossier envoyait à Majicavo, à 1 km, alors que les papiers tombent dans n'importe quelle caisse. Maintenant :
     // Mzé Chébani explique la corvée, prête une pioche et reçoit les matériaux ; Rayek reçoit les papiers.
-    '2ED5CAB404CB326D': [2480, -2954, 'Brigadier Rayek, Porte RN1', 'dialogue.brigadier_rayek', null, 'Dossier CAF : fouille les caisses des maisons vides, puis rapporte les papiers au Brigadier Rayek.'],
+    '2ED5CAB404CB326D': [2480, -2954, 'Brigadier Rayek, porte du district', 'dialogue.brigadier_rayek', null, 'Dossier CAF : fouille les caisses des maisons vides, puis rapporte les papiers au Brigadier Rayek.'],
     '06C4167A8B705FE2': [2367, -3087, 'Mzé Chébani, les Ateliers', 'dialogue.chef_atelier', 'Hé, le nouveau ! Y a une corvée à ton nom. Viens voir.', 'Mzé Chébani a une corvée pour toi, aux Ateliers.'],
     '268A32CB5BC72FD1': [2375, -3058, 'Bureau de Pax, QG de Longoni', null, null, 'Trois archives : le registre au bureau de Pax, une lettre dans les galeries, une copie chez Eniy.', 68.6],
     '75904C602107C24C': [2360, -3054, 'Brigadière Kayssi, QG de Longoni', 'dialogue.brigadiere_kayssi', null, 'Si tu choisis la PAF, la clé des galeries va à Kayssi.'],

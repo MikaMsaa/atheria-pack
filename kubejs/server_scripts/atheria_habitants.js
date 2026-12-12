@@ -466,7 +466,9 @@ function atheriaHabTick(v, server) {
     atheriaHabVerifier(v, level); e.verifie = true
   }
   var jour = Math.floor(level.getDayTime() / 24000), moment = atheriaHabMoment(level.getDayTime())
-  var alerte = { tempete: server.persistentData.getLong('atheria_tempete_fin') > Date.now(), horde: atheriaHabScore(server, '#horde') > 0 }
+  var alerte = { tempete: server.persistentData.getLong('atheria_tempete_fin') > Date.now(), horde: atheriaHabScore(server, '#horde') > 0 ||
+    // l'attaque du district (atheria_live_siege.js) : les civils de Longoni vont aux abris, les gardes sur le mur
+    (v.nom == 'longoni' && typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) }
   var ents = atheriaHabRecenser(v, level)
   // rang de chaque habitant parmi ceux qui ont la même consigne (répartit les gens sur les repères du groupe)
   var rangs = {}, compte = {}

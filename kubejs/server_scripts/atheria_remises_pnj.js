@@ -37,7 +37,7 @@ var REMISES = {
   // le tag l_<pnj> dit au dialogue qu'une livraison complète est prête, la réplique lance /atheria_remise livrer_<pnj>.
   // pnj -> [nom affiché, lieu affiché, quêtes]
   livraisons: {
-    rayek: ['le brigadier Rayek', 'à la porte RN1 de Longoni', ['546495', '169246']],
+    rayek: ['le brigadier Rayek', 'à la porte du district de Longoni', ['546495', '169246']],
     zaida: ['Zaida', 'au Refuge de Coconi', ['72FB21', '338395', '737E75', '6BB048']],
     skipoutchou: ['Skipoutchou', 'au camp des Goblini', ['6528AA', '3C40C3', '3B1225', '2FAA78']],
     ichame: ['Ichame', 'au ponton des Pêcheurs du Sud', ['4C75AB', '4B521F']],
@@ -316,7 +316,7 @@ PlayerEvents.tick(event => {
     if (complet && !aC) p.tags.add(REMISES.dossier.complet)
     if (!complet && aC) p.tags.remove(REMISES.dossier.complet)
     // tous les papiers qui manquent sont sur lui : un rappel, une fois par quart d'heure
-    if (etatD && etatD.sur_soi.length > 0 && etatD.manque.length == 0) remiseRappel(p, 'dossier', 'Ton dossier CAF est complet. Porte-le au Brigadier Rayek, à la Porte RN1.')
+    if (etatD && etatD.sur_soi.length > 0 && etatD.manque.length == 0) remiseRappel(p, 'dossier', 'Ton dossier CAF est complet. Porte-le au Brigadier Rayek, à la porte du district.')
   } catch (e) { console.error('[Atheria remise] étapes ouvertes ' + p.username + ' : ' + e) }
   REMISES.achats.forEach(r => {
     var ok = false
