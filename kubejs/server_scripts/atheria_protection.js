@@ -235,13 +235,120 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.EntityMobGriefingEvent
 // Une calamité du mod Spore (Obusier, Assiégeant...) qui meurt laisse tomber des dizaines de blocs de biomasse, qui se
 // posent et restent (constaté au banc le 12/12 : 97 blocs dans une rue de Longoni). Ce n'est ni une explosion ni du
 // « mob griefing » : dans une zone protégée, ces blocs qui tombent n'apparaissent pas.
+// Même chose pour la Gargouille du mod Spore : son coup au sol fait tomber les blocs sans appui (auvents, passerelles,
+// toits). Le mod retire le bloc puis crée un « bloc qui tombe » : dans une zone protégée, le bloc qui tombe est annulé et
+// le bloc d'origine est remis à sa place au tick suivant. Le sable et le gravier, qui tombent tout seuls, ne sont pas concernés.
+var PROTECTION_TOMBE = Java.loadClass('net.minecraft.world.level.block.Fallable')
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.EntityJoinLevelEvent', event => {
   try {
     var e = event.getEntity()
-    if (e.level.isClientSide() || ('' + e.type) != 'minecraft:falling_block') return
-    if (('' + e.getBlockState()).indexOf('spore:') < 0) return
-    if (atheriaProtegeA(e.level.dimension, e.x, e.z)) event.setCanceled(true)
+    if (e.level.isClientSide()) return
+    var type = '' + e.type
+    if (type == 'spore:brute' || type == 'spore:busser') { PROTECTION_BRUTES.push(e); return }
+    if (type == 'spore:ogre') { PROTECTION_OGRES.push({ e: e, m: null }); return }
+    if (type == 'spore:thrown_block') { protectionOgreLance(e); return }
+    if (type != 'minecraft:falling_block') return
+    if (!atheriaProtegeA(e.level.dimension, e.x, e.z)) return
+    var etat = e.getBlockState()
+    if (('' + etat).indexOf('spore:') >= 0) { event.setCanceled(true); return }
+    if (etat.getBlock() instanceof PROTECTION_TOMBE) return
+    var level = e.level, pos = e.blockPosition().immutable()
+    // bloc lancé par une Brute ou un Ogre arrivé en bout de course : il ne vient pas de cette case, rien à remettre
+    var lance = false
+    try {
+      var pres = level.getEntities(e, e.getBoundingBox().inflate(2.5))
+      for (var i = 0; i < pres.size(); i++) if (('' + pres.get(i).type) == 'spore:thrown_block') lance = true
+    } catch (x) {}
+    event.setCanceled(true)
+    if (!lance) level.server.scheduleInTicks(1, () => {
+      try { if (level.getBlockState(pos).isAir()) level.setBlock(pos, etat, 3) } catch (x) { console.warn('[Atheria protection] bloc remis : ' + x) }
+    })
   } catch (x) {}
+})
+
+// Blocs lancés du mod Spore (Brute, Ogre) : à l'impact, le mod vide la case voisine puis y laisse tomber le bloc lancé, qui
+// se pose et reste. Dans une zone protégée, le coup fait ses dégâts mais aucun bloc n'est effacé ni posé.
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.ProjectileImpactEvent', event => {
+  try {
+    var pr = event.getProjectile()
+    if (pr.level.isClientSide() || ('' + pr.type) != 'spore:thrown_block') return
+    if (!atheriaProtegeA(pr.level.dimension, pr.x, pr.z)) return
+    try {
+      var hit = event.getRayTraceResult()
+      if (('' + hit.getType()) == 'ENTITY') {
+        var cible = hit.getEntity(), qui = pr.getOwner()
+        if (cible && cible.isLiving()) cible.hurt(pr.level.damageSources().mobProjectile(pr, qui && qui.isLiving() ? qui : null), 7)
+      }
+    } catch (x) {}
+    pr.discard()
+    event.setCanceled(true)
+  } catch (x) {}
+})
+
+// La Brute et le Busser du mod Spore arrachent toutes les 4 secondes le bloc sous leurs pieds quand ils n'ont rien dans les
+// mains (route, trottoir, toit...), sans passer par la règle « mob griefing », puis le lancent. Dans une zone protégée on
+// leur met donc un caillou dans les mains dès qu'elles sont vides : ils gardent leur attaque et la carte garde ses blocs.
+// Hors zone, le caillou est repris (sinon chaque lancer ajouterait un bloc au monde).
+// L'Ogre, lui, arrache le bloc au moment même où il lance : on relève à chaque tick les blocs autour de lui, et quand son
+// bloc lancé apparaît, le bloc qui vient de disparaître est remis à sa place.
+var PROTECTION_BRUTES = [], PROTECTION_OGRES = [], PROTECTION_BRUTES_VU = false
+var PROTECTION_CAILLOU = Java.loadClass('net.minecraft.world.level.block.Blocks').COBBLESTONE.defaultBlockState()
+var PROTECTION_CAILLOU_NOM = '' + PROTECTION_CAILLOU
+var PROTECTION_POS = Java.loadClass('net.minecraft.core.BlockPos')
+function protectionOgreVoir(o) {
+  var e = o.e, bb = e.getBoundingBox(), level = e.level, m = {}
+  var x1 = Math.floor(bb.minX - 1.2), x2 = Math.floor(bb.maxX + 1.2), y1 = Math.floor(bb.minY - 1.2), y2 = Math.floor(bb.maxY + 0.2)
+  var z1 = Math.floor(bb.minZ - 1.2), z2 = Math.floor(bb.maxZ + 1.2)
+  for (var x = x1; x <= x2; x++) for (var y = y1; y <= y2; y++) for (var z = z1; z <= z2; z++) {
+    var s = level.getBlockState(new PROTECTION_POS(x, y, z))
+    if (!s.isAir()) m[x + ',' + y + ',' + z] = s
+  }
+  o.m = m
+}
+function protectionOgreLance(pr) {
+  try {
+    var qui = pr.getOwner()
+    if (!qui || ('' + qui.type) != 'spore:ogre' || !atheriaProtegeA(qui.level.dimension, qui.x, qui.z)) return
+    var o = null
+    for (var i = 0; i < PROTECTION_OGRES.length; i++) if (PROTECTION_OGRES[i].e === qui || PROTECTION_OGRES[i].e.getId() == qui.getId()) o = PROTECTION_OGRES[i]
+    if (!o || !o.m) return
+    var bloc = '' + pr.state().getBlock(), level = qui.level, bb = qui.getBoundingBox().inflate(0.2)
+    // même ordre de recherche que le mod : x d'abord, puis y, puis z
+    for (var z = Math.floor(bb.minZ); z <= Math.floor(bb.maxZ); z++) for (var y = Math.floor(bb.minY); y <= Math.floor(bb.maxY); y++) for (var x = Math.floor(bb.minX); x <= Math.floor(bb.maxX); x++) {
+      var avant = o.m[x + ',' + y + ',' + z]
+      if (!avant || ('' + avant.getBlock()) != bloc) continue
+      var pos = new PROTECTION_POS(x, y, z)
+      if (!level.getBlockState(pos).isAir()) continue
+      level.setBlock(pos, avant, 3)
+      return
+    }
+  } catch (x) { console.warn('[Atheria protection] Ogre : ' + x) }
+}
+ServerEvents.tick(event => {
+  try {
+    if (!PROTECTION_BRUTES_VU) {
+      // après un /reload les listes sont vides : on retrouve une fois les créatures déjà présentes
+      PROTECTION_BRUTES_VU = true
+      event.server.getAllLevels().forEach(level => level.getEntities().forEach(e => {
+        var type = '' + e.type
+        if (type == 'spore:brute' || type == 'spore:busser') PROTECTION_BRUTES.push(e)
+        else if (type == 'spore:ogre') PROTECTION_OGRES.push({ e: e, m: null })
+      }))
+    }
+    for (var i = PROTECTION_BRUTES.length - 1; i >= 0; i--) {
+      var b = PROTECTION_BRUTES[i]
+      if (b.isRemoved()) { PROTECTION_BRUTES.splice(i, 1); continue }
+      var porte = b.getCarriedBlock(), zone = atheriaProtegeA(b.level.dimension, b.x, b.z)
+      if (zone) { if (porte == null) b.setCarriedBlock(PROTECTION_CAILLOU) }
+      else if (porte != null && ('' + porte) == PROTECTION_CAILLOU_NOM) b.setCarriedBlock(null)
+    }
+    for (var j = PROTECTION_OGRES.length - 1; j >= 0; j--) {
+      var o = PROTECTION_OGRES[j]
+      if (o.e.isRemoved()) { PROTECTION_OGRES.splice(j, 1); continue }
+      if (atheriaProtegeA(o.e.level.dimension, o.e.x, o.e.z)) protectionOgreVoir(o)
+      else o.m = null
+    }
+  } catch (x) { if (!PROTECTION.bruteErr) { PROTECTION.bruteErr = true; console.warn('[Atheria protection] Brutes : ' + x) } }
 })
 
 // revendications Open Parties and Claims dans une zone : annulées (toutes les 30 s)

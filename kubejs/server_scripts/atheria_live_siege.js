@@ -768,6 +768,86 @@ function siegeForcer(server, oui) {
   } catch (e) { console.error('[Atheria siège] tronçons gardés actifs : ' + e) }
 }
 
+// ── La carte est figée : photo du champ de bataille au début, remise en état à la fin ──
+// Le mod Spore abîme la carte sans passer par les règles du jeu (une Brute arrache le bloc sous ses pieds, un Ogre aussi,
+// l'acide des Cracheurs se pose au sol...). La protection des zones en arrête la plupart, ceci est le filet : au lancement,
+// l'état de tous les blocs du champ de bataille (y 48 à 95) est gardé dans les données du serveur ; au nettoyage, tout bloc
+// qui n'est plus le même est remis. La photo survit à un /reload et à un redémarrage, et n'est jamais reprise tant
+// qu'une ancienne n'a pas été rendue. Ne sont pas touchés : les torches et sacs de couchage posés par les joueurs, les
+// simples changements d'état (porte ouverte, culture qui pousse), et tout ce qui est hors d'une zone protégée.
+var SIEGE_CARTE = { codec: null, yBas: 48, yHaut: 95, cle: 'atheria_siege_carte' }
+function siegeCarteCodec() {
+  if (SIEGE_CARTE.codec) return SIEGE_CARTE.codec
+  var PC = Java.loadClass('net.minecraft.world.level.chunk.PalettedContainer')
+  var Strategie = Java.loadClass('net.minecraft.world.level.chunk.PalettedContainer$Strategy')
+  var Bloc = Java.loadClass('net.minecraft.world.level.block.Block')
+  var Etat = Java.loadClass('net.minecraft.world.level.block.state.BlockState')
+  var Blocs = Java.loadClass('net.minecraft.world.level.block.Blocks')
+  SIEGE_CARTE.ops = Java.loadClass('net.minecraft.nbt.NbtOps').INSTANCE
+  SIEGE_CARTE.Tag = Java.loadClass('net.minecraft.nbt.CompoundTag')
+  SIEGE_CARTE.Pos = Java.loadClass('net.minecraft.core.BlockPos')
+  SIEGE_CARTE.codec = PC.codecRW(Bloc.BLOCK_STATE_REGISTRY, Etat.CODEC, Strategie.SECTION_STATES, Blocs.AIR.defaultBlockState())
+  return SIEGE_CARTE.codec
+}
+// « Block{minecraft:stone}[axis=y] » -> « minecraft:stone »
+function siegeCarteId(etat) { var t = '' + etat, a = t.indexOf('{'), b = t.indexOf('}'); return a >= 0 && b > a ? t.substring(a + 1, b) : t }
+function siegeCartePhoto(server) {
+  try {
+    var pd = server.persistentData
+    if (pd.contains(SIEGE_CARTE.cle)) { console.info('[Atheria siège] carte : la photo d\'avant est gardée'); return }
+    var level = server.overworld(), codec = siegeCarteCodec(), racine = new SIEGE_CARTE.Tag(), n = 0, c = SIEGE.champ
+    for (var cx = c[0] >> 4; cx <= c[2] >> 4; cx++) for (var cz = c[1] >> 4; cz <= c[3] >> 4; cz++) {
+      var chunk = level.getChunk(cx, cz), t = new SIEGE_CARTE.Tag()
+      for (var y = SIEGE_CARTE.yBas; y <= SIEGE_CARTE.yHaut; y += 16) {
+        t.put('' + y, codec.encodeStart(SIEGE_CARTE.ops, chunk.getSection(chunk.getSectionIndex(y)).getStates()).getOrThrow())
+        n++
+      }
+      racine.put(cx + ',' + cz, t)
+    }
+    pd.put(SIEGE_CARTE.cle, racine)
+    console.info('[Atheria siège] carte : photo du champ de bataille prise (' + n + ' sections)')
+  } catch (e) { console.error('[Atheria siège] carte, photo : ' + e) }
+}
+// renvoie le nombre de blocs remis (-1 si la photo n'a pas pu être lue)
+function siegeCarteRemettre(server) {
+  var pd = server.persistentData
+  if (!pd.contains(SIEGE_CARTE.cle)) return 0
+  var remis = 0, vus = 0, liste = []
+  try {
+    var level = server.overworld(), codec = siegeCarteCodec(), racine = pd.getCompound(SIEGE_CARTE.cle)
+    var libre = typeof PROTECTION === 'object' ? PROTECTION.poseLibre : /^$/
+    var Bloc = Java.loadClass('net.minecraft.world.level.block.Block')
+    var cles = []
+    racine.getAllKeys().forEach(k => cles.push('' + k))
+    cles.forEach(cle => {
+      var a = cle.split(','), cx = Number(a[0]), cz = Number(a[1]), chunk = level.getChunk(cx, cz), t = racine.getCompound(cle)
+      for (var y0 = SIEGE_CARTE.yBas; y0 <= SIEGE_CARTE.yHaut; y0 += 16) {
+        if (!t.contains('' + y0)) continue
+        var avant = t.get('' + y0), sec = chunk.getSection(chunk.getSectionIndex(y0))
+        vus++
+        if (codec.encodeStart(SIEGE_CARTE.ops, sec.getStates()).getOrThrow().equals(avant)) continue
+        var photo = codec.parse(SIEGE_CARTE.ops, avant).getOrThrow()
+        for (var y = 0; y < 16; y++) for (var z = 0; z < 16; z++) for (var x = 0; x < 16; x++) {
+          var e0 = photo.get(x, y, z), e1 = sec.getBlockState(x, y, z)
+          if (Bloc.getId(e0) == Bloc.getId(e1)) continue
+          var id0 = siegeCarteId(e0), id1 = siegeCarteId(e1)
+          if (id0 == id1) continue
+          if (libre.test(id0) || libre.test(id1) || id0 == 'minecraft:light') continue
+          var wx = (cx << 4) + x, wy = y0 + y, wz = (cz << 4) + z
+          if (typeof atheriaProtegeA === 'function' && !atheriaProtegeA(level.dimension, wx, wz)) continue
+          level.setBlock(new SIEGE_CARTE.Pos(wx, wy, wz), e0, 18)
+          remis++
+          if (liste.length < 40) liste.push(wx + ' ' + wy + ' ' + wz + ' ' + id1 + ' -> ' + id0)
+        }
+      }
+    })
+    pd.remove(SIEGE_CARTE.cle)
+    console.info('[Atheria siège] carte remise en état : ' + remis + ' bloc(s) sur ' + vus + ' sections' + (liste.length ? ' : ' + liste.join(' ; ') : ''))
+    if (remis > 0 && typeof atheriaProtectionJournal === 'function') atheriaProtectionJournal('attaque de Longoni : ' + remis + ' bloc(s) de la carte remis en place')
+    return remis
+  } catch (e) { console.error('[Atheria siège] carte, remise en état : ' + e); return -1 }
+}
+
 function siegeDebut(ctx) {
   var d = ctx.d, server = ctx.server, level = server.overworld()
   d.phase = 'intro'; d.tPhase = 0; d.v = -1
@@ -790,6 +870,7 @@ function siegeDebut(ctx) {
   m.fin = 0; m.joue = Date.now()
   siegeMetaEcrire(server, m)
   siegeForcer(server, true)
+  siegeCartePhoto(server)
   d.gardes = siegeGardes(ctx)
   // figurants de la première image : la horde au bout de l'avenue
   for (var i = 0; i < 14; i++) {
@@ -971,6 +1052,8 @@ function siegeNettoyer(ctx) {
       if (m.tags.contains('atheria_live')) { m.discard(); return }
       // restes des infectés du mod Spore sur le champ de bataille : morceaux de corps, odeurs, butin au sol
       var id = '' + m.type
+      // un bloc lancé par un Koro peut finir figé en l'air loin du champ de bataille (zone qui ne tourne plus) : on l'enlève partout
+      if (id == 'spore:thrown_block') { m.discard(); return }
       if (!siegeDansChamp(m.x, m.z)) return
       if (id == 'spore:corpse_piece' || id == 'spore:scent') m.discard()
       else if (id == 'minecraft:item' && ('' + m.item.id).indexOf('spore:') == 0) m.discard()
@@ -982,6 +1065,7 @@ function siegeNettoyer(ctx) {
   server.players.forEach(p => { p.removeTag('atheria_siege_porteur') })
   siegeReprendrePrets(server)
   siegeFuseesEteindre(server, d)
+  siegeCarteRemettre(server)
   siegeForcer(server, false)
   var mt = siegeMeta(server)
   mt.finie = Date.now(); mt.fin = 0
@@ -1670,7 +1754,9 @@ function siegeBossTick(ctx, mobs) {
 function siegeBossStatut(ctx, p) {
   var d = ctx.d, b = d.boss
   if (!b) return
-  if (b.bouclier) ctx.action(p, 'minecraft:shield', 'L\'Obusier est protégé : encore ' + (b.escorte || 0) + ' infectés de son escorte, ils brillent.', 'rouge')
+  // entre la mort du dernier de l'escorte et la bannière « à découvert » (une seconde), pas de ligne « encore 0 »
+  if (b.bouclier && !(b.escorte > 0)) return
+  if (b.bouclier) ctx.action(p, 'minecraft:shield', 'L\'Obusier est protégé : encore ' + b.escorte + (b.escorte > 1 ? ' infectés' : ' infecté') + ' de son escorte, ' + (b.escorte > 1 ? 'ils brillent.' : 'il brille.'), 'rouge')
   else ctx.action(p, 'minecraft:iron_sword', 'L\'Obusier est à découvert : tire.', 'vert', Math.max(0, Math.min(1, b.pv / (d.bossPv || 500))))
 }
 

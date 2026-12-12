@@ -56,18 +56,24 @@ function siegeCineFilm() {
 function siegeCineIntro(ctx, p) {
   var f = siegeCineFilm()
   // 1. au-dessus de Longoni, la caméra descend vers le mur et l'avenue
-  f.plan(5, [[2489.5, 92, -2992], [2489.5, 86, -2978], [2489.5, 81, -2967]], [2489.5, 66, -2905])
+  // (la caméra s'arrête à plus de 24 blocs des joueurs rangés devant la porte : en deçà, le mod Récit la ramène vers le
+  // joueur dès qu'un bloc les sépare, et le mur est entre les deux)
+  f.plan(5, [[2489.5, 94, -2996], [2489.5, 88, -2984], [2489.5, 84, -2973]], [2489.5, 66, -2905])
   f.ev.push({ t: 0, fondu: 'ouverture', duree: 1.2 })
   f.ev.push({ t: 0.3, son: 'minecraft:event.raid.horn', volume: 0.9, hauteur: 0.6 })
   f.ev.push({ t: 0.9, texte: 'PAF, haut-parleur : horde en vue sur la RN1. Tous les survivants à la Porte RN1.', duree: 4 })
   // 2. le chemin de ronde : les gardes en position
-  // (au large du mur : à sept blocs un garde bouchait un tiers de l'image)
-  f.plan(4, [[2478, 72.6, -2946], [2488, 73.4, -2945], [2498, 72.6, -2946]], [2488.5, 73.5, -2959])
+  // Le point visé est en l'air, cinq blocs devant le mur : le mod Récit rapproche la caméra de ce qu'elle filme dès qu'un
+  // bloc ou un personnage se trouve entre les deux. Visé sur le chemin de ronde, il collait la caméra au dos d'un garde.
+  f.plan(4, [[2478, 72.6, -2946], [2488, 73.4, -2945], [2498, 72.6, -2946]], [2488.5, 74.2, -2953.5])
   f.ev.push({ t: 5.3, son: 'minecraft:block.bell.use', volume: 0.8, hauteur: 0.5 })
   f.ev.push({ t: 5.6, texte: 'Les gardes de la PAF tiennent le mur. Ils tirent avec toi.', duree: 3.2 })
   // 3. l'avenue, au ras du sol, vers le sud
   // (voie de gauche : au milieu de la chaussée une épave se trouvait sur le trajet)
-  f.plan(5, [[2485.5, 67.4, -2942], [2485.5, 67.7, -2927], [2485.5, 68.0, -2912]], [2489.5, 67.4, -2868])
+  // Départ six blocs devant le premier rang, pour ne pas filmer à travers les joueurs. Le point visé est sur la même
+  // voie, à moins de 48 blocs et sans aucun bloc sur la ligne de vue (vérifié au banc) : au-delà de 48 blocs le mod Récit
+  // prend les yeux du joueur comme repère et colle la caméra à lui dès qu'un autre joueur se trouve entre les deux.
+  f.plan(5, [[2485.5, 67.6, -2936], [2485.5, 67.9, -2921], [2485.5, 68.2, -2906]], [2485.5, 68.4, -2888])
   f.ev.push({ t: 9.6, son: 'minecraft:entity.zombie.ambient', volume: 1, hauteur: 0.6 })
   f.ev.push({ t: 11.2, son: 'minecraft:entity.zombie_villager.ambient', volume: 1, hauteur: 0.5 })
   f.ev.push({ t: 9.8, texte: 'Ils arrivent par l\'avenue.', duree: 3.6 })
@@ -133,19 +139,19 @@ function siegeCineFin(ctx, p, victoire) {
   var d = ctx.d, f = siegeCineFilm()
   if (victoire) {
     // 1. le champ de bataille, la caméra monte pendant que le jour se lève à l'est
-    f.plan(6, [[2478, 69, -2930], [2472, 76, -2938], [2466, 85, -2946]], [2560, 78, -2905])
+    f.plan(6, [[2478, 69, -2930], [2472, 76, -2938], [2466, 85, -2946]], [2505, 77, -2926])
     f.ev.push({ t: 0, fondu: 'ouverture', duree: 1 })
     f.ev.push({ t: 0.8, texte: 'L\'Obusier est tombé. Le jour se lève sur Longoni.', duree: 4.6 })
     // 2. le mur et ses gardes, vus d'en bas ; le podium
     // (au-dessus des têtes : les joueurs sont rassemblés juste devant la porte, à hauteur d'homme l'un d'eux bouchait l'image)
-    f.plan(6.5, [[2489.5, 71, -2934], [2489.5, 72.2, -2941]], [2488.5, 73.5, -2959])
+    f.plan(6.5, [[2489.5, 71, -2934], [2489.5, 72.2, -2941]], [2488.5, 74.2, -2953.5])
     var cl = siegeClassement(ctx).slice(0, 3)
     var lignes = cl.map((x, i) => (i + 1) + '. ' + x[0] + ' : ' + x[1] + ' points, ' + ((d.j[x[0]] || {}).k || 0) + ' infectés')
     lignes.push('Porte RN1 : ' + d.integrite + ' %')
     f.ev.push({ t: 6.3, son: 'minecraft:ui.toast.challenge_complete', volume: 0.8, hauteur: 1 })
     f.ev.push({ t: 6.5, carte: { titre: 'Longoni a tenu', lignes: lignes, icone: 'minecraft:shield' }, duree: 5.6 })
   } else {
-    f.plan(6, [[2488.5, 67.4, -2949], [2488.5, 68.6, -2940], [2488.5, 70.5, -2928]], [2487.5, 68.5, -2958])
+    f.plan(6, [[2488.5, 67.4, -2949], [2488.5, 68.6, -2940], [2488.5, 70.5, -2928]], [2487.5, 69.5, -2955])
     f.ev.push({ t: 0, fondu: 'ouverture', duree: 1 })
     f.ev.push({ t: 0.3, son: 'minecraft:entity.zombie.break_wooden_door', volume: 1, hauteur: 0.5 })
     f.ev.push({ t: 0.8, texte: 'La Porte RN1 a cédé. La PAF se replie derrière le second mur.', duree: 4.8 })
