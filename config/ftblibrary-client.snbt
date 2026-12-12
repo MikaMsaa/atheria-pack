@@ -8,90 +8,90 @@
 	}
 	sidebar: {
 		buttons: {
-			"atheria:contrats": {
+			"ftbquests:quests": {
 				enabled: true
 				x: 0
-				y: 2
+				y: 0
 			}
 			"atheria:carnet": {
 				enabled: true
 				x: 1
-				y: 2
+				y: 0
 			}
 			"atheria:carte": {
 				enabled: true
 				x: 2
-				y: 2
+				y: 0
 			}
-			"atheria:avantpostes": {
+			"atheria:decouvertes": {
 				enabled: true
 				x: 3
-				y: 2
+				y: 0
 			}
-			"atheria:honneur": {
+			"atheria:contrats": {
 				enabled: true
 				x: 0
-				y: 3
+				y: 1
 			}
 			"atheria:semaine": {
 				enabled: true
 				x: 1
-				y: 3
+				y: 1
 			}
-			"atheria:decouvertes": {
+			"atheria:honneur": {
 				enabled: true
 				x: 2
-				y: 3
+				y: 1
 			}
-			"atheria:titres": {
+			"atheria:avantpostes": {
 				enabled: true
 				x: 3
-				y: 3
-			}
-			"atheria:objets_perdus": {
-				enabled: true
-				x: 4
 				y: 1
 			}
 			"ftbteams:my_team": {
 				enabled: true
 				x: 0
-				y: 1
+				y: 2
 			}
-			"ftbquests:quests": {
-				enabled: true
-				x: 2
-				y: 1
-			}
-			"ftblibrary:toggle/night": {
-				enabled: true
-				x: 2
-				y: 0
-			}
-			"ftbteams:team_lives": {
+			"atheria:titres": {
 				enabled: true
 				x: 1
-				y: 1
+				y: 2
+			}
+			"atheria:objets_perdus": {
+				enabled: true
+				x: 2
+				y: 2
 			}
 			"ftblibrary:toggle/gamemode": {
 				enabled: true
 				x: 0
-				y: 0
-			}
-			"ftblibrary:config": {
-				enabled: true
-				x: 3
-				y: 1
+				y: 3
 			}
 			"ftblibrary:toggle/day": {
 				enabled: true
 				x: 1
-				y: 0
+				y: 3
+			}
+			"ftblibrary:toggle/night": {
+				enabled: true
+				x: 2
+				y: 3
 			}
 			"ftblibrary:toggle/rain": {
 				enabled: true
 				x: 3
-				y: 0
+				y: 3
+			}
+			"ftbteams:team_lives": {
+				enabled: false
+				x: 0
+				y: 4
+			}
+			"ftblibrary:config": {
+				enabled: false
+				x: 1
+				y: 4
 			}
 		}
 		
