@@ -10,7 +10,11 @@ var REMISES = {
   liste: [
     ['r_caisse_kamel', '14946FF15EA452ED', '31F9C96D127AC985', 'atheria:caisse_medocs', []],
     ['r_cle_kayssi', '75904C602107C24C', '0EC6', 'atheria:cle_galeries', ['choix_ch1_paf', 'choix_ch1_passeurs']],
-    ['r_prevenir_kamel', '241F0E35768EBFE6', '733D21DB13693196', null, ['choix_ch1_paf', 'choix_ch1_passeurs']]
+    ['r_prevenir_kamel', '241F0E35768EBFE6', '733D21DB13693196', null, ['choix_ch1_paf', 'choix_ch1_passeurs']],
+    // Revue du chapitre 2 (12/12) : « Un peu de temps » dit « donner une dose d'antifongique à Kamel », mais la dose
+    // partait de l'inventaire dès qu'on la ramassait, n'importe où, et Kamel avait déjà disparu. C'est lui qui la reçoit,
+    // au col, tant qu'il y est (tag kamel_parti : atheria_kamel_col.js).
+    ['r_antifongique_kamel', '6D2175E423E205B2', '1ACCD454FE56AC5A', 'atheria:antifongique', ['kamel_parti']]
   ],
   // Remises de plusieurs objets ou de plusieurs exemplaires (contrôle du 11/12, suite du même travail du chapitre 2 au 5) :
   // les trois choix où l'objet EST le choix et que la remise automatique faisait à la place du joueur.
@@ -38,7 +42,9 @@ var REMISES = {
   // pnj -> [nom affiché, lieu affiché, quêtes]
   livraisons: {
     rayek: ['le brigadier Rayek', 'à la porte du district de Longoni', ['546495', '169246']],
-    zaida: ['Zaida', 'au Refuge de Coconi', ['72FB21', '338395', '737E75', '6BB048']],
+    // Revue du chapitre 2 (12/12) : « Main character ? » (64 rondins, 32 lingots, 16 poudres pour la défense du Refuge)
+    // partait toute seule de l'inventaire, n'importe où. C'est Zaida qui reçoit, au Refuge (787E9E, voir REMISES.melees).
+    zaida: ['Zaida', 'au Refuge de Coconi', ['72FB21', '338395', '737E75', '6BB048', '787E9E']],
     skipoutchou: ['Skipoutchou', 'au camp des Goblini', ['6528AA', '3C40C3', '3B1225', '2FAA78']],
     ichame: ['Ichame', 'au ponton des Pêcheurs du Sud', ['4C75AB', '4B521F']],
     foundi: ['le Foundi Flat', 'à la station des veilleurs', ['71F750']],
@@ -49,6 +55,8 @@ var REMISES = {
     // C'est Mzé Chébani qui l'explique et qui reçoit les matériaux, aux Ateliers.
     mze: ['Mzé Chébani', 'aux Ateliers de Longoni', ['06C416']]
   },
+  // livraisons mêlées à une autre tâche (la lune de sang de « Main character ? ») : on livre sans attendre l'autre tâche
+  melees: { '787E9EDF134DE7C1': true },
   // étapes dont un dialogue doit savoir qu'elles sont en cours : [tag porté tant que la quête est ouverte et pas finie, quête]
   ouvertes: [
     ['q_corvee', '06C4167A8B705FE2'],
@@ -168,7 +176,7 @@ function remiseLivraisonReste(p, td, q, sources) {
   var IT = qautoJ().ItemTask, reste = [], ok = true
   q.getTasks().forEach(t => {
     if (!ok || td.isCompleted(t)) return
-    if (!(t instanceof IT)) { ok = false; return }
+    if (!(t instanceof IT)) { if (!REMISES.melees[String(q.getCodeString())]) ok = false; return }
     var manque = Number(t.getMaxProgress()) - Number(td.getProgress(t)), dispo = 0
     sources.forEach(s => { if (!s.pile.isEmpty() && t.test(s.pile)) dispo += s.pile.getCount() })
     if (dispo < manque) { ok = false; return }

@@ -11,12 +11,21 @@ var PITIE = {
     ['2ED5CAB404CB326D', '6CEE822F8AD4AAFD', 'atheria:justificatif', 5],
     ['2ED5CAB404CB326D', '3B92E81B4BE9CA3C', 'atheria:rib', 5],
     ['48311CE445AC1AFC', '50DABC5A7E222863', 'atheria:plaque_identite', 2, [2255, -2140, 2650, -1950]],
+    // revue du chapitre 2 (12/12) : la quête envoie à la station Total de la RN1 (« elle en garde toujours »), mais la
+    // station n'a qu'un coffre Lootr et il sortait une bouteille. Règle de lieu : dans la station, le coffre donne d'un
+    // coup tous les bidons qui manquent, même s'il a déjà été ouvert avant que la quête soit là. Placée avant les
+    // règles générales des bidons : c'est elle qui sert dans la station.
+    ['7C42030B69105FC6', '46923B619D82D81E', 'atheria:bidon_essence', 1, [2768, -576, 2815, -529], { lieu: true }],
     ['6FAA6F14DCE6D3BD', '03B326E2255AD908', 'atheria:batterie', 4],
     ['6FAA6F14DCE6D3BD', '78D368E916DC522D', 'atheria:bidon_essence', 3],
     ['7C42030B69105FC6', '46923B619D82D81E', 'atheria:bidon_essence', 3],
-    // « fouiller les coffres des taxis abandonnés » : la photo tombe dans un coffre près d'une épave (véhicule MTS à
-    // 32 blocs ou moins) ; si le joueur n'en trouve pas, elle finit par tomber ailleurs après 8 coffres
-    ['4B23934C2C40F8A5', '61BA1E1BBD1634F3', 'atheria:photo_famille', 2, null, { pres: 'mts:builder_existing', rayon: 32, repli: 8 }],
+    // « fouiller autour des voitures du bouchon » : la photo tombe dans le premier coffre neuf ouvert près d'une épave
+    // (véhicule MTS à 32 blocs ou moins) ; si le joueur n'en trouve pas, elle finit par tomber ailleurs après 8 coffres.
+    // 12/12 : seuil 2 -> 1, le bouchon le plus proche de la station n'a que deux coffres en surface.
+    // le bouchon que la quête montre : la centaine de voitures arrêtées autour de la station Total. Là, n'importe quel
+    // coffre Lootr donne la photo, même déjà ouvert pendant la recherche des bidons.
+    ['4B23934C2C40F8A5', '61BA1E1BBD1634F3', 'atheria:photo_famille', 1, [2700, -720, 2900, -500], { lieu: true }],
+    ['4B23934C2C40F8A5', '61BA1E1BBD1634F3', 'atheria:photo_famille', 1, null, { pres: 'mts:builder_existing', rayon: 32, repli: 8 }],
     ['6D2175E423E205B2', '1ACCD454FE56AC5A', 'atheria:antifongique', 4]
   ],
   vus: 'atheria_pitie_vus',      // positions des coffres déjà comptés (les 300 derniers)
@@ -69,19 +78,37 @@ PlayerEvents.chestOpened(event => {
   if (!cle) return
   var vus = String(p.persistentData.getString(PITIE.vus) || '')
   var liste = vus ? vus.split(';') : []
-  if (liste.indexOf(cle) >= 0) return
-  liste.push(cle)
-  if (liste.length > 300) liste = liste.slice(liste.length - 300)
-  p.persistentData.putString(PITIE.vus, liste.join(';'))
+  // coffre déjà compté : seules les règles de lieu le regardent encore
+  var dejaVu = liste.indexOf(cle) >= 0
+  if (!dejaVu) {
+    liste.push(cle)
+    if (liste.length > 300) liste = liste.slice(liste.length - 300)
+    p.persistentData.putString(PITIE.vus, liste.join(';'))
+  }
   // le coffre est rempli à l'ouverture : on regarde ce qu'il contient déjà
   var dedans = {}
   for (var i = 0; i < inv.getContainerSize(); i++) { var st = inv.getItem(i); if (!st.isEmpty()) dedans[String(st.id)] = true }
   var donne = {}
   PITIE.regles.forEach(r => {
     if (donne[r[2]]) return
-    var z = r[4]
+    var z = r[4], lieu = r[5] && r[5].lieu
+    if (dejaVu && !lieu) return
     if (z && (p.x < z[0] || p.x > z[2] || p.z < z[1] || p.z > z[3])) return
     var k = 'atheria_pitie_' + r[1]
+    if (lieu) {
+      // tout ce qui manque, tout de suite (ce que le coffre tient déjà est décompté)
+      var manque = pitieManque(p, r)
+      for (var j = 0; j < inv.getContainerSize(); j++) { var sj = inv.getItem(j); if (!sj.isEmpty() && String(sj.id) === r[2]) manque -= sj.count }
+      if (manque <= 0) return
+      var cl = pitieLibre(inv)
+      if (cl < 0) return
+      inv.setItem(cl, Item.of(r[2], manque))
+      inv.setChanged()
+      p.persistentData.remove(k)
+      donne[r[2]] = true
+      console.info('[pitie] ' + p.username + ' : ' + manque + ' x ' + r[2] + ' placé dans le coffre ' + inv.getInfo().getInfoPos() + ' (règle de lieu)')
+      return
+    }
     if (pitieManque(p, r) <= 0) { p.persistentData.remove(k); return }
     if (dedans[r[2]]) { p.persistentData.remove(k); return }
     var n = p.persistentData.getInt(k) + 1

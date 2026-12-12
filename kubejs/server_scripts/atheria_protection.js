@@ -122,9 +122,15 @@ function atheriaProtectionJournal(texte, joueur, pos) {
   if (typeof atheriaAdminJournal == 'function') atheriaAdminJournal('protection', texte, joueur, pos)
 }
 
+// pose demandée par une quête dans un lieu protégé : le panneau de la tombe de Rayade à la station radio du Bénara
+// (atheria_tombe_rayade.js, un seul par joueur, quête ouverte). Sans ce script, rien ne change.
+function atheriaProtectionQuete(p, b) {
+  try { return typeof atheriaTombePose === 'function' && atheriaTombePose(p, b) } catch (e) { return false }
+}
+
 // vrai si ce bloc ne peut être ni cassé ni posé par cette entité (sert aussi au journal, pour ne pas noter un geste refusé)
 function atheriaProtectionRefuse(p, b) {
-  return !!atheriaProtegeA(b.level.dimension, b.x, b.z) && !atheriaProtectionLibre(p) && !PROTECTION.poseLibre.test('' + b.id)
+  return !!atheriaProtegeA(b.level.dimension, b.x, b.z) && !atheriaProtectionLibre(p) && !PROTECTION.poseLibre.test('' + b.id) && !atheriaProtectionQuete(p, b)
 }
 
 BlockEvents.broken(event => {
@@ -157,6 +163,7 @@ BlockEvents.placed(event => {
     var zone = atheriaProtegeA(b.level.dimension, b.x, b.z)
     if (!zone || atheriaProtectionLibre(p)) return
     if (PROTECTION.poseLibre.test('' + b.id)) return
+    if (atheriaProtectionQuete(p, b)) return
     atheriaProtectionAvis(p, 'Ici, on ne pose rien, sauf une torche ou un sac de couchage. Ta base, monte-la hors de l\'enceinte.')
     atheriaProtectionResync(p)
   } catch (e) { console.warn('[Atheria protection] pose : ' + e); return }

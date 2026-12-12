@@ -12,7 +12,8 @@
 //    caméra quitte l'épaule du joueur, glisse jusqu'au PNJ ou au lieu, s'y arrête une seconde, puis rend la main (4 s,
 //    passable avec Espace, joueur invulnérable). Rejoué une fois au premier rappel si le joueur est toujours perdu.
 //    Pas de trajet libre (murs, toits) même par au-dessus : pas de zoom, la flèche suffit ;
-//  - jamais pendant une cinématique, l'arrivée protégée ou la vidéo, ni après 6 heures de jeu (le joueur connaît l'île).
+//  - jamais pendant une cinématique, l'arrivée protégée ou la vidéo, ni après 6 heures de jeu dans le chapitre en cours
+//    (le joueur connaît les lieux ; compté depuis la première connexion pour le prologue et le chapitre 1).
 var FIL = {
   periode: 400,          // contrôle toutes les 20 s
   premierSec: 300,
@@ -53,16 +54,23 @@ var FIL = {
     '5EE4AF7A9B368826': [2363, -3060, 'Kamel, cellule du QG', 'dialogue.kamel_cellule', 'Hé. Par ici. Sors-moi de là.', 'Kamel est en cellule au QG de Pax. Il te faut une clé.'],
     '141EFC1DB5DCC20B': [1896, 82, 'Kamel, sous le pont de Dembeni', 'dialogue.kamel_pont', 'T\'es venu. Descends, on parle.', 'Kamel se cache sous le pont de la RN1, à Dembeni.'],
     '7C42030B69105FC6': [2770, -575, 'Station Total de la RN1', null, null, 'Deux bidons d\'essence : la station Total de la RN1 en garde toujours.'],
+    // revue du chapitre 2 (12/12) : étapes qui n'avaient aucun lieu. Le bouchon = la centaine de voitures arrêtées devant
+    // la station (la photo sort du premier coffre fouillé là, atheria_quetes_pitie.js) ; les trois voies du péage.
+    '4B23934C2C40F8A5': [2786, -602, 'Bouchon de la RN1, devant la station Total', null, null, 'La photo est restée dans le bouchon, devant la station Total. Fouille un coffre autour des voitures.', 67.6],
     '5A1F31911D79EF4B': [1617, -41, 'Péage de Bacar B.', 'dialogue.bacar_b', 'Halte. Ici, on paie ou on fait demi-tour.', 'Le péage de Bacar B. bloque la RN1.'],
+    // les trois voies du péage s'ouvrent ensemble : la même consigne, sans pousser vers l'une d'elles (dite une fois, voir ditAuDebut)
+    '67F798064B271A21': [1617, -41, 'Péage de Bacar B.', 'dialogue.bacar_b', null, 'Un seul choix pour passer le péage : payer 24 munitions à Bacar B., abattre Vinicius devant la barrière, ou contourner par la forêt.'],
+    '1FA2D01AB6A2EDA6': [1617, -41, 'Péage de Bacar B.', 'dialogue.bacar_b', null, 'Un seul choix pour passer le péage : payer 24 munitions à Bacar B., abattre Vinicius devant la barrière, ou contourner par la forêt.'],
+    '66F4C56ED102C5EF': [1617, -41, 'Péage de Bacar B.', 'dialogue.bacar_b', null, 'Un seul choix pour passer le péage : payer 24 munitions à Bacar B., abattre Vinicius devant la barrière, ou contourner par la forêt.'],
     '3E45848D24FB189D': [1047, -65, 'Kamel, feu de camp des ruines', 'dialogue.kamel_feu', 'Viens t\'asseoir. Le feu tient encore.', 'Kamel a allumé un feu dans les ruines. Rejoins-le.'],
-    '6F26794CE1DF2F33': [-1049, 1206, 'Station radio, route du Bénara', null, null, 'La station radio de la route du Bénara. Rayade y est passé.', 116.6],
-    '64B1FD805D59CE63': [-1049, 1206, 'Tombe de Rayade, station radio', null, null, 'Pose une stèle ou un panneau sur la tombe de Rayade.', 116.6],
-    '7D1746460F94FFA8': [-936, 1248, 'Kamel, col après la station radio', 'dialogue.kamel_morsure', null, 'Kamel est tombé au col, près du taxi jaune. Va le voir.'],
-    '6D2175E423E205B2': [-936, 1248, 'Kamel, col après la station radio', 'dialogue.kamel_morsure', null, 'Un antifongique pour Kamel. Ça lui laisse un peu de temps.'],
+    '6F26794CE1DF2F33': [-1049, 1206, 'Station radio, route du Bénara', null, null, 'La station radio de la route du Bénara. Rayade y est passé : fouille la salle de l\'émetteur.', 116.6],
+    '64B1FD805D59CE63': [-1049, 1206, 'Tombe de Rayade, station radio', null, null, 'Marque la tombe de Rayade d\'un panneau, à la station radio.', 116.6],
+    '7D1746460F94FFA8': [-941, 1248, 'Kamel, col après la station radio', 'dialogue.kamel_morsure', null, 'Kamel est tombé au col, sur la route, près du taxi jaune. Va le voir.'],
+    '6D2175E423E205B2': [-941, 1248, 'Kamel, col après la station radio', 'dialogue.kamel_morsure', null, 'Un antifongique pour Kamel. Ça lui laisse un peu de temps.'],
     '2909F01C0F07507F': [-1026, -830, 'Zaida, le Refuge de Coconi', 'dialogue.zaida', 'Toi, t\'es pas d\'ici. Entre, vite.', 'Zaida tient le Refuge de Coconi, derrière le barrage.'],
     '5A8B4FD3F0FF2C27': [-950, -990, 'Iwania, Coconi', 'dialogue.iwania', null, 'Iwania, à Coconi. La photo du taxi est pour elle.'],
     '0721B568A986E09C': [-808, -932, 'Angellow, Coconi', 'dialogue.angellow', null, 'Angellow traîne au petit camp à l\'est de Coconi.'],
-    '787E9EDF134DE7C1': [-1010, -860, 'Le Refuge de Coconi', 'dialogue.zaida', null, 'Le Refuge se prépare à la lune de sang : rondins, fer et poudre.'],
+    '787E9EDF134DE7C1': [-1010, -860, 'Le Refuge de Coconi', 'dialogue.zaida', null, 'Le Refuge se prépare à la lune de sang : Zaida attend des rondins de chêne, du fer et de la poudre.'],
     '28153527678D4A6C': [-1010, -860, 'Le Refuge de Coconi', null, null, 'Tiens une nuit au Refuge de Coconi, puis repousse les infectés.', 73.6]
   },
   zoom: { min: 12, max: 110, glisse: 3.4, arret: 2.8, recul: 4.5 },   // 7/12 : 6 s (4 s, « trop court pour se repérer »)
@@ -129,11 +137,35 @@ function atheriaFilEtape(p) {
   return e
 }
 
+// Revue du chapitre 2 (12/12) : avec un chapitre ouvert par semaine (Mika 12/12), tout joueur qui arrive au chapitre 2
+// a déjà bien plus de 6 heures de jeu : il n'avait plus ni rappel, ni appel de PNJ, ni zoom, pile au moment où
+// l'histoire l'envoie pour la première fois loin de Longoni. Les 6 heures se comptent maintenant par chapitre : le
+// compteur repart quand l'étape en cours passe dans un chapitre qui s'ouvre à la semaine (ACTES.chapitres, chapitres 2
+// au final). Le prologue et le chapitre 1 gardent le compte depuis la première connexion, comme avant.
+function atheriaFilJeu(p) {
+  try { return Number(p.getStats().getValue(FIL.Stats.CUSTOM.get(FIL.Stats.PLAY_TIME))) } catch (e) { return 0 }
+}
+
+// à appeler avec l'étape en cours : note le chapitre et fait repartir le compteur quand il change
+function atheriaFilChapitre(p, e) {
+  try {
+    if (!e || !e.quete) return
+    var ch = atheriaFilHex(e.quete.getChapter()), d = p.persistentData
+    if (String(d.getString('atheria_fil_chapitre') || '') == ch) return
+    d.putString('atheria_fil_chapitre', ch)
+    var semaine = false
+    if (typeof ACTES !== 'undefined' && ACTES.chapitres) ACTES.chapitres.forEach(c => { if (c.id == ch) semaine = true })
+    if (semaine) d.putInt('atheria_fil_debut', atheriaFilJeu(p))
+  } catch (x) { console.warn('[Atheria fil rouge] chapitre : ' + x) }
+}
+
 function atheriaFilDispo(p) {
   if (p.isSpectator() || p.isCreative()) return false
   if (typeof atheriaCineProtege === 'function' && atheriaCineProtege(p)) return false
   if (typeof atheriaDidaPret === 'function' && !atheriaDidaPret(p)) return false
-  try { if (p.getStats().getValue(FIL.Stats.CUSTOM.get(FIL.Stats.PLAY_TIME)) > FIL.maxJeuTicks) return false } catch (e) {}
+  var debut = 0
+  try { debut = p.persistentData.getInt('atheria_fil_debut') } catch (e) {}
+  if (atheriaFilJeu(p) - debut > FIL.maxJeuTicks) return false
   return true
 }
 
@@ -626,7 +658,35 @@ FIL.enCours = {
 }
 FIL.choixCh1 = 'Un seul choix possible : donne la clé des galeries à Kayssi, au QG, ou va prévenir Kamel, aux galeries.'
 // étapes dont la consigne est dite une fois, dès que l'étape s'ouvre (pas de zoom : il y a deux lieux possibles)
-FIL.ditAuDebut = { '75904C602107C24C': 1, '241F0E35768EBFE6': 1, '442B76F23894199F': 1 }
+FIL.choixPeage = 'Un seul choix pour passer le péage : payer 24 munitions à Bacar B., abattre Vinicius devant la barrière, ou contourner par la forêt.'
+FIL.enCours['67F798064B271A21'] = p => FIL.choixPeage
+FIL.enCours['1FA2D01AB6A2EDA6'] = p => FIL.choixPeage
+FIL.enCours['66F4C56ED102C5EF'] = p => FIL.choixPeage
+// seconde moitié du chapitre 2 (revue du 12/12)
+FIL.enCours['64B1FD805D59CE63'] = p => 'Marque la tombe de Rayade : pose un panneau à la station radio. Un panneau se fabrique avec 6 planches et 1 bâton.'
+FIL.enCours['6D2175E423E205B2'] = p => p.tags.contains('kamel_parti') ? null : (p.tags.contains('r_antifongique_kamel') ? 'Tu as un antifongique : retourne le donner à Kamel, au col.' : 'Kamel est encore au col. Un antifongique lui laisserait un peu de temps : fouille des coffres pour en trouver un.')
+FIL.enCours['787E9EDF134DE7C1'] = p => {
+  if (p.tags.contains('l_zaida')) return 'Tu as tout ce que le Refuge attend : livre-le à Zaida.'
+  var faite = false
+  try { faite = p.tags.contains('lune_de_sang_tenue') } catch (e) { }
+  var manque = []
+  try {
+    if (typeof pitieCompte === 'function') {
+      var a = Math.min(64, pitieCompte(p, 'minecraft:oak_log')), b = Math.min(32, pitieCompte(p, 'minecraft:iron_ingot')), c = Math.min(16, pitieCompte(p, 'minecraft:gunpowder'))
+      if (a + b + c > 0 && a + b + c < 112) manque.push('Pour le Refuge : ' + a + '/64 rondins de chêne, ' + b + '/32 lingots de fer, ' + c + '/16 poudres à canon. Apporte tout à Zaida en une fois.')
+    }
+  } catch (e) { }
+  if (manque.length) return manque[0]
+  if (faite) return null
+  var quand = 0
+  try { quand = ACTES.evenements.lune_de_sang.date } catch (e) { }
+  var e2 = null
+  try { e2 = atheriaEvt(p.server, 'lune_de_sang') } catch (e) { }
+  if (e2 && (e2.getBoolean('actif') || e2.getBoolean('fini'))) return null
+  if (quand > Date.now()) return 'La lune de sang se lèvera sur Coconi ' + filDateTexte(quand) + '. D\'ici là, réunis 64 rondins de chêne, 32 lingots de fer et 16 poudres à canon pour Zaida.'
+  return 'La lune de sang peut se lever d\'un soir à l\'autre : ce sera annoncé à l\'écran. D\'ici là, réunis 64 rondins de chêne, 32 lingots de fer et 16 poudres à canon pour Zaida.'
+}
+FIL.ditAuDebut = { '75904C602107C24C': 1, '241F0E35768EBFE6': 1, '442B76F23894199F': 1, '67F798064B271A21': 1 }
 function atheriaFilEnCours(p, hex) {
   try { return FIL.enCours[hex] ? FIL.enCours[hex](p) : null } catch (e) { return null }
 }
@@ -720,8 +780,10 @@ ServerEvents.tick(event => {
   var now = Date.now()
   server.players.forEach(p => {
     try {
-      if (!atheriaFilDispo(p)) return
+      if (p.isSpectator() || p.isCreative()) return
       var e = atheriaFilEtape(p)
+      atheriaFilChapitre(p, e)
+      if (!atheriaFilDispo(p)) return
       if (!e || !e.quete) return
       var s = FIL.etat[p.username]
       var cle = e.hex + ':' + e.avance
