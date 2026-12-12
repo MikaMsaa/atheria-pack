@@ -185,7 +185,8 @@ function atheriaLiveTerminer(server, e, recompenser) {
   var podium = groupes.map(g => g.join(' et '))
   var resume = podium.length ? podium[0] + (groupes[0].length > 1 ? ' gagnent' : ' gagne') + (podium.length > 1 ? ' devant ' + podium.slice(1).join(', puis ') : '') : 'personne n\'a marqué de points'
   if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:firework_rocket', (def.surtitre ? def.titre : 'Soirée « ' + def.titre + ' »') + ' : ' + resume + '.', 'or')
-  atheriaHudRadioTous(server, def.radio || 'semaine', 'C\'est fini. ' + resume.charAt(0).toUpperCase() + resume.substring(1) + '. Merci à tous les présents.', def.titre + ' :')
+  // sansRadioFin (attaque de Longoni) : le film de fin a déjà donné le podium, on n'ajoute pas une radio par-dessus la récompense
+  if (!def.sansRadioFin) atheriaHudRadioTous(server, def.radio || 'semaine', 'C\'est fini. ' + resume.charAt(0).toUpperCase() + resume.substring(1) + '. Merci à tous les présents.', def.titre + ' :')
   server.players.forEach(p => atheriaLivePayer(p, m))
   atheriaLiveMemoireEcrire(server, m)
 }

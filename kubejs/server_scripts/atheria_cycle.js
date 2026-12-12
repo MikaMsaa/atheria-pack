@@ -47,6 +47,8 @@ PlayerEvents.loggedIn(event => {
 ServerEvents.tick(event => {
   var server = event.server
   if (server.getPlayerCount() == 0) return
+  // « L'attaque de Longoni » règle elle-même l'heure (crépuscule, nuit, aube à la victoire) : atheria_live_siege.js
+  if (typeof atheriaSiegeHeure === 'function' && atheriaSiegeHeure()) return
   var level = server.overworld()
   var t = level.getDayTime()
   CYCLE.reste += (t % 24000) < CYCLE.debutNuit ? CYCLE.jourParTick : CYCLE.nuitParTick

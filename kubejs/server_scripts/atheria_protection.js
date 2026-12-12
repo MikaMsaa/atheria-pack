@@ -232,6 +232,18 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.EntityMobGriefingEvent
   } catch (x) {}
 })
 
+// Une calamité du mod Spore (Obusier, Assiégeant...) qui meurt laisse tomber des dizaines de blocs de biomasse, qui se
+// posent et restent (constaté au banc le 12/12 : 97 blocs dans une rue de Longoni). Ce n'est ni une explosion ni du
+// « mob griefing » : dans une zone protégée, ces blocs qui tombent n'apparaissent pas.
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.EntityJoinLevelEvent', event => {
+  try {
+    var e = event.getEntity()
+    if (e.level.isClientSide() || ('' + e.type) != 'minecraft:falling_block') return
+    if (('' + e.getBlockState()).indexOf('spore:') < 0) return
+    if (atheriaProtegeA(e.level.dimension, e.x, e.z)) event.setCanceled(true)
+  } catch (x) {}
+})
+
 // revendications Open Parties and Claims dans une zone : annulées (toutes les 30 s)
 var PROTECTION_OPAC = null
 var PROTECTION_SERVEUR_UUID = '00000000-0000-0000-0000-000000000000'

@@ -140,6 +140,9 @@ function atheriaOuvertureLiberer(p, raison) {
   // la porte s'ouvre pendant que les yeux s'ouvrent : le chien est derrière (il apparaît à 4 s)
   p.server.scheduleInTicks(90, () => ouvPorte(p.server, c, true))
   console.info('[Atheria ouverture] ' + n + ' libéré (' + raison + ')')
+  // Mika 12/12 : 1 h 30 après la libération du hameau, l'attaque de Longoni (atheria_live_siege.js) ; pas pour un essai
+  // ni pour un joueur libéré à la main avant la vidéo
+  try { if (e.mode == 'video' && typeof atheriaSiegeDepuisOuverture === 'function') atheriaSiegeDepuisOuverture(p.server) } catch (err) { console.error('[Atheria ouverture] siège : ' + err) }
 }
 
 PlayerEvents.loggedIn(event => {

@@ -61,6 +61,7 @@ function zoomScenario(p) {
 }
 
 function atheriaZoomConnexion(p) {
+  if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return false   // pas de zoom pendant l'attaque de Longoni
   var s = zoomScenario(p)
   if (!s) { console.info('[Atheria zoom] ' + p.username + ' : pas de place pour la caméra, pas de zoom'); return false }
   var json = JSON.stringify(s), nom = 'zoom_' + ('' + p.username).toLowerCase()

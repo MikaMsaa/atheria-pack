@@ -1,0 +1,1684 @@
+// Atheria - event de l'ouverture « L'attaque de Longoni » (Mika 12/12).
+// Demande : après la libération du hameau, 1 h 30 de préparation avec rappels ; les monstres peuvent alors apparaître près
+// de la ville (jamais dedans) ; c'est Mika qui lance l'attaque ; tout le monde est téléporté devant la Porte RN1 ;
+// plusieurs vagues qui ne se ressemblent pas, une cinématique au début, à la fin et à chaque nouveau zombie ; les gardes
+// de la PAF tirent du mur et des toits ; un seul boss à la dernière vague, attaquable seulement quand son escorte est
+// morte ; personne ne doit pouvoir rester perché ou à l'abri ; bonus, missions, défis, classement des tueurs.
+//
+// Le soir J (opérateurs) :
+//   le compte à rebours part tout seul à la première libération du hameau (/atheria_ouverture lancer), 90 minutes ;
+//   /siege compte [minutes]   le (re)lancer à la main ; /siege compte stop l'arrêter
+//   /siege lancer             lancer l'attaque (rien ne part sans cette commande)
+//   /siege etat               où on en est
+//   /siege vague <n>          passer à la vague n (1 à 6) ; /siege porte <n> remettre la porte à n %
+//   /siege fin                finir maintenant en victoire, avec les récompenses ; /live stop : tout arrêter sans récompense
+// Joueurs : /siege_retour ramène, pendant 15 minutes après la fin, celui qui était loin de Longoni au lancement.
+//
+// Cadre : atheria_live.js (présence, récompenses, insigne, podium, absents). Les créatures portent « atheria_live » et la
+// marque de la soirée : elles passent sur le chemin sûr de la RN1 et sont retirées à la fin. Rien n'est posé ni cassé sur
+// la carte : repères, caisses, projecteurs et bonus sont des entités d'affichage.
+// Cinématiques : atheria_live_siege_cine.js (mod Récit).
+var SIEGE = {
+  prepMin: 90,
+  rappels: [60, 30, 15, 10, 5, 3, 1],
+  porte: [2487, 66, -2958], rayonPorte: 8,
+  integrite: 100,
+  porteMaxParVague: 25,                 // ce qu'une vague peut retirer au plus à la porte (sur 100) : pas de défaite avant la vague 4
+  degatPorte: { base: 2, evo: 4, hyper: 10 },
+  // devant la porte, sur la RN1 : hors des murs, donc ouvert à tous, même avant le contrôle de Rayek
+  rassemblement: { x1: 2482, x2: 2496, z: [-2950, -2947, -2944, -2941], y: 66 },
+  champ: [2360, -2975, 2640, -2770],     // x1, z1, x2, z2 : le champ de bataille (hors des murs)
+  yPerche: 69.5,                         // au-dessus : perché (la rue est à 65-67 partout)
+  plafond: { base: 26, parJoueur: 5, max: 70 },
+  pauseSec: 34,
+  vagueMaxSec: 420,
+  bossMaxSec: 720,
+  points: { base: 10, evo: 25, hyper: 80, nid: 150, boss: 400, refugie: 60, projecteur: 80, caisse: 120, bonus: 20 },
+  classement: 'points',                  // 'points' (missions comprises) ou 'tues' (nombre de zombies seulement)
+  boss: 'spore:howitzer', bossNom: 'l\'Obusier',
+  pluie: true,
+  pretArme: true,                        // la PAF prête un pistolet à qui n'a pas d'arme à feu (repris à la fin)
+  // par où ils arrivent : points d'apparition, puis points de passage jusqu'à la porte
+  couloirs: {
+    sud: { pts: [[2489, -2866], [2490, -2852], [2478, -2840]], route: [[2489, -2900], [2488, -2940]] },
+    est: { pts: [[2574, -2872], [2590, -2873]], route: [[2530, -2872], [2494, -2876], [2489, -2915], [2488, -2940]] },
+    ouest: { pts: [[2402, -2838], [2398, -2905]], route: [[2440, -2880], [2476, -2886], [2486, -2915], [2488, -2940]] }
+  },
+  // fusées éclairantes de la PAF, tirées quand la nuit tombe (vague 3) : la porte, l'avenue, la rue de l'est, la rue de l'ouest
+  fusees: [[2484, -2946], [2494, -2946], [2485, -2926], [2493, -2906], [2486, -2886], [2492, -2866], [2488, -2848],
+    [2512, -2876], [2534, -2872], [2556, -2873], [2578, -2872], [2470, -2890], [2452, -2884], [2432, -2880], [2412, -2850]],
+  // gardes en plus des six postes de « La première nuit » : les deux tours de la porte, le toit du grand immeuble
+  // derrière le mur, et un toit du faubourg
+  postes: [[2474, 76, -2957, 'garde_02', 'Houmadi'], [2495, 76, -2957, 'garde_06', 'Nassur'],
+    [2458, 86, -2966, 'garde_09', 'Abdou'], [2470, 86, -2966, 'garde_10', 'Echati'], [2510, 71, -2930, 'garde_11', 'Soilihi']],
+  // heure du monde selon le moment (crépuscule, nuit noire, aube à la victoire)
+  // l'heure raconte la soirée : coucher du soleil à l'entrée, crépuscule pour les deux premières vagues, nuit noire pour les
+  // Sirènes et les Koros, fin de nuit pour les nids, premières lueurs pour l'Obusier (on le voit), lever du soleil à la victoire
+  heures: { intro: 12600, v1: 12900, v2: 13300, v3: 15000, v4: 18000, v5: 21800, v6: 23000, aube: 23850 },
+  bonus: {
+    munitions: { nom: 'Munitions pour tous', icone: 'minecraft:gunpowder', poids: 4 },
+    soins: { nom: 'Soins pour tous', icone: 'atheria:trousse_soins', poids: 3 },
+    double: { nom: 'Points doublés, 30 secondes', icone: 'minecraft:gold_ingot', poids: 3 },
+    mortel: { nom: 'Tir mortel, 20 secondes', icone: 'minecraft:nether_star', poids: 2 },
+    mortier: { nom: 'Frappe de mortier', icone: 'minecraft:firework_rocket', poids: 2 },
+    reparation: { nom: 'Porte réparée', icone: 'minecraft:anvil', poids: 2 }
+  },
+  bonusChance: 0.05, bonusEcartSec: 20, bonusGaranti: 26, bonusDureeSec: 28,
+  recompenses: { podium: [60, 40, 25], victoire: 15, medaille: 8 }
+}
+
+// Les six vagues. total : [fixe, par joueur]. types : [créature, poids]. elites : [créature, fixe, par 4 joueurs].
+var SIEGE_VAGUES = [
+  { cle: 'maree', nom: 'La marée', vedette: 'spore:inf_human', vedetteNom: 'Les Contaminés', heure: 'v1',
+    texte: 'Ils montent par la RN1, en nombre. Reste devant la porte et abats tout ce qui approche.',
+    couloirs: ['sud'], total: [16, 8], elites: [],
+    types: [['minecraft:zombie', 4], ['minecraft:husk', 1], ['spore:inf_human', 4], ['spore:inf_villager', 2], ['spore:inf_wanderer', 1]] },
+  { cle: 'sauteurs', nom: 'Les Sauteurs', vedette: 'spore:leaper', vedetteNom: 'Les Sauteurs', heure: 'v2', mission: 'refugies',
+    texte: 'Ils bondissent par-dessus les barricades. Ne reste jamais seul.',
+    couloirs: ['sud', 'est'], total: [14, 7], elites: [],
+    types: [['spore:leaper', 3], ['spore:slasher', 3], ['spore:jagd', 2], ['spore:stalker', 1], ['spore:inf_human', 4], ['spore:inf_villager', 2]] },
+  { cle: 'sirenes', nom: 'La nuit des Sirènes', vedette: 'spore:howler', vedetteNom: 'Les Sirènes', heure: 'v3', mission: 'projecteurs', pluie: true,
+    texte: 'Leur cri appelle des renforts. Abats les Sirènes en premier.',
+    couloirs: ['sud', 'est', 'ouest'], total: [16, 7], elites: [],
+    types: [['spore:howler', 2], ['spore:spitter', 3], ['spore:mephitic', 1], ['spore:braiomil', 2], ['spore:inf_husk', 3], ['spore:inf_human', 4]] },
+  { cle: 'koros', nom: 'Les Koros', vedette: 'spore:ogre', vedetteNom: 'Les Koros', heure: 'v4', mission: 'caisses', pluie: true,
+    texte: 'Leur carapace encaisse les balles. Il faut des munitions, et tirer à plusieurs.',
+    couloirs: ['sud', 'ouest'], total: [12, 6], elites: [['spore:ogre', 1, 1]],
+    types: [['spore:brute', 3], ['spore:knight', 3], ['spore:griefer', 2], ['spore:volatile', 2], ['spore:inf_pillager', 2], ['spore:inf_human', 2]] },
+  { cle: 'nids', nom: 'Les nids', vedette: 'spore:hivetumor', vedetteNom: 'Les Nids', heure: 'v5', mission: 'nids',
+    texte: 'Trois nids ont poussé dans le faubourg. Tant qu\'ils vivent, les infectés reviennent. Va les détruire.',
+    couloirs: ['sud', 'est', 'ouest'], total: [8, 4], elites: [['spore:wendigo', 1, 0]],
+    types: [['spore:busser', 3], ['spore:gargoyle', 2], ['spore:bloater', 2], ['spore:thorn', 2], ['spore:inf_human', 3], ['spore:scavenger', 2]] },
+  { cle: 'obusier', nom: 'L\'Obusier', vedette: null, vedetteNom: 'L\'Obusier', heure: 'v6', boss: true,
+    texte: 'Tant que son escorte vit, rien ne l\'entame. Élimine l\'escorte, puis tire sur lui.',
+    couloirs: ['sud', 'est', 'ouest'], total: [6, 3], elites: [],
+    types: [['spore:knight', 3], ['spore:brute', 2], ['spore:slasher', 2], ['spore:spitter', 2], ['spore:howler', 1], ['spore:inf_human', 3]] }
+]
+
+var SIEGE_BASE = /^(minecraft:(zombie|husk|zombie_villager|drowned)|spore:inf_[a-z_]+)$/
+var SIEGE_HYPER = /^spore:(wendigo|inquisitor|brot|ogre|hevoker|hvindicator|grober|stahl|hollen)$/
+var SIEGE_NOMS = { 'spore:leaper': 'Sauteur', 'spore:slasher': 'Sauteur', 'spore:howler': 'Sirène', 'spore:spitter': 'Cracheur', 'spore:mephitic': 'Cracheur',
+  'spore:brute': 'Koro', 'spore:ogre': 'Koro', 'spore:gargoyle': 'Koro', 'spore:griefer': 'Saboteur', 'spore:volatile': 'Gonflé', 'spore:busser': 'Gonflé',
+  'spore:bloater': 'Gonflé', 'spore:knight': 'Soldat de la ICE', 'spore:braiomil': 'Chimik', 'spore:stalker': 'Rôdeur', 'spore:wendigo': 'Wendigo',
+  'spore:hivetumor': 'Tumeur-ruche', 'spore:howitzer': 'Obusier' }
+
+// ce qui se lit à chaque tick : gardé en mémoire, recalculé chaque seconde depuis l'état enregistré (survit à /reload)
+var SIEGE_VIF = { abords: false, chemin: false, heure: false, actif: false, marque: '', double: 0, mortel: 0, dedans: {}, recent: {} }
+var SiegeAABB = Java.loadClass('net.minecraft.world.phys.AABB')
+
+// ---------- compte à rebours (hors soirée) ----------
+function siegeMeta(server) {
+  var brut = String(server.persistentData.getString('atheria_siege') || '')
+  try { return brut ? JSON.parse(brut) : {} } catch (e) { return {} }
+}
+function siegeMetaEcrire(server, m) { server.persistentData.putString('atheria_siege', JSON.stringify(m)) }
+
+// lus par atheria_spawn_sur.js (abords de Longoni et chemin de la RN1 rouverts aux monstres) et atheria_cycle.js (horloge)
+function atheriaSiegeAbordsOuverts() { return SIEGE_VIF.abords }
+function atheriaSiegeCheminOuvert() { return SIEGE_VIF.chemin }
+function atheriaSiegeHeure() { return SIEGE_VIF.heure }
+// vrai pendant l'attaque : les autres mises en scène (lunes, fil rouge, conseils) se taisent
+function atheriaSiegeEnCours() { return SIEGE_VIF.actif }
+
+function siegeDuree(min) {
+  if (min >= 60) { var h = Math.floor(min / 60), r = min % 60; return h + ' h' + (r ? ' ' + (r < 10 ? '0' : '') + r : '') }
+  return min + ' minute' + (min > 1 ? 's' : '')
+}
+
+function atheriaSiegeCompte(server, minutes) {
+  var m = siegeMeta(server)
+  var mn = minutes == null ? SIEGE.prepMin : minutes
+  m.fin = Date.now() + mn * 60000; m.dits = {}; m.pret = false
+  siegeMetaEcrire(server, m)
+  SIEGE_VIF.abords = true
+  server.runCommandSilent('execute as @a at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.5 0.8')
+  atheriaHudRadioTous(server, 'paf', 'Une horde marche sur Longoni. Elle sera à la Porte RN1 dans ' + siegeDuree(mn) + '. Trouve une arme, des soins et des munitions. Dehors, les abords de la ville ne sont plus sûrs.')
+  if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:bell', 'La PAF annonce une horde en marche vers Longoni.', 'rouge')
+  return 'Compte à rebours lancé : ' + siegeDuree(mn) + '. Rappels automatiques. Tu lances l\'attaque avec /siege lancer.'
+}
+
+// appelé par atheria_ouverture.js à la première libération du hameau : le compte part une seule fois
+function atheriaSiegeDepuisOuverture(server) {
+  var m = siegeMeta(server)
+  if (m.fin || m.joue || atheriaLiveEtat(server)) return
+  console.info('[Atheria siège] ' + atheriaSiegeCompte(server, null))
+}
+
+function siegeOperateurs(server, texte) {
+  server.players.forEach(p => { if (p.hasPermissions(2)) p.tell(Text.gold('[Attaque de Longoni] ' + texte)) })
+  console.info('[Atheria siège] ' + texte)
+}
+
+function siegeCompteTick(server) {
+  var m = siegeMeta(server)
+  if (!m.fin) { SIEGE_VIF.abords = false; return }
+  SIEGE_VIF.abords = true
+  var reste = m.fin - Date.now()
+  if (reste > 0) {
+    SIEGE.rappels.forEach(mn => {
+      if (reste <= mn * 60000 && reste > (mn - 1) * 60000 && !m.dits['r' + mn]) {
+        m.dits['r' + mn] = true
+        siegeMetaEcrire(server, m)
+        atheriaHudRadioTous(server, 'paf', 'La horde sera à la Porte RN1 de Longoni dans ' + siegeDuree(mn) + '. Au signal, tout le monde sera amené à la porte.')
+        if (mn <= 5) server.runCommandSilent('execute as @a at @s run playsound minecraft:block.bell.use hostile @s ~ ~ ~ 0.7 0.6')
+      }
+    })
+    return
+  }
+  if (!m.pret) {
+    m.pret = true; m.depuis = Date.now()
+    siegeMetaEcrire(server, m)
+    atheriaHudRadioTous(server, 'paf', 'La horde est en vue. Tenez-vous prêts : l\'appel à la Porte RN1 peut tomber d\'une seconde à l\'autre.')
+    siegeOperateurs(server, 'compte à rebours terminé. Lance l\'attaque quand tu veux : /siege lancer')
+  } else if (Date.now() - m.depuis > 300000) {
+    // toutes les 5 minutes tant que l'attaque n'est pas lancée : rappel à Mika seulement
+    m.depuis = Date.now()
+    siegeMetaEcrire(server, m)
+    siegeOperateurs(server, 'les joueurs attendent. /siege lancer pour démarrer.')
+  }
+}
+
+// ---------- outils ----------
+function siegeClasse(id) {
+  if (SIEGE_BASE.test(id)) return 'base'
+  if (SIEGE_HYPER.test(id)) return 'hyper'
+  return 'evo'
+}
+
+function siegeDansChamp(x, z) {
+  var c = SIEGE.champ
+  return x >= c[0] && x <= c[2] && z >= c[1] && z <= c[3]
+}
+
+function siegeDansMurs(level, x, z) {
+  var zs = typeof atheriaZoneSure === 'function' ? atheriaZoneSure(level, x, z) : null
+  return zs != null && zs.nom == 'longoni'
+}
+
+// toutes les entités du champ de bataille qui portent l'étiquette (tableau JavaScript)
+function siegeEntites(ctx, tag) {
+  var l = [], c = SIEGE.champ, level = ctx.server.overworld()
+  try {
+    level.getEntities(null, new SiegeAABB(c[0], level.getMinBuildHeight(), c[1], c[2] + 1, level.getMaxBuildHeight(), c[3] + 1)).forEach(m => {
+      if (m.tags.contains(tag) && m.tags.contains(ctx.marque) && m.isAlive()) l.push(m)
+    })
+  } catch (e) { console.error('[Atheria siège] entités : ' + e) }
+  return l
+}
+
+// sol praticable près d'un point (même règle que « La fermeture des portes »), jamais dans les murs ; null sinon
+function siegeSol(level, x, z, rayon) {
+  for (var essai = 0; essai < 14; essai++) {
+    var px = Math.floor(x + (essai ? (Math.random() * 2 - 1) * rayon : 0)), pz = Math.floor(z + (essai ? (Math.random() * 2 - 1) * rayon : 0))
+    if (siegeDansMurs(level, px, pz)) continue
+    var y = portesSol(level, px, pz)
+    if (y == null || y > 72) continue   // pas sur un toit
+    return [px + 0.5, y, pz + 0.5]
+  }
+  return null
+}
+
+// fiche d'un joueur dans la soirée (créée à la demande)
+function siegeFiche(d, nom) {
+  if (!d.j[nom]) d.j[nom] = { k: 0, m: 0, serie: 0, serieMax: 0, perche: 0, dedans: 0, oisif: 0, vu: 0, med: [], gros: 0, sauves: 0, proj: 0, caisses: 0, nids: 0, bonus: 0, porte: 0 }
+  return d.j[nom]
+}
+
+// le joueur a fait quelque chose d'utile : il compte comme présent (récompenses) et n'est plus « oisif »
+function siegeActif(ctx, p) {
+  var f = siegeFiche(ctx.d, p.username)
+  f.oisif = 0; f.vu = ctx.secondes
+  if (!ctx.inscrit(p)) ctx.inscrire(p)
+  return f
+}
+
+function siegeParticipe(p) {
+  if (!p || !p.isAlive() || p.isSpectator()) return false
+  if (('' + p.level.dimension) !== 'minecraft:overworld') return false
+  if (p.tags.contains('atheria_ouverture_retenu')) return false
+  if (typeof ARRIVEE === 'object' && ARRIVEE.attente[p.username]) return false
+  return true
+}
+
+// vrais joueurs de la soirée, sur le champ de bataille ou dans Longoni
+function siegeJoueurs(ctx) {
+  return ctx.joueurs().filter(p => !atheriaLiveFaux(p) && siegeParticipe(p) && (siegeDansChamp(p.x, p.z) || siegeDansMurs(p.level, p.x, p.z)))
+}
+
+// combien de joueurs se battent vraiment (taille des vagues) : actifs depuis moins de 90 s, 1 au moins
+function siegeEffectif(ctx) {
+  var n = 0
+  Object.keys(ctx.d.j).forEach(k => { if (ctx.secondes - ctx.d.j[k].vu < 90 && ctx.trouver(k)) n++ })
+  return Math.max(1, n + LIVE.faux.length)
+}
+
+function siegeEnCine(p) {
+  try { return (typeof CINE_PROT === 'object' && CINE_PROT.Protection.protege(p)) || (typeof atheriaCineProtege === 'function' && atheriaCineProtege(p)) } catch (e) { return false }
+}
+
+function siegePoints(ctx, p, n, perche) {
+  var k = Math.round(n * (ctx.d.doubleJusqua > ctx.secondes ? 2 : 1) * (perche ? 0.5 : 1))
+  ctx.score(p, k)
+  return k
+}
+
+function siegeMedaille(ctx, p, cle, texte) {
+  var f = siegeFiche(ctx.d, p.username)
+  if (f.med.indexOf(cle) >= 0) return
+  f.med.push(cle)
+  ctx.action(p, 'minecraft:gold_nugget', texte, 'vert')
+  SIEGE_VIF.recent['m' + p.username] = Date.now() + 4500
+  ctx.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.5 1.2')
+}
+
+function siegeSon(ctx, son, volume, hauteur) {
+  ctx.server.runCommandSilent('execute as @a[x=' + SIEGE.champ[0] + ',y=-64,z=' + SIEGE.champ[1] + ',dx=' + (SIEGE.champ[2] - SIEGE.champ[0]) + ',dy=400,dz=' + (SIEGE.champ[3] - SIEGE.champ[1]) + '] at @s run playsound ' + son + ' hostile @s ~ ~ ~ ' + (volume || 1) + ' ' + (hauteur || 1))
+}
+
+// munitions pour l'arme du joueur (celle en main, sinon la première du sac), 9 mm par défaut
+function siegeMunitions(p, chargeurs) {
+  var gid = null
+  try {
+    var DC = Java.loadClass('net.minecraft.core.component.DataComponents').CUSTOM_DATA
+    var lire = st => { if (!gid && st && !st.isEmpty() && String(st.id) == 'tacz:modern_kinetic_gun') { var cd = st.get(DC); if (cd) gid = String(cd.copyTag().getString('GunId')) } }
+    lire(p.getMainHandItem())
+    var inv = p.getInventory()
+    for (var i = 0; i < inv.getContainerSize() && !gid; i++) lire(inv.getItem(i))
+  } catch (e) { }
+  var cal = 'tacz:9mm', mag = 17
+  if (gid) {
+    var court = gid.replace('tacz:', '')
+    if (typeof EQP === 'object' && EQP.armes[court]) { cal = EQP.armes[court][1]; mag = EQP.armes[court][2] }
+    else try {
+      var idx = Java.loadClass('com.tacz.guns.api.TimelessAPI').getCommonGunIndex(Java.loadClass('net.minecraft.resources.ResourceLocation').parse(gid))
+      if (idx.isPresent()) { var gd = idx.get().getGunData(); cal = String(gd.getAmmoId()); mag = Number(gd.getAmmoAmount()) || 17 }
+    } catch (e) { }
+  }
+  var n = Math.max(8, Math.min(64, Math.round(mag * chargeurs)))
+  p.server.runCommandSilent('give ' + p.username + ' tacz:ammo[minecraft:custom_data={AmmoId:"' + cal + '"}] ' + n)
+  return n
+}
+
+function siegeAUneArme(p) {
+  try {
+    if (String(p.getMainHandItem().id) == 'tacz:modern_kinetic_gun') return true
+    return p.inventory.count('tacz:modern_kinetic_gun') > 0
+  } catch (e) { return true }
+}
+
+// ---------- téléportation et matériel ----------
+function siegePlace(ctx, i) {
+  var r = SIEGE.rassemblement, cols = Math.floor((r.x2 - r.x1) / 2) + 1
+  var x = r.x1 + (i % cols) * 2, z = r.z[Math.floor(i / cols) % r.z.length]
+  var y = portesSol(ctx.server.overworld(), x, z)
+  return [x + 0.5, y == null || y > 70 ? r.y : y, z + 0.5]
+}
+
+function siegeAmener(ctx, p, raison) {
+  var d = ctx.d, f = siegeFiche(d, p.username)
+  var pos = siegePlace(ctx, d.places++)
+  try { if (p.isPassenger()) p.stopRiding() } catch (e) { }
+  var loin = Math.sqrt((p.x - SIEGE.porte[0]) * (p.x - SIEGE.porte[0]) + (p.z - SIEGE.porte[2]) * (p.z - SIEGE.porte[2]))
+  if (raison == 'debut' && loin > 400) {
+    p.persistentData.putString('atheria_siege_retour', [p.x.toFixed(1), p.y.toFixed(1), p.z.toFixed(1), Date.now()].join(' '))
+  }
+  if (raison != 'mort' && typeof atheriaDepannageCopier === 'function') try { atheriaDepannageCopier(p, 'attaque de Longoni') } catch (e) { }
+  ctx.server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + pos[0] + ' ' + pos[1] + ' ' + pos[2] + ' 0 0')
+  if (typeof ARRIVEE === 'object' && ARRIVEE.attente[p.username]) { ARRIVEE.attente[p.username].x = pos[0]; ARRIVEE.attente[p.username].y = pos[1]; ARRIVEE.attente[p.username].z = pos[2] }
+  if (typeof atheriaCineProteger === 'function') atheriaCineProteger(p, raison == 'mort' ? 5 : 4)
+  f.vu = ctx.secondes; f.dedans = 0; f.perche = 0; f.oisif = 0
+  if (!f.kit) {
+    f.kit = true
+    if (SIEGE.pretArme && !siegeAUneArme(p)) {
+      ctx.server.runCommandSilent('give ' + p.username + ' tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:glock_17",GunCurrentAmmoCount:17,atheria_pret:1b}] 1')
+      ctx.server.runCommandSilent('give ' + p.username + ' tacz:ammo[minecraft:custom_data={AmmoId:"tacz:9mm"}] 51')
+      f.pret = true
+    }
+    ctx.server.runCommandSilent('give ' + p.username + ' atheria:trousse_soins 1')
+    ctx.server.runCommandSilent('give ' + p.username + ' atheria:fusee_eclairante 2')
+  }
+  return pos
+}
+
+function siegeReprendrePrets(server) {
+  server.players.forEach(p => server.runCommandSilent('clear ' + p.username + ' tacz:modern_kinetic_gun[minecraft:custom_data~{atheria_pret:1b}]'))
+}
+
+// ---------- gardes de la PAF ----------
+function siegeGardeSnbt(ctx, poste, i, loin) {
+  var tenue = typeof atheriaEqpTenue === 'function' ? atheriaEqpTenue('paf', i) : null
+  var main = typeof HAB_ARMES !== 'undefined' ? HAB_ARMES.pistolet : '{id:"tacz:modern_kinetic_gun",count:1,components:{"minecraft:custom_data":{GunId:"tacz:glock_17",GunCurrentAmmoCount:17}}}'
+  var nom = typeof atheriaPnjNom === 'function' ? atheriaPnjNom(poste[4], '#D8D2C4') : '\'{"text":"' + poste[4] + '"}\''
+  var aff = typeof atheriaPnjAffichage === 'function' ? atheriaPnjAffichage('MOUSE_OVER') + ',' : ''
+  var skins = typeof PNUIT === 'object' ? PNUIT.postes.map(q => q[3]) : ['garde_01_sergent']
+  var skin = poste[3].indexOf('_', 6) > 0 ? poste[3] : skins[i % skins.length]
+  // les infectés ne s'en prennent pas aux gardes (invulnérables, hors d'atteinte) : ils vont aux joueurs et à la porte
+  return '{EasyNPCVersion:3,PersistenceRequired:1b,CustomName:' + nom + ',CustomNameVisible:0b,' + aff +
+    'Tags:["ahab","atheria_live","' + ctx.marque + '","atheria_siege_garde"],' +
+    'EntityAttribute:{IsAttackableByPlayers:0b,IsAttackableByMonsters:0b,IsAttackableByFactions:0b,IsInvulnerable:1b,IsKnockbackResistant:1b,IsExplosionResistant:1b,HealthRegeneration:0.0d},' +
+    'VariantType:"STEVE",SkinData:{Type:"RESOURCE_LOCATION",Texture:"atheria:textures/entity/habitants/' + skin + '.png"},' +
+    'HandItems:[' + main + ',{}],HandDropChances:[0.0f,0.0f],' + (tenue ? 'ArmorItems:' + tenue + ',' : '') + 'ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],' +
+    'attributes:[{id:"minecraft:generic.follow_range",base:' + (loin ? 56 : 40) + '.0d},{id:"minecraft:generic.movement_speed",base:0.0d},{id:"minecraft:generic.attack_damage",base:5.0d}],' +
+    'ObjectiveData:{ObjectiveDataSet:[{Type:"FLOAT",Prio:0},{Type:"GUN_ATTACK",Prio:2,SpeedModifier:1.0d,AttackInterval:' + (loin ? 40 : 28) + ',AttackRadius:' + (loin ? 44 : 26) + '.0f},{Type:"ATTACK_MONSTER",Prio:2},{Type:"LOOK_AT_PLAYER",Prio:7}]}}'
+}
+
+function siegeGardes(ctx) {
+  var postes = (typeof PNUIT === 'object' ? PNUIT.postes : []).concat(SIEGE.postes)
+  postes.forEach((pt, i) => {
+    ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + (pt[0] + 0.5) + ' ' + pt[1] + ' ' + (pt[2] + 0.5) +
+      ' summon easy_npc:humanoid run data merge entity @s ' + siegeGardeSnbt(ctx, pt, i, pt[1] > 74))
+  })
+  return postes.length
+}
+
+// ---------- créatures ----------
+function siegeCreer(ctx, id, pos, tags, sansIA) {
+  var level = ctx.server.overworld()
+  var m = level.createEntity(id)
+  if (!m) return null
+  m.setPos(pos[0], pos[1], pos[2])
+  m.addTag('atheria_live'); m.addTag(ctx.marque); m.addTag('atheria_siege_mob'); m.addTag('siege_' + siegeClasse(id))
+  ;(tags || []).forEach(t => m.addTag(t))
+  m.setPersistenceRequired()
+  if (sansIA) try { m.setNoAi(true) } catch (e) { }
+  m.spawn()
+  return m
+}
+
+function siegeTirage(types) {
+  var total = 0
+  types.forEach(t => total += t[1])
+  var r = Math.random() * total
+  for (var i = 0; i < types.length; i++) { r -= types[i][1]; if (r <= 0) return types[i][0] }
+  return types[0][0]
+}
+
+// fait apparaître jusqu'à n créatures de la vague dans ses couloirs ; rend le nombre réellement apparu
+function siegeLacher(ctx, vague, n, tags) {
+  var level = ctx.server.overworld(), faits = 0
+  for (var essai = 0; essai < n * 3 && faits < n; essai++) {
+    var cle = vague.couloirs[Math.floor(Math.random() * vague.couloirs.length)], c = SIEGE.couloirs[cle]
+    var pt = c.pts[Math.floor(Math.random() * c.pts.length)]
+    var pos = siegeSol(level, pt[0], pt[1], 7)
+    if (!pos) continue
+    if (siegeCreer(ctx, siegeTirage(vague.types), pos, ['siege_c_' + cle].concat(tags || []))) faits++
+  }
+  return faits
+}
+
+// une créature sans cible avance vers la porte par les points de passage de son couloir
+function siegeGuider(m) {
+  try { if (m.getTarget() != null || m.isNoAi()) return } catch (e) { return }
+  var cle = m.tags.contains('siege_c_est') ? 'est' : m.tags.contains('siege_c_ouest') ? 'ouest' : 'sud'
+  var route = SIEGE.couloirs[cle].route, but = null
+  for (var i = 0; i < route.length && !but; i++) {
+    var dx = route[i][0] - m.x, dz = route[i][1] - m.z
+    // prochain point pas encore dépassé (plus près de la porte que la créature)
+    var dPorteM = Math.abs(m.x - SIEGE.porte[0]) + Math.abs(m.z - SIEGE.porte[2]), dPorteR = Math.abs(route[i][0] - SIEGE.porte[0]) + Math.abs(route[i][1] - SIEGE.porte[2])
+    if (dPorteR < dPorteM - 4 && dx * dx + dz * dz > 36) but = route[i]
+  }
+  if (!but) but = [SIEGE.porte[0], SIEGE.porte[2] + 3]
+  // jamais plus de 30 blocs d'un coup : au-delà, la recherche de chemin abandonne
+  var ex = but[0] - m.x, ez = but[1] - m.z, l = Math.sqrt(ex * ex + ez * ez)
+  if (l > 30) { ex = ex / l * 30; ez = ez / l * 30 }
+  // loin de la porte la horde court (l'avenue fait cent blocs), près d'elle elle reprend son allure
+  try { m.getNavigation().moveTo(m.x + ex, SIEGE.porte[1], m.z + ez, l > 45 ? 1.5 : 1.05) } catch (e) { }
+}
+
+function siegePorteTouchee(ctx, n) {
+  var d = ctx.d, avant = d.integrite
+  // une seule vague ne peut pas faire tomber la porte : au pire elle lui prend SIEGE.porteMaxParVague points (le boss n'a pas de limite)
+  if (d.phase != 'boss') n = Math.min(n, Math.max(0, SIEGE.porteMaxParVague - (d.porteVague || 0)))
+  if (n <= 0) return
+  d.integrite = Math.max(0, d.integrite - n)
+  d.porteVague = (d.porteVague || 0) + n
+  ;[75, 50, 25, 10].forEach(s => {
+    if (avant > s && d.integrite <= s) {
+      ctx.radio('La Porte RN1 cède : il lui reste ' + d.integrite + ' %. Ne les laissez pas l\'atteindre.')
+      siegeSon(ctx, 'minecraft:entity.zombie.attack_iron_door', 1, 0.6)
+    }
+  })
+}
+
+// ---------- vagues ----------
+function siegeVagueDebut(ctx, v) {
+  var d = ctx.d, vague = SIEGE_VAGUES[v], n = siegeEffectif(ctx)
+  d.v = v; d.phase = vague.boss ? 'boss' : 'vague'; d.tPhase = ctx.secondes
+  d.aLacher = vague.total[0] + vague.total[1] * n
+  d.totalVague = d.aLacher; d.laches = 0; d.tuesVague = 0; d.porteVague = 0; d.trainards = 0
+  d.elites = vague.elites.map(e => [e[0], e[1] + Math.floor(e[2] * n / 4)])
+  d.mission = null; d.defi = null; d.defiFait = false; d.statut = 0
+  if (SIEGE.heures[vague.heure]) d.heureCible = SIEGE.heures[vague.heure]
+  if (v == 0) ctx.banniere('danger', 'Vague 1 sur ' + SIEGE_VAGUES.length, vague.nom, vague.texte, siegeJoueurs(ctx))
+  // les figurants de la cinématique se réveillent et comptent dans la vague
+  ctx.server.runCommandSilent('execute as @e[tag=' + ctx.marque + ',tag=siege_figurant] run data merge entity @s {NoAI:0b}')
+  ctx.server.runCommandSilent('tag @e[tag=' + ctx.marque + ',tag=siege_figurant] remove siege_figurant')
+  if (SIEGE.pluie) ctx.server.runCommandSilent(vague.pluie ? 'weather rain 3000' : 'weather clear 6000')
+  // la nuit est tombée : la PAF éclaire le champ de bataille (une seule fois, les fusées tiennent jusqu'au matin)
+  if (v >= 2 && !d.fuseesTirees) { d.fuseesTirees = true; siegeFuseesTirer(ctx) }
+  if (vague.mission) siegeMissionDebut(ctx, vague.mission)
+  if (vague.boss) siegeBossDebut(ctx)
+  console.info('[Atheria siège] vague ' + (v + 1) + ' « ' + vague.nom + ' » : ' + d.aLacher + ' créatures pour ' + n + ' joueur(s)')
+}
+
+function siegeVagueTick(ctx) {
+  var d = ctx.d, vague = SIEGE_VAGUES[d.v], t = ctx.secondes - d.tPhase
+  var mobs = siegeEntites(ctx, 'atheria_siege_mob')
+  var n = siegeEffectif(ctx)
+  var plafond = Math.min(SIEGE.plafond.max, SIEGE.plafond.base + SIEGE.plafond.parJoueur * n)
+  // apparitions par paquets, toutes les 4 secondes
+  if (t % 4 == 1 && d.aLacher > 0 && mobs.length < plafond) {
+    var k = siegeLacher(ctx, vague, Math.min(d.aLacher, 4 + n, plafond - mobs.length))
+    d.aLacher -= k; d.laches += k
+  }
+  // élites : une par une, après le premier tiers
+  if (d.elites.length && t > 20 && t % 15 == 5) {
+    var e = d.elites[0], c = SIEGE.couloirs[vague.couloirs[0]]
+    var pos = siegeSol(ctx.server.overworld(), c.pts[0][0], c.pts[0][1], 5)
+    if (pos && siegeCreer(ctx, e[0], pos, ['siege_c_' + vague.couloirs[0], 'siege_elite'])) {
+      e[1]--
+      if (e[1] <= 0) d.elites.shift()
+      ctx.server.runCommandSilent('effect give @e[tag=' + ctx.marque + ',tag=siege_elite] minecraft:glowing 600 0 true')
+      siegeSon(ctx, 'minecraft:entity.ravager.roar', 1.2, 0.6)
+    }
+  }
+  // la porte
+  var restants = 0
+  mobs.forEach(m => {
+    if (m.tags.contains('siege_nid') || m.tags.contains('siege_boss')) return
+    restants++
+    var dx = m.x - SIEGE.porte[0], dz = m.z - SIEGE.porte[2]
+    if (dx * dx + dz * dz <= SIEGE.rayonPorte * SIEGE.rayonPorte) {
+      siegePorteTouchee(ctx, SIEGE.degatPorte[m.tags.contains('siege_hyper') ? 'hyper' : m.tags.contains('siege_evo') ? 'evo' : 'base'])
+      m.discard()
+      restants--
+      return
+    }
+    if (t % 2 == 0) siegeGuider(m)
+  })
+  if (d.mission) siegeMissionTick(ctx, mobs)
+  if (d.phase == 'boss') siegeBossTick(ctx, mobs)
+  siegeDefiTick(ctx, t)
+  d.restants = restants + d.aLacher
+  // traînards : quand il n'en reste presque plus, on les montre, puis on les retire s'ils sont coincés
+  if (d.aLacher <= 0 && restants > 0 && restants <= 3 && d.phase == 'vague' && !(d.mission && d.mission.cle == 'nids' && siegeMissionBloque(ctx))) {
+    d.trainards++
+    if (d.trainards == 12) ctx.server.runCommandSilent('effect give @e[tag=' + ctx.marque + ',tag=atheria_siege_mob,tag=!siege_nid] minecraft:glowing 120 0 true')
+    if (d.trainards >= 75) mobs.forEach(m => { if (!m.tags.contains('siege_nid')) m.discard() })
+  } else d.trainards = 0
+  // le boss vient de tomber (ou la porte) : le film de fin est lancé, la vague n'a plus rien à décider
+  if (d.phase == 'final') return
+  if (d.integrite <= 0) { siegeFinDebut(ctx, false); return }
+  if (d.phase != 'vague') return
+  var finie = d.aLacher <= 0 && d.elites.length == 0 && restants == 0 && !siegeMissionBloque(ctx)
+  if (finie || t >= SIEGE.vagueMaxSec) siegeVagueFin(ctx, mobs, !finie)
+}
+
+function siegeVagueFin(ctx, mobs, forcee) {
+  var d = ctx.d, vague = SIEGE_VAGUES[d.v]
+  if (forcee) mobs.forEach(m => m.discard())
+  siegeMissionFin(ctx)
+  d.phase = 'pause'; d.tPhase = ctx.secondes
+  if (d.porteVague == 0) {
+    // défi commun : personne n'a touché la porte
+    siegeJoueurs(ctx).forEach(p => { if (ctx.inscrit(p)) siegePoints(ctx, p, 40) })
+    ctx.radio('Vague repoussée. Aucun infecté n\'a touché la porte : 40 points pour chaque défenseur.')
+  } else ctx.radio('Vague repoussée. La porte tient à ' + d.integrite + ' %.')
+  siegeSon(ctx, 'minecraft:entity.player.levelup', 0.7, 0.8)
+  if (typeof atheriaLiveMusique === 'function') atheriaLiveMusique(ctx.server, ctx.etat, 'calme')
+  console.info('[Atheria siège] vague ' + (d.v + 1) + ' finie' + (forcee ? ' (temps dépassé)' : '') + ', porte ' + d.integrite + ' %')
+}
+
+// entre deux vagues : ravitaillement, classement, puis présentation de la vague suivante
+function siegePauseTick(ctx) {
+  var d = ctx.d, t = ctx.secondes - d.tPhase
+  if (t == 8) {
+    siegeJoueurs(ctx).forEach(p => {
+      if (!ctx.inscrit(p)) return
+      siegeMunitions(p, 2)
+      try { p.heal(8) } catch (e) { }
+      ctx.action(p, 'minecraft:gunpowder', 'Ravitaillement de la PAF : munitions et soins.', 'vert')
+    })
+  }
+  if (t == 16) {
+    var cl = siegeClassement(ctx)
+    if (cl.length) ctx.radio('Classement : ' + cl.slice(0, 3).map((x, i) => (i + 1) + '. ' + x[0] + ' (' + x[1] + ')').join(', ') + '.')
+  }
+  if (t == 24) {
+    var cl2 = siegeClassement(ctx)
+    siegeJoueurs(ctx).forEach(p => {
+      var rang = -1
+      cl2.forEach((x, i) => { if (x[0] == p.username) rang = i })
+      if (rang >= 0) ctx.action(p, 'minecraft:gold_nugget', 'Tu es ' + (rang + 1) + (rang ? 'e' : 'er') + ' avec ' + cl2[rang][1] + ' points et ' + siegeFiche(d, p.username).k + ' infectés abattus.', 'ambre')
+    })
+  }
+  if (t >= SIEGE.pauseSec) {
+    if (d.v + 1 >= SIEGE_VAGUES.length) siegeFinDebut(ctx, true)
+    else siegePresentation(ctx, d.v + 1)
+  }
+}
+
+function siegeClassement(ctx) {
+  var e = ctx.etat
+  return Object.keys(e.scores).map(k => [k, e.scores[k]]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1])
+}
+
+// présentation d'une vague : sa vedette apparaît figée sur la RN1, cinématique pour tous, puis la vague part
+function siegePresentation(ctx, v) {
+  var d = ctx.d, vague = SIEGE_VAGUES[v], level = ctx.server.overworld()
+  d.v = v; d.phase = 'presentation'; d.tPhase = ctx.secondes
+  var h = SIEGE.heures[vague.heure]
+  if (h) d.heureCible = h
+  var uuid = null, duree = 8, cible = null
+  if (vague.boss) {
+    var pb = siegeSol(level, 2489, -2872, 3) || [2489.5, 66, -2871.5]
+    var boss = siegeCreer(ctx, SIEGE.boss, pb, ['siege_boss', 'siege_bouclier', 'siege_figurant', 'siege_c_sud'], true)
+    if (boss) {
+      uuid = String(boss.uuid); cible = pb
+      var n = siegeEffectif(ctx), pv = Math.min(1700, 500 + 130 * (n - 1))
+      d.bossPv = pv
+      ctx.server.runCommandSilent('data merge entity ' + uuid + ' {Rotation:[180f,0f],attributes:[{id:"minecraft:generic.max_health",base:' + pv + '.0d}],Health:' + pv + '.0f}')
+    }
+    duree = 11
+  } else if (vague.vedette) {
+    for (var i = 0; i < 3 && vague.cle != 'nids'; i++) {
+      // la vedette devant, deux autres derrière elle (au sud) : la caméra arrive par le nord, rien ne lui cache la vedette
+      var pos = siegeSol(level, 2489 + [0, -3.5, 3.5][i], -2893 + (i ? 4 : 0), 1)
+      if (!pos) continue
+      var m = siegeCreer(ctx, i == 0 ? vague.vedette : siegeTirage(vague.types.slice(0, 2)), pos, ['siege_figurant', 'siege_c_sud'], true)
+      if (m) { ctx.server.runCommandSilent('data merge entity ' + m.uuid + ' {Rotation:[180f,0f]}'); if (!uuid) { uuid = String(m.uuid); cible = pos } }
+    }
+    if (vague.cle == 'nids') { uuid = siegeNidsPoser(ctx); if (d.nids && d.nids.length) cible = [d.nids[0].x, d.nids[0].y, d.nids[0].z] }
+  }
+  // de nuit, une fusée éclairante devant la vedette : on la voit
+  if (v >= 2 && !vague.boss && cible) siegeFusee(ctx, cible[0] + 1.5, cible[2] - 3, 60)
+  d.vedette = uuid
+  var lance = 0
+  if (typeof siegeCineVague === 'function') siegeJoueurs(ctx).forEach(p => { if (siegeCineVague(ctx, p, v, uuid, cible, duree)) lance++ })
+  d.finPresentation = ctx.secondes + (lance ? duree + 3 : 3)
+  if (!lance) ctx.banniere('danger', 'Vague ' + (v + 1) + ' sur ' + SIEGE_VAGUES.length, vague.nom, vague.texte, siegeJoueurs(ctx))
+  if (typeof atheriaLiveMusique === 'function') atheriaLiveMusique(ctx.server, ctx.etat, 'tension')
+}
+
+// ---------- défi éclair (une fois par vague, annoncé à tous) ----------
+function siegeDefiTick(ctx, t) {
+  var d = ctx.d
+  if (d.phase != 'vague') return
+  if (!d.defi && !d.defiFait && t == 45 && d.v != 4) {
+    var n = siegeEffectif(ctx)
+    d.defi = { but: 8 + 4 * n, fait: 0, fin: ctx.secondes + 50 }
+    d.defiFait = true
+    ctx.radio('Défi de la PAF : ' + d.defi.but + ' infectés abattus en 50 secondes. À la clé : points doublés.')
+    return
+  }
+  if (!d.defi) return
+  if (d.defi.fait >= d.defi.but) {
+    d.doubleJusqua = ctx.secondes + 30
+    siegeJoueurs(ctx).forEach(p => ctx.action(p, 'minecraft:gold_ingot', 'Défi réussi : points doublés pendant 30 secondes.', 'vert'))
+    siegeSon(ctx, 'minecraft:ui.toast.challenge_complete', 0.6, 1)
+    d.defi = null
+  } else if (ctx.secondes >= d.defi.fin) {
+    siegeJoueurs(ctx).forEach(p => ctx.action(p, 'minecraft:clock', 'Défi manqué : ' + d.defi.fait + ' sur ' + d.defi.but + '.', 'ambre'))
+    d.defi = null
+  }
+}
+
+// ---------- bonus lâchés par les infectés ----------
+function siegeBonusLacher(ctx, x, y, z, force) {
+  var d = ctx.d
+  d.sansBonus = (d.sansBonus || 0) + 1
+  if (!force) {
+    if (ctx.secondes - (d.dernierBonus || -99) < SIEGE.bonusEcartSec) return
+    if (Math.random() > SIEGE.bonusChance && d.sansBonus < SIEGE.bonusGaranti) return
+  }
+  if (!siegeDansChamp(x, z) || siegeDansMurs(ctx.server.overworld(), x, z)) return
+  var types = Object.keys(SIEGE.bonus).map(k => [k, SIEGE.bonus[k].poids])
+  // la porte intacte n'a pas besoin de réparation
+  if (d.integrite >= 95) types = types.filter(t => t[0] != 'reparation')
+  var cle = typeof force === 'string' ? force : siegeTirage(types), b = SIEGE.bonus[cle]
+  d.sansBonus = 0; d.dernierBonus = ctx.secondes
+  d.bonus.push({ c: cle, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, z: Math.round(z * 10) / 10, fin: ctx.secondes + SIEGE.bonusDureeSec })
+  ctx.server.runCommandSilent('execute in minecraft:overworld run summon item_display ' + x.toFixed(2) + ' ' + (y + 1.0).toFixed(2) + ' ' + z.toFixed(2) +
+    ' {item:{id:"' + b.icone + '",count:1},billboard:"center",Glowing:1b,glow_color_override:16763904,brightness:{sky:15,block:15},' +
+    'transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]},Tags:["atheria_live","' + ctx.marque + '","atheria_siege_bonus"]}')
+  ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + x.toFixed(2) + ' ' + y.toFixed(2) + ' ' + z.toFixed(2) + ' run playsound minecraft:block.note_block.chime player @a[distance=..40] ~ ~ ~ 1.5 1.4')
+}
+
+function siegeBonusPrendre(ctx, b, p) {
+  var d = ctx.d, def = SIEGE.bonus[b.c], joueurs = siegeJoueurs(ctx)
+  var f = siegeActif(ctx, p)
+  f.bonus++
+  siegePoints(ctx, p, SIEGE.points.bonus)
+  if (f.bonus == 3) siegeMedaille(ctx, p, 'ramasseur', 'Médaille « Ramasseur » : trois bonus trouvés.')
+  if (b.c == 'munitions') joueurs.forEach(q => siegeMunitions(q, 2))
+  if (b.c == 'soins') joueurs.forEach(q => { try { q.heal(12); q.potionEffects.add('minecraft:regeneration', 160, 1, false, false) } catch (e) { } })
+  if (b.c == 'double') d.doubleJusqua = ctx.secondes + 30
+  if (b.c == 'mortel') d.mortelJusqua = ctx.secondes + 20
+  if (b.c == 'mortier') siegeMortier(ctx, p.username)
+  if (b.c == 'reparation') d.integrite = Math.min(SIEGE.integrite, d.integrite + 12)
+  joueurs.forEach(q => ctx.action(q, def.icone, (q.username == p.username ? 'Bonus : ' : p.username + ' a trouvé : ') + def.nom + '.', 'vert'))
+  ctx.server.runCommandSilent('execute as @a[tag=!atheria_muet] at @s if entity @s[x=' + (b.x - 60) + ',y=0,z=' + (b.z - 60) + ',dx=120,dy=300,dz=120] run playsound minecraft:entity.player.levelup player @s ~ ~ ~ 0.6 1.3')
+}
+
+function siegeBonusRetirer(ctx, b) {
+  ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + b.x + ' ' + (b.y + 1) + ' ' + b.z + ' run kill @e[type=minecraft:item_display,tag=atheria_siege_bonus,distance=..1.2]')
+}
+
+// frappe de mortier de la PAF : jusqu'à quatre obus sur les groupes d'infectés les plus serrés. Aucune explosion
+// réelle (rien ne peut casser) : dégâts donnés par commande, au nom du joueur qui l'a déclenchée.
+function siegeMortier(ctx, auteur) {
+  var mobs = siegeEntites(ctx, 'atheria_siege_mob').filter(m => !m.tags.contains('siege_nid'))
+  var cibles = []
+  mobs.map(m => [m, mobs.filter(o => (o.x - m.x) * (o.x - m.x) + (o.z - m.z) * (o.z - m.z) < 49).length]).sort((a, b) => b[1] - a[1]).forEach(x => {
+    if (cibles.length >= 4) return
+    if (cibles.some(c => (c[0] - x[0].x) * (c[0] - x[0].x) + (c[2] - x[0].z) * (c[2] - x[0].z) < 64)) return
+    cibles.push([x[0].x, x[0].y, x[0].z])
+  })
+  var server = ctx.server
+  siegeSon(ctx, 'minecraft:entity.firework_rocket.launch', 2, 0.5)
+  cibles.forEach((c, i) => server.scheduleInTicks(30 + i * 9, () => {
+    var pos = c[0].toFixed(1) + ' ' + c[1].toFixed(1) + ' ' + c[2].toFixed(1)
+    server.runCommandSilent('execute in minecraft:overworld positioned ' + pos + ' run particle minecraft:explosion_emitter ~ ~1 ~ 1.5 0.5 1.5 0 3 force')
+    server.runCommandSilent('execute in minecraft:overworld positioned ' + pos + ' run particle minecraft:flash ~ ~2 ~ 0 0 0 0 1 force')
+    server.runCommandSilent('execute in minecraft:overworld positioned ' + pos + ' run playsound minecraft:entity.generic.explode hostile @a[distance=..96] ~ ~ ~ 4 0.7')
+    var par = server.playerList.getPlayerByName(auteur) ? ' by ' + auteur : ''
+    server.runCommandSilent('execute in minecraft:overworld positioned ' + pos + ' as @e[tag=atheria_siege_mob,tag=!siege_nid,distance=..6.5] run damage @s 70 minecraft:explosion' + par)
+  }))
+  return cibles.length
+}
+
+// ---------- déroulé ----------
+// ---------- fusées éclairantes de la PAF ----------
+// Même mécanique que la fusée des joueurs (atheria_fusee.js) : un bloc de lumière invisible posé dans de l'air, une fumée rouge,
+// et la liste du serveur qui le retire à son heure même après un redémarrage. Rien d'autre n'est posé, rien n'est remplacé.
+function siegeFusee(ctx, x, z, sec, sansFumee) {
+  try {
+    if (typeof fuseeListe !== 'function') return false
+    var level = ctx.server.overworld(), pos = siegeSol(level, x, z, 2)
+    if (!pos) return false
+    var bx = Math.floor(pos[0]), by = Math.floor(pos[1]), bz = Math.floor(pos[2]), b = level.getBlock(bx, by, bz)
+    if (('' + b.id) != 'minecraft:air') { by++; b = level.getBlock(bx, by, bz) }
+    if (('' + b.id) != 'minecraft:air') return false
+    b.set('minecraft:light', { level: '15' })
+    var l = fuseeListe(ctx.server)
+    // sixième champ : une lumière sans fumée rouge (projecteur rallumé) ; atheria_fusee.js ne lui met pas de particules
+    l.push(sansFumee ? ['minecraft:overworld', bx, by, bz, Date.now() + sec * 1000, 'p'] : ['minecraft:overworld', bx, by, bz, Date.now() + sec * 1000])
+    fuseeGarder(ctx.server, l)
+    ctx.d.fusees = ctx.d.fusees || []
+    ctx.d.fusees.push(bx + ',' + by + ',' + bz)
+    if (!sansFumee) ctx.server.runCommandSilent('execute in minecraft:overworld run particle minecraft:firework ' + (bx + 0.5) + ' ' + (by + 1) + ' ' + (bz + 0.5) + ' 0.2 1.5 0.2 0.05 30 force')
+    return true
+  } catch (e) { console.error('[Atheria siège] fusée : ' + e); return false }
+}
+
+function siegeFuseesTirer(ctx) {
+  var n = 0
+  SIEGE.fusees.forEach(f => { if (siegeFusee(ctx, f[0], f[1], 45 * 60)) n++ })
+  if (n) {
+    siegeSon(ctx, 'minecraft:entity.firework_rocket.launch', 1.2, 0.6)
+    ctx.server.scheduleInTicks(12, () => siegeSon(ctx, 'minecraft:entity.firework_rocket.twinkle_far', 1, 0.8))
+  }
+  console.info('[Atheria siège] ' + n + ' fusées éclairantes tirées')
+  return n
+}
+
+// à la fin (victoire, défaite, arrêt) : nos fusées s'éteignent tout de suite, les fusées des joueurs ne sont pas touchées
+function siegeFuseesEteindre(server, d) {
+  try {
+    if (typeof fuseeListe !== 'function' || !d.fusees || !d.fusees.length) return
+    var level = server.overworld(), miennes = {}
+    d.fusees.forEach(k => miennes[k] = true)
+    var reste = []
+    fuseeListe(server).forEach(e => {
+      var k = e[1] + ',' + e[2] + ',' + e[3]
+      if (('' + e[0]) != 'minecraft:overworld' || !miennes[k]) { reste.push(e); return }
+      var x = Number(e[1]), y = Number(e[2]), z = Number(e[3])
+      // tronçon pas chargé : on la laisse dans la liste, échue ; la fusée des joueurs la retirera au prochain passage
+      if (!level.hasChunk(x >> 4, z >> 4)) { e[4] = 0; reste.push(e); return }
+      var b = level.getBlock(x, y, z)
+      if (('' + b.id) == 'minecraft:light') b.set('minecraft:air')
+    })
+    fuseeGarder(server, reste)
+    d.fusees = []
+  } catch (e) { console.error('[Atheria siège] extinction des fusées : ' + e) }
+}
+
+// Le champ de bataille reste actif pendant toute l'attaque, même loin des joueurs : sans cela une créature apparue à plus de
+// 5 ou 6 tronçons du joueur le plus proche (distance de simulation du serveur) reste figée et la vague n'avance pas.
+// Rien n'est changé sur la carte : on demande seulement au serveur de garder ces tronçons en mémoire, et on le rend à la fin.
+// Les tronçons déjà gardés par autre chose avant l'attaque ne sont pas touchés.
+function siegeForcer(server, oui) {
+  var level = server.overworld(), m = siegeMeta(server)
+  try {
+    if (oui) {
+      var CP = Java.loadClass('net.minecraft.world.level.ChunkPos'), deja = {}, faits = []
+      var it = level.getForcedChunks().iterator()
+      while (it.hasNext()) { var l = it.nextLong(); deja[CP.getX(l) + ',' + CP.getZ(l)] = true }
+      for (var cx = SIEGE.champ[0] >> 4; cx <= SIEGE.champ[2] >> 4; cx++) for (var cz = SIEGE.champ[1] >> 4; cz <= SIEGE.champ[3] >> 4; cz++) {
+        if (deja[cx + ',' + cz]) continue
+        level.setChunkForced(cx, cz, true)
+        faits.push(cx + ',' + cz)
+      }
+      m.forces = (m.forces || []).concat(faits)
+    } else {
+      (m.forces || []).forEach(t => { var a = ('' + t).split(','); level.setChunkForced(Number(a[0]), Number(a[1]), false) })
+      m.forces = []
+    }
+    siegeMetaEcrire(server, m)
+  } catch (e) { console.error('[Atheria siège] tronçons gardés actifs : ' + e) }
+}
+
+function siegeDebut(ctx) {
+  var d = ctx.d, server = ctx.server, level = server.overworld()
+  d.phase = 'intro'; d.tPhase = 0; d.v = -1
+  d.integrite = SIEGE.integrite
+  d.j = {}; d.places = 0; d.bonus = []; d.doubleJusqua = 0; d.mortelJusqua = 0
+  // horloge : le crépuscule du jour en cours si on y est encore, sinon celui du lendemain ; jamais de retour en arrière
+  var t = level.getDayTime(), tod = t % 24000, boucle = typeof CYCLE === 'object' && CYCLE.boucleJour1
+  d.jour = boucle ? 0 : Math.floor(t / 24000) * 24000
+  d.heure = tod
+  if (tod >= 22500) { d.heure = 0; if (!boucle) d.jour += 24000 }
+  d.heureCible = SIEGE.heures.intro
+  d.heureDepart = d.heure
+  try {
+    var GR = Java.loadClass('net.minecraft.world.level.GameRules')
+    d.garder = !!server.getGameRules().getBoolean(GR.RULE_KEEPINVENTORY)
+  } catch (e) { d.garder = false }
+  server.runCommandSilent('gamerule keepInventory true')
+  server.runCommandSilent('weather clear 6000')
+  var m = siegeMeta(server)
+  m.fin = 0; m.joue = Date.now()
+  siegeMetaEcrire(server, m)
+  siegeForcer(server, true)
+  d.gardes = siegeGardes(ctx)
+  // figurants de la première image : la horde au bout de l'avenue
+  for (var i = 0; i < 14; i++) {
+    var pos = siegeSol(level, 2484 + (i % 5) * 2.5, -2866 - Math.floor(i / 5) * 3, 1)
+    if (pos) { var f = siegeCreer(ctx, siegeTirage(SIEGE_VAGUES[0].types), pos, ['siege_figurant', 'siege_c_sud'], true); if (f) server.runCommandSilent('data merge entity ' + f.uuid + ' {Rotation:[180f,0f]}') }
+  }
+  var amenes = 0, cine = 0
+  server.players.forEach(p => {
+    if (!siegeParticipe(p)) return
+    siegeAmener(ctx, p, 'debut')
+    amenes++
+  })
+  d.introDuree = typeof SIEGE_CINE === 'object' ? SIEGE_CINE.introSec : 0
+  // la cinématique part une seconde après la téléportation, quand le client a chargé la porte
+  server.scheduleInTicks(40, () => {
+    server.players.forEach(p => { if (siegeParticipe(p) && siegeDansChamp(p.x, p.z) && typeof siegeCineIntro === 'function' && siegeCineIntro(ctx, p)) cine++ })
+    console.info('[Atheria siège] ' + amenes + ' joueur(s) amenés à la Porte RN1, ' + cine + ' cinématique(s) lancée(s), ' + d.gardes + ' gardes')
+  })
+  server.runCommandSilent('execute as @a at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.8 0.6')
+  if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:bell', 'L\'attaque de Longoni commence à la Porte RN1.', 'rouge')
+}
+
+function siegeHorloge(ctx) {
+  var d = ctx.d, level = ctx.server.overworld()
+  if (d.heureCible == null) return
+  var pas = d.phase == 'final' ? 260 : d.phase == 'intro' ? Math.max(45, Math.ceil((SIEGE.heures.intro - d.heureDepart) / Math.max(6, d.introDuree - 5))) : 45
+  if (d.heure < d.heureCible) d.heure = Math.min(d.heureCible, d.heure + pas)
+  var voulu = d.jour + d.heure
+  if (level.getDayTime() != voulu) level.setDayTime(voulu)
+}
+
+// chaque seconde : où est chaque joueur, ce qu'on lui dit (une seule chose à la fois)
+function siegeJoueursTick(ctx) {
+  var d = ctx.d, level = ctx.server.overworld(), combat = d.phase == 'vague' || d.phase == 'boss'
+  SIEGE_VIF.dedans = {}
+  ctx.joueurs().forEach(p => {
+    if (atheriaLiveFaux(p) || !siegeParticipe(p)) return
+    var f = siegeFiche(d, p.username), nom = '' + p.username   // chaîne JavaScript : la longueur d'une chaîne Java n'est pas un nombre ici
+    // arrivé pendant l'attaque (connexion, sortie du hameau) : amené à la porte après 12 s
+    if (!f.kit && !siegeEnCine(p)) {
+      // un nouveau qui n'a pas encore lu son carnet reste tranquille au hameau : on ne le jette pas dans la bataille
+      if (!(p.tags.contains('carnet_lu') || p.tags.contains('q_ch1_checkpoint') || (typeof atheriaProgAncien === 'function' && atheriaProgAncien(p)))) return
+      f.attente = (f.attente || 0) + 1
+      if (f.attente == 2) ctx.banniere('danger', 'Longoni est attaquée', 'Porte RN1', 'La PAF appelle tous les survivants. Tu y seras amené dans dix secondes.', [p])
+      if (f.attente >= 12) siegeAmener(ctx, p, 'tard')
+      return
+    }
+    if (!combat || siegeEnCine(p)) { f.dedans = 0; f.perche = 0; return }
+    var dedans = siegeDansMurs(level, p.x, p.z), dehors = siegeDansChamp(p.x, p.z) && !dedans
+    if (dedans) SIEGE_VIF.dedans[nom] = true
+    // immobile depuis longtemps : absent (on ne le déplace pas, il ne gagne rien)
+    var cle = Math.round(p.x) + ' ' + Math.round(p.z)
+    if (f.pos == cle) f.fige = (f.fige || 0) + 1; else { f.fige = 0; f.pos = cle }
+    f.oisif++
+    // ni un pas ni un infecté abattu depuis une minute et demie : absent (un tireur posté qui abat des infectés n'est pas absent)
+    if (f.fige > 90 && f.oisif > 90) return
+    if (dedans) {
+      f.dedans++
+      if (f.dedans == 6) ctx.action(p, 'minecraft:iron_door', 'Longoni se défend dehors. Repasse la Porte RN1.', 'rouge')
+      if (f.dedans >= 20) {
+        siegeAmener(ctx, p, 'dedans')
+        ctx.action(p, 'minecraft:iron_door', 'La PAF te ramène devant la porte : tout le monde défend.', 'ambre')
+      }
+      return
+    }
+    f.dedans = 0
+    if (!dehors) {
+      // parti loin du champ de bataille
+      if (f.oisif == 30) ctx.action(p, 'minecraft:compass', 'L\'attaque se joue à la Porte RN1 de Longoni. Reviens.', 'ambre')
+      return
+    }
+    if (p.y > SIEGE.yPerche) {
+      f.perche++
+      if (f.perche == 6) ctx.action(p, 'minecraft:ladder', 'Perché, tu marques moitié moins. Descends te battre.', 'ambre')
+      if (f.perche >= 18 && f.perche % 6 == 0) {
+        // les Cracheurs visent ceux qui restent en hauteur
+        ctx.server.runCommandSilent('damage ' + nom + ' 3 minecraft:magic')
+        ctx.server.runCommandSilent('effect give ' + nom + ' minecraft:slowness 4 1 true')
+        ctx.server.runCommandSilent('execute as ' + nom + ' at @s run particle minecraft:sneeze ~ ~1.2 ~ 0.4 0.5 0.4 0.02 30 force')
+        ctx.server.runCommandSilent('execute as ' + nom + ' at @s run playsound minecraft:entity.llama.spit hostile @s ~ ~ ~ 1 0.6')
+        ctx.action(p, 'minecraft:slime_ball', 'Les Cracheurs t\'ont repéré là-haut. Descends.', 'rouge')
+      }
+      return
+    }
+    if (f.perche > 0) f.perche = Math.max(0, f.perche - 3)
+    if (f.oisif == 40) ctx.action(p, 'minecraft:iron_sword', 'Les autres ont besoin de toi : abats des infectés ou aide à la mission.', 'ambre')
+    // ligne de situation, toutes les 4 secondes, si rien d'autre ne vient d'être dit à ce joueur
+    if ((ctx.secondes + nom.length) % 4 == 0 && !(SIEGE_VIF.recent[nom] > Date.now())) siegeStatut(ctx, p)
+  })
+}
+
+function siegeStatut(ctx, p) {
+  var d = ctx.d
+  if (d.phase == 'boss') { siegeBossStatut(ctx, p); return }
+  if (d.defi) { ctx.action(p, 'minecraft:clock', 'Défi : ' + d.defi.fait + ' sur ' + d.defi.but + ', encore ' + Math.max(0, d.defi.fin - ctx.secondes) + ' s.', 'ambre', d.defi.fait / d.defi.but); return }
+  // une fois sur deux la mission, une fois sur deux la vague et la porte
+  if (Math.floor(ctx.secondes / 4) % 2 == 0 && siegeMissionStatut(ctx, p)) return
+  var fait = Math.max(0, d.totalVague - (d.restants || 0))
+  ctx.action(p, 'minecraft:iron_sword', 'Vague ' + (d.v + 1) + ' sur ' + SIEGE_VAGUES.length + ' · encore ' + (d.restants || 0) + ((d.restants || 0) > 1 ? ' infectés' : ' infecté') + ' · Porte RN1 ' + Math.max(0, Math.round(d.integrite)) + ' %', '', d.totalVague ? Math.min(1, fait / d.totalVague) : 0)
+}
+
+function siegeSeconde(ctx, s) {
+  var d = ctx.d
+  SIEGE_VIF.actif = true; SIEGE_VIF.marque = ctx.marque; SIEGE_VIF.heure = true; SIEGE_VIF.abords = true; SIEGE_VIF.chemin = true
+  SIEGE_VIF.double = d.doubleJusqua > s; SIEGE_VIF.mortel = d.mortelJusqua > s
+  siegeHorloge(ctx)
+  siegeJoueursTick(ctx)
+  // les gardes du mur ont disparu (redémarrage du serveur, nettoyage d'un autre script) : on les remet à leur poste
+  if (s % 15 == 7 && d.phase != 'final' && siegeEntites(ctx, 'atheria_siege_garde').length < (d.gardes || 0)) {
+    ctx.server.runCommandSilent('kill @e[tag=' + ctx.marque + ',tag=atheria_siege_garde]')
+    d.gardes = siegeGardes(ctx)
+    console.info('[Atheria siège] gardes remis à leur poste : ' + d.gardes)
+  }
+  if (d.phase == 'intro') {
+    if (s >= d.introDuree + 4) siegeVagueDebut(ctx, 0)
+    return
+  }
+  if (d.phase == 'presentation') {
+    if (s >= d.finPresentation) siegeVagueDebut(ctx, d.v)
+    return
+  }
+  if (d.phase == 'vague' || d.phase == 'boss') { siegeVagueTick(ctx); return }
+  if (d.phase == 'pause') { siegePauseTick(ctx); return }
+  if (d.phase == 'final') { if (s >= d.finFilm) ctx.terminer() }
+}
+
+// victoire ou défaite : film de fin, puis les récompenses
+function siegeFinDebut(ctx, victoire) {
+  var d = ctx.d
+  if (d.phase == 'final') return
+  d.victoire = victoire; d.phase = 'final'; d.tPhase = ctx.secondes; d.recompenser = true
+  siegeMissionFin(ctx)
+  siegeEntites(ctx, 'atheria_siege_mob').forEach(m => m.discard())
+  ctx.server.runCommandSilent('kill @e[tag=' + ctx.marque + ',tag=atheria_siege_bonus]')
+  d.bonus = []
+  if (victoire) { d.heureCible = SIEGE.heures.aube; ctx.server.runCommandSilent('weather clear 6000') }
+  var duree = 6, lance = 0
+  if (typeof siegeCineFin === 'function') siegeJoueurs(ctx).forEach(p => { var k = siegeCineFin(ctx, p, victoire); if (k) { lance++; duree = k } })
+  if (!lance) ctx.banniere(victoire ? 'fin' : 'danger', 'L\'attaque de Longoni', victoire ? 'Longoni a tenu' : 'La porte a cédé',
+    victoire ? 'L\'Obusier est tombé. La Porte RN1 tient à ' + d.integrite + ' %.' : 'La PAF se replie derrière le second mur. Longoni compte ses blessés.', siegeJoueurs(ctx))
+  d.finFilm = ctx.secondes + duree + 2
+  if (typeof atheriaLiveMusique === 'function') atheriaLiveMusique(ctx.server, ctx.etat, victoire ? 'fin' : 'calme')
+  console.info('[Atheria siège] fin : ' + (victoire ? 'victoire' : 'défaite') + ', porte ' + d.integrite + ' %')
+}
+
+// récompenses en plus de celles du cadre (présence, insigne, points d'honneur des trois premiers)
+function siegeRecompenses(ctx) {
+  var d = ctx.d, server = ctx.server, e = ctx.etat
+  if (SIEGE.classement == 'tues') Object.keys(d.j).forEach(k => { if (e.scores[k] > 0 || d.j[k].k > 0) e.scores[k] = d.j[k].k })
+  var cl = siegeClassement(ctx), m = atheriaLiveMemoire(server)
+  // médailles de fin
+  var meilleur = (champ) => { var b = null; Object.keys(d.j).forEach(k => { if (d.j[k][champ] > 0 && (!b || d.j[k][champ] > d.j[b][champ])) b = k }); return b }
+  var fin = [['sauves', 'sauveteur'], ['proj', 'eclaireur'], ['caisses', 'porteur'], ['nids', 'briseur'], ['gros', 'chasseur']]
+  fin.forEach(x => { var b = meilleur(x[0]); if (b && d.j[b].med.indexOf(x[1]) < 0) d.j[b].med.push(x[1]) })
+  cl.forEach((x, i) => {
+    var nom = x[0], f = siegeFiche(d, nom), bons = 0
+    if (i < 3) bons += SIEGE.recompenses.podium[i]
+    if (d.victoire) bons += SIEGE.recompenses.victoire
+    bons += f.med.length * SIEGE.recompenses.medaille
+    var objets = i == 0 ? [['atheria:trousse_soins', 3], ['tacz:ammo[minecraft:custom_data={AmmoId:"tacz:9mm"}]', 60]] : i < 3 ? [['atheria:trousse_soins', 1], ['tacz:ammo[minecraft:custom_data={AmmoId:"tacz:9mm"}]', 30]] : []
+    if (bons > 0 || objets.length) atheriaLiveDonner(server, m, nom, bons, objets, d.victoire ? ['siege_longoni_tenu'] : [], null)
+  })
+  atheriaLiveMemoireEcrire(server, m)
+  // fiche de fin de chacun, une fois la bannière de récompense passée
+  server.scheduleInTicks(260, () => server.players.forEach(p => {
+    var f = d.j[p.username], rang = -1
+    cl.forEach((x, i) => { if (x[0] == p.username) rang = i })
+    if (!f || rang < 0) return
+    atheriaHudNote(p, 'L\'attaque de Longoni', 'Tu finis ' + (rang + 1) + (rang ? 'e' : 'er') + ' sur ' + cl.length + ' : ' + cl[rang][1] + ' points, ' + f.k + ' infectés abattus' +
+      (f.med.length ? ', ' + f.med.length + ' médaille' + (f.med.length > 1 ? 's' : '') : '') + '.', (rang + 1) + '/' + cl.length)
+  }))
+  if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:shield', d.victoire ? 'Longoni a tenu : l\'Obusier est tombé devant la Porte RN1.' : 'La Porte RN1 a cédé. La PAF s\'est repliée derrière le second mur.', d.victoire ? 'or' : 'rouge')
+}
+
+function siegeNettoyer(ctx) {
+  var d = ctx.d, server = ctx.server
+  server.getAllLevels().forEach(level => level.getEntities().forEach(m => {
+    try {
+      if (m.tags.contains('atheria_live')) { m.discard(); return }
+      // restes des infectés du mod Spore sur le champ de bataille : morceaux de corps, odeurs, butin au sol
+      var id = '' + m.type
+      if (!siegeDansChamp(m.x, m.z)) return
+      if (id == 'spore:corpse_piece' || id == 'spore:scent') m.discard()
+      else if (id == 'minecraft:item' && ('' + m.item.id).indexOf('spore:') == 0) m.discard()
+    } catch (e) { }
+  }))
+  server.runCommandSilent('gamerule keepInventory ' + (d.garder ? 'true' : 'false'))
+  server.runCommandSilent('weather clear 6000')
+  server.runCommandSilent('effect clear @a minecraft:glowing')
+  server.players.forEach(p => { p.removeTag('atheria_siege_porteur') })
+  siegeReprendrePrets(server)
+  siegeFuseesEteindre(server, d)
+  siegeForcer(server, false)
+  var mt = siegeMeta(server)
+  mt.finie = Date.now(); mt.fin = 0
+  siegeMetaEcrire(server, mt)
+  // ceux qui étaient loin de Longoni au lancement peuvent y retourner
+  server.scheduleInTicks(420, () => server.players.forEach(p => {
+    if (String(p.persistentData.getString('atheria_siege_retour') || '')) atheriaHudAction(p, 'minecraft:compass', 'Tu étais loin avant l\'attaque : la commande /siege_retour te ramène où tu étais (15 minutes).', 'ambre')
+  }))
+  SIEGE_VIF.actif = false; SIEGE_VIF.heure = false; SIEGE_VIF.chemin = false; SIEGE_VIF.abords = false; SIEGE_VIF.double = false; SIEGE_VIF.mortel = false; SIEGE_VIF.dedans = {}
+}
+
+atheriaLiveDeclarer('siege', {
+  titre: 'L\'attaque de Longoni',
+  surtitre: 'Ouverture',
+  radio: 'paf',
+  annonce: 'PAF, haut-parleur : une horde marche sur Longoni. Tous les survivants à la Porte RN1.',
+  consigne: 'Une horde attaque Longoni par la RN1. Tiens la Porte RN1 avec la PAF.',
+  dureeMin: 90,
+  sansConsolation: true,
+  sansRadioFin: true,
+  objets: [['atheria:ration', 3], ['atheria:trousse_soins', 1]],
+  titreGagnant: ['defenseur_longoni', 'Défenseur de Longoni'],
+  // présent = a vraiment joué dans la dernière minute (ni perché à ne rien faire, ni à l'abri, ni immobile)
+  surPlace: (ctx, p) => { var f = ctx.d.j ? ctx.d.j[p.username] : null; return !!f && ctx.secondes - f.vu < 60 },
+  debut: ctx => siegeDebut(ctx),
+  seconde: (ctx, s) => siegeSeconde(ctx, s),
+  fin: ctx => {
+    try { if (ctx.d.recompenser) siegeRecompenses(ctx) } catch (e) { console.error('[Atheria siège] récompenses : ' + e) }
+    siegeNettoyer(ctx)
+  }
+})
+
+// lancement par Mika : pas d'annonce du cadre (la cinématique d'entrée la remplace), tout part à la seconde suivante
+function atheriaSiegeLancer(server) {
+  if (atheriaLiveEtat(server)) return 'Une soirée est déjà en cours (/live etat, /live stop).'
+  var e = { nom: 'siege', id: Date.now(), phase: 'encours', t0: Date.now(), scores: {}, presence: {}, inscrits: [], data: {}, dits: {} }
+  atheriaLiveEcrire(server, e)
+  var ctx = atheriaLiveCtx(server, e)
+  SIEGE_VIF.actif = true; SIEGE_VIF.marque = ctx.marque; SIEGE_VIF.heure = true; SIEGE_VIF.abords = true; SIEGE_VIF.chemin = true
+  try { siegeDebut(ctx) } catch (x) { console.error('[Atheria siège] début : ' + x); atheriaLiveEcrire(server, null); siegeNettoyer(ctx); return 'Le lancement a échoué : ' + x }
+  atheriaLiveEcrire(server, e)
+  atheriaLiveMusique(server, e, 'tension')
+  atheriaLiveEcrire(server, e)
+  return 'L\'attaque de Longoni est lancée : tout le monde est amené à la Porte RN1.'
+}
+
+// ---------- chaque seconde et quatre fois par seconde ----------
+ServerEvents.tick(event => {
+  var server = event.server
+  if (server.tickCount % 20 == 11) {
+    var e = atheriaLiveEtat(server)
+    if (!e || e.nom != 'siege') {
+      if (SIEGE_VIF.actif) { SIEGE_VIF.actif = false; SIEGE_VIF.heure = false; SIEGE_VIF.chemin = false; SIEGE_VIF.double = false; SIEGE_VIF.mortel = false }
+      siegeCompteTick(server)
+      // hors attaque, une arme prêtée par la PAF n'existe pas
+      if (server.tickCount % 200 == 11) siegeReprendrePrets(server)
+    }
+  }
+  if (!SIEGE_VIF.actif || server.tickCount % 5 != 3) return
+  // bonus au sol : ramassés en passant dessus
+  var et = atheriaLiveEtat(server)
+  if (!et || et.nom != 'siege' || !et.data.bonus || !et.data.bonus.length) return
+  var ctx = atheriaLiveCtx(server, et), d = ctx.d, change = false, joueurs = siegeJoueurs(ctx)
+  d.bonus = d.bonus.filter(b => {
+    if (ctx.secondes >= b.fin) { siegeBonusRetirer(ctx, b); change = true; return false }
+    for (var i = 0; i < joueurs.length; i++) {
+      var p = joueurs[i], dx = p.x - b.x, dz = p.z - b.z, dy = p.y - b.y
+      if (dx * dx + dz * dz < 2.9 && dy > -2.5 && dy < 2.5 && !siegeEnCine(p)) { siegeBonusRetirer(ctx, b); siegeBonusPrendre(ctx, b, p); change = true; return false }
+    }
+    if (server.tickCount % 20 == 3) server.runCommandSilent('execute in minecraft:overworld positioned ' + b.x + ' ' + (b.y + 1) + ' ' + b.z + ' run particle minecraft:end_rod ~ ~ ~ 0.25 0.4 0.25 0.01 4 force')
+    return true
+  })
+  if (change) atheriaLiveEcrire(server, et)
+})
+
+// ---------- infecté abattu ----------
+// un réfugié escorté est tombé : son escorte l'apprend tout de suite
+function siegeRefugieMort(m) {
+  try {
+    var server = m.server, e = atheriaLiveEtat(server)
+    if (!e || e.nom != 'siege' || !e.data.mission || e.data.mission.cle != 'refugies') return
+    var ms = e.data.mission, ctx = atheriaLiveCtx(server, e)
+    ms.perdus = (ms.perdus || 0) + 1
+    for (var g = 0; g < ms.pts.length; g++) {
+      if (!m.tags.contains('atheria_refugie_' + g) || !ms.suit[g]) continue
+      var chef = ctx.trouver(ms.suit[g])
+      if (chef) { ctx.action(chef, 'minecraft:lead', 'Un réfugié est tombé. Reste près de ceux qui te suivent.', 'rouge'); SIEGE_VIF.recent['' + chef.username] = Date.now() + 4000 }
+    }
+    atheriaLiveEcrire(server, e)
+  } catch (err) { }
+}
+
+EntityEvents.death(event => {
+  var m = event.entity
+  if (SIEGE_VIF.actif && m.tags.contains('atheria_refugie')) { siegeRefugieMort(m); return }
+  if (!SIEGE_VIF.actif || !m.tags.contains('atheria_siege_mob')) return
+  var server = m.server, e = atheriaLiveEtat(server)
+  if (!e || e.nom != 'siege' || e.phase != 'encours' || !m.tags.contains('atheria_live_' + e.id)) return
+  var ctx = atheriaLiveCtx(server, e), d = ctx.d
+  var src = event.source, p = src ? src.actual : null
+  // achevé par un garde ou une explosion : le point va au dernier joueur qui l'a touché dans les 6 secondes
+  if (!p || !p.isPlayer()) {
+    var dn = String(m.persistentData.getString('atheria_siege_par') || ''), quand = m.persistentData.getLong('atheria_siege_quand')
+    p = dn && Date.now() - quand < 6000 ? ctx.trouver(dn) : null
+  }
+  d.tuesVague = (d.tuesVague || 0) + 1
+  if (d.defi) d.defi.fait++
+  var id = '' + m.type, classe = m.tags.contains('siege_boss') ? 'boss' : m.tags.contains('siege_nid') ? 'nid' : siegeClasse(id)
+  if (classe == 'boss') siegeBossMort(ctx, p)
+  if (classe == 'nid') siegeNidMort(ctx, m, p)
+  if (p && p.isPlayer() && !atheriaLiveFaux(p)) {
+    var f = siegeActif(ctx, p), perche = p.y > SIEGE.yPerche && classe != 'boss'
+    f.k++; f.serie++; f.serieMax = Math.max(f.serieMax, f.serie)
+    if (classe == 'hyper' || classe == 'boss') f.gros++
+    var pts = siegePoints(ctx, p, SIEGE.points[classe], perche)
+    if (!d.premierSang) { d.premierSang = p.username; pts += siegePoints(ctx, p, 50); siegeMedaille(ctx, p, 'premier_sang', 'Médaille « Premier sang » : le premier infecté de la soirée, 50 points.') }
+    else if (f.serie == 10) { siegePoints(ctx, p, 50); siegeMedaille(ctx, p, 'serie10', 'Médaille « Série de 10 » : dix infectés sans tomber, 50 points.') }
+    else if (f.serie == 25) { siegePoints(ctx, p, 120); siegeMedaille(ctx, p, 'serie25', 'Médaille « Série de 25 » : vingt-cinq infectés sans tomber, 120 points.') }
+    else if (classe == 'hyper') siegeMedaille(ctx, p, 'geant', 'Médaille « Tueur de géants » : un Koro géant abattu.')
+    else {
+      var dxp = m.x - SIEGE.porte[0], dzp = m.z - SIEGE.porte[2]
+      if (dxp * dxp + dzp * dzp < 196) { f.porte++; if (f.porte == 10) siegeMedaille(ctx, p, 'rempart', 'Médaille « Dernier rempart » : dix infectés abattus au pied de la porte.') }
+      if (!(SIEGE_VIF.recent['m' + p.username] > Date.now())) ctx.action(p, 'minecraft:iron_sword', '+' + pts + (SIEGE_NOMS[id] ? ' ' + SIEGE_NOMS[id] : '') + ' · ' + f.k + ' abattus', perche ? 'ambre' : 'vert')
+    }
+    SIEGE_VIF.recent[p.username] = Date.now() + 3500
+  }
+  if (classe != 'boss') siegeBonusLacher(ctx, m.x, m.y, m.z, false)
+  atheriaLiveEcrire(server, e)
+})
+
+// dégâts : qui a touché quoi ; rien ne se tire depuis l'intérieur des murs ; bouclier du boss ; tir mortel
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent', event => {
+  if (!SIEGE_VIF.actif) return
+  var v = event.getEntity()
+  if (v.level.isClientSide() || v.isPlayer() || !v.tags.contains('atheria_siege_mob')) return
+  var a = event.getSource().actual
+  if (a == null || !a.isPlayer()) return
+  var nom = '' + a.username
+  if (SIEGE_VIF.dedans[nom]) { event.setCanceled(true); return }
+  if (v.tags.contains('siege_bouclier')) {
+    event.setCanceled(true)
+    if (!(SIEGE_VIF.recent['b' + nom] > Date.now())) {
+      SIEGE_VIF.recent['b' + nom] = Date.now() + 4000; SIEGE_VIF.recent[nom] = Date.now() + 3500
+      atheriaHudAction(a, 'minecraft:shield', 'Rien ne l\'entame tant que son escorte vit. Élimine l\'escorte.', 'rouge')
+      v.server.runCommandSilent('execute as ' + nom + ' at @s run playsound minecraft:item.shield.block hostile @s ~ ~ ~ 1 0.6')
+    }
+    return
+  }
+  v.persistentData.putString('atheria_siege_par', nom)
+  v.persistentData.putLong('atheria_siege_quand', Date.now())
+  if (SIEGE_VIF.mortel && !v.tags.contains('siege_boss') && !v.tags.contains('siege_nid')) event.setAmount(event.getAmount() * 8)
+})
+
+// créatures apparues toutes seules sur le champ de bataille pendant l'attaque (appelées par une Sirène, lâchées par
+// l'Obusier, sorties de la nuit) : elles font partie de l'attaque, comptent et partent avec elle
+// Les infectés de l'attaque n'en veulent qu'aux joueurs, aux réfugiés escortés et à la porte : ils laissent les habitants et les
+// gardes de Longoni (sinon ils s'acharnent sur un garde du mur, le tuent, et la vague n'avance plus).
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent', event => {
+  if (!SIEGE_VIF.actif) return
+  try {
+    var m = event.getEntity(), t = event.getNewAboutToBeSetTarget()
+    if (!t || t.isPlayer() || !m.tags.contains('atheria_siege_mob')) return
+    if (t.tags.contains('atheria_refugie') && !t.isInvulnerable()) return
+    event.setCanceled(true)
+  } catch (err) { }
+})
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent', event => {
+  if (!SIEGE_VIF.actif) return
+  try {
+    var v = event.getEntity()
+    if (v.level.isClientSide() || v.isPlayer() || !v.tags.contains('ahab')) return
+    var a = event.getSource().actual
+    if (a != null && a.tags.contains('atheria_siege_mob')) event.setCanceled(true)
+  } catch (err) { }
+})
+
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.EntityJoinLevelEvent', event => {
+  if (!SIEGE_VIF.actif) return
+  var level = event.getLevel()
+  if (level.isClientSide()) return
+  var e = event.getEntity()
+  try {
+    if (e.isPlayer() || !e.isLiving() || e.tags.contains('atheria_live') || !siegeDansChamp(e.x, e.z)) return
+    if (typeof atheriaEstMonstre === 'function' && !atheriaEstMonstre(e)) return
+    e.addTag('atheria_live'); e.addTag(SIEGE_VIF.marque); e.addTag('atheria_siege_mob'); e.addTag('siege_' + siegeClasse('' + e.type)); e.addTag('siege_invite')
+  } catch (err) { }
+})
+
+// mort d'un joueur pendant l'attaque : il repart de la porte, rien n'est perdu
+PlayerEvents.respawned(event => {
+  if (!SIEGE_VIF.actif) return
+  var p = event.player, server = p.server
+  server.scheduleInTicks(2, () => {
+    var e = atheriaLiveEtat(server)
+    if (!e || e.nom != 'siege' || !e.data.j || !e.data.j[p.username]) return
+    var ctx = atheriaLiveCtx(server, e), f = siegeFiche(ctx.d, p.username)
+    f.m++; f.serie = 0
+    p.removeTag('atheria_siege_porteur')
+    siegeAmener(ctx, p, 'mort')
+    ctx.action(p, 'minecraft:totem_of_undying', 'Tu repars de la porte. Tu n\'as rien perdu.', 'ambre')
+    SIEGE_VIF.recent[p.username] = Date.now() + 4000
+    atheriaLiveEcrire(server, e)
+  })
+})
+
+PlayerEvents.loggedIn(event => {
+  var p = event.player, server = p.server
+  var m = siegeMeta(server)
+  if (!m.fin || atheriaLiveEtat(server)) return
+  var reste = Math.ceil((m.fin - Date.now()) / 60000)
+  // le compte à rebours tourne : on le dit à celui qui arrive, une fois son écran chargé
+  server.scheduleInTicks(500, () => {
+    if (!siegeParticipe(p)) return
+    atheriaHudBanniere(p, 'danger', 'Longoni', 'Une horde approche', reste > 0 ? 'Elle sera à la Porte RN1 dans ' + siegeDuree(reste) + '. Prépare une arme, des soins, des munitions.' : 'L\'appel à la Porte RN1 peut tomber d\'une seconde à l\'autre.')
+  })
+})
+
+ServerEvents.commandRegistry(event => {
+  var { commands: Commands, arguments: Arg } = event
+  var dire = (ctx, s) => { ctx.source.sendSystemMessage(Text.of(s)); return 1 }
+  var enCours = ctx => { var e = atheriaLiveEtat(ctx.source.server); return e && e.nom == 'siege' && e.phase == 'encours' ? e : null }
+  event.register(Commands.literal('siege').requires(src => src.hasPermission(2))
+    .then(Commands.literal('compte')
+      .executes(ctx => dire(ctx, atheriaSiegeCompte(ctx.source.server, null)))
+      .then(Commands.literal('stop').executes(ctx => {
+        var s = ctx.source.server, m = siegeMeta(s)
+        m.fin = 0; siegeMetaEcrire(s, m); SIEGE_VIF.abords = false
+        return dire(ctx, 'Compte à rebours arrêté. Les abords de Longoni redeviennent sûrs.')
+      }))
+      .then(Commands.argument('minutes', Arg.INTEGER.create(event)).executes(ctx => dire(ctx, atheriaSiegeCompte(ctx.source.server, Arg.INTEGER.getResult(ctx, 'minutes'))))))
+    .then(Commands.literal('lancer').executes(ctx => dire(ctx, atheriaSiegeLancer(ctx.source.server))))
+    .then(Commands.literal('etat').executes(ctx => {
+      var s = ctx.source.server, e = enCours(ctx), m = siegeMeta(s)
+      if (!e) return dire(ctx, m.fin ? (m.fin > Date.now() ? 'Compte à rebours : encore ' + siegeDuree(Math.ceil((m.fin - Date.now()) / 60000)) + '.' : 'Compte à rebours terminé : /siege lancer.') : 'Rien en cours.' + (m.joue ? ' L\'attaque a déjà été jouée.' : '') + ' /siege compte [minutes], /siege lancer.')
+      var d = e.data
+      return dire(ctx, 'Attaque de Longoni : ' + d.phase + ', vague ' + (d.v + 1) + ' sur ' + SIEGE_VAGUES.length + ', encore ' + (d.restants || 0) + ' infectés, porte ' + d.integrite + ' %, ' + Object.keys(d.j).length + ' joueurs. Scores : ' + (Object.keys(e.scores).map(k => k + ' ' + e.scores[k]).join(', ') || 'aucun') + '.')
+    }))
+    .then(Commands.literal('vague').then(Commands.argument('n', Arg.INTEGER.create(event)).executes(ctx => {
+      var s = ctx.source.server, e = enCours(ctx)
+      if (!e) return dire(ctx, 'L\'attaque n\'est pas en cours.')
+      var n = Math.max(1, Math.min(SIEGE_VAGUES.length, Arg.INTEGER.getResult(ctx, 'n')))
+      var c = atheriaLiveCtx(s, e)
+      siegeMissionFin(c)
+      siegeEntites(c, 'atheria_siege_mob').forEach(m => m.discard())
+      siegePresentation(c, n - 1)
+      atheriaLiveEcrire(s, e)
+      return dire(ctx, 'Vague ' + n + ' : présentation lancée.')
+    })))
+    .then(Commands.literal('porte').then(Commands.argument('n', Arg.INTEGER.create(event)).executes(ctx => {
+      var s = ctx.source.server, e = enCours(ctx)
+      if (!e) return dire(ctx, 'L\'attaque n\'est pas en cours.')
+      e.data.integrite = Math.max(1, Math.min(100, Arg.INTEGER.getResult(ctx, 'n')))
+      atheriaLiveEcrire(s, e)
+      return dire(ctx, 'Porte à ' + e.data.integrite + ' %.')
+    })))
+    .then(Commands.literal('fin').executes(ctx => {
+      var s = ctx.source.server, e = enCours(ctx)
+      if (!e) return dire(ctx, 'L\'attaque n\'est pas en cours.')
+      siegeFinDebut(atheriaLiveCtx(s, e), true)
+      atheriaLiveEcrire(s, e)
+      return dire(ctx, 'Victoire déclarée : film de fin, puis récompenses.')
+    })))
+  // retour de ceux qui étaient loin de Longoni au lancement (15 minutes après la fin)
+  event.register(Commands.literal('siege_retour').executes(ctx => {
+    var p = ctx.source.player
+    if (!p) return 0
+    var brut = String(p.persistentData.getString('atheria_siege_retour') || '').split(' ')
+    if (brut.length < 4) { atheriaHudActionDemandee(p, 'minecraft:compass', 'Tu n\'as pas de retour en attente.', 'ambre'); return 1 }
+    if (SIEGE_VIF.actif) { atheriaHudActionDemandee(p, 'minecraft:compass', 'Pas pendant l\'attaque.', 'rouge'); return 1 }
+    var m = siegeMeta(p.server)
+    if (Date.now() - (m.finie || 0) > 15 * 60000) { p.persistentData.remove('atheria_siege_retour'); atheriaHudActionDemandee(p, 'minecraft:compass', 'Trop tard : le retour n\'était proposé que 15 minutes.', 'ambre'); return 1 }
+    p.persistentData.remove('atheria_siege_retour')
+    p.server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + brut[0] + ' ' + brut[1] + ' ' + brut[2])
+    if (typeof atheriaCineProteger === 'function') atheriaCineProteger(p, 4)
+    return 1
+  }))
+})
+
+// ---------- missions : une par vague, jamais la même ----------
+var SIEGE_MISSIONS = {
+  refugies: { pts: [[2572, -2872], [2472, -2834]], n: 3 },
+  projecteurs: { pts: [[2462, -2897], [2520, -2884], [2489, -2850]], sec: 12 },
+  caisses: { pts: [[2540, -2872], [2448, -2898], [2488, -2852]] },
+  nids: { pts: [[2452, -2882], [2526, -2886], [2489, -2840]] }
+}
+var SIEGE_VERS = ['au sud', 'au sud-ouest', 'à l\'ouest', 'au nord-ouest', 'au nord', 'au nord-est', 'à l\'est', 'au sud-est']
+
+// « 42 m au sud-est » : la boussole en haut de l'écran donne les points cardinaux
+function siegeVers(p, x, z) {
+  var dx = x - p.x, dz = z - p.z
+  var a = Math.atan2(-dx, dz) * 180 / Math.PI   // 0 = sud, 90 = ouest
+  return Math.round(Math.sqrt(dx * dx + dz * dz)) + ' m ' + SIEGE_VERS[((Math.round(a / 45) % 8) + 8) % 8]
+}
+
+function siegeAffichage(ctx, x, y, z, nbt) {
+  ctx.server.runCommandSilent('execute in minecraft:overworld run summon block_display ' + x.toFixed(2) + ' ' + y.toFixed(2) + ' ' + z.toFixed(2) + ' ' + nbt)
+}
+
+function siegeProjecteurPoser(ctx, i, pt, allume) {
+  var tags = 'Tags:["atheria_live","' + ctx.marque + '","siege_proj","siege_proj_' + i + '"]'
+  ctx.server.runCommandSilent('kill @e[tag=' + ctx.marque + ',tag=siege_proj_' + i + ']')
+  // éteint, il reste lisible dans le noir ; allumé, il éclaire vraiment (lumière posée comme une fusée, sans fumée)
+  var lum = 'brightness:{sky:' + (allume ? 15 : 9) + ',block:' + (allume ? 15 : 9) + '},'
+  if (allume) siegeFusee(ctx, pt.x + 1, pt.z + 1, 45 * 60, true)
+  var tr = (sx, sy, sz, ty) => 'transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[' + (-sx / 2) + 'f,' + ty + 'f,' + (-sz / 2) + 'f],scale:[' + sx + 'f,' + sy + 'f,' + sz + 'f]}'
+  siegeAffichage(ctx, pt.x, pt.y, pt.z, '{block_state:{Name:"minecraft:blast_furnace",Properties:{facing:"north",lit:"' + (allume ? 'true' : 'false') + '"}},' + tr(0.9, 0.9, 0.9, 0) + ',view_range:3f,' + lum + tags + '}')
+  siegeAffichage(ctx, pt.x, pt.y, pt.z, '{block_state:{Name:"minecraft:iron_bars"},' + tr(0.5, 1.6, 0.5, 0.9) + ',view_range:3f,' + lum + tags + '}')
+  siegeAffichage(ctx, pt.x, pt.y, pt.z, '{block_state:{Name:"minecraft:redstone_lamp",Properties:{lit:"' + (allume ? 'true' : 'false') + '"}},' + tr(0.8, 0.8, 0.8, 2.5) + ',Glowing:1b,glow_color_override:' + (allume ? 16777130 : 16733525) + ',view_range:4f,' + (allume ? 'brightness:{sky:15,block:15},' : '') + tags + '}')
+  // allumé : un faisceau monte dans la nuit, visible de tout le faubourg
+  if (allume) siegeAffichage(ctx, pt.x, pt.y, pt.z, '{block_state:{Name:"minecraft:white_stained_glass"},' + tr(0.3, 26, 0.3, 3.3) + ',brightness:{sky:15,block:15},view_range:6f,' + tags + '}')
+}
+
+function siegeCaissePoser(ctx, i, pt) {
+  ctx.server.runCommandSilent('kill @e[tag=' + ctx.marque + ',tag=siege_caisse_' + i + ']')
+  siegeAffichage(ctx, pt.x, pt.y, pt.z, '{block_state:{Name:"minecraft:barrel",Properties:{facing:"up",open:"false"}},Glowing:1b,glow_color_override:5635925,view_range:4f,' +
+    'transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-0.45f,0f,-0.45f],scale:[0.9f,0.9f,0.9f]},Tags:["atheria_live","' + ctx.marque + '","siege_caisse","siege_caisse_' + i + '"]}')
+}
+
+// les trois nids de la vague 5 (posés à la présentation, pour que la caméra en montre un) ; rend l'identifiant du premier
+function siegeNidsPoser(ctx) {
+  var d = ctx.d, level = ctx.server.overworld(), premier = null, n = siegeEffectif(ctx)
+  d.nids = []
+  SIEGE_MISSIONS.nids.pts.forEach((pt, i) => {
+    var pos = siegeSol(level, pt[0], pt[1], 4) || [pt[0] + 0.5, 66, pt[1] + 0.5]
+    var m = siegeCreer(ctx, 'spore:hivetumor', pos, ['siege_nid', 'siege_nid_' + i], true)
+    d.nids.push({ x: pos[0], y: pos[1], z: pos[2], etat: m ? 0 : 2 })
+    if (!m) return
+    var pv = Math.min(400, 110 + 30 * n)
+    ctx.server.runCommandSilent('data merge entity ' + m.uuid + ' {Glowing:1b,attributes:[{id:"minecraft:generic.max_health",base:' + pv + '.0d}],Health:' + pv + '.0f}')
+    if (!premier) premier = String(m.uuid)
+  })
+  return premier
+}
+
+function siegeMissionDebut(ctx, cle) {
+  var d = ctx.d, level = ctx.server.overworld(), M = SIEGE_MISSIONS[cle]
+  d.mission = { cle: cle, t: ctx.secondes, pose: false, faits: 0, pts: [] }
+  if (cle == 'nids') { d.mission.pts = d.nids || []; return }
+  M.pts.forEach(pt => {
+    var pos = siegeSol(level, pt[0], pt[1], 4) || [pt[0] + 0.5, 66, pt[1] + 0.5]
+    d.mission.pts.push({ x: pos[0], y: pos[1], z: pos[2], etat: 0, prog: 0, qui: [] })
+  })
+}
+
+// la mission arrive six secondes après le début de la vague : une seule consigne à la fois
+function siegeMissionPoser(ctx) {
+  var d = ctx.d, ms = d.mission, joueurs = siegeJoueurs(ctx)
+  ms.pose = true
+  if (ms.cle == 'refugies') {
+    ms.suit = {}; ms.loin = {}; ms.sauves = 0; ms.perdus = 0
+    ms.pts.forEach((pt, g) => {
+      for (var i = 0; i < SIEGE_MISSIONS.refugies.n; i++)
+        ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + (pt.x + i - 1) + ' ' + pt.y + ' ' + pt.z + ' summon easy_npc:humanoid run data merge entity @s ' + portesRefugieSnbt(ctx, g, i))
+      pt.etat = 1
+    })
+    // Les réfugiés ne peuvent pas mourir (une escorte qui perd ses protégés en trois secondes n'amuse personne) : le danger est
+    // pour celui qui les escorte, et ils se figent de peur dès qu'un infecté est à quatre blocs d'eux. Il faut leur ouvrir la route.
+    ctx.server.runCommandSilent('execute as @e[tag=' + ctx.marque + ',tag=atheria_refugie] run attribute @s minecraft:generic.max_health base set 40')
+    ctx.server.runCommandSilent('execute as @e[tag=' + ctx.marque + ',tag=atheria_refugie] run data merge entity @s {Invulnerable:1b,Health:40f}')
+    ctx.server.runCommandSilent('effect give @e[tag=' + ctx.marque + ',tag=atheria_refugie] minecraft:glowing 600 0 true')
+    ctx.banniere('fin', 'Mission', 'Des réfugiés sur la route', 'Deux familles arrivent, l\'une par le sud de la RN1, l\'autre par la rue de l\'est. Rejoins-les : elles te suivront jusqu\'à la porte.', joueurs)
+  }
+  if (ms.cle == 'projecteurs') {
+    ms.pts.forEach((pt, i) => siegeProjecteurPoser(ctx, i, pt, false))
+    ctx.banniere('fin', 'Mission', 'Rallumer les projecteurs', 'Trois projecteurs de la PAF sont éteints dans le faubourg. Reste près de chacun une dizaine de secondes : il révèle les infectés dans le noir.', joueurs)
+  }
+  if (ms.cle == 'caisses') {
+    ms.pts.forEach((pt, i) => siegeCaissePoser(ctx, i, pt))
+    ctx.banniere('fin', 'Mission', 'Les caisses de munitions', 'Trois caisses de la PAF sont restées dans le faubourg. Marche sur une caisse pour la prendre et ramène-la à la porte : chacune arme une frappe de mortier.', joueurs)
+  }
+  if (ms.cle == 'nids')
+    ctx.banniere('fin', 'Mission', 'Détruire les trois nids', 'Les nids brillent dans le faubourg. Tant qu\'il en reste un, les infectés reviennent. Quitte la porte et va les détruire.', joueurs)
+  joueurs.forEach(p => { SIEGE_VIF.recent[p.username] = Date.now() + 9000 })
+}
+
+// la vague ne peut pas finir tant que la mission l'exige (les nids)
+// La vague ne se termine pas tant que les nids vivent. Pour les autres missions, si quelqu'un est en plein geste quand le dernier
+// infecté tombe (réfugiés en route, caisse sur le dos, projecteur en cours de rallumage), on lui laisse 45 secondes pour finir.
+function siegeMissionBloque(ctx) {
+  var ms = ctx.d.mission
+  if (!ms) return false
+  if (ms.cle == 'nids') return ms.pts.some(pt => pt.etat == 0)
+  if (!ms.pose) return false
+  var geste = ms.cle == 'refugies' ? Object.keys(ms.suit || {}).length > 0
+    : ms.cle == 'caisses' ? ms.pts.some(pt => pt.etat == 1)
+    : ms.cle == 'projecteurs' ? ms.pts.some(pt => pt.etat != 2 && pt.prog > 0) : false
+  if (!geste) { ms.sursis = 0; return false }
+  ms.sursis = (ms.sursis || 0) + 1
+  return ms.sursis <= 45
+}
+
+function siegeMissionTick(ctx, mobs) {
+  var d = ctx.d, ms = d.mission, t = ctx.secondes - ms.t, level = ctx.server.overworld()
+  if (!ms.pose) { if (t >= 6) siegeMissionPoser(ctx); return }
+  var joueurs = siegeJoueurs(ctx).filter(p => !siegeEnCine(p))
+  var pres = (pt, r) => joueurs.filter(p => (p.x - pt.x) * (p.x - pt.x) + (p.z - pt.z) * (p.z - pt.z) <= r * r && Math.abs(p.y - pt.y) < 4)
+
+  if (ms.cle == 'refugies') {
+    ms.pts.forEach((pt, g) => {
+      if (pt.etat != 1) return
+      var refs = siegeEntites(ctx, 'atheria_refugie_' + g)
+      if (!refs.length) {
+        pt.etat = 2
+        delete ms.suit[g]
+        return
+      }
+      var chef = ms.suit[g] ? ctx.trouver(ms.suit[g]) : null
+      if (chef && !chef.isAlive()) chef = null
+      if (!chef) {
+        delete ms.suit[g]
+        joueurs.forEach(p => {
+          if (ms.suit[g] || !refs.some(r => r.distanceTo(p) <= 6)) return
+          ms.suit[g] = p.username; ms.loin[g] = 0
+          siegeActif(ctx, p)
+          ctx.action(p, 'minecraft:lead', refs.length + ' réfugiés te suivent. Ramène-les à la Porte RN1.', 'vert')
+          SIEGE_VIF.recent[p.username] = Date.now() + 5000
+        })
+        return
+      }
+      var dist = Math.min.apply(null, refs.map(r => r.distanceTo(chef)))
+      if (dist > 40) {
+        ms.loin[g] = (ms.loin[g] || 0) + 1
+        if (ms.loin[g] >= 15) {
+          ctx.action(chef, 'minecraft:lead', 'Tu as perdu tes réfugiés. Ils attendent là où tu les as laissés.', 'rouge'); delete ms.suit[g]
+        }
+        return
+      }
+      ms.loin[g] = 0
+      siegeActif(ctx, chef)
+      var figes = 0
+      refs.forEach(r => {
+        var dx = r.x - SIEGE.porte[0], dz = r.z - SIEGE.porte[2]
+        if (dx * dx + dz * dz <= 100 || siegeDansMurs(level, r.x, r.z)) {
+          r.discard()
+          ms.sauves++
+          var f = siegeActif(ctx, chef)
+          f.sauves++
+          siegePoints(ctx, chef, SIEGE.points.refugie)
+          ctx.action(chef, 'minecraft:lead', 'Un réfugié est à l\'abri : +' + SIEGE.points.refugie + ' points.', 'vert')
+          SIEGE_VIF.recent[chef.username] = Date.now() + 3500
+          return
+        }
+        var peur = mobs.some(m => !m.tags.contains('siege_nid') && (m.x - r.x) * (m.x - r.x) + (m.z - r.z) * (m.z - r.z) < 20 && Math.abs(m.y - r.y) < 4)
+        if (peur) { figes++; try { r.getNavigation().stop() } catch (e) { } }
+        else if (r.distanceTo(chef) > 3) try { r.getNavigation().moveTo(chef, 1.3) } catch (e) { }
+      })
+      if (figes && t % 4 == 0) {
+        ctx.action(chef, 'minecraft:lead', 'Tes réfugiés n\'osent plus avancer : abats les infectés autour d\'eux.', 'rouge')
+        SIEGE_VIF.recent['' + chef.username] = Date.now() + 3500
+      }
+    })
+    if (ms.pts.every(pt => pt.etat == 2) && !ms.dit) {
+      ms.dit = true
+      var total = ms.pts.length * SIEGE_MISSIONS.refugies.n
+      ctx.radio(ms.sauves + ' réfugiés sur ' + total + ' sont à l\'abri dans Longoni.' + (ms.sauves >= 4 ? ' La PAF vous envoie des soins devant la porte.' : ''))
+      if (ms.sauves >= 4) siegeBonusLacher(ctx, SIEGE.porte[0] + 0.5, 66, SIEGE.porte[2] + 9.5, 'soins')
+    }
+    return
+  }
+
+  if (ms.cle == 'projecteurs') {
+    ms.pts.forEach((pt, i) => {
+      if (pt.etat == 2) {
+        if (t % 2 == 0) ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + pt.x + ' ' + pt.y + ' ' + pt.z + ' run effect give @e[tag=' + ctx.marque + ',tag=atheria_siege_mob,distance=..' + (ms.faits >= ms.pts.length ? 120 : 46) + '] minecraft:glowing 4 0 true')
+        return
+      }
+      var la = pres(pt, 4.5).filter(p => p.y <= SIEGE.yPerche)
+      if (!la.length) return
+      var gene = mobs.some(m => (m.x - pt.x) * (m.x - pt.x) + (m.z - pt.z) * (m.z - pt.z) < 25)
+      if (!gene) pt.prog += Math.min(2, la.length)
+      la.forEach(p => {
+        if (pt.qui.indexOf(p.username) < 0) pt.qui.push(p.username)
+        ctx.action(p, 'minecraft:redstone_lamp', gene ? 'Des infectés sont trop près : dégage le projecteur.' : 'Rallumage du projecteur, reste à côté.', gene ? 'rouge' : 'ambre', Math.min(1, pt.prog / SIEGE_MISSIONS.projecteurs.sec))
+        SIEGE_VIF.recent[p.username] = Date.now() + 2500
+      })
+      if (pt.prog < SIEGE_MISSIONS.projecteurs.sec) return
+      pt.etat = 2; ms.faits++
+      siegeProjecteurPoser(ctx, i, pt, true)
+      pt.qui.forEach(nom => { var p = ctx.trouver(nom); if (!p) return; var f = siegeActif(ctx, p); f.proj++; siegePoints(ctx, p, SIEGE.points.projecteur) })
+      ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + pt.x + ' ' + pt.y + ' ' + pt.z + ' run playsound minecraft:block.beacon.activate player @a[distance=..80] ~ ~ ~ 3 1.2')
+      if (ms.faits >= ms.pts.length) {
+        d.doubleJusqua = ctx.secondes + 30
+        ctx.radio('Plein feu : les trois projecteurs sont rallumés. On les voit tous. Points doublés pendant 30 secondes.')
+      } else ctx.radio('Projecteur rallumé par ' + pt.qui.join(', ') + '. ' + ms.faits + ' sur ' + ms.pts.length + '.')
+    })
+    return
+  }
+
+  if (ms.cle == 'caisses') {
+    ms.pts.forEach((pt, i) => {
+      if (pt.etat == 2) return
+      if (pt.etat == 0) {
+        var la = pres(pt, 1.7).filter(p => !p.tags.contains('atheria_siege_porteur') && p.y <= SIEGE.yPerche)
+        if (!la.length) return
+        var p = la[0]
+        pt.etat = 1; pt.porteur = p.username
+        p.addTag('atheria_siege_porteur')
+        siegeActif(ctx, p)
+        ctx.server.runCommandSilent('kill @e[tag=' + ctx.marque + ',tag=siege_caisse_' + i + ']')
+        ctx.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:block.barrel.open player @s ~ ~ ~ 1 0.8')
+        ctx.action(p, 'minecraft:barrel', 'Tu portes une caisse de munitions. Ramène-la à la Porte RN1, ' + siegeVers(p, SIEGE.porte[0], SIEGE.porte[2]) + '.', 'vert')
+        SIEGE_VIF.recent[p.username] = Date.now() + 5000
+        return
+      }
+      var porteur = ctx.trouver(pt.porteur)
+      if (!porteur || !porteur.isAlive() || !porteur.tags.contains('atheria_siege_porteur') || !siegeDansChamp(porteur.x, porteur.z)) {
+        // porteur tombé, parti ou déconnecté : la caisse retourne où elle était
+        if (porteur) porteur.removeTag('atheria_siege_porteur')
+        pt.etat = 0; pt.porteur = null
+        siegeCaissePoser(ctx, i, pt)
+        return
+      }
+      siegeActif(ctx, porteur)
+      ctx.server.runCommandSilent('effect give ' + porteur.username + ' minecraft:slowness 2 0 true')
+      ctx.server.runCommandSilent('effect give ' + porteur.username + ' minecraft:glowing 2 0 true')
+      var dx = porteur.x - SIEGE.porte[0], dz = porteur.z - SIEGE.porte[2]
+      if (dx * dx + dz * dz <= 100) {
+        pt.etat = 2; ms.faits++
+        porteur.removeTag('atheria_siege_porteur')
+        var f = siegeFiche(d, porteur.username)
+        f.caisses++
+        siegePoints(ctx, porteur, SIEGE.points.caisse)
+        joueurs.forEach(q => siegeMunitions(q, 2))
+        var obus = siegeMortier(ctx, porteur.username)
+        ctx.radio('Caisse livrée par ' + porteur.username + ' (' + ms.faits + ' sur ' + ms.pts.length + ') : munitions pour tous' + (obus ? ', et les mortiers de la PAF tirent.' : '.'))
+        SIEGE_VIF.recent[porteur.username] = Date.now() + 3500
+        return
+      }
+      if (t % 6 == 0) { ctx.action(porteur, 'minecraft:barrel', 'Caisse de munitions : la Porte RN1 est à ' + siegeVers(porteur, SIEGE.porte[0], SIEGE.porte[2]) + '.', 'vert'); SIEGE_VIF.recent[porteur.username] = Date.now() + 3500 }
+    })
+    return
+  }
+
+  if (ms.cle == 'nids') {
+    var vivants = siegeEntites(ctx, 'siege_nid'), vague = SIEGE_VAGUES[d.v], n = siegeEffectif(ctx)
+    var plafond = Math.min(SIEGE.plafond.max, SIEGE.plafond.base + SIEGE.plafond.parJoueur * n)
+    ms.pts.forEach((pt, i) => {
+      if (pt.etat != 0) return
+      var nid = null
+      vivants.forEach(m => { if (m.tags.contains('siege_nid_' + i)) nid = m })
+      if (!nid) { pt.etat = 2; return }   // disparu sans avoir été abattu
+      // chaque nid vivant relâche deux infectés toutes les dix secondes
+      if (t % 10 == 3 + i && mobs.length < plafond) for (var k = 0; k < 2; k++) {
+        var pos = siegeSol(level, pt.x, pt.z, 5)
+        if (pos) siegeCreer(ctx, siegeTirage(vague.types), pos, ['siege_c_sud'])
+      }
+    })
+  }
+}
+
+function siegeNidMort(ctx, m, p) {
+  var d = ctx.d, ms = d.mission
+  if (!ms || ms.cle != 'nids') return
+  ms.pts.forEach((pt, i) => {
+    if (!m.tags.contains('siege_nid_' + i) || pt.etat != 0) return
+    pt.etat = 2; ms.faits++
+    var reste = ms.pts.filter(q => q.etat == 0).length
+    if (p && p.isPlayer()) siegeFiche(d, p.username).nids++
+    ctx.radio((p && p.isPlayer() ? 'Nid détruit par ' + p.username + '. ' : 'Un nid est détruit. ') + (reste ? 'Il en reste ' + reste + '.' : 'C\'était le dernier : finissez ceux qui restent.'))
+    siegeBonusLacher(ctx, pt.x, pt.y, pt.z, true)
+    siegeSon(ctx, 'minecraft:entity.zombie_villager.cure', 1, 0.5)
+  })
+}
+
+// ce que la mission dit au joueur dans sa ligne de situation ; faux s'il n'y a rien à dire
+function siegeMissionStatut(ctx, p) {
+  var ms = ctx.d.mission
+  if (!ms || !ms.pose) return false
+  var proche = (liste) => { var b = null, bd = 1e9; liste.forEach(pt => { var dd = (pt.x - p.x) * (pt.x - p.x) + (pt.z - p.z) * (pt.z - p.z); if (dd < bd) { bd = dd; b = pt } }); return b }
+  if (ms.cle == 'refugies') {
+    var libres = ms.pts.filter((pt, g) => pt.etat == 1 && !ms.suit[g])
+    if (!libres.length) return false
+    var r = proche(libres)
+    ctx.action(p, 'minecraft:lead', 'Des réfugiés attendent à ' + siegeVers(p, r.x, r.z) + '.', 'ambre')
+    return true
+  }
+  if (ms.cle == 'projecteurs') {
+    var eteints = ms.pts.filter(pt => pt.etat != 2)
+    if (!eteints.length) return false
+    var e = proche(eteints)
+    ctx.action(p, 'minecraft:redstone_lamp', 'Projecteur éteint à ' + siegeVers(p, e.x, e.z) + ' (' + ms.faits + ' sur ' + ms.pts.length + ' rallumés).', 'ambre')
+    return true
+  }
+  if (ms.cle == 'caisses') {
+    if (p.tags.contains('atheria_siege_porteur')) return true
+    var sol = ms.pts.filter(pt => pt.etat == 0)
+    if (!sol.length) return false
+    var c = proche(sol)
+    ctx.action(p, 'minecraft:barrel', 'Caisse de munitions à ' + siegeVers(p, c.x, c.z) + ' (' + ms.faits + ' sur ' + ms.pts.length + ' livrées).', 'ambre')
+    return true
+  }
+  if (ms.cle == 'nids') {
+    var nids = ms.pts.filter(pt => pt.etat == 0)
+    if (!nids.length) return false
+    var n = proche(nids)
+    ctx.action(p, 'minecraft:nether_wart_block', 'Nid à ' + siegeVers(p, n.x, n.z) + '. Il en reste ' + nids.length + '.', 'rouge')
+    return true
+  }
+  return false
+}
+
+function siegeMissionFin(ctx) {
+  var d = ctx.d, ms = d.mission
+  if (!ms) return
+  ctx.server.runCommandSilent('kill @e[tag=' + ctx.marque + ',tag=siege_proj]')
+  ctx.server.runCommandSilent('kill @e[tag=' + ctx.marque + ',tag=siege_caisse]')
+  ctx.server.overworld().getEntities().forEach(m => { if (m.tags.contains(ctx.marque) && (m.tags.contains('atheria_refugie') || m.tags.contains('siege_nid'))) m.discard() })
+  ctx.server.players.forEach(p => p.removeTag('atheria_siege_porteur'))
+  d.mission = null
+}
+
+// ---------- le boss : l'Obusier ----------
+function siegeBossDebut(ctx) {
+  var d = ctx.d
+  d.boss = { bouclier: true, seuils: [0.66, 0.33], perdu: 0, pv: d.bossPv || 500, x: 2489.5, y: 66, z: -2871.5, escortes: 0 }
+  d.bossMort = false
+  siegeBossEscorte(ctx)
+}
+
+function siegeBossTrouver(mobs) {
+  for (var i = 0; i < mobs.length; i++) if (mobs[i].tags.contains('siege_boss')) return mobs[i]
+  return null
+}
+
+function siegeBossEscorte(ctx) {
+  var d = ctx.d, b = d.boss, level = ctx.server.overworld(), vague = SIEGE_VAGUES[d.v]
+  var n = Math.min(16, 5 + 2 * siegeEffectif(ctx)), faits = 0
+  for (var essai = 0; essai < n * 4 && faits < n; essai++) {
+    var a = Math.random() * Math.PI * 2, r = 5 + Math.random() * 7
+    var pos = siegeSol(level, b.x + Math.cos(a) * r, b.z + Math.sin(a) * r, 1)
+    if (pos && siegeCreer(ctx, siegeTirage(vague.types), pos, ['siege_escorte', 'siege_c_sud'])) faits++
+  }
+  b.bouclier = true; b.escortes++
+  ctx.server.runCommandSilent('tag @e[tag=' + ctx.marque + ',tag=siege_boss] add siege_bouclier')
+  ctx.server.runCommandSilent('effect clear @e[tag=' + ctx.marque + ',tag=siege_boss] minecraft:glowing')
+  ctx.server.runCommandSilent('effect give @e[tag=' + ctx.marque + ',tag=siege_escorte] minecraft:glowing 900 0 true')
+  if (b.escortes > 1) {
+    ctx.banniere('danger', 'L\'Obusier', 'Une nouvelle escorte', 'Il appelle ' + faits + ' infectés autour de lui. Tant qu\'ils vivent, rien ne l\'entame.', siegeJoueurs(ctx))
+    siegeSon(ctx, 'minecraft:entity.warden.roar', 2, 0.6)
+  }
+  return faits
+}
+
+function siegeBossTick(ctx, mobs) {
+  var d = ctx.d, b = d.boss, t = ctx.secondes - d.tPhase
+  if (d.bossMort) { siegeFinDebut(ctx, true); return }
+  var boss = siegeBossTrouver(mobs)
+  if (!boss) {
+    // disparu sans être mort (tronçon déchargé, retiré par un autre système) : il revient où il était, avec ses points de vie
+    b.perdu++
+    if (b.perdu >= 8) {
+      b.perdu = 0
+      var nb = siegeCreer(ctx, SIEGE.boss, [b.x, b.y, b.z], ['siege_boss', 'siege_c_sud'].concat(b.bouclier ? ['siege_bouclier'] : []))
+      if (nb) ctx.server.runCommandSilent('data merge entity ' + nb.uuid + ' {attributes:[{id:"minecraft:generic.max_health",base:' + (d.bossPv || 500) + '.0d}],Health:' + Math.max(20, Math.round(b.pv)) + '.0f}')
+    }
+    return
+  }
+  b.perdu = 0
+  b.x = Math.round(boss.x * 10) / 10; b.y = Math.round(boss.y * 10) / 10; b.z = Math.round(boss.z * 10) / 10
+  b.pv = boss.getHealth()
+  var escorte = mobs.filter(m => m.tags.contains('siege_escorte')).length
+  b.escorte = escorte
+  if (b.bouclier && escorte == 0) {
+    b.bouclier = false
+    boss.removeTag('siege_bouclier')
+    ctx.server.runCommandSilent('effect give @e[tag=' + ctx.marque + ',tag=siege_boss] minecraft:glowing 9999 0 true')
+    ctx.banniere('danger', 'L\'Obusier', 'Il est à découvert', 'Son escorte est tombée. Tout le monde tire sur lui, maintenant.', siegeJoueurs(ctx))
+    siegeSon(ctx, 'minecraft:block.beacon.deactivate', 2, 0.7)
+  } else if (!b.bouclier && b.seuils.length && b.pv / (d.bossPv || 500) <= b.seuils[0]) {
+    b.seuils.shift()
+    siegeBossEscorte(ctx)
+  }
+  // au pied de la porte, il la démolit
+  var dx = boss.x - SIEGE.porte[0], dz = boss.z - SIEGE.porte[2]
+  if (dx * dx + dz * dz < 18 * 18) siegePorteTouchee(ctx, 2)
+  else if (t % 2 == 0) siegeGuider(boss)
+  if (t >= SIEGE.bossMaxSec) {
+    // garde-fou : au bout de douze minutes, les mortiers de la PAF l'achèvent (personne n'a le coup de grâce)
+    ctx.radio('Tous les mortiers sur l\'Obusier. Écartez-vous.')
+    boss.removeTag('siege_bouclier')
+    ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + b.x + ' ' + b.y + ' ' + b.z + ' run particle minecraft:explosion_emitter ~ ~3 ~ 3 3 3 0 8 force')
+    boss.kill()
+  }
+}
+
+function siegeBossStatut(ctx, p) {
+  var d = ctx.d, b = d.boss
+  if (!b) return
+  if (b.bouclier) ctx.action(p, 'minecraft:shield', 'L\'Obusier est protégé : encore ' + (b.escorte || 0) + ' infectés de son escorte, ils brillent.', 'rouge')
+  else ctx.action(p, 'minecraft:iron_sword', 'L\'Obusier est à découvert : tire.', 'vert', Math.max(0, Math.min(1, b.pv / (d.bossPv || 500))))
+}
+
+function siegeBossMort(ctx, p) {
+  var d = ctx.d
+  if (d.bossMort) return
+  d.bossMort = true
+  ctx.etat.inscrits.forEach(k => ctx.score(k, 100))
+  if (p && p.isPlayer()) siegeMedaille(ctx, p, 'coup_de_grace', 'Médaille « Coup de grâce » : c\'est toi qui as achevé l\'Obusier.')
+  siegeSon(ctx, 'minecraft:entity.ender_dragon.death', 1.2, 0.7)
+}

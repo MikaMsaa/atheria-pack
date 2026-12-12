@@ -389,6 +389,7 @@ FIL.lueurZones = {
 
 // lance le zoom de repérage ; renvoie true s'il est parti
 function atheriaFilZoom(p, e) {
+  if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return false   // pas de zoom pendant l'attaque de Longoni
   var l = atheriaFilLieu(p, e.hex)
   if (!l || typeof ZOOM !== 'object' || typeof lcChemin !== 'function') return false
   // étape en cours loin du PNJ (corvée) ou choix entre deux PNJ : pas de plan qui désigne l'un des deux

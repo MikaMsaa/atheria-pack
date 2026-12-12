@@ -174,6 +174,8 @@ function clarteObjetsRecus(q) {
 // Revue du chapitre 1 (11/12) : en rendant la clé à Kayssi, la fiche de quête, deux notes d'objets (arme, munitions),
 // le nouvel objectif et un message radio arrivaient ensemble. Une fiche de quête est-elle encore à l'écran ?
 function atheriaFichesEnCours(p) {
+  // pendant l'attaque de Longoni (atheria_live_siege.js) une seule voix parle : celle de l'attaque
+  if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return true
   var t = CLARTE.fin[String(p.username)]
   return !!t && Date.now() < t + 1500
 }
