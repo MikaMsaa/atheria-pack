@@ -137,13 +137,16 @@ function atheriaFilEtape(p) {
   return e
 }
 
-// Revue du chapitre 2 (12/12) : avec un chapitre ouvert par semaine (Mika 12/12), tout joueur qui arrive au chapitre 2
-// a déjà bien plus de 6 heures de jeu : il n'avait plus ni rappel, ni appel de PNJ, ni zoom, pile au moment où
-// l'histoire l'envoie pour la première fois loin de Longoni. Les 6 heures se comptent maintenant par chapitre : le
-// compteur repart quand l'étape en cours passe dans un chapitre qui s'ouvre à la semaine (ACTES.chapitres, chapitres 2
-// au final). Le prologue et le chapitre 1 gardent le compte depuis la première connexion, comme avant.
+// Revue du chapitre 2 (12/12) : les rappels, les appels de PNJ et le zoom devaient s'arrêter après 6 heures de jeu.
+// Deux constats au banc : 1) la lecture du temps de jeu échouait en silence (p.getStats() rend l'objet KubeJS
+// PlayerStatsJS, qui n'a pas getValue), donc la limite n'a jamais joué ; 2) si on la réparait telle quelle, avec un
+// chapitre ouvert par semaine (Mika 12/12), tout joueur arrivant au chapitre 2 aurait déjà dépassé 6 heures et
+// n'aurait plus aucun rappel, pile quand l'histoire l'envoie pour la première fois loin de Longoni.
+// La lecture est réparée (p.stats.playTime) et les 6 heures se comptent par chapitre : le compteur repart quand
+// l'étape en cours change de chapitre.
 function atheriaFilJeu(p) {
-  try { return Number(p.getStats().getValue(FIL.Stats.CUSTOM.get(FIL.Stats.PLAY_TIME))) } catch (e) { return 0 }
+  try { var t = Number(p.stats.playTime); if (!isNaN(t)) return t } catch (e) {}
+  return 0
 }
 
 // à appeler avec l'étape en cours : note le chapitre et fait repartir le compteur quand il change
@@ -153,9 +156,7 @@ function atheriaFilChapitre(p, e) {
     var ch = atheriaFilHex(e.quete.getChapter()), d = p.persistentData
     if (String(d.getString('atheria_fil_chapitre') || '') == ch) return
     d.putString('atheria_fil_chapitre', ch)
-    var semaine = false
-    if (typeof ACTES !== 'undefined' && ACTES.chapitres) ACTES.chapitres.forEach(c => { if (c.id == ch) semaine = true })
-    if (semaine) d.putInt('atheria_fil_debut', atheriaFilJeu(p))
+    d.putInt('atheria_fil_debut', atheriaFilJeu(p))
   } catch (x) { console.warn('[Atheria fil rouge] chapitre : ' + x) }
 }
 
@@ -761,7 +762,7 @@ ServerEvents.tick(event => {
       // « Maintenir Espace pour passer » : celui qui court en sautant tient déjà Espace, et le plan sautait aussitôt
       // (vu au troisième passage). Tant qu'il a sauté dans les 2 dernières secondes, le zoom attend.
       var sauts = 0
-      try { sauts = p.getStats().getValue(FIL.Stats.CUSTOM.get(FIL.Stats.JUMP)) } catch (e2) { }
+      try { sauts = p.getStats().get(FIL.Stats.CUSTOM.get(FIL.Stats.JUMP)) } catch (e2) { }
       if (s.sauts !== sauts) { s.sauts = sauts; return }
       if (!atheriaFilDispo(p)) return
       // l'étape gardée date du dernier contrôle (20 s au plus) : on la revérifie avant de lancer le plan

@@ -131,7 +131,7 @@ function ppasJoueur(p) {
   // sauter
   if (!ppasFait(p, 'sauter')) {
     var sauts = 0
-    try { var S = ppasJ().Stats; sauts = p.getStats().getValue(S.CUSTOM.get(S.JUMP)) } catch (x) { }
+    try { var S = ppasJ().Stats; sauts = p.getStats().get(S.CUSTOM.get(S.JUMP)) } catch (x) { }
     if (sauts >= 2) ppasAppris(p, 'sauter')
     else if (v >= 1.5) { e.elan = 4; e.arret = 0 }
     else if (v < 0.2 && e.elan > 0) {
