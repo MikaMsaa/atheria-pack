@@ -25,7 +25,7 @@ var PNJQ = {
     ['dialogue.angellow', -807.5, 65, -931.5, 0],   // Angellow : Petit camp à l'est de Coconi
     ['dialogue.chef_moula', -978.5, 71, -866.5, 0],   // Chef Moula : Cuisine ouverte de Coconi
     ['dialogue.routouba', -904.5, 67, -1035.5, 180],   // Routouba : Devant le barrage de Coconi
-    ['dialogue.kamel_morsure', -935.5, 124, 1248.5, 90],   // Kamel (mordu) : Col après la station radio, à côté du taxi jaune
+    ['dialogue.kamel_morsure', -941.5, 124, 1248.5, 90],   // Kamel (mordu) : col après la station radio, sur la route, à six blocs du taxi jaune (à 3 blocs, le clic partait sur le taxi MTS derrière lui et le dialogue ne s'ouvrait pas)
     ['dialogue.k2', -1087.5, 71, -879.5, -90],   // K2 : Entrée ouest de Coconi, étals
     ['dialogue.zaida', -1025.5, 73, -829.5, 180],   // Zaida : Salle commune du Refuge de Coconi
     ['dialogue.terminal_du_labo_7', -1798.5, 77, -5096.5, -90],   // Terminal du labo 7 : Bunker du labo 7
@@ -38,7 +38,7 @@ var PNJQ = {
     ['dialogue.kamel_cellule', 2363.6, 67, -3060.5, 90],   // Kamel (cellule) : cellule à barreaux du QG de Pax, côté est, tourné vers l'ouest (8/12 : déplacé de plus de 2 blocs pour être remis en place, et filmé de face dans la longueur de la cellule)
     ['dialogue.brigadiere_kayssi', 2359.5, 67, -3053.5, 180],   // Brigadière Kayssi : Bureau du QG de Pax, devant la cellule
     ['dialogue.docteure_saouda', 2359.5, 67, -3012.5, 180],   // Docteure Saouda : Accueil de l'infirmerie de Longoni
-    ['dialogue.brigadier_rayek', 2479.5, 66, -2953.5, -90],   // Brigadier Rayek : Porte RN1 de Longoni, devant la guérite ouest
+    ['dialogue.brigadier_rayek', 2479.5, 66, -2953.5, -90],   // Brigadier Rayek : Porte du district de Longoni, devant la guérite ouest
     ['enfant.mounia', 2093.5, 54, -2756.5, -90],   // Mounia : Station des veilleurs, sous la ville
     ['enfant.faiza', 2096.5, 54, -2765.5, 0],   // Faïza : Station des veilleurs, sous la ville
     ['enfant.yanis', 2104.5, 54, -2765.5, 0],   // Yanis : Station des veilleurs, sous la ville

@@ -78,6 +78,8 @@ ServerEvents.tick(event => {
       }
       reste.push(e)
       if (!charge) return
+      // lumière sans fumée (projecteur de l'attaque de Longoni, atheria_live_siege.js)
+      if (e.length > 5) return
       var pre = 'execute in ' + dim + ' run '
       server.runCommandSilent(pre + 'particle minecraft:dust{color:[1.0,0.15,0.1],scale:0.9} ' + (x + 0.5) + ' ' + (y + 0.15) + ' ' + (z + 0.5) + ' 0.12 0.15 0.12 0 10 force')
       server.runCommandSilent(pre + 'particle minecraft:smoke ' + (x + 0.5) + ' ' + (y + 0.4) + ' ' + (z + 0.5) + ' 0.08 0.2 0.08 0.01 4 force')

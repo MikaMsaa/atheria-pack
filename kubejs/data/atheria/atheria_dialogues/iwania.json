@@ -18,6 +18,9 @@
      "texte": "Lui rendre la photo",
      "actions": [
       {
+       "commande": "execute as {joueur} unless items entity @s container.* atheria:photo_famille run atheria_avis @s atheria:photo_famille Tu n'as pas la photo de famille sur toi. Si tu l'as perdue, reprends-la dans « Objets de quête perdus », en haut à gauche de ton inventaire."
+      },
+      {
        "commande": "execute as {joueur} if items entity @s container.* atheria:photo_famille run tag @s add q_ch2_iwania"
       },
       {

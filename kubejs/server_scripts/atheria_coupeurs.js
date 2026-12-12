@@ -111,6 +111,18 @@ function atheriaCoupeursSortir(p, groupe) {
   })
 }
 
+// Pas de péage pour un joueur qui ne peut pas répondre : en plein dialogue ou cinématique (l'écran du péage remplaçait
+// celui du dialogue et les 20 s couraient), à terre, porté, ou en train de dormir.
+function atheriaCoupeursOccupe(p) {
+  try {
+    if (typeof atheriaCineProtege === 'function' && atheriaCineProtege(p)) return true
+    if (typeof atheriaATerre === 'function' && atheriaATerre(p)) return true
+    if (typeof atheriaPorteur === 'function' && atheriaPorteur(p)) return true
+    if (p.isSleeping() || !p.isAlive()) return true
+  } catch (e) { }
+  return false
+}
+
 // joueurs arrêtés avec p : proches, dans le même monde, sans arrêt ni bande en cours
 function atheriaCoupeursGroupe(p) {
   var g = [p], now = Date.now(), r2 = COUPEURS.rayonGroupe * COUPEURS.rayonGroupe
@@ -118,7 +130,7 @@ function atheriaCoupeursGroupe(p) {
     if (q == p || q.isSpectator() || q.isCreative() || String(q.level.dimension) != String(p.level.dimension)) return
     var d = q.persistentData
     if (d.getLong('atheria_peage_fin') > now || d.getLong('atheria_coupeurs_fin') > now) return
-    if (q.distanceToSqr(p) <= r2) g.push(q)
+    if (q.distanceToSqr(p) <= r2 && !atheriaCoupeursOccupe(q)) g.push(q)
   })
   return g
 }
@@ -190,6 +202,7 @@ function atheriaCoupeursRepondre(p, payer, silence) {
 function atheriaCoupeursPeutArreter(p) {
   if (p.isSpectator() || p.isCreative() || String(p.level.dimension) != 'minecraft:overworld') return false
   if (atheriaCoupeursStade(p) < COUPEURS.stadeMini) return false
+  if (atheriaCoupeursOccupe(p)) return false
   var t = p.level.getDayTime() % 24000
   if (t < 1000 || t > 11500) return false   // la nuit appartient aux infectés
   var d = p.persistentData, now = Date.now()

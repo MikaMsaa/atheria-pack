@@ -15,7 +15,9 @@ var CLARTE = {
   groupes: { '72E3B8495ACABA9D': 'Annexe', '6044CFD50CE210E2': 'Annexe' },
   // pas plus de 3 pages d'un coup (connexion : FTB peut valider plusieurs quêtes à la fois) ; le reste est compté
   rafale: { fenetre: 200, max: 3 },
-  recents: {}
+  recents: {},
+  // heure jusqu'à laquelle les fiches de quête d'un joueur occupent l'écran (elles se suivent, 9 s chacune)
+  fin: {}
 }
 
 function clarteNet(s) {
@@ -23,6 +25,23 @@ function clarteNet(s) {
 }
 
 // Nom d'objet : le serveur n'a pas les traductions, le HUD remplace [[objet:id]] par le nom dans la langue du joueur
+// Revue du chapitre 1 (11/12) : la page de la quête « A. La PAF » annonçait « item.tacz.modern_kinetic_gun » et dessinait
+// un carré noir et rose. Une arme ou un accessoire TaCZ est un seul objet, dont le modèle est rangé dans ses données :
+// le nom est donc écrit ici pour les modèles que les quêtes donnent, et l'image part avec ses données.
+var CLARTE_TACZ = {
+  'tacz:db_short': 'fusil à canon scié', 'tacz:glock_17': 'pistolet Glock 17', 'tacz:hk_mk23': 'pistolet MK23',
+  'tacz:m4a1': 'fusil d\'assaut M4A1', 'tacz:m870': 'fusil à pompe M870', 'tacz:rhino357': 'revolver Rhino .357',
+  'tacz:sks_tactical': 'carabine SKS', 'tacz:springfield1873': 'fusil Springfield 1873',
+  'tacz:muzzle_silencer_knight_qd': 'silencieux', 'tacz:scope_1873_6x': 'lunette 6x', 'tacz:scope_acog_ta31': 'lunette ACOG',
+  'tacz:scope_retro_2x': 'lunette 2x', 'tacz:sight_t1': 'viseur point rouge'
+}
+
+function clarteTacz(st, cle) {
+  try {
+    return String(st.getComponents().get(Java.loadClass('net.minecraft.core.component.DataComponents').CUSTOM_DATA).copyTag().getString(cle))
+  } catch (e) { return '' }
+}
+
 function clarteObjet(st) {
   try {
     // munitions TaCZ : le nom vient du calibre (composant AmmoId), pas de l'objet
@@ -30,6 +49,8 @@ function clarteObjet(st) {
       var cal = String(st.getComponents().get(Java.loadClass('net.minecraft.core.component.DataComponents').CUSTOM_DATA).copyTag().getString('AmmoId'))
       return 'munitions ' + cal.replace(/^.*:/, '').replace(/_/g, ' ')
     }
+    if (String(st.id) == 'tacz:modern_kinetic_gun') return CLARTE_TACZ[clarteTacz(st, 'GunId')] || 'arme à feu'
+    if (String(st.id) == 'tacz:attachment') return CLARTE_TACZ[clarteTacz(st, 'AttachmentId')] || 'accessoire d\'arme'
   } catch (e) {}
   try {
     var h = st.getHoverName()
@@ -65,9 +86,14 @@ function clartePourquoi(q, plusieurs) {
       var n = 1, nom = titre
       try { n = Number(t.getMaxProgress()) } catch (e) {}
       try { nom = clarteObjet(t.getItemStack()) } catch (e) {}
-      raisons.push((n > 1 ? n + ' × ' : '') + nom + (plusieurs ? ' sur toi ou un allié' : ' sur toi') + ' (sac compris), compté sans être retiré')
+      // 11/12 (revue du chapitre 1, vrai jeu) : la page de la corvée disait « tu le gardes » alors que Mzé venait de
+      // prendre les pierres et le fer. Un objet que la quête consomme est dit « remis », les autres « tu le gardes ».
+      var pris = false
+      try { pris = !!t.consumesResources() } catch (e) {}
+      if (pris) raisons.push((n > 1 ? n + ' × ' : '') + nom + ' : remis')
+      else raisons.push((n > 1 ? n + ' × ' : '') + nom + (plusieurs ? ' sur toi ou un allié' : ' sur toi') + ' : tu le gardes')
     } else if (type == 'kill') raisons.push(titre ? titre.charAt(0).toLowerCase() + titre.slice(1) + ', c\'est fait' : 'les ennemis demandés sont tombés')
-    else if (type == 'structure') raisons.push('tu es passé par ' + (titre || 'le lieu demandé'))
+    else if (type == 'structure') raisons.push('tu es passé par ' + (titre ? titre.charAt(0).toLowerCase() + titre.slice(1) : 'le lieu demandé'))
     else if (type == 'biome') raisons.push('tu es entré dans ' + (titre || 'la zone demandée'))
     else if (type == 'stat') raisons.push('ta statistique a atteint le seuil (' + titre + ')')
     else if (type == 'checkmark') raisons.push('coché dans le livre')
@@ -123,6 +149,12 @@ function clarteObjetsRecus(q) {
         if (id == 'tacz:ammo') {
           var cal = String(st.getComponents().get(Java.loadClass('net.minecraft.core.component.DataComponents').CUSTOM_DATA).copyTag().getString('AmmoId'))
           if (cal) id = 'tacz:ammo[custom_data={AmmoId:"' + cal + '"}]'
+        } else if (id == 'tacz:modern_kinetic_gun') {
+          var arme = clarteTacz(st, 'GunId')
+          if (arme) id = 'tacz:modern_kinetic_gun[custom_data={GunId:"' + arme + '"}]'
+        } else if (id == 'tacz:attachment') {
+          var acc = clarteTacz(st, 'AttachmentId')
+          if (acc) id = 'tacz:attachment[custom_data={AttachmentId:"' + acc + '"}]'
         }
         l.push(id + '*' + n)
       } else if (type == 'xp' || type == 'xp_levels') l.push('minecraft:experience_bottle*1')
@@ -137,6 +169,15 @@ function clarteObjetsRecus(q) {
     else if (ty == 'structure' || ty == 'biome') t0 = 'minecraft:compass*1'
   } catch (e) {}
   return (t0 ? t0 + '>' : '') + l.join(';')
+}
+
+// Revue du chapitre 1 (11/12) : en rendant la clé à Kayssi, la fiche de quête, deux notes d'objets (arme, munitions),
+// le nouvel objectif et un message radio arrivaient ensemble. Une fiche de quête est-elle encore à l'écran ?
+function atheriaFichesEnCours(p) {
+  // pendant l'attaque de Longoni (atheria_live_siege.js) une seule voix parle : celle de l'attaque
+  if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return true
+  var t = CLARTE.fin[String(p.username)]
+  return !!t && Date.now() < t + 1500
 }
 
 function clarteFin(ev) {
@@ -161,6 +202,9 @@ function clarteFin(ev) {
         return
       }
       atheriaHudBanniere(p, 'quete', sur, titre, texte, objets)
+      // les fiches se suivent à l'écran, 9 s chacune : les notes d'objets et la radio attendent la fin de la dernière
+      var nomJ = String(p.username)
+      CLARTE.fin[nomJ] = Math.max(CLARTE.fin[nomJ] || 0, Date.now()) + 9500
     })
   } catch (e) {
     console.error('[Atheria quêtes clarté] ' + e)

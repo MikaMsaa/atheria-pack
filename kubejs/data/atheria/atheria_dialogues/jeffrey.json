@@ -15,7 +15,70 @@
   "debut": {
    "aiguillage": [
     {
+     "si": {
+      "tag": [
+       "l_ichame"
+      ]
+     },
+     "aller": "livraison"
+    },
+    {
+     "aller": "suite_normale"
+    }
+   ]
+  },
+  "suite_normale": {
+   "aiguillage": [
+    {
      "aller": "repos"
+    }
+   ]
+  },
+  "livraison": {
+   "lignes": [
+    {
+     "texte": "T'as quelque chose pour les Pêcheurs ? Pose ça sur le ponton."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_en_bas"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Livrer ce que j'ai pour les Pêcheurs.",
+     "style": "accepter",
+     "aller": "livraison_ok",
+     "actions": [
+      {
+       "commande": "atheria_remise livrer_ichame {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "aller": "suite_normale",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ]
+  },
+  "livraison_ok": {
+   "texte": "Bien. La mer rend toujours ce qu'on lui donne. Nous aussi.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
     }
    ]
   }

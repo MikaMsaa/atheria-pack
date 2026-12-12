@@ -185,7 +185,10 @@ ServerEvents.tick(event => {
     var d = p.persistentData
     // distance parcourue assis dans un véhicule (MTS : le joueur est passager d'un siège)
     var x = p.x, z = p.z
-    if (p.isPassenger() && ('' + p.getVehicle().getType()).indexOf('jurassicreborn') < 0 && d.contains('atheria_contrat_x')) {
+    // pendant une cinématique le joueur est assis sur la caméra : ce n'est pas rouler
+    var enCine = false
+    try { enCine = (typeof CINE_PROT === 'object' && CINE_PROT.Protection.protege(p)) || (typeof atheriaCineProtege === 'function' && atheriaCineProtege(p)) } catch (e) {}
+    if (!enCine && p.isPassenger() && ('' + p.getVehicle().getType()).indexOf('jurassicreborn') < 0 && d.contains('atheria_contrat_x')) {
       var dx = x - d.getDouble('atheria_contrat_x'), dz = z - d.getDouble('atheria_contrat_z')
       var parcouru = Math.sqrt(dx * dx + dz * dz)
       if (parcouru > 2 && parcouru < 400) atheriaContratsAvancer(p, 'rouler', c => true, Math.round(parcouru))

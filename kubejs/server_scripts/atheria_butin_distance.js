@@ -141,16 +141,18 @@ function atheriaBonusQuetes(p) {
 }
 
 // Plafond selon la semaine de la saison (Mika 6/12, « 30 jours de jeu » : le haut de gamme ne doit pas tomber trop tôt).
-// Avant l'ouverture (bêta) : pas de plafond. Semaine 1 (19/12 au 27/12) : palier 4 au plus, même au cœur de Mamoudzou
-// avec le chapitre 4 fini ; à partir du lundi 28/12 (première vague d'armes lourdes) : palier 5.
-// [date (heure de La Réunion), plafond à partir de cette date]
+// Avant l'ouverture (bêta) : pas de plafond. Semaine 1 : palier 4 au plus, même au cœur de Mamoudzou avec le chapitre 4
+// fini ; à partir de la première vague d'armes lourdes (8 jours après l'ouverture, le dimanche à 21 h à Paris) : palier 5.
+// Dates comptées depuis l'ouverture (startup_scripts/atheria_saison.js) ; avant le 11/12 elles étaient écrites ici en dur
+// et restées sur l'ancienne ouverture du 19/12 (la semaine 1 n'aurait duré qu'un jour).
+// [date en millisecondes, plafond à partir de cette date] ; le plafond de la semaine 1 commence la veille de l'ouverture
 var BUTIN_SAISON = [
-  ['2026-12-19T00:00:00+04:00', 4],
-  ['2026-12-28T00:00:00+04:00', 5]
+  [global.atheriaSaisonDate(-1), 4],
+  [global.atheriaSaisonDate(8), 5]
 ]
 function atheriaPlafondSaison(ms) {
   var t = ms == null ? Date.now() : ms, plafond = BUTIN_PALIERS.max
-  BUTIN_SAISON.forEach(v => { if (t >= Date.parse(v[0])) plafond = v[1] })
+  BUTIN_SAISON.forEach(v => { if (t >= v[0]) plafond = v[1] })
   return plafond
 }
 

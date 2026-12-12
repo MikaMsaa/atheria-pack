@@ -1,4 +1,4 @@
-// Atheria - soirée live « Le tournoi d'Angellow » (dimanche 17/1, 21 h Paris ; doc « Soirées live d'Atheria »).
+// Atheria - soirée live « Le tournoi d'Angellow » (dimanche 24/1, 21 h Paris, date indicative décalée d'une semaine le 8/12 ; doc « Soirées live d'Atheria »).
 // Fête de fin de saison au Refuge de Coconi, façon goulag (Mika 27/11) : une arène, un duel à la fois, tout le monde
 // d'autre en mode spectateur, avec la caméra d'un combattant au choix (/suivre <joueur>).
 // Kit identique : casque, gilet, pantalon et bottes camouflage (Military Armors), Glock 17 et 2 chargeurs, couteau de

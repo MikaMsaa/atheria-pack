@@ -9,6 +9,31 @@
     {
      "si": {
       "tag": [
+       "l_mze"
+      ]
+     },
+     "aller": "corvee_livraison"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_corvee",
+       "corvee_pioche"
+      ]
+     },
+     "aller": "corvee_rappel"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_corvee"
+      ]
+     },
+     "aller": "corvee"
+    },
+    {
+     "si": {
+      "tag": [
        "atelier_vu"
       ]
      },
@@ -298,6 +323,233 @@
    "actions": [
     {
      "commande": "atheria_emote {pnj} sp_montrer_devant"
+    }
+   ]
+  },
+  "corvee": {
+   "lignes": [
+    {
+     "texte": "Ah, le nouveau ! La PAF a mis ton nom sur la corvée du mur est. Félicitations, hein."
+    },
+    {
+     "nom": "Toi",
+     "texte": "C'est quoi, la corvée ?"
+    },
+    {
+     "texte": "Le mur est a pris cher. Il me faut 32 pierres taillées et 16 lingots de fer. Tu me les ramènes ici, la PAF te paie en bons."
+    },
+    {
+     "texte": "Tiens, une pioche. Je prête que les outils, tu te rappelles."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "give {joueur} minecraft:stone_pickaxe"
+    },
+    {
+     "commande": "tag {joueur} add corvee_pioche"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_bonjour"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_bras_tendus 0 3"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Je les trouve où, les pierres taillées ?",
+     "aller": "corvee_pierres",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Et le fer ?",
+     "aller": "corvee_fer",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Je voulais juste voir les Ateliers.",
+     "aller": "menu"
+    },
+    {
+     "texte": "Je m'y mets.",
+     "fin": true,
+     "style": "accepter"
+    }
+   ]
+  },
+  "corvee_rappel": {
+   "lignes": [
+    {
+     "texte": "Alors, cette corvée ? 32 pierres taillées, 16 lingots de fer. Quand t'as tout, tu reviens me voir."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_pencher_la_tete"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Je les trouve où, les pierres taillées ?",
+     "aller": "corvee_pierres",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Et le fer ?",
+     "aller": "corvee_fer",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Je voulais juste voir les Ateliers.",
+     "aller": "menu"
+    },
+    {
+     "texte": "Je m'y mets.",
+     "fin": true,
+     "style": "accepter"
+    }
+   ]
+  },
+  "corvee_menu": {
+   "lignes": [
+    {
+     "texte": "Autre chose ?"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Je les trouve où, les pierres taillées ?",
+     "aller": "corvee_pierres",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Et le fer ?",
+     "aller": "corvee_fer",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Je voulais juste voir les Ateliers.",
+     "aller": "menu"
+    },
+    {
+     "texte": "Je m'y mets.",
+     "fin": true,
+     "style": "accepter"
+    }
+   ]
+  },
+  "corvee_pierres": {
+   "lignes": [
+    {
+     "texte": "Les vieilles maisons du bourg, à l'ouest du hameau où t'as ouvert les yeux. Leurs murs sont en pierre taillée."
+    },
+    {
+     "texte": "Tu casses à la pioche, tu ramasses. Pas ici, hein : dans Longoni, on casse rien."
+    }
+   ],
+   "suite": "corvee_menu",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_non_de_la_tete 0 1"
+    }
+   ]
+  },
+  "corvee_fer": {
+   "lignes": [
+    {
+     "texte": "Des lingots, y en a dans les caisses des maisons vides. Sinon tu creuses : le minerai de fer, c'est la pierre à taches beiges."
+    },
+    {
+     "texte": "Le minerai, tu le fonds au haut fourneau de la forge, tout à gauche, avec du charbon. Il en sort des lingots."
+    }
+   ],
+   "suite": "corvee_menu",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_indiquer_gauche 0 1"
+    }
+   ]
+  },
+  "corvee_livraison": {
+   "lignes": [
+    {
+     "texte": "Fais voir ça. Trente-deux, seize... Le compte est bon. Pose ça là, je m'occupe du reste."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} examiner_objet"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Donner les pierres taillées et le fer.",
+     "style": "accepter",
+     "aller": "corvee_ok",
+     "actions": [
+      {
+       "commande": "atheria_remise livrer_mze {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "aller": "retour",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ]
+  },
+  "corvee_ok": {
+   "lignes": [
+    {
+     "texte": "Le mur est te dit merci. Enfin, il le dirait s'il tenait debout. Garde la pioche, va."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} rire"
     }
    ]
   }

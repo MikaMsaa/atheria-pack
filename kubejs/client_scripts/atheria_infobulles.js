@@ -47,7 +47,7 @@ ItemEvents.modifyTooltips(event => {
   event.add('atheria:trousse_soins', [Text.gray("Désinfectant, compresses, et un peu de courage.")])
   event.add('atheria:bidon_essence', [Text.gray("L'essence est gratuite, mais la station est rarement vide.")])
   event.add('atheria:batterie', [Text.gray("Lourde, rouillée, précieuse.")])
-  event.add('atheria:cle_taxi', [Text.gray("À échanger contre le taxi auprès de l'équipe (Immersive Vehicles).")])
+  event.add('atheria:cle_taxi', [Text.gray("La clé du taxi de Kamel. Montre-la à l'équipe du serveur : elle te remet le taxi.")])
   event.add('atheria:plaque_station', [Text.gray("Réveille personne : si tu tues un infecté, les plaques tombent en poussière.")])
   event.add('atheria:brassard_rouge', [Text.gray("Les Goblini te reconnaissent.")])
   event.add('atheria:poisson_seche', [Text.gray("Monnaie d'échange des Pêcheurs du Sud.")])

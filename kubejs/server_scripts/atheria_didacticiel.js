@@ -31,6 +31,8 @@ var DIDA = {
 }
 
 function atheriaDidaPret(p) {
+  // pendant l'attaque de Longoni (atheria_live_siege.js) une seule voix parle : celle de l'attaque
+  if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return false
   if (typeof ARRIVEE !== 'undefined' && ARRIVEE.attente[p.username]) return false
   if (typeof INTRO_VIDEO !== 'undefined' && INTRO_VIDEO.attente[p.username]) return false
   var depuis = p.persistentData.getLong('atheria_dida_depuis')
@@ -42,6 +44,8 @@ function atheriaDida(p, id) {
   var cle = 'atheria_dida_' + id
   if (p.persistentData.getBoolean(cle)) return true
   if (!atheriaDidaPret(p)) return false
+  // premiers pas (revue du prologue 11/12) : rien que les leçons de danger tant que le carnet n'est pas lu
+  if (id !== 'blessures' && id !== 'air' && id !== 'cendres' && typeof ppasEnCours === 'function' && ppasEnCours(p)) return false
   var d = DIDA.dernier[p.username]
   var pause = typeof atheriaProgDebutant === 'function' && atheriaProgDebutant(p) ? DIDA.pauseDebutantSec : DIDA.pauseSec
   if (d && Date.now() - d < pause * 1000) return false

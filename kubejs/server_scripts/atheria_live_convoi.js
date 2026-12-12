@@ -1,7 +1,7 @@
-// Atheria - soirée live « Le convoi de la PAF » (dimanche 27/12, 21 h Paris ; doc « Soirées live d'Atheria »).
+// Atheria - soirée live « Le convoi de la PAF » (dimanche 3/1, 21 h Paris, date indicative décalée d'une semaine le 8/12 ; doc « Soirées live d'Atheria »).
 // La PAF envoie des caisses de médicaments de Longoni au CHM de Mamoudzou, par la RN1 et Majicavo, le territoire des Coupeurs.
 // Déroulé (/live convoi start) :
-//  1. annonce radio 30 min avant ; à l'heure, 3 minutes de rassemblement à la Porte RN1 : tout joueur à moins de 45 blocs
+//  1. annonce radio 30 min avant ; à l'heure, 3 minutes de rassemblement à la porte du district : tout joueur à moins de 45 blocs
 //     est inscrit comme escorte ; au départ, la PAF remet les caisses (une par escorte, de 2 à 8) ;
 //  2. une caisse se porte dans l'inventaire, à pied ou en véhicule ; son porteur brille (on le voit de loin), avance moins vite
 //     à pied, et perd sa protection de débutant tant qu'il la porte ; s'il meurt ou se déconnecte, la caisse tombe au sol,
@@ -15,7 +15,7 @@
 // Score : 100 par caisse livrée par soi, 40 par caisse livrée en escorte.
 var CONVOI = {
   rassemblementSec: 180,
-  depart: ['Porte RN1 de Longoni', 2487, -2940],
+  depart: ['Porte du district de Longoni', 2487, -2940],
   rayonDepart: 45,
   chm: ['CHM de Mamoudzou', 2907, -1300],  // portes principales du grand CHM (Mamoudzou nord, version du 27/11)
   // livraison : le parvis nord et la voie des ambulances le long de la façade ouest (x1, z1, x2, z2)
@@ -163,8 +163,8 @@ atheriaLiveDeclarer('convoi', {
   titre: 'Le convoi de la PAF',
   radio: 'semaine',
   annonce: 'Ce soir, la PAF envoie des médicaments de Longoni au CHM de Mamoudzou, par Majicavo. Elle paie les escortes à l\'arrivée.',
-  rappel: 'Rendez-vous à la Porte RN1 de Longoni. Les Coupeurs savent que le convoi part ce soir.',
-  consigne: 'Rassemblement à la Porte RN1 : 3 minutes. Une caisse par escorte. Qui porte une caisse brille et peut être attaqué.',
+  rappel: 'Rendez-vous à la porte du district de Longoni. Les Coupeurs savent que le convoi part ce soir.',
+  consigne: 'Rassemblement à la porte du district : 3 minutes. Une caisse par escorte. Qui porte une caisse brille et peut être attaqué.',
   dureeMin: 50,
   objets: [['atheria:trousse_soins', 2], ['atheria:ration', 2]],
   titreGagnant: ['escorte_paf', 'Escorte de la PAF'],
@@ -186,7 +186,7 @@ atheriaLiveDeclarer('convoi', {
         ctx.action(p, 'atheria:caisse_paf', 'Inscrit comme escorte. Départ dans ' + Math.max(0, CONVOI.rassemblementSec - s) + ' s.', 'vert')
       })
       var reste = CONVOI.rassemblementSec - s
-      if (reste == 60) ctx.radio('Plus qu\'une minute pour rejoindre le convoi à la Porte RN1.', 'Convoi :')
+      if (reste == 60) ctx.radio('Plus qu\'une minute pour rejoindre le convoi à la porte du district.', 'Convoi :')
       if (reste > 0) return
       d.phase = 'route'
       d.depart = s
@@ -259,6 +259,8 @@ atheriaLiveDeclarer('convoi', {
     for (var k3 in d.caisses) {
       var c4 = d.caisses[k3]
       if (!convoiActive(c4) || vus[k3] || s - c4.vu < CONVOI.perduSec) continue
+      // au sol dans un secteur que plus personne ne charge : elle attend là où elle est tombée (la reposer en ferait des doubles)
+      if (c4.etat == 'sol' && !ctx.server.overworld().isPositionEntityTicking(ATHERIA_BP.containing(c4.x, c4.y || 64, c4.z))) continue
       var ancien = c4.qui ? ctx.trouver(c4.qui) : null
       if (ancien && !atheriaLiveFaux(ancien)) ctx.action(ancien, 'atheria:caisse_paf', 'Une caisse de la PAF ne se range pas : elle reste à vue.', 'rouge')
       c4.etat = 'sol'; c4.qui = ''; c4.vu = s

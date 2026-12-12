@@ -16,10 +16,31 @@ var INDICE = {
 
 function atheriaIndiceLisse(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x) }
 
+// Revue du prologue (11/12) : les aides des premiers pas (atheria_premiers_pas.js) nomment les touches. [[key.xxx]] est
+// remplacé par la touche réelle du joueur, comme dans les bannières du HUD : « clic droit », « Espace », « Z »…
+function atheriaIndiceTouches(texte) {
+  var souris = { 'key.mouse.left': 'clic gauche', 'key.mouse.right': 'clic droit', 'key.mouse.middle': 'clic molette' }
+  var s = String(texte).replace(/\[\[([A-Za-z0-9_.]+)\]\]/g, function (tout, nom) {
+    try {
+      var ks = Client.options.keyMappings
+      for (var i = 0; i < ks.length; i++) {
+        if (String(ks[i].getName()) != nom) continue
+        if (ks[i].isUnbound()) return '(touche non attribuée)'
+        var code = String(ks[i].saveString())
+        if (souris[code]) return souris[code]
+        var t = String(ks[i].getTranslatedKeyMessage().getString())
+        return t.length == 1 ? t.toUpperCase() : t
+      }
+    } catch (e) { }
+    return tout
+  })
+  return s.charAt(0).toUpperCase() + s.slice(1)
+}
+
 NetworkEvents.dataReceived('atheria_indice', event => {
   try {
     var d = event.data
-    INDICE.texte = INDICE.Component.literal(String(d.getString('texte')))['withStyle(net.minecraft.network.chat.Style)'](INDICE.Style.EMPTY.withFont(INDICE.POLICE))
+    INDICE.texte = INDICE.Component.literal(atheriaIndiceTouches(d.getString('texte')))['withStyle(net.minecraft.network.chat.Style)'](INDICE.Style.EMPTY.withFont(INDICE.POLICE))
     INDICE.duree = d.contains('duree') ? d.getFloat('duree') : 6.5
     INDICE.debut = Date.now() + (d.contains('delai') ? d.getFloat('delai') : 0) * 1000
   } catch (e) { console.error('[Atheria indice] ' + e) }

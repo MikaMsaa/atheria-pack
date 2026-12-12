@@ -56,7 +56,7 @@ ServerEvents.tick(event => {
   if (server.tickCount % 1200 != 600) return
   var faites = String(server.persistentData.getString('atheria_armes_annoncees') || '')
   global.ATHERIA_ARMES_LOURDES.forEach((v, i) => {
-    if (Date.now() < Date.parse(v[0]) || faites.indexOf('[' + i + ']') >= 0) return
+    if (Date.now() < v[0] || faites.indexOf('[' + i + ']') >= 0) return
     faites += '[' + i + ']'
     server.persistentData.putString('atheria_armes_annoncees', faites)
     atheriaHudRadioTous(server, 'contrebandiers', 'Nouvelle cargaison d\'armes sur l\'île : ' + v[2] + '. On en trouve maintenant dans le butin et à l\'établi d\'armurier.', 'Arrivage :')

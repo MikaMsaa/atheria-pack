@@ -42,13 +42,28 @@ function atheriaObjTache(ev) {
 
 function atheriaObjQuete(ev) {
   try {
-    var q = ev.getObject(), titre = atheriaObjTitre(q)
+    var q = ev.getObject(), titre = atheriaObjTitre(q), td = ev.getData()
     if (!titre) return
-    ev.getOnlineMembers().forEach(p => {
-      if (typeof atheriaCineProtege === 'function' && atheriaCineProtege(p)) return
+    // Revue du chapitre 1 (11/12, vrai jeu) : une quête d'un seul geste (lire le panneau, ramasser une archive) démarre
+    // et se finit au même instant ; la ligne « Objectif en cours » passait alors en même temps que la page « VALIDÉ »,
+    // pour une quête déjà finie. On regarde 3 ticks plus tard : finie, la page de fin suffit.
+    var noms = [], srv = null
+    ev.getOnlineMembers().forEach(p => { noms.push('' + p.username); srv = p.server })
+    if (!srv) return
+    // Et quand une quête se termine en ouvrant la suivante (fin du chapitre : trois fiches à la suite), la ligne attend
+    // que les fiches soient passées : nouvel essai toutes les 2 s, une minute au plus.
+    var dire = (n, essais) => {
+      try { if (td.isCompleted(q)) return } catch (e2) { }
+      var p = srv.getPlayerList().getPlayerByName(n)
+      if (!p || (typeof atheriaCineProtege === 'function' && atheriaCineProtege(p))) return
+      if (essais > 0 && typeof atheriaFichesEnCours === 'function' && atheriaFichesEnCours(p)) {
+        srv.scheduleInTicks(40, () => dire(n, essais - 1))
+        return
+      }
       atheriaObjSon(p, OBJECTIFS.sonNouveau)
       atheriaHudAction(p, 'minecraft:compass', 'Objectif en cours : ' + titre, '')
-    })
+    }
+    srv.scheduleInTicks(3, () => noms.forEach(n => dire(n, 30)))
   } catch (e) {
     console.error('[Atheria objectifs] quête : ' + e)
   }

@@ -12,7 +12,8 @@
 //    caméra quitte l'épaule du joueur, glisse jusqu'au PNJ ou au lieu, s'y arrête une seconde, puis rend la main (4 s,
 //    passable avec Espace, joueur invulnérable). Rejoué une fois au premier rappel si le joueur est toujours perdu.
 //    Pas de trajet libre (murs, toits) même par au-dessus : pas de zoom, la flèche suffit ;
-//  - jamais pendant une cinématique, l'arrivée protégée ou la vidéo, ni après 6 heures de jeu (le joueur connaît l'île).
+//  - jamais pendant une cinématique, l'arrivée protégée ou la vidéo, ni après 6 heures de jeu dans le chapitre en cours
+//    (le joueur connaît les lieux ; compté depuis la première connexion pour le prologue et le chapitre 1).
 var FIL = {
   periode: 400,          // contrôle toutes les 20 s
   premierSec: 300,
@@ -25,7 +26,7 @@ var FIL = {
   // étapes de l'histoire que l'on sait situer : lieu, PNJ (tag dialogue.*), sa phrase d'appel, et la consigne du zoom
   // (une ligne au centre bas de l'écran, même police et même bandeau que « Un chien t'attend devant la porte. Suis-le. »)
   etapes: {
-    '1B0324F1DEFCFC25': [2480, -2954, 'Brigadier Rayek, Porte RN1', 'dialogue.brigadier_rayek', 'Toi, là ! Le contrôle, c\'est ici. Approche.', 'Le Brigadier Rayek t\'attend au contrôle de la Porte RN1.'],
+    '1B0324F1DEFCFC25': [2480, -2954, 'Brigadier Rayek, porte du district', 'dialogue.brigadier_rayek', 'Toi, là ! Le contrôle, c\'est ici. Approche.', 'Le Brigadier Rayek t\'attend au contrôle de la porte du district.'],
     '0B4512FBF20C6FD8': [2360, -3012, 'Docteure Saouda, infirmerie', 'dialogue.docteure_saouda', 'C\'est toi, le nouveau ? Viens, que je t\'examine.', 'La Docteure Saouda doit t\'examiner à l\'infirmerie.'],
     '731C1C8D4812CD82': [2367, -3087, 'Mzé Chébani, les Ateliers', 'dialogue.chef_atelier', 'Karibou ! Viens voir les Ateliers, c\'est ouvert à tout le monde.', 'Mzé Chébani t\'ouvre les Ateliers. Va le voir.'],
     '5C69C7C8BACB3868': [2526, -3114, 'Eniy, camp des conteneurs', 'dialogue.eniy', 'Hé, client ! Approche, j\'ai des affaires pour toi.', 'Eniy fait ses affaires au camp des conteneurs. Va le voir.'],
@@ -35,29 +36,41 @@ var FIL = {
     '48311CE445AC1AFC': [2530, -2020, 'Majicavo, maisons de la patrouille', null, null, 'La patrouille n\'est pas rentrée de Majicavo.', 67.6],
     '452E341A6D89534B': [2158, -2762, 'Kamel, entrée des galeries', 'dialogue.kamel_galeries', 'Psst. Par ici. Pas trop fort.', 'Kamel t\'attend à l\'entrée des galeries. Discrètement.'],
     // la caisse d'abord (entrepôt de la PAF, au port), puis Kamel la reçoit en main propre (atheria_remises_pnj.js)
-    '14946FF15EA452ED': [2465, -3069, 'Entrepôt de la PAF, port', null, null, 'La caisse de médicaments est dans l\'entrepôt de la PAF, au port. Ensuite, porte-la à Kamel.', 66.6],
+    '14946FF15EA452ED': [2465, -3069, 'Entrepôt de la PAF, port', null, null, 'La caisse de médicaments est dans l\'entrepôt de la PAF. Entre par le grand portail, côté quais. Ensuite, porte-la à Kamel.', 66.6],
     '39FBED3BC64098C7': [2360, -3054, 'Brigadière Kayssi, QG de Longoni', 'dialogue.brigadiere_kayssi', 'Toi. Entre, j\'ai à te parler.', 'La Brigadière Kayssi veut te voir au QG.'],
     // audit des chapitres 1 et 2 (Mika 6/12 : « après Rayek on voit Eniy et c'est tout ») : toutes les étapes situées
-    '2ED5CAB404CB326D': [2530, -2020, 'Maisons de Majicavo', null, null, 'Dossier CAF : fouille les maisons. Photo, justificatif et RIB finissent toujours par tomber.', 67.6],
-    '06C4167A8B705FE2': [2618, -3055, 'Chantier du mur est', null, null, 'Corvée : 32 pierres taillées et 16 lingots de fer pour le mur est. Remis dès que tu les as sur toi.', 69],
+    // Revue du chapitre 1 (11/12) : ces deux étapes n'avaient pas de PNJ. Le repère de la corvée tombait au-dessus de
+    // l'eau du port, au pied du mur est (rien à y faire, les matériaux partaient tout seuls de l'inventaire), et celui
+    // du dossier envoyait à Majicavo, à 1 km, alors que les papiers tombent dans n'importe quelle caisse. Maintenant :
+    // Mzé Chébani explique la corvée, prête une pioche et reçoit les matériaux ; Rayek reçoit les papiers.
+    '2ED5CAB404CB326D': [2480, -2954, 'Brigadier Rayek, porte du district', 'dialogue.brigadier_rayek', null, 'Dossier CAF : fouille les caisses des maisons vides, puis rapporte les papiers au Brigadier Rayek.'],
+    '06C4167A8B705FE2': [2367, -3087, 'Mzé Chébani, les Ateliers', 'dialogue.chef_atelier', 'Hé, le nouveau ! Y a une corvée à ton nom. Viens voir.', 'Mzé Chébani a une corvée pour toi, aux Ateliers.'],
     '268A32CB5BC72FD1': [2375, -3058, 'Bureau de Pax, QG de Longoni', null, null, 'Trois archives : le registre au bureau de Pax, une lettre dans les galeries, une copie chez Eniy.', 68.6],
     '75904C602107C24C': [2360, -3054, 'Brigadière Kayssi, QG de Longoni', 'dialogue.brigadiere_kayssi', null, 'Si tu choisis la PAF, la clé des galeries va à Kayssi.'],
     '241F0E35768EBFE6': [2158, -2762, 'Kamel, entrée des galeries', 'dialogue.kamel_galeries', null, 'Si tu choisis les Passeurs, va prévenir Kamel aux galeries.'],
-    '442B76F23894199F': [2618, -3055, 'Mur est de Longoni', null, null, 'Un soir, la sirène sonnera. Ce soir-là, sois au mur est de Longoni.', 69],
-    '1A91DBAE0D5C0377': [2618, -3055, 'Mur est de Longoni', null, null, 'Tiens une nuit au mur est de Longoni, puis repousse les infectés qui traînent.', 69],
+    // le mur est borde le bassin du port : il se rejoint par le haut des remparts (FIL.suites, plus bas), pas par le quai
+    '442B76F23894199F': [2625, -3055, 'Mur est de Longoni', null, null, 'La sirène sonne : tiens sur le mur est de Longoni au moins la moitié de l\'alerte.', 71],
+    '1A91DBAE0D5C0377': [2625, -3055, 'Mur est de Longoni', null, null, 'Tiens 5 minutes de nuit sur le mur est de Longoni, puis repousse 15 infectés.', 71],
     '5EE4AF7A9B368826': [2363, -3060, 'Kamel, cellule du QG', 'dialogue.kamel_cellule', 'Hé. Par ici. Sors-moi de là.', 'Kamel est en cellule au QG de Pax. Il te faut une clé.'],
     '141EFC1DB5DCC20B': [1896, 82, 'Kamel, sous le pont de Dembeni', 'dialogue.kamel_pont', 'T\'es venu. Descends, on parle.', 'Kamel se cache sous le pont de la RN1, à Dembeni.'],
     '7C42030B69105FC6': [2770, -575, 'Station Total de la RN1', null, null, 'Deux bidons d\'essence : la station Total de la RN1 en garde toujours.'],
+    // revue du chapitre 2 (12/12) : étapes qui n'avaient aucun lieu. Le bouchon = la centaine de voitures arrêtées devant
+    // la station (la photo sort du premier coffre fouillé là, atheria_quetes_pitie.js) ; les trois voies du péage.
+    '4B23934C2C40F8A5': [2786, -602, 'Bouchon de la RN1, devant la station Total', null, null, 'La photo est restée dans le bouchon, devant la station Total. Fouille un coffre autour des voitures.', 67.6],
     '5A1F31911D79EF4B': [1617, -41, 'Péage de Bacar B.', 'dialogue.bacar_b', 'Halte. Ici, on paie ou on fait demi-tour.', 'Le péage de Bacar B. bloque la RN1.'],
+    // les trois voies du péage s'ouvrent ensemble : la même consigne, sans pousser vers l'une d'elles (dite une fois, voir ditAuDebut)
+    '67F798064B271A21': [1617, -41, 'Péage de Bacar B.', 'dialogue.bacar_b', null, 'Un seul choix pour passer le péage : payer 24 munitions à Bacar B., abattre Vinicius devant la barrière, ou contourner par la forêt.'],
+    '1FA2D01AB6A2EDA6': [1617, -41, 'Péage de Bacar B.', 'dialogue.bacar_b', null, 'Un seul choix pour passer le péage : payer 24 munitions à Bacar B., abattre Vinicius devant la barrière, ou contourner par la forêt.'],
+    '66F4C56ED102C5EF': [1617, -41, 'Péage de Bacar B.', 'dialogue.bacar_b', null, 'Un seul choix pour passer le péage : payer 24 munitions à Bacar B., abattre Vinicius devant la barrière, ou contourner par la forêt.'],
     '3E45848D24FB189D': [1047, -65, 'Kamel, feu de camp des ruines', 'dialogue.kamel_feu', 'Viens t\'asseoir. Le feu tient encore.', 'Kamel a allumé un feu dans les ruines. Rejoins-le.'],
-    '6F26794CE1DF2F33': [-1049, 1206, 'Station radio, route du Bénara', null, null, 'La station radio de la route du Bénara. Rayade y est passé.', 116.6],
-    '64B1FD805D59CE63': [-1049, 1206, 'Tombe de Rayade, station radio', null, null, 'Pose une stèle ou un panneau sur la tombe de Rayade.', 116.6],
-    '7D1746460F94FFA8': [-936, 1248, 'Kamel, col après la station radio', 'dialogue.kamel_morsure', null, 'Kamel est tombé au col, près du taxi jaune. Va le voir.'],
-    '6D2175E423E205B2': [-936, 1248, 'Kamel, col après la station radio', 'dialogue.kamel_morsure', null, 'Un antifongique pour Kamel. Ça lui laisse un peu de temps.'],
+    '6F26794CE1DF2F33': [-1049, 1206, 'Station radio, route du Bénara', null, null, 'La station radio de la route du Bénara. Rayade y est passé : fouille la salle de l\'émetteur.', 116.6],
+    '64B1FD805D59CE63': [-1049, 1206, 'Tombe de Rayade, station radio', null, null, 'Marque la tombe de Rayade d\'un panneau, à la station radio.', 116.6],
+    '7D1746460F94FFA8': [-941, 1248, 'Kamel, col après la station radio', 'dialogue.kamel_morsure', null, 'Kamel est tombé au col, sur la route, près du taxi jaune. Va le voir.'],
+    '6D2175E423E205B2': [-941, 1248, 'Kamel, col après la station radio', 'dialogue.kamel_morsure', null, 'Un antifongique pour Kamel. Ça lui laisse un peu de temps.'],
     '2909F01C0F07507F': [-1026, -830, 'Zaida, le Refuge de Coconi', 'dialogue.zaida', 'Toi, t\'es pas d\'ici. Entre, vite.', 'Zaida tient le Refuge de Coconi, derrière le barrage.'],
     '5A8B4FD3F0FF2C27': [-950, -990, 'Iwania, Coconi', 'dialogue.iwania', null, 'Iwania, à Coconi. La photo du taxi est pour elle.'],
     '0721B568A986E09C': [-808, -932, 'Angellow, Coconi', 'dialogue.angellow', null, 'Angellow traîne au petit camp à l\'est de Coconi.'],
-    '787E9EDF134DE7C1': [-1010, -860, 'Le Refuge de Coconi', 'dialogue.zaida', null, 'Le Refuge se prépare à la lune de sang : rondins, fer et poudre.'],
+    '787E9EDF134DE7C1': [-1010, -860, 'Le Refuge de Coconi', 'dialogue.zaida', null, 'Le Refuge se prépare à la lune de sang : Zaida attend des rondins de chêne, du fer et de la poudre.'],
     '28153527678D4A6C': [-1010, -860, 'Le Refuge de Coconi', null, null, 'Tiens une nuit au Refuge de Coconi, puis repousse les infectés.', 73.6]
   },
   zoom: { min: 12, max: 110, glisse: 3.4, arret: 2.8, recul: 4.5 },   // 7/12 : 6 s (4 s, « trop court pour se repérer »)
@@ -77,22 +90,45 @@ function atheriaFilHex(o) {
 }
 
 // étape en cours de l'histoire pour ce joueur (son alliance) : { quete, hex, titre, avance } ou null
+// Revue du chapitre 1 (11/12, client réel) : juste après le tableau d'échange, deux quêtes s'ouvrent, la corvée (qui
+// ouvre la suite) et le Dossier CAF (qui n'ouvre rien). Le HUD montrait la corvée, mais ici on prenait la première
+// quête du fichier : le rappel, /objectif et la piste envoyaient le nouveau joueur au « Dossier CAF, maisons de
+// Majicavo, à 1091 m ». Deux consignes contraires. Même règle que le HUD maintenant (mod atheria_hud, Quete.java) :
+// d'abord les étapes qui font avancer l'histoire (pas facultatives, avec une suite encore fermée, ou voie d'un choix),
+// de gauche à droite dans le livre ; les quêtes annexes seulement quand il ne reste qu'elles.
+function atheriaFilAvance(q, td) {
+  try {
+    if (q.isOptional()) return false
+    if (q.isExclusiveQuest()) return true
+    var suite = false
+    q.getDependants().forEach(d => { try { if (!suite && d.getTasksAsList && !td.isCompleted(d) && !td.areDependenciesComplete(d)) suite = true } catch (e) { } })
+    return suite
+  } catch (e) { return false }
+}
+
 function atheriaFilEtape(p) {
   if (!FIL.SQF || !FIL.SQF.INSTANCE) return null
   var f = FIL.SQF.INSTANCE, td = f['getOrCreateTeamData(net.minecraft.world.entity.Entity)'](p)
   if (!td) return null
-  var avance = 0, connue = null, premiere = null
+  var avance = 0, connue = null, premiere = null, principale = null
   f.getAllChapters().forEach(ch => {
     try { if (atheriaFilHex(ch.getGroup()) != FIL.groupe) return } catch (e) { return }
+    var duChapitre = []
     ch.getQuests().forEach(q => {
       q.getTasksAsList().forEach(t => { if (td.isCompleted(t)) avance++ })
       if (td.isCompleted(q) || !td.canStartTasks(q)) return
       var hex = atheriaFilHex(q)
       if (!premiere) premiere = { quete: q, hex: hex }
-      if (!connue && FIL.etapes[hex]) connue = { quete: q, hex: hex }
+      if (!FIL.etapes[hex]) return
+      if (!connue) connue = { quete: q, hex: hex }
+      if (!principale && atheriaFilAvance(q, td)) duChapitre.push({ quete: q, hex: hex, x: Number(q.getX()), y: Number(q.getY()) })
     })
+    if (!principale && duChapitre.length) {
+      duChapitre.sort((a, b) => a.x != b.x ? a.x - b.x : a.y - b.y)
+      principale = duChapitre[0]
+    }
   })
-  var e = connue || premiere
+  var e = principale || connue || premiere
   if (!e) return { quete: null, hex: '', titre: '', avance: avance }
   var titre = ''
   try { titre = String(e.quete.getTitle().getString()).replace(/§./g, '') } catch (x) {}
@@ -101,11 +137,36 @@ function atheriaFilEtape(p) {
   return e
 }
 
+// Revue du chapitre 2 (12/12) : les rappels, les appels de PNJ et le zoom devaient s'arrêter après 6 heures de jeu.
+// Deux constats au banc : 1) la lecture du temps de jeu échouait en silence (p.getStats() rend l'objet KubeJS
+// PlayerStatsJS, qui n'a pas getValue), donc la limite n'a jamais joué ; 2) si on la réparait telle quelle, avec un
+// chapitre ouvert par semaine (Mika 12/12), tout joueur arrivant au chapitre 2 aurait déjà dépassé 6 heures et
+// n'aurait plus aucun rappel, pile quand l'histoire l'envoie pour la première fois loin de Longoni.
+// La lecture est réparée (p.stats.playTime) et les 6 heures se comptent par chapitre : le compteur repart quand
+// l'étape en cours change de chapitre.
+function atheriaFilJeu(p) {
+  try { var t = Number(p.stats.playTime); if (!isNaN(t)) return t } catch (e) {}
+  return 0
+}
+
+// à appeler avec l'étape en cours : note le chapitre et fait repartir le compteur quand il change
+function atheriaFilChapitre(p, e) {
+  try {
+    if (!e || !e.quete) return
+    var ch = atheriaFilHex(e.quete.getChapter()), d = p.persistentData
+    if (String(d.getString('atheria_fil_chapitre') || '') == ch) return
+    d.putString('atheria_fil_chapitre', ch)
+    d.putInt('atheria_fil_debut', atheriaFilJeu(p))
+  } catch (x) { console.warn('[Atheria fil rouge] chapitre : ' + x) }
+}
+
 function atheriaFilDispo(p) {
   if (p.isSpectator() || p.isCreative()) return false
   if (typeof atheriaCineProtege === 'function' && atheriaCineProtege(p)) return false
   if (typeof atheriaDidaPret === 'function' && !atheriaDidaPret(p)) return false
-  try { if (p.getStats().getValue(FIL.Stats.CUSTOM.get(FIL.Stats.PLAY_TIME)) > FIL.maxJeuTicks) return false } catch (e) {}
+  var debut = 0
+  try { debut = p.persistentData.getInt('atheria_fil_debut') } catch (e) {}
+  if (atheriaFilJeu(p) - debut > FIL.maxJeuTicks) return false
   return true
 }
 
@@ -298,8 +359,12 @@ function atheriaFilScenario(p, l) {
   var oeil = [P[0] + Math.sin(ya) * 1.6, P[1] + 2.0, P[2] - Math.cos(ya) * 1.6]   // derrière l'épaule, comme la vue du jeu
   var devant = [oeil[0] - Math.sin(ya) * Math.cos(pa) * 6, oeil[1] - Math.sin(pa) * 6, oeil[2] + Math.cos(ya) * Math.cos(pa) * 6]
   var noir = 0.7, vue = FIL.zoom.glisse + FIL.zoom.arret, total = noir + vue   // 7/12 : 6,2 s de vue (4,2 avant)
+  // Revue du prologue (11/12, client réel) : avec « origine: 'joueur' », le client replaçait le plan par rapport à SA
+  // position au moment où le paquet arrivait. Un joueur qui marche a déjà avancé (retard réseau + image) : toute la
+  // caméra glissait d'autant, et le plan de Rayek montrait un mur sur la moitié de l'image. L'origine est maintenant
+  // le point exact où le serveur a calculé le plan : le cadrage ne dépend plus de ce que fait le joueur.
   var base = { _aide: 'Zoom de repérage du fil rouge (kubejs/server_scripts/atheria_fil_rouge.js) pour ' + p.username,
-    passable: 'toujours', origine: 'joueur', attente: 0, entree: 0.5, bandes: true, debut_noir: false, eviter_sol: false, montrer_joueur: true,
+    passable: 'toujours', origine: [P[0], P[1], P[2]], attente: 0, entree: 0.5, bandes: true, debut_noir: false, eviter_sol: false, montrer_joueur: true,
     plans: [
       { duree: noir, doux: true, regard: rel(devant), points: [{ pos: rel(oeil) }, { pos: rel(oeil) }] },
       { duree: vue, doux: true, regard: rel(plan.vise), points: [{ pos: rel(plan.A) }, { pos: rel(plan.B) }] }
@@ -357,9 +422,17 @@ FIL.lueurZones = {
 
 // lance le zoom de repérage ; renvoie true s'il est parti
 function atheriaFilZoom(p, e) {
-  var l = FIL.etapes[e.hex]
+  if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return false   // pas de zoom pendant l'attaque de Longoni
+  // pas de plan de repérage vers un coffre à fouiller (PR 90) : seulement vers les lieux fixes de l'histoire
+  var l = FIL.etapes[e.hex] ? atheriaFilLieu(p, e.hex) : null
   if (!l || typeof ZOOM !== 'object' || typeof lcChemin !== 'function') return false
+  // étape en cours loin du PNJ (corvée) ou choix entre deux PNJ : pas de plan qui désigne l'un des deux
+  if (!e.force && atheriaFilEnCours(p, e.hex)) return false
   if (ZOOM.Protection.protege(p) || p.isPassenger() || p.isInWater() || !p.onGround()) return false
+  // un coffre, un four, un établi ouvert : pas de plan par-dessus (il se jouerait derrière l'écran)
+  try { if (p.containerMenu != p.inventoryMenu) return false } catch (e0) { }
+  // une leçon du didacticiel vient de s'afficher (bannière de 10 s) : le zoom attend qu'elle soit partie
+  try { if (typeof DIDA !== 'undefined' && DIDA.dernier[p.username] && Date.now() - DIDA.dernier[p.username] < 10000) return false } catch (e1) { }
   if (!p.level.getEntitiesOfClass(ZOOM.Monstre, p.getBoundingBox().inflate(12)).isEmpty()) return false
   // 7/12 (vidéo PC v2, Saouda de nuit) : à la tombée de la nuit, le bandeau « NUIT DE HORDE » et l'alerte rouge
   // tombaient en même temps que le zoom. Pas de zoom pendant le crépuscule (environ 90 s) : il part juste après.
@@ -462,10 +535,47 @@ function atheriaFilPassages(p, l) {
   return pts
 }
 
+// 8/12 (test nouveau joueur, Mika : « un joueur qui lit peu ou pas du tout ») : les étapes « fouille les coffres »
+// (batterie, bidon, photo du bouchon, papiers du dossier CAF, antifongique : atheria_quetes_pitie.js) n'avaient pas de lieu,
+// donc ni piste ni distance. Leur lieu devient le coffre Lootr le plus proche que le joueur n'a pas encore ouvert (près
+// d'une épave pour la photo du bouchon), cherché dans les tronçons chargés autour de lui.
+FIL.fouille = { rayon: 4, cache: {}, ms: 8000 }
+function atheriaFilFouille(p, hex) {
+  if (typeof PITIE !== 'object' || typeof pitieManque !== 'function') return null
+  var r = null
+  PITIE.regles.forEach(x => { if (!r && x[0] == hex && pitieManque(p, x) > 0) r = x })
+  if (!r) return null
+  var nom = String(p.username), c = FIL.fouille.cache[nom], maint = Date.now()
+  if (c && c.hex == hex && c.t > maint - FIL.fouille.ms) return c.l
+  var vus = String(p.persistentData.getString(PITIE.vus) || ''), lv = p.level, src = lv.getChunkSource()
+  var epaves = []
+  if (r[5] && r[5].pres) {
+    var AABB = Java.loadClass('net.minecraft.world.phys.AABB'), R = FIL.fouille.rayon * 16 + 32
+    lv.getEntities(null, new AABB(p.x - R, p.y - 24, p.z - R, p.x + R, p.y + 24, p.z + R)).forEach(e => { if (String(e.type) == r[5].pres) epaves.push([e.x, e.z]) })
+  }
+  var mieux = null, cx0 = Math.floor(p.x) >> 4, cz0 = Math.floor(p.z) >> 4, n = FIL.fouille.rayon
+  for (var cx = cx0 - n; cx <= cx0 + n; cx++) for (var cz = cz0 - n; cz <= cz0 + n; cz++) {
+    var ch = src.getChunkNow(cx, cz)
+    if (!ch) continue
+    ch.getBlockEntities().values().forEach(be => {
+      var cle = null
+      try { cle = String(be.getInfoUUID()).substring(0, 13) } catch (e) { return }
+      if (!cle || vus.indexOf(cle) >= 0) return
+      var bp = be.getBlockPos(), dx = bp.x + 0.5 - p.x, dz = bp.z + 0.5 - p.z, d = dx * dx + dz * dz + (bp.y - p.y) * (bp.y - p.y) * 4
+      // la photo du bouchon : un coffre près d'une épave compte comme 4 fois plus proche
+      if (epaves.some(v => (v[0] - bp.x) * (v[0] - bp.x) + (v[1] - bp.z) * (v[1] - bp.z) < r[5].rayon * r[5].rayon)) d /= 16
+      if (!mieux || d < mieux.d) mieux = { d: d, x: bp.x, y: bp.y, z: bp.z }
+    })
+  }
+  var l = mieux ? [mieux.x, mieux.z, 'Coffre à fouiller', null, null, '', mieux.y + 0.5] : null
+  FIL.fouille.cache[nom] = { hex: hex, t: maint, l: l }
+  return l
+}
+
 function atheriaFilPiste(p, hex) {
-  var l = FIL.etapes[hex]
+  var l = atheriaFilLieu(p, hex)
   if (!l || p.isPassenger() || (typeof ZOOM === 'object' && ZOOM.Protection.protege(p))) return false
-  if (atheriaFilDistance(p, l) < 6) return false
+  if (atheriaFilDistance(p, l) < (FIL.etapes[hex] ? 6 : 2)) return false
   var nomJ = String(p.username), maint = Date.now()
   if ((FIL.piste.derniere[nomJ] || 0) > maint - 3500) return false
   FIL.piste.derniere[nomJ] = maint
@@ -494,14 +604,142 @@ NetworkEvents.dataReceived('atheria_piste', event => {
   try {
     if (p.isSpectator()) return
     var e = atheriaFilEtape(p)
-    if (e && e.quete && FIL.etapes[e.hex]) atheriaFilPiste(p, e.hex)
+    if (e && e.quete && atheriaFilLieu(p, e.hex)) atheriaFilPiste(p, e.hex)
   } catch (x) {
     console.error('[Atheria fil rouge] piste ' + p.username + ' : ' + x)
   }
 })
 
+// Étapes longues (revue du chapitre 1, 11/12) : une fois la consigne reçue du PNJ, le joueur part chercher ce qu'on lui
+// a demandé, parfois une demi-heure. Lui redire « va voir Mzé, suis la piste » pendant qu'il mine serait faux : le
+// rappel dit alors où il en est et où revenir, la piste et l'appel du PNJ se taisent.
+// quête -> fonction(joueur) qui renvoie la ligne à afficher, ou null si l'étape se joue encore auprès du PNJ
+// Étapes en plusieurs temps (revue du chapitre 1, 11/12) : « prends la caisse à l'entrepôt, puis porte-la à Kamel »,
+// « trois archives à trois endroits ». Le lieu de l'étape était fixe : la caisse en main, le rappel et la piste
+// ramenaient encore à l'entrepôt. Ici le lieu suit l'avancée du joueur.
+// quête -> fonction(joueur) qui renvoie un lieu [x, z, nom, tag du PNJ, appel, consigne, y] ou null (lieu de FIL.etapes)
+FIL.suites = {
+  '14946FF15EA452ED': p => p.tags.contains('r_caisse_kamel')
+    ? [2158, -2762, 'Kamel, entrée des galeries', 'dialogue.kamel_galeries', null, 'Tu as la caisse de médicaments. Porte-la à Kamel, à l\'entrée des galeries.'] : null,
+  '268A32CB5BC72FD1': p => {
+    if (typeof remisePossible !== 'function') return null
+    var q = '268A32CB5BC72FD1'
+    if (remisePossible(p, [null, q, '5A5CE122226DEC3E', null, []])) return null
+    if (remisePossible(p, [null, q, '085A7CF28245273A', null, []])) {
+      // une fois en bas : trois coffres bordent le quai, la lettre est dans le dernier (les deux autres ont autre chose)
+      if (p.y < 61 && p.x > 2090 && p.x < 2152 && p.z > -2770 && p.z < -2740) {
+        return [2105, -2752, 'Coffre au fond du quai', null, null, 'La lettre est dans le coffre tout au fond du quai, à gauche, à côté d\'une lanterne.', 54]
+      }
+      return [2153, -2755, 'Galeries, escalier à côté de Kamel', null, null, 'Deuxième archive : une lettre, au fond des galeries. Descends l\'escalier à côté de Kamel. Il fait noir : sors la lampe.', 66]
+    }
+    return [FIL.etapes['5C69C7C8BACB3868'][0], FIL.etapes['5C69C7C8BACB3868'][1], 'Eniy, camp des conteneurs', 'dialogue.eniy', null, 'Dernière archive : Eniy en vend une copie, 10 bons. Demande-lui.']
+  }
+}
+// Revue du chapitre 1 (11/12) : le lieu de la sirène était posé à 6 blocs du mur est, au-dessus de l'eau du bassin, et la
+// piste y menait tout droit depuis les quais : 50 blocs à la nage, puis un mur de 8 blocs sans prise. Le mur est se
+// rejoint à pied par le chemin de ronde : échelle du rempart nord, côté mer (2470, -3140), rempart vers l'est jusqu'à l'angle,
+// puis à droite. Le lieu suit donc le joueur : l'échelle, puis l'angle, puis le mur.
+function filRempartEst(p, hex) {
+  var base = FIL.etapes[hex], consigne = base[5]
+  // la sirène est passée sans ce joueur : l'étape d'histoire se rattrape par « Les restes de la sirène »
+  if (hex == '442B76F23894199F' && filSirene(p) == 'finie') consigne = 'La sirène est passée. Rattrapage : tiens 5 minutes de nuit sur le mur est, puis repousse 15 infectés.'
+  if (p.y >= 68.5 && p.x >= 2619 && p.x <= 2630 && p.z > -3146 && p.z < -2960) return [base[0], base[1], base[2], null, null, consigne, base[6]]
+  if (p.y >= 68.5 && p.z < -3136 && p.x > 2462 && p.x < 2619) {   // sur le rempart nord
+    return [2623, -3142, 'Angle du rempart, côté mer', null, null, 'Suis le rempart jusqu\'à l\'angle, puis tourne à droite : le mur est longe le bassin du port.', 70]
+  }
+  return [2470, -3139, 'Échelle du rempart nord', null, null, 'Le mur est se rejoint par le haut des remparts. Monte par l\'échelle du rempart nord, côté mer.', 66]
+}
+FIL.suites['442B76F23894199F'] = p => filRempartEst(p, '442B76F23894199F')
+FIL.suites['1A91DBAE0D5C0377'] = p => filRempartEst(p, '1A91DBAE0D5C0377')
+
+// où en est la sirène pour le serveur : 'avant', 'active' ou 'finie' (atheria_campagne.js)
+function filSirene(p) {
+  try {
+    if (typeof atheriaEvt !== 'function') return 'avant'
+    var e = atheriaEvt(p.server, 'sirene')
+    return e.getBoolean('actif') ? 'active' : e.getBoolean('fini') ? 'finie' : 'avant'
+  } catch (x) { return 'avant' }
+}
+
+// « mercredi 30 décembre, 21 h (heure de Paris) » : la date d'un événement du calendrier (heure d'hiver, UTC+1)
+function filDateTexte(ms) {
+  var d = new Date(ms + 3600000)
+  var jours = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi']
+  var mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
+  return jours[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + mois[d.getUTCMonth()] + ', ' + d.getUTCHours() + ' h (heure de Paris)'
+}
+
+// lieu de l'étape : fixe (FIL.etapes, ou sa suite selon l'avancée) ou, pour une fouille, le coffre le plus proche pas
+// encore ouvert (PR 90, atheriaFilFouille)
+function atheriaFilLieu(p, hex) {
+  var l = FIL.etapes[hex]
+  if (!l) return typeof atheriaFilFouille === 'function' ? atheriaFilFouille(p, hex) : null
+  try { if (p && FIL.suites[hex]) return FIL.suites[hex](p) || l } catch (e) { }
+  return l
+}
+
+FIL.enCours = {
+  '06C4167A8B705FE2': p => {
+    if (!p.tags.contains('corvee_pioche') || p.tags.contains('l_mze') || typeof pitieCompte !== 'function') return null
+    var a = Math.min(32, pitieCompte(p, 'minecraft:stone_bricks')), b = Math.min(16, pitieCompte(p, 'minecraft:iron_ingot'))
+    return 'Corvée : ' + a + '/32 pierres taillées, ' + b + '/16 lingots de fer. Ensuite, retour chez Mzé Chébani, aux Ateliers.'
+  },
+  // le choix du chapitre 1 : le rappel ne pousse ni vers Kayssi ni vers Kamel, il redit les deux voies
+  // la sirène n'a pas encore sonné : rien à faire au mur d'ici là, le rappel dit quand (au lieu d'y envoyer le joueur
+  // six fois de suite) ; pendant l'alerte et après, l'étape se joue au mur (lieu et piste)
+  '442B76F23894199F': p => {
+    if (filSirene(p) != 'avant') return null
+    var quand = 0
+    try { quand = ACTES.evenements.sirene.date } catch (e) { }
+    if (quand > Date.now()) return 'La sirène sonnera ' + filDateTexte(quand) + '. D\'ici là, avance les autres quêtes du livre.'
+    return 'La sirène peut sonner d\'un soir à l\'autre : ce sera annoncé à l\'écran. D\'ici là, avance les autres quêtes du livre.'
+  },
+  '75904C602107C24C': p => FIL.choixCh1,
+  '241F0E35768EBFE6': p => FIL.choixCh1
+}
+FIL.choixCh1 = 'Un seul choix possible : donne la clé des galeries à Kayssi, au QG, ou va prévenir Kamel, aux galeries.'
+// étapes dont la consigne est dite une fois, dès que l'étape s'ouvre (pas de zoom : il y a deux lieux possibles)
+FIL.choixPeage = 'Un seul choix pour passer le péage : payer 24 munitions à Bacar B., abattre Vinicius devant la barrière, ou contourner par la forêt.'
+FIL.enCours['67F798064B271A21'] = p => FIL.choixPeage
+FIL.enCours['1FA2D01AB6A2EDA6'] = p => FIL.choixPeage
+FIL.enCours['66F4C56ED102C5EF'] = p => FIL.choixPeage
+// seconde moitié du chapitre 2 (revue du 12/12)
+FIL.enCours['64B1FD805D59CE63'] = p => 'Marque la tombe de Rayade : pose un panneau à la station radio. Un panneau se fabrique avec 6 planches et 1 bâton.'
+FIL.enCours['6D2175E423E205B2'] = p => p.tags.contains('kamel_parti') ? null : (p.tags.contains('r_antifongique_kamel') ? 'Tu as un antifongique : retourne le donner à Kamel, au col.' : 'Kamel est encore au col. Un antifongique lui laisserait un peu de temps : fouille des coffres pour en trouver un.')
+FIL.enCours['787E9EDF134DE7C1'] = p => {
+  if (p.tags.contains('l_zaida')) return 'Tu as tout ce que le Refuge attend : livre-le à Zaida.'
+  var faite = false
+  try { faite = p.tags.contains('lune_de_sang_tenue') } catch (e) { }
+  var manque = []
+  try {
+    if (typeof pitieCompte === 'function') {
+      var a = Math.min(64, pitieCompte(p, 'minecraft:oak_log')), b = Math.min(32, pitieCompte(p, 'minecraft:iron_ingot')), c = Math.min(16, pitieCompte(p, 'minecraft:gunpowder'))
+      if (a + b + c > 0 && a + b + c < 112) manque.push('Pour le Refuge : ' + a + '/64 rondins de chêne, ' + b + '/32 lingots de fer, ' + c + '/16 poudres à canon. Apporte tout à Zaida en une fois.')
+    }
+  } catch (e) { }
+  if (manque.length) return manque[0]
+  if (faite) return null
+  var quand = 0
+  try { quand = ACTES.evenements.lune_de_sang.date } catch (e) { }
+  var e2 = null
+  try { e2 = atheriaEvt(p.server, 'lune_de_sang') } catch (e) { }
+  if (e2 && (e2.getBoolean('actif') || e2.getBoolean('fini'))) return null
+  if (quand > Date.now()) return 'La lune de sang se lèvera sur Coconi ' + filDateTexte(quand) + '. D\'ici là, réunis 64 rondins de chêne, 32 lingots de fer et 16 poudres à canon pour Zaida.'
+  return 'La lune de sang peut se lever d\'un soir à l\'autre : ce sera annoncé à l\'écran. D\'ici là, réunis 64 rondins de chêne, 32 lingots de fer et 16 poudres à canon pour Zaida.'
+}
+FIL.ditAuDebut = { '75904C602107C24C': 1, '241F0E35768EBFE6': 1, '442B76F23894199F': 1, '67F798064B271A21': 1 }
+function atheriaFilEnCours(p, hex) {
+  try { return FIL.enCours[hex] ? FIL.enCours[hex](p) : null } catch (e) { return null }
+}
+
 function atheriaFilRappel(p, e) {
-  var l = FIL.etapes[e.hex], texte = 'Objectif : ' + (e.titre || 'la suite de l\'histoire')
+  var enCours = atheriaFilEnCours(p, e.hex)
+  if (enCours) {
+    p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + p.username + ' ~ ~ ~ 0.45 0.8')
+    atheriaHudAction(p, 'atheria:carnet_survivant', enCours, 'ambre')
+    return
+  }
+  var l = atheriaFilLieu(p, e.hex), texte = 'Objectif : ' + (e.titre || 'la suite de l\'histoire')
   if (l) {
     var d = atheriaFilDistance(p, l)
     texte += d > 12 ? ' · ' + l[2] + ', à ' + d + ' m. Suis la piste au sol.' : ' · ' + l[2] + ', tu y es.'
@@ -512,10 +750,13 @@ function atheriaFilRappel(p, e) {
 }
 
 function atheriaFilAppel(p, e, now) {
-  var l = FIL.etapes[e.hex]
+  var l = atheriaFilLieu(p, e.hex)
   if (!l || !l[3] || !l[4]) return
+  if (atheriaFilEnCours(p, e.hex) || (e.hex == '06C4167A8B705FE2' && p.tags.contains('corvee_pioche'))) return
   var s = FIL.etat[p.username]
   if (s.prochainAppel > now || ZOOM.Protection.protege(p)) return
+  // revue du chapitre 1 (vrai jeu) : l'appel du PNJ suivant partait pendant la fiche de la quête finie
+  if (!s.libre || (typeof atheriaFichesEnCours === 'function' && atheriaFichesEnCours(p))) return
   var lv = p.level, pnj = null, best = 1e9
   lv.getEntities(p, p.getBoundingBox().inflate(FIL.appelRayon)).forEach(x => {
     if (!x.tags.contains(l[3])) return
@@ -532,29 +773,111 @@ function atheriaFilAppel(p, e, now) {
   atheriaHudAction(p, 'minecraft:player_head', (nom ? nom + ' : ' : '') + '« ' + l[4] + ' »', 'ambre')
 }
 
+// Revue du prologue (11/12, troisième passage à pied derrière le chien) : le premier zoom n'était regardé que toutes
+// les 20 s, donc il pouvait partir n'importe où entre 110 et 25 blocs de la cible ; vers Rayek il est parti à 35
+// blocs, en même temps que la consigne du chien arrivé à la Porte. Le premier zoom d'une étape est maintenant regardé
+// toutes les 2 s (un simple calcul de distance tant que la cible est hors de portée) : il part dès que le joueur
+// entre dans les 110 blocs. Le reste (rappels, appels, piste) garde son rythme de 20 s.
+ServerEvents.tick(event => {
+  var server = event.server
+  if (server.tickCount % 40 != 13) return
+  server.players.forEach(p => {
+    try {
+      var s = FIL.etat[p.username]
+      if (!s || !s.hex || !FIL.etapes[s.hex]) return
+      // Revue du chapitre 1 (11/12, vrai jeu) : après une téléportation ou une réapparition, le plan partait tout de
+      // suite sur un décor que le jeu du joueur n'avait pas encore affiché (ciel vide). Un saut de plus de 40 blocs en
+      // 2 s n'est pas de la marche : les plans attendent 12 s après.
+      if (s.px != null && (p.x - s.px) * (p.x - s.px) + (p.z - s.pz) * (p.z - s.pz) > 1600) s.saute = Date.now()
+      s.px = p.x; s.pz = p.z
+      if (s.saute && Date.now() - s.saute < 12000) return
+      if (p.persistentData.getInt('atheria_fil_zoom_' + s.hex) != 0) return
+      if (!s.libre) {
+        if (ZOOM.Protection.protege(p)) { s.x0 = p.x; s.z0 = p.z }
+        else if ((p.x - s.x0) * (p.x - s.x0) + (p.z - s.z0) * (p.z - s.z0) >= 4) s.libre = true
+        return
+      }
+      var d = atheriaFilDistance(p, atheriaFilLieu(p, s.hex))
+      if (d < FIL.zoom.min || d > FIL.zoom.max + 5) return
+      // « Maintenir Espace pour passer » : celui qui court en sautant tient déjà Espace, et le plan sautait aussitôt
+      // (vu au troisième passage). Tant qu'il a sauté dans les 2 dernières secondes, le zoom attend.
+      var sauts = 0
+      try { sauts = p.getStats().get(FIL.Stats.CUSTOM.get(FIL.Stats.JUMP)) } catch (e2) { }
+      if (s.sauts !== sauts) { s.sauts = sauts; return }
+      if (!atheriaFilDispo(p)) return
+      // l'étape gardée date du dernier contrôle (20 s au plus) : on la revérifie avant de lancer le plan
+      var e = atheriaFilEtape(p)
+      if (!e || !e.quete || e.hex + ':' + e.avance != s.cle) return
+      if (atheriaFilZoom(p, e)) p.persistentData.putInt('atheria_fil_zoom_' + e.hex, 1)
+    } catch (err) {
+      console.warn('[Atheria fil rouge] zoom rapide ' + p.username + ' : ' + err)
+    }
+  })
+})
+
 ServerEvents.tick(event => {
   var server = event.server
   if (server.tickCount % FIL.periode != 211 % FIL.periode) return
   var now = Date.now()
   server.players.forEach(p => {
     try {
-      if (!atheriaFilDispo(p)) return
+      if (p.isSpectator() || p.isCreative()) return
       var e = atheriaFilEtape(p)
+      atheriaFilChapitre(p, e)
+      if (!atheriaFilDispo(p)) return
       if (!e || !e.quete) return
       var s = FIL.etat[p.username]
       var cle = e.hex + ':' + e.avance
       if (!s || s.cle != cle) {
-        FIL.etat[p.username] = s = { cle: cle, attente: 0, rappels: 0, prochainAppel: s ? s.prochainAppel : 0, seuil: FIL.premierSec }
+        // Revue du prologue (11/12) : le zoom du tableau d'échange partait pendant que la boutique d'Eniy était encore
+        // ouverte (la quête venait de se valider), et se jouait derrière l'écran. Après un changement d'étape en cours
+        // de jeu, le zoom attend que le joueur ait repris la main : il a fait deux pas depuis la fin du dialogue.
+        FIL.etat[p.username] = s = { cle: cle, hex: e.hex, attente: 0, rappels: 0, prochainAppel: s ? s.prochainAppel : 0, seuil: FIL.premierSec,
+          libre: !s, x0: p.x, z0: p.z, lieu: (s && s.hex == e.hex) ? s.lieu : null, px: s ? s.px : null, pz: s ? s.pz : null, saute: s ? s.saute : 0 }
+      }
+      if (!s.libre) {
+        if (ZOOM.Protection.protege(p)) { s.x0 = p.x; s.z0 = p.z }
+        else if ((p.x - s.x0) * (p.x - s.x0) + (p.z - s.z0) * (p.z - s.z0) >= 4) s.libre = true
+      }
+      // le lieu de l'étape vient de changer (la caisse est ramassée, une archive est trouvée) : la consigne suivante
+      // s'affiche tout de suite, avec la piste, et le compte des rappels repart
+      var lieuNom = (atheriaFilLieu(p, e.hex) || [0, 0, ''])[2]
+      if (s.lieu != null && s.lieu != lieuNom && FIL.etapes[e.hex] && atheriaFilLieu(p, e.hex)) {
+        var ls = atheriaFilLieu(p, e.hex)
+        p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + p.username + ' ~ ~ ~ 0.45 0.8')
+        atheriaHudAction(p, 'atheria:carnet_survivant', ls[5] || ('Ensuite : ' + ls[2] + '.'), 'ambre')
+        if (atheriaFilDistance(p, ls) > 12) atheriaFilPiste(p, e.hex)
+        s.attente = 0; s.rappels = 0; s.seuil = FIL.premierSec
+      }
+      s.lieu = lieuNom
+      // la sirène vient de passer sans ce joueur : le rattrapage est dit une fois (l'objectif du HUD, lui, ne change pas)
+      if (e.hex == '442B76F23894199F' && s.libre && filSirene(p) == 'finie' && !p.persistentData.getBoolean('atheria_fil_dit_ratt_sirene')
+        && !(typeof atheriaFichesEnCours === 'function' && atheriaFichesEnCours(p))) {
+        p.persistentData.putBoolean('atheria_fil_dit_ratt_sirene', true)
+        p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + p.username + ' ~ ~ ~ 0.45 0.8')
+        atheriaHudAction(p, 'atheria:carnet_survivant', 'La sirène est passée sans toi. Rattrapage : tiens 5 minutes de nuit sur le mur est, puis repousse 15 infectés.', 'ambre')
+      }
+      // le choix du chapitre 1 : les deux voies sont dites une fois, dès que la fiche de quête est passée (le premier
+      // rappel ne vient qu'au bout de 5 minutes, et le HUD dit seulement « un choix t'attend »)
+      if (FIL.ditAuDebut[e.hex] && s.libre && !p.persistentData.getBoolean('atheria_fil_dit_' + e.hex)
+        && !(typeof atheriaFichesEnCours === 'function' && atheriaFichesEnCours(p))) {
+        var dit = atheriaFilEnCours(p, e.hex)
+        if (dit) {
+          p.persistentData.putBoolean('atheria_fil_dit_' + e.hex, true)
+          p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + p.username + ' ~ ~ ~ 0.45 0.8')
+          atheriaHudAction(p, 'atheria:carnet_survivant', dit, 'ambre')
+        }
       }
       // zoom de repérage : une fois par étape (gardé dans les données du joueur), et une fois de plus au 1er rappel
       var dz = p.persistentData.getInt('atheria_fil_zoom_' + e.hex)
-      if (dz == 0 && FIL.etapes[e.hex] && atheriaFilZoom(p, e)) p.persistentData.putInt('atheria_fil_zoom_' + e.hex, 1)
+      var pose = !(s.saute && now - s.saute < 12000) && !(s.px != null && (p.x - s.px) * (p.x - s.px) + (p.z - s.pz) * (p.z - s.pz) > 1600)
+      if (dz == 0 && s.libre && pose && FIL.etapes[e.hex] && !(typeof atheriaFichesEnCours === 'function' && atheriaFichesEnCours(p)) && atheriaFilZoom(p, e)) p.persistentData.putInt('atheria_fil_zoom_' + e.hex, 1)
       s.attente += FIL.periode / 20
       if (s.attente >= s.seuil && s.rappels < FIL.maxRappels) {
         s.rappels++
         s.seuil = s.attente + FIL.ensuiteSec
         // le zoom d'abord, la ligne de rappel juste après (le HUD est caché pendant la cinématique)
-        if (s.rappels == 1 && dz == 1 && atheriaFilZoom(p, e)) {
+        if (s.rappels == 1 && dz == 1 && pose && atheriaFilZoom(p, e)) {
           p.persistentData.putInt('atheria_fil_zoom_' + e.hex, 2)
           var nom = String(p.username), ee = e
           server.scheduleInTicks(Math.ceil((FIL.zoom.glisse + FIL.zoom.arret) * 20) + 15, () => {
@@ -566,9 +889,11 @@ ServerEvents.tick(event => {
       atheriaFilAppel(p, e, now)
       // 7/12 (Mika : « un joueur qui lit peu ou pas du tout ») : pendant sa première heure, la piste au sol repart
       // toute seule toutes les 40 s vers l'étape, sans Tab à tenir ; ensuite seulement sur Tab, au zoom et aux rappels
-      if (FIL.etapes[e.hex] && typeof atheriaProgDebutant === 'function' && atheriaProgDebutant(p)) {
+      if (typeof atheriaProgDebutant === 'function' && atheriaProgDebutant(p)) {
+        var lp = atheriaFilLieu(p, e.hex)
         s.piste = (s.piste || 0) + 1
-        if (s.piste % 2 == 0 && atheriaFilDistance(p, FIL.etapes[e.hex]) > 12) atheriaFilPiste(p, e.hex)
+        // une fouille : la piste vers le coffre le plus proche, même à moins de 12 m (il est souvent à deux pas)
+        if (lp && s.piste % 2 == 0 && atheriaFilDistance(p, lp) > (FIL.etapes[e.hex] ? 12 : 4) && !atheriaFilEnCours(p, e.hex)) atheriaFilPiste(p, e.hex)
       }
     } catch (x) {
       console.error('[Atheria fil rouge] ' + p.username + ' : ' + x)
@@ -576,7 +901,42 @@ ServerEvents.tick(event => {
   })
 })
 
-PlayerEvents.loggedOut(event => { delete FIL.etat[event.player.username]; delete FIL.piste.derniere[event.player.username] })
+PlayerEvents.loggedOut(event => { delete FIL.etat[event.player.username]; delete FIL.piste.derniere[event.player.username]; delete FIL.ciblesEnvoyees[String(event.player.username)] })
+
+// HUD 1.1.16 (revue du chapitre 1, 11/12) : le repère de la boussole, de la carte et du paysage vient d'un fichier
+// du HUD qui ne connaît qu'un lieu par quête. La caisse de médicaments en main, il montrait encore l'entrepôt ; la
+// première archive trouvée, encore le bureau de Pax : l'écran disait « va aux galeries » et la boussole le contraire.
+// Le serveur envoie donc au HUD le lieu du moment (message « cible ») dès qu'il change, pour toutes les quêtes de
+// FIL.suites, que le fil rouge soit encore actif ou non (il se tait après 6 h de jeu, pas la boussole).
+// Un HUD plus ancien ignore ce message.
+FIL.ciblesEnvoyees = {}
+ServerEvents.tick(event => {
+  var server = event.server
+  if (server.tickCount % 40 != 23) return
+  if (!FIL.SQF || !FIL.SQF.INSTANCE || typeof remisesJ !== 'function' || typeof atheriaHud !== 'function') return
+  var f = FIL.SQF.INSTANCE, P = remisesJ().P
+  server.players.forEach(p => {
+    try {
+      var td = f['getOrCreateTeamData(net.minecraft.world.entity.Entity)'](p)
+      if (!td) return
+      var n = String(p.username), env = FIL.ciblesEnvoyees[n] || (FIL.ciblesEnvoyees[n] = {})
+      Object.keys(FIL.suites).forEach(hex => {
+        var cle = ''
+        var q = f.getQuest(P.parseCodeString(hex))
+        if (q && !td.isCompleted(q) && td.canStartTasks(q)) {
+          var l = FIL.suites[hex](p)
+          if (l) cle = l[0] + '|' + l[1] + '|' + l[2]
+        }
+        if ((env[hex] || '') == cle) return
+        env[hex] = cle
+        var m = cle.split('|')
+        atheriaHud(p, cle ? { t: 'cible', q: hex, x: Number(m[0]), z: Number(m[1]), nom: m[2] } : { t: 'cible', q: hex, x: 0, z: 0, nom: '' })
+      })
+    } catch (e) {
+      console.warn('[Atheria fil rouge] cible du HUD ' + p.username + ' : ' + e)
+    }
+  })
+})
 
 // /objectif : le joueur redemande où aller (même ligne que le rappel)
 ServerEvents.commandRegistry(event => {
@@ -594,7 +954,7 @@ ServerEvents.commandRegistry(event => {
     .then(event.commands.argument('joueur', A.PLAYER.create(event))
       .then(event.commands.argument('quete', A.WORD.create(event)).executes(ctx => {
         var p = A.PLAYER.getResult(ctx, 'joueur'), hex = String(A.WORD.getResult(ctx, 'quete')).toUpperCase()
-        var ok = !!FIL.etapes[hex] && atheriaFilZoom(p, { hex: hex, quete: hex, avance: 0 })
+        var ok = !!FIL.etapes[hex] && atheriaFilZoom(p, { hex: hex, quete: hex, avance: 0, force: true })
         console.info('[Atheria fil rouge] zoom ' + hex + ' pour ' + p.username + ' : ' + (ok ? 'parti' : 'refusé'))
         return ok ? 1 : 0
       }))))

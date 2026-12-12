@@ -2,7 +2,7 @@
 // /atheria_repere <joueur> <lieu> : le client ajoute un repère dans Xaero (client_scripts/atheria_reperes.js),
 // sans doublon (le client ne recrée pas un repère du même nom), et une petite icône le confirme au-dessus de la barre d'objets.
 var REPERES = {
-  porte_rn1: { nom: 'Porte RN1 de Longoni', ini: 'L', x: 2487, y: 66, z: -2940, couleur: 14 },
+  porte_rn1: { nom: 'Porte du district de Longoni', ini: 'L', x: 2487, y: 66, z: -2940, couleur: 14 },
   infirmerie: { nom: 'Infirmerie de Longoni', ini: '+', x: 2359, y: 67, z: -3013, couleur: 12 },
   eniy: { nom: 'Eniy, camp des conteneurs', ini: 'E', x: 2525, y: 64, z: -3115, couleur: 6 }
 }

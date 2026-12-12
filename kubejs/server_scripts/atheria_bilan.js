@@ -9,7 +9,7 @@ var BILAN = {
 }
 
 function atheriaBilanStat(p, cle) {
-  try { return p.getStats().getValue(BILAN.Stats.CUSTOM.get(BILAN.Stats[cle])) } catch (e) { return 0 }
+  try { return p.getStats().get(BILAN.Stats.CUSTOM.get(BILAN.Stats[cle])) } catch (e) { return 0 }
 }
 
 function atheriaBilanReleve(p) {

@@ -146,6 +146,7 @@ function lcAdd(a, b, k) { return [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] 
 
 // ---------- conditions ----------
 function lcDispo(p) {
+  if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return 'attaque de Longoni'
   if (!p.isAlive() || p.isSpectator() || p.isSleeping()) return 'occupé'
   if (('' + p.level.dimension) != 'minecraft:overworld') return 'dimension'
   if (LCINE.Protection.protege(p)) return 'déjà dans une cinématique'

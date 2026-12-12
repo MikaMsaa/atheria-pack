@@ -139,6 +139,21 @@
     {
      "si": {
       "tag": [
+       "l_foundi"
+      ]
+     },
+     "aller": "livraison"
+    },
+    {
+     "aller": "suite_normale"
+    }
+   ]
+  },
+  "suite_normale": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
        "q_ch4_fundi"
       ]
      },
@@ -154,6 +169,54 @@
     },
     {
      "aller": "repos"
+    }
+   ]
+  },
+  "livraison": {
+   "lignes": [
+    {
+     "texte": "Tu portes quelque chose pour les Enfants. Je l'ai senti avant de te voir."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_en_bas"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Lui donner la collecte.",
+     "style": "accepter",
+     "aller": "livraison_ok",
+     "actions": [
+      {
+       "commande": "atheria_remise livrer_foundi {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "aller": "suite_normale",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ]
+  },
+  "livraison_ok": {
+   "texte": "Les Comocos te remercient. Moi aussi, mais moins fort.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
     }
    ]
   }

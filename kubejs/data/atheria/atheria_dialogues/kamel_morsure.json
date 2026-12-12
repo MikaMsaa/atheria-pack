@@ -36,6 +36,33 @@
   },
   "q_ch2_morsure_fait": {
    "texte": "T'as ce qu'il te faut. Bouge.",
+   "choix": [
+    {
+     "texte": "Lui donner une dose d'antifongique",
+     "si": {
+      "tag": [
+       "r_antifongique_kamel"
+      ]
+     },
+     "actions": [
+      {
+       "commande": "atheria_remise r_antifongique_kamel {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_bras_tendus 40"
+      }
+     ],
+     "aller": "q_ch2_montre",
+     "style": "accepter"
+    },
+    {
+     "texte": "Le laisser",
+     "fin": true
+    }
+   ],
    "actions": [
     {
      "commande": "atheria_emote {pnj} sp_tousser"
@@ -63,6 +90,15 @@
     {
      "si": {
       "tag": [
+       "q_ch2_feu",
+       "pose_panneau"
+      ]
+     },
+     "aller": "q_ch2_morsure_tombe"
+    },
+    {
+     "si": {
+      "tag": [
        "q_ch2_feu"
       ]
      },
@@ -70,6 +106,47 @@
     },
     {
      "aller": "repos"
+    }
+   ]
+  },
+  "q_ch2_morsure_tombe": {
+   "lignes": [
+    {
+     "texte": "Merci. Il aurait aimé qu'il y ait quelqu'un d'autre que moi."
+    },
+    {
+     "texte": "Fais pas cette tête négro. Écoute-moi. L'antifongique, ça me sauvera pas. Prends le taxi. Va à Coconi. Dis à Zaida que je lui dois toujours sa bouteille. Et garde la cassette."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Rester un peu avec lui",
+     "actions": [
+      {
+       "commande": "tag {joueur} add q_ch2_morsure"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_triste"
+      }
+     ],
+     "fin": true,
+     "style": "accepter"
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} assis_blessure 120"
+    }
+   ]
+  },
+  "q_ch2_montre": {
+   "texte": "Tiens. Elle a toujours eu cinq minutes d'avance. Comme moi.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} assis_blessure 120"
     }
    ]
   }

@@ -1,0 +1,346 @@
+// Atheria - rallye de la RN1 : tout ce qui touche au mod de véhicules (Immersive Vehicles 24) est rangé ici.
+// Le reste du rallye (atheria_live_rallye.js, atheria_rallye_bonus.js) ne parle au mod que par ces fonctions.
+//
+// Ce qui a été mesuré au banc le 11/12 et qui explique les choix :
+//  - vitesse réelle (blocs par seconde) = v.velocity × 7 ;
+//  - le V8 « enginefordfe428 » est une boîte manuelle : sans aide, un joueur qui garde la touche avancer reste en
+//    première. rmtsBoite passe les rapports à sa place ;
+//  - ambulance, camion et bus plafonnent à 60 km/h avec leur diesel d'origine : toutes les voitures de course
+//    reçoivent le même V8 ;
+//  - une voiture marquée « créative » ne consomme rien et ne s'use pas, mais le mod retire la marque dès qu'un
+//    passager change de siège : rmtsEntretien la repose à chaque tick et refait le plein par sécurité ;
+//  - les champs des classes mères du véhicule ne sont pas visibles des scripts : frein et frein à main passent par
+//    getOrCreateVariable('brake' / 'p_brake').
+var RMTS = {
+  c: null,
+  K: 7,
+  pack: 'atheriavh',
+  moteur: 'enginefordfe428',
+  cle: 'atheria_rallye_vehicules'   // liste des voitures posées par le rallye (pour ne jamais en laisser sur la carte)
+}
+
+function rmtsC() {
+  if (RMTS.c) return RMTS.c
+  RMTS.c = {
+    WW: Java.loadClass('mcinterface1211.WrapperWorld'),
+    WP: Java.loadClass('mcinterface1211.WrapperPlayer'),
+    Phys: Java.loadClass('minecrafttransportsimulator.entities.instances.EntityVehicleF_Physics'),
+    Tank: Java.loadClass('minecrafttransportsimulator.entities.instances.EntityFluidTank'),
+    Roue: Java.loadClass('minecrafttransportsimulator.entities.instances.PartGroundDevice'),
+    Siege: Java.loadClass('minecrafttransportsimulator.entities.instances.PartSeat'),
+    Pack: Java.loadClass('minecrafttransportsimulator.packloading.PackParser'),
+    P3: Java.loadClass('minecrafttransportsimulator.baseclasses.Point3D'),
+    Reglages: Java.loadClass('minecrafttransportsimulator.systems.ConfigSystem'),
+    UUID: Java.loadClass('java.util.UUID'),
+    Nbt: Java.loadClass('net.minecraft.nbt.CompoundTag')
+  }
+  return RMTS.c
+}
+
+function rmtsMonde(server) { return rmtsC().WW.getWrapperFor(server.overworld()) }
+function rmtsVar(v, nom) { return v.getOrCreateVariable(nom) }
+function rmtsMoteur(v) { return v.engines.size() ? v.engines.get(0) : null }
+function rmtsVitesse(v) { return v.velocity * RMTS.K }
+function rmtsId(v) { return '' + v.uniqueUUID }
+
+// direction du capot dans le plan : { x, z } de longueur 1
+function rmtsCap(v) {
+  var h = new (rmtsC().P3)(0, 0, 1)
+  h.rotate(v.orientation)
+  var n = Math.sqrt(h.x * h.x + h.z * h.z) || 1
+  return { x: h.x / n, z: h.z / n }
+}
+
+// ---------- liste des voitures du rallye, gardée par le serveur ----------
+// Chaque voiture posée est notée « identifiant:x:z ». Tant qu'une voiture notée existe encore après l'épreuve,
+// rmtsPurger la cherche (en chargeant son chunk s'il le faut) et la retire.
+function rmtsListe(server) {
+  var brut = String(server.persistentData.getString(RMTS.cle) || '')
+  return brut ? brut.split(';').filter(x => x) : []
+}
+function rmtsListeEcrire(server, l) {
+  if (l.length) server.persistentData.putString(RMTS.cle, l.join(';'))
+  else server.persistentData.remove(RMTS.cle)
+}
+function rmtsNoter(server, v) {
+  var id = rmtsId(v), l = rmtsListe(server).filter(x => x.split(':')[0] != id)
+  l.push(id + ':' + Math.floor(v.position.x) + ':' + Math.floor(v.position.z))
+  rmtsListeEcrire(server, l)
+}
+function rmtsOublier(server, id) {
+  rmtsListeEcrire(server, rmtsListe(server).filter(x => x.split(':')[0] != id))
+}
+// Dernière position connue d'une voiture notée : c'est là que rmtsPurger ira la chercher si son chunk s'est déchargé.
+function rmtsNoterPos(server, id, x, z) {
+  var l = rmtsListe(server), vu = false
+  l = l.map(ligne => { if (ligne.split(':')[0] != id) return ligne; vu = true; return id + ':' + Math.floor(x) + ':' + Math.floor(z) })
+  if (!vu) l.push(id + ':' + Math.floor(x) + ':' + Math.floor(z))
+  rmtsListeEcrire(server, l)
+}
+
+function rmtsTrouver(server, id) {
+  try {
+    var v = rmtsMonde(server).getEntity(rmtsC().UUID.fromString(id))
+    return v != null && v.isValid ? v : null
+  } catch (e) { return null }
+}
+
+// ---------- poser, placer, retirer ----------
+// lacet : 0 = capot vers +z, comme les angles du mod. Renvoie le véhicule, moteur V8 en place, plein fait, frein à main serré.
+function rmtsPoser(server, modele, sub, x, y, z, lacet) {
+  var c = rmtsC(), w = rmtsMonde(server)
+  var objet = c.Pack.getItem(RMTS.pack, modele, sub)
+  if (objet == null) throw new Error('véhicule inconnu : ' + modele + sub)
+  var v = new c.Phys(w, null, objet, null)
+  v.position.set(x, y, z); v.prevPosition.set(x, y, z)
+  v.orientation.setToAngles(new c.P3(0, lacet, 0)); v.prevOrientation.set(v.orientation)
+  v.motion.set(0, 0, 0); v.prevMotion.set(v.motion)
+  w.spawnEntity(v)
+  v.addPartsPostAddition(null, null)
+  rmtsMoteurPoser(v)
+  rmtsVar(v, 'p_brake').setTo(1, true)
+  v.isCreative = true
+  rmtsPlein(v)
+  rmtsNoter(server, v)
+  return v
+}
+
+// Le V8 à la place du moteur d'origine (ou d'un moteur perdu)
+function rmtsMoteurPoser(v) {
+  var c = rmtsC(), defs = v.definition.parts, emp = -1
+  for (var i = 0; i < defs.size(); i++) if (String(defs.get(i).types).indexOf('engine') >= 0) emp = i
+  if (emp < 0) return false
+  var actuel = v.partsInSlots.get(emp)
+  if (actuel != null && String(actuel.definition.systemName) == RMTS.moteur) return true
+  if (actuel != null) v.removePart(actuel, false, true)
+  v.addPartFromStack(c.Pack.getItem('mtsofficialpack', RMTS.moteur).getNewStack(null), null, emp, true, false)
+  return true
+}
+
+function rmtsPlein(v) {
+  try {
+    var c = rmtsC(), niveau = v.fuelTank.getFluidLevel(), max = v.fuelTank.getMaxLevel()
+    if (niveau < max * 0.5) v.fuelTank.fill('gasoline', c.Tank.WILDCARD_FLUID_MOD, max - niveau, true)
+  } catch (e) { }
+}
+
+// Pose le véhicule à un endroit, à l'arrêt, dans un axe donné. Les joueurs assis suivent.
+function rmtsPlacer(v, x, y, z, lacet) {
+  var c = rmtsC()
+  v.position.set(x, y, z); v.prevPosition.set(x, y, z)
+  v.motion.set(0, 0, 0); v.prevMotion.set(0, 0, 0)
+  v.orientation.setToAngles(new c.P3(0, lacet, 0)); v.prevOrientation.set(v.orientation)
+}
+
+// Retire une voiture pour de bon. Le mod ne retire l'entité Minecraft qui la porte qu'au tick suivant : si le chunk se
+// décharge entre-temps (équipage téléporté au même instant), la voiture est enregistrée avec le chunk et revient au
+// prochain chargement. L'entité porteuse est donc retirée ici, tout de suite.
+function rmtsDetruire(server, v) {
+  var id = rmtsId(v), x = v.position.x, y = v.position.y, z = v.position.z
+  try { rmtsSieges(v).forEach(s => { if (s.rider != null) s.removeRider() }) } catch (e) { }
+  try {
+    var c = rmtsC()
+    server.overworld().getEntitiesWithin(AABB.of(x - 8, y - 8, z - 8, x + 8, y + 8, z + 8)).forEach(e => {
+      if (('' + e.getType()) != 'mts:builder_existing') return
+      if (('' + e.saveWithoutId(new c.Nbt()).getString('uniqueUUID')) == id) e.discard()
+    })
+  } catch (e) { console.warn('[Atheria rallye] retrait de l\'entité d\'une voiture : ' + e) }
+  try { if (v.isValid) v.remove() } catch (e) { console.warn('[Atheria rallye] retrait d\'une voiture : ' + e) }
+}
+
+function rmtsRetirer(server, v) {
+  if (v == null) return
+  var id = rmtsId(v)
+  rmtsDetruire(server, v)
+  rmtsOublier(server, id)
+}
+
+// Après l'épreuve (ou au démarrage du serveur) : retire toute voiture encore notée. Une voiture introuvable est
+// cherchée trois fois, son chunk chargé de force entre-temps, puis oubliée. À appeler toutes les 2 secondes tant que
+// la liste n'est pas vide. Renvoie le nombre de voitures encore attendues.
+function rmtsPurger(server, garder) {
+  var l = rmtsListe(server), reste = []
+  l.forEach(ligne => {
+    var m = ligne.split(':'), id = m[0], x = +m[1], z = +m[2], essais = +(m[3] || 0)
+    if (garder && garder[id]) { reste.push(ligne); return }
+    var v = rmtsTrouver(server, id)
+    var cx = x >> 4, cz = z >> 4
+    if (v != null) {
+      rmtsDetruire(server, v)
+      server.runCommandSilent('forceload remove ' + (cx * 16) + ' ' + (cz * 16))
+      return
+    }
+    if (essais >= 3) { server.runCommandSilent('forceload remove ' + (cx * 16) + ' ' + (cz * 16)); return }
+    server.runCommandSilent('forceload add ' + (cx * 16) + ' ' + (cz * 16))
+    reste.push(id + ':' + x + ':' + z + ':' + (essais + 1))
+  })
+  rmtsListeEcrire(server, reste)
+  return reste.length
+}
+
+// ---------- sièges ----------
+// Sièges du véhicule, celui du pilote en premier
+function rmtsSieges(v) {
+  var c = rmtsC(), l = []
+  for (var i = 0; i < v.allParts.size(); i++) {
+    var s = v.allParts.get(i)
+    if (!(s instanceof c.Siege)) continue
+    if (s.placementDefinition.isController) l.unshift(s); else l.push(s)
+  }
+  return l
+}
+
+// Siège MTS auquel le joueur est attaché, ou null. Attention : après une reconnexion, le mod rattache le joueur à son
+// ancien siège même si quelqu'un d'autre l'occupe depuis. rmtsSiegeDe ne renvoie donc que le siège dont il est bien
+// le passager enregistré, et défait au passage ce rattachement fantôme.
+function rmtsLien(p) {
+  try {
+    var b = p.getVehicle()
+    if (b == null || ('' + b.getType()).indexOf('mts') < 0) return null
+    var s = b.entity
+    return s != null && s.vehicleOn != null ? s : null
+  } catch (e) { return null }
+}
+
+function rmtsEstPassager(s, p) {
+  try { return s.rider != null && !!s.rider.isValid() && ('' + s.rider.getID()) == ('' + p.getStringUuid()) } catch (e) { return false }
+}
+
+// Détache le joueur de sa monture sans toucher au siège qu'elle désigne (il peut être occupé par un autre), et vide
+// la mémoire du mod pour ce joueur : sans ça, la prochaine mise en place échoue sur une attache qui n'existe plus.
+function rmtsDetacher(p) {
+  try { var b = p.getVehicle(); if (b != null && ('' + b.getType()).indexOf('mts') >= 0) b.entity = null } catch (e) { }
+  try { rmtsC().WP.getWrapperFor(p).setRiding(null) } catch (e) { try { p.stopRiding() } catch (e2) { } }
+}
+
+function rmtsSiegeDe(p) {
+  var s = rmtsLien(p)
+  if (s == null) return null
+  if (rmtsEstPassager(s, p)) return s
+  rmtsDetacher(p)   // attache fantôme : on la retire sans déloger le vrai occupant
+  return null
+}
+
+// Place du joueur dans ce véhicule : 0 = volant, 1 et plus = autres sièges, -1 = pas à bord
+function rmtsPlace(v, p) {
+  var s = rmtsSiegeDe(p)
+  if (s == null) return -1
+  var sieges = rmtsSieges(v), id = rmtsId(s)
+  for (var i = 0; i < sieges.length; i++) if (rmtsId(sieges[i]) == id) return i
+  return -1
+}
+
+// Libère un siège dont le passager enregistré n'est plus vraiment assis dessus (déconnexion, attache perdue)
+function rmtsLibererSiege(s) {
+  if (s.rider == null) return
+  var ok = false
+  try {
+    var w = s.rider
+    if (w.isValid()) { var r = w.getEntityRiding(); ok = r != null && rmtsId(r) == rmtsId(s) }
+  } catch (e) { }
+  if (!ok) { try { s.removeRider() } catch (e) { try { s.rider = null } catch (e2) { } } }
+}
+
+// Assoit le joueur à la place k (0 = volant). Vrai si c'est fait ou s'il y était déjà.
+function rmtsAsseoir(v, p, k) {
+  var c = rmtsC(), sieges = rmtsSieges(v)
+  if (k >= sieges.length) return false
+  var but = sieges[k], actuel = rmtsSiegeDe(p)
+  if (actuel != null && rmtsId(actuel) == rmtsId(but)) return true
+  if (actuel != null) { try { actuel.removeRider() } catch (e) { } }
+  if (but.rider != null) { try { but.removeRider() } catch (e) { } }
+  rmtsDetacher(p)
+  return !!but.setRider(c.WP.getWrapperFor(p), true)
+}
+
+function rmtsFaireDescendre(p) {
+  var s = rmtsSiegeDe(p)
+  if (s != null) { try { s.removeRider() } catch (e) { } }
+  else rmtsDetacher(p)
+}
+
+// ---------- état de marche ----------
+// Chaque tick, pour une voiture de course : rien ne se consomme, rien ne s'use, rien ne casse.
+function rmtsEntretien(v, tick) {
+  v.isCreative = true
+  if (tick % 20) return
+  rmtsPlein(v)
+  try { if (v.damageVar.currentValue > 0) v.damageVar.setTo(0, true) } catch (e) { }
+  var m = rmtsMoteur(v)
+  if (m == null) { rmtsMoteurPoser(v); return }
+  try {
+    if (m.hoursVar.currentValue > 0) m.hoursVar.setTo(0, true)
+    if (m.temp > 95) m.temp = 95
+  } catch (e) { }
+}
+
+function rmtsDemarrer(v) {
+  var m = rmtsMoteur(v)
+  if (m != null && !m.running) m.autoStartEngine()
+}
+
+function rmtsFreinMain(v, serre) { rmtsVar(v, 'p_brake').setTo(serre ? 1 : 0, true) }
+
+// Voiture tenue à l'arrêt (grille, pilote absent) : frein à main, pied levé
+function rmtsImmobiliser(v) {
+  rmtsFreinMain(v, true)
+  if (v.throttleVar.currentValue > 0) v.throttleVar.setTo(0, true)
+}
+
+// Boîte automatique : monte à 82 % du régime sûr, descend à 38 % (ou tout de suite si la voiture est presque arrêtée). Ne touche qu'aux rapports avant, pour laisser la
+// marche arrière au pilote. etat.att = temps de repos entre deux passages ; etat.rapportMax = bride d'un effet.
+function rmtsBoite(v, etat) {
+  var m = rmtsMoteur(v)
+  if (m == null || !m.running) return
+  var g = m.currentGearVar.currentValue
+  if (g < 1) return
+  etat.att = (etat.att || 0) - 1
+  if (etat.att > 0) return
+  var d = m.definition.engine, nb = d.gearRatios.size() - 2, max = Math.min(nb, etat.rapportMax || 99)
+  if (g > max) { m.shiftDown(); etat.att = 12; return }
+  // presque à l'arrêt sur un grand rapport (choc, remise sur la route) : on redescend tout de suite, sans attendre le régime
+  if (g > 1 && rmtsVitesse(v) < 2.5) { m.shiftDown(); etat.att = 4; return }
+  if (m.rpm > d.maxSafeRPM * 0.82 && g < max) { m.shiftUp(); etat.att = 25 }
+  else if (m.rpm < d.maxSafeRPM * 0.38 && g > 1) { m.shiftDown(); etat.att = 25 }
+}
+
+// Bride : la vitesse réelle ne dépasse pas « plafond » (blocs par seconde). À appeler chaque tick.
+function rmtsBrider(v, plafond) {
+  var vit = rmtsVitesse(v)
+  if (vit > plafond && vit > 0.01) v.motion.scale(Math.max(0.9, plafond / vit))
+}
+
+// Poussée : gain de « acc » blocs par seconde chaque seconde, jusqu'à « plafond ». À appeler chaque tick.
+function rmtsPousser(v, acc, plafond) {
+  if (rmtsVitesse(v) >= plafond) return
+  var cap = rmtsCap(v)
+  v.motion.add(cap.x * acc / (20 * RMTS.K), 0, cap.z * acc / (20 * RMTS.K))
+}
+
+// Pneus à plat (vrai) ou regonflés (faux). C'est l'effet visible ; le ralentissement vient de rmtsBrider.
+function rmtsCrever(v, plat) {
+  var c = rmtsC()
+  for (var i = 0; i < v.allParts.size(); i++) {
+    var r = v.allParts.get(i)
+    if (r instanceof c.Roue) { try { if (r.flatVar.isActive != plat) r.setFlatState(plat) } catch (e) { } }
+  }
+}
+
+function rmtsPhares(v, allumes) {
+  try { rmtsVar(v, 'headlight').setTo(allumes ? 1 : 0, true); rmtsVar(v, 'running_light').setTo(allumes ? 1 : 0, true) } catch (e) { }
+}
+
+// ---------- réglages du mod ----------
+// La casse des blocs par les véhicules est coupée pour de bon (Mika, 11/12) : une voiture lancée creusait la route.
+// Le serveur l'impose à chaque démarrage, quel que soit son fichier de réglages. La destruction des véhicules dans
+// un choc reste le réglage du jeu, sauf pendant le rallye (rmtsIndestructibles).
+function rmtsReglages(indestructibles) {
+  try {
+    var r = rmtsC().Reglages.settings.damage
+    if (r.vehicleBlockBreaking.value != false) r.vehicleBlockBreaking.value = false
+    var voulu = !indestructibles
+    if (r.vehicleDestruction.value != voulu) r.vehicleDestruction.value = voulu
+  } catch (e) { console.warn('[Atheria rallye] réglages du mod de véhicules : ' + e) }
+}
+
+ServerEvents.loaded(event => { rmtsReglages(false) })

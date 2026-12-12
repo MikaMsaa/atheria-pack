@@ -123,8 +123,15 @@ function atheriaLire(player, id, hand) {
 
 // ---------- premier réveil : le kit de départ ----------
 // Seuls le carnet signé « R. » (Rayade) et le livre de quêtes restent dans l'inventaire.
+// Revue du prologue (11/12, joueur neuf sur client réel) : la première quête se validait toute seule 2 s après la
+// connexion (elle demandait d'AVOIR le carnet, donné à la connexion), ses 14 objets arrivaient aussitôt, et le
+// ménage ci-dessous, repassé 2 s et 10 s plus tard, les retirait : le joueur commençait sans rien, alors que la fiche
+// de quête affichait « Reçu : lampe, couteau, rations… ». Désormais la quête demande de LIRE le carnet (tag
+// carnet_lu, posé au clic droit), donc jamais pendant le chargement ou la vidéo ; et le ménage ne passe plus dès que
+// le carnet est lu, pour ne jamais toucher à une récompense.
 var ARRIVEE_GARDER = { 'atheria:carnet_survivant': 1, 'ftbquests:book': 1 }
 function atheriaViderArrivee(player) {
+  if (player.tags.contains('carnet_lu')) return
   var inv = player.inventory, retires = 0
   for (var i = 0; i < inv.getContainerSize(); i++) {
     var st = inv.getItem(i)
@@ -150,8 +157,10 @@ PlayerEvents.loggedIn(event => {
     var p = event.server.getPlayerList().getPlayerByName(nom)
     if (p != null) atheriaViderArrivee(p)
   }))
-  // après l'arrivée protégée et l'introduction : la bannière attend qu'aucun écran ne soit ouvert
-  atheriaHudBanniere(player, 'info', 'Prologue', 'Le réveil', 'Tu te réveilles dans une case en tôle. Y a un carnet signé « R. » : clic droit pour le lire, puis ouvre ton livre de quêtes.')
+  // Revue du prologue (11/12) : la bannière « Le réveil… lis ton carnet, puis ouvre ton livre de quêtes » tombait en
+  // même temps que la consigne « Un chien t'attend devant la porte. Suis-le. » : deux ordres contraires à la première
+  // seconde. Au réveil il ne reste que le chien ; le carnet est présenté juste après Bakoutoubo
+  // (atheria_premiers_pas.js), au calme.
 })
 
 // ---------- cendre grise : 10 minutes, retirée à l'expiration, à la mort ou au premier infecté tué ----------
@@ -183,7 +192,13 @@ ItemEvents.rightClicked(event => {
   var name = player.username
 
   if (id.startsWith('atheria:archive_') || id === 'atheria:carnet_survivant') {
-    if (atheriaLire(player, id, event.hand)) event.cancel()
+    var lu = atheriaLire(player, id, event.hand)
+    // première quête du prologue : avoir ouvert le carnet (la récompense est l'équipement de départ)
+    if (lu && id === 'atheria:carnet_survivant' && !player.tags.contains('carnet_lu')) {
+      player.addTag('carnet_lu')
+      console.info('[Atheria kit] ' + player.username + ' : carnet lu, équipement de départ débloqué')
+    }
+    if (lu) event.cancel()
     return
   }
 
@@ -268,11 +283,19 @@ BlockEvents.placed(event => {
   var p = event.entity
   if (!p || !p.isPlayer()) return
   var id = String(event.block.id)
+  // pose refusée par la protection des lieux (atheria_protection.js annule l'événement de son côté) : rien n'est posé,
+  // donc rien n'est validé. Avant, une porte refusée dans le hameau validait quand même « Un toit, deux neurones ».
+  try { if (typeof atheriaProtectionRefuse === 'function' && atheriaProtectionRefuse(p, event.block)) return } catch (e) { console.warn('[Atheria campagne] pose : ' + e) }
   if (id.endsWith('_door')) p.addTag('pose_porte')
   else if (id.endsWith('_bed') || id.startsWith('comforts:')) p.addTag('pose_lit')
   else if (id.endsWith('chest') || id.endsWith('barrel')) p.addTag('pose_coffre')
   else if (id.endsWith('campfire')) p.addTag('pose_feu')
-  else if (id.endsWith('_sign') || id.includes('sign_post')) p.addTag('pose_panneau')
+  else if (id.endsWith('_sign') || id.includes('sign_post')) {
+    // « Une tombe, pas une quête » : le panneau ne compte que posé à la station radio, quête ouverte (atheria_tombe_rayade.js).
+    // Avant, n'importe quel panneau posé n'importe où et n'importe quand validait la tombe.
+    if (typeof atheriaTombePose !== 'function') p.addTag('pose_panneau')
+    else if (atheriaTombePose(p, event.block)) { p.addTag('pose_panneau'); atheriaTombeFaite(p) }
+  }
 })
 
 // ---------- « Ne réveille personne » : les plaques tombent en poussière si on tue un infecté ----------

@@ -91,6 +91,21 @@
     {
      "si": {
       "tag": [
+       "l_zaida"
+      ]
+     },
+     "aller": "livraison"
+    },
+    {
+     "aller": "suite_normale"
+    }
+   ]
+  },
+  "suite_normale": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
        "q_ch2_zaid"
       ]
      },
@@ -106,6 +121,54 @@
     },
     {
      "aller": "repos"
+    }
+   ]
+  },
+  "livraison": {
+   "lignes": [
+    {
+     "texte": "T'arrives les bras chargés, toi. C'est pour le Refuge ?"
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_en_bas"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Livrer ce que j'ai pour le Refuge.",
+     "style": "accepter",
+     "aller": "livraison_ok",
+     "actions": [
+      {
+       "commande": "atheria_remise livrer_zaida {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "aller": "suite_normale",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ]
+  },
+  "livraison_ok": {
+   "texte": "Voilà quelqu'un d'utile. Ça part à la grange, et toi tu repars pas les mains vides.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
     }
    ]
   }

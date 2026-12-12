@@ -52,7 +52,7 @@ function zoomScenario(p) {
     return {
       _aide: 'Zoom de connexion calculé par kubejs/server_scripts/atheria_zoom_connexion.js pour ' + p.username,
       // entree 0,8 s : l'image de jeu s'assombrit doucement (Récit 1.1) au lieu de passer au noir d'un coup
-      passable: 'toujours', origine: 'joueur', attente: 0, entree: 0.8, bandes: true, debut_noir: true, eviter_sol: false, montrer_joueur: true,
+      passable: 'toujours', origine: [P[0], P[1], P[2]],   // point exact du calcul (11/12 : 'joueur' décalait le plan si le joueur bougeait) attente: 0, entree: 0.8, bandes: true, debut_noir: true, eviter_sol: false, montrer_joueur: true,
       plans: [{ duree: ZOOM.DUREE, doux: true, regard: [0, ZOOM.TETE, 0], points: [{ pos: rel(S) }, { pos: rel(M) }, { pos: rel(E) }] }],
       evenements: [{ t: 0, fondu: 'ouverture', duree: 0.8 }, { t: lcR(ZOOM.DUREE - 0.45), fondu: 'fermeture', duree: 0.45 }]
     }
@@ -61,6 +61,7 @@ function zoomScenario(p) {
 }
 
 function atheriaZoomConnexion(p) {
+  if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return false   // pas de zoom pendant l'attaque de Longoni
   var s = zoomScenario(p)
   if (!s) { console.info('[Atheria zoom] ' + p.username + ' : pas de place pour la caméra, pas de zoom'); return false }
   var json = JSON.stringify(s), nom = 'zoom_' + ('' + p.username).toLowerCase()

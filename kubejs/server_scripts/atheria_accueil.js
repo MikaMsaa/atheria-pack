@@ -1,6 +1,6 @@
 // Atheria - arrivée d'un nouveau survivant (Mika 2/12), avec le mod atheria_accueil :
 //  - à la fin du zoom d'intro : réveil dans la case 0, puis le chien du hameau (visible par ce joueur seul)
-//    le mène à Bakoutoubo, puis à la porte RN1 de Longoni, et reste avec lui jusqu'à la fin du prologue ;
+//    le mène à Bakoutoubo, puis à la porte du district de Longoni, et reste avec lui jusqu'à la fin du prologue ;
 //  - au checkpoint de la PAF (tag q_ch1_checkpoint, près du brigadier Rayek) : photo d'identité et carte de survivant ;
 //  - la mention « Droits CAF » de la carte suit la quête « Dossier CAF ».
 // atheria_intro_video.js appelle atheriaAccueilReveil(p) quand la partie en direct de l'intro démarre.
@@ -10,6 +10,8 @@ var ACCUEIL = {
   caf: '2ED5CAB404CB326D',              // quête « Dossier CAF »
   rayek: [2479.5, 66, -2953.5],         // atheria_pnj_quete.js
   rayon: 24,
+  porte: [2410, 66, -2760],             // porte de la case 0 (même relevé que atheria_ouverture.js, cabane 1)
+  porteTicks: 90,                       // les paupières s'ouvrent à 110 ticks : la porte grince juste avant
   J: null,
   photo: {}
 }
@@ -17,9 +19,25 @@ var ACCUEIL = {
 function atheriaAccueilReveil(p, ticks) {
   var nom = p.username
   // ticks : délai avant le réveil (par défaut la durée d'un zoom d'arrivée ; 5/12 : l'intro n'a plus de zoom)
-  p.server.scheduleInTicks(ticks == null ? ACCUEIL.zoomTicks : ticks, () => {
+  var t0 = ticks == null ? ACCUEIL.zoomTicks : ticks
+  p.server.scheduleInTicks(t0, () => {
     if (p.server.playerList.getPlayerByName(nom)) p.server.runCommandSilent('atheria_accueil reveil ' + nom)
   })
+  // Revue du prologue (11/12) : le plan du réveil se tournait vers une porte fermée, le chien derrière, invisible.
+  // Comme à l'ouverture du jour 1 (atheria_ouverture.js), la porte de la case 0 s'ouvre pendant que les yeux
+  // s'ouvrent : le chien apparaît dans l'encadrement, et la sortie est évidente pour qui n'a jamais joué.
+  p.server.scheduleInTicks(t0 + ACCUEIL.porteTicks, () => {
+    if (p.server.playerList.getPlayerByName(nom)) accueilPorte(p.server, true)
+  })
+}
+
+// Ouvre (ou ferme) la porte de la case 0 : les deux moitiés, avec le grincement
+function accueilPorte(server, ouverte) {
+  try {
+    var BlockPos = Java.loadClass('net.minecraft.core.BlockPos'), DoorBlock = Java.loadClass('net.minecraft.world.level.block.DoorBlock')
+    var c = ACCUEIL.porte, lvl = server.overworld(), pos = new BlockPos(c[0], c[1], c[2]), st = lvl.getBlockState(pos)
+    if (st.getBlock() instanceof DoorBlock) st.getBlock().setOpen(null, lvl, st, pos, ouverte)
+  } catch (e) { console.warn('[Atheria accueil] porte de la case 0 : ' + e) }
 }
 
 function accueilJ() {

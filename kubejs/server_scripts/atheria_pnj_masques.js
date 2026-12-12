@@ -22,7 +22,9 @@ var MASQUES = {
     'dialogue.kamel_cellule': ['q_ch2_kamel', 'choix_ch1_passeurs'],
     'dialogue.kamel_pont': ['q_ch2_kamel', 'choix_ch1_paf'],
     'dialogue.kamel_feu': ['q_ch2_feu'],
-    'dialogue.kamel_morsure': ['q_ch2_morsure']
+    // revue du chapitre 2 : il ne disparaît plus dès qu'on est resté auprès de lui (on ne pouvait plus lui donner
+    // l'antifongique de « Un peu de temps »), mais quand il est « parti » : atheria_kamel_col.js
+    'dialogue.kamel_morsure': ['kamel_parti']
   },
   // Mika 6/12 au soir : « tant qu'on n'est pas arrivé à la quête en question, il est invisible aux yeux des joueurs ».
   // Tag du PNJ -> quêtes de son étape : il n'est visible que si l'une d'elles est ouverte pour l'alliance du joueur

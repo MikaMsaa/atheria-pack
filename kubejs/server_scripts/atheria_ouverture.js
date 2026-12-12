@@ -62,6 +62,26 @@ function ouvCabane(p) {
 function ouvPlacer(p) {
   var r = ouvCabane(p)
   p.server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + r.place[0] + ' ' + r.place[1] + ' ' + r.place[2] + ' ' + r.c.yaw + ' 0')
+  // 11/12 : l'arrivée protégée (atheria_arrivee.js) retient le joueur là où il s'est connecté et l'y ramenait à chaque
+  // tick : tant que son jeu chargeait, il restait au point d'apparition au lieu d'être dans sa cabane. On la fait
+  // tenir dans la cabane : c'est ce terrain-là que son jeu doit charger.
+  if (typeof ARRIVEE !== 'undefined' && ARRIVEE.attente[p.username]) {
+    var a = ARRIVEE.attente[p.username]
+    a.x = r.place[0]; a.y = r.place[1]; a.z = r.place[2]
+  }
+}
+
+// 11/12 : la liste des joueurs retenus est en mémoire, un /reload des scripts la vidait. Les joueurs restaient enfermés
+// (étiquette atheria_ouverture_retenu) mais « lancer » répondait « vidéo lancée pour 0 joueur ». On la reconstruit à
+// partir de l'étiquette : toutes les 5 s et juste avant « lancer ».
+function ouvRetrouver(server) {
+  var e = ouvEtat(server)
+  if (e.mode == 'off') return
+  server.players.forEach(p => {
+    if (OUV.joueurs[p.username] || !p.tags.contains('atheria_ouverture_retenu')) return
+    OUV.joueurs[p.username] = { phase: e.mode == 'video' ? 'pret' : 'attente', depuis: Date.now() }
+    console.info('[Atheria ouverture] ' + p.username + ' retrouvé dans sa cabane (' + OUV.joueurs[p.username].phase + ')')
+  })
 }
 
 // Ouvre ou ferme la porte d'une cabane (les deux moitiés, avec le grincement de la porte)
@@ -120,6 +140,9 @@ function atheriaOuvertureLiberer(p, raison) {
   // la porte s'ouvre pendant que les yeux s'ouvrent : le chien est derrière (il apparaît à 4 s)
   p.server.scheduleInTicks(90, () => ouvPorte(p.server, c, true))
   console.info('[Atheria ouverture] ' + n + ' libéré (' + raison + ')')
+  // Mika 12/12 : 1 h 30 après la libération du hameau, l'attaque de Longoni (atheria_live_siege.js) ; pas pour un essai
+  // ni pour un joueur libéré à la main avant la vidéo
+  try { if (e.mode == 'video' && typeof atheriaSiegeDepuisOuverture === 'function') atheriaSiegeDepuisOuverture(p.server) } catch (err) { console.error('[Atheria ouverture] siège : ' + err) }
 }
 
 PlayerEvents.loggedIn(event => {
@@ -178,6 +201,7 @@ BlockEvents.rightClicked(event => {
 ServerEvents.tick(event => {
   var s = event.server
   if (s.tickCount % 10) return
+  if (s.tickCount % 100 == 0) ouvRetrouver(s)
   var noms = Object.keys(OUV.joueurs)
   if (!noms.length) return
   var e = null
@@ -212,6 +236,8 @@ ServerEvents.commandRegistry(event => {
   event.register(Commands.literal('atheria_ouverture').requires(src => src.hasPermission(2))
     .then(Commands.literal('activer').executes(ctx => {
       var s = ctx.source.server, e = ouvEtat(s)
+      // répartition neuve à chaque activation (les essais d'avant ne faussent pas le remplissage des cabanes)
+      if (e.mode == 'off' || !e.mode) { e.cab = {}; e.place = {} }
       e.mode = 'attente'; e.cab = e.cab || {}; delete e.depuis
       ouvEcrire(s, e)
       var n = 0
@@ -221,6 +247,7 @@ ServerEvents.commandRegistry(event => {
     .then(Commands.literal('lancer').executes(ctx => {
       var s = ctx.source.server, e = ouvEtat(s)
       if (e.mode == 'off') return dire(ctx, 'Le mode n\'est pas activé : /atheria_ouverture activer d\'abord.')
+      ouvRetrouver(s)
       e.mode = 'video'; e.depuis = Date.now()
       ouvEcrire(s, e)
       var n = 0

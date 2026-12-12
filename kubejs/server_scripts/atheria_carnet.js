@@ -11,7 +11,7 @@ var CARNET_OBJETS = [
   [/gas_mask$/, 'Masque à gaz', 'Avec un filtre, il te protège dans la zone contaminée et pendant les tempêtes de cendres.', 'spore:gas_mask'],
   [/^atheria:filtre$/, 'Filtre', 'Il se visse tout seul sur ton masque quand l\'air devient toxique. Il s\'use, pense à en garder.', 'atheria:filtre'],
   [/^atheria:bidon_essence$/, 'Bidon d\'essence', 'Pour remplir le réservoir d\'un véhicule. Un bidon vide, tu le remplis en siphonnant une épave.', 'atheria:bidon_essence'],
-  [/^firstaid:/, 'Soins (First Aid)', 'Chaque partie du corps a sa propre vie. Touche H pour ouvrir le menu de santé et soigner la bonne partie.', 'firstaid:bandage'],
+  [/^firstaid:/, 'Soins (First Aid)', 'Chaque partie du corps a sa propre vie. Le menu de santé (touche J, sauf si tu l\'as changée) soigne la bonne partie.', 'firstaid:bandage'],
   [/^atheria:trousse_soins$/, 'Trousse de soins', 'Soigne mieux que des bandages. Garde-la pour les gros combats.', 'atheria:trousse_soins'],
   [/^farmersdelight:cooking_pot$/, 'Marmite', 'Pose-la sur un feu de camp : les plats nourrissent bien plus que la viande toute seule.', 'farmersdelight:cooking_pot'],
   [/^farmersdelight:.*knife$/, 'Couteau de cuisine', 'Sur une planche à découper, tu tires plus de bouffe des récoltes et des animaux.', 'farmersdelight:iron_knife'],
@@ -61,6 +61,23 @@ function atheriaCarnetNoter(p, cle, nom) {
   return true
 }
 
+// Revue du prologue (11/12) : l'équipement de départ apporte quatre objets clés d'un coup (soins, sac à dos, sac de
+// couchage, bons), et leurs quatre notes défilaient à la suite juste après les deux fiches de quête et la leçon sur
+// la soif : sept informations en 90 s pour quelqu'un qui n'a jamais joué. Pendant la première heure de jeu, les notes
+// d'objets attendent donc leur tour : une à la fois, au calme (ni dialogue ni cinématique), 60 s après la précédente
+// et 45 s après une leçon du didacticiel. La file est gardée dans les données du joueur. Après la première heure,
+// rien ne change : la note sort tout de suite.
+var CARNET_FILE = { periode: 40, ecartMs: 60000, ecartAncienMs: 12000, apresLeconMs: 45000, apresAideMs: 15000, dernier: {}, montre: {} }
+
+function atheriaCarnetMontrer(p, o) {
+  if (!atheriaCarnetNoter(p, 'atheria_carnet_objets', o[1])) return
+  routeXp(p, 10)
+  CARNET_FILE.montre[String(p.username)] = Date.now()
+  atheriaHud(p, { t: 'note', titre: o[1], texte: o[2] })
+  p.server.runCommandSilent('playsound minecraft:item.book.page_turn player ' + p.username + ' ~ ~ ~ 0.8 1')
+  console.info('[Atheria carnet] ' + p.username + ' : note « ' + o[1] + ' »')
+}
+
 PlayerEvents.inventoryChanged(event => {
   var p = event.player
   if (!p || event.item.isEmpty()) return
@@ -68,13 +85,57 @@ PlayerEvents.inventoryChanged(event => {
   for (var i = 0; i < CARNET_OBJETS.length; i++) {
     var o = CARNET_OBJETS[i]
     if (!o[0].test(id)) continue
-    if (atheriaCarnetNoter(p, 'atheria_carnet_objets', o[1])) {
-      routeXp(p, 10)
-      atheriaHud(p, { t: 'note', titre: o[1], texte: o[2] })
-      p.server.runCommandSilent('playsound minecraft:item.book.page_turn player ' + p.username + ' ~ ~ ~ 0.8 1')
+    if (atheriaCarnetListe(p, 'atheria_carnet_objets').indexOf(o[1]) >= 0) return
+    // Revue du chapitre 1 (11/12) : après la première heure la note sortait à l'instant même, donc par-dessus la fiche
+    // de la quête qui venait de donner l'objet (arme et munitions de Kayssi : fiche, deux notes et radio ensemble).
+    // Tout le monde passe maintenant par la file : le débutant attend 60 s entre deux notes, les autres attendent
+    // seulement que les fiches de quête soient passées, puis 12 s entre deux notes.
+    var debutant = typeof atheriaProgDebutant === 'function' && atheriaProgDebutant(p)
+    var file = atheriaCarnetListe(p, 'atheria_carnet_file')
+    if (file.indexOf(o[1]) < 0) {
+      // première note de la file d'un débutant : elle laisse passer la fiche de quête (50 s)
+      if (!file.length && debutant) CARNET_FILE.dernier[p.username] = Date.now() - 10000
+      file.push(o[1])
+      p.persistentData.putString('atheria_carnet_file', file.join('|'))
     }
     return
   }
+})
+
+ServerEvents.tick(event => {
+  var server = event.server
+  if (server.tickCount % CARNET_FILE.periode != 7) return
+  server.players.forEach(p => {
+    try {
+      var file = atheriaCarnetListe(p, 'atheria_carnet_file')
+      if (!file.length) return
+      var n = String(p.username), now = Date.now()
+      var debutant = typeof atheriaProgDebutant === 'function' && atheriaProgDebutant(p)
+      if (debutant) {
+        if (typeof ppasLibre === 'function' && !ppasLibre(p)) return
+        // après une reconnexion ou un rechargement des scripts : on repart d'une attente de 50 s, pas d'une note immédiate
+        if (!CARNET_FILE.dernier[n]) { CARNET_FILE.dernier[n] = now - 10000; return }
+        if (CARNET_FILE.dernier[n] && now - CARNET_FILE.dernier[n] < CARNET_FILE.ecartMs) return
+        if (typeof DIDA !== 'undefined' && DIDA.dernier[n] && now - DIDA.dernier[n] < CARNET_FILE.apresLeconMs) return
+        // une aide des premiers pas (ligne au centre) vient de sortir : la note attend qu'elle soit lue
+        if (typeof PPAS !== 'undefined' && PPAS.dernier[n] && now - PPAS.dernier[n] < CARNET_FILE.apresAideMs) return
+      } else {
+        if (typeof atheriaCineProtege === 'function' && atheriaCineProtege(p)) return
+        try { if (typeof ZOOM === 'object' && ZOOM.Protection.protege(p)) return } catch (e) { }
+        if (CARNET_FILE.dernier[n] && now - CARNET_FILE.dernier[n] < CARNET_FILE.ecartAncienMs) return
+      }
+      // une fiche de quête est à l'écran : la note attend qu'elle soit passée
+      if (typeof atheriaFichesEnCours === 'function' && atheriaFichesEnCours(p)) return
+      var nom = file.shift()
+      p.persistentData.putString('atheria_carnet_file', file.join('|'))
+      CARNET_FILE.dernier[n] = now
+      // la prochaine leçon du didacticiel attend 45 s elle aussi
+      if (typeof DIDA !== 'undefined') DIDA.dernier[n] = Math.max(DIDA.dernier[n] || 0, now - (DIDA.pauseDebutantSec * 1000 - CARNET_FILE.apresLeconMs))
+      for (var i = 0; i < CARNET_OBJETS.length; i++) if (CARNET_OBJETS[i][1] === nom) { atheriaCarnetMontrer(p, CARNET_OBJETS[i]); break }
+    } catch (e) {
+      console.warn('[Atheria carnet] file des notes : ' + e)
+    }
+  })
 })
 
 EntityEvents.death(event => {
@@ -88,6 +149,8 @@ EntityEvents.death(event => {
     if (atheriaCarnetNoter(p, 'atheria_carnet_familles', f[0])) {
       routeXp(p, 20)
       var n = atheriaCarnetListe(p, 'atheria_carnet_familles').length
+      // pendant l'attaque de Longoni la famille est notée dans le carnet sans s'afficher : chaque vague présente déjà ses créatures
+      if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return
       atheriaHud(p, { t: 'note', titre: f[0], compte: n + '/' + CARNET_FAMILLES.length, texte: f[2] })
       p.server.runCommandSilent('playsound minecraft:item.book.page_turn player ' + p.username + ' ~ ~ ~ 0.8 1')
     }

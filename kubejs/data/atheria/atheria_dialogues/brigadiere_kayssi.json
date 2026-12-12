@@ -49,6 +49,9 @@
      "aller": "q_ch1_kayssi_refus",
      "actions": [
       {
+       "commande": "tag {joueur} add q_ch1_kayssi"
+      },
+      {
        "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
       }
      ]
@@ -107,9 +110,6 @@
      "texte": "Lui donner les cassettes",
      "actions": [
       {
-       "commande": "execute as {joueur} if items entity @s container.* atheria:cassette_salto run clear @s atheria:cassette_salto 1"
-      },
-      {
        "commande": "execute as {joueur} if items entity @s container.* atheria:cassette_salto run tag @s add q_ch5_kayssi"
       },
       {
@@ -120,6 +120,9 @@
       },
       {
        "commande": "execute as {joueur} if items entity @s container.* atheria:cassette_salto run scoreboard players add #pax_puissance atheria 1"
+      },
+      {
+       "commande": "execute as {joueur} if items entity @s container.* atheria:cassette_salto run clear @s atheria:cassette_salto 1"
       },
       {
        "commande": "atheria_emote {joueur} sp_bras_tendus 40"
@@ -207,11 +210,10 @@
     {
      "si": {
       "tag": [
-       "acte_4",
-       "traversee_ok"
+       "r_journal_kayssi"
       ]
      },
-     "aller": "kayssi_bandes"
+     "aller": "journal"
     },
     {
      "si": {
@@ -224,6 +226,15 @@
     {
      "si": {
       "tag": [
+       "acte_4",
+       "traversee_ok"
+      ]
+     },
+     "aller": "kayssi_bandes"
+    },
+    {
+     "si": {
+      "tag": [
        "q_ch1_kayssi"
       ]
      },
@@ -232,7 +243,7 @@
     {
      "si": {
       "tag": [
-       "q_ch1_kamel"
+       "q_kayssi_convoque"
       ]
      },
      "aller": "q_ch1_kayssi"
@@ -279,6 +290,54 @@
    "actions": [
     {
      "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
+    }
+   ]
+  },
+  "journal": {
+   "lignes": [
+    {
+     "texte": "On me dit que t'es descendu dans le bunker. Si t'as trouvé quelque chose là-dessous, le Commandant veut le voir avant les Goblini."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_poings_sur_les_hanches"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Lui donner le journal de l'opérateur (Skipoutchou le saura)",
+     "style": "accepter",
+     "aller": "journal_ok",
+     "actions": [
+      {
+       "commande": "atheria_remise r_journal_kayssi {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "J'ai rien trouvé.",
+     "style": "refuser",
+     "aller": "q_ch1_kayssi_fait",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ]
+  },
+  "journal_ok": {
+   "texte": "Bien. Le Commandant saura que ça vient de toi. Les Goblini aussi, un jour ou l'autre.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
     }
    ]
   }

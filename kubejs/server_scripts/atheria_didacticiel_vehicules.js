@@ -36,9 +36,16 @@ function atheriaDidaVh(p, id) {
   var cle = 'atheria_dida_vh_' + id
   if (p.persistentData.getBoolean(cle)) return true
   if (typeof atheriaDidaPret === 'function' && !atheriaDidaPret(p)) return false
+  // Revue du prologue (11/12) : « Les véhicules » puis « Une épave » tombaient pendant la marche vers Longoni, parce
+  // que la RN1 longe des épaves, et la seconde arrivait en même temps que l'appel de Rayek. Tant que le nouveau n'a
+  // pas passé le checkpoint, ces deux leçons de passage attendent (celles du volant restent : il est monté exprès).
+  // Et pendant la première heure, même pause de 2 min que le reste du didacticiel, au lieu de 20 s.
+  var debutant = typeof atheriaProgDebutant === 'function' && atheriaProgDebutant(p)
+  if (debutant && (id == 'proche' || id == 'epave') && !p.tags.contains('q_ch1_checkpoint')) return false
   var partage = typeof DIDA !== 'undefined' ? DIDA.dernier : DIDA_VH.dernier
   var d = partage[p.username]
-  if (d && Date.now() - d < 20000) return false
+  var pause = debutant && typeof DIDA !== 'undefined' && id != 'monte' ? DIDA.pauseDebutantSec * 1000 : 20000
+  if (d && Date.now() - d < pause) return false
   partage[p.username] = Date.now()
   p.persistentData.putBoolean(cle, true)
   atheriaHudBanniere(p, 'astuce', 'Véhicules', DIDA_VH.textes[id][0], DIDA_VH.textes[id][1])

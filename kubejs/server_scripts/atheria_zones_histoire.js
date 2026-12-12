@@ -32,7 +32,7 @@ var ZONES_HISTOIRE = [
     cle: 'longoni', nom: 'Longoni', passe: false,
     boites: [[2315, ZH_BAS, -3141, 2623, ZH_HAUT, -2969], [2440, ZH_BAS, -2968, 2535, ZH_HAUT, -2961], [2536, ZH_BAS, -2968, 2623, ZH_HAUT, -2964]],
     ouverte: p => atheriaZoneArrivee(p),
-    refus: 'Personne n\'entre sans passer le contrôle. Va voir le Brigadier Rayek, juste devant la porte de la RN1.'
+    refus: 'Personne n\'entre sans passer le contrôle. Va voir le Brigadier Rayek, juste devant la porte du district.'
   },
   {
     // hors: les boîtes sont la région où le joueur peut aller ; tout le reste de l'île est fermé
@@ -157,8 +157,13 @@ ServerEvents.tick(event => {
     if (pd.getBoolean('atheria_zone_ok') && (sx - p.x) * (sx - p.x) + (sz - p.z) * (sz - p.z) < 48 * 48 && sy > -60) p.teleportTo(sx, sy, sz)
     else {
       // téléporté ou pas de position sûre proche : on sort par le bord le plus proche de la zone, en surface
-      var sortie = atheriaZoneSortie(fermee, p)
-      p.teleportTo(sortie[0] + 0.5, atheriaZoneSol(p.level, sortie[0], sortie[1]), sortie[1] + 0.5)
+      // 8/12 (test nouveau joueur) : hors de la région d'arrivée, la surface du hameau était le toit de la case :
+      // retour devant la porte de la première case du hameau, au sol (atheria_ouverture.js, cabanes[0].devant)
+      if (fermee.hors) p.teleportTo(2411.5, 66, -2759.5)
+      else {
+        var sortie = atheriaZoneSortie(fermee, p)
+        p.teleportTo(sortie[0] + 0.5, atheriaZoneSol(p.level, sortie[0], sortie[1]), sortie[1] + 0.5)
+      }
     }
     p.setDeltaMovement(Java.loadClass('net.minecraft.world.phys.Vec3').ZERO)
     var t = Date.now()
