@@ -751,15 +751,44 @@
 				id: "atheria:montre_kamel"
 			}
 			id: "7D1746460F94FFA8"
-			rewards: [{
-				command: "/tag {p} add q_ch2_morsure"
-				feedback_message: "Avancée partagée avec ton équipe"
-				id: "04878C97271F3BEB"
-				permission_level: 2
-				silent: true
-				auto: "invisible"
-				type: "command"
-			}]
+			rewards: [
+				{
+					command: "/tag {p} add q_ch2_morsure"
+					feedback_message: "Avancée partagée avec ton équipe"
+					id: "04878C97271F3BEB"
+					permission_level: 2
+					silent: true
+					auto: "invisible"
+					type: "command"
+				}
+				{
+					id: "79CD3281BD436E00"
+					item: {
+						count: 1
+						id: "mts:mtsofficialpack.enginemercedesm102"
+					}
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "3F4799F25B6F7739"
+					item: {
+						count: 1
+						id: "mts:mtsofficialpack.wheelmedium"
+					}
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "1B56FEEE4A840859"
+					item: {
+						count: 1
+						id: "atheria:bidon_essence"
+					}
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [{
 				id: "7625DEF41D26DAE9"
 				stage: "q_ch2_morsure"
