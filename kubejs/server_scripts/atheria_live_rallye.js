@@ -378,10 +378,29 @@ function ralPaddockEquipages(ctx) {
   })
 }
 
+// Mika 12/12 : « les joueurs seront invulnérables, alors pourquoi le joueur n'a pas toute sa vie ». Être invulnérable ne
+// soigne pas : un joueur blessé avant le rallye gardait sa silhouette rouge (First Aid) jusqu'au podium. En montant en
+// voiture, puis au départ, l'équipage est remis d'aplomb : chaque partie du corps, la vie, la faim et la soif.
+var RAL_FA = null
+try { RAL_FA = Java.loadClass('ichttt.mods.firstaid.common.util.CommonUtils') } catch (e) { RAL_FA = null }
+function ralSoigner(p) {
+  try {
+    var mo = RAL_FA ? RAL_FA.getDamageModel(p) : null
+    if (mo) { mo.forEach(part => { part.currentHealth = part.getMaxHealth() }); mo.scheduleResync() }
+  } catch (e) { console.warn('[Atheria rallye] soin de ' + p.username + ' (First Aid) : ' + e) }
+  try { if (p.health < p.maxHealth) p.setHealth(p.maxHealth) } catch (e) { }
+  try { if (p.foodData.getFoodLevel() < 20) p.foodData.setFoodLevel(20) } catch (e) { }
+  try {
+    var soif = typeof atheriaBaseSoif === 'function' ? atheriaBaseSoif(p) : null
+    if (soif && soif.getThirst() < 20) soif.setThirst(20)
+  } catch (e) { }
+}
+
 function ralMonte(ctx, q, p, volant) {
   var m = RALLYE.modeles[q.modele]
   ralOrigine(p)
   ctx.inscrire(p)
+  ralSoigner(p)
   try { if (typeof ralBonusPreparer === 'function') ralBonusPreparer(p) } catch (e) { console.warn('[Atheria rallye] préparation de ' + p.username + ' : ' + e) }
   atheriaHudBanniere(p, 'info', 'Équipage n° ' + q.n + (volant ? ' · pilote' : ' · équipier'), m.nom,
     'Atout : ' + m.plus + '. Défaut : ' + m.moins + '. ' + (volant ? 'Tu conduis.' : 'Tu attrapes et tu lances les bonus.') + ' Descends pour changer de voiture.')
@@ -483,7 +502,7 @@ function ralGrille(ctx, s) {
     RAL.voitures.forEach(q => {
       if (q.retiree || q.abandon) return
       q.gel = 0
-      ralEnLigne(server, q).forEach(p => { atheriaHudBanniere(p, 'evenement', 'Rallye de la RN1', 'Partez !', 'Première porte : la station Total. Clic droit pour lancer un bonus.'); ralSon(server, p, 'minecraft:block.note_block.pling', 1, 1.6) })
+      ralEnLigne(server, q).forEach(p => { ralSoigner(p); atheriaHudBanniere(p, 'evenement', 'Rallye de la RN1', 'Partez !', 'Première porte : la station Total. Clic droit pour lancer un bonus.'); ralSon(server, p, 'minecraft:block.note_block.pling', 1, 1.6) })
     })
     try { if (typeof rspDepart === 'function') rspDepart(ctx) } catch (e) { console.error('[Atheria rallye] départ : ' + e) }
   }
