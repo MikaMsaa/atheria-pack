@@ -412,7 +412,13 @@ function siegeLacher(ctx, vague, n, tags) {
 
 // une créature sans cible avance vers la porte par les points de passage de son couloir
 function siegeGuider(m) {
-  try { if (m.getTarget() != null || m.isNoAi()) return } catch (e) { return }
+  try {
+    if (m.isNoAi()) return
+    var cible = m.getTarget()
+    // un infecté resté sur un réfugié (qui ne peut pas mourir) lâche prise et reprend la route de la porte
+    if (cible != null && cible.tags.contains('atheria_refugie')) m.setTarget(null)
+    else if (cible != null) return
+  } catch (e) { return }
   var cle = m.tags.contains('siege_c_est') ? 'est' : m.tags.contains('siege_c_ouest') ? 'ouest' : 'sud'
   var route = SIEGE.couloirs[cle].route, but = null
   for (var i = 0; i < route.length && !but; i++) {
@@ -1458,14 +1464,15 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
 
 // créatures apparues toutes seules sur le champ de bataille pendant l'attaque (appelées par une Sirène, lâchées par
 // l'Obusier, sorties de la nuit) : elles font partie de l'attaque, comptent et partent avec elle
-// Les infectés de l'attaque n'en veulent qu'aux joueurs, aux réfugiés escortés et à la porte : ils laissent les habitants et les
-// gardes de Longoni (sinon ils s'acharnent sur un garde du mur, le tuent, et la vague n'avance plus).
+// Les infectés de l'attaque n'en veulent qu'aux joueurs et à la porte : ils laissent les habitants et les gardes de Longoni
+// (sinon ils s'acharnent sur un garde du mur, le tuent, et la vague n'avance plus). Les réfugiés non plus : ils ne peuvent
+// pas mourir, et des infectés qui s'acharnaient sur eux y restaient collés jusqu'à la limite de la vague (essai PC du 13/12).
+// Le danger de l'escorte reste entier : un infecté à quatre blocs fige les réfugiés, il faut leur ouvrir la route.
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent', event => {
   if (!SIEGE_VIF.actif) return
   try {
     var m = event.getEntity(), t = event.getNewAboutToBeSetTarget()
     if (!t || t.isPlayer() || !m.tags.contains('atheria_siege_mob')) return
-    if (t.tags.contains('atheria_refugie') && !t.isInvulnerable()) return
     event.setCanceled(true)
   } catch (err) { }
 })
