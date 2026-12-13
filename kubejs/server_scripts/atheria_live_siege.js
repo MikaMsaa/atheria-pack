@@ -1213,6 +1213,7 @@ function siegeFinDebut(ctx, victoire) {
   d.victoire = victoire; d.phase = 'final'; d.tPhase = ctx.secondes; d.recompenser = true
   siegeMissionFin(ctx)
   siegeEntites(ctx, 'atheria_siege_mob').forEach(m => m.discard())
+  siegeRetirerBombes(ctx)
   ctx.server.runCommandSilent('kill @e[tag=' + ctx.marque + ',tag=atheria_siege_bonus]')
   d.bonus = []
   if (victoire) { d.heureCible = SIEGE.heures.aube; ctx.server.runCommandSilent('weather clear 6000') }
@@ -1264,6 +1265,21 @@ function siegeRecompenses(ctx) {
   if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:shield', d.victoire ? 'Le district de Longoni a tenu : l\'Obusier est tombé devant sa porte.' : 'La porte du district a cédé. La PAF s\'est repliée derrière le second mur.', d.victoire ? 'or' : 'rouge')
 }
 
+// Bombes de l'Obusier encore en l'air, et leur nuage : sans leur tireur, plus rien ne les empêchait de creuser le sol à
+// l'impact (cratère de 11 blocs devant la porte à la fin d'un essai, 13/12). On les retire dès que l'attaque s'arrête ou que
+// le boss tombe. atheria_protection.js arrête de son côté celles qui tomberaient quand même dans une zone protégée.
+var SIEGE_BOMBES = { 'spore:flesh_bomb': 1, 'spore:drowned_flesh_bomb': 1, 'spore:nuke': 1 }
+function siegeRetirerBombes(ctx) {
+  var n = 0
+  try {
+    ctx.server.overworld().getEntities().forEach(m => {
+      try { if (SIEGE_BOMBES['' + m.type] && siegeDansChamp(m.x, m.z)) { m.discard(); n++ } } catch (e) { }
+    })
+  } catch (e) { console.error('[Atheria siège] bombes : ' + e) }
+  if (n) console.info('[Atheria siège] ' + n + ' bombe(s) en vol retirée(s)')
+  return n
+}
+
 function siegeNettoyer(ctx) {
   var d = ctx.d, server = ctx.server
   server.getAllLevels().forEach(level => level.getEntities().forEach(m => {
@@ -1274,6 +1290,7 @@ function siegeNettoyer(ctx) {
       // un bloc lancé par un Koro peut finir figé en l'air loin du champ de bataille (zone qui ne tourne plus) : on l'enlève partout
       if (id == 'spore:thrown_block') { m.discard(); return }
       if (!siegeDansChamp(m.x, m.z)) return
+      if (SIEGE_BOMBES[id]) { m.discard(); return }
       if (id == 'spore:corpse_piece' || id == 'spore:scent') m.discard()
       else if (id == 'minecraft:item' && ('' + m.item.id).indexOf('spore:') == 0) m.discard()
     } catch (e) { }
@@ -1993,6 +2010,7 @@ function siegeBossMort(ctx, p) {
   var d = ctx.d
   if (d.bossMort) return
   d.bossMort = true
+  siegeRetirerBombes(ctx)
   ctx.etat.inscrits.forEach(k => ctx.score(k, 100))
   if (p && p.isPlayer()) siegeMedaille(ctx, p, 'coup_de_grace', 'Médaille « Coup de grâce » : c\'est toi qui as achevé l\'Obusier.')
   siegeSon(ctx, 'minecraft:entity.ender_dragon.death', 1.2, 0.7)
