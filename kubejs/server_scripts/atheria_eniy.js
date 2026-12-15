@@ -118,16 +118,46 @@ function atheriaEniyVentes(server) {
   server = server || ENIY_SERVEUR.srv
   var pd = server.persistentData, w = atheriaEniySemaine()
   if (!pd.contains('atheria_eniy') || pd.getCompound('atheria_eniy').getInt('semaine') != w) {
-    var avant = pd.contains('atheria_eniy')
+    var avant = pd.contains('atheria_eniy'), vieux = avant ? pd.getCompound('atheria_eniy') : null
     var c = new (Java.loadClass('net.minecraft.nbt.CompoundTag'))()
     c.putInt('semaine', w)
-    pd.put('atheria_eniy', c)
+    // Eniy ajuste ses commandes à la demande (marché vivant, Mika 16/12) : ce qui est parti en entier revient en plus
+    // grand nombre (+25 %, jusqu'au double), ce qui ne part pas revient en plus petit nombre (-15 %, pas sous la moitié)
+    ENIY_ARTICLES.forEach(a => {
+      var f = vieux && vieux.contains('f_' + a[0]) ? vieux.getDouble('f_' + a[0]) : 1
+      if (vieux && vieux.getInt('semaine') == w - 1) {
+        var stock = Math.max(1, Math.round(a[7] * f)), vendu = vieux.getInt(a[0])
+        f = vendu >= stock ? f * 1.25 : vendu < stock * 0.25 ? f * 0.85 : f + (1 - f) * 0.2
+      }
+      c.putDouble('f_' + a[0], Math.max(0.5, Math.min(2, f)))
+    })
     if (avant && typeof atheriaRadio === 'function') atheriaRadio(server, 'Eniy : « Arrivage du lundi ! Stocks refaits, prix revus. Les premiers servis sont les mieux servis. »')
   }
   return pd.getCompound('atheria_eniy')
 }
 function atheriaEniyVendu(a, server) { return atheriaEniyVentes(server).getInt(a[0]) }
-function atheriaEniyReste(a, server) { return Math.max(0, a[7] - atheriaEniyVendu(a, server)) }
+function atheriaEniyStock(a, server) {
+  var v = atheriaEniyVentes(server), f = v.contains('f_' + a[0]) ? v.getDouble('f_' + a[0]) : 1
+  return Math.max(1, Math.round(a[7] * f))
+}
+function atheriaEniyReste(a, server) { return Math.max(0, atheriaEniyStock(a, server) - atheriaEniyVendu(a, server)) }
+
+// clé de marché d'un article (atheria_eco_marche.js) : tacz:ammo{tacz:9mm} pour les munitions
+function atheriaEniyCle(a) {
+  var m = String(a[2]).match(/(AmmoId|GunId):"([^"]+)"/)
+  return String(a[2]).split('[')[0] + (m ? '{' + m[2] + '}' : '')
+}
+// prix de base de l'article : le cours de l'objet sur le marché, plus la marge d'Eniy ; à défaut le prix écrit plus haut
+var ENIY_MARGE = 1.35
+function atheriaEniyBase(a, server) {
+  var u = server && typeof atheriaCours == 'function' ? atheriaCours(server, atheriaEniyCle(a)) : 0
+  return u > 0 ? Math.max(1, u * a[3] * ENIY_MARGE) : a[4]
+}
+// prix d'un lot qu'Eniy rachète : 45 % du cours, à défaut le prix écrit
+function atheriaEniyRachatPrix(r, server) {
+  var u = server && typeof atheriaCours == 'function' ? atheriaCours(server, r[0]) : 0
+  return u > 0 ? Math.max(1, Math.round(u * r[3] * 0.45)) : r[2]
+}
 
 // achats du joueur cette semaine, par article
 function atheriaEniyAchats(p) {
@@ -142,12 +172,14 @@ function atheriaEniyAchats(p) {
 function atheriaEniyResteJoueur(a, p) { return Math.max(0, a[8] - atheriaEniyAchats(p).getInt(a[0])) }
 
 function atheriaEniyPrix(a, p) {
-  var f = 0.75 + atheriaEniyHash(a[0] + atheriaEniySemaine()) * 0.5
+  var f = 0.85 + atheriaEniyHash(a[0] + atheriaEniySemaine()) * 0.3
   // plus l'article part, plus il est cher (jusqu'à +50 %)
-  if (p) f *= 1 + 0.5 * Math.min(1, atheriaEniyVendu(a, p.server) / Math.max(1, a[7]))
+  if (p) f *= 1 + 0.5 * Math.min(1, atheriaEniyVendu(a, p.server) / atheriaEniyStock(a, p.server))
+  // quand les joueurs ont beaucoup de bons, tout coûte un peu plus (atheria_eco_marche.js)
+  if (p && typeof atheriaIndiceMonnaie == 'function') f *= atheriaIndiceMonnaie(p.server)
   if (a[0] == atheriaEniyPromo()) f *= 0.6
   if (p && p.tags.contains('skill_debrouille_1')) f *= 0.9   // compétence « Marchandage »
-  return Math.max(1, Math.round(a[4] * f))
+  return Math.max(1, Math.round((p ? atheriaEniyBase(a, p.server) : a[4]) * f))
 }
 
 function atheriaEniyStade(p) {
@@ -171,7 +203,7 @@ function atheriaEniyTarifs(p, rayon) {
   })
   if (!rayon) {
     var r = ENIY_RACHAT.filter(x => x[0] == atheriaEniyRecherche())[0]
-    p.tell(Text.yellow('Eniy recherche cette semaine : ' + r[1] + ' (' + (r[2] * 2) + ' bons les ' + r[3] + ').'))
+    p.tell(Text.yellow('Eniy recherche cette semaine : ' + r[1] + ' (' + (atheriaEniyRachatPrix(r, p.server) * 2) + ' bons les ' + r[3] + ').'))
   }
   return 1
 }
@@ -208,7 +240,7 @@ function atheriaEniyVendre(p, ecran) {
     if (lots <= 0) return
     var retire = atheriaEniyRetirerRachat(p, r, lots * r[3])
     lots = Math.floor(retire / r[3])
-    var gain = Math.round(lots * r[2] * (r[0] == recherche ? 2 : 1) * (atheriaSemaine() == 'marche' ? 1.5 : 1))
+    var gain = Math.round(lots * atheriaEniyRachatPrix(r, p.server) * (r[0] == recherche ? 2 : 1) * (atheriaSemaine() == 'marche' ? 1.5 : 1))
     total += gain
     lignes.push(lots * r[3] + ' ' + r[1] + ' : ' + gain + ' bons')
   })
@@ -237,10 +269,21 @@ function atheriaEniyEcran(p, onglet, ecran) {
     marche: atheriaSemaine() == 'marche',
     rayons: Object.keys(ENIY_RAYONS).map(k => [k, ENIY_RAYONS[k]]),
     // [clé, nom, objet, nombre, prix, bloqué par le stade, rayon, promo, stock restant, reste pour le joueur, exclusif]
-    articles: ENIY_ARTICLES.map(a => [a[0], a[1], a[2], a[3], atheriaEniyPrix(a, p), a[5] > stade, a[6], a[0] == promo, atheriaEniyReste(a, p.server), atheriaEniyResteJoueur(a, p), !!a[9]]),
+    // ... puis [11] tendance du cours (-1, 0, 1), [12] stock de la semaine
+    articles: ENIY_ARTICLES.map(a => [a[0], a[1], a[2], a[3], atheriaEniyPrix(a, p), a[5] > stade, a[6], a[0] == promo, atheriaEniyReste(a, p.server), atheriaEniyResteJoueur(a, p), !!a[9],
+      typeof atheriaCoursTendance == 'function' ? atheriaCoursTendance(p.server, atheriaEniyCle(a)) : 0, atheriaEniyStock(a, p.server)]),
     // l'écran n'a la place que pour six bandes : ce que le joueur possède d'abord, puis ce qu'Eniy recherche
-    rachat: ENIY_RACHAT.map(r => [r[0], r[1], r[2] * (r[0] == recherche ? 2 : 1), r[3], atheriaEniyCompterRachat(p, r), r[0] == recherche])
+    rachat: ENIY_RACHAT.map(r => [r[0], r[1], atheriaEniyRachatPrix(r, p.server) * (r[0] == recherche ? 2 : 1), r[3], atheriaEniyCompterRachat(p, r), r[0] == recherche])
       .sort((x, y) => (y[4] > 0) - (x[4] > 0) || y[5] - x[5]),
+    // brocante (atheria_eco_marche.js) : lots d'occasion [id, objet SNBT, nom, nombre, prix, tendance], et l'offre d'Eniy
+    // pour ce que le joueur tient [objet SNBT, nom, nombre, prix proposé (0 = refusé), raison du refus]
+    brocante: typeof atheriaBrocanteListe == 'function' ? atheriaBrocanteListe(p.server) : [],
+    main: (function () {
+      var st = p.mainHandItem
+      if (st.isEmpty() || typeof atheriaBrocanteOffre != 'function') return null
+      var o = atheriaBrocanteOffre(p, st)
+      return [String(st.save(p.server.registryAccess()).toString()), typeof atheriaEchNom == 'function' ? atheriaEchNom(st) : String(st.id), st.getCount(), o.prix, o.raison || '']
+    })(),
     message: ecran ? ecran.message || '' : '',
     ok: ecran ? !!ecran.ok : false
   }
@@ -271,9 +314,10 @@ function atheriaEniyBouton(p, action, cle) {
     return 0
   }
   var ecran = {}
-  var r = action == 'vendre' ? atheriaEniyVendre(p, ecran) : atheriaEniyAcheter(p, cle, ecran)
+  var r = action == 'vendre' ? atheriaEniyVendre(p, ecran) : action == 'brocante_vendre' ? atheriaBrocanteVendre(p, ecran)
+    : action == 'brocante_acheter' ? atheriaBrocanteAcheter(p, parseInt(cle), ecran) : atheriaEniyAcheter(p, cle, ecran)
   // l'inventaire change au tick suivant (give) : la boutique se met à jour juste après
-  p.server.scheduleInTicks(2, () => atheriaEniyEcran(p, action, ecran))
+  p.server.scheduleInTicks(2, () => atheriaEniyEcran(p, action.indexOf('brocante') == 0 ? 'brocante' : action, ecran))
   return r
 }
 
@@ -292,7 +336,11 @@ ServerEvents.commandRegistry(event => {
   event.register(Commands.literal('eniy')
     .then(Commands.literal('acheter').then(Commands.argument('article', Arg.STRING.create(event))
       .executes(ctx => ctx.source.player ? atheriaEniyBouton(ctx.source.player, 'acheter', String(Arg.STRING.getResult(ctx, 'article'))) : 0)))
-    .then(Commands.literal('vendre').executes(ctx => ctx.source.player ? atheriaEniyBouton(ctx.source.player, 'vendre', null) : 0)))
+    .then(Commands.literal('vendre').executes(ctx => ctx.source.player ? atheriaEniyBouton(ctx.source.player, 'vendre', null) : 0))
+    // brocante : vendre ce qu'on tient, acheter un lot d'occasion
+    .then(Commands.literal('brocante_vendre').executes(ctx => ctx.source.player ? atheriaEniyBouton(ctx.source.player, 'brocante_vendre', null) : 0))
+    .then(Commands.literal('brocante_acheter').then(Commands.argument('lot', Arg.INTEGER.create(event))
+      .executes(ctx => ctx.source.player ? atheriaEniyBouton(ctx.source.player, 'brocante_acheter', String(Arg.INTEGER.getResult(ctx, 'lot'))) : 0))))
 })
 
 // arrivage du lundi annoncé même si personne n'achète (vérifié toutes les 5 minutes)
