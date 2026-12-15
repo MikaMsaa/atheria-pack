@@ -272,7 +272,7 @@ ServerEvents.commandRegistry(event => {
     atheriaHud(p, { t: 'ecran', genre: 'honneur', json: JSON.stringify({
       moi: p.username, prime: HONNEUR.rangs[0].bons, lundi: 7 * 86400000 - (maintenant % (7 * 86400000)),
       pied: 'Le podium de chaque classement reçoit des bons CAF et de l\'équipement. Chaque premier est mis à prix la semaine suivante.',
-      primes: cibles.length ? 'Têtes mises à prix : ' + cibles.map(n => n + ' (' + e.cibles[n].prime + ' bons)').join(', ') + '.' : '',
+      primes: (cibles.length ? 'Têtes mises à prix : ' + cibles.map(n => n + ' (' + e.cibles[n].prime + ' bons)').join(', ') + '. ' : '') + (typeof atheriaCoteTexte == 'function' ? atheriaCoteTexte(p.server, p.username) : ''),
       categories: HONNEUR.categories.map(c => {
         var cl = atheriaHonneurClasse(e, c[0]), rang = cl.map(x => x[0]).indexOf(p.username)
         return [c[0], c[1], c[2], cl.slice(0, 3), rang, rang >= 0 ? cl[rang][1] : 0, cl.length]
