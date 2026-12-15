@@ -9,8 +9,13 @@
 // cinématique, à terre, en spectateur ou en créatif, ni dans les 10 minutes qui suivent sa connexion. Quand l'heure
 // tombe mal, on réessaie chaque minute pendant 10 minutes, puis on attend la demi-heure suivante. La cible est prévenue
 // 1 minute avant (icône sablier).
-// Prime de traque : qui l'abat hors zone sûre (pas de son alliance) touche 10 bons + 5 par révélation tenue cette semaine
-// (40 au plus). Une fois par jour par cible, et une fois par jour par chasseur et par cible (pas d'arrangement entre amis).
+// Cagnotte sur sa tête (Mika 15/12, « équilibré pour éviter les abus, amusant et non frustrant ») : 10 bons au départ,
+// +5 par révélation tenue, 40 au plus. Qui l'abat prend la cagnotte (payée par le jeu, rien n'est pris au 1er) et elle
+// repart à 10. Le 1er abattu perd 10 % de ses points de la semaine (sa place peut changer de main) et n'est plus révélé
+// pendant 30 minutes. Celui qui garde sa cagnotte jusqu'au lundi la touche lui-même (atheria_honneur.js la lui remet).
+// Anti-abus : pas de cagnotte pour un allié, ni pour un ancien allié (alliance quittée depuis moins de 7 jours) ; un même
+// chasseur une fois par jour sur une même cible ; le tueur doit avoir porté au moins la moitié des dégâts reçus de joueurs
+// dans la dernière minute ; rien en zone sûre (ni pendant les 5 h de protection : le PvP y est déjà coupé).
 // Op : /traque etat | /traque maintenant (révèle tout de suite le 1er, garde-fous compris).
 var TRAQUE = {
   categorie: 'experience',
@@ -22,6 +27,9 @@ var TRAQUE = {
   zone: { rayon: 75, decalage: 60 }, // disque de 150 blocs ; la cible est à 60 blocs au plus du centre
   fumee: { dureeS: 120, vie: 40 },     // 2 minutes de fumée ; la fusée éclate après 40 ticks (environ 45 blocs plus haut)
   prime: { base: 10, parRevelation: 5, max: 40 },
+  mort: { perte: 0.10, repitMs: 30 * 60 * 1000 },
+  exAllieMs: 7 * 86400 * 1000,
+  degats: {},                        // cible -> { tireur: [dégâts, heure ms] }
   connexions: {},                    // nom -> heure de connexion (ms)
   fumees: []                         // [x, y, z, finMs]
 }
@@ -30,9 +38,25 @@ var ATHERIA_CARTE_TRAQUE = []        // [nom, x, z] montré sur la carte (atheri
 function atheriaTraqueEtat(server) {
   var e = null
   try { e = JSON.parse(String(server.persistentData.getString('atheria_traque') || '')) } catch (x) { e = null }
-  if (!e || e.semaine != atheriaEniySemaine()) e = { semaine: atheriaEniySemaine(), prochaine: Date.now() + TRAQUE.periodeMs, revelations: {}, payes: {} }
+  if (e && e.semaine != atheriaEniySemaine()) {
+    // lundi : chaque cagnotte encore debout revient à celui qui l'a portée
+    Object.keys(e.cagnottes || {}).forEach(nom => {
+      var c = e.cagnottes[nom]
+      if (c > TRAQUE.prime.base && typeof atheriaHonneurEtat == 'function') {
+        var h = atheriaHonneurEtat(server)
+        atheriaHonneurDonner(h, nom, c, [], 'Tu as gardé ta cagnotte de traque jusqu\'au lundi')
+        atheriaHonneurEcrire(server, h)
+      }
+    })
+    e = null
+  }
+  if (!e) {
+    e = { semaine: atheriaEniySemaine(), prochaine: Date.now() + TRAQUE.periodeMs, cagnottes: {}, payes: {}, repit: {} }
+    atheriaTraqueEcrire(server, e)   // écrit tout de suite : la cagnotte du lundi n'est remise qu'une fois
+  }
   if (!e.payes) e.payes = {}
-  if (!e.revelations) e.revelations = {}
+  if (!e.cagnottes) e.cagnottes = {}
+  if (!e.repit) e.repit = {}
   return e
 }
 function atheriaTraqueEcrire(server, e) { server.persistentData.putString('atheria_traque', JSON.stringify(e)) }
@@ -59,13 +83,14 @@ function atheriaTraqueRefus(p) {
 }
 
 function atheriaTraquePrime(e, nom) {
-  return Math.min(TRAQUE.prime.max, TRAQUE.prime.base + TRAQUE.prime.parRevelation * (e.revelations[nom] || 0))
+  return e.cagnottes[nom] || TRAQUE.prime.base
 }
 
 function atheriaTraqueReveler(server, p, e) {
   var a = Math.random() * 2 * Math.PI, d = Math.random() * TRAQUE.zone.decalage
   var cx = Math.round(p.x + Math.cos(a) * d), cz = Math.round(p.z + Math.sin(a) * d)
-  e.revelations[p.username] = (e.revelations[p.username] || 0) + 1
+  // la cagnotte grossit à chaque révélation (la première la pose à 10)
+  e.cagnottes[p.username] = e.cagnottes[p.username] ? Math.min(TRAQUE.prime.max, e.cagnottes[p.username] + TRAQUE.prime.parRevelation) : TRAQUE.prime.base
   var prime = atheriaTraquePrime(e, p.username)
   ATHERIA_CARTE_TRAQUE = [[p.username, cx, cz]]
   TRAQUE.fumees = [[cx, Math.round(p.y), cz, Date.now() + TRAQUE.fumee.dureeS * 1000]]
@@ -112,6 +137,7 @@ ServerEvents.tick(event => {
     return
   }
   var refus = p ? atheriaTraqueRefus(p) : 'absent'
+  if (!refus && (e.repit[nom] || 0) > now) refus = 'répit'
   if (!refus) {
     atheriaTraqueReveler(server, p, e)
     e.prochaine = now + TRAQUE.periodeMs
@@ -125,28 +151,78 @@ ServerEvents.tick(event => {
 
 PlayerEvents.loggedIn(event => { TRAQUE.connexions[event.player.username] = Date.now() })
 
-// prime de traque
+// dégâts reçus de joueurs par le 1er (pour savoir qui l'a vraiment abattu)
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent', event => {
+  try {
+    var v = event.getEntity()
+    if (!v.isPlayer() || v.level.isClientSide()) return
+    var k = event.getSource().actual
+    if (!k || !k.isPlayer() || String(k.uuid) == String(v.uuid)) return
+    var d = TRAQUE.degats[v.username] || (TRAQUE.degats[v.username] = {}), now = Date.now()
+    var x = d[k.username]
+    d[k.username] = [(x && now - x[1] < 60000 ? x[0] : 0) + event.getAmount(), now]
+  } catch (err) {}
+})
+
+// alliance de chaque joueur connecté, pour reconnaître un ancien allié (alliance quittée depuis moins de 7 jours)
+function atheriaTraqueAlliances(server) {
+  var e = atheriaTraqueEtat(server), now = Date.now(), change = false
+  if (!e.equipes) e.equipes = {}
+  server.players.forEach(p => {
+    var a = typeof atheriaAllianceEquipe == 'function' ? atheriaAllianceEquipe(p) : null
+    var id = a ? a.id : '', m = e.equipes[p.username]
+    if (!m) { e.equipes[p.username] = { id: id, ancien: '', quitte: 0 }; change = true; return }
+    if (m.id != id) { if (m.id) { m.ancien = m.id; m.quitte = now } m.id = id; change = true }
+  })
+  if (change) atheriaTraqueEcrire(server, e)
+}
+ServerEvents.tick(event => { if (event.server.tickCount % 1200 == 600) atheriaTraqueAlliances(event.server) })
+
+function atheriaTraqueExAllie(e, a, b) {
+  var ma = (e.equipes || {})[a], mb = (e.equipes || {})[b], now = Date.now()
+  if (!ma || !mb) return false
+  if (ma.ancien && ma.ancien == mb.id && now - ma.quitte < TRAQUE.exAllieMs) return true
+  if (mb.ancien && mb.ancien == ma.id && now - mb.quitte < TRAQUE.exAllieMs) return true
+  return false
+}
+
+// cagnotte de traque
 EntityEvents.death('minecraft:player', event => {
   var v = event.entity, src = event.source, k = src ? src.player : null
+  var degats = TRAQUE.degats[v.username] || {}
+  delete TRAQUE.degats[v.username]
   if (!k || !k.isPlayer() || k.uuid.equals(v.uuid)) return
   var server = k.server
   if (atheriaTraquePremier(server) != v.username) return
   if (typeof atheriaZoneSure == 'function' && atheriaZoneSure(v.level, v.x, v.z) != null) return
-  if (typeof atheriaMemeAlliance == 'function' && atheriaMemeAlliance(k, v)) return
-  var e = atheriaTraqueEtat(server), jour = typeof atheriaHonneurJour == 'function' ? atheriaHonneurJour() : String(Math.floor(Date.now() / 86400000))
+  var refuser = t => atheriaHudAction(k, 'minecraft:skeleton_skull', t, 'ambre')
+  if (typeof atheriaMemeAlliance == 'function' && atheriaMemeAlliance(k, v)) return refuser('Pas de cagnotte entre alliés.')
+  var e = atheriaTraqueEtat(server)
+  atheriaTraqueAlliances(server)
+  e = atheriaTraqueEtat(server)
+  if (atheriaTraqueExAllie(e, k.username, v.username)) return refuser('Vous étiez alliés il y a moins de 7 jours : pas de cagnotte.')
+  var total = 0, now = Date.now()
+  Object.keys(degats).forEach(n => { if (now - degats[n][1] < 60000) total += degats[n][0] })
+  var mien = degats[k.username] && now - degats[k.username][1] < 60000 ? degats[k.username][0] : 0
+  if (total > 0 && mien < total / 2) return refuser('Tu n\'as pas porté l\'essentiel des coups : pas de cagnotte.')
+  var jour = typeof atheriaHonneurJour == 'function' ? atheriaHonneurJour() : String(Math.floor(now / 86400000))
   if (e.payes.jour != jour) e.payes = { jour: jour }
-  if (e.payes['c|' + v.username] || e.payes[k.username + '|' + v.username]) {
-    atheriaHudAction(k, 'minecraft:skeleton_skull', 'Sa prime de traque a déjà été payée aujourd\'hui.', 'ambre')
-    return
-  }
+  if (e.payes[k.username + '|' + v.username]) return refuser('Tu as déjà pris sa cagnotte aujourd\'hui.')
   var prime = atheriaTraquePrime(e, v.username)
-  e.payes['c|' + v.username] = 1
   e.payes[k.username + '|' + v.username] = 1
+  e.cagnottes[v.username] = TRAQUE.prime.base
+  e.repit[v.username] = now + TRAQUE.mort.repitMs
   atheriaTraqueEcrire(server, e)
+  // le 1er perd 10 % de ses points de la semaine
+  try {
+    var h = atheriaHonneurEtat(server), sc = h.scores[TRAQUE.categorie] || {}
+    if (sc[v.username]) { sc[v.username] = Math.floor(sc[v.username] * (1 - TRAQUE.mort.perte)); atheriaHonneurEcrire(server, h) }
+  } catch (err) { console.warn('[Atheria traque] perte : ' + err) }
   server.runCommandSilent('give ' + k.username + ' atheria:bon_caf ' + prime)
   if (typeof atheriaEcoNoter == 'function') atheriaEcoNoter(k, 'prime_traque', prime)
-  atheriaHudBanniere(k, 'quete', 'Traque', v.username + ' est tombé', prime + ' bons CAF pour avoir abattu le premier de la semaine.')
-  atheriaHudRadioTous(server, 'primes', '« ' + k.username + ' a abattu ' + v.username + ', premier de la semaine : ' + prime + ' bons CAF. »')
+  atheriaHudBanniere(k, 'quete', 'Traque', v.username + ' est tombé', 'Tu prends sa cagnotte : ' + prime + ' bons CAF.')
+  server.scheduleInTicks(60, () => { if (v.isAlive()) atheriaHudBanniere(v, 'danger', 'Traque', 'Tu es tombé', 'Ta cagnotte repart à ' + TRAQUE.prime.base + ' bons et tu perds 10 % de tes points. 30 minutes sans être repéré.') })
+  atheriaHudRadioTous(server, 'primes', '« ' + k.username + ' a abattu ' + v.username + ', premier de la semaine, et prend sa cagnotte : ' + prime + ' bons CAF. »')
   ATHERIA_CARTE_TRAQUE = []
   TRAQUE.fumees = []
 })
@@ -158,7 +234,7 @@ ServerEvents.commandRegistry(event => {
       var server = ctx.source.server, e = atheriaTraqueEtat(server), nom = atheriaTraquePremier(server)
       var p = nom ? server.getPlayerList().getPlayerByName(nom) : null
       ctx.source.sendSystemMessage(Text.of('Traque : 1er ' + (nom || 'aucun') + (p ? ' (connecté, ' + (atheriaTraqueRefus(p) || 'révélable') + ')' : '') +
-        ', prochaine dans ' + Math.round((e.prochaine - Date.now()) / 60000) + ' min, révélations ' + JSON.stringify(e.revelations)))
+        ', prochaine dans ' + Math.round((e.prochaine - Date.now()) / 60000) + ' min, cagnottes ' + JSON.stringify(e.cagnottes) + ', répit ' + JSON.stringify(e.repit)))
       return 1
     }))
     .then(Commands.literal('maintenant').executes(ctx => {
