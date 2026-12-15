@@ -59,6 +59,8 @@ function atheriaCoteEtat(server) {
   var e = atheriaJsonLire(server, 'atheria_cote') || {}
   if (!e.j) e.j = {}
   if (!e.rep) e.rep = { jour: '' }
+  // JSON relu par Rhino : des doubles (« 1170.0 ») ; entiers pour les textes
+  Object.keys(e.j).forEach(n => { var x = e.j[n]; x.c = x.c | 0; x.n = x.n | 0 })
   return e
 }
 function atheriaCoteEcrire(server, e) { server.persistentData.putString('atheria_cote', JSON.stringify(e)) }
@@ -79,6 +81,8 @@ function atheriaTraqueEtat(server) {
   }
   if (!e) { e = { semaine: atheriaEniySemaine(), prochaine: Date.now() + TRAQUE.periodeMs }; atheriaTraqueEcrire(server, e) }
   ;['primes', 'revel', 'payes', 'repit', 'equipes', 'fuyards', 'avis', 'revelee'].forEach(k => { if (!e[k]) e[k] = {} })
+  Object.keys(e.primes).forEach(n => { e.primes[n] = e.primes[n] | 0 })
+  Object.keys(e.revel).forEach(n => { e.revel[n] = e.revel[n] | 0 })
   return e
 }
 function atheriaTraqueEcrire(server, e) { server.persistentData.putString('atheria_traque', JSON.stringify(e)) }
@@ -144,7 +148,7 @@ function atheriaTraqueRefus(p, e) {
 
 function atheriaTraquePrime(server, e, nom, rang) {
   var I = atheriaTraqueIndice(server, e)
-  return Math.round((TRAQUE.rangs[rang].base + TRAQUE.parRevelation * (e.revel[nom] || 0)) * I)
+  return Math.round((TRAQUE.rangs[rang].base + TRAQUE.parRevelation * (e.revel[nom] || 0)) * I) | 0
 }
 
 function atheriaTraqueReveler(server, p, rang, e) {
@@ -191,6 +195,7 @@ ServerEvents.tick(event => {
   Object.keys(TRAQUE.revelerVite).forEach(nom => {
     var p = server.getPlayerList().getPlayerByName(nom), top = atheriaTraqueTop(server), r = top.indexOf(nom)
     if (!p || r < 0) { delete TRAQUE.revelerVite[nom]; return }
+    if (Date.now() - (TRAQUE.connexions[nom] || 0) < 30000) return     // le temps que son monde charge
     if (!atheriaTraqueRefus(p, e)) { atheriaTraqueReveler(server, p, r, e); ecrire = true }
   })
   if (now >= e.prochaine - TRAQUE.avisMs) {
@@ -311,7 +316,7 @@ EntityEvents.death('minecraft:player', event => {
     gain = COTE.k(ck) * (1 - attendu) * facteur
     if (rang >= 0) gain += TRAQUE.rangs[rang].bonus * facteur
     perte = Math.min(cv.c - COTE.plancher, gain * COTE.perteVictime)
-    gain = Math.round(gain); perte = Math.max(0, Math.round(perte))
+    gain = Math.round(gain) | 0; perte = Math.max(0, Math.round(perte)) | 0
     ck.c += gain; cv.c -= perte
   }
   atheriaCoteEcrire(server, c)
@@ -399,6 +404,11 @@ function atheriaTraqueFuites(server, e) {
 }
 
 // ---------------------------------------------------------------- texte du tableau d'honneur
+// [nom, prime] des traqués qui ont une prime en cours, dans l'ordre du top 3
+function atheriaTraqueAvis(server) {
+  var e = atheriaTraqueEtat(server)
+  return atheriaTraqueTop(server).filter(n => e.primes[n] > 0).map(n => [n, e.primes[n]])
+}
 function atheriaCoteTexte(server, moi) {
   var cl = atheriaCoteClasse(server), top = atheriaTraqueTop(server), e = atheriaTraqueEtat(server), c = atheriaCoteEtat(server)
   var t = top.length ? 'Cote de combat : ' + top.map((n, i) => (i + 1) + '. ' + n + ' (' + c.j[n].c + (e.primes[n] ? ', ' + e.primes[n] + ' bons' : '') + ')').join(', ') + '.' : 'Cote de combat : pas encore de top 3.'
