@@ -31,11 +31,21 @@ function atheriaPrimeLue(joueur) {
   return prime
 }
 
+// Revue du 15/12 : l'auteur vient de atheria_combat_credit.js (avec First Aid, la mort d'un joueur mis à terre n'a plus
+// d'auteur et rien n'était compté). Les deux systèmes se complètent : un combat qui compte pour la cote (adversaire
+// classé, pas de répétition, pas à la sortie d'une zone sûre) est un duel, et abattre un traqué qui porte une prime est
+// la traque ; ni l'un ni l'autre n'est un meurtre. Tout ce que la cote refuse reste un meurtre : s'en prendre aux
+// joueurs du bas du classement, à la même victime trois fois dans la journée, à celui qui sort d'une zone sûre.
+// Sans cela, à dix joueurs, tout joueur actif en combat serait « recherché » en permanence.
+// PRIME_DUELS_COMPTENT = true rétablit l'ancienne règle (toute mort de joueur compte).
+var PRIME_DUELS_COMPTENT = false
 EntityEvents.death('minecraft:player', event => {
-  var src = event.source
-  var tueur = src ? src.player : null
-  if (!tueur || !tueur.isPlayer() || tueur.uuid.equals(event.entity.uuid)) return
-  atheriaPrimeMeurtre(tueur, event.entity)
+  var src = event.source, v = event.entity
+  var tueur = typeof atheriaCombatTueur == 'function' ? atheriaCombatTueur(v, src, 'meurtre') : (src ? src.player : null)
+  if (!tueur || !tueur.isPlayer() || tueur.uuid.equals(v.uuid)) return
+  if (typeof atheriaMemeAlliance == 'function' && atheriaMemeAlliance(tueur, v)) return
+  if (atheriaPrimeLue(v) <= 0 && !PRIME_DUELS_COMPTENT && typeof atheriaTraqueMeurtre == 'function' && !atheriaTraqueMeurtre(v, src)) return
+  atheriaPrimeMeurtre(tueur, v)
 })
 
 function atheriaPrimeMeurtre(tueur, victime) {
