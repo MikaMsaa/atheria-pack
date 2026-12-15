@@ -47,6 +47,8 @@ function atheriaCarteAllies(p) {
   var l = []
   // cibles d'une soirée live (la Reine de atheria_live_zamani.js) : [nom, x, z, '', 'cible'], visibles de tous
   ;(ATHERIA_CARTE_CIBLES || []).forEach(c => l.push([String(c[0]), Math.round(c[1]), Math.round(c[2]), '', 'cible']))
+  // premier de la semaine repéré (atheria_honneur_traque.js) : sa zone, visible de tous pendant 2 minutes
+  if (typeof ATHERIA_CARTE_TRAQUE != 'undefined') ATHERIA_CARTE_TRAQUE.forEach(c => l.push([String(c[0]), Math.round(c[1]), Math.round(c[2]), '', 'cible']))
   try {
     var a = typeof atheriaAlliance == 'function' ? atheriaAlliance(p) : null
     if (!a || a.id == String(p.uuid)) return l
