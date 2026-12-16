@@ -109,7 +109,7 @@ function atheriaTraqueIndice(server, e) {
       if (!f.exists()) continue
       String(TRAQUE_FU['readFileToString(java.io.File,java.lang.String)'](f, 'UTF-8')).split('\n').forEach(l => {
         if (!l) return
-        try { var o = JSON.parse(l); if (o.m > 0 && o.s != 'solde' && !/^prime_traque/.test(o.s)) gains[o.j] = (gains[o.j] || 0) + o.m } catch (x) {}
+        try { var o = JSON.parse(l); if (o.m > 0 && o.s != 'solde' && o.s != 'echange_remboursement' && !/^prime_traque/.test(o.s)) gains[o.j] = (gains[o.j] || 0) + o.m } catch (x) {}
       })
     }
   } catch (x) { console.warn('[Atheria traque] indice : ' + x) }

@@ -33,7 +33,7 @@ function atheriaEcoNoter(p, source, montant) {
   try {
     if (!montant) return
     // bilan de session (atheria_bilan.js) : bons gagnés depuis la connexion
-    if (montant > 0 && String(source) != 'solde' && p && p.persistentData) p.persistentData.putInt('atheria_bilan_bons', p.persistentData.getInt('atheria_bilan_bons') + Math.round(montant))
+    if (montant > 0 && String(source) != 'solde' && String(source) != 'echange_remboursement' && p && p.persistentData) p.persistentData.putInt('atheria_bilan_bons', p.persistentData.getInt('atheria_bilan_bons') + Math.round(montant))
     var l = { t: Date.now(), j: String(p.username || p), s: String(source), m: Math.round(montant) }
     ECO_FU['writeStringToFile(java.io.File,java.lang.String,java.lang.String,boolean)'](atheriaEcoFichier(atheriaEcoJour()), JSON.stringify(l) + '\n', 'UTF-8', true)
   } catch (e) {
@@ -57,8 +57,8 @@ function atheriaEcoRachatDeja(p) {
   return d.getInt('atheria_eco_rachat')
 }
 
-// brut = ce qu'Eniy paierait plein tarif ; renvoie { paye, taux } et compte la vente dans la semaine du joueur
-function atheriaEcoRachat(p, brut) {
+// ce que le joueur toucherait pour « brut » bons de rachat, sans rien compter (pour afficher le vrai prix avant la vente)
+function atheriaEcoRachatApercu(p, brut) {
   var deja = atheriaEcoRachatDeja(p), reste = brut, paye = 0, pos = deja
   ECO.rachatPaliers.forEach(t => {
     if (reste <= 0 || pos >= t[0]) return
@@ -68,26 +68,30 @@ function atheriaEcoRachat(p, brut) {
     pos += part
   })
   paye = Math.floor(paye)
-  p.persistentData.putInt('atheria_eco_rachat', deja + brut)
   var taux = 1
   for (var i = 0; i < ECO.rachatPaliers.length; i++) if (deja + brut <= ECO.rachatPaliers[i][0] || i == ECO.rachatPaliers.length - 1) { taux = ECO.rachatPaliers[i][1]; break }
   return { paye: paye, taux: taux, reduit: paye < brut }
 }
+// brut = ce qu'Eniy paierait plein tarif ; renvoie { paye, taux } et compte la vente dans la semaine du joueur
+function atheriaEcoRachat(p, brut) {
+  var r = atheriaEcoRachatApercu(p, brut)
+  p.persistentData.putInt('atheria_eco_rachat', atheriaEcoRachatDeja(p) + brut)
+  return r
+}
 
 // ---------------------------------------------------------------- plafond du tableau d'échange
-// prix maximum (bons) pour « n » exemplaires de cet objet, ou 0 si Eniy ne le vend pas (pas de plafond)
-function atheriaEcoPrixMaxEchange(stack) {
+// prix maximum (bons) pour « n » exemplaires de cet objet, ou 0 si Eniy ne le vend pas (pas de plafond).
+// Revue du 16/12 : le plafond suit le prix d'Eniy du moment (il restait calé sur le prix écrit d'avant le marché vivant).
+function atheriaEcoPrixMaxEchange(stack, server) {
   try {
-    var id = String(stack.id), n = stack.getCount()
-    if (typeof ENIY_ARTICLES === 'undefined') return 0
+    var n = stack.getCount()
+    if (typeof ENIY_ARTICLES === 'undefined' || typeof atheriaCleObjet !== 'function') return 0
+    var cle = atheriaCleObjet(stack)
     for (var i = 0; i < ENIY_ARTICLES.length; i++) {
-      var a = ENIY_ARTICLES[i], objet = String(a[2])
-      var base = objet.split('[')[0]
-      if (base != id) continue
-      // munitions TaCZ : même objet pour tous les calibres, on compare le calibre
-      if (objet.indexOf('AmmoId') >= 0 && ('' + stack.getComponentsPatch()).indexOf(objet.match(/AmmoId:"([^"]+)"/)[1]) < 0) continue
-      var unite = a[4] / a[3]
-      return Math.max(1, Math.ceil(unite * n * (a[9] ? ECO.echangeFacteurExclusif : ECO.echangeFacteur)))
+      var a = ENIY_ARTICLES[i]
+      if (atheriaEniyCle(a) != cle) continue
+      var lot = server && typeof atheriaEniyPrixServeur === 'function' ? atheriaEniyPrixServeur(a, server, false) : a[4]
+      return Math.max(1, Math.ceil(lot / a[3] * n * (a[9] ? ECO.echangeFacteurExclusif : ECO.echangeFacteur)))
     }
   } catch (e) {
     console.error('[Atheria économie] plafond échange : ' + e)
@@ -120,6 +124,7 @@ function atheriaEcoRapport(src, jours) {
       try { l = JSON.parse(String(lignes.get(i))) } catch (e) { continue }
       if (l.s == 'solde') { if (!soldes[l.j] || soldes[l.j].t < l.t) soldes[l.j] = l; continue }
       gains[l.s] = (gains[l.s] || 0) + l.m
+      if (l.s == 'echange_remboursement') continue   // des bons mis de côté qui reviennent : ni gain ni dépense
       if (l.m > 0) { total += l.m; joueurs[l.j] = (joueurs[l.j] || 0) + l.m } else depenses -= l.m
     }
   }

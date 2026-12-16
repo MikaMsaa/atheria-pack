@@ -113,7 +113,9 @@ function atheriaEniyRecherche() {
 }
 
 // ventes de la semaine, pour tout le serveur : { cle: nombre } (remis à zéro au changement de semaine)
+// et ce qu'Eniy a appris : f_<article> facteur de stock, g_<article> facteur de prix, r_<article> réassort du jeudi
 var ENIY_SERVEUR = { srv: null }
+var ENIY_APPRENTISSAGE_MIN = 10   // ventes de la semaine, tous articles, pour qu'Eniy en tire une leçon
 function atheriaEniyVentes(server) {
   server = server || ENIY_SERVEUR.srv
   var pd = server.persistentData, w = atheriaEniySemaine()
@@ -121,16 +123,25 @@ function atheriaEniyVentes(server) {
     var avant = pd.contains('atheria_eniy'), vieux = avant ? pd.getCompound('atheria_eniy') : null
     var c = new (Java.loadClass('net.minecraft.nbt.CompoundTag'))()
     c.putInt('semaine', w)
-    // Eniy ajuste ses commandes à la demande (marché vivant, Mika 16/12) : ce qui est parti en entier revient en plus
-    // grand nombre (+25 %, jusqu'au double), ce qui ne part pas revient en plus petit nombre (-15 %, pas sous la moitié)
+    // Eniy ajuste ses commandes à la demande (marché vivant, Mika 16/12 ; règles dans atheria_eco_regles.js) : ce qui est
+    // parti en entier revient en plus grand nombre et un peu plus cher, ce qui ne part pas en plus petit nombre et moins cher
+    // une semaine presque sans client (serveur fermé, avant l'ouverture) n'apprend rien : sinon tous les stocks et les
+    // prix seraient déjà au plancher le jour où les joueurs arrivent
+    var clients = 0
+    if (vieux) ENIY_ARTICLES.forEach(a => { clients += vieux.getInt(a[0]) })
     ENIY_ARTICLES.forEach(a => {
       var f = vieux && vieux.contains('f_' + a[0]) ? vieux.getDouble('f_' + a[0]) : 1
-      if (vieux && vieux.getInt('semaine') == w - 1) {
-        var stock = Math.max(1, Math.round(a[7] * f)), vendu = vieux.getInt(a[0])
-        f = vendu >= stock ? f * 1.25 : vendu < stock * 0.25 ? f * 0.85 : f + (1 - f) * 0.2
-      }
-      c.putDouble('f_' + a[0], Math.max(0.5, Math.min(2, f)))
+      var g = vieux && vieux.contains('g_' + a[0]) ? vieux.getDouble('g_' + a[0]) : 1
+      if (vieux && vieux.getInt('semaine') == w - 1 && clients >= ENIY_APPRENTISSAGE_MIN) {
+        var r = ECOR.eniySemaine(f, g, vieux.getInt(a[0]), Math.max(1, Math.round(a[7] * f)) + vieux.getInt('r_' + a[0]))
+        f = r.f; g = r.g
+      } else if (vieux) { f += (1 - f) * 0.2; g += (1 - g) * 0.2 }   // serveur fermé plus d'une semaine : retour vers la normale
+      c.putDouble('f_' + a[0], f)
+      c.putDouble('g_' + a[0], g)
     })
+    // Revue du 16/12 : cette ligne avait disparu. Sans elle la nouvelle semaine n'était jamais enregistrée : les stocks ne
+    // revenaient pas le lundi et la radio répétait « Arrivage du lundi » toutes les 5 minutes.
+    pd.put('atheria_eniy', c)
     if (avant && typeof atheriaRadio === 'function') atheriaRadio(server, 'Eniy : « Arrivage du lundi ! Stocks refaits, prix revus. Les premiers servis sont les mieux servis. »')
   }
   return pd.getCompound('atheria_eniy')
@@ -138,26 +149,36 @@ function atheriaEniyVentes(server) {
 function atheriaEniyVendu(a, server) { return atheriaEniyVentes(server).getInt(a[0]) }
 function atheriaEniyStock(a, server) {
   var v = atheriaEniyVentes(server), f = v.contains('f_' + a[0]) ? v.getDouble('f_' + a[0]) : 1
-  return Math.max(1, Math.round(a[7] * f))
+  return Math.max(1, Math.round(a[7] * f)) + v.getInt('r_' + a[0])
 }
 function atheriaEniyReste(a, server) { return Math.max(0, atheriaEniyStock(a, server) - atheriaEniyVendu(a, server)) }
+
+// réassort du jeudi à 18 h (heure de La Réunion) : ce qui est presque épuisé revient en partie, sauf les exclusifs
+function atheriaEniyReassort(server) {
+  var v = atheriaEniyVentes(server)
+  if (v.getInt('jeudi')) return 0
+  var pos = ((Date.now() + 4 * 3600 * 1000 + 3 * 86400 * 1000) % (7 * 86400 * 1000)) / 86400000
+  if (pos < ECOR.eniy.reassort.jour) return 0
+  var noms = []
+  ENIY_ARTICLES.forEach(a => {
+    if (a[9]) return
+    var plus = ECOR.eniyReassort(v.getInt(a[0]), atheriaEniyStock(a, server))
+    if (plus > 0) { v.putInt('r_' + a[0], plus); noms.push(a[1]) }
+  })
+  v.putInt('jeudi', 1)
+  server.persistentData.put('atheria_eniy', v)
+  if (noms.length && typeof atheriaRadio === 'function') atheriaRadio(server, 'Eniy : « Réassort du jeudi ! ' + (noms.length <= 2 ? noms.join(' et ') : noms.length + ' articles') + ' de retour sur l\'étal. Y en aura pas pour tout le monde. »')
+  return noms.length
+}
 
 // clé de marché d'un article (atheria_eco_marche.js) : tacz:ammo{tacz:9mm} pour les munitions
 function atheriaEniyCle(a) {
   var m = String(a[2]).match(/(AmmoId|GunId):"([^"]+)"/)
   return String(a[2]).split('[')[0] + (m ? '{' + m[2] + '}' : '')
 }
-// prix de base de l'article : le cours de l'objet sur le marché, plus la marge d'Eniy ; à défaut le prix écrit plus haut
-var ENIY_MARGE = 1.35
-function atheriaEniyBase(a, server) {
-  var u = server && typeof atheriaCours == 'function' ? atheriaCours(server, atheriaEniyCle(a)) : 0
-  return u > 0 ? Math.max(1, u * a[3] * ENIY_MARGE) : a[4]
-}
-// prix d'un lot qu'Eniy rachète : 45 % du cours, à défaut le prix écrit
-function atheriaEniyRachatPrix(r, server) {
-  var u = server && typeof atheriaCours == 'function' ? atheriaCours(server, r[0]) : 0
-  return u > 0 ? Math.max(1, Math.round(u * r[3] * 0.45)) : r[2]
-}
+// Ce qu'Eniy paie au comptoir (spores, trophées, cuir) : le prix écrit, toujours. Revue du 16/12 : ces prix suivaient le
+// cours (45 %), donc deux joueurs pouvaient les faire monter en se vendant l'objet, et plusieurs lignes avaient perdu un bon.
+function atheriaEniyRachatPrix(r, server) { return r[2] }
 
 // achats du joueur cette semaine, par article
 function atheriaEniyAchats(p) {
@@ -171,16 +192,20 @@ function atheriaEniyAchats(p) {
 }
 function atheriaEniyResteJoueur(a, p) { return Math.max(0, a[8] - atheriaEniyAchats(p).getInt(a[0])) }
 
-function atheriaEniyPrix(a, p) {
-  var f = 0.85 + atheriaEniyHash(a[0] + atheriaEniySemaine()) * 0.3
-  // plus l'article part, plus il est cher (jusqu'à +50 %)
-  if (p) f *= 1 + 0.5 * Math.min(1, atheriaEniyVendu(a, p.server) / atheriaEniyStock(a, p.server))
-  // quand les joueurs ont beaucoup de bons, tout coûte un peu plus (atheria_eco_marche.js)
-  if (p && typeof atheriaIndiceMonnaie == 'function') f *= atheriaIndiceMonnaie(p.server)
-  if (a[0] == atheriaEniyPromo()) f *= 0.6
-  if (p && p.tags.contains('skill_debrouille_1')) f *= 0.9   // compétence « Marchandage »
-  return Math.max(1, Math.round((p ? atheriaEniyBase(a, p.server) : a[4]) * f))
+// Prix d'un article (règles : ECOR.eniyPrix). Le cours de l'objet, la marge d'Eniy, l'humeur de la semaine (±15 %), la
+// rareté (jusqu'à +50 % quand le stock part), ce qu'il a appris de la demande, l'indice de la monnaie ; le tout dans un
+// couloir de 0,6 à 2,2 fois le prix normal ; puis la promotion et le marchandage.
+// auMieux : le prix le plus bas qu'un joueur peut obtenir en ce moment (pour la brocante et le plafond du tableau).
+function atheriaEniyPrixServeur(a, server, auMieux, p) {
+  var cle = atheriaEniyCle(a), v = atheriaEniyVentes(server)
+  return ECOR.eniyPrix({
+    ref: atheriaValeurRef(cle), cours: atheriaCours(server, cle), n: a[3],
+    hasard: atheriaEniyHash(a[0] + atheriaEniySemaine()), vendu: v.getInt(a[0]), stock: atheriaEniyStock(a, server),
+    demande: v.contains('g_' + a[0]) ? v.getDouble('g_' + a[0]) : 1, indice: atheriaIndiceMonnaie(server),
+    promo: a[0] == atheriaEniyPromo(), marchandage: !!auMieux || !!(p && p.tags.contains('skill_debrouille_1')), secours: a[4]
+  })
 }
+function atheriaEniyPrix(a, p) { return p ? atheriaEniyPrixServeur(a, p.server, false, p) : a[4] }
 
 function atheriaEniyStade(p) {
   var sb = p.server.scoreboard, o = sb.getObjective('atheria_stade')
@@ -348,6 +373,7 @@ ServerEvents.tick(event => {
   if (event.server.tickCount % 6000 != 1500) return
   ENIY_SERVEUR.srv = event.server
   atheriaEniyVentes(event.server)
+  atheriaEniyReassort(event.server)
 })
 
 // exclusifs « Ali Baba » : nulle part ailleurs que chez Eniy (ni coffres, ni recettes)

@@ -5,27 +5,28 @@
 // d'Albion et du Grand Exchange d'OSRS (moyenne des ventes réelles, bornée autour de la valeur), la brocante des marchands de
 // Tarkov (ils rachètent n'importe quoi bien en dessous du cours et le revendent au-dessus : la marge détruit des bons).
 //
-// 1. VALEUR DE RÉFÉRENCE (atheria_eco_valeurs.js, généré) : pour chaque objet, le moins cher entre le fabriquer (vraies
-//    recettes du jeu, matières premières réglées pour un monde où les grottes sont dangereuses, +15 % pour l'atelier) et le
+// 1. VALEUR DE RÉFÉRENCE (atheria_eco_valeurs.js, généré) : pour chaque objet, le moins cher entre le ramasser (matière
+//    première réglée), le fabriquer (vraies recettes du jeu, ingrédients au prix du marché, +15 % pour l'atelier) et le
 //    trouver (rareté dans les 30 713 coffres de la carte, × utilité : armes ×4, protections ×2,5, soins ×2, bric-à-brac ×0,3).
-// 2. COURS (atheriaCours) : la moyenne glissante des vraies ventes entre joueurs (tableau d'échange, brocante), bornée entre
-//    0,5 et 3 fois la valeur de référence. Tant qu'il y a moins de 3 ventes, il se rapproche de la valeur pas à pas.
-//    Tendance (▲ ▼) : cours du jour face à celui d'il y a 3 jours.
-// 3. INDICE DE LA MONNAIE (atheriaIndiceMonnaie) : quand les joueurs actifs ont en moyenne beaucoup de bons, les prix d'Eniy
-//    montent (racine du rapport, 0,85 à 1,6) : les bons gardent leur valeur même quand l'argent coule à flots.
+// 2. COURS (atheriaCours) : il part de la valeur de référence et suit les vraies ventes entre joueurs (tableau d'échange,
+//    brocante), entre 0,5 et 3 fois la valeur. Tendance (▲ ▼) : cours du jour face à celui d'il y a 3 jours.
+// 3. INDICE DE LA MONNAIE (atheriaIndiceMonnaie) : quand le joueur médian porte beaucoup de bons, les prix d'Eniy montent
+//    (racine du rapport, 0,85 à 1,6) : les bons gardent leur valeur même quand l'argent coule à flots.
 // 4. BROCANTE D'ENIY : il rachète presque tout ce qu'on lui tend (40 % du cours, rachat dégressif de la semaine compris)
 //    et le revend à 115 % du cours : un objet trouvé en double sert à un autre, et la marge sort des bons du jeu.
+// Les règles chiffrées (bornes, garde-fous contre la manipulation, couloir des prix) sont dans atheria_eco_regles.js (ECOR),
+// en fonctions pures que le simulateur rejoue. Ce fichier-ci fait le lien avec le jeu.
 var MARCHE_ECO = {
-  ema: 0.3,                 // poids d'une vente dans le cours
-  bornes: [0.5, 3],         // le cours reste entre 0,5 et 3 fois la valeur de référence
-  confiance: 3,             // nombre de ventes pour que le cours ne dépende plus que des ventes
-  tendanceJours: 3,
-  monnaie: { ref: 150, min: 0.85, max: 1.6 },
-  brocante: { max: 30, duree: 7 * 86400000, rachat: 0.40, revente: 1.15, minUnite: 0.05, minLot: 1, plafondSemaine: 150 }
+  brocante: { max: 30, duree: 7 * 86400000, minLot: 1, plafondSemaine: 150 }
 }
+// objets dont l'identifiant ne dit pas ce qu'ils sont (une potion de soin et une fiole d'eau, un livre Tranchant V et un
+// livre sans intérêt) : pas de cours, pas de brocante, pas de demande au tableau ; ils se vendent au tableau à prix libre
+var MARCHE_VARIABLES = ['minecraft:potion', 'minecraft:splash_potion', 'minecraft:lingering_potion', 'minecraft:tipped_arrow', 'minecraft:enchanted_book',
+  'minecraft:suspicious_stew', 'minecraft:written_book', 'minecraft:filled_map', 'minecraft:firework_rocket', 'minecraft:firework_star',
+  'minecraft:player_head', 'minecraft:goat_horn', 'minecraft:ominous_bottle']
 
 // ---------------------------------------------------------------- clé et valeur d'un objet
-// tacz:ammo{tacz:9mm}, tacz:modern_kinetic_gun{tacz:ak47}… ; sinon l'identifiant
+// tacz:ammo{tacz:9mm}, tacz:modern_kinetic_gun{tacz:ak47}… ; sinon l'identifiant ; « {*} » pour un objet variable
 function atheriaCleObjet(stack) {
   try {
     var id = String(stack.id)
@@ -33,9 +34,11 @@ function atheriaCleObjet(stack) {
       var m = ('' + stack.getComponentsPatch()).match(/(GunId|AmmoId|AttachmentId)[^a-z]*"?([a-z0-9_]+:[a-z0-9_\/.]+)/)
       if (m) return id + '{' + m[2] + '}'
     }
+    if (MARCHE_VARIABLES.indexOf(id) >= 0) return id + '{*}'
     return id
   } catch (e) { return String(stack.id) }
 }
+function atheriaCleVariable(cle) { return String(cle).indexOf('{*}') > 0 }
 function atheriaValeurRef(cle) {
   if (typeof ATHERIA_VALEURS == 'undefined') return 0
   var v = ATHERIA_VALEURS[cle]
@@ -48,52 +51,87 @@ function atheriaUsure(stack) {
     return Math.max(0.2, 1 - stack.getDamageValue() / stack.getMaxDamage())
   } catch (e) { return 1 }
 }
+// objet « standard » : en bon état et sans rien de particulier (ni enchantement, ni nom, ni contenu). Les objets TaCZ
+// portent toujours des données (calibre, chargeur) : seul leur état compte. Sert à savoir si une vente dit quelque chose
+// du cours, et quels exemplaires peuvent servir une demande du tableau.
+function atheriaObjetStandard(stack) {
+  try {
+    if (atheriaUsure(stack) < 0.999) return false
+    if (String(stack.id).indexOf('tacz:') == 0) return true
+    return stack.getComponentsPatch().isEmpty()
+  } catch (e) { return false }
+}
+// SNBT d'un exemplaire neutre, pour l'icône du catalogue : jamais le contenu ni les enchantements de l'objet vendu
+function atheriaObjetModele(stack, server) {
+  try {
+    if (String(stack.id).indexOf('tacz:') != 0) return '{id:"' + String(stack.id) + '",count:1}'
+    var t = stack.save(server.registryAccess()); t.putInt('count', 1)
+    return String(t.toString())
+  } catch (e) { return '{id:"' + String(stack.id) + '",count:1}' }
+}
 
 // ---------------------------------------------------------------- cours
+// l'état est gardé en mémoire (avant : relu et redécodé à chaque prix affiché, une fois par article et par lot)
+var MARCHE_CACHE = { e: null }
 function atheriaCoursEtat(server) {
+  if (MARCHE_CACHE.e) return MARCHE_CACHE.e
   var e = null
   try { e = JSON.parse(String(server.persistentData.getString('atheria_cours') || '')) } catch (x) {}
-  if (!e || !e.c) e = { c: {}, monnaie: null }
+  if (!e || !e.c || e.v != 2) e = { v: 2, c: {}, monnaie: null, p: { j: 0, t: {}, k: {} } }   // v2 : cours en bons constants
+  if (!e.p) e.p = { j: 0, t: {}, k: {} }
+  MARCHE_CACHE.e = e
   return e
 }
-function atheriaCoursEcrire(server, e) { server.persistentData.putString('atheria_cours', JSON.stringify(e)) }
+function atheriaCoursEcrire(server, e) { MARCHE_CACHE.e = e; server.persistentData.putString('atheria_cours', JSON.stringify(e)) }
 function atheriaJourEco() { return Math.floor((Date.now() + 4 * 3600 * 1000) / 86400000) }
 
-// cours d'une unité, en bons (nombre à virgule) ; 0 si l'objet n'a ni valeur ni vente
+// cours d'une unité, en bons constants (nombre à virgule) ; 0 si l'objet n'a ni valeur ni assez de ventes
 function atheriaCours(server, cle, etat) {
-  var ref = atheriaValeurRef(cle), e = etat || atheriaCoursEtat(server), c = e.c[cle]
-  if (!c) return ref
-  var mix = Math.min(1, c.n / MARCHE_ECO.confiance), v = ref > 0 ? ref * (1 - mix) + c.m * mix : c.m
-  return ref > 0 ? Math.max(ref * MARCHE_ECO.bornes[0], Math.min(ref * MARCHE_ECO.bornes[1], v)) : v
+  var e = etat || atheriaCoursEtat(server)
+  return ECOR.cours(e.c[cle], atheriaValeurRef(cle), atheriaJourEco())
 }
 // -1 en baisse, 0 stable, 1 en hausse (±8 % sur 3 jours)
 function atheriaCoursTendance(server, cle, etat) {
-  var e = etat || atheriaCoursEtat(server), c = e.c[cle]
-  if (!c || !c.h || !c.h.length) return 0
-  var j = atheriaJourEco(), avant = null
-  c.h.forEach(x => { if (x[0] <= j - MARCHE_ECO.tendanceJours && (!avant || x[0] > avant[0])) avant = x })
-  if (!avant) avant = c.h[0]
-  var r = atheriaCours(server, cle, e) / Math.max(0.001, avant[1])
-  return r > 1.08 ? 1 : r < 0.92 ? -1 : 0
+  var e = etat || atheriaCoursEtat(server), j = atheriaJourEco()
+  return ECOR.tendance(e.c[cle], ECOR.cours(e.c[cle], atheriaValeurRef(cle), j), j)
 }
-// une vente réelle : prix d'une unité, nombre d'unités
-function atheriaCoursNoter(server, cle, unite, n, source, exemple) {
-  if (!(unite > 0)) return
-  var e = atheriaCoursEtat(server), c = e.c[cle] || (e.c[cle] = { m: unite, n: 0, h: [], v: 0 })
-  var ref = atheriaValeurRef(cle)
-  // une vente absurde (cadeau à un allié, prix d'ami) pèse peu : on borne ce qu'elle apporte
-  var u = ref > 0 ? Math.max(ref * 0.25, Math.min(ref * 4, unite)) : unite
-  var poids = MARCHE_ECO.ema * Math.min(1, Math.sqrt(n) / 2 + 0.5)
-  c.m = c.n == 0 ? u : c.m * (1 - poids) + u * poids
-  c.n++
+// deux joueurs liés (même alliance, ou anciens alliés de moins de 7 jours) : leurs ventes ne font pas le cours
+function atheriaEcoLies(server, nomA, nomB) {
+  try {
+    var a = server.getPlayerList().getPlayerByName(nomA), b = server.getPlayerList().getPlayerByName(nomB)
+    if (a && b && typeof atheriaMemeAlliance == 'function' && atheriaMemeAlliance(a, b)) return true
+    if (typeof atheriaTraqueEtat == 'function') {
+      var t = atheriaTraqueEtat(server), ma = t.equipes[nomA], mb = t.equipes[nomB]
+      if (ma && mb && ma.id && ma.id == mb.id) return true
+      if (typeof atheriaTraqueExAllie == 'function' && atheriaTraqueExAllie(t, nomA, nomB)) return true
+    }
+  } catch (x) { console.warn('[Atheria marché] alliés : ' + x) }
+  return false
+}
+// une vente réelle. v = { cle, prix (bons payés pour le lot), objet (le lot vendu), source, vendeur, acheteur (noms ; « eniy ») }
+// Le volume et le catalogue sont toujours mis à jour ; le cours seulement si la vente compte (voir ECOR.compte).
+function atheriaCoursNoter(server, v) {
+  var cle = String(v.cle)
+  if (!cle || atheriaCleVariable(cle) || !(v.prix > 0)) return
+  var e = atheriaCoursEtat(server), j = atheriaJourEco(), ref = atheriaValeurRef(cle), st = v.objet
+  var n = Math.max(1, v.n || (st ? st.getCount() : 1))
+  var c = e.c[cle] || (e.c[cle] = { m: 0, n: 0, h: [], v: 0 })
   c.v = (c.v || 0) + n
-  if (exemple && !c.ex) { try { var t = Java.loadClass('net.minecraft.nbt.TagParser').parseTag(String(exemple)); t.putInt('count', 1); c.ex = String(t.toString()) } catch (x) {} }
-  var j = atheriaJourEco(), cours = Math.round(atheriaCours(server, cle, e) * 1000) / 1000
-  if (c.h.length && c.h[c.h.length - 1][0] == j) c.h[c.h.length - 1][1] = cours
-  else c.h.push([j, cours])
-  if (c.h.length > 8) c.h.shift()
+  if (st && !c.ex) c.ex = atheriaObjetModele(st, server)
+  var compte = st && !atheriaObjetStandard(st) ? 0 : v.source == 'op' ? 1 : ECOR.compte(e.p, String(v.vendeur || ''), String(v.acheteur || ''), cle, j,
+    v.vendeur != 'eniy' && v.acheteur != 'eniy' && atheriaEcoLies(server, String(v.vendeur), String(v.acheteur)))
+  var cours = ECOR.cours(c, ref, j)
+  if (compte > 0) {
+    var indice = e.monnaie ? e.monnaie.v : 1
+    cours = ECOR.noter(c, ref, v.prix / n / indice, n, j, (ECOR.poids[v.source] || 1) * compte)
+    cours = Math.round(cours * 1000) / 1000
+    if (c.h.length && c.h[c.h.length - 1][0] == j) c.h[c.h.length - 1][1] = cours
+    else c.h.push([j, cours])
+    if (c.h.length > 8) c.h.shift()
+  }
+  if (!c.n && !c.ex) delete e.c[cle]
   atheriaCoursEcrire(server, e)
-  console.info('[Atheria marché] ' + cle + ' : vente à ' + Math.round(unite * 100) / 100 + ' l\'unité (' + source + '), cours ' + cours)
+  console.info('[Atheria marché] ' + cle + ' : ' + n + ' pour ' + v.prix + ' bons (' + v.source + ', ' + (v.vendeur || '?') + ' -> ' + (v.acheteur || '?') + ')' + (compte > 0 ? ', poids ' + compte + ', cours ' + cours : ', sans effet sur le cours'))
 }
 
 // ---------------------------------------------------------------- indice de la monnaie
@@ -113,12 +151,10 @@ function atheriaIndiceMonnaie(server) {
       }
     }
   } catch (x) { console.warn('[Atheria marché] indice : ' + x) }
-  var l = Object.keys(soldes).map(n => soldes[n]).filter(x => (x.h || 0) >= 2).map(x => x.m)
-  var moy = l.length >= 3 ? l.reduce((a, b) => a + b, 0) / l.length : MARCHE_ECO.monnaie.ref
-  var v = Math.round(Math.max(MARCHE_ECO.monnaie.min, Math.min(MARCHE_ECO.monnaie.max, Math.sqrt(moy / MARCHE_ECO.monnaie.ref))) * 100) / 100
-  e.monnaie = { j: j, v: v, moy: Math.round(moy), n: l.length }
+  var r = ECOR.indice(Object.keys(soldes).map(n => soldes[n]).filter(x => (x.h || 0) >= 2).map(x => x.m))
+  e.monnaie = { j: j, v: r.v, med: r.med, n: r.n }
   atheriaCoursEcrire(server, e)
-  return v
+  return r.v
 }
 
 // ---------------------------------------------------------------- brocante d'Eniy
@@ -128,37 +164,69 @@ function atheriaBrocanteEtat(server) {
   return d
 }
 function atheriaBrocanteSauver(server, d) { server.persistentData.put('atheria_brocante', d) }
+function atheriaBrocanteSemaine(p) {
+  var pd = p.persistentData, w = atheriaEniySemaine()
+  if (pd.getInt('atheria_brocante_sem') != w) { pd.putInt('atheria_brocante_sem', w); pd.putInt('atheria_brocante_paye', 0) }
+  return pd.getInt('atheria_brocante_paye')
+}
+// prix d'une unité neuve chez Eniy en ce moment (promotion et marchandage compris), 0 s'il ne vend pas cet objet
+function atheriaBrocanteNeuf(server, cle) {
+  if (typeof ENIY_ARTICLES == 'undefined' || typeof atheriaEniyPrixServeur != 'function') return 0
+  for (var i = 0; i < ENIY_ARTICLES.length; i++) {
+    var a = ENIY_ARTICLES[i]
+    if (atheriaEniyCle(a) == cle) return atheriaEniyPrixServeur(a, server, true) / a[3]
+  }
+  return 0
+}
 
-// ce qu'Eniy donne pour ce que le joueur tient : { prix, raison, cle, n }
+// ce qu'Eniy donne pour ce que le joueur tient : { prix (ce qu'il touchera vraiment), raison, cle, n, reduit }
+// Revue du 16/12 : le prix affiché est le prix payé. Avant, le rachat dégressif et le plafond de la semaine étaient
+// retirés après coup : l'écran promettait 20 bons et le joueur en recevait 5.
 function atheriaBrocanteOffre(p, stack) {
   if (!stack || stack.isEmpty()) return { prix: 0, raison: 'Prends en main ce que tu veux lui vendre.' }
   var interdit = typeof atheriaEchInterdit == 'function' ? atheriaEchInterdit(stack) : ''
   if (interdit) return { prix: 0, raison: interdit }
-  var cle = atheriaCleObjet(stack), n = stack.getCount(), unite = atheriaCours(p.server, cle) * atheriaUsure(stack)
-  if (unite < MARCHE_ECO.brocante.minUnite) return { prix: 0, raison: 'Eniy : « Ça, même gratuit j\'en veux pas. »', cle: cle }
-  var prix = Math.floor(unite * n * MARCHE_ECO.brocante.rachat * atheriaIndiceMonnaie(p.server))
-  if (prix < MARCHE_ECO.brocante.minLot) return { prix: 0, raison: 'Eniy : « Apporte-m\'en plus, là ça vaut pas un bon. »', cle: cle }
-  return { prix: prix, raison: '', cle: cle, n: n, unite: unite }
+  var server = p.server, cle = atheriaCleObjet(stack), n = stack.getCount(), ref = atheriaValeurRef(cle)
+  if (typeof ENIY_RACHAT != 'undefined' && ENIY_RACHAT.some(r => r[4] ? r[4].test(String(stack.id)) : r[0] == String(stack.id)))
+    return { prix: 0, raison: 'Eniy : « Ça, je te le prends au comptoir. Onglet Vendre. »', cle: cle }
+  // sans valeur de référence, personne ne sait ce que ça vaut : Eniy ne paie pas sur la foi de trois ventes entre amis
+  if (!(ref > 0) || atheriaCleVariable(cle)) return { prix: 0, raison: 'Eniy : « Ça, je sais pas ce que ça vaut. Essaie le tableau. »', cle: cle }
+  var cours = atheriaCours(server, cle), usure = atheriaUsure(stack)
+  if (cours * usure < ECOR.brocante.minUnite) return { prix: 0, raison: 'Eniy : « Ça, même gratuit j\'en veux pas. »', cle: cle }
+  var brut = ECOR.brocanteRachat(cours, usure, n, atheriaIndiceMonnaie(server), atheriaBrocanteNeuf(server, cle))
+  if (brut < MARCHE_ECO.brocante.minLot) return { prix: 0, raison: 'Eniy : « Apporte-m\'en plus, là ça vaut pas un bon. »', cle: cle }
+  var reste = MARCHE_ECO.brocante.plafondSemaine - atheriaBrocanteSemaine(p)
+  if (reste <= 0) return { prix: 0, raison: 'Eniy : « Mon arrière-boutique déborde de tes affaires. Reviens lundi. »', cle: cle }
+  var r = typeof atheriaEcoRachatApercu == 'function' ? atheriaEcoRachatApercu(p, brut) : { paye: brut, reduit: false }
+  var prix = Math.min(r.paye, reste)
+  if (prix < MARCHE_ECO.brocante.minLot) return { prix: 0, raison: 'Eniy : « Je croule sous ta marchandise cette semaine. Reviens lundi. »', cle: cle }
+  return { prix: prix, raison: '', cle: cle, n: n, brut: brut, reduit: prix < brut }
 }
+
+function atheriaBrocanteLotPrix(server, lot, etat) {
+  var st = Java.loadClass('net.minecraft.world.item.ItemStack').parseOptional(server.registryAccess(), lot.getCompound('o'))
+  return ECOR.brocanteRevente(atheriaCours(server, String(lot.getString('cle')), etat), atheriaUsure(st), st.getCount(), atheriaIndiceMonnaie(server))
+}
+function atheriaBrocantePrix(server, lot) { return atheriaBrocanteLotPrix(server, lot, null) }
 
 function atheriaBrocanteVendre(p, ecran) {
   var server = p.server, st = p.mainHandItem, o = atheriaBrocanteOffre(p, st)
   if (!o.prix) { atheriaEniyDire(p, ecran, o.raison, 'red'); return 0 }
   var d = atheriaBrocanteEtat(server), l = d.getList('lots', 10)
   if (l.size() >= MARCHE_ECO.brocante.max) {
-    // la brocante est pleine : le plus vieux lot part à la casse
-    l.remove(0)
+    // la brocante est pleine : le lot qui vaut le moins part à la casse, sauf si c'est celui qu'on apporte
+    // (avant : le plus vieux partait, et trente lots de bric-à-brac suffisaient à vider l'étal de ses belles pièces)
+    var e = atheriaCoursEtat(server), pire = -1, pv = 1e9
+    for (var i = 0; i < l.size(); i++) { var v = atheriaBrocanteLotPrix(server, l.getCompound(i), e); if (v < pv) { pv = v; pire = i } }
+    var neuf = ECOR.brocanteRevente(atheriaCours(server, o.cle, e), atheriaUsure(st), st.getCount(), atheriaIndiceMonnaie(server))
+    if (neuf <= pv) { atheriaEniyDire(p, ecran, 'Eniy : « Mon étal est plein, et j\'ai mieux que ça dessus. Repasse plus tard. »', 'red'); return 0 }
+    l.remove(pire)
   }
   // au plus 150 bons de brocante par joueur et par semaine : piller ses coffres pour tout revendre ne fabrique pas
-  // des bons sans fin (chaque joueur a ses propres coffres, Lootr)
-  var pd = p.persistentData, w = atheriaEniySemaine()
-  if (pd.getInt('atheria_brocante_sem') != w) { pd.putInt('atheria_brocante_sem', w); pd.putInt('atheria_brocante_paye', 0) }
-  var dejaPaye = pd.getInt('atheria_brocante_paye')
-  if (dejaPaye >= MARCHE_ECO.brocante.plafondSemaine) { atheriaEniyDire(p, ecran, 'Eniy : « Mon arrière-boutique déborde de tes affaires. Reviens lundi. »', 'red'); return 0 }
-  // rachat dégressif de la semaine (atheria_economie.js) : comme pour les spores
-  var r = typeof atheriaEcoRachat == 'function' ? atheriaEcoRachat(p, o.prix) : { paye: o.prix, reduit: false }
-  r.paye = Math.min(r.paye, MARCHE_ECO.brocante.plafondSemaine - dejaPaye)
-  pd.putInt('atheria_brocante_paye', dejaPaye + r.paye)
+  // des bons sans fin (chaque joueur a ses propres coffres, Lootr) ; rachat dégressif de la semaine (atheria_economie.js)
+  var pd = p.persistentData, dejaPaye = atheriaBrocanteSemaine(p)
+  if (typeof atheriaEcoRachat == 'function') atheriaEcoRachat(p, o.brut)
+  pd.putInt('atheria_brocante_paye', dejaPaye + o.prix)
   var lot = new (Java.loadClass('net.minecraft.nbt.CompoundTag'))(), id = d.getInt('suivant') + 1
   d.putInt('suivant', id)
   lot.putInt('id', id)
@@ -166,20 +234,16 @@ function atheriaBrocanteVendre(p, ecran) {
   lot.putString('nom', typeof atheriaEchNom == 'function' ? atheriaEchNom(st) : String(st.id))
   lot.putLong('date', Date.now())
   lot.put('o', st.save(server.registryAccess()))
+  var vendu = st.copy()
   p.setMainHandItem(Java.loadClass('net.minecraft.world.item.ItemStack').EMPTY)
   l.add(lot)
   d.put('lots', l)
   atheriaBrocanteSauver(server, d)
-  if (r.paye > 0) atheriaEcoDonner(p, r.paye, 'eniy_brocante')
-  atheriaCoursNoter(server, o.cle, o.unite * 0.9, o.n, 'brocante', String(lot.getCompound('o').toString()))   // un rachat tire un peu le cours vers le bas
-  atheriaEniyDire(p, ecran, 'Eniy te tend ' + r.paye + ' bons. ' + (r.reduit ? '« Je croule sous ta marchandise cette semaine. Je paie moins jusqu\'à lundi. »' : '« Ça trouvera preneur. »'), 'yellow')
+  atheriaEcoDonner(p, o.prix, 'eniy_brocante')
+  // un rachat dit seulement que l'objet est en trop : il tire un peu le cours vers le bas (prix retenu : 90 % du cours)
+  atheriaCoursNoter(server, { cle: o.cle, prix: atheriaCours(server, o.cle) * 0.9 * vendu.getCount() * atheriaIndiceMonnaie(server), objet: vendu, source: 'brocante', vendeur: p.username, acheteur: 'eniy' })
+  atheriaEniyDire(p, ecran, 'Eniy te tend ' + o.prix + ' bons. ' + (o.reduit ? '« Je croule sous ta marchandise cette semaine. Je paie moins jusqu\'à lundi. »' : '« Ça trouvera preneur. »'), 'yellow')
   return 1
-}
-
-function atheriaBrocantePrix(server, lot) {
-  var st = Java.loadClass('net.minecraft.world.item.ItemStack').parseOptional(server.registryAccess(), lot.getCompound('o'))
-  var n = st.getCount(), u = atheriaCours(server, String(lot.getString('cle'))) * atheriaUsure(st)
-  return Math.max(1, Math.ceil(u * n * MARCHE_ECO.brocante.revente * atheriaIndiceMonnaie(server)))
 }
 
 function atheriaBrocanteAcheter(p, id, ecran) {
@@ -193,9 +257,10 @@ function atheriaBrocanteAcheter(p, id, ecran) {
   d.put('lots', l)
   atheriaBrocanteSauver(server, d)
   var st = Java.loadClass('net.minecraft.world.item.ItemStack').parseOptional(server.registryAccess(), lot.getCompound('o'))
-  p.give(st)
+  p.give(st.copy())
   atheriaEcoNoter(p, 'eniy_brocante_achat', -prix)
-  atheriaCoursNoter(server, String(lot.getString('cle')), prix / Math.max(1, st.getCount()) / atheriaUsure(st), st.getCount(), 'brocante_achat', String(lot.getCompound('o').toString()))
+  // un achat d'occasion dit que l'objet est demandé (prix ramené à l'état neuf)
+  atheriaCoursNoter(server, { cle: String(lot.getString('cle')), prix: prix / atheriaUsure(st), objet: st, source: 'brocante_achat', vendeur: 'eniy', acheteur: p.username })
   atheriaEniyDire(p, ecran, 'Eniy encaisse ' + prix + ' bons. « D\'occasion, mais ça tire encore. »', 'yellow')
   return 1
 }
@@ -217,7 +282,7 @@ function atheriaBrocanteListe(server) {
   for (var i = l.size() - 1; i >= 0; i--) {
     var lot = l.getCompound(i)
     out.push([lot.getInt('id'), String(lot.getCompound('o').toString()), String(lot.getString('nom')), lot.getCompound('o').getInt('count') || 1,
-      atheriaBrocantePrix(server, lot), atheriaCoursTendance(server, String(lot.getString('cle')), e)])
+      atheriaBrocanteLotPrix(server, lot, e), atheriaCoursTendance(server, String(lot.getString('cle')), e)])
   }
   return out
 }
@@ -240,7 +305,7 @@ ServerEvents.commandRegistry(event => {
       return 1
     }))
     .then(C.literal('noter').then(C.argument('cle', A.STRING.create(event)).then(C.argument('unite', A.STRING.create(event)).executes(ctx => {
-      atheriaCoursNoter(ctx.source.server, String(A.STRING.getResult(ctx, 'cle')), parseFloat(String(A.STRING.getResult(ctx, 'unite'))), 1, 'op')
+      atheriaCoursNoter(ctx.source.server, { cle: String(A.STRING.getResult(ctx, 'cle')), prix: parseFloat(String(A.STRING.getResult(ctx, 'unite'))), n: 1, source: 'op' })
       return 1
     }))))
     .then(C.literal('monnaie').executes(ctx => {
