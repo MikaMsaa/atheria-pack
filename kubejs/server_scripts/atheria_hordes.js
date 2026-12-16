@@ -79,7 +79,10 @@ function atheriaHordePayer(p) {
   var balles = atheriaHordeMunitions(p, kills - dejaBalles)
   if (balles > 0) d.putInt('atheria_horde_kills_balles', kills)
   atheriaHudBanniere(p, 'fin', 'Aube', tenu ? 'Tu as tenu' : 'La horde est passée',
-    kills + ' infecté' + (kills > 1 ? 's' : '') + ' abattu' + (kills > 1 ? 's' : '') + ' cette nuit : ' + du + ' bons CAF' + (verse > 0 ? ' de plus' : '') + (tenu && verse < HORDE.tenuBons ? ', dont ' + HORDE.tenuBons + ' pour avoir tenu jusqu\'au jour.' : '.') + (balles > 0 ? ' ' + balles + ' munition' + (balles > 1 ? 's' : '') + ' récupérée' + (balles > 1 ? 's' : '') + ' pour ton arme.' : ''))
+    // deux lignes au plus sur le bandeau : la phrase est raccourcie quand il y a des munitions à annoncer
+    kills + ' infecté' + (kills > 1 ? 's' : '') + ' abattu' + (kills > 1 ? 's' : '') + (balles > 0 ? ' : ' : ' cette nuit : ') + du + ' bons CAF' + (verse > 0 ? ' de plus' : '') +
+    (tenu && verse < HORDE.tenuBons ? ', dont ' + HORDE.tenuBons + (balles > 0 ? ' pour avoir tenu' : ' pour avoir tenu jusqu\'au jour') : '') +
+    (balles > 0 ? (tenu && verse < HORDE.tenuBons ? ', et ' : ' et ') + balles + ' munition' + (balles > 1 ? 's' : '') : '') + '.')
   return du
 }
 
