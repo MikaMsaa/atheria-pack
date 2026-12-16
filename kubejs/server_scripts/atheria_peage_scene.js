@@ -162,7 +162,10 @@ function peageUnCoupeur(server, sc, i, cible) {
   // les deux premiers sont des tireurs, quel que soit le stade : la scène doit montrer des tirs
   var snbt = atheriaCoupeursSnbt(Math.max(sc.stade || 3, 4), i < 2 ? 0 : 9, cible)
   // pas de marque atheria_coupeur_<joueur> : ce n'est pas une embuscade de la route (pas de laissez-passer en fin)
-  snbt = snbt.replace(/Tags:\["atheria_coupeur","atheria_coupeur_[^"]*"\]/, 'Tags:["atheria_coupeur","atheria_peage_scene"]')
+  // (la liste porte aussi l'heure de naissance atheria_ne_<minute> : sans elle dans le motif, rien n'était remplacé et le
+  // ménage des bandes orphelines d'atheria_coupeurs.js renvoyait les Coupeurs de la scène au bout de 30 s)
+  snbt = snbt.replace(/Tags:\["atheria_coupeur","atheria_coupeur_[^"]*"/, 'Tags:["atheria_coupeur","atheria_peage_scene"')
+  if (snbt.indexOf('"atheria_peage_scene"') < 0) console.warn('[PEAGE] marque de scène absente du Coupeur : motif des Tags à revoir')
   server.runCommandSilent('execute in minecraft:overworld positioned ' + c[0] + ' ' + c[1] + ' ' + c[2] + ' summon easy_npc:humanoid run data merge entity @s ' + snbt)
   sc.total = i + 1
 }

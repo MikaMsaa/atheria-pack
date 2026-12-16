@@ -96,6 +96,12 @@ function vieGeste(e, geste, duree) {
   try { return atheriaEmoteJouer(e, geste, duree || 0, 0) } catch (x) { return 0 }
 }
 
+// Le PNJ voit-il le joueur (aucun bloc plein entre leurs yeux) ? Sans ça, Bakoutoubo ouvrait son dialogue à travers le
+// mur de la case du réveil, 12 s après le lever du joueur : la caméra du dialogue partait d'un mur en gros plan.
+function vieVoit(e, p) {
+  try { return !!e.hasLineOfSight(p) } catch (x) { return true }
+}
+
 function vieCri(server, p, texte) {
   if (!texte) return
   server.runCommandSilent('title ' + p.username + ' actionbar ' + JSON.stringify({ text: String(texte), color: 'white' }))
@@ -257,13 +263,13 @@ function vieTour(server) {
       proches.forEach(p => {
         if (p.tags.contains(f.accueil.sauf) || st.salues[p.username] || !vieDisponible(p)) return
         var d = p.distanceToSqr(e)
-        if (d < f.accueil.rayon * f.accueil.rayon && d < nd) { nd = d; nouveau = p }
+        if (d < f.accueil.rayon * f.accueil.rayon && d < nd && vieVoit(e, p)) { nd = d; nouveau = p }
       })
       if (nouveau) {
         st.mode = 'accueil'; st.qui = nouveau.username; st.jusqua = t + 400
         st.salues[nouveau.username] = true
         vieArreter(e); vieRegarderVers(e, nouveau)
-        st.depart = t + 25; st.prog = null; st.attente = 0; st.resigne = t; st.vise = 0
+        st.depart = t + 25; st.prog = null; st.attente = 0; st.resigne = t; st.vise = 0; st.cache = 0
         var co = f.accueil.contamine
         if (co && vieContamine(nouveau, co.effet)) {
           // contaminé : il le met en joue et le laisse venir à lui, sans approcher
@@ -313,6 +319,16 @@ function vieTour(server) {
         if (!deLoin) return
       }
       vieArreter(e); vieRegarderVers(e, p)
+      if (!vieVoit(e, p)) {
+        // le joueur est repassé derrière un mur : il attend de le revoir, puis reprend sa routine ; l'accueil
+        // recommencera quand le joueur sera de nouveau en vue
+        if (!st.resigne || t - st.resigne > 100) { st.resigne = t; vieGeste(e, f.accueil.signe, 40) }
+        if (!st.cache) st.cache = t
+        if (t - st.cache > 20 * 15) { st.cache = 0; delete st.salues[p.username]; st.mode = 'retour'; st.i = 0 }
+        else st.jusqua = Math.max(st.jusqua, t + 20)
+        return
+      }
+      st.cache = 0
       st.mode = 'parle'; st.jusqua = t + 20 * 60 * 3
       console.info('[PNJVIE] ' + tag + ' parle à ' + p.username)
       // le joueur se tourne vers lui (la caméra du dialogue part de la vue du joueur), puis le dialogue s'ouvre
