@@ -71,6 +71,19 @@ function vieJouer(server, son, cat, x, y, z, vol, hauteur) {
     ' run playsound ' + son + ' ' + cat + ' @a[distance=..24] ~ ~1.6 ~ ' + vol.toFixed(2) + ' ' + Math.max(0.5, Math.min(2, hauteur)).toFixed(2))
 }
 
+// alerte de ville : tempête, horde, ou attaque du district de Longoni (atheria_live_siege.js), comme atheria_habitants.js
+function vieAlerteVille(server, nomVille) {
+  return { tempete: server.persistentData.getLong('atheria_tempete_fin') > Date.now(), horde: atheriaHabScore(server, '#horde') > 0 ||
+    (nomVille == 'longoni' && typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) }
+}
+
+// revérifié avant chaque réplique et chaque coup de travaux : un danger coupe net ce qui était programmé
+function vieToujoursCalme(server, nomVille, ent) {
+  if (!ent.isAlive()) return false
+  var a = vieAlerteVille(server, nomVille)
+  return !a.tempete && !a.horde && !vieDanger(server.overworld(), ent.x, ent.y, ent.z)
+}
+
 function vieDispo(cle, t) { return !(VIE.calme[cle] > t) }
 
 function vieConversation(server, v, a, b, nuit, voixF) {
@@ -78,26 +91,29 @@ function vieConversation(server, v, a, b, nuit, voixF) {
   VIE.calme[cle] = t + Math.floor(vieAlea(VIE.pauseConv[0], VIE.pauseConv[1]))
   VIE.calme[a.h[0]] = VIE.calme[b.h[0]] = t + 200
   VIE.conv[v.nom] = (VIE.conv[v.nom] || 0) + 1
-  var repliques = Math.floor(vieAlea(3, 7)), delai = 0, vol = (nuit ? 0.22 : 0.42) * (voixF || 1)
+  var repliques = Math.floor(vieAlea(3, 7)), delai = 0, vol = (nuit ? 0.22 : 0.42) * (voixF || 1), coupee = { oui: false }
   for (var i = 0; i < repliques; i++) {
     var qui = i % 2 ? b : a
     var son = i == repliques - 1 ? (Math.random() < 0.5 ? 'atheria:vie.oui' : 'atheria:vie.non') : 'atheria:vie.parle'
     delai += Math.floor(vieAlea(24, 56))
     ;(function (qui, son, fin) {
       server.scheduleInTicks(delai, () => {
-        if (qui.e.isAlive()) vieJouer(server, son, 'neutral', qui.e.x, qui.e.y, qui.e.z, vol * vieAlea(0.85, 1.1), qui.voix + vieAlea(-0.04, 0.04))
+        if (!coupee.oui && !vieToujoursCalme(server, v.nom, qui.e)) coupee.oui = true   // la conversation s'arrête là, sans finir la phrase
+        if (!coupee.oui) vieJouer(server, son, 'neutral', qui.e.x, qui.e.y, qui.e.z, vol * vieAlea(0.85, 1.1), qui.voix + vieAlea(-0.04, 0.04))
         if (fin) VIE.conv[v.nom] = Math.max(0, (VIE.conv[v.nom] || 1) - 1)
       })
     })(qui, son, i == repliques - 1)
   }
 }
 
-function vieTravail(server, h, ent, genre) {
-  var g = VIE_GENRES[genre], n = Math.floor(vieAlea(g[2], g[3] + 1)), delai = 0
+function vieTravail(server, v, h, ent, genre) {
+  var g = VIE_GENRES[genre], n = Math.floor(vieAlea(g[2], g[3] + 1)), delai = 0, coupe = { oui: false }
   VIE.calme['t:' + h[0]] = VIE.pas + Math.floor(vieAlea(VIE.pauseTravail[0], VIE.pauseTravail[1]))
   for (var i = 0; i < n; i++) {
     delai += Math.floor(vieAlea(g[4], g[5]))
-    server.scheduleInTicks(delai, () => { if (ent.isAlive()) vieJouer(server, g[0], 'block', ent.x, ent.y - 0.8, ent.z, g[1] * vieAlea(0.8, 1.1), vieAlea(0.9, 1.15)) })
+    server.scheduleInTicks(delai, () => {
+      if (!coupe.oui && !vieToujoursCalme(server, v.nom, ent)) coupe.oui = true
+      if (!coupe.oui) vieJouer(server, g[0], 'block', ent.x, ent.y - 0.8, ent.z, g[1] * vieAlea(0.8, 1.1), vieAlea(0.9, 1.15)) })
   }
 }
 
@@ -125,7 +141,7 @@ function vieVille(server, v, joueurs) {
   if (!e || !e.actif) return
   var level = server.overworld(), now = atheriaHabMaintenant(), t = VIE.pas
   var moment = atheriaHabMoment(level.getDayTime()), nuit = moment == 'nuit'
-  var alerte = { tempete: server.persistentData.getLong('atheria_tempete_fin') > Date.now(), horde: atheriaHabScore(server, '#horde') > 0 }
+  var alerte = vieAlerteVille(server, v.nom)
   var enAlerte = alerte.tempete || alerte.horde
   if (e.alerte) Object.keys(e.alerte).forEach(k => { if (now - e.alerte[k] < 60000) enAlerte = true })
   if (enAlerte) VIE.apres[v.nom] = { t: t, horde: alerte.horde || (VIE.apres[v.nom] && VIE.apres[v.nom].horde && VIE.apres[v.nom].t > t - 40) }
@@ -162,7 +178,7 @@ function vieVille(server, v, joueurs) {
       VIE.calme['g:' + q.h[0]] = t + Math.floor(vieAlea(VIE.pauseGarde[0], VIE.pauseGarde[1])) * (danger ? 0.5 : 1)
       if (danger) vieJouer(server, 'atheria:vie.non', 'neutral', q.e.x, q.e.y, q.e.z, 0.45, q.voix - 0.08)
       else if (!q.arret) vieJouer(server, 'atheria:vie.garde', 'neutral', q.e.x, q.e.y - 0.6, q.e.z, 0.2, vieAlea(0.9, 1.1))
-      else if (reparer) vieTravail(server, q.h, q.e, 'bois')
+      else if (reparer) vieTravail(server, v, q.h, q.e, 'bois')
       else if (Math.random() < 0.25) vieJouer(server, 'atheria:vie.radio', 'neutral', q.e.x, q.e.y - 0.4, q.e.z, 0.22, vieAlea(0.9, 1.05))
       else if (Math.random() < 0.35) vieJouer(server, 'atheria:vie.parle', 'neutral', q.e.x, q.e.y, q.e.z, (nuit ? 0.2 : 0.3) * voixF, q.voix)
     })
@@ -180,7 +196,7 @@ function vieVille(server, v, joueurs) {
       if (q.sorte != 'travail' || !q.arret) return
       var genre = VIE_TRAVAUX[q.groupe]
       if (!genre || !vieDispo('t:' + q.h[0], t) || !vieDispo(q.h[0], t)) return
-      if (Math.random() < 0.5) vieTravail(server, q.h, q.e, genre)
+      if (Math.random() < 0.5) vieTravail(server, v, q.h, q.e, genre)
       else VIE.calme['t:' + q.h[0]] = t + Math.floor(vieAlea(40, 120))
     })
     // conversations : deux personnes arrêtées l'une près de l'autre (la nuit, seulement des gardes)
