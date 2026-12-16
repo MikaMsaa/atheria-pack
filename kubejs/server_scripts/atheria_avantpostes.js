@@ -228,7 +228,7 @@ ServerEvents.tick(event => {
     change = true
     atheriaApBarre(server, l, 'Prise de l\'avant-poste : ' + l[1] + (s.tenu ? ' (tenu par ' + s.nom + ')' : ''), 'yellow', s.avance)
     if (s.avance >= AP.dureePrise) {
-      var ancien = s.nom
+      var ancien = s.nom, ancienId = s.tenu
       s.tenu = a.id; s.nom = a.nom; s.vu = now; s.prise = null; s.avance = 0
       joueurs.forEach(q => {
         var dx = q.x - l[2], dz = q.z - l[3]
@@ -238,6 +238,8 @@ ServerEvents.tick(event => {
       })
       atheriaHudRadioTous(server, 'avantpostes', 'tient maintenant ' + l[1] + (ancien ? ', pris à ' + ancien : '') + '.', a.nom)
       atheriaApVerre(server, e, l)
+      if (typeof atheriaRenommee === 'function') atheriaRenommee(server, a.id, a.nom, 'avantposte_pris')
+      if (ancienId && typeof atheriaRenDeclarerRivalite === 'function' && atheriaAllianceGroupe(ancienId) && atheriaAllianceGroupe(a.id)) atheriaRenDeclarerRivalite(server, a, { id: ancienId, nom: ancien }, 'avant-poste de ' + l[1] + ' pris')
       joueurs.forEach(q => { if (atheriaAlliance(q).id == a.id) atheriaHudBanniere(q, 'fin', 'Avant-poste pris', l[1], 'Votre faisceau est allumé. Avantage : ' + AP.avantages[l[4]].texte + '. Les gains vont dans la caisse au pied du faisceau.') })
       if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:white_banner', a.nom + ' a pris l\'avant-poste de ' + l[1] + (ancien ? ' à ' + ancien : '') + '.', 'bleu')
       server.runCommandSilent('playsound minecraft:event.raid.horn hostile @a[x=' + l[2] + ',y=64,z=' + l[3] + ',distance=..200] ' + l[2] + ' 80 ' + l[3] + ' 3 1.2')
@@ -254,6 +256,7 @@ ServerEvents.tick(event => {
   AP.lieux.forEach(l => {
     var s = e[l[0]]
     if (!s.tenu || !s.socle) return
+    if (typeof atheriaRenommee === 'function') atheriaRenommee(server, s.tenu, s.nom, 'avantposte_heure')
     server.runCommandSilent('forceload add ' + l[2] + ' ' + l[3])
     server.scheduleInTicks(40, () => {
       var be = atheriaApCaisse(server, s)

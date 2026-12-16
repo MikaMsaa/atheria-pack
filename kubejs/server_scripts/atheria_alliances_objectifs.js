@@ -114,6 +114,7 @@ function atheriaAoAvancer(p, cle, n) {
       change = true
       if (c.n >= c.but) {
         c.fini = true
+        if (typeof atheriaRenommee === 'function') atheriaRenommee(server, eq.id, eq.nom, 'contrat')
         eq.membres.forEach(u => {
           var q = server.getPlayerList().getPlayer(Java.loadClass('java.util.UUID').fromString(u))
           if (q) atheriaHudBanniere(q, 'quete', 'Contrat d\'alliance rempli', eq.nom, atheriaAoTexte(c) + ' : ' + ALLIANCE_OBJ.bons + ' bons CAF pour chaque membre.')
@@ -251,6 +252,7 @@ function atheriaAoAttaqueFin(server, cle, gagne) {
     atheriaHudBanniere(q, 'fin', 'Avant-poste', at.l[1] + ' tient', ALLIANCE_OBJ.attaque.bons + ' bons CAF pour la défense.')
   })
   if (def.length > 0) atheriaAoAvancer(def[0], 'avantposte', 1)
+  if (def.length > 0 && typeof atheriaRenommeeJoueur === 'function') atheriaRenommeeJoueur(def[0], 'avantposte_defense')
   // l'avant-poste défendu compte comme visité (atheria_avantpostes.js : abandon après 24 h sans visite)
   var e = atheriaApEtat(server)
   if (e[cle] && e[cle].tenu == at.alliance) { e[cle].vu = Date.now(); atheriaApEcrire(server, e) }

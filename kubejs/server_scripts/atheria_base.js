@@ -469,7 +469,9 @@ function atheriaRaidFin(server, raid, gagne) {
   }
   presents.forEach(q => {
     var stade = typeof atheriaStadeLu === 'function' ? Math.max(1, atheriaStadeLu(q)) : 1
-    var bons = Math.round(BASE.raid.bons[Math.min(5, stade)] * (raid.niveau >= 4 ? 1.5 : 1) * (raid.chef ? 2 : 1))
+    // un joueur seul touche 25 % de plus (atheria_alliance_renommee.js : personne trop désavantagé)
+    var seul = typeof atheriaAllianceSeule === 'function' && atheriaAllianceSeule(q)
+    var bons = Math.round(BASE.raid.bons[Math.min(5, stade)] * (raid.niveau >= 4 ? 1.5 : 1) * (raid.chef ? 2 : 1) * (seul ? 1.25 : 1))
     atheriaEcoDonner(q, bons, 'raid')
     if (typeof atheriaAoAvancer === 'function') atheriaAoAvancer(q, 'raid', 1)
     // butin : une caisse de réfugiés pour chacun, une militaire en plus si le chef est tombé
@@ -477,6 +479,8 @@ function atheriaRaidFin(server, raid, gagne) {
     if (raid.chef) server.runCommandSilent('loot give ' + q.username + ' loot atheria:chests/militaire')
     atheriaHudBanniere(q, 'fin', 'Raid repoussé', raid.chef ? 'Le chef de meute est tombé' : 'La base tient', bons + ' bons CAF et du butin' + (q.username != raid.nom ? ' pour avoir défendu la base de ' + raid.nom + '.' : '.'))
   })
+  var proprio = server.getPlayerList().getPlayer(Java.loadClass('java.util.UUID').fromString(raid.proprio))
+  if (proprio && typeof atheriaRenommeeJoueur === 'function') atheriaRenommeeJoueur(proprio, 'raid')
   if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:red_bed', raid.nom + ' a repoussé un raid d\'infectés sur sa base.', 'vert', raid.nom)
 }
 

@@ -52,6 +52,9 @@ function atheriaAllianceCouleursMenage(server) {
   if (change) server.persistentData.putString('atheria_alliance_couleurs', JSON.stringify(e))
 }
 
+var ALLIANCE_PREFIXES = {}
+function atheriaAllianceIdentiteRafraichir(server) { ALLIANCE_PREFIXES = {} }
+
 function atheriaAllianceEquipeVanilla(id) { return 'al_' + String(id).replace(/-/g, '').substring(0, 12) }
 
 ServerEvents.tick(event => {
@@ -65,13 +68,19 @@ ServerEvents.tick(event => {
     var voulue = seul ? null : atheriaAllianceEquipeVanilla(a.id)
     if (actuelle && String(actuelle.getName()).indexOf('al_') == 0 && String(actuelle.getName()) != voulue) server.runCommandSilent('team leave ' + p.username)
     if (!voulue) return
+    var c = atheriaAllianceCouleur(server, a.id)
+    var niv = typeof atheriaRenNiveauDe === 'function' ? atheriaRenNiveauDe(server, a.id) : 1
+    var prefixe = '◆' + (niv > 1 ? niv : '') + ' '
     if (!sb.getPlayerTeam(voulue)) {
-      var c = atheriaAllianceCouleur(server, a.id)
       server.runCommandSilent('team add ' + voulue)
       server.runCommandSilent('team modify ' + voulue + ' color ' + c.texte)
-      server.runCommandSilent('team modify ' + voulue + ' prefix ' + JSON.stringify({ text: '◆ ', color: c.texte }))
       server.runCommandSilent('team modify ' + voulue + ' friendlyFire false')
       server.runCommandSilent('team modify ' + voulue + ' seeFriendlyInvisibles true')
+    }
+    // le niveau de renommée devant le nom (◆, ◆2, ◆3…), changé seulement quand il bouge
+    if (ALLIANCE_PREFIXES[voulue] != prefixe) {
+      ALLIANCE_PREFIXES[voulue] = prefixe
+      server.runCommandSilent('team modify ' + voulue + ' prefix ' + JSON.stringify({ text: prefixe, color: c.texte }))
     }
     if (!actuelle || String(actuelle.getName()) != voulue) server.runCommandSilent('team join ' + voulue + ' ' + p.username)
   })

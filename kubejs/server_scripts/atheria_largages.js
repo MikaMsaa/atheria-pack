@@ -20,6 +20,8 @@
 // attire les infectés : deux vagues (au début et à mi-chemin), plus nombreuses avec le nombre de survivants autour.
 // Une fois ouverte, premier servi. La caisse, ses fumées et ses infectés disparaissent à la fin du temps.
 // L'ÉQUITÉ : une alliance qui a ouvert les deux dernières caisses entend l'annonce suivante 3 minutes après les autres.
+// Un joueur seul ouvre une caisse en 45 s au lieu de 60. Une caisse ouverte rapporte de la renommée à l'alliance
+// (atheria_alliance_renommee.js).
 // La caisse ne se casse pas et ne saute pas (sinon son contenu tomberait sans ouverture).
 //
 // Op : /largage lancer <vert|rouge|noir> [x z] · /largage etat · /largage retirer
@@ -75,7 +77,7 @@ function atheriaLargEtat(server) {
   if (!e || !e.caisses) e = { caisses: [], suivant: 1, gagnants: [], petitJour: '', petitsFaits: 0, petitProchain: 0, attente: null }
   // Rhino relit les nombres JSON en décimaux (« 2752.0 ») : les coordonnées de bloc doivent rester entières
   e.suivant = e.suivant | 0; e.petitsFaits = e.petitsFaits | 0
-  e.caisses.forEach(c => { ['id', 'x', 'y', 'z', 'avance', 'vague'].forEach(k => c[k] = c[k] | 0) })
+  e.caisses.forEach(c => { ['id', 'x', 'y', 'z', 'vague'].forEach(k => c[k] = c[k] | 0) })
   LARG_ACTIFS = e
   return e
 }
@@ -300,6 +302,7 @@ function atheriaLargOuverte(server, c) {
     if (q.distanceToSqr(c.x, c.y, c.z) <= 24 * 24) atheriaHudBanniere(q, 'evenement', 'Largage', 'Caisse ouverte', atheriaLargAlliance(q).id == c.alliance ? 'À vous de vous servir. Les autres arrivent.' : c.nomAlliance + ' l\'a ouverte. Premier servi.')
   })
   e.gagnants = [c.alliance].concat(e.gagnants || []).slice(0, 2)
+  if (typeof atheriaRenommee === 'function') atheriaRenommee(server, c.alliance, c.nomAlliance, 'largage_' + c.type)
   if (c.type != 'vert') atheriaContrebande(server, 'a ouvert la ' + LARG.types[c.type].nom + ' de ' + c.lieu + '.', c.nomAlliance)
   if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:barrel', c.nomAlliance + ' a ouvert la ' + LARG.types[c.type].nom + ' de ' + c.lieu + '.', c.type == 'vert' ? 'vert' : 'rouge')
   atheriaLargSauver(server)
@@ -366,6 +369,7 @@ function atheriaLargLivrer(p) {
   for (var i = 0; i < inv.getContainerSize(); i++) { var s = inv.getItem(i); if (atheriaLargMarquee(s)) { atheriaLargMarquer(s, false); n++ } }
   if (n == 0) return
   if (typeof atheriaEcoDonner === 'function') atheriaEcoDonner(p, LARG.livraison, 'largage_noir')
+  if (typeof atheriaRenommeeJoueur === 'function') atheriaRenommeeJoueur(p, 'livraison_noire')
   else p.server.runCommandSilent('give ' + p.username + ' atheria:bon_caf ' + LARG.livraison)
   atheriaHudBanniere(p, 'quete', 'Caisse noire', 'Livré', 'Tu as ramené le butin noir à Longoni. Plus personne ne te suit. ' + LARG.livraison + ' bons CAF.')
   atheriaContrebande(p.server, 'a ramené le butin de la caisse noire à Longoni. Trop tard pour les autres.', String(p.username))
@@ -409,7 +413,7 @@ ServerEvents.tick(event => {
           var d2 = q.distanceToSqr(c.x + 0.5, c.y, c.z + 0.5)
           if (d2 > LARG.rayonConteste * LARG.rayonConteste) return
           var a = atheriaLargAlliance(q)
-          if (!pres[a.id]) { pres[a.id] = { a: a, proche: false }; n++ }
+          if (!pres[a.id]) { pres[a.id] = { a: a, proche: false, seul: a.id == String(q.uuid) }; n++ }
           if (d2 <= LARG.rayonOuvrir * LARG.rayonOuvrir) { pres[a.id].proche = true; prochesTous++ }
         })
         var ids = Object.keys(pres)
@@ -417,10 +421,11 @@ ServerEvents.tick(event => {
         else if (n == 1 && pres[ids[0]].proche) {
           var a = pres[ids[0]].a
           c.alliance = a.id; c.nomAlliance = a.nom
-          c.avance++
+          // un joueur seul ouvre plus vite (45 s au lieu de 60) : il n'a personne pour couvrir
+          c.avance += pres[ids[0]].seul ? LARG.ouverture / 45 : 1
           change = true
           atheriaLargBarre(server, c, 'Ouverture de la caisse ' + LARG.types[c.type].radio + ' — ' + a.nom, 'yellow', c.avance)
-          if (c.avance == Math.floor(LARG.ouverture / 2) && c.vague < 2) { c.vague = 2; atheriaLargVague(server, c) }
+          if (c.avance >= LARG.ouverture / 2 && c.vague < 2) { c.vague = 2; atheriaLargVague(server, c) }
           if (c.avance >= LARG.ouverture) atheriaLargOuverte(server, c)
         } else atheriaLargBarre(server, c, 'Caisse ' + LARG.types[c.type].radio + ' — ouverture en pause', 'white', c.avance)
       }
