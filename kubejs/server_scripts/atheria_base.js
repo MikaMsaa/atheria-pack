@@ -12,11 +12,21 @@
 //  4 Bastion   : + défenses (24 blocs de murets, barrières, grilles ou fils barbelés) et 6 lumières.
 //                mêmes bonus, raids mieux payés (x1,5)
 // Les bonus comptent à moins de 32 blocs du lit. Le temps passé loin de la base reste aussi exigeant qu'avant.
+// INSTALLATIONS (Mika 16/12, « pousser le système à fond », façon Rust / State of Decay) : un bloc posé près du lit suffit.
+//  - Infirmerie (alambic) : on récupère deux fois plus vite à la base.
+//  - Atelier (enclume, table de forge, établi d'armurier) : l'armure portée et l'objet en main se réparent doucement à la base.
+//  - Cloche : elle sonne une minute avant un raid et dit par où il arrive.
+// ENTRETIEN : un Refuge ou un Bastion tourne au carburant. Un bidon d'essence rangé dans un coffre de la base dure 4 jours
+// (le premier est offert). Sans bidon, la base tourne au ralenti (bonus d'un Campement) : elle n'est jamais détruite.
+// BASE D'ALLIANCE : près du lit d'un membre de ton alliance, tu profites de la meilleure des deux bases.
 // RAIDS : la nuit, un joueur dans sa base de niveau 2 ou plus (stade 2 ou plus, hors nuit de horde) peut voir arriver un
 // groupe d'infectés qui a repéré la base : au plus un raid toutes les 48 h par base. Bannière, deux vagues qui marchent
 // vers le lit ; tout tuer en moins de 6 minutes paye chaque joueur présent (règles multijoueur de Mika du 4/12 :
 // crédit à tous, +1 infecté par joueur en plus, au plus +3). Les raids n'arrivent jamais quand personne n'est là :
-// une base n'est jamais attaquée hors ligne, et les infectés ne cassent rien.
+// une base n'est jamais attaquée hors ligne. Les infectés s'en prennent aux DÉFENSES (barrières, murets, grilles,
+// barbelés, jamais les murs) : trois coups et la défense tombe, on la remet après. Dès le stade 3, un CHEF DE MEUTE
+// mène la deuxième vague : l'abattre double la paye et donne une caisse militaire à chaque défenseur. Raid gagné :
+// une caisse de réfugiés pour chacun.
 var BASE = {
   rayonBonus: 32,
   scan: { r: 12, bas: 4, haut: 8, validiteMs: 10 * 60 * 1000 },
@@ -37,9 +47,15 @@ var BASE = {
     [/^minecraft:farmland$|^farmersdelight:rich_soil_farmland$/, 'culture'],
     [/^minecraft:(water_cauldron|cauldron)$|rain_?collector|^thirst:|^thirst_canteen:|well$/, 'eau'],
     [/_wall$|_fence$|^minecraft:iron_bars$|barbed|razor_wire|^create:.*_bars$/, 'defense'],
-    [/^minecraft:(torch|wall_torch|lantern|soul_lantern|sea_lantern|glowstone|redstone_lamp|shroomlight|campfire)$|_lamp$|_lantern$|^create:.*lamp/, 'lumiere']
+    [/^minecraft:(torch|wall_torch|lantern|soul_lantern|sea_lantern|glowstone|redstone_lamp|shroomlight|campfire)$|_lamp$|_lantern$|^create:.*lamp/, 'lumiere'],
+    [/^minecraft:brewing_stand$/, 'infirmerie'],
+    [/anvil$|^minecraft:smithing_table$|^tacz:gun_smith_table|^tacz:.*workbench/, 'atelier'],
+    [/^minecraft:bell$/, 'cloche']
   ],
   seuils: { rangement: 4, cuisine: 1, culture: 8, eau: 1, defense: 24, lumiere: 6 },
+  carburant: { objet: 'atheria:bidon_essence', dureeMs: 4 * 24 * 3600 * 1000 },
+  atelierTicks: 600,
+  coupsDefense: 3, defensesMax: 12,
   cache: {},
   raids: {}
 }
@@ -56,7 +72,7 @@ function atheriaBaseLit(p) {
 
 function atheriaBaseCompter(level, lit) {
   var BP = Java.loadClass('net.minecraft.core.BlockPos$MutableBlockPos'), m = new BP()
-  var n = { rangement: 0, cuisine: 0, culture: 0, eau: 0, defense: 0, lumiere: 0 }, vus = {}
+  var n = { rangement: 0, cuisine: 0, culture: 0, eau: 0, defense: 0, lumiere: 0, infirmerie: 0, atelier: 0, cloche: 0, coffres: [] }, vus = {}
   var S = BASE.scan
   for (var dx = -S.r; dx <= S.r; dx++) for (var dz = -S.r; dz <= S.r; dz++) for (var dy = -S.bas; dy <= S.haut; dy++) {
     m.set(lit.x + dx, lit.y + dy, lit.z + dz)
@@ -70,6 +86,7 @@ function atheriaBaseCompter(level, lit) {
       vus[id] = cat
     }
     if (cat) n[cat]++
+    if (cat == 'rangement' && n.coffres.length < 40) n.coffres.push([m.getX(), m.getY(), m.getZ()])
   }
   return n
 }
@@ -93,6 +110,9 @@ function atheriaBaseEtat(p, force) {
   if (!level.isLoaded(Java.loadClass('net.minecraft.core.BlockPos').containing(lit.x, lit.y, lit.z))) return c && c.cle == cle ? c.etat : { niveau: 1, lit: lit, n: null }
   var n = atheriaBaseCompter(level, lit)
   var etat = { niveau: atheriaBaseNiveauDe(n), lit: lit, n: n }
+  etat.carburant = atheriaBaseCarburant(p, etat, level)
+  etat.effectif = etat.niveau >= 3 && !etat.carburant ? 2 : etat.niveau
+  atheriaBaseRegistre(p, etat)
   BASE.cache[k] = { cle: cle, t: Date.now(), etat: etat }
   var avant = p.persistentData.getInt('atheria_base_niveau')
   p.persistentData.putInt('atheria_base_niveau', etat.niveau)
@@ -115,6 +135,74 @@ function atheriaBaseChez(p, etat) {
   if (!etat || !etat.lit || ('' + p.level.dimension) != 'minecraft:overworld') return false
   var dx = p.x - etat.lit.x, dz = p.z - etat.lit.z
   return dx * dx + dz * dz <= BASE.rayonBonus * BASE.rayonBonus && Math.abs(p.y - etat.lit.y) < 24
+}
+
+// ---------------------------------------------------------------- entretien, base d'alliance, atelier
+// un Refuge ou un Bastion consomme un bidon d'essence rangé dans un coffre de la base tous les 4 jours (le premier est offert)
+function atheriaBaseCarburant(p, etat, level) {
+  if (etat.niveau < 3) return true
+  var d = p.persistentData, fin = d.getLong('atheria_base_carbu'), now = Date.now()
+  if (!fin) { d.putLong('atheria_base_carbu', now + BASE.carburant.dureeMs); return true }
+  if (fin > now) return true
+  var BP = Java.loadClass('net.minecraft.core.BlockPos')
+  var coffres = etat.n && etat.n.coffres ? etat.n.coffres : []
+  for (var i = 0; i < coffres.length; i++) {
+    var be = level.getBlockEntity(BP.containing(coffres[i][0], coffres[i][1], coffres[i][2]))
+    if (!be || !be.getContainerSize) continue
+    for (var j = 0; j < be.getContainerSize(); j++) {
+      var st = be.getItem(j)
+      if (st.isEmpty() || String(st.id) != BASE.carburant.objet) continue
+      st.shrink(1); be.setChanged()
+      d.putLong('atheria_base_carbu', now + BASE.carburant.dureeMs)
+      atheriaHudAction(p, BASE.carburant.objet, 'Ta base a pris un bidon d\'essence : 4 jours de plus.', 'vert')
+      return true
+    }
+  }
+  if (now - d.getLong('atheria_base_carbu_avis') > 12 * 3600 * 1000) {
+    d.putLong('atheria_base_carbu_avis', now)
+    atheriaHudBanniere(p, 'danger', 'Ta base', 'Plus d\'essence', 'Ta base tourne au ralenti. Range un bidon d\'essence dans un de ses coffres pour retrouver tous ses bonus.')
+  }
+  return false
+}
+
+// registre des bases (pour les alliances) : lit, niveau effectif, alliance du propriétaire
+function atheriaBaseRegistre(p, etat) {
+  var server = p.server, r = atheriaBaseRegistreLire(server)
+  var a = typeof atheriaAlliance === 'function' ? atheriaAlliance(p) : { id: String(p.uuid) }
+  r[String(p.uuid)] = { x: etat.lit.x, y: etat.lit.y, z: etat.lit.z, niv: etat.effectif, nom: String(p.username), al: a.id, t: Date.now() }
+  server.persistentData.putString('atheria_bases', JSON.stringify(r))
+}
+
+function atheriaBaseRegistreLire(server) {
+  var r = null
+  try { r = JSON.parse(String(server.persistentData.getString('atheria_bases') || '')) } catch (x) { r = null }
+  return r || {}
+}
+
+// la meilleure base où p se trouve : la sienne ou celle d'un membre de son alliance (vue dans les 7 derniers jours)
+function atheriaBaseIci(p) {
+  var etat = atheriaBaseEtat(p, false)
+  var mieux = etat.niveau > 0 && atheriaBaseChez(p, etat) ? { niv: etat.effectif || etat.niveau, lit: etat.lit, chez: '' } : null
+  if (typeof atheriaAlliance !== 'function' || String(p.level.dimension) != 'minecraft:overworld') return mieux
+  var a = atheriaAlliance(p)
+  if (a.id == String(p.uuid)) return mieux
+  var r = atheriaBaseRegistreLire(p.server), r2 = BASE.rayonBonus * BASE.rayonBonus
+  Object.keys(r).forEach(k => {
+    var b = r[k]
+    if (k == String(p.uuid) || b.al != a.id || Date.now() - b.t > 7 * 24 * 3600 * 1000) return
+    var dx = p.x - b.x, dz = p.z - b.z
+    if (dx * dx + dz * dz > r2 || Math.abs(p.y - b.y) >= 24) return
+    if (!mieux || (b.niv | 0) > mieux.niv) mieux = { niv: b.niv | 0, lit: { x: b.x | 0, y: b.y | 0, z: b.z | 0 }, chez: b.nom }
+  })
+  return mieux
+}
+
+function atheriaBaseReparer(p) {
+  var l = [p.getItemBySlot(Java.loadClass('net.minecraft.world.entity.EquipmentSlot').HEAD), p.getItemBySlot(Java.loadClass('net.minecraft.world.entity.EquipmentSlot').CHEST),
+    p.getItemBySlot(Java.loadClass('net.minecraft.world.entity.EquipmentSlot').LEGS), p.getItemBySlot(Java.loadClass('net.minecraft.world.entity.EquipmentSlot').FEET), p.mainHandItem]
+  var n = 0
+  l.forEach(st => { if (st && !st.isEmpty() && st.isDamageableItem() && st.getDamageValue() > 0) { st.setDamageValue(st.getDamageValue() - 1); n++ } })
+  return n
 }
 
 // ---------------------------------------------------------------- bonus faim / soif / soin
@@ -144,23 +232,25 @@ ServerEvents.tick(event => {
   server.players.forEach(p => {
     try {
       if (!p.isAlive() || p.isSpectator() || p.isCreative()) return
-      var d = p.persistentData, etat = atheriaBaseEtat(p, false)
-      var chez = etat.niveau > 0 && atheriaBaseChez(p, etat)
-      if (!chez) { d.remove('atheria_base_ex'); d.remove('atheria_base_sx'); d.putBoolean('atheria_base_chez', false); return }
-      var niv = etat.niveau
+      var d = p.persistentData, etat = atheriaBaseEtat(p, false), ici = atheriaBaseIci(p)
+      if (!ici || ici.niv <= 0) { d.remove('atheria_base_ex'); d.remove('atheria_base_sx'); d.putBoolean('atheria_base_chez', false); return }
+      var niv = ici.niv
       if (!d.getBoolean('atheria_base_chez')) {
         d.putBoolean('atheria_base_chez', true)
         var vu = d.getLong('atheria_base_annonce')
         if (Date.now() - vu > 10 * 60 * 1000) {
           d.putLong('atheria_base_annonce', Date.now())
-          atheriaHudAction(p, 'minecraft:red_bed', 'Ta base : ' + BASE.noms[niv] + ' (niveau ' + niv + ' sur 4)', 'vert', niv / 4)
+          atheriaHudAction(p, 'minecraft:red_bed', (ici.chez ? 'Base de ' + ici.chez : 'Ta base') + ' : ' + BASE.noms[niv] + ' (niveau ' + niv + ' sur 4)' + (etat.niveau >= 3 && !etat.carburant && !ici.chez ? ', au ralenti' : ''), 'vert', niv / 4)
         }
       }
       var food = p.getFoodData()
       atheriaBaseAlleger(d, 'atheria_base_ex', food.getExhaustionLevel(), BASE.faim[niv], v => food.setExhaustion(v))
       var soif = BASE.soif[niv] > 0 ? atheriaBaseSoif(p) : null
       if (soif) atheriaBaseAlleger(d, 'atheria_base_sx', soif.getExhaustion(), BASE.soif[niv], v => soif.setExhaustion(v))
+      var n = !ici.chez && etat.n ? etat.n : {}
       var periode = BASE.soinTicks[niv]
+      if (periode > 0 && n.infirmerie > 0) periode = Math.max(200, Math.floor(periode / 2))
+      if (n.atelier > 0 && server.tickCount % BASE.atelierTicks < BASE.periode) atheriaBaseReparer(p)
       if (periode > 0 && server.tickCount % periode < BASE.periode && p.getHealth() < p.getMaxHealth() && food.getFoodLevel() >= 6) {
         var calme = p.getLastHurtByMobTimestamp() <= 0 || p.tickCount - p.getLastHurtByMobTimestamp() > 400
         // un joueur à terre ne se relève pas grâce à la base : il faut qu'on vienne le soigner
@@ -177,8 +267,8 @@ ServerEvents.tick(event => {
 ItemEvents.foodEaten(event => {
   var p = event.player
   if (!p || p.level.isClientSide()) return
-  var etat = atheriaBaseEtat(p, false)
-  if (etat.niveau < 3 || !atheriaBaseChez(p, etat)) return
+  var ici = atheriaBaseIci(p)
+  if (!ici || ici.niv < 3) return
   var food = p.getFoodData()
   food.setSaturation(Math.min(food.getFoodLevel(), food.getSaturationLevel() + 2))
 })
@@ -187,8 +277,8 @@ ItemEvents.foodEaten(event => {
 PlayerEvents.respawned(event => {
   var p = event.player
   p.server.scheduleInTicks(20, () => {
-    var etat = atheriaBaseEtat(p, false)
-    if (etat.niveau >= 3 && atheriaBaseChez(p, etat)) {
+    var ici = atheriaBaseIci(p)
+    if (ici && ici.niv >= 3) {
       p.potionEffects.add('minecraft:regeneration', 200, 0, false, false)
       p.potionEffects.add('minecraft:saturation', 40, 0, false, false)
     }
@@ -202,18 +292,22 @@ function atheriaBaseMontrer(p) {
     atheriaHudNoteDemandee(p, 'Ta base', 'Tu n\'as pas encore de base. Dors dans un lit ou un sac de couchage : l\'endroit devient ta base, et ce que tu construis autour la fait grandir.', '')
     return 1
   }
-  var n = etat.n || { rangement: 0, cuisine: 0, culture: 0, eau: 0, defense: 0, lumiere: 0 }, s = BASE.seuils
-  var ok = (v, seuil) => (v >= seuil ? '[fait] ' : '[' + v + '/' + seuil + '] ')
+  var n = etat.n || { rangement: 0, cuisine: 0, culture: 0, eau: 0, defense: 0, lumiere: 0, infirmerie: 0, atelier: 0, cloche: 0 }, s = BASE.seuils
+  // le carnet tient 7 lignes : deux mesures par ligne, les installations sur une seule
+  var m = (nom, v, seuil) => nom + ' ' + (v >= seuil ? 'ok' : Math.min(v, seuil) + '/' + seuil)
+  var o = (nom, v) => nom + (v ? ' oui' : ' non')
   var lignes = [
-    BASE.noms[etat.niveau] + ', niveau ' + etat.niveau + ' sur 4. ' + atheriaBaseBonusTexte(etat.niveau),
-    ok(n.rangement, s.rangement) + 'rangements autour du lit',
-    ok(n.cuisine, s.cuisine) + 'de quoi cuisiner',
-    ok(n.culture, s.culture) + 'terres cultivées',
-    ok(n.eau, s.eau) + 'point d\'eau',
-    ok(n.defense, s.defense) + 'murets, barrières ou barbelés',
-    ok(n.lumiere, s.lumiere) + 'lumières'
+    'Niveau ' + etat.niveau + ' sur 4' + (etat.effectif < etat.niveau ? ', au ralenti' : '') + '.',
+    m('Rangements', n.rangement, s.rangement) + ' · ' + m('cuisine', n.cuisine, s.cuisine),
+    m('Cultures', n.culture, s.culture) + ' · ' + m('eau', n.eau, s.eau),
+    m('Défenses', n.defense, s.defense) + ' · ' + m('lumières', n.lumiere, s.lumiere),
+    o('Infirmerie', n.infirmerie) + ' · ' + o('atelier', n.atelier) + ' · ' + o('cloche', n.cloche)
   ]
-  atheriaHudNoteDemandee(p, 'Ta base : ' + BASE.noms[etat.niveau], lignes.join('\n'), etat.niveau + '/4')
+  if (etat.niveau >= 3) {
+    var reste = p.persistentData.getLong('atheria_base_carbu') - Date.now()
+    lignes.push(etat.carburant ? 'Essence : ' + Math.max(1, Math.round(reste / 3600000)) + ' h.' : 'Plus d\'essence : range un bidon.')
+  }
+  atheriaHudNoteDemandee(p, 'Ta base : ' + BASE.noms[etat.niveau] + (etat.effectif < etat.niveau ? ' (au ralenti)' : ''), lignes.join('\n'), etat.niveau + '/4')
   return 1
 }
 
@@ -276,8 +370,17 @@ function atheriaRaidLancer(p, etat, force) {
   var pt = atheriaRaidPoint(server.overworld(), etat.lit)
   if (!pt) return false
   p.persistentData.putLong('atheria_raid_dernier', Date.now())
-  var raid = { proprio: k, nom: '' + p.username, lit: etat.lit, niveau: etat.niveau, pt: pt, debut: Date.now(), vague: 0, tag: 'atheria_raid_' + k.substring(0, 8), fini: false }
+  var raid = { proprio: k, nom: '' + p.username, lit: etat.lit, niveau: etat.effectif || etat.niveau, pt: pt, debut: Date.now(), vague: 0, tag: 'atheria_raid_' + k.substring(0, 8), fini: false, coups: {}, tombees: 0, chef: false, chefAbattu: false }
   BASE.raids[k] = raid
+  if (etat.n && etat.n.cloche > 0) {
+    // la cloche sonne une minute avant : le temps de se préparer
+    raid.debut = Date.now() + 60000
+    server.runCommandSilent('playsound minecraft:block.bell.use block @a[x=' + etat.lit.x + ',y=' + etat.lit.y + ',z=' + etat.lit.z + ',distance=..64] ' + etat.lit.x + ' ' + etat.lit.y + ' ' + etat.lit.z + ' 3 0.8')
+    atheriaRaidPresents(server, etat.lit).forEach(q => atheriaHudBanniere(q, 'danger', 'La cloche sonne', 'Raid dans une minute',
+      'Des infectés arrivent par ' + pt.cote + '. Préparez-vous : chaque survivant présent sera payé.'))
+    server.scheduleInTicks(1200, () => { if (!raid.fini) atheriaRaidVague(server, raid) })
+    return true
+  }
   atheriaRaidPresents(server, etat.lit).forEach(q => atheriaHudBanniere(q, 'danger', 'Raid', 'Ils ont trouvé la base',
     'Des infectés arrivent par ' + pt.cote + '. Repousse-les avant qu\'ils se dispersent : chaque survivant présent sera payé.'))
   atheriaRaidVague(server, raid)
@@ -300,6 +403,14 @@ function atheriaRaidVague(server, raid) {
     m.setPersistenceRequired && m.setPersistenceRequired()
     m.spawn()
   }
+  // chef de meute : mène la deuxième vague dès le stade 3
+  if (raid.vague == 2 && stade >= 3 && !raid.chef) {
+    raid.chef = true
+    var pv = 60 + 10 * Math.min(5, stade)
+    server.runCommandSilent('summon minecraft:zombie ' + raid.pt.x + ' ' + raid.pt.y + ' ' + raid.pt.z + ' {CustomName:\'{"text":"Chef de meute","color":"dark_red"}\',CustomNameVisible:1b,Glowing:1b,PersistenceRequired:1b,Tags:["atheria_raid","' + raid.tag + '","atheria_raid_chef"],' +
+      'attributes:[{id:"minecraft:generic.max_health",base:' + pv + '},{id:"minecraft:generic.armor",base:8},{id:"minecraft:generic.attack_damage",base:7},{id:"minecraft:generic.knockback_resistance",base:0.6}],Health:' + pv + 'f}')
+    presents.forEach(q => atheriaHudAction(q, 'minecraft:zombie_head', 'Un chef de meute mène la vague. Abattez-le : paye doublée.', 'rouge'))
+  }
   atheriaRaidGuider(server, raid)
   if (raid.vague < BASE.raid.vagues) server.scheduleInTicks(BASE.raid.pauseVagueTicks, () => atheriaRaidVague(server, raid))
 }
@@ -321,6 +432,31 @@ function atheriaRaidGuider(server, raid) {
   })
 }
 
+// les infectés s'en prennent aux défenses (barrières, murets, grilles, barbelés) qu'ils touchent : trois coups et elle tombe
+// (elle se ramasse : on la remet après). Jamais les murs ni le reste de la base.
+function atheriaRaidDefenses(server, raid, mobs) {
+  if (raid.tombees >= BASE.defensesMax) return
+  var level = server.overworld(), BP = Java.loadClass('net.minecraft.core.BlockPos')
+  var defense = BASE.blocs.filter(b => b[1] == 'defense')[0][0]
+  mobs.forEach(m => {
+    if (raid.tombees >= BASE.defensesMax) return
+    var mx = Math.floor(m.x), my = Math.floor(m.y), mz = Math.floor(m.z)
+    for (var dx = -1; dx <= 1; dx++) for (var dz = -1; dz <= 1; dz++) for (var dy = 0; dy <= 1; dy++) {
+      if (dx == 0 && dz == 0) continue
+      var pos = BP.containing(mx + dx, my + dy, mz + dz), st = level.getBlockState(pos)
+      if (st.isAir()) continue
+      var id = '' + st.getBlock().builtInRegistryHolder().key().location()
+      if (!defense.test(id)) continue
+      if (typeof atheriaProtegeA === 'function' && atheriaProtegeA(level.dimension, mx + dx, mz + dz)) continue
+      var cle = (mx + dx) + ',' + (my + dy) + ',' + (mz + dz)
+      raid.coups[cle] = (raid.coups[cle] || 0) + 1
+      server.runCommandSilent('playsound minecraft:entity.zombie.attack_wooden_door hostile @a[x=' + (mx + dx) + ',y=' + (my + dy) + ',z=' + (mz + dz) + ',distance=..32] ' + (mx + dx) + ' ' + (my + dy) + ' ' + (mz + dz) + ' 1 1')
+      if (raid.coups[cle] >= BASE.coupsDefense) { level.destroyBlock(pos, true); raid.tombees++; delete raid.coups[cle] }
+      return
+    }
+  })
+}
+
 function atheriaRaidFin(server, raid, gagne) {
   raid.fini = true
   delete BASE.raids[raid.proprio]
@@ -333,10 +469,13 @@ function atheriaRaidFin(server, raid, gagne) {
   }
   presents.forEach(q => {
     var stade = typeof atheriaStadeLu === 'function' ? Math.max(1, atheriaStadeLu(q)) : 1
-    var bons = Math.round(BASE.raid.bons[Math.min(5, stade)] * (raid.niveau >= 4 ? 1.5 : 1))
+    var bons = Math.round(BASE.raid.bons[Math.min(5, stade)] * (raid.niveau >= 4 ? 1.5 : 1) * (raid.chef ? 2 : 1))
     atheriaEcoDonner(q, bons, 'raid')
     if (typeof atheriaAoAvancer === 'function') atheriaAoAvancer(q, 'raid', 1)
-    atheriaHudBanniere(q, 'fin', 'Raid repoussé', 'La base tient', bons + ' bons CAF' + (q.username != raid.nom ? ' pour avoir défendu la base de ' + raid.nom + '.' : '.'))
+    // butin : une caisse de réfugiés pour chacun, une militaire en plus si le chef est tombé
+    server.runCommandSilent('loot give ' + q.username + ' loot atheria:chests/refugies')
+    if (raid.chef) server.runCommandSilent('loot give ' + q.username + ' loot atheria:chests/militaire')
+    atheriaHudBanniere(q, 'fin', 'Raid repoussé', raid.chef ? 'Le chef de meute est tombé' : 'La base tient', bons + ' bons CAF et du butin' + (q.username != raid.nom ? ' pour avoir défendu la base de ' + raid.nom + '.' : '.'))
   })
   if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:red_bed', raid.nom + ' a repoussé un raid d\'infectés sur sa base.', 'vert', raid.nom)
 }
@@ -351,8 +490,10 @@ ServerEvents.tick(event => {
       // propriétaire parti (déconnecté ou loin) : le raid se disperse sans payer
       if (!proprio || !proprio.isAlive() && Date.now() - raid.debut > 30000 || proprio.distanceToSqr(raid.lit.x, raid.lit.y, raid.lit.z) > BASE.raid.abandon * BASE.raid.abandon) { atheriaRaidFin(server, raid, false); return }
       if (Date.now() - raid.debut > BASE.raid.dureeMs) { atheriaRaidFin(server, raid, false); return }
-      var vivants = atheriaRaidMobs(server.overworld(), raid).length
-      if (vivants == 0 && raid.vague >= BASE.raid.vagues) { atheriaRaidFin(server, raid, true); return }
+      if (Date.now() < raid.debut) return   // la cloche a sonné, le raid n'est pas encore là
+      var mobs = atheriaRaidMobs(server.overworld(), raid)
+      if (mobs.length == 0 && raid.vague >= BASE.raid.vagues) { atheriaRaidFin(server, raid, true); return }
+      atheriaRaidDefenses(server, raid, mobs)
       atheriaRaidGuider(server, raid)
     })
   }
