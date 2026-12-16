@@ -15,7 +15,7 @@
 var VUE = {
   max: { 'minecraft:blindness': 50, 'minecraft:darkness': 40, 'minecraft:nausea': 80 },
   repit: 140,
-  dernier: {}
+  dernier: {}, salve: {}
 }
 var VUE_LIBRE = false
 var VUE_REPOSE = false
@@ -41,6 +41,15 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.MobEffectEvent$
       e.setResult(VUE_RESULTAT.DO_NOT_APPLY)
       return
     }
+    // 16/12 (revue) : le répit vaut aussi d'un effet à l'autre. Sans cela un aveuglement, puis une obscurité, puis une
+    // nausée venus de sources différentes s'enchaînaient sans trou. Les effets posés ensemble (mine : obscurité et
+    // nausée dans le même tick) passent : ils font partie de la même salve (5 ticks).
+    var cleJ = '' + p.uuid, salve = VUE.salve[cleJ]
+    if (salve != null && maintenant - salve > 5 && maintenant - salve < VUE.repit) {
+      e.setResult(VUE_RESULTAT.DO_NOT_APPLY)
+      return
+    }
+    if (salve == null || maintenant - salve > 5 || maintenant < salve) VUE.salve[cleJ] = maintenant
     VUE.dernier[cle] = maintenant
     if (inst.getDuration() <= max && inst.getAmplifier() == 0) return
     e.setResult(VUE_RESULTAT.DO_NOT_APPLY)
@@ -59,4 +68,5 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.MobEffectEvent$
 PlayerEvents.loggedOut(event => {
   var u = '' + event.player.uuid
   Object.keys(VUE.max).forEach(id => { delete VUE.dernier[u + '|' + id] })
+  delete VUE.salve[u]
 })
