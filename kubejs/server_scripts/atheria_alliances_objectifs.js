@@ -66,8 +66,8 @@ function atheriaAoClassement(server, e) {
     liste.sort((a, b) => b.faits - a.faits || b.avance - a.avance)
     var texte = liste.slice(0, 3).map((x, i) => (i + 1) + '. ' + x.nom + ' (' + x.faits + '/' + ALLIANCE_OBJ.parSemaine + ')').join('   ')
     server.persistentData.putString('atheria_alliances_classement', texte)
-    if (typeof atheriaHudRadioTous === 'function') atheriaHudRadioTous(server, 'primes', 'Classement des alliances de la semaine : ' + texte)
-    if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:gold_ingot', 'Alliance de la semaine : ' + liste[0].nom, 'or')
+    // revue du 16/12 : un seul classement des alliances passe à la radio le lundi, celui de la renommée
+    // (atheria_alliance_renommee.js), où un contrat rempli compte pour 5 points. Celui-ci reste dans la note des contrats.
     console.info('[Atheria alliances] classement : ' + texte)
   } catch (x) {
     console.error('[Atheria alliances] classement : ' + x)

@@ -13,12 +13,22 @@
 // deviennent rivales pour 3 jours (radio). Chaque adversaire rival abattu rapporte 2 points.
 // JOUEURS SEULS : un joueur sans alliance ouvre une caisse de largage en 45 s au lieu de 60 et touche 25 % de plus aux
 // raids de sa base (atheria_largages.js, atheria_base.js).
-// /alliance : le carnet de ton alliance (niveau, points, place, rivales).
+// /alliance : le tableau de ton alliance (niveau, points, classement, rivales, membres, avant-postes, contrats).
+// REVUE du 16/12 (Mika : « parfaitement fonctionnel dans toutes les situations », « personne trop avantagé ») :
+//  - un adversaire abattu se compte avec le registre des coups (atheria_combat_credit.js) : avec First Aid, un joueur
+//    battu tombe d'abord À TERRE et sa mort n'a plus d'auteur, donc les rivalités ne se déclenchaient jamais ;
+//  - les points de rivalité ne se fabriquent pas à la chaîne : une même victime compte une fois par jour, et une
+//    rivalité rapporte au plus 6 points par jour à chaque camp ;
+//  - l'heure tenue d'un avant-poste ne rapporte que si un membre est connecté, et au plus 8 points par jour ;
+//  - le podium demande au moins 10 points dans la semaine, et la prime va aux membres de l'alliance AU MOMENT du podium
+//    (on ne rejoint pas l'alliance gagnante le lundi pour toucher la prime) ;
+//  - un seul classement des alliances le lundi (celui des contrats ne passe plus à la radio en double).
 var RENOMMEE = {
   fuseau: 4,
   niveaux: [0, 30, 80, 160, 300],
-  podium: [20, 12, 6],
-  rivalite: { duree: 3 * 24 * 3600 * 1000, abattus: 3, points: 2 },
+  podium: [20, 12, 6], podiumMin: 10,
+  heuresJour: 8,
+  rivalite: { duree: 3 * 24 * 3600 * 1000, abattus: 3, points: 2, parJour: 3 },
   points: { largage_vert: 2, largage_rouge: 5, largage_noir: 8, livraison_noire: 5, avantposte_pris: 5, avantposte_heure: 1, raid: 3, avantposte_defense: 3, contrat: 5 }
 }
 
@@ -28,14 +38,22 @@ function atheriaRenSemaine() {
   return Math.floor((ms / 86400000 + 3) / 7)
 }
 
+var REN_ETAT = null   // copie en mémoire de persistentData atheria_renommee
 function atheriaRenEtat(server) {
+  if (REN_ETAT) return REN_ETAT
   var e = null
   try { e = JSON.parse(String(server.persistentData.getString('atheria_renommee') || '')) } catch (x) { e = null }
   if (!e) e = { semaine: atheriaRenSemaine(), al: {}, rivales: [], abattus: {} }
+  if (!e.vus) e.vus = {}
+  e.semaine = e.semaine | 0
+  REN_ETAT = e
   return e
 }
 
-function atheriaRenEcrire(server, e) { server.persistentData.putString('atheria_renommee', JSON.stringify(e)) }
+function atheriaRenEcrire(server, e) { REN_ETAT = e; server.persistentData.putString('atheria_renommee', JSON.stringify(e)) }
+ServerEvents.loaded(event => { REN_ETAT = null })
+
+function atheriaRenJour() { return Math.floor((Date.now() + RENOMMEE.fuseau * 3600000) / 86400000) }
 
 function atheriaRenNiveau(total) {
   var n = 1
@@ -65,6 +83,14 @@ function atheriaRenommee(server, allianceId, nom, raison, fois) {
   if (!allianceId || !RENOMMEE.points[raison] || !atheriaAllianceGroupe(allianceId)) return
   var e = atheriaRenEtat(server), pts = RENOMMEE.points[raison] * (fois || 1)
   var a = e.al[allianceId] || (e.al[allianceId] = { nom: nom, total: 0, sem: 0 })
+  if (raison == 'avantposte_heure') {
+    // tenir des avant-postes ne doit pas écraser tout le reste : au plus 8 points par jour
+    var j = atheriaRenJour()
+    if (!a.h || a.h.j != j) a.h = { j: j, n: 0 }
+    pts = Math.min(pts, RENOMMEE.heuresJour - a.h.n)
+    if (pts <= 0) return
+    a.h.n += pts
+  }
   var avant = atheriaRenNiveau(a.total)
   a.nom = nom || a.nom; a.total += pts; a.sem += pts
   atheriaRenEcrire(server, e)
@@ -83,6 +109,16 @@ function atheriaRenommeeJoueur(p, raison, fois) {
 
 function atheriaRenMembres(id) {
   return typeof atheriaApMembres === 'function' ? atheriaApMembres(id) : 1
+}
+
+// les membres d'une alliance (identifiants) ; [] si on ne sait pas
+function atheriaAllianceMembresUuid(id) {
+  var l = []
+  try {
+    var t = Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI').api().getManager().getTeamByID(Java.loadClass('java.util.UUID').fromString(id))
+    if (t.isPresent()) t.get().getMembers().forEach(u => l.push(String(u)))
+  } catch (x) { }
+  return l
 }
 
 function atheriaRenClassement(e) {
@@ -112,15 +148,18 @@ function atheriaRenDeclarerRivalite(server, a, b, raison) {
 function atheriaRenLundi(server) {
   var e = atheriaRenEtat(server), w = atheriaRenSemaine()
   if (e.semaine == w) return
-  var podium = atheriaRenClassement(e).slice(0, 3)
+  var podium = atheriaRenClassement(e).filter(x => x.sem >= RENOMMEE.podiumMin).slice(0, 3)
+  e.dernier = podium.map((x, i) => [x.nom, x.sem])
   if (podium.length) {
     atheriaHudRadioTous(server, 'avantpostes', 'Classement des alliances de la semaine : ' + podium.map((x, i) => (i + 1) + '. ' + x.nom + ' (' + x.sem + ' pts)').join(', ') + '.', 'Podium')
+    if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:gold_ingot', 'Alliance de la semaine : ' + podium[0].nom + '.', 'or')
     podium.forEach((x, i) => {
-      // chaque membre touche sa part à sa prochaine connexion (gardée 14 jours)
-      e.al[x.id].prime = { bons: RENOMMEE.podium[i], place: i + 1, payes: [], jusqu: Date.now() + 14 * 86400000 }
+      // chaque membre DU JOUR DU PODIUM touche sa part à sa prochaine connexion (gardée 14 jours)
+      e.al[x.id].prime = { bons: RENOMMEE.podium[i], place: i + 1, payes: [], membres: atheriaAllianceMembresUuid(x.id), jusqu: Date.now() + 14 * 86400000 }
     })
   }
   Object.keys(e.al).forEach(id => e.al[id].sem = 0)
+  e.vus = {}; e.abattus = {}
   e.semaine = w
   atheriaRenEcrire(server, e)
   server.players.forEach(p => atheriaRenPayerPodium(p))
@@ -130,47 +169,93 @@ function atheriaRenPayerPodium(p) {
   if (typeof atheriaAlliance !== 'function') return
   var server = p.server, e = atheriaRenEtat(server), a = atheriaAlliance(p), x = e.al[a.id]
   if (!x || !x.prime || x.prime.jusqu < Date.now() || x.prime.payes.indexOf(String(p.uuid)) >= 0) return
+  if (x.prime.membres && x.prime.membres.indexOf(String(p.uuid)) < 0) return
   x.prime.payes.push(String(p.uuid))
   atheriaRenEcrire(server, e)
   if (typeof atheriaEcoDonner === 'function') atheriaEcoDonner(p, x.prime.bons, 'alliance_podium')
   atheriaHudBanniere(p, 'fin', 'Classement des alliances', x.prime.place + (x.prime.place == 1 ? 're' : 'e') + ' place', x.nom + ' finit sur le podium de la semaine : ' + x.prime.bons + ' bons CAF pour toi.')
 }
 
+// le tableau de l'alliance (mod atheria_hud) ; un joueur seul y voit ses avantages et comment en créer une
 function atheriaRenMontrer(p) {
-  var server = p.server, e = atheriaRenEtat(server)
-  if (atheriaAllianceSeule(p)) {
-    atheriaHudNoteDemandee(p, 'Seul', 'Tu n\'as pas d\'alliance.\nAvantages des joueurs seuls :\ncaisse de largage ouverte en 45 s,\nraids de ta base payés 25 % de plus.', '')
-    return 1
+  var server = p.server, e = atheriaRenEtat(server), now = Date.now()
+  var seul = atheriaAllianceSeule(p), a = atheriaAlliance(p)
+  var cl = atheriaRenClassement(e)
+  var couleur = id => typeof atheriaAllianceCouleur === 'function' && atheriaAllianceGroupe(id) ? atheriaAllianceCouleur(server, id).rvb : 0xB9B4A8
+  var d = {
+    seul: seul ? 1 : 0, nom: a.nom, couleur: seul ? 0xB9B4A8 : couleur(a.id), seuils: RENOMMEE.niveaux, podium: RENOMMEE.podium, podiumMin: RENOMMEE.podiumMin,
+    classement: cl.slice(0, 6).map(c => [c.nom, c.sem, Math.round(c.score * 10) / 10, couleur(c.id), c.id == a.id ? 1 : 0]),
+    dernier: e.dernier || [],
+    // [raison, points]
+    bareme: [['Caisse verte ouverte', 2], ['Caisse rouge ouverte', 5], ['Caisse noire ouverte', 8], ['Butin noir ramené au district', 5], ['Avant-poste pris', 5],
+      ['Heure tenue, un membre connecté', 1], ['Raid repoussé à la base', 3], ['Attaque d\'avant-poste repoussée', 3], ['Contrat d\'alliance rempli', 5], ['Rival abattu', 2]]
   }
-  var a = atheriaAlliance(p), x = e.al[a.id] || { total: 0, sem: 0 }, cl = atheriaRenClassement(e)
-  var place = cl.findIndex(c => c.id == a.id)
-  var now = Date.now(), riv = e.rivales.filter(r => r.fin > now && (r.a == a.id || r.b == a.id)).map(r => r.a == a.id ? r.bn : r.an)
-  var lignes = [
-    'Niveau ' + atheriaRenNiveau(x.total) + ' (' + x.total + ' points en tout).',
-    'Cette semaine : ' + x.sem + ' points' + (place >= 0 ? ', ' + (place + 1) + (place == 0 ? 're' : 'e') + ' sur ' + cl.length : '') + '.',
-    riv.length ? 'Rivales : ' + riv.join(', ') + '.' : 'Aucune rivale.',
-    'Points : largages, avant-postes, raids, contrats.'
-  ]
-  atheriaHudNoteDemandee(p, a.nom, lignes.join('\n'), 'niv. ' + atheriaRenNiveau(x.total))
+  if (!seul) {
+    var x = e.al[a.id] || { total: 0, sem: 0 }
+    d.niveau = atheriaRenNiveau(x.total); d.total = x.total; d.sem = x.sem
+    d.place = cl.findIndex(c => c.id == a.id) + 1; d.sur = cl.length
+    d.rivales = e.rivales.filter(r => r.fin > now && (r.a == a.id || r.b == a.id)).map(r => [r.a == a.id ? r.bn : r.an, Math.ceil((r.fin - now) / 3600000), couleur(r.a == a.id ? r.b : r.a)])
+    // membres : [nom, connecté]
+    d.membres = []
+    var enLigne = {}
+    server.players.forEach(q => { if (atheriaAlliance(q).id == a.id) enLigne[String(q.uuid)] = String(q.username) })
+    atheriaAllianceMembresUuid(a.id).forEach(u => {
+      var nom = enLigne[u]
+      if (!nom) { try { var pr = server.getProfileCache().get(Java.loadClass('java.util.UUID').fromString(u)); if (pr.isPresent()) nom = String(pr.get().getName()) } catch (z) { } }
+      d.membres.push([nom || '?', enLigne[u] ? 1 : 0])
+    })
+    if (!d.membres.length) Object.keys(enLigne).forEach(u => d.membres.push([enLigne[u], 1]))
+    d.avantpostes = typeof AP !== 'undefined' ? AP.lieux.filter(l => atheriaApEtat(server)[l[0]].tenu == a.id).map(l => [l[0] == 'total' ? 'Station Total' : l[1], AP.avantages[l[4]].court]) : []
+    d.maxAp = typeof AP !== 'undefined' ? AP.maxParAlliance : 2
+    // contrats de la semaine (atheria_alliances_objectifs.js) : [texte, avancée, objectif, rempli]
+    d.contrats = []
+    try {
+      var eq = typeof atheriaAllianceEquipe === 'function' ? atheriaAllianceEquipe(p) : null
+      if (eq && eq.membres.length >= 2) {
+        var ao = atheriaAoLire(server), f = atheriaAoFiche(ao, eq)
+        atheriaAoEcrire(server, ao)
+        d.contrats = f.c.map(c => [atheriaAoTexte(c), c.n, c.but, c.fini ? 1 : 0])
+        d.bonsContrat = ALLIANCE_OBJ.bons
+      }
+    } catch (z) { }
+  }
+  atheriaHud(p, { t: 'ecran', genre: 'alliance', json: JSON.stringify(d) })
   return 1
 }
 
-// adversaire abattu : rivalité après 3 dans la journée ; 2 points par rival abattu
+// adversaire abattu : rivalité après 3 dans la journée ; 2 points par rival abattu.
+// L'auteur vient du registre des coups : avec First Aid la mort d'un joueur mis à terre n'a plus d'auteur.
 EntityEvents.death('minecraft:player', event => {
   try {
-    var v = event.entity, src = event.source, k = src ? src.player : null
-    if (!k || !k.isPlayer() || k.uuid.equals(v.uuid) || typeof atheriaAlliance !== 'function') return
-    if (typeof atheriaZoneSure == 'function' && atheriaZoneSure(v.level, v.x, v.z) != null) return
+    var v = event.entity, server = v.server
+    if (typeof atheriaAlliance !== 'function' || typeof atheriaCombatCredit !== 'function') return
+    var credit = atheriaCombatCredit(v, event.source)
+    if (!credit.parts.length || !atheriaCombatUneFois(credit, 'renommee')) return
+    var k = server.getPlayerList().getPlayerByName(credit.parts[0][0])
+    if (!k || String(k.uuid) == String(v.uuid)) return
     var ak = atheriaAlliance(k), av = atheriaAlliance(v)
-    if (ak.id == av.id) return
-    var server = k.server, e = atheriaRenEtat(server)
-    if (atheriaRenRivales(e, ak.id, av.id)) { atheriaRenommee(server, ak.id, ak.nom, 'rivalite', 1); return }
-    var jour = Math.floor((Date.now() + RENOMMEE.fuseau * 3600000) / 86400000), cle = ak.id + '>' + av.id
+    if (ak.id == av.id || (typeof atheriaMemeAlliance === 'function' && atheriaMemeAlliance(k, v))) return
+    if (atheriaAllianceSeule(k) || atheriaAllianceSeule(v)) return
+    var e = atheriaRenEtat(server), jour = atheriaRenJour()
+    if (atheriaRenRivales(e, ak.id, av.id)) {
+      // pas de points à la chaîne : une même victime une fois par jour, 3 rivaux comptés par jour et par rivalité
+      var cv = ak.id + '>' + String(v.uuid), cj = ak.id + '>' + av.id + '#'
+      if (e.vus[cv] == jour) return
+      var compte = e.vus[cj]
+      if (!compte || compte.j != jour) compte = e.vus[cj] = { j: jour, n: 0 }
+      if (compte.n >= RENOMMEE.rivalite.parJour) return
+      compte.n++
+      e.vus[cv] = jour
+      atheriaRenEcrire(server, e)
+      atheriaRenommee(server, ak.id, ak.nom, 'rivalite', 1)
+      return
+    }
+    var cle = ak.id + '>' + av.id
     var c = e.abattus[cle]
     if (!c || c.j != jour) c = e.abattus[cle] = { j: jour, n: 0 }
     c.n++
     atheriaRenEcrire(server, e)
-    if (c.n >= RENOMMEE.rivalite.abattus && !atheriaAllianceSeule(k) && !atheriaAllianceSeule(v)) atheriaRenDeclarerRivalite(server, ak, av, 'trois des leurs abattus aujourd\'hui')
+    if (c.n >= RENOMMEE.rivalite.abattus) atheriaRenDeclarerRivalite(server, ak, av, 'trois des leurs abattus aujourd\'hui')
   } catch (x) { console.warn('[Atheria renommée] ' + x) }
 })
 RENOMMEE.points.rivalite = RENOMMEE.rivalite.points

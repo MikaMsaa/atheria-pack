@@ -8,15 +8,20 @@
 // change d'alliance change de couleur. Un joueur seul n'a pas de couleur.
 var ALLIANCE_COULEURS = [
   // [bloc (verre teinté), couleur du nom, rvb]
-  ['red', 'red', 0xB02E26], ['blue', 'blue', 0x3C44AA], ['lime', 'green', 0x80C71F], ['yellow', 'yellow', 0xFED83D],
-  ['orange', 'gold', 0xF9801D], ['purple', 'dark_purple', 0x8932B8], ['cyan', 'dark_aqua', 0x169C9C], ['magenta', 'light_purple', 0xC74EBD],
-  ['light_blue', 'aqua', 0x3AB3DA], ['pink', 'light_purple', 0xF38BAA], ['green', 'dark_green', 0x5E7C16], ['brown', 'gold', 0x835432]
+  // les dix premières se distinguent toutes, sur le verre comme sur le nom ; ni blanc (avant-poste libre) ni rouge vif
+  // (zone disputée, danger) ; les deux dernières ne servent qu'au-delà de dix alliances
+  ['blue', 'blue', 0x3C44AA], ['lime', 'green', 0x80C71F], ['yellow', 'yellow', 0xFED83D], ['orange', 'gold', 0xF9801D],
+  ['purple', 'dark_purple', 0x8932B8], ['cyan', 'dark_aqua', 0x169C9C], ['magenta', 'light_purple', 0xC74EBD], ['light_blue', 'aqua', 0x3AB3DA],
+  ['green', 'dark_green', 0x5E7C16], ['red', 'dark_red', 0x8E201A], ['pink', 'light_purple', 0xF38BAA], ['brown', 'gold', 0x835432]
 ]
+var ALLIANCE_COULEURS_CACHE = null
 
 function atheriaAllianceCouleurs(server) {
+  if (ALLIANCE_COULEURS_CACHE) return ALLIANCE_COULEURS_CACHE
   var e = null
   try { e = JSON.parse(String(server.persistentData.getString('atheria_alliance_couleurs') || '')) } catch (x) { e = null }
-  return e || {}
+  ALLIANCE_COULEURS_CACHE = e || {}
+  return ALLIANCE_COULEURS_CACHE
 }
 
 // { bloc, texte, rvb } de l'alliance ; attribue la première couleur libre si elle n'en a pas
@@ -32,6 +37,8 @@ function atheriaAllianceCouleur(server, id) {
   return { bloc: c[0], texte: c[1], rvb: c[2] }
 }
 
+ServerEvents.loaded(event => { ALLIANCE_COULEURS_CACHE = null })
+
 // une alliance dissoute (équipe FTB supprimée) rend sa couleur
 function atheriaAllianceExiste(id) {
   try {
@@ -43,7 +50,8 @@ function atheriaAllianceExiste(id) {
 function atheriaAllianceCouleursMenage(server) {
   var e = atheriaAllianceCouleurs(server), change = false
   Object.keys(e).forEach(id => {
-    if (atheriaAllianceExiste(id)) return
+    // une vraie alliance garde sa couleur ; un joueur seul n'en a une que le temps de tenir un avant-poste
+    if (atheriaAllianceExiste(id) && (typeof atheriaAllianceGroupe !== 'function' || atheriaAllianceGroupe(id))) return
     // un avant-poste encore tenu garde la couleur de son alliance
     var tenu = false
     if (typeof atheriaApEtat === 'function') { var ap = atheriaApEtat(server); Object.keys(ap).forEach(k => { if (ap[k].tenu == id) tenu = true }) }
