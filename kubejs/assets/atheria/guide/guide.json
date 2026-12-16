@@ -418,6 +418,8 @@
 {"t":"p","texte":"Partout sous terre, et deux fois plus souvent sous le niveau 0, ta pioche peut percer une poche de gaz. Un sifflement, une odeur et une fumée te préviennent. Le nuage grossit pendant quelques secondes puis reste une demi-minute. Recule tout de suite : le gaz empoisonne et étourdit, sauf si tu as un masque sur toi."},
 {"t":"p","texte":"La moindre flamme dans le nuage le fait exploser : torche ou lanterne en main, mais aussi une torche posée au mur, un feu de camp allumé ou de la lave. Au cœur de l'explosion, personne ne survit. Mine à la lampe torche, elle ne risque rien."},
 {"t":"recette","item":"atheria:masque_artisanal"},
+{"t":"p","texte":"Le détecteur de gaz sent les poches avant ta pioche. Garde-le dans ton sac sous terre : un bip lent, une poche à quelques pas ; des bips rapides, elle est juste là. Mine ailleurs."},
+{"t":"recette","item":"atheria:detecteur_gaz"},
 {"t":"titre","texte":"Filons et casiers"},
 {"t":"p","texte":"En minant du minerai, tu peux tomber sur un filon riche : matière en plus et expérience. Dans la roche, tu peux aussi dégager un vieux casier de mineur oublié là. Ouvre-le, il contient souvent de quoi continuer."}
 ]},
@@ -452,7 +454,7 @@
 ],
 "detail":[
 {"t":"titre","texte":"Zone contaminée"},
-{"t":"p","texte":"Sol de mycélium, brume épaisse, végétation fongique et infectés nombreux. L'air empoisonne après quelques secondes. Porte un masque à gaz sur la tête, ou garde un masque artisanal sur toi, et emporte des filtres : un filtre tient environ 4 minutes sur un vrai masque, 1 min 30 sur un masque artisanal. En échange, le sous-sol y est bien plus riche en minerais."},
+{"t":"p","texte":"Sol de mycélium, brume épaisse, végétation fongique et infectés nombreux. L'air empoisonne après quelques secondes. Porte un masque à gaz sur la tête, ou garde un masque artisanal sur toi, et emporte des filtres : un filtre tient environ 8 minutes sur un vrai masque, 3 minutes sur un masque artisanal. Quand il faiblit, tu entends ton souffle dans le masque. En échange, le sous-sol y est bien plus riche en minerais."},
 {"t":"recette","item":"atheria:filtre"},
 {"t":"titre","texte":"Forêt calcinée"},
 {"t":"p","texte":"Des troncs noirs et des cendres. On voit loin, on y est vu de loin. Ces troncs ne donnent que du charbon de bois : idéal pour les filtres, pas pour construire."},

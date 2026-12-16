@@ -33,6 +33,7 @@ var ATHERIA_DESCRIPTIONS = {
 "tacz_tactical_breaching:basic_filter": "Filtre de masque à gaz simple, vite saturé.",
 "tacz_tactical_breaching:military_filter": "Filtre militaire, protège longtemps contre l'air contaminé.",
 "tacz_tactical_breaching:gas_mask": "Masque à gaz complet. Protège de l'air contaminé tant que le filtre tient.",
+"atheria:detecteur_gaz": "Détecteur de gaz. Sous terre, il bipe de plus en plus vite près d'une poche de gaz.",
 "tacz_tactical_breaching:flashbang_grenade": "Grenade aveuglante qui étourdit les ennemis proches.",
 "tacz_tactical_breaching:frag_grenade": "Grenade à fragmentation à longue portée de lancer.",
 "tacz_tactical_breaching:handcuffs": "Menottes. Immobilisent un joueur maîtrisé.",

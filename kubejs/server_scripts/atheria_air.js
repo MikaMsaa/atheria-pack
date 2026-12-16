@@ -4,8 +4,9 @@ var AIR = {
   biome: 'atheria:zone_contaminee',
   periode: 40,
   graceSec: 8,
-  filtreSec: 240,         // un filtre sur un vrai masque
-  filtreArtisanalSec: 90, // sur le masque artisanal
+  filtreSec: 480,          // un filtre sur un vrai masque (Mika 16/12 : 240 -> 480, une vraie sortie de 8 min)
+  filtreArtisanalSec: 180, // sur le masque artisanal (90 -> 180, toujours moins bien que le vrai masque)
+  souffleQuart: 0.25,      // sous 25 % de filtre : souffle lourd dans le masque toutes les 4 s, toutes les 2 s sous 10 %
   infectesPeriode: 400,
   infectesMax: 10,
   infectesRayon: 48
@@ -37,7 +38,16 @@ function airRespirer(joueur) {
       var max = (artisanal ? AIR.filtreArtisanalSec : AIR.filtreSec) * (joueur.tags.contains('skill_medecine_1') ? 1.5 : 1)
       data.putInt('atheria_filtre_reste', reste - AIR.periode / 20)
       data.putInt('atheria_air_expo', 0)
-      atheriaHud(joueur, { t: 'air', f: Math.max(0, Math.min(1, (reste - AIR.periode / 20) / max)), e: 1, m: true })
+      var frac = Math.max(0, Math.min(1, (reste - AIR.periode / 20) / max))
+      atheriaHud(joueur, { t: 'air', f: frac, e: 1, m: true })
+      // filtre qui faiblit : on l'entend avant de le voir (souffle lourd, rien ne cache l'écran)
+      if (frac > 0 && frac <= AIR.souffleQuart && (frac <= 0.1 || Math.floor(airTick.n / AIR.periode) % 2 == 0))
+        joueur.server.runCommandSilent('execute as ' + joueur.username + ' at @s run playsound atheria:equipement.souffle_masque player @s ~ ~ ~ ' + (frac <= 0.1 ? '0.9' : '0.6') + ' 1')
+      if (frac > 0 && frac <= AIR.souffleQuart && !data.getBoolean('atheria_filtre_faible')) {
+        data.putBoolean('atheria_filtre_faible', true)
+        atheriaHudAction(joueur, 'atheria:filtre', joueur.inventory.count('atheria:filtre') > 0 ? 'Filtre presque saturé : le suivant est dans ton sac' : 'Filtre presque saturé et plus de rechange : sors de la zone', joueur.inventory.count('atheria:filtre') > 0 ? 'ambre' : 'rouge', frac)
+      }
+      if (frac > AIR.souffleQuart) data.remove('atheria_filtre_faible')
       if (reste - AIR.periode / 20 <= 0) atheriaHudAction(joueur, 'atheria:filtre', 'Ton filtre est saturé.', 'ambre')
       return
     }

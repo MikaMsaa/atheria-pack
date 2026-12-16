@@ -438,6 +438,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
 })
 
 ServerEvents.recipes(event => {
+  event.shaped('atheria:detecteur_gaz', [' R ', 'CGC', ' I '], { R: 'minecraft:redstone', C: 'minecraft:copper_ingot', G: 'minecraft:glass_pane', I: 'minecraft:iron_ingot' }).id('atheria:detecteur_gaz')
   event.shaped('atheria:kit_siphon', ['IK', 'KB'], { I: 'minecraft:iron_ingot', K: 'minecraft:dried_kelp', B: 'minecraft:bucket' }).id('atheria:kit_siphon')
 })
 

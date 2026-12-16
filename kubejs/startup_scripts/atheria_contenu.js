@@ -10,5 +10,7 @@ StartupEvents.registry('block', event => {
 StartupEvents.registry('item', event => {
   event.create('atheria:kit_siphon').displayName('Kit de siphonnage').texture('atheria:item/kit_siphon').maxStackSize(1).maxDamage(12)
   event.create('atheria:pieces_vehicule').displayName('Pièces détachées').texture('atheria:item/pieces_vehicule').maxStackSize(16)
+  // détecteur de gaz (Mika 16/12, point 6) : bipe de plus en plus vite près d'une poche de gaz, sous terre (atheria_mines.js)
+  event.create('atheria:detecteur_gaz').displayName('Détecteur de gaz').texture('atheria:item/detecteur_gaz').maxStackSize(1)
   event.create('atheria:carte_routiere').displayName('Carte routière').texture('atheria:item/carte_routiere').maxStackSize(8)
 })

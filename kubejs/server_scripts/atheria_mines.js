@@ -25,6 +25,56 @@ var MINE_BLOC_FLAMME = /(torch|lantern|campfire|fire)$|^minecraft:(lava|magma_bl
 var MINE_BLOC_SANS_FLAMME = /redstone/
 var mineRepit = {}
 
+// Mika 16/12 (point 6) : les poches sont désormais FIXES dans la roche (tirées une fois pour toutes d'après la position,
+// même fréquence qu'avant), pour que le détecteur de gaz puisse les sentir avant le coup de pioche.
+function mineGazIci(x, y, z) {
+  if (y >= MINE_NIVEAU_GAZ) return false
+  var h = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719 + 0.4187) * 43758.5453
+  h = h - Math.floor(h)
+  return h < (y < 0 ? MINE_CHANCE_GAZ_PROFOND : MINE_CHANCE_GAZ)
+}
+
+// Détecteur de gaz (atheria:detecteur_gaz, dans le sac) : sous terre, cherche chaque seconde une poche dans la roche à
+// 6 blocs autour. Le rythme des bips dit la distance (1 bip/s à 5-6 blocs, 2 à 3-4, 4 à 1-2) : lisible sans lire.
+var DETECTEUR = { rayon: 6, periode: 20 }
+function mineDetecteurBips(joueur) {
+  var px = Math.floor(joueur.x), py = Math.floor(joueur.y), pz = Math.floor(joueur.z), r = DETECTEUR.rayon, best = 99
+  if (py - r >= MINE_NIVEAU_GAZ) return 0
+  for (var dx = -r; dx <= r; dx++) for (var dy = -r; dy <= r; dy++) for (var dz = -r; dz <= r; dz++) {
+    var d2 = dx * dx + dy * dy + dz * dz
+    if (d2 > r * r || d2 >= best * best) continue
+    if (!mineGazIci(px + dx, py + dy, pz + dz)) continue
+    if (!MINE_ROCHE.test('' + joueur.level.getBlock(px + dx, py + dy, pz + dz).id)) continue
+    best = Math.sqrt(d2)
+  }
+  if (best > r) return 0
+  return best <= 2.5 ? 4 : best <= 4.5 ? 2 : 1
+}
+
+ServerEvents.tick(event => {
+  var server = event.server
+  if (server.tickCount % DETECTEUR.periode != 13) return
+  server.players.forEach(p => {
+    try {
+      if (p.isSpectator() || p.y > MINE_NIVEAU_GAZ + DETECTEUR.rayon) return
+      if (p.inventory.count('atheria:detecteur_gaz') <= 0) return
+      if (p.level.canSeeSky(p.blockPosition())) return
+      var n = mineDetecteurBips(p)
+      for (var i = 0; i < n; i++) {
+        var hauteur = n >= 4 ? 1.5 : n >= 2 ? 1.2 : 1.0
+        server.scheduleInTicks(1 + i * Math.floor(DETECTEUR.periode / n), () => {
+          server.runCommandSilent('execute as ' + p.username + ' at @s run playsound atheria:equipement.detecteur_bip player @s ~ ~ ~ 0.7 ' + hauteur)
+        })
+      }
+      // la première fois qu'il s'affole, une icône le dit aussi
+      if (n >= 4 && Number(server.tickCount) - (p.persistentData.getInt('atheria_detecteur_vu') | 0) > 1200) {
+        p.persistentData.putInt('atheria_detecteur_vu', Number(server.tickCount))
+        atheriaHudAction(p, 'atheria:detecteur_gaz', 'Poche de gaz tout près : ne casse pas par ici', 'rouge')
+      }
+    } catch (e) { }
+  })
+})
+
 function mineTientFlamme(joueur) {
   var a = '' + joueur.getMainHandItem().getId()
   var b = '' + joueur.getOffhandItem().getId()
@@ -230,8 +280,7 @@ BlockEvents.broken(event => {
     atheriaHudAction(joueur, 'minecraft:barrel', 'Ta pioche heurte du métal : un vieux casier de mineur.', 'ambre')
     return
   }
-  var chanceGaz = y < 0 ? MINE_CHANCE_GAZ_PROFOND : MINE_CHANCE_GAZ
-  if (y < MINE_NIVEAU_GAZ && hasard < MINE_CHANCE_CASIER + chanceGaz) {
+  if (y < MINE_NIVEAU_GAZ && mineGazIci(bloc.x, y, bloc.z)) {
     var temps = Number(joueur.level.getLevelData().getGameTime())
     if (mineRepit[joueur.username] && temps < mineRepit[joueur.username]) return
     mineRepit[joueur.username] = temps + MINE_REPIT_TICKS
