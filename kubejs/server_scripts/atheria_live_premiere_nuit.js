@@ -88,7 +88,7 @@ atheriaLiveDeclarer('premiere_nuit', {
       if (!d.fusees[p.username] && dx * dx + dz * dz < PNUIT.rayonFusees * PNUIT.rayonFusees && !atheriaLiveFaux(p)) {
         d.fusees[p.username] = true
         ctx.server.runCommandSilent('give ' + p.username + ' atheria:fusee_eclairante 2')
-        ctx.action(p, 'atheria:fusee_eclairante', 'La PAF te donne deux fusées éclairantes : clic droit pour éclairer la RN1.', 'ambre')
+        ctx.action(p, 'atheria:fusee_eclairante', 'La PAF te donne 2 fusées éclairantes : clic droit pour éclairer la RN1.', 'ambre')
       }
     })
     // vagues

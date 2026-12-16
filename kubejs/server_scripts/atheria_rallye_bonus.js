@@ -23,7 +23,7 @@ var RBONUS = {
     fumigene: { nom: 'Fumigène', objet: 'minecraft:firework_star', aide: 'nuage derrière toi, on n\'y voit plus rien' },
     tir: { nom: 'Tir dans les pneus', objet: 'minecraft:flint', aide: 'vise une voiture, ou tire devant toi si tu conduis' },
     sirene: { nom: 'Sirène', objet: 'minecraft:echo_shard', aide: 'la horde se jette sur la voiture de tête' },
-    nitro: { nom: 'Nitro', objet: 'minecraft:blaze_powder', aide: 'trois secondes de poussée' },
+    nitro: { nom: 'Nitro', objet: 'minecraft:blaze_powder', aide: '3 secondes de poussée' },
     cable: { nom: 'Câble de remorquage', objet: 'minecraft:lead', aide: 'tire ta voiture vers celle de devant' },
     blindage: { nom: 'Blindage', objet: 'minecraft:armadillo_scute', aide: 'arrête la prochaine attaque et répare la voiture' }
   }

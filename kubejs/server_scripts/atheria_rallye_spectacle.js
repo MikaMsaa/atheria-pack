@@ -330,7 +330,7 @@ function rspFilmGrille(p, plans) {
   f.ev.push({ t: 5.5, titre: 'LE RALLYE DE LA RN1', sur_titre: 'Longoni · Coconi · ' + km + ' km', sous_titre: 'Premier au carrefour de Coconi', style: 'choc', duree: 3.6 })
   f.ev.push({ t: 5.65, son: 'minecraft:entity.lightning_bolt.impact', volume: 0.6, hauteur: 0.6 })
   f.plan(3.8, plans[2].pts, plans[2].regard)
-  f.ev.push({ t: 9.9, texte: 'Cinq feux rouges. Quand ils passent au vert, fonce.', duree: 2.9 })
+  f.ev.push({ t: 9.9, texte: '5 feux rouges. Quand ils passent au vert, fonce.', duree: 2.9 })
   f.debutNoir = true
   f.noir()
   return rspLancer(p, f) ? f.t : 0
@@ -380,7 +380,7 @@ function rspCompte(ctx, reste) {
   rspSon(server, c, 'minecraft:block.note_block.bit', 120, 1.6, 0.7)
   RAL.voitures.forEach(q => {
     if (q.retiree || q.abandon) return
-    ralEnLigne(server, q).forEach(p => atheriaHudAction(p, 'minecraft:redstone_block', n < 5 ? 'Feux rouges : ' + n + ' sur 5' : 'Cinq feux rouges : prêt...', 'rouge', n / 5))
+    ralEnLigne(server, q).forEach(p => atheriaHudAction(p, 'minecraft:redstone_block', n < 5 ? 'Feux rouges : ' + n + ' sur 5' : '5 feux rouges : prêt...', 'rouge', n / 5))
   })
   if (n == 3) rspGesteGroupe(server, 0, 'attente', 1)
 }

@@ -717,11 +717,11 @@ function atheriaVendrePuff(server, p) {
     if (atheriaRetirer(p, 'atheria:puff_' + n, 1) !== 1) continue   // retirée d'abord : rien n'est payé sans Puff
     p.persistentData.putInt('atheria_puffs_vendues', vendues | (1 << n))
     server.runCommandSilent('give ' + nom + ' atheria:bon_caf ' + ATHERIA_PRIX_PUFF)
-    atheriaHudBanniere(p, 'quete', 'Eniy', 'Puff n° ' + n + ' vendue, + ' + ATHERIA_PRIX_PUFF + ' bons', '« Je la revendrai dix fois plus cher. À quelqu\'un d\'autre. »')
+    atheriaHudBanniere(p, 'quete', 'Eniy', 'Puff n° ' + n + ' vendue, + ' + ATHERIA_PRIX_PUFF + ' bons', '« Je la revendrai 10 fois plus cher. À quelqu\'un d\'autre. »')
     return 1
   }
   if (pasNotee) { atheriaHudBanniere(p, 'info', 'Eniy', '', '« La Puff n° ' + pasNotee + ', note-la d\'abord dans ta collection (récupère la récompense de sa quête). Après, on parle affaires. »'); return 0 }
-  atheriaHudBanniere(p, 'info', 'Eniy', '', proposee ? '« Celle-là, tu me l\'as déjà vendue. Je rachète pas deux fois la même. »' : '« Pas de Puff, pas de bons. C\'est comme ça. »')
+  atheriaHudBanniere(p, 'info', 'Eniy', '', proposee ? '« Celle-là, tu me l\'as déjà vendue. Je rachète pas 2 fois la même. »' : '« Pas de Puff, pas de bons. C\'est comme ça. »')
   return 0
 }
 

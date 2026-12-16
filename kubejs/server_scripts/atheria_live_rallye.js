@@ -43,9 +43,9 @@ var RALLYE = {
   // toutes les « don » secondes.
   modeles: {
     berline: { nom: 'Berline', places: 4, plafond: 27.0, aide: 0, stock: 2, duree: 1, don: 0, subs: ['_rouge', '_bleu', '_jaune', '_vert', '_noir', '_blanc'],
-      plus: 'la plus rapide en pointe, quatre places', moins: 'deux bonus en réserve' },
+      plus: 'la plus rapide en pointe, 4 places', moins: '2 bonus en réserve' },
     pickup: { nom: 'Pickup', places: 2, plafond: 26.2, aide: 0, stock: 3, duree: 1, don: 0, subs: ['_bleu', '_rouge', '_vert', '_jaune', '_blanc', '_noir'],
-      plus: 'trois bonus en réserve', moins: 'un peu moins rapide en pointe' },
+      plus: '3 bonus en réserve', moins: 'un peu moins rapide en pointe' },
     fourgon: { nom: 'Fourgon', places: 2, plafond: 25.6, aide: 1.5, stock: 2, duree: 0.5, don: 0, subs: ['_jaune', '_blanc', '_bleu', '_rouge', '_vert', '_gris'],
       plus: 'pièges et attaques durent moitié moins', moins: 'le moins rapide en pointe' },
     ambulance: { nom: 'Ambulance', places: 2, plafond: 25.9, aide: 3, stock: 2, duree: 1, don: 45, subs: ['_blanc'],

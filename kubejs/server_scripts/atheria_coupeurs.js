@@ -188,7 +188,7 @@ function atheriaCoupeursRepondre(p, payer, silence) {
       if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'peage_coupeurs', -prix)
       groupe.forEach(q => {
         q.persistentData.putLong('atheria_laissez_passer', Date.now() + COUPEURS.laissezPasserMin * 60 * 1000)
-        atheriaHudBanniere(q, 'fin', 'Péage payé', q == p ? 'En règle pour deux heures' : p.username + ' a payé pour le groupe', '« Merci pour l\'entretien des routes. On fera passer le mot. »')
+        atheriaHudBanniere(q, 'fin', 'Péage payé', q == p ? 'En règle pour 2 heures' : p.username + ' a payé pour le groupe', '« Merci pour l\'entretien des routes. On fera passer le mot. »')
       })
       return 1
     }
@@ -295,7 +295,7 @@ function atheriaCoupeursVictoire(mort) {
   var d = p.persistentData
   d.putLong('atheria_laissez_passer', Date.now() + COUPEURS.laissezPasserMin * 60 * 1000)
   d.remove('atheria_coupeurs_fin')
-  atheriaHudBanniere(p, 'fin', 'Coupeurs repoussés', 'Tranquille pour deux heures', '« Lui, on le laisse passer. Faites tourner. »')
+  atheriaHudBanniere(p, 'fin', 'Coupeurs repoussés', 'Tranquille pour 2 heures', '« Lui, on le laisse passer. Faites tourner. »')
 }
 
 // butin : de quoi rendre le combat rentable, sans fusil ni blindage (ils ne lâchent pas leur équipement)

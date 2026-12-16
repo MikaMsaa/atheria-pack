@@ -237,7 +237,7 @@
      "fin": true
     },
     {
-     "texte": "Lui remettre trois laissez-passer de la PAF",
+     "texte": "Lui remettre 3 laissez-passer de la PAF",
      "si": {
       "tag": [
        "l_eniy"
@@ -273,7 +273,7 @@
      ]
     },
     {
-     "texte": "Lui céder mes cinq objets rares",
+     "texte": "Lui céder mes 5 objets rares",
      "si": {
       "tag": [
        "r_stocks_eniy"
@@ -300,7 +300,7 @@
    ]
   },
   "papiers_ok": {
-   "texte": "Trois laissez-passer. Je pose pas de questions, tu poses pas de questions. Tiens, ça ouvre des portes sous la ville.",
+   "texte": "3 laissez-passer. Je pose pas de questions, tu poses pas de questions. Tiens, ça ouvre des portes sous la ville.",
    "actions": [
     {
      "commande": "atheria_emote {pnj} sp_parler_a_voix_basse"
@@ -318,7 +318,7 @@
    "suite": "eniy_colis"
   },
   "stocks_ok": {
-   "texte": "Du rare, du vrai. Ça part en vitrine à trois fois le prix. Tiens, pour le dérangement.",
+   "texte": "Du rare, du vrai. Ça part en vitrine à 3 fois le prix. Tiens, pour le dérangement.",
    "actions": [
     {
      "commande": "atheria_emote {pnj} sp_oui_de_la_tete"

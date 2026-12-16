@@ -227,7 +227,7 @@ atheriaLiveDeclarer('barge', {
     if (!d.alerte && s >= BARGE.alerteSec) {
       d.alerte = true
       ctx.server.runCommandSilent('playsound minecraft:block.bell.use block @a ' + (o[0] + 24) + ' ' + (o[1] + 5) + ' ' + (o[2] + 8) + ' 4 0.5')
-      ctx.radio('La barge prend l\'eau. Elle coule dans cinq minutes. Sortez de la cale !', 'PAF :')
+      ctx.radio('La barge prend l\'eau. Elle coule dans 5 minutes. Sortez de la cale !', 'PAF :')
     }
     if (s >= BARGE.naufrageSec) {
       var sortis = []

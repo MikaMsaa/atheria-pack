@@ -627,7 +627,7 @@ ServerEvents.tick(event => {
     if (c.ouverte) return
     if (!c.avis && c.fin - now < 5 * 60000) {
       c.avis = true; change = true
-      atheriaContrebande(server, '« Personne pour la ' + LARG.types[c.type].nom + ' posée vers ' + c.lieu + ' ? On la reprend dans cinq minutes. »', 'Caisse ' + LARG.types[c.type].radio)
+      atheriaContrebande(server, '« Personne pour la ' + LARG.types[c.type].nom + ' posée vers ' + c.lieu + ' ? On la reprend dans 5 minutes. »', 'Caisse ' + LARG.types[c.type].radio)
     }
     if (server.tickCount % 40 == 7) atheriaLargFumee(server, c)
     if (server.tickCount % 400 == 7) atheriaLargFusee(server, c)

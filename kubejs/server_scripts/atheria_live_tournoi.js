@@ -580,7 +580,7 @@ ServerEvents.commandRegistry(event => {
         if (!e || !e.data.combattants || !e.data.combattants.length) return dire('Le tournoi n\'a pas encore ses combattants.')
         var tr = n => e.data.combattants.filter(c => c.toLowerCase() == String(n).toLowerCase())[0]
         var j1 = tr(Arg.WORD.getResult(cx, 'joueur1')), j2 = tr(Arg.WORD.getResult(cx, 'joueur2'))
-        if (!j1 || !j2 || j1 == j2) return dire('Deux combattants inscrits différents : ' + e.data.combattants.join(', '))
+        if (!j1 || !j2 || j1 == j2) return dire('2 combattants inscrits différents : ' + e.data.combattants.join(', '))
         e.data.impose = [j1, j2]
         atheriaLiveEcrire(cx.source.server, e)
         return dire('Prochain duel : ' + j1 + ' contre ' + j2 + '.')

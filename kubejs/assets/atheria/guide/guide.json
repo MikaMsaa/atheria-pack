@@ -149,7 +149,7 @@
 {"t":"recette","item":"mts:mts.decorbench"},
 {"t":"recette","item":"mts:mts.gunbench"},
 {"t":"titre","texte":"3. Fabriquer le véhicule"},
-{"t":"p","texte":"À l'établi de véhicules, choisis le modèle et sa couleur. Voici les trois modèles à connaître pour débuter."},
+{"t":"p","texte":"À l'établi de véhicules, choisis le modèle et sa couleur. Voici les 3 modèles à connaître pour débuter."},
 {"t":"materiaux","titre":"Quad, le moins cher : il arrive complet, prêt à rouler","items":[["mts:mtsofficialpack.plating",8],["mts:mtsofficialpack.screws",16],["mts:mtsofficialpack.spring",4],["mts:mtsofficialpack.copperwire",4],["mts:mtsofficialpack.headlight",2],["mts:mtsofficialpack.wheelmedium",4],["mts:mtsofficialpack.enginequad",1]]},
 {"t":"materiaux","titre":"Scout, le tout-terrain : moteur monté, ajoute roues et sièges","items":[["mts:mtsofficialpack.plating",30],["mts:mtsofficialpack.screws",45],["mts:mtsofficialpack.spring",4],["mts:mtsofficialpack.metaltube",4],["minecraft:iron_ingot",15],["minecraft:glass_pane",4],["minecraft:tripwire_hook",3],["mts:mtsofficialpack.copperwire",6],["mts:mtsofficialpack.headlight",2],["mts:mtsofficialpack.engineamci4",1]]},
 {"t":"materiaux","titre":"Ford Mustang, la plus rapide : moteur V8 monté, ajoute roues et sièges","items":[["mts:mtsofficialpack.plating",36],["mts:mtsofficialpack.screws",48],["mts:mtsofficialpack.spring",4],["minecraft:gold_ingot",16],["minecraft:iron_ingot",18],["minecraft:diamond",1],["minecraft:lever",1],["minecraft:glass_pane",8],["minecraft:tripwire_hook",3],["mts:mtsofficialpack.copperwire",12],["mts:mtsofficialpack.headlight",4],["mts:mtsofficialpack.enginefordfe428",1]]},
@@ -198,7 +198,7 @@
 {"t":"recette","item":"mts:mts.key"},
 {"t":"p","texte":"La santé du véhicule s'affiche pendant que tu conduis. Répare-le à l'établi de véhicules ou avec un kit de réparation. Un véhicule trop abîmé s'arrête, et un choc violent le fait exploser, d'autant plus fort que le réservoir est plein."},
 {"t":"recette","item":"mts:mtsofficialpack.repairkit"},
-{"t":"p","texte":"Batterie à plat : des câbles de démarrage relient deux véhicules."},
+{"t":"p","texte":"Batterie à plat : des câbles de démarrage relient 2 véhicules."},
 {"t":"recette","item":"mts:mts.jumpercable"}
 ]},
 
@@ -244,7 +244,7 @@
 
 {"id":"parkour","titre":"Parkour","icone":"minecraft:leather_boots",
 "resume":[
-{"t":"titre","texte":"Quatre gestes pour survivre"},
+{"t":"titre","texte":"4 gestes pour survivre"},
 {"t":"touches","lignes":[
 ["@key.sprint","Maintenir en avançant : course de parkour. Les obstacles se franchissent tout seuls."],
 ["@key.parcool.crawl","En courant : glissade. À l'arrêt : ramper."],
@@ -258,14 +258,14 @@
 {"t":"animation","id":"minecraft:leather_boots","texte":"Voir les 4 animations"},
 {"t":"titre","texte":"Endurance"},
 {"t":"image","tex":"parcool:textures/parcool_guide/stamina.png","l":84,"h":29,"largeur":126},
-{"t":"p","texte":"La barre au-dessus des objets baisse à chaque figure et remonte vite au repos. À zéro, presque plus rien ne marche : fais une pause. Une boisson énergisante empêche l'épuisement un moment."},
+{"t":"p","texte":"La barre au-dessus des objets baisse à chaque figure et remonte vite au repos. À 0, presque plus rien ne marche : fais une pause. Une boisson énergisante empêche l'épuisement un moment."},
 {"t":"titre","texte":"Courir"},
 {"t":"figure","icone":"fast_run","texte":"Course rapide : maintiens [[key.sprint]] en avançant. C'est la base de tout le reste."},
 {"t":"figure","icone":"vault","texte":"Passage d'obstacle : fonce dessus en course rapide, tu passes tout seul, même une barrière de 1,5 bloc. Saute droit dedans pour franchir jusqu'à 2 blocs."},
 {"t":"figure","icone":"slide","texte":"Glissade : [[key.parcool.crawl]] en pleine course, pour passer vite sous un obstacle."},
 {"t":"figure","icone":"crawl","texte":"Ramper : maintiens [[key.parcool.crawl]] à l'arrêt, pour passer dans un espace d'un bloc de haut."},
 {"t":"titre","texte":"Sauter"},
-{"t":"figure","icone":"charge_jump","texte":"Saut chargé : maintiens [[key.sneak]] puis saute, presque deux fois plus haut. Avec le rebord et le rétablissement, tu franchis jusqu'à 4 blocs."},
+{"t":"figure","icone":"charge_jump","texte":"Saut chargé : maintiens [[key.sneak]] puis saute, presque 2 fois plus haut. Avec le rebord et le rétablissement, tu franchis jusqu'à 4 blocs."},
 {"t":"figure","icone":"long_jump","texte":"Saut en longueur : après quelques secondes de course rapide, appuie brièvement sur [[key.sneak]] en sautant."},
 {"t":"figure","icone":"trick_jump","texte":"Figures : une touche de déplacement et un saut en même temps, ou un saut en pleine course. Salto avant, arrière, saut écarté : la figure dépend de la situation."},
 {"t":"figure","icone":"dive","texte":"Plongeon : saute depuis un point haut en courant. Appuie sur [[key.jump]] pendant le plongeon pour passer en chute libre, qui freine et file à l'horizontale."},
@@ -293,7 +293,7 @@
 {"t":"recette","item":"parcool:grappling_hook"},
 {"t":"titre","texte":"Tyrolienne"},
 {"t":"image","tex":"parcool:textures/parcool_guide/zipline.png","l":166,"h":88,"largeur":166},
-{"t":"p","texte":"Pose deux crochets, relie-les avec une corde, puis maintiens [[key.parcool.hang]] près du câble pour la prendre."},
+{"t":"p","texte":"Pose 2 crochets, relie-les avec une corde, puis maintiens [[key.parcool.hang]] près du câble pour la prendre."},
 {"t":"recette","item":"parcool:wooden_zipline_hook"},
 {"t":"recette","item":"parcool:iron_zipline_hook"}
 ]},
@@ -301,7 +301,7 @@
 {"id":"soins","titre":"Soins","icone":"firstaid:bandage",
 "resume":[
 {"t":"titre","texte":"Tu n'as pas une barre de vie"},
-{"t":"p","texte":"Chaque partie du corps encaisse à part. Une jambe touchée te ralentit. Tête ou torse à zéro, tu tombes à terre."},
+{"t":"p","texte":"Chaque partie du corps encaisse à part. Une jambe touchée te ralentit. Tête ou torse à 0, tu tombes à terre."},
 {"t":"touches","lignes":[
 ["@keybinds.show_wounds","Voir tes blessures"],
 ["@key.use","Objet de soin en main : choisis la partie à soigner"]]},
@@ -317,7 +317,7 @@
 {"t":"recette","item":"firstaid:bandage"},
 {"t":"recette","item":"firstaid:plaster"},
 {"t":"titre","texte":"À terre"},
-{"t":"p","texte":"À zéro, tu ne meurs pas tout de suite : un compte à rebours démarre et tu peux encore ramper lentement au début."},
+{"t":"p","texte":"À 0, tu ne meurs pas tout de suite : un compte à rebours démarre et tu peux encore ramper lentement au début."},
 {"t":"p","texte":"Un allié proche te relève en tenant un bandage, un pansement ou un défibrillateur et en maintenant le clic droit sur toi. Attention : un autre joueur peut aussi t'achever."},
 {"t":"touches","lignes":[
 ["@keybinds.give_up","Maintenir 3 secondes : abandonner et mourir"]]},
@@ -415,7 +415,7 @@
 {"t":"titre","texte":"Éboulements"},
 {"t":"p","texte":"Creuser une grande salle sans soutien affaiblit le plafond. Si tu entends la roche craquer, cours sans attendre. Laisse des piliers et étaye tes galeries avec des poutres ou des murs."},
 {"t":"titre","texte":"Poches de gaz"},
-{"t":"p","texte":"Partout sous terre, et deux fois plus souvent sous le niveau 0, ta pioche peut percer une poche de gaz. Un sifflement, une odeur et une fumée te préviennent. Le nuage grossit pendant quelques secondes puis reste une demi-minute. Recule tout de suite : le gaz empoisonne et étourdit, sauf si tu as un masque sur toi."},
+{"t":"p","texte":"Partout sous terre, et 2 fois plus souvent sous le niveau 0, ta pioche peut percer une poche de gaz. Un sifflement, une odeur et une fumée te préviennent. Le nuage grossit pendant quelques secondes puis reste une demi-minute. Recule tout de suite : le gaz empoisonne et étourdit, sauf si tu as un masque sur toi."},
 {"t":"p","texte":"La moindre flamme dans le nuage le fait exploser : torche ou lanterne en main, mais aussi une torche posée au mur, un feu de camp allumé ou de la lave. Au cœur de l'explosion, personne ne survit. Mine à la lampe torche, elle ne risque rien."},
 {"t":"recette","item":"atheria:masque_artisanal"},
 {"t":"p","texte":"Le détecteur de gaz sent les poches avant ta pioche. Garde-le dans ton sac sous terre : un bip lent, une poche à quelques pas ; des bips rapides, elle est juste là. Mine ailleurs."},
@@ -434,7 +434,7 @@
 {"t":"titre","texte":"Le bruit du moteur"},
 {"t":"p","texte":"Tant que tu es au volant moteur allumé, les infectés et les zombies sans cible marchent vers toi dans un rayon d'environ 40 blocs. Descends et finis à pied : à l'arrêt, sans conducteur, ton véhicule ne fait plus de bruit."},
 {"t":"titre","texte":"Siphonner"},
-{"t":"p","texte":"Les voitures abandonnées ont une plaque sombre, le réservoir d'épave. Clic droit dessus avec le kit de siphonnage : sept fois sur dix, tu en tires un bidon. Le tuyau fait du bruit et s'use à la longue. Le kit marche aussi sur un véhicule qui a du carburant, sauf s'il roule à la lave."},
+{"t":"p","texte":"Les voitures abandonnées ont une plaque sombre, le réservoir d'épave. Clic droit dessus avec le kit de siphonnage : 7 fois sur 10, tu en tires un bidon. Le tuyau fait du bruit et s'use à la longue. Le kit marche aussi sur un véhicule qui a du carburant, sauf s'il roule à la lave."},
 {"t":"recette","item":"atheria:kit_siphon"},
 {"t":"titre","texte":"Réparer sur place"},
 {"t":"p","texte":"Les pièces détachées se trouvent dans les garages et les coffres. Clic droit près du véhicule abîmé : carrosserie et pièces récupèrent d'un coup."},
@@ -443,7 +443,7 @@
 {"t":"p","texte":"La radio portative fait la même chose quand tu es accroupi, une fois par jour. Debout, la nuit, elle sert toujours à écouter la voix."},
 {"t":"titre","texte":"Ce que tu croises"},
 {"t":"p","texte":"Bouchons de voitures, barrages militaires avec barbelés et chicane, garages, postes militaires, camps de réfugiés, granges, maisons isolées, tours de guet. Fouille-les : chaque lieu a son butin."},
-{"t":"p","texte":"Un coffre de ville que tu as vidé retrouve quelques restes au bout de trois jours : de quoi manger et bricoler, rien de plus. Le vrai butin est dans les lieux que tu n'as pas encore fouillés."},
+{"t":"p","texte":"Un coffre de ville que tu as vidé retrouve quelques restes au bout de 3 jours : de quoi manger et bricoler, rien de plus. Le vrai butin est dans les lieux que tu n'as pas encore fouillés."},
 {"t":"p","texte":"Très rarement, le sol tremble : une harde de grands herbivores barre la route. Ils n'attaquent pas d'eux-mêmes, mais ne les provoque pas. Contourne-les ou attends qu'ils passent."}
 ]},
 
@@ -468,7 +468,7 @@
 {"t":"titre","texte":"Les villes"},
 {"t":"p","texte":"Une ville peut être un hameau de bois ou une métropole de verre de plusieurs kilomètres. Vieille brique, barres de béton, villas de terre cuite, quartiers haussmanniens, cités gothiques, port rouillé, bidonville, garnison : chaque style a ses bâtiments propres. Les hôpitaux gardent du matériel de soin, les prisons de quoi survivre, les bases militaires des rations et des filtres."},
 {"t":"titre","texte":"Compétences de survivant"},
-{"t":"p","texte":"Tuer et bricoler te fait progresser. Ouvre l'écran des compétences avec la touche [[key.puffish_skills.open]] pour dépenser tes points dans trois voies : bricolage, médecine et tir."},
+{"t":"p","texte":"Tuer et bricoler te fait progresser. Ouvre l'écran des compétences avec la touche [[key.puffish_skills.open]] pour dépenser tes points dans 3 voies : bricolage, médecine et tir."},
 {"t":"titre","texte":"Électricité"},
 {"t":"p","texte":"Avec Create et ses ajouts, un alternateur branché sur une machine donne de l'énergie à ta base : il n'y a plus de réseau, à toi de produire. Les recettes sont dans l'index."},
 {"t":"titre","texte":"Pièges et portes"},

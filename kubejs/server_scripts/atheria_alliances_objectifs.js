@@ -145,7 +145,7 @@ function atheriaAoPayer(server, e, eq) {
     if (finis >= f.c.length && !f.caisse[u]) {
       f.caisse[u] = true
       ALLIANCE_OBJ.caisse.forEach(o => server.runCommandSilent('give ' + q.username + ' ' + o[0] + ' ' + o[1]))
-      atheriaHudBanniere(q, 'fin', 'Semaine d\'alliance', 'Les trois contrats sont remplis', 'Une caisse d\'alliance t\'attend dans ton sac : soins, rations, munitions et filtres.')
+      atheriaHudBanniere(q, 'fin', 'Semaine d\'alliance', 'Les 3 contrats sont remplis', 'Une caisse d\'alliance t\'attend dans ton sac : soins, rations, munitions et filtres.')
       change = true
     }
   })
@@ -155,13 +155,13 @@ function atheriaAoPayer(server, e, eq) {
 function atheriaAoMontrer(p) {
   var eq = atheriaAllianceEquipe(p)
   if (!eq || eq.membres.length < 2) {
-    atheriaHudNoteDemandee(p, 'Contrats d\'alliance', 'Rejoins ou crée une alliance d\'au moins deux joueurs (touche des équipes, ou /ftbteams) : chaque semaine, elle reçoit trois contrats à remplir ensemble.', '')
+    atheriaHudNoteDemandee(p, 'Contrats d\'alliance', 'Rejoins ou crée une alliance d\'au moins 2 joueurs (touche des équipes, ou /ftbteams) : chaque semaine, elle reçoit 3 contrats à remplir ensemble.', '')
     return 1
   }
   var e = atheriaAoLire(p.server), f = atheriaAoFiche(e, eq)
   atheriaAoEcrire(p.server, e)
   var lignes = f.c.map(c => (c.fini ? '[fait] ' : '[' + c.n + '/' + c.but + '] ') + atheriaAoTexte(c))
-  lignes.push('Chaque contrat : ' + ALLIANCE_OBJ.bons + ' bons par membre. Les trois : une caisse d\'alliance. Nouveaux contrats lundi.')
+  lignes.push('Chaque contrat : ' + ALLIANCE_OBJ.bons + ' bons par membre. Les 3 : une caisse d\'alliance. Nouveaux contrats lundi.')
   var classement = String(p.server.persistentData.getString('atheria_alliances_classement') || '')
   if (classement) lignes.push('Semaine dernière : ' + classement)
   atheriaHudNoteDemandee(p, 'Alliance ' + eq.nom, lignes.join('\n'), f.c.filter(c => c.fini).length + '/' + f.c.length)

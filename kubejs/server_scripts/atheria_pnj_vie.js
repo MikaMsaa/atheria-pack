@@ -505,7 +505,7 @@ function vieRoute(server, p) {
       eviter_sol: true, montrer_joueur: true,
       commandes_chaque_fois: ['recit dialogue bakoutoubo {joueur} @e[type=easy_npc:humanoid,tag=dialogue.bakoutoubo,limit=1,sort=nearest,distance=..40]'],
       plans: plans,
-      evenements: [{ t: 0.5, texte: "Bakoutoubo : « Remonte la grande route vers le nord, deux cents pas à peu près. Tu verras des murs : c'est la Porte de Longoni. »", duree: 6.4 }]
+      evenements: [{ t: 0.5, texte: "Bakoutoubo : « Remonte la grande route vers le nord, 200 pas à peu près. Tu verras des murs : c'est la Porte de Longoni. »", duree: 6.4 }]
     }
     // la scène prend la place de quete_bakoutoubo_route : l'action « cinematique » du dialogue, juste après, la lance
     // (c'est elle qui ferme le dialogue) ; le fichier d'origine est gardé comme secours
