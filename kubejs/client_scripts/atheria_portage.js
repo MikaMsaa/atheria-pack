@@ -120,6 +120,12 @@ NetworkEvents.dataReceived('atheria_portage', event => {
       atheriaPortageAction('minecraft:leather_chestplate', refus ? d.getString('nom') + ' est à terre. ' + refus
         : d.getString('nom') + ' est à terre. ' + (vide ? '' : 'Vide ta main, puis ') + acc + ' + ' + use + ' sur lui : le porter sur ton dos.', refus ? 'ambre' : '')
     } else if (etat == 'a_terre') {
+      // 16/12 : défibrillateur en main, First Aid ajoute trois lignes (auto-défibrillation, barre de charge) et son texte
+      // descend jusqu'à cette bande : on ne l'affiche pas, la consigne de First Aid suffit.
+      try {
+        var jp = Client.player
+        if (jp && (String(jp.getMainHandItem().id) == 'firstaid:defibrillator' || String(jp.getOffhandItem().id) == 'firstaid:defibrillator')) return
+      } catch (e) {}
       atheriaPortageAction('minecraft:leather_chestplate', 'Tu es à terre. Un allié peut te soigner, ou te porter sur son dos (' + acc + ' + ' + use + ', main vide).', '')
     } else if (etat == 'porte') {
       atheriaPortageAction('minecraft:leather_chestplate', 'Tu portes ' + d.getString('nom') + '. Maintiens ' + acc + ' pour le poser.', 'vert')

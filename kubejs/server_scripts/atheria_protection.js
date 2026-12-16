@@ -273,12 +273,70 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.EntityJoinLevelEvent',
   } catch (x) {}
 })
 
+// Bombes de l'Obusier du mod Spore (« flesh_bomb ») : à l'impact, le mod retire les blocs un par un dans une sphère de 4 à
+// 6 blocs, sans passer par une explosion (le filtre des explosions ne la voit pas). Avant chaque bloc il demande si le TIREUR
+// a le droit de casser, et la protection répond non quand le tireur est dans la zone. Mais si le tireur n'existe plus (boss
+// mort ou retiré avec une bombe encore en l'air : le mod lit alors directement la règle « mob griefing ») ou s'il tire depuis
+// l'extérieur de la zone, plus rien ne retient la bombe : cratère de 11 blocs devant la porte du district (essai PC du
+// 13/12). Dans ces deux cas, la bombe qui tombe dans une zone protégée blesse autour d'elle et disparaît, sans toucher aux
+// blocs. Quand le tireur est vivant dans la zone, on laisse faire le mod (dégâts, feu, bile et renforts sans casse).
+var PROTECTION_BOMBES = { 'spore:flesh_bomb': 1, 'spore:drowned_flesh_bomb': 1 }
+var PROTECTION_BOITE = Java.loadClass('net.minecraft.world.phys.AABB')
+function protectionBombe(event, pr) {
+  var level = pr.level, dim = level.dimension, hit = event.getRayTraceResult(), sorte = '' + hit.getType(), x, y, z
+  if (sorte == 'BLOCK') { var bp = hit.getBlockPos(); x = bp.getX() + 0.5; y = bp.getY() + 1; z = bp.getZ() + 0.5 }
+  else if (sorte == 'ENTITY') { var touche = hit.getEntity(); x = touche.x; y = touche.y; z = touche.z }
+  else return
+  var zone = atheriaProtegeA(dim, x, z)
+  if (!zone) return
+  var qui = null
+  try { qui = pr.getOwner() } catch (e) {}
+  if (qui && qui.isAlive() && atheriaProtegeA(dim, qui.x, qui.z)) return
+  var rayon = 5, degats = 10
+  try { rayon = Math.max(2, Math.min(7, Number(pr.getExplosion()))) } catch (e) {}
+  try { degats = Math.max(1, Math.min(40, Number(pr.getDamage()))) } catch (e) {}
+  if (!(rayon >= 2)) rayon = 5
+  if (!(degats >= 1)) degats = 10
+  try {
+    var pres = level.getEntities(pr, new PROTECTION_BOITE(x - rayon, y - rayon, z - rayon, x + rayon, y + rayon, z + rayon))
+    var source = qui && qui.isAlive() && qui.isLiving() ? level.damageSources().mobAttack(qui) : level.damageSources().generic()
+    for (var i = 0; i < pres.size(); i++) {
+      var c = pres.get(i), genre = '' + c.type
+      // les PNJ (Easy NPC) ne se blessent pas ; un par un, pour qu'une créature qui refuse le coup n'épargne pas les autres
+      if (!c.isLiving() || !c.isAlive() || genre.indexOf('spore:') == 0 || genre.indexOf('easy_npc:') == 0) continue
+      var dx = c.x - x, dy = c.y - y, dz = c.z - z
+      if (dx * dx + dy * dy + dz * dz > rayon * rayon) continue
+      try { c.attack(source, degats) } catch (e) { console.warn('[Atheria protection] bombe, dégâts sur ' + genre + ' : ' + e) }
+    }
+  } catch (e) { console.warn('[Atheria protection] bombe, dégâts : ' + e) }
+  pr.discard()
+  event.setCanceled(true)
+  var ou = x.toFixed(1) + ' ' + y.toFixed(1) + ' ' + z.toFixed(1)
+  level.server.runCommandSilent('execute in minecraft:overworld run particle minecraft:explosion_emitter ' + ou + ' 0 0 0 0 1 force')
+  level.server.runCommandSilent('execute in minecraft:overworld positioned ' + ou + ' run playsound minecraft:entity.generic.explode hostile @a[distance=..64] ~ ~ ~ 4 0.8')
+  atheriaProtectionJournal('bombe sans tireur dans la zone arrêtée (' + zone + ')')
+  console.info('[Atheria protection] bombe sans tireur dans la zone arrêtée (' + zone + ') en ' + ou)
+}
+
+// Le nuage radioactif du mod Spore (« nuke », lâché par un Obusier irradié ou par sa mort) transforme les blocs autour de
+// lui sans rien demander : dans une zone protégée il n'apparaît pas.
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.EntityJoinLevelEvent', event => {
+  try {
+    var e = event.getEntity()
+    if (e.level.isClientSide() || ('' + e.type) != 'spore:nuke') return
+    if (atheriaProtegeA(e.level.dimension, e.x, e.z)) event.setCanceled(true)
+  } catch (x) {}
+})
+
 // Blocs lancés du mod Spore (Brute, Ogre) : à l'impact, le mod vide la case voisine puis y laisse tomber le bloc lancé, qui
 // se pose et reste. Dans une zone protégée, le coup fait ses dégâts mais aucun bloc n'est effacé ni posé.
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.ProjectileImpactEvent', event => {
   try {
     var pr = event.getProjectile()
-    if (pr.level.isClientSide() || ('' + pr.type) != 'spore:thrown_block') return
+    if (pr.level.isClientSide()) return
+    var genre = '' + pr.type
+    if (PROTECTION_BOMBES[genre]) { protectionBombe(event, pr); return }
+    if (genre != 'spore:thrown_block') return
     if (!atheriaProtegeA(pr.level.dimension, pr.x, pr.z)) return
     try {
       var hit = event.getRayTraceResult()

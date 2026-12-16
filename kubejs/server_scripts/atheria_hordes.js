@@ -15,6 +15,13 @@ var HORDE = {
   tenuMin: 5,
   tenuBons: 8,
   rayonGarde: 24,       // à l'aube, un infecté de la horde qui a une cible ou un joueur à moins de 24 blocs reste
+  // 16/12 : munitions récupérées à l'aube pour l'arme du joueur (celle en main, sinon la première du sac).
+  // Le compte se fait en « équivalent 9 mm » : 1,5 balle par infecté abattu, de 8 à 90, puis converti au calibre de l'arme
+  // par la valeur des munitions (atheria_eco_valeurs.js) : 90 balles de 9 mm valent 54 de 5,56, 23 cartouches de 12,
+  // 4 balles de .50 ou 2 roquettes. Sans cela, une arme lourde en main rapportait 90 roquettes.
+  ballesParKill: 1.5,
+  ballesMin: 8,
+  ballesMax: 90,
   etat: { active: false, jour: -1 }
 }
 
@@ -41,6 +48,7 @@ function atheriaHordeFiche(p, jour) {
     d.putBoolean('atheria_horde_mort', false)
     d.putBoolean('atheria_horde_paye', false)
     d.putInt('atheria_horde_verse', 0)
+    d.putInt('atheria_horde_kills_balles', 0)
     d.putBoolean('atheria_horde_tenu', false)
   }
   return d
@@ -66,10 +74,86 @@ function atheriaHordePayer(p) {
   if (du <= 0) return 0
   d.putInt('atheria_horde_verse', bons)
   atheriaEcoDonner(p, du, 'horde')
+  // munitions : seulement pour les infectés pas encore comptés (nuit coupée puis reprise le même jour)
+  var dejaBalles = d.getInt('atheria_horde_kills_balles')
+  var balles = atheriaHordeMunitions(p, kills - dejaBalles)
+  if (balles > 0) d.putInt('atheria_horde_kills_balles', kills)
   atheriaHudBanniere(p, 'fin', 'Aube', tenu ? 'Tu as tenu' : 'La horde est passée',
-    kills + ' infecté' + (kills > 1 ? 's' : '') + ' abattu' + (kills > 1 ? 's' : '') + ' cette nuit : ' + du + ' bons CAF' + (verse > 0 ? ' de plus' : '') + (tenu && verse < HORDE.tenuBons ? ', dont ' + HORDE.tenuBons + ' pour avoir tenu jusqu\'au jour.' : '.'))
+    // deux lignes au plus sur le bandeau : la phrase est raccourcie quand il y a des munitions à annoncer
+    kills + ' infecté' + (kills > 1 ? 's' : '') + ' abattu' + (kills > 1 ? 's' : '') + (balles > 0 ? ' : ' : ' cette nuit : ') + du + ' bons CAF' + (verse > 0 ? ' de plus' : '') +
+    (tenu && verse < HORDE.tenuBons ? ', dont ' + HORDE.tenuBons + (balles > 0 ? ' pour avoir tenu' : ' pour avoir tenu jusqu\'au jour') : '') +
+    (balles > 0 ? (tenu && verse < HORDE.tenuBons ? ', et ' : ' et ') + balles + ' munition' + (balles > 1 ? 's' : '') : '') + '.')
   return du
 }
+
+// valeur d'une munition en bons (grille de l'économie) ; à défaut, d'après les dégâts de l'arme (6 = une balle de 9 mm)
+function atheriaHordeValeurBalle(cal, donnees) {
+  try {
+    if (typeof ATHERIA_VALEURS !== 'undefined') {
+      var v = ATHERIA_VALEURS['tacz:ammo{' + cal + '}']
+      if (v && v[0] > 0) return Number(v[0])
+    }
+  } catch (e) {}
+  var ref = 0.264
+  try {
+    var b = donnees.getBulletData(), deg = Number(b.getDamageAmount()) * Math.max(1, Number(b.getBulletAmount()))
+    var ex = b.getExplosionData()
+    if (ex != null) deg += Number(ex.getDamage())
+    return ref * Math.max(1, deg / 6)
+  } catch (e) {}
+  return ref * 2
+}
+
+// munitions récupérées sur la nuit, au calibre de l'arme du joueur ; rien s'il n'a pas d'arme à feu ou n'a rien abattu.
+// Un joueur mort ou à terre à l'aube les reçoit à sa réapparition (données au sol d'un mort, elles étaient perdues).
+function atheriaHordeMunitions(p, kills) {
+  if (kills < 1) return 0
+  var gid = ''
+  try {
+    var DC = Java.loadClass('net.minecraft.core.component.DataComponents').CUSTOM_DATA
+    var lire = st => { if (!gid && st && !st.isEmpty() && String(st.id) == 'tacz:modern_kinetic_gun') { var cd = st.get(DC); if (cd) gid = String(cd.copyTag().getString('GunId')) } }
+    lire(p.getMainHandItem())
+    var inv = p.getInventory()
+    for (var i = 0; i < inv.getContainerSize() && !gid; i++) lire(inv.getItem(i))
+    if (!gid) return 0
+    var idx = Java.loadClass('com.tacz.guns.api.TimelessAPI').getCommonGunIndex(Java.loadClass('net.minecraft.resources.ResourceLocation').parse(gid))
+    if (!idx.isPresent()) return 0
+    var donnees = idx.get().getGunData()
+    var cal = String(donnees.getAmmoId())
+    if (!/^[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(cal)) return 0
+    var equiv = Math.max(HORDE.ballesMin, Math.min(HORDE.ballesMax, Math.round(kills * HORDE.ballesParKill)))
+    var n = Math.max(1, Math.round(equiv * 0.264 / atheriaHordeValeurBalle(cal, donnees))) | 0
+    if (!p.isAlive() || p.getHealth() <= 0) {
+      p.persistentData.putString('atheria_horde_balles_cal', cal)
+      p.persistentData.putInt('atheria_horde_balles_n', n)
+      return n
+    }
+    atheriaHordeDonnerBalles(p, cal, n)
+    return n
+  } catch (e) {
+    console.error('[Atheria horde] munitions ' + e)
+    return 0
+  }
+}
+
+function atheriaHordeDonnerBalles(p, cal, n) {
+  p.server.runCommandSilent('give ' + p.username + ' tacz:ammo[minecraft:custom_data={AmmoId:"' + cal + '"}] ' + (n | 0))
+}
+
+// munitions dues à un joueur qui était mort à l'aube
+function atheriaHordeBallesDues(p) {
+  var d = p.persistentData
+  if (!d.contains('atheria_horde_balles_n')) return
+  var n = d.getInt('atheria_horde_balles_n'), cal = String(d.getString('atheria_horde_balles_cal'))
+  d.remove('atheria_horde_balles_n')
+  d.remove('atheria_horde_balles_cal')
+  if (n > 0 && /^[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(cal)) atheriaHordeDonnerBalles(p, cal, n)
+}
+
+PlayerEvents.respawned(event => {
+  var p = event.player
+  p.server.scheduleInTicks(20, () => { if (p.isAlive()) atheriaHordeBallesDues(p) })
+})
 
 // retire les infectés de la horde qui traînent sans cible loin des joueurs
 function atheriaHordeNettoyer(server) {
@@ -147,6 +231,7 @@ EntityEvents.death(event => {
 PlayerEvents.loggedIn(event => {
   var p = event.player, server = p.server
   var d = p.persistentData
+  if (p.isAlive()) atheriaHordeBallesDues(p)
   if (!d.contains('atheria_horde_jour')) return
   var jour = d.getInt('atheria_horde_jour')
   // nuit finie pendant son absence (pas plus de 2 jours de jeu) : on paye ; nuit en cours : on reprend sa fiche

@@ -10,6 +10,7 @@ var MODE_EMPLOI = {
     'ration_luxe', 'trousse_soins', 'poisson_seche', 'serum_zamani'],
   textes: {
     masque_artisanal: 'Garde ce masque dans ton sac : il filtre l\'air tout seul tant qu\'il te reste un filtre à charbon.',
+    detecteur_gaz: 'Garde-le dans ton sac quand tu descends sous terre : plus il bipe vite, plus une poche de gaz est proche. Ne casse pas la roche là où il s\'affole.',
     filtre: 'Garde tes filtres dans ton sac : ton masque en visse un neuf dès que l\'ancien est usé.',
     // audit 6/12 (Mika : « une utilité à chaque objet ajouté »)
     pass_culture_expire: 'Périmé depuis la fin du monde. Eniy le rachète quand même, 4 bons : il collectionne.',

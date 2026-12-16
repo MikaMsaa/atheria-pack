@@ -66,8 +66,8 @@ function atheriaAoClassement(server, e) {
     liste.sort((a, b) => b.faits - a.faits || b.avance - a.avance)
     var texte = liste.slice(0, 3).map((x, i) => (i + 1) + '. ' + x.nom + ' (' + x.faits + '/' + ALLIANCE_OBJ.parSemaine + ')').join('   ')
     server.persistentData.putString('atheria_alliances_classement', texte)
-    if (typeof atheriaHudRadioTous === 'function') atheriaHudRadioTous(server, 'primes', 'Classement des alliances de la semaine : ' + texte)
-    if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:gold_ingot', 'Alliance de la semaine : ' + liste[0].nom, 'or')
+    // revue du 16/12 : un seul classement des alliances passe à la radio le lundi, celui de la renommée
+    // (atheria_alliance_renommee.js), où un contrat rempli compte pour 5 points. Celui-ci reste dans la note des contrats.
     console.info('[Atheria alliances] classement : ' + texte)
   } catch (x) {
     console.error('[Atheria alliances] classement : ' + x)
@@ -114,6 +114,7 @@ function atheriaAoAvancer(p, cle, n) {
       change = true
       if (c.n >= c.but) {
         c.fini = true
+        if (typeof atheriaRenommee === 'function') atheriaRenommee(server, eq.id, eq.nom, 'contrat')
         eq.membres.forEach(u => {
           var q = server.getPlayerList().getPlayer(Java.loadClass('java.util.UUID').fromString(u))
           if (q) atheriaHudBanniere(q, 'quete', 'Contrat d\'alliance rempli', eq.nom, atheriaAoTexte(c) + ' : ' + ALLIANCE_OBJ.bons + ' bons CAF pour chaque membre.')
@@ -251,6 +252,7 @@ function atheriaAoAttaqueFin(server, cle, gagne) {
     atheriaHudBanniere(q, 'fin', 'Avant-poste', at.l[1] + ' tient', ALLIANCE_OBJ.attaque.bons + ' bons CAF pour la défense.')
   })
   if (def.length > 0) atheriaAoAvancer(def[0], 'avantposte', 1)
+  if (def.length > 0 && typeof atheriaRenommeeJoueur === 'function') atheriaRenommeeJoueur(def[0], 'avantposte_defense')
   // l'avant-poste défendu compte comme visité (atheria_avantpostes.js : abandon après 24 h sans visite)
   var e = atheriaApEtat(server)
   if (e[cle] && e[cle].tenu == at.alliance) { e[cle].vu = Date.now(); atheriaApEcrire(server, e) }

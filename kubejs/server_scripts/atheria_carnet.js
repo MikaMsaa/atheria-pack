@@ -5,7 +5,7 @@
 var CARNET_OBJETS = [
   // [motif d'identifiant, nom, conseil, illustration du carnet (objet, avec ses données TaCZ au besoin)]
   [/^tacz:modern_kinetic_gun$/, 'Arme à feu', 'R pour recharger. Sans silencieux, chaque tir s\'entend de loin, et les infectés viennent au bruit.', 'tacz:modern_kinetic_gun|{GunId:"tacz:glock_17"}'],
-  [/^tacz:ammo$/, 'Munitions', 'Y en a pas beaucoup. Tu peux aussi en fabriquer à l\'établi d\'armurier (TaCZ) avec de la poudre et du métal.', 'tacz:ammo|{AmmoId:"tacz:9mm"}'],
+  [/^tacz:ammo$/, 'Munitions', 'Y en a pas beaucoup. Vise la tête : une balle dans la tête en vaut deux ou trois dans le corps. Tu peux aussi en fabriquer à l\'établi d\'armurier (TaCZ) avec de la poudre et du métal.', 'tacz:ammo|{AmmoId:"tacz:9mm"}'],
   [/^tacz:gun_smith_table$/, 'Établi d\'armurier', 'Pour fabriquer armes, munitions et accessoires (silencieux, viseurs). Pose-le dans ta base.', 'tacz:gun_smith_table'],
   [/^tacz:attachment$/, 'Accessoire d\'arme', 'Ça se monte sur une arme depuis l\'inventaire. Avec un silencieux, t\'attires pas la horde.'],
   [/gas_mask$/, 'Masque à gaz', 'Avec un filtre, il te protège dans la zone contaminée et pendant les tempêtes de cendres.', 'spore:gas_mask'],

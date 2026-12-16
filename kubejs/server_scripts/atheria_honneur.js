@@ -213,8 +213,11 @@ function atheriaMemeAlliance(a, b) {
   }
 }
 
+// Revue du 15/12 : avec First Aid, un joueur battu est d'abord mis à terre et sa mort n'a plus d'auteur ; la prime
+// n'était donc jamais payée. L'auteur vient maintenant de atheria_combat_credit.js (dégâts portés avant la mise à terre).
 EntityEvents.death('minecraft:player', event => {
-  var v = event.entity, src = event.source, k = src ? src.player : null
+  var v = event.entity, src = event.source
+  var k = typeof atheriaCombatTueur == 'function' ? atheriaCombatTueur(v, src, 'honneur') : (src ? src.player : null)
   if (!k || !k.isPlayer() || k.uuid.equals(v.uuid)) return
   atheriaHonneurPrimeAbattu(k, v)
 })
@@ -222,7 +225,7 @@ EntityEvents.death('minecraft:player', event => {
 function atheriaHonneurPrimeAbattu(k, v) {
   var server = k.server, e = atheriaHonneurEtat(server), c = e.cibles[v.username]
   if (!c) return
-  if (typeof atheriaZoneSure === 'function' && atheriaZoneSure(v.level, v.x, v.z) != null) return
+  if (typeof atheriaZoneInvulnerable === 'function' ? atheriaZoneInvulnerable(v.level, v.x, v.z) : (typeof atheriaZoneSure === 'function' && atheriaZoneSure(v.level, v.x, v.z) != null)) return
   if (atheriaMemeAlliance(k, v)) {
     atheriaHudAction(k, 'minecraft:skeleton_skull', 'Pas de prime entre membres d\'une même alliance.', 'rouge')
     return
@@ -272,7 +275,14 @@ ServerEvents.commandRegistry(event => {
     atheriaHud(p, { t: 'ecran', genre: 'honneur', json: JSON.stringify({
       moi: p.username, prime: HONNEUR.rangs[0].bons, lundi: 7 * 86400000 - (maintenant % (7 * 86400000)),
       pied: 'Le podium de chaque classement reçoit des bons CAF et de l\'équipement. Chaque premier est mis à prix la semaine suivante.',
-      primes: cibles.length ? 'Têtes mises à prix : ' + cibles.map(n => n + ' (' + e.cibles[n].prime + ' bons)').join(', ') + '.' : '',
+      // avis de recherche (l'écran en dessine 2) : d'abord les traqués du top 3 de la cote, puis les premiers de la semaine passée
+      primes: (function () {
+        var l = typeof atheriaTraqueAvis == 'function' ? atheriaTraqueAvis(p.server) : []
+        cibles.forEach(n => { if (!l.some(x => x[0] == n)) l.push([n, e.cibles[n].prime]) })
+        return l.length ? 'Têtes mises à prix : ' + l.map(x => x[0] + ' (' + x[1] + ' bons)').join(', ') + '.' : ''
+      })(),
+      // HUD 1.1.21 : ma cote, le classement complet, tous les avis de recherche réunis (atheria_honneur_traque.js)
+      v2: typeof atheriaTraqueTableau == 'function' ? atheriaTraqueTableau(p.server, p, e.cibles) : null,
       categories: HONNEUR.categories.map(c => {
         var cl = atheriaHonneurClasse(e, c[0]), rang = cl.map(x => x[0]).indexOf(p.username)
         return [c[0], c[1], c[2], cl.slice(0, 3), rang, rang >= 0 ? cl[rang][1] : 0, cl.length]

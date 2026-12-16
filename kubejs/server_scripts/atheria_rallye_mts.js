@@ -31,6 +31,8 @@ function rmtsC() {
     Pack: Java.loadClass('minecrafttransportsimulator.packloading.PackParser'),
     P3: Java.loadClass('minecrafttransportsimulator.baseclasses.Point3D'),
     Reglages: Java.loadClass('minecrafttransportsimulator.systems.ConfigSystem'),
+    Interfaces: Java.loadClass('minecrafttransportsimulator.mcinterface.InterfaceManager'),
+    Mouvement: Java.loadClass('minecrafttransportsimulator.packets.instances.PacketVehicleServerMovement'),
     UUID: Java.loadClass('java.util.UUID'),
     Nbt: Java.loadClass('net.minecraft.nbt.CompoundTag')
   }
@@ -127,9 +129,18 @@ function rmtsPlein(v) {
 // Pose le véhicule à un endroit, à l'arrêt, dans un axe donné. Les joueurs assis suivent.
 function rmtsPlacer(v, x, y, z, lacet) {
   var c = rmtsC()
+  // Le mod n'envoie aux joueurs que des déplacements (écarts), jamais une position entière : sans l'écart ci-dessous, la
+  // voiture reste à l'ancienne place sur l'écran des joueurs, à 25 blocs de sa vraie place (essai PC du 13/12).
+  var ecart = new c.P3(x - v.position.x, y - v.position.y, z - v.position.z)
+  var avant = v.orientation.convertToAngles().copy()
   v.position.set(x, y, z); v.prevPosition.set(x, y, z)
   v.motion.set(0, 0, 0); v.prevMotion.set(0, 0, 0)
   v.orientation.setToAngles(new c.P3(0, lacet, 0)); v.prevOrientation.set(v.orientation)
+  try {
+    var tour = v.orientation.convertToAngles().copy().subtract(avant).clamp180()
+    v.addToServerDeltas(ecart, tour, 0)
+    c.Interfaces.packetInterface.sendToAllClients(new c.Mouvement(v, ecart, tour, 0))
+  } catch (e) { console.error('[Atheria rallye] position envoyée aux joueurs : ' + e) }
 }
 
 // Retire une voiture pour de bon. Le mod ne retire l'entité Minecraft qui la porte qu'au tick suivant : si le chunk se
