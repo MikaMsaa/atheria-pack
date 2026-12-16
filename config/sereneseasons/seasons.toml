@@ -8,7 +8,8 @@
 
 [dimension_settings]
 	#Seasons will only apply to dimensons listed here
-	whitelisted_dimensions = ["minecraft:overworld"]
+	#Atheria (16/12) : vide = saisons tempérées coupées sur l'île (plus d'automne rouge) ; saisons sèche et des pluies dans kubejs/server_scripts/atheria_survie.js
+	whitelisted_dimensions = []
 
 [weather_settings]
 	#Change the frequency of rain/snow/storms based on the season
