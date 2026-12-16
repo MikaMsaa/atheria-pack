@@ -205,6 +205,9 @@ function rbToucher(server, q, genre, ticks, par) {
   else if (genre == 'sirene') { e.sirene = d; texte = 'La horde est sur la voiture' }
   else if (genre == 'fumee') texte = 'Fumigène'
   if (genre != 'fumee') e.immun = d + 60
+  // effets voulus du rallye : ils passent la limite de atheria_vue_blessures.js
+  VUE_LIBRE = true
+  try {
   ralEnLigne(server, q).forEach((p, k) => {
     atheriaHudAction(p, 'minecraft:barrier', texte + (genre == 'fumee' ? '' : ' (' + sec + ' s)') + (par && par != q ? ', équipage n° ' + par.n : '') + '.', 'rouge')
     if (genre == 'fumee') p.potionEffects.add('minecraft:blindness', Math.max(30, d), 0, true, false)
@@ -212,6 +215,7 @@ function rbToucher(server, q, genre, ticks, par) {
     else if (genre == 'sirene') { p.potionEffects.add('minecraft:darkness', d + 20, 0, true, false); ralSon(server, p, 'minecraft:entity.zombie.ambient', 1, 0.7); ralSon(server, p, 'minecraft:event.raid.horn', 0.7, 1.2) }
     else ralSon(server, p, 'minecraft:entity.firework_rocket.blast', 1, 0.6)
   })
+  } finally { VUE_LIBRE = false }
   if (par && par != q && genre != 'fumee') ralEnLigne(server, par).forEach(p => { atheriaHudAction(p, 'minecraft:flint', 'Touché : équipage n° ' + q.n + '.', 'vert'); ralSon(server, p, 'minecraft:entity.arrow.hit_player', 0.8, 1) })
   return true
 }
