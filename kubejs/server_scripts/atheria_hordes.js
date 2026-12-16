@@ -15,6 +15,11 @@ var HORDE = {
   tenuMin: 5,
   tenuBons: 8,
   rayonGarde: 24,       // à l'aube, un infecté de la horde qui a une cible ou un joueur à moins de 24 blocs reste
+  // 16/12 : munitions récupérées à l'aube pour l'arme du joueur (celle en main, sinon la première du sac) :
+  // 1,5 balle par infecté abattu, de 8 à 90. Une nuit au stade 5 (70 infectés par joueur) se tient sans finir à court.
+  ballesParKill: 1.5,
+  ballesMin: 8,
+  ballesMax: 90,
   etat: { active: false, jour: -1 }
 }
 
@@ -66,9 +71,33 @@ function atheriaHordePayer(p) {
   if (du <= 0) return 0
   d.putInt('atheria_horde_verse', bons)
   atheriaEcoDonner(p, du, 'horde')
+  var balles = verse > 0 ? 0 : atheriaHordeMunitions(p, kills)
   atheriaHudBanniere(p, 'fin', 'Aube', tenu ? 'Tu as tenu' : 'La horde est passée',
-    kills + ' infecté' + (kills > 1 ? 's' : '') + ' abattu' + (kills > 1 ? 's' : '') + ' cette nuit : ' + du + ' bons CAF' + (verse > 0 ? ' de plus' : '') + (tenu && verse < HORDE.tenuBons ? ', dont ' + HORDE.tenuBons + ' pour avoir tenu jusqu\'au jour.' : '.'))
+    kills + ' infecté' + (kills > 1 ? 's' : '') + ' abattu' + (kills > 1 ? 's' : '') + ' cette nuit : ' + du + ' bons CAF' + (verse > 0 ? ' de plus' : '') + (tenu && verse < HORDE.tenuBons ? ', dont ' + HORDE.tenuBons + ' pour avoir tenu jusqu\'au jour.' : '.') + (balles > 0 ? ' ' + balles + ' balles récupérées.' : ''))
   return du
+}
+
+// munitions récupérées sur la nuit, au calibre de l'arme du joueur ; rien s'il n'a pas d'arme à feu ou n'a rien abattu
+function atheriaHordeMunitions(p, kills) {
+  if (kills < 1) return 0
+  var gid = ''
+  try {
+    var DC = Java.loadClass('net.minecraft.core.component.DataComponents').CUSTOM_DATA
+    var lire = st => { if (!gid && st && !st.isEmpty() && String(st.id) == 'tacz:modern_kinetic_gun') { var cd = st.get(DC); if (cd) gid = String(cd.copyTag().getString('GunId')) } }
+    lire(p.getMainHandItem())
+    var inv = p.getInventory()
+    for (var i = 0; i < inv.getContainerSize() && !gid; i++) lire(inv.getItem(i))
+    if (!gid) return 0
+    var idx = Java.loadClass('com.tacz.guns.api.TimelessAPI').getCommonGunIndex(Java.loadClass('net.minecraft.resources.ResourceLocation').parse(gid))
+    if (!idx.isPresent()) return 0
+    var cal = String(idx.get().getGunData().getAmmoId())
+    var n = Math.max(HORDE.ballesMin, Math.min(HORDE.ballesMax, Math.round(kills * HORDE.ballesParKill)))
+    p.server.runCommandSilent('give ' + p.username + ' tacz:ammo[minecraft:custom_data={AmmoId:"' + cal + '"}] ' + n)
+    return n
+  } catch (e) {
+    console.error('[Atheria horde] munitions ' + e)
+    return 0
+  }
 }
 
 // retire les infectés de la horde qui traînent sans cible loin des joueurs
