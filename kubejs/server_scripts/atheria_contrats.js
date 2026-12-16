@@ -123,7 +123,7 @@ function atheriaContratsAfficher(p) {
     var ligne = (fini ? '✔ ' : '• ') + d[2] + (d[4] > 1 ? ' (' + Math.min(c.fait, d[4]) + '/' + d[4] + ')' : '')
     p.tell(fini ? Text.green(ligne) : Text.gray(ligne))
   })
-  p.tell(Text.darkGray('Récompense : ' + CONTRATS.recompense[etat.stade] + ' bons par contrat, ' + CONTRATS.bonus + ' de plus pour les trois. Nouveaux contrats à minuit.'))
+  p.tell(Text.darkGray('Récompense : ' + CONTRATS.recompense[etat.stade] + ' bons par contrat, ' + CONTRATS.bonus + ' de plus pour les 3. Nouveaux contrats à minuit.'))
   return 1
 }
 
@@ -155,7 +155,7 @@ function atheriaContratsAvancer(p, type, test, combien) {
     if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'contrats', CONTRATS.bonus)
     p.server.runCommandSilent('xp add ' + p.username + ' 200 points')
     routeXp(p, 40)
-    atheriaHudRadio(p, 'contrats', 'Prime : ' + CONTRATS.bonus + ' bons CAF. Reviens demain.', 'Les trois contrats du jour sont remplis.')
+    atheriaHudRadio(p, 'contrats', 'Prime : ' + CONTRATS.bonus + ' bons CAF. Reviens demain.', 'Les 3 contrats du jour sont remplis.')
   }
   atheriaContratsEcrire(p, etat)
 }

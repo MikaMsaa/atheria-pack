@@ -326,8 +326,8 @@ function atheriaApAlerter(server, l, s, attaquant) {
   s.alerte = now
   server.players.forEach(q => {
     if (atheriaAlliance(q).id != s.tenu) return
-    atheriaHudBanniere(q, 'danger', 'Avant-poste attaqué', l[1], attaquant.nom + ' est en train de le prendre. Vous avez trois minutes pour y être : une seule présence bloque la prise.')
-    atheriaHudRadio(q, 'avantpostes', 'attaque ' + atheriaApNom(l) + '. Trois minutes pour le défendre.', attaquant.nom)
+    atheriaHudBanniere(q, 'danger', 'Avant-poste attaqué', l[1], attaquant.nom + ' est en train de le prendre. Vous avez 3 minutes pour y être : une seule présence bloque la prise.')
+    atheriaHudRadio(q, 'avantpostes', 'attaque ' + atheriaApNom(l) + '. 3 minutes pour le défendre.', attaquant.nom)
   })
 }
 
@@ -403,7 +403,7 @@ ServerEvents.tick(event => {
       server.players.forEach(q => {
         var aq = atheriaAlliance(q).id
         if (aq == a.id) atheriaHudBanniere(q, 'fin', 'Avant-poste pris', l[1], 'Votre faisceau est allumé. Avantage : ' + AP.avantages[l[4]].texte + '. Les gains vont dans la caisse au pied du faisceau.')
-        else if (ancienId && aq == ancienId) atheriaHudBanniere(q, 'danger', 'Avant-poste perdu', l[1], a.nom + ' vous l\'a pris. Il se reprend de la même façon : trois minutes sur place.')
+        else if (ancienId && aq == ancienId) atheriaHudBanniere(q, 'danger', 'Avant-poste perdu', l[1], a.nom + ' vous l\'a pris. Il se reprend de la même façon : 3 minutes sur place.')
       })
       if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:white_banner', a.nom + ' a pris ' + atheriaApNom(l) + (ancien ? ' à ' + ancien : '') + '.', 'bleu')
       server.runCommandSilent('playsound minecraft:event.raid.horn hostile @a[x=' + c[0] + ',y=64,z=' + c[1] + ',distance=..200] ' + c[0] + ' 80 ' + c[1] + ' 3 1.2')

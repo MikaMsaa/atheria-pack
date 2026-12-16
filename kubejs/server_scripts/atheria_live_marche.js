@@ -16,16 +16,16 @@ var MARCHE = {
   dureeDefi: 240, bonsDefi: 10, pointsDefi: 30,
   lots: [
     ['sophisticatedbackpacks:diamond_backpack', 'Sac à dos renforcé', 1, 30],
-    ['fracturepoint:simple_nvg_goggles', 'Lunettes de vision nocturne et deux batteries', 1, 40, [['fracturepoint:nvg_battery', 2]]],
+    ['fracturepoint:simple_nvg_goggles', 'Lunettes de vision nocturne et 2 batteries', 1, 40, [['fracturepoint:nvg_battery', 2]]],
     ['atheria:chocolat_dubai', 'Caisse de chocolat de Dubaï', 10, 15],
-    ['militaristic_armor:stimpack', 'Trois stimpacks militaires', 3, 30],
-    ['tacz_tactical_breaching:gas_mask', 'Masque à gaz et six filtres', 1, 25, [['atheria:filtre', 6]]]
+    ['militaristic_armor:stimpack', '3 stimpacks militaires', 3, 30],
+    ['tacz_tactical_breaching:gas_mask', 'Masque à gaz et 6 filtres', 1, 25, [['atheria:filtre', 6]]]
   ],
   defis: [
-    [['minecraft:rotten_flesh'], 16, 'Seize morceaux de chair avariée. Demandez pas pourquoi.'],
+    [['minecraft:rotten_flesh'], 16, '16 morceaux de chair avariée. Demandez pas pourquoi.'],
     [['atheria:poisson_seche'], 1, 'Un poisson séché. Bien sec, hein. Je vais vérifier.'],
     [['minecraft:poppy', 'minecraft:dandelion', 'minecraft:blue_orchid', 'minecraft:allium', 'minecraft:oxeye_daisy', 'minecraft:cornflower'], 1, 'Une fleur pour ma boutique. Une vraie.'],
-    [['minecraft:egg'], 3, 'Trois œufs. Je fais un gâteau.']
+    [['minecraft:egg'], 3, '3 œufs. Je fais un gâteau.']
   ]
 }
 
@@ -120,9 +120,9 @@ function marcheAdjuger(ctx) {
 atheriaLiveDeclarer('marche', {
   titre: 'Le grand marché d\'Eniy',
   radio: 'eniy',
-  annonce: 'Grand marché ce soir au camp des conteneurs de Longoni : cinq objets introuvables aux enchères, des défis payés, et vos propres stands. Venez avec vos bons.',
+  annonce: 'Grand marché ce soir au camp des conteneurs de Longoni : 5 objets introuvables aux enchères, des défis payés, et vos propres stands. Venez avec vos bons.',
   rappel: 'Le marché ouvre bientôt au camp des conteneurs. Apportez des bons, et ce que vous voulez vendre.',
-  consigne: 'Cinq lots aux enchères, un toutes les 5 minutes. Entre deux lots, Eniy lance un défi. Vendez aussi entre vous.',
+  consigne: '5 lots aux enchères, un toutes les 5 minutes. Entre deux lots, Eniy lance un défi. Vendez aussi entre vous.',
   dureeMin: 30,
   objets: [['atheria:chocolat_dubai', 2]],
   titreGagnant: ['grand_acheteur', 'Client préféré d\'Eniy'],
@@ -142,7 +142,7 @@ atheriaLiveDeclarer('marche', {
     if (d.lotsFaits < MARCHE.lots.length && s >= MARCHE.debutsLots[d.lotsFaits] && !d.lot) {
       var i = d.lotsFaits++, def = MARCHE.lots[i]
       d.lot = { i: i, prix: def[3], chef: '', mises: {}, fin: s + MARCHE.dureeLot }
-      ctx.radio('Lot ' + (i + 1) + ' : « ' + def[1] + ' ». Mise de départ ' + def[3] + ' bons. Trois minutes.', 'Eniy :')
+      ctx.radio('Lot ' + (i + 1) + ' : « ' + def[1] + ' ». Mise de départ ' + def[3] + ' bons. 3 minutes.', 'Eniy :')
       marcheEcranTous(ctx, false)
     }
     if (d.lot && !d.lot.clos) {

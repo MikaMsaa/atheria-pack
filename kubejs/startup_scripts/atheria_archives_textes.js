@@ -40,7 +40,7 @@ global.ATHERIA_TEXTES = {
   "titre": "Archive 07 - Capture d'écran : #GrandeChiasse",
   "lignes": [
    "&6Fil archivé - An 0&r",
-   "@lagon_en_colere : « La pharmacie est fermée, la supérette a plus d'eau et y a un mec qui vient de vendre six rouleaux de PQ au prix d'un scooter. #GrandeChiasse »",
+   "@lagon_en_colere : « La pharmacie est fermée, la supérette a plus d'eau et y a un mec qui vient de vendre 6 rouleaux de PQ au prix d'un scooter. #GrandeChiasse »",
    "@compte_pas_officiel : « Merci de ne pas relayer de fausses informations. Le terme recommandé est \"épisode intestinal inhabituel\". »",
    "Réponse : « Frérot, ton épisode il a pris l'autoroute et il s'est pas arrêté. »",
    "Le fil s'arrête à 14 h 07. Les messages d'après sont jamais arrivés."
@@ -56,7 +56,7 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_09": {
   "titre": "Archive 09 - Carnet d'un chasseur en forêt",
   "lignes": [
-   "&oLe barrage voulait toutes mes balles. Ils sont fous ou quoi ? J'ai fait le tour par la forêt. J'ai perdu deux heures, une chaussure, et j'ai failli y laisser mon bras. Mais mes balles, je les ai gardées. Dans la forêt, tu regardes par terre et t'écoutes le vent, c'est tout. Les Chimiks ont capté que les gens courent dès qu'ils flippent, et ils en profitent. Toi qui lis ça : prends pas le sentier à l'est, le pont est tombé.&r"
+   "&oLe barrage voulait toutes mes balles. Ils sont fous ou quoi ? J'ai fait le tour par la forêt. J'ai perdu 2 heures, une chaussure, et j'ai failli y laisser mon bras. Mais mes balles, je les ai gardées. Dans la forêt, tu regardes par terre et t'écoutes le vent, c'est tout. Les Chimiks ont capté que les gens courent dès qu'ils flippent, et ils en profitent. Toi qui lis ça : prends pas le sentier à l'est, le pont est tombé.&r"
   ]
  },
  "atheria:archive_10": {
@@ -82,7 +82,7 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_13": {
   "titre": "Archive 13 - Journal de l'opérateur radio",
   "lignes": [
-   "Ordre du Commandant : on garde la diffusion. On intercepte pas les voyageurs. On les laisse venir. On compte les arrivées au CHM et on signale tous ceux qui ont des dessins de racines. J'ai demandé si la porteuse était dangereuse. Le capitaine m'a calculé zéro. Dans la marge, au stylo bleu : « GTA 6 sort le mois prochain, cette fois je le sens. » C'est daté de l'An 14. Le reste du journal est signé trois fois par Pax."
+   "Ordre du Commandant : on garde la diffusion. On intercepte pas les voyageurs. On les laisse venir. On compte les arrivées au CHM et on signale tous ceux qui ont des dessins de racines. J'ai demandé si la porteuse était dangereuse. Le capitaine m'a calculé zéro. Dans la marge, au stylo bleu : « GTA 6 sort le mois prochain, cette fois je le sens. » C'est daté de l'An 14. Le reste du journal est signé 3 fois par Pax."
   ]
  },
  "atheria:archive_14": {
@@ -95,7 +95,7 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_15": {
   "titre": "Archive 15 - Journal d'Idriss, stagiaire (1/5)",
   "lignes": [
-   "Jour 3. J'ai eu un badge temporaire, deux blouses et l'accès au bâtiment A. Mon tuteur dit que Somaco « valorise les jeunes talents ». Je suis arrivé à 7 h 45, la réunion commençait à 7 h 30. Bien joué moi. J'ai déjà entendu « opportunité » quatre fois et « salaire » zéro fois. Je reste positif, hein. Ça fera une ligne sur le CV."
+   "Jour 3. J'ai eu un badge temporaire, 2 blouses et l'accès au bâtiment A. Mon tuteur dit que Somaco « valorise les jeunes talents ». Je suis arrivé à 7 h 45, la réunion commençait à 7 h 30. Bien joué moi. J'ai déjà entendu « opportunité » 4 fois et « salaire » 0 fois. Je reste positif, hein. Ça fera une ligne sur le CV."
   ]
  },
  "atheria:archive_16": {
@@ -107,13 +107,13 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_17": {
   "titre": "Archive 17 - Journal d'Idriss, stagiaire (3/5)",
   "lignes": [
-   "Jour 18. Une alarme a sonné. Personne m'a dit quoi faire, mais trois cadres sont venus me demander si j'avais « bien compris les consignes ». Quelles consignes, frère ? Y a une salle où les portes s'ouvrent que de l'intérieur, et avec deux badges. Mon tuteur dit que c'est pour la biosécurité. J'ai commencé à regarder les offres d'emploi ailleurs. Puis j'ai vu les salaires. Bon, je reste encore un peu."
+   "Jour 18. Une alarme a sonné. Personne m'a dit quoi faire, mais 3 cadres sont venus me demander si j'avais « bien compris les consignes ». Quelles consignes, frère ? Y a une salle où les portes s'ouvrent que de l'intérieur, et avec 2 badges. Mon tuteur dit que c'est pour la biosécurité. J'ai commencé à regarder les offres d'emploi ailleurs. Puis j'ai vu les salaires. Bon, je reste encore un peu."
   ]
  },
  "atheria:archive_18": {
   "titre": "Archive 18 - Journal d'Idriss, stagiaire (4/5)",
   "lignes": [
-   "Jour 22. J'ai vu quelqu'un derrière une vitre. Rien à voir avec les photos des brochures. Le chercheur a dit « sujet » et elle a tapé une fois contre la vitre. J'étais figé, j'ai pas bougé. Après, j'ai demandé s'il fallait faire un rapport d'incident. Il m'a fait : « T'étais pas là. » Je crois que je me casse demain. Ça fait deux semaines que je me dis ça."
+   "Jour 22. J'ai vu quelqu'un derrière une vitre. Rien à voir avec les photos des brochures. Le chercheur a dit « sujet » et elle a tapé une fois contre la vitre. J'étais figé, j'ai pas bougé. Après, j'ai demandé s'il fallait faire un rapport d'incident. Il m'a fait : « T'étais pas là. » Je crois que je me casse demain. Ça fait 2 semaines que je me dis ça."
   ]
  },
  "atheria:archive_19": {
@@ -171,7 +171,7 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_26": {
   "titre": "Archive 26 - Carnet d'un chauffeur de taxi",
   "lignes": [
-   "Jour 1 du bouchon : trois heures. Jour 4 : toujours là. Jour 9 : j'ai fini la série que ma femme m'avait conseillée. Pas ouf la fin. Jour 13 : plus de batterie. Jour 17 : le gars à l'arrière s'est mis à respirer chelou. Jour 18 : je lui ai dit de descendre. Il a pas répondu. Jour 20 : je crois qu'il est descendu. Je suis pas sûr. J'ouvre plus les portes."
+   "Jour 1 du bouchon : 3 heures. Jour 4 : toujours là. Jour 9 : j'ai fini la série que ma femme m'avait conseillée. Pas ouf la fin. Jour 13 : plus de batterie. Jour 17 : le gars à l'arrière s'est mis à respirer chelou. Jour 18 : je lui ai dit de descendre. Il a pas répondu. Jour 20 : je crois qu'il est descendu. Je suis pas sûr. J'ouvre plus les portes."
   ]
  },
  "atheria:archive_27": {
@@ -192,7 +192,7 @@ global.ATHERIA_TEXTES = {
    "&6Story archivée - 17:42&r",
    "« La vue est de ouf, on voit tout Longoni, même les grues ! »",
    "Photo suivante : une antenne, ciel gris, une silhouette dans les arbres.",
-   "Texte ajouté : « Y a des gens qui marchent vers moi depuis dix minutes, je change de chemin hein. »",
+   "Texte ajouté : « Y a des gens qui marchent vers moi depuis 10 minutes, je change de chemin hein. »",
    "Dernière image : des feuilles par terre, le téléphone dans la boue, un audio de 11 secondes. On entend quelqu'un respirer, puis plus rien."
   ]
  },
@@ -220,7 +220,7 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_33": {
   "titre": "Archive 33 - Journal personnel de Pax",
   "lignes": [
-   "J'ai jamais voulu commander. J'étais juste le dernier à rester quand tout le monde s'est barré. Je sais ce que la faim fait à un groupe. L'égalité, c'est facile quand les réserves sont pleines. Si Hajar peut donner trois cents doses, elles vont là où elles gardent le plus de monde en vie. Longoni a des murs, un port, une organisation. Les autres ont de bonnes intentions. Moi, je dirige pas avec de bonnes intentions. Je dirige avec un registre."
+   "J'ai jamais voulu commander. J'étais juste le dernier à rester quand tout le monde s'est barré. Je sais ce que la faim fait à un groupe. L'égalité, c'est facile quand les réserves sont pleines. Si Hajar peut donner 300 doses, elles vont là où elles gardent le plus de monde en vie. Longoni a des murs, un port, une organisation. Les autres ont de bonnes intentions. Moi, je dirige pas avec de bonnes intentions. Je dirige avec un registre."
   ]
  },
  "atheria:archive_34": {
@@ -240,7 +240,7 @@ global.ATHERIA_TEXTES = {
   "titre": "Archive 36 - Bulletin de notes d'un ancien élève du Foundi Flat",
   "lignes": [
    "&6Histoire-géo - appréciation&r",
-   "Élève capable, mais transforme chaque désaccord en débat de trois heures. Répond « Joyeux Anniversaire » au lieu de justifier ses réponses. Une fois, ça passe. Ça reste pas une démonstration. Peut mieux faire s'il accepte de pas toujours avoir le dernier mot.",
+   "Élève capable, mais transforme chaque désaccord en débat de 3 heures. Répond « Joyeux Anniversaire » au lieu de justifier ses réponses. Une fois, ça passe. Ça reste pas une démonstration. Peut mieux faire s'il accepte de pas toujours avoir le dernier mot.",
    "Mot du Foundi, au dos : « Il a raison sur un point : j'ai toujours voulu avoir le dernier mot. »"
   ]
  },
@@ -274,7 +274,7 @@ global.ATHERIA_TEXTES = {
  "atheria:archive_40": {
   "titre": "Archive 40 - Le dernier dessin",
   "lignes": [
-   "Dessin de Hajar : deux rives reliées par un trait fin. D'un côté, un mur de conteneurs. De l'autre, une pousse de manioc. Entre les deux, la mer. Au dos : « Je sais pas si je peux sauver tout le monde. Je voudrais juste qu'on arrête de me demander de mourir pour le prouver. »",
+   "Dessin de Hajar : 2 rives reliées par un trait fin. D'un côté, un mur de conteneurs. De l'autre, une pousse de manioc. Entre les deux, la mer. Au dos : « Je sais pas si je peux sauver tout le monde. Je voudrais juste qu'on arrête de me demander de mourir pour le prouver. »",
    "Plus bas, avec un autre stylo : « Si tu lis ça, laisse une place vide sur le mur. Quelqu'un d'autre pourra dessiner après. »"
   ]
  },

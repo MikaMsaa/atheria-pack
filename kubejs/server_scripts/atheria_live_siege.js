@@ -90,7 +90,7 @@ var SIEGE_VAGUES = [
     couloirs: ['sud', 'ouest'], total: [12, 6], elites: [['spore:ogre', 1, 1]],
     types: [['spore:brute', 3], ['spore:knight', 3], ['spore:griefer', 2], ['spore:volatile', 2], ['spore:inf_pillager', 2], ['spore:inf_human', 2]] },
   { cle: 'nids', nom: 'Les nids', vedette: 'spore:hivetumor', vedetteNom: 'Les Nids', heure: 'v5', mission: 'nids',
-    texte: 'Trois nids ont poussé dans le faubourg. Tant qu\'ils vivent, les infectés reviennent. Va les détruire.',
+    texte: '3 nids ont poussé dans le faubourg. Tant qu\'ils vivent, les infectés reviennent. Va les détruire.',
     couloirs: ['sud', 'est', 'ouest'], total: [8, 4], elites: [['spore:wendigo', 1, 0]],
     types: [['spore:busser', 3], ['spore:gargoyle', 2], ['spore:bloater', 2], ['spore:thorn', 2], ['spore:inf_human', 3], ['spore:scavenger', 2]] },
   { cle: 'obusier', nom: 'L\'Obusier', vedette: null, vedetteNom: 'L\'Obusier', heure: 'v6', boss: true,
@@ -687,8 +687,8 @@ function siegeVagueFin(ctx, mobs, forcee) {
   if (d.porteVague == 0) {
     // défi commun : personne n'a touché la porte
     siegeJoueurs(ctx).forEach(p => { if (ctx.inscrit(p)) siegePoints(ctx, p, 40) })
-    siegeRadio(ctx, 'Vague repoussée. Aucun infecté n\'a touché la porte : 40 points pour chaque défenseur. Deux minutes de répit.')
-  } else siegeRadio(ctx, 'Vague repoussée. La porte du district tient à ' + d.integrite + ' %. Deux minutes de répit.')
+    siegeRadio(ctx, 'Vague repoussée. Aucun infecté n\'a touché la porte : 40 points pour chaque défenseur. 2 minutes de répit.')
+  } else siegeRadio(ctx, 'Vague repoussée. La porte du district tient à ' + d.integrite + ' %. 2 minutes de répit.')
   siegeGardesGeste(ctx, SIEGE_GESTES.repit, 0.6, 60)
   d.repare = 0; d.repareProg = 0
   siegeSon(ctx, 'minecraft:entity.player.levelup', 0.7, 0.8)
@@ -751,7 +751,7 @@ function siegePauseTick(ctx) {
   }
   // sur le mur, on souffle
   if (t % 7 == 3) siegeGardesGeste(ctx, SIEGE_GESTES.repit, 0.3, 60)
-  if (reste == 30) siegeRadio(ctx, 'Trente secondes. Reprenez vos positions devant la porte.')
+  if (reste == 30) siegeRadio(ctx, '30 secondes. Reprenez vos positions devant la porte.')
   if (reste == 6) { siegeSon(ctx, 'minecraft:event.raid.horn', 0.8, 0.7); siegeGardesGeste(ctx, SIEGE_GESTES.alerte, 0.8, 30) }
   if (t >= SIEGE.pauseSec) {
     if (d.v + 1 >= SIEGE_VAGUES.length) siegeFinDebut(ctx, true)
@@ -851,7 +851,7 @@ function siegeBonusPrendre(ctx, b, p) {
   var f = siegeActif(ctx, p)
   f.bonus++
   siegePoints(ctx, p, SIEGE.points.bonus)
-  if (f.bonus == 3) siegeMedaille(ctx, p, 'ramasseur', 'Médaille « Ramasseur » : trois bonus trouvés.')
+  if (f.bonus == 3) siegeMedaille(ctx, p, 'ramasseur', 'Médaille « Ramasseur » : 3 bonus trouvés.')
   if (b.c == 'munitions') joueurs.forEach(q => siegeMunitions(q, 2))
   if (b.c == 'soins') joueurs.forEach(q => { try { q.heal(12); q.potionEffects.add('minecraft:regeneration', 160, 1, false, false) } catch (e) { } })
   if (b.c == 'double') d.doubleJusqua = ctx.secondes + 30
@@ -1123,7 +1123,7 @@ function siegeJoueursTick(ctx) {
       // un nouveau qui n'a pas encore lu son carnet reste tranquille au hameau : on ne le jette pas dans la bataille
       if (!(p.tags.contains('carnet_lu') || p.tags.contains('q_ch1_checkpoint') || (typeof atheriaProgAncien === 'function' && atheriaProgAncien(p)))) return
       f.attente = (f.attente || 0) + 1
-      if (f.attente == 2) ctx.banniere('danger', 'Longoni est attaquée', 'Porte du district', 'La PAF appelle tous les survivants. Tu y seras amené dans dix secondes.', [p])
+      if (f.attente == 2) ctx.banniere('danger', 'Longoni est attaquée', 'Porte du district', 'La PAF appelle tous les survivants. Tu y seras amené dans 10 secondes.', [p])
       if (f.attente >= 12) siegeAmener(ctx, p, 'tard')
       return
     }
@@ -1425,12 +1425,12 @@ EntityEvents.death(event => {
     if (classe == 'hyper' || classe == 'boss') f.gros++
     var pts = siegePoints(ctx, p, SIEGE.points[classe], perche)
     if (!d.premierSang) { d.premierSang = p.username; pts += siegePoints(ctx, p, 50); siegeMedaille(ctx, p, 'premier_sang', 'Médaille « Premier sang » : le premier infecté de la soirée, 50 points.') }
-    else if (f.serie == 10) { siegePoints(ctx, p, 50); siegeMedaille(ctx, p, 'serie10', 'Médaille « Série de 10 » : dix infectés sans tomber, 50 points.') }
-    else if (f.serie == 25) { siegePoints(ctx, p, 120); siegeMedaille(ctx, p, 'serie25', 'Médaille « Série de 25 » : vingt-cinq infectés sans tomber, 120 points.') }
+    else if (f.serie == 10) { siegePoints(ctx, p, 50); siegeMedaille(ctx, p, 'serie10', 'Médaille « Série de 10 » : 10 infectés sans tomber, 50 points.') }
+    else if (f.serie == 25) { siegePoints(ctx, p, 120); siegeMedaille(ctx, p, 'serie25', 'Médaille « Série de 25 » : 25 infectés sans tomber, 120 points.') }
     else if (classe == 'hyper') siegeMedaille(ctx, p, 'geant', 'Médaille « Tueur de géants » : un Koro géant abattu.')
     else {
       var dxp = m.x - SIEGE.porte[0], dzp = m.z - SIEGE.porte[2]
-      if (dxp * dxp + dzp * dzp < 196) { f.porte++; if (f.porte == 10) siegeMedaille(ctx, p, 'rempart', 'Médaille « Dernier rempart » : dix infectés abattus au pied de la porte.') }
+      if (dxp * dxp + dzp * dzp < 196) { f.porte++; if (f.porte == 10) siegeMedaille(ctx, p, 'rempart', 'Médaille « Dernier rempart » : 10 infectés abattus au pied de la porte.') }
       if (!(SIEGE_VIF.recent['m' + p.username] > Date.now())) ctx.action(p, 'minecraft:iron_sword', '+' + pts + (SIEGE_NOMS[id] ? ' ' + SIEGE_NOMS[id] : '') + ' · ' + f.k + ' abattus', perche ? 'ambre' : 'vert')
     }
     SIEGE_VIF.recent[p.username] = Date.now() + 3500
@@ -1670,18 +1670,18 @@ function siegeMissionPoser(ctx) {
     ctx.server.runCommandSilent('execute as @e[tag=' + ctx.marque + ',tag=atheria_refugie] run attribute @s minecraft:generic.max_health base set 40')
     ctx.server.runCommandSilent('execute as @e[tag=' + ctx.marque + ',tag=atheria_refugie] run data merge entity @s {Invulnerable:1b,Health:40f}')
     ctx.server.runCommandSilent('effect give @e[tag=' + ctx.marque + ',tag=atheria_refugie] minecraft:glowing 600 0 true')
-    ctx.banniere('fin', 'Mission', 'Des réfugiés sur la route', 'Deux familles arrivent, l\'une par le sud de la RN1, l\'autre par la rue de l\'est. Rejoins-les : elles te suivront jusqu\'à la porte.', joueurs)
+    ctx.banniere('fin', 'Mission', 'Des réfugiés sur la route', '2 familles arrivent, l\'une par le sud de la RN1, l\'autre par la rue de l\'est. Rejoins-les : elles te suivront jusqu\'à la porte.', joueurs)
   }
   if (ms.cle == 'projecteurs') {
     ms.pts.forEach((pt, i) => siegeProjecteurPoser(ctx, i, pt, false))
-    ctx.banniere('fin', 'Mission', 'Rallumer les projecteurs', 'Trois projecteurs de la PAF sont éteints dans le faubourg. Reste près de chacun une dizaine de secondes : il révèle les infectés dans le noir.', joueurs)
+    ctx.banniere('fin', 'Mission', 'Rallumer les projecteurs', '3 projecteurs de la PAF sont éteints dans le faubourg. Reste près de chacun une dizaine de secondes : il révèle les infectés dans le noir.', joueurs)
   }
   if (ms.cle == 'caisses') {
     ms.pts.forEach((pt, i) => siegeCaissePoser(ctx, i, pt))
-    ctx.banniere('fin', 'Mission', 'Les caisses de munitions', 'Trois caisses de la PAF sont restées dans le faubourg. Marche sur une caisse pour la prendre et ramène-la à la porte : chacune arme une frappe de mortier.', joueurs)
+    ctx.banniere('fin', 'Mission', 'Les caisses de munitions', '3 caisses de la PAF sont restées dans le faubourg. Marche sur une caisse pour la prendre et ramène-la à la porte : chacune arme une frappe de mortier.', joueurs)
   }
   if (ms.cle == 'nids')
-    ctx.banniere('fin', 'Mission', 'Détruire les trois nids', 'Les nids brillent dans le faubourg. Tant qu\'il en reste un, les infectés reviennent. Quitte la porte et va les détruire.', joueurs)
+    ctx.banniere('fin', 'Mission', 'Détruire les 3 nids', 'Les nids brillent dans le faubourg. Tant qu\'il en reste un, les infectés reviennent. Quitte la porte et va les détruire.', joueurs)
   joueurs.forEach(p => { SIEGE_VIF.recent[p.username] = Date.now() + 9000 })
 }
 
@@ -1800,7 +1800,7 @@ function siegeMissionTick(ctx, mobs) {
       ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + pt.x + ' ' + pt.y + ' ' + pt.z + ' run playsound minecraft:block.beacon.activate player @a[distance=..80] ~ ~ ~ 3 1.2')
       if (ms.faits >= ms.pts.length) {
         d.doubleJusqua = ctx.secondes + 30
-        siegeRadio(ctx, 'Plein feu : les trois projecteurs sont rallumés. On les voit tous. Points doublés pendant 30 secondes.')
+        siegeRadio(ctx, 'Plein feu : les 3 projecteurs sont rallumés. On les voit tous. Points doublés pendant 30 secondes.')
       } else siegeRadio(ctx, 'Projecteur rallumé par ' + pt.qui.join(', ') + '. ' + ms.faits + ' sur ' + ms.pts.length + '.')
     })
     return

@@ -255,7 +255,7 @@ EntityEvents.death('minecraft:player', event => {
     if (!c || c.j != jour) c = e.abattus[cle] = { j: jour, n: 0 }
     c.n++
     atheriaRenEcrire(server, e)
-    if (c.n >= RENOMMEE.rivalite.abattus) atheriaRenDeclarerRivalite(server, ak, av, 'trois des leurs abattus aujourd\'hui')
+    if (c.n >= RENOMMEE.rivalite.abattus) atheriaRenDeclarerRivalite(server, ak, av, '3 des leurs abattus aujourd\'hui')
   } catch (x) { console.warn('[Atheria renommée] ' + x) }
 })
 RENOMMEE.points.rivalite = RENOMMEE.rivalite.points

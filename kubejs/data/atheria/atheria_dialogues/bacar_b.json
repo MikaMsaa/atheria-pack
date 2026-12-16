@@ -59,6 +59,18 @@
        "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
       }
      ]
+    },
+    {
+     "texte": "Je paye rien du tout. Ouvre.",
+     "fin": true,
+     "actions": [
+      {
+       "commande": "tag {joueur} add q_ch2_peage"
+      },
+      {
+       "commande": "atheria_peage lancer {joueur}"
+      }
+     ]
     }
    ],
    "actions": [
@@ -86,8 +98,41 @@
     }
    ]
   },
+  "q_ch2_peage_vaincu": {
+   "_aide": "Démo PNJ vivants 3 (Mika 3/12) : après l'embuscade du péage (atheria_peage_scene.js), Vinicius est tombé et Bacar se rend.",
+   "lignes": [
+    {
+     "texte": "Ok, ok ! Doucement. C'est bon, t'as gagné."
+    },
+    {
+     "texte": "Tiens, c'était à Vinicius. Il disait toujours qu'un jour, quelqu'un la posterait."
+    },
+    {
+     "texte": "Passe. La RN1 est à toi... jusqu'à ce que Kavelia envoie quelqu'un d'autre."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_calmer 120"
+    },
+    {
+     "retirer_tag": "peage_vaincu"
+    },
+    {
+     "commande": "give {joueur} atheria:lettre_vinicius 1"
+    }
+   ]
+  },
   "debut": {
    "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "peage_vaincu"
+      ]
+     },
+     "aller": "q_ch2_peage_vaincu"
+    },
     {
      "si": {
       "tag": [
@@ -145,7 +190,7 @@
   "payer": {
    "lignes": [
     {
-     "texte": "Alors, t'as réfléchi ? Vingt-quatre balles sur le capot et la barrière se lève."
+     "texte": "Alors, t'as réfléchi ? 24 balles sur le capot et la barrière se lève."
     }
    ],
    "actions": [
@@ -155,7 +200,7 @@
    ],
    "choix": [
     {
-     "texte": "Tiens. Vingt-quatre balles.",
+     "texte": "Tiens. 24 balles.",
      "style": "accepter",
      "aller": "payer_ok",
      "actions": [
@@ -191,7 +236,7 @@
    ]
   },
   "payer_attente": {
-   "texte": "Les poches vides, ça passe pas. Vingt-quatre balles, n'importe quel calibre. Sinon tu fais le tour par la forêt.",
+   "texte": "Les poches vides, ça passe pas. 24 balles, n'importe quel calibre. Sinon tu fais le tour par la forêt.",
    "actions": [
     {
      "commande": "atheria_emote {pnj} sp_hausser_les_epaules"
@@ -264,7 +309,7 @@
   "infos": {
    "lignes": [
     {
-     "texte": "Tu veux savoir quels ponts tiennent et où passent les hordes ? Cinq bons. Une info, ça se paye. Comme tout."
+     "texte": "Tu veux savoir quels ponts tiennent et où passent les hordes ? 5 bons. Une info, ça se paye. Comme tout."
     }
    ],
    "actions": [

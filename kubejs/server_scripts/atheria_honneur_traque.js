@@ -393,7 +393,7 @@ function atheriaTraqueElimination(server, victime, credit, abandon) {
   atheriaCoteEcrire(server, c)
   if (!r.valide) {
     if (r.raison == 'bas') dire(victime + ' est en bas du classement : ça ne rapporte rien, et il ne perd rien.')
-    else dire('Tu as déjà abattu ' + victime + ' deux fois aujourd\'hui : plus rien ne compte.')
+    else dire('Tu as déjà abattu ' + victime + ' 2 fois aujourd\'hui : plus rien ne compte.')
     if (rangV >= 0 && (e.pots[victime] | 0) > 0) credit.cible = true
     if (rangV >= 0) { e.repit[victime] = now + TRAQUE.mort.repitMs; atheriaTraqueEcrire(server, e) }
     return

@@ -91,9 +91,9 @@ function puffsTrouve(ctx, pf, p) {
 atheriaLiveDeclarer('puffs', {
   titre: 'La chasse aux Puffs',
   radio: 'eniy',
-  annonce: 'Ce soir, j\'ai planqué cinq Puffs dorés dans le nord de l\'île. Une devinette pour chacun, un indice de plus toutes les dix minutes.',
+  annonce: 'Ce soir, j\'ai planqué 5 Puffs dorés dans le nord de l\'île. Une devinette pour chacun, un indice de plus toutes les 10 minutes.',
   rappel: 'La chasse aux Puffs commence bientôt. Prenez de quoi rouler : il y en a de loin.',
-  consigne: 'Cinq Puffs dorés cachés. Un indice de plus toutes les 10 minutes. Un Puff tinte quand on s\'en approche.',
+  consigne: '5 Puffs dorés cachés. Un indice de plus toutes les 10 minutes. Un Puff tinte quand on s\'en approche.',
   dureeMin: PUFFS.dureeMin + 2,
   objets: [['atheria:chocolat_dubai', 1]],
   titreGagnant: ['fouineur', 'Fouineur d\'Eniy'],

@@ -5,7 +5,7 @@
 var CARNET_OBJETS = [
   // [motif d'identifiant, nom, conseil, illustration du carnet (objet, avec ses données TaCZ au besoin)]
   [/^tacz:modern_kinetic_gun$/, 'Arme à feu', 'R pour recharger. Sans silencieux, chaque tir s\'entend de loin, et les infectés viennent au bruit.', 'tacz:modern_kinetic_gun|{GunId:"tacz:glock_17"}'],
-  [/^tacz:ammo$/, 'Munitions', 'Y en a pas beaucoup. Vise la tête : une balle dans la tête en vaut deux ou trois dans le corps. Tu peux aussi en fabriquer à l\'établi d\'armurier (TaCZ) avec de la poudre et du métal.', 'tacz:ammo|{AmmoId:"tacz:9mm"}'],
+  [/^tacz:ammo$/, 'Munitions', 'Y en a pas beaucoup. Vise la tête : une balle dans la tête en vaut 2 ou 3 dans le corps. Tu peux aussi en fabriquer à l\'établi d\'armurier (TaCZ) avec de la poudre et du métal.', 'tacz:ammo|{AmmoId:"tacz:9mm"}'],
   [/^tacz:gun_smith_table$/, 'Établi d\'armurier', 'Pour fabriquer armes, munitions et accessoires (silencieux, viseurs). Pose-le dans ta base.', 'tacz:gun_smith_table'],
   [/^tacz:attachment$/, 'Accessoire d\'arme', 'Ça se monte sur une arme depuis l\'inventaire. Avec un silencieux, t\'attires pas la horde.'],
   [/gas_mask$/, 'Masque à gaz', 'Avec un filtre, il te protège dans la zone contaminée et pendant les tempêtes de cendres.', 'spore:gas_mask'],
@@ -26,7 +26,7 @@ var CARNET_OBJETS = [
   [/^atheria:echantillon_spore$/, 'Échantillon de spores', 'Les chercheurs en veulent, et Eniy le paye cher.', 'atheria:echantillon_spore'],
   // Zamani (atheria_zamani.js)
   [/^jurassicreborn:dart_gun$/, 'Pistolet à fléchettes', 'Ça tire des fléchettes tranquillisantes : un Zamani touché s\'endort. Endormi, tu peux le nourrir, l\'apprivoiser ou le piquer.', 'jurassicreborn:dart_gun'],
-  [/^jurassicreborn:empty_syringe$/, 'Seringue vide', 'Sur un Zamani endormi : une fiole de son sang. Les Goblini payent, et deux fioles font un sérum contre les spores.', 'jurassicreborn:empty_syringe'],
+  [/^jurassicreborn:empty_syringe$/, 'Seringue vide', 'Sur un Zamani endormi : une fiole de son sang. Les Goblini payent, et 2 fioles font un sérum contre les spores.', 'jurassicreborn:empty_syringe'],
   [/^minecraft:saddle$/, 'Selle', 'Sur un Zamani apprivoisé et adulte : selle en main, clic droit pour monter dessus. Il va là où tu regardes.', 'minecraft:saddle']
 ]
 var CARNET_FAMILLES = [

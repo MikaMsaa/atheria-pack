@@ -45,7 +45,7 @@ var FIL = {
     // Mzé Chébani explique la corvée, prête une pioche et reçoit les matériaux ; Rayek reçoit les papiers.
     '2ED5CAB404CB326D': [2480, -2954, 'Brigadier Rayek, porte du district', 'dialogue.brigadier_rayek', null, 'Dossier CAF : fouille les caisses des maisons vides, puis rapporte les papiers au Brigadier Rayek.'],
     '06C4167A8B705FE2': [2367, -3087, 'Mzé Chébani, les Ateliers', 'dialogue.chef_atelier', 'Hé, le nouveau ! Y a une corvée à ton nom. Viens voir.', 'Mzé Chébani a une corvée pour toi, aux Ateliers.'],
-    '268A32CB5BC72FD1': [2375, -3058, 'Bureau de Pax, QG de Longoni', null, null, 'Trois archives : le registre au bureau de Pax, une lettre dans les galeries, une copie chez Eniy.', 68.6],
+    '268A32CB5BC72FD1': [2375, -3058, 'Bureau de Pax, QG de Longoni', null, null, '3 archives : le registre au bureau de Pax, une lettre dans les galeries, une copie chez Eniy.', 68.6],
     '75904C602107C24C': [2360, -3054, 'Brigadière Kayssi, QG de Longoni', 'dialogue.brigadiere_kayssi', null, 'Si tu choisis la PAF, la clé des galeries va à Kayssi.'],
     '241F0E35768EBFE6': [2158, -2762, 'Kamel, entrée des galeries', 'dialogue.kamel_galeries', null, 'Si tu choisis les Passeurs, va prévenir Kamel aux galeries.'],
     // le mur est borde le bassin du port : il se rejoint par le haut des remparts (FIL.suites, plus bas), pas par le quai
@@ -53,7 +53,7 @@ var FIL = {
     '1A91DBAE0D5C0377': [2625, -3055, 'Mur est de Longoni', null, null, 'Tiens 5 minutes de nuit sur le mur est de Longoni, puis repousse 15 infectés.', 71],
     '5EE4AF7A9B368826': [2363, -3060, 'Kamel, cellule du QG', 'dialogue.kamel_cellule', 'Hé. Par ici. Sors-moi de là.', 'Kamel est en cellule au QG de Pax. Il te faut une clé.'],
     '141EFC1DB5DCC20B': [1896, 82, 'Kamel, sous le pont de Dembeni', 'dialogue.kamel_pont', 'T\'es venu. Descends, on parle.', 'Kamel se cache sous le pont de la RN1, à Dembeni.'],
-    '7C42030B69105FC6': [2770, -575, 'Station Total de la RN1', null, null, 'Deux bidons d\'essence : la station Total de la RN1 en garde toujours.'],
+    '7C42030B69105FC6': [2770, -575, 'Station Total de la RN1', null, null, '2 bidons d\'essence : la station Total de la RN1 en garde toujours.'],
     // revue du chapitre 2 (12/12) : étapes qui n'avaient aucun lieu. Le bouchon = la centaine de voitures arrêtées devant
     // la station (la photo sort du premier coffre fouillé là, atheria_quetes_pitie.js) ; les trois voies du péage.
     '4B23934C2C40F8A5': [2786, -602, 'Bouchon de la RN1, devant la station Total', null, null, 'La photo est restée dans le bouchon, devant la station Total. Fouille un coffre autour des voitures.', 67.6],

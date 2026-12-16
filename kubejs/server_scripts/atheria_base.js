@@ -362,7 +362,7 @@ function atheriaBaseMontrer(p) {
     ],
     // [nom, présent, effet, objet-icône]
     inst: [
-      ['Infirmerie', n.infirmerie > 0 ? 1 : 0, 'Soin deux fois plus rapide', 'minecraft:brewing_stand'],
+      ['Infirmerie', n.infirmerie > 0 ? 1 : 0, 'Soin 2 fois plus rapide', 'minecraft:brewing_stand'],
       ['Atelier', n.atelier > 0 ? 1 : 0, 'Armure et outil réparés doucement', 'minecraft:anvil'],
       ['Cloche', n.cloche > 0 ? 1 : 0, 'Prévient une minute avant un raid', 'minecraft:bell']
     ],

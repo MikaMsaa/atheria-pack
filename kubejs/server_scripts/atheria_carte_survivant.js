@@ -16,7 +16,7 @@ var CARTE_SURV = {
       texte: '« Recensé, tu as droit au kit. Un par jour, pas un de plus. Et tu reviens me voir si ça s\'infecte. »' },
     allocation: { tag: 'atheria_mention_caf', mention: 'Droits CAF', delai: 7, pnj: 'Brigadier Rayek',
       donner: ['atheria:bon_caf 8'],
-      texte: '« Allocation versée. Ne dépensez pas tout chez Eniy. » Il tamponne la carte, deux fois.' },
+      texte: '« Allocation versée. Ne dépensez pas tout chez Eniy. » Il tamponne la carte, 2 fois.' },
     repas: { tag: 'q_ch2_zaid', mention: 'Accueilli à Coconi', delai: 1, pnj: 'Chef Moula',
       donner: ['farmersdelight:beef_stew 1', 'farmersdelight:vegetable_soup 1'],
       texte: '« T\'es des nôtres maintenant. Assieds-toi, mange chaud. Demain, pareil. »' }

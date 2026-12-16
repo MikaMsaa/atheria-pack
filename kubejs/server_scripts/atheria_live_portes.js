@@ -140,7 +140,7 @@ atheriaLiveDeclarer('portes', {
     }
     ctx.joueurs().forEach(p => { if (!atheriaLiveFaux(p) && typeof atheriaRepere === 'function') for (var i = 0; i < PORTES.groupes; i++) atheriaRepere(p, 'portes_' + i) })
     ctx.server.runCommandSilent('execute as @a at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.6 0.7')
-    ctx.radio('Décret d\'urgence : les portes de Longoni fermeront dans 20 minutes, jusqu\'à nouvel ordre. Cinq groupes de réfugiés attendent dehors. Leurs positions sont sur vos cartes.', 'PAF, haut-parleur :')
+    ctx.radio('Décret d\'urgence : les portes de Longoni fermeront dans 20 minutes, jusqu\'à nouvel ordre. 5 groupes de réfugiés attendent dehors. Leurs positions sont sur vos cartes.', 'PAF, haut-parleur :')
   },
   seconde: (ctx, s) => {
     var d = ctx.d, level = ctx.server.overworld(), joueurs = ctx.joueurs()

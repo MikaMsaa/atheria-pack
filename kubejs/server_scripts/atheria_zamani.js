@@ -270,7 +270,7 @@ var ZAMANI_AVIS = {
   pas_monture: ['minecraft:saddle', 'Trop petit pour être monté.', 'ambre'],
   pas_a_toi: ['minecraft:saddle', 'Il ne se laisse monter que par celui qui l\'a apprivoisé.', 'rouge'],
   trop_jeune: ['minecraft:saddle', 'Trop jeune pour porter quelqu\'un. Laisse-le grandir.', 'ambre'],
-  sang: ['atheria:sang_zamani', 'Une fiole de sang de Zamani. Les Goblini paient bien, et le sérum en demande deux.', 'vert'],
+  sang: ['atheria:sang_zamani', 'Une fiole de sang de Zamani. Les Goblini paient bien, et le sérum en demande 2.', 'vert'],
   sang_eveille: ['jurassicreborn:empty_syringe', 'Il ne se laissera pas piquer éveillé. Endors-le d\'abord.', 'rouge'],
   sang_deja: ['jurassicreborn:empty_syringe', 'Déjà piqué aujourd\'hui. Trouve-en un autre.', 'ambre']
 }
