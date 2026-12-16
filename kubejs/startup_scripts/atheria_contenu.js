@@ -13,4 +13,6 @@ StartupEvents.registry('item', event => {
   // détecteur de gaz (Mika 16/12, point 6) : bipe de plus en plus vite près d'une poche de gaz, sous terre (atheria_mines.js)
   event.create('atheria:detecteur_gaz').displayName('Détecteur de gaz').texture('atheria:item/detecteur_gaz').maxStackSize(1)
   event.create('atheria:carte_routiere').displayName('Carte routière').texture('atheria:item/carte_routiere').maxStackSize(8)
+  // appareil que Rayek passe sur les nouveaux venus à la porte RN1 (geste scanner_corps) : jamais donné aux joueurs
+  event.create('atheria:scanner_paf').displayName('Scanner de la PAF').texture('atheria:item/scanner_paf').maxStackSize(1)
 })
