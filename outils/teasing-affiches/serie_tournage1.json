@@ -1,0 +1,613 @@
+[
+ {
+  "id": "t01_aube_ponton",
+  "x": 3109.6,
+  "y": 66.5,
+  "z": -1456.6,
+  "yaw": -73,
+  "pitch": 2,
+  "fov": 60,
+  "temps": 23700,
+  "meteo": "clear",
+  "attente": 600,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]",
+   "summon easy_npc:humanoid 3117.7 65 -1452.5 {Tags:[\"aff\",\"aff_heros\"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Invulnerable:1b,Rotation:[-90.0f,0.0f],EasyNPCVersion:3,CustomName:'{\"text\":\"Survivant\"}',CustomNameVisible:0b,DisplayAttribute:[{Type:\"LIGHT_LEVEL\",Int:0},{Type:\"VISIBLE\",Bool:1b},{Type:\"VISIBLE_AT_DAY\",Bool:1b},{Type:\"VISIBLE_AT_NIGHT\",Bool:1b},{Type:\"VISIBLE_IN_CREATIVE\",Bool:1b},{Type:\"VISIBLE_IN_SPECTATOR\",Bool:1b},{Type:\"VISIBLE_IN_STANDARD\",Bool:1b},{Type:\"VISIBLE_TO_OWNER\",Bool:1b},{Type:\"VISIBLE_TO_TEAM\",Bool:1b},{Type:\"INTERACTION_WHEN_INVISIBLE\",Bool:1b},{Type:\"NAME_VISIBILITY\",Text:\"NEVER\"},{Type:\"OPACITY\",Int:100},{Type:\"BOSS_BAR_COLOR\",Text:\"PURPLE\"},{Type:\"BOSS_BAR_RANGE\",Int:32},{Type:\"BOSS_BAR_STYLE\",Text:\"PROGRESS\"},{Type:\"SHOW_BOSS_BAR\",Bool:0b}],VariantType:\"STEVE\",SkinData:{Type:\"RESOURCE_LOCATION\",Texture:\"atheria:textures/entity/affiches/heros.png\"},HandItems:[{},{}],HandDropChances:[0.0f,0.0f],ArmorItems:[{},{},{id:\"fracturepoint:iz_backpack_forest\",count:1},{}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],ObjectiveData:{ObjectiveDataSet:[]},NoGravity:1b}",
+   "setblock 3115 65 -1453 air",
+   "setblock 3115 65 -1452 air",
+   "setblock 2873 157 -1290 air",
+   "setblock 2871 157 -1293 air",
+   "setblock 3116 65 -1451 minecraft:lantern",
+   "setblock 3116 65 -1454 sophisticatedbackpacks:netherite_backpack[facing=east]"
+  ],
+  "trajet": {
+   "de": [
+    3109.6,
+    66.5,
+    -1456.6,
+    -73,
+    2
+   ],
+   "a": [
+    3112.352,
+    66.5,
+    -1455.34,
+    -72,
+    2
+   ],
+   "images": 270,
+   "sous": 2,
+   "obturateur": 0.5,
+   "lissage": 0.7,
+   "monde": "gel",
+   "tick": 3
+  },
+  "emote": "regarder_au_loin",
+  "emote_avance": 160,
+  "emote_duree": 4000
+ },
+ {
+  "id": "t02_lagon_grue",
+  "x": 3113.5,
+  "y": 66.8,
+  "z": -1461.5,
+  "yaw": -95,
+  "pitch": 3,
+  "fov": 62,
+  "temps": 23550,
+  "meteo": "clear",
+  "attente": 700,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]",
+   "setblock 3115 65 -1453 air",
+   "setblock 3115 65 -1452 air",
+   "setblock 2873 157 -1290 air",
+   "setblock 2871 157 -1293 air",
+   "setblock 3116 65 -1451 minecraft:lantern",
+   "setblock 3116 65 -1454 sophisticatedbackpacks:netherite_backpack[facing=east]"
+  ],
+  "trajet": {
+   "de": [
+    3113.5,
+    66.8,
+    -1461.5,
+    -95,
+    3
+   ],
+   "a": [
+    3115.492,
+    78.8,
+    -1461.674,
+    -95,
+    9
+   ],
+   "images": 270,
+   "sous": 2,
+   "obturateur": 0.5,
+   "lissage": 0.7,
+   "monde": "gel",
+   "tick": 3
+  }
+ },
+ {
+  "id": "t03_phare_lateral",
+  "x": 2996.6792386781644,
+  "y": 64.6,
+  "z": -3001.8846374586733,
+  "yaw": 50.87,
+  "pitch": -12.0,
+  "fov": 55,
+  "temps": 12000,
+  "meteo": "clear",
+  "attente": 600,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]"
+  ],
+  "trajet": {
+   "de": [
+    2996.6792386781644,
+    64.6,
+    -3001.8846374586733,
+    50.87,
+    -12.0
+   ],
+   "a": [
+    2994.3207613218356,
+    64.9,
+    -3005.1153625413267,
+    56.87,
+    -12.0
+   ],
+   "images": 270,
+   "sous": 2,
+   "obturateur": 0.5,
+   "lissage": 0.7,
+   "monde": "gel",
+   "tick": 3
+  }
+ },
+ {
+  "id": "t04_longoni_haut",
+  "x": 2780,
+  "y": 105,
+  "z": -3040,
+  "yaw": -41.2,
+  "pitch": 18,
+  "fov": 55,
+  "temps": 12300,
+  "meteo": "clear",
+  "attente": 800,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]"
+  ],
+  "trajet": {
+   "de": [
+    2780,
+    105,
+    -3040,
+    -41.2,
+    18
+   ],
+   "a": [
+    2776.238,
+    105,
+    -3036.707,
+    -43.2,
+    18
+   ],
+   "images": 270,
+   "sous": 2,
+   "obturateur": 0.5,
+   "lissage": 0.7,
+   "monde": "gel",
+   "tick": 3
+  }
+ },
+ {
+  "id": "t05_mamoudzou_toit",
+  "x": 2879.5,
+  "y": 159.8,
+  "z": -1293.5,
+  "yaw": 59.92,
+  "pitch": -1.72,
+  "fov": 40,
+  "temps": 12000,
+  "meteo": "clear",
+  "attente": 900,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]",
+   "setblock 2873 157 -1290 air",
+   "setblock 2871 157 -1293 air",
+   "summon easy_npc:humanoid 2870.5 158 -1290.5 {Tags:[\"aff\",\"aff_heros\"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Invulnerable:1b,Rotation:[90.0f,0.0f],EasyNPCVersion:3,CustomName:'{\"text\":\"Survivant\"}',CustomNameVisible:0b,DisplayAttribute:[{Type:\"LIGHT_LEVEL\",Int:0},{Type:\"VISIBLE\",Bool:1b},{Type:\"VISIBLE_AT_DAY\",Bool:1b},{Type:\"VISIBLE_AT_NIGHT\",Bool:1b},{Type:\"VISIBLE_IN_CREATIVE\",Bool:1b},{Type:\"VISIBLE_IN_SPECTATOR\",Bool:1b},{Type:\"VISIBLE_IN_STANDARD\",Bool:1b},{Type:\"VISIBLE_TO_OWNER\",Bool:1b},{Type:\"VISIBLE_TO_TEAM\",Bool:1b},{Type:\"INTERACTION_WHEN_INVISIBLE\",Bool:1b},{Type:\"NAME_VISIBILITY\",Text:\"NEVER\"},{Type:\"OPACITY\",Int:100},{Type:\"BOSS_BAR_COLOR\",Text:\"PURPLE\"},{Type:\"BOSS_BAR_RANGE\",Int:32},{Type:\"BOSS_BAR_STYLE\",Text:\"PROGRESS\"},{Type:\"SHOW_BOSS_BAR\",Bool:0b}],VariantType:\"STEVE\",SkinData:{Type:\"RESOURCE_LOCATION\",Texture:\"atheria:textures/entity/affiches/heros.png\"},HandItems:[{},{}],HandDropChances:[0.0f,0.0f],ArmorItems:[{},{},{id:\"fracturepoint:iz_backpack_forest\",count:1},{}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],ObjectiveData:{ObjectiveDataSet:[]},NoGravity:1b}"
+  ],
+  "trajet": {
+   "de": [
+    2879.5,
+    159.8,
+    -1293.5,
+    59.92,
+    -1.72
+   ],
+   "a": [
+    2878.397,
+    159.8,
+    -1295.404,
+    57.92,
+    -1.72
+   ],
+   "images": 270,
+   "sous": 2,
+   "obturateur": 0.5,
+   "lissage": 0.7,
+   "monde": "gel",
+   "tick": 3
+  },
+  "emote": "regarder_au_loin",
+  "emote_avance": 160,
+  "emote_duree": 4000
+ },
+ {
+  "id": "t06_colline_aube",
+  "x": 2364,
+  "y": 97.6,
+  "z": -1344,
+  "yaw": 121,
+  "pitch": 3,
+  "fov": 50,
+  "temps": 23400,
+  "meteo": "clear",
+  "attente": 900,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]"
+  ],
+  "trajet": {
+   "de": [
+    2364,
+    97.6,
+    -1344,
+    121,
+    3
+   ],
+   "a": [
+    2361.428,
+    99.1,
+    -1345.545,
+    121,
+    3
+   ],
+   "images": 270,
+   "sous": 2,
+   "obturateur": 0.5,
+   "lissage": 0.7,
+   "monde": "gel",
+   "tick": 3
+  }
+ },
+ {
+  "id": "t07_trex",
+  "x": -1392.2,
+  "y": 110.2,
+  "z": 4570.1,
+  "yaw": -50.7,
+  "pitch": -12.31,
+  "fov": 50,
+  "temps": 11900,
+  "meteo": "clear",
+  "attente": 900,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]",
+   "summon jurassicreborn:tyrannosaurus -1384.5 111 4584.5 {Tags:[\"aff\"],NoAI:1b,NoGravity:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[172f,0f]}"
+  ],
+  "trajet": {
+   "de": [
+    -1392.2,
+    110.2,
+    4570.1,
+    -50.7,
+    -12.31
+   ],
+   "a": [
+    -1390.159,
+    110.2,
+    4569.186,
+    -47.7,
+    -12.31
+   ],
+   "images": 270,
+   "sous": 2,
+   "obturateur": 0.5,
+   "lissage": 0.7,
+   "monde": "gel",
+   "tick": 3
+  }
+ },
+ {
+  "id": "t08_nid",
+  "x": 2065.5,
+  "y": 56.0,
+  "z": -2748.5,
+  "yaw": 10.1,
+  "pitch": -1.9,
+  "fov": 55,
+  "temps": 12400,
+  "meteo": "clear",
+  "attente": 700,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]",
+   "summon spore:proto 2060.5 55 -2736.5 {Tags:[\"aff\"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[-163f,0f]}",
+   "summon spore:brute 2063.5 55 -2734.5 {Tags:[\"aff\"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[177f,0f]}",
+   "summon spore:ogre 2066.5 55 -2737.5 {Tags:[\"aff\"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[154f,0f]}",
+   "summon spore:stalker 2069.5 55 -2733.5 {Tags:[\"aff\"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[150f,0f]}",
+   "summon spore:knight 2058.5 55 -2731.5 {Tags:[\"aff\"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[-161f,0f]}",
+   "summon spore:usurper 2062.5 55 -2730.5 {Tags:[\"aff\"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[-178f,0f]}",
+   "summon spore:reaper 2066.5 55 -2731.5 {Tags:[\"aff\"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[165f,0f]}",
+   "summon spore:wendigo 2070.5 55 -2729.5 {Tags:[\"aff\"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[154f,0f]}"
+  ],
+  "trajet": {
+   "de": [
+    2065.5,
+    56.0,
+    -2748.5,
+    10.1,
+    -1.9
+   ],
+   "a": [
+    2065.114,
+    56.3,
+    -2746.334,
+    10.1,
+    -1.9
+   ],
+   "images": 270,
+   "sous": 2,
+   "obturateur": 0.5,
+   "lissage": 0.7,
+   "monde": "gel",
+   "tick": 3
+  }
+ },
+ {
+  "id": "t09_horde",
+  "x": 2783.5,
+  "y": 80.6,
+  "z": -1273.5,
+  "yaw": -27.2,
+  "pitch": 5.07,
+  "fov": 44,
+  "temps": 13000,
+  "meteo": "clear",
+  "attente": 1000,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]",
+   "summon minecraft:zombie 2821.7 68 -1216.9 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[181f,0f]}",
+   "summon minecraft:zombie 2822.0 68 -1217.9 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[153f,0f]}",
+   "summon minecraft:zombie 2814.2 68 -1217.8 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[164f,0f]}",
+   "summon minecraft:zombie 2831.2 68 -1225.3 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[118f,0f]}",
+   "summon minecraft:zombie 2811.5 68 -1212.4 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[174f,0f]}",
+   "summon minecraft:zombie 2810.2 68 -1209.3 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[198f,0f]}",
+   "summon minecraft:zombie 2827.3 68 -1215.9 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[116f,0f]}",
+   "summon minecraft:zombie 2809.4 68 -1217.5 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[124f,0f]}",
+   "summon minecraft:zombie 2814.3 68 -1222.6 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[113f,0f]}",
+   "summon minecraft:zombie 2822.0 68 -1219.1 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[173f,0f]}",
+   "summon minecraft:zombie 2823.5 68 -1215.5 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[146f,0f]}",
+   "summon minecraft:zombie 2827.5 68 -1218.8 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[123f,0f]}",
+   "summon minecraft:zombie 2836.9 68 -1209.1 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[167f,0f]}",
+   "summon minecraft:zombie 2828.8 68 -1221.3 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[117f,0f]}",
+   "summon minecraft:zombie 2817.1 68 -1225.7 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[167f,0f]}",
+   "summon minecraft:zombie 2820.2 68 -1211.8 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[142f,0f]}",
+   "summon minecraft:zombie 2835.8 68 -1211.7 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[100f,0f]}",
+   "summon minecraft:zombie 2814.9 68 -1210.6 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[154f,0f]}",
+   "summon minecraft:zombie 2836.5 68 -1219.8 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[100f,0f]}",
+   "summon minecraft:zombie 2826.6 68 -1213.0 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[127f,0f]}",
+   "summon minecraft:zombie 2811.4 68 -1221.0 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[192f,0f]}",
+   "summon minecraft:zombie 2830.2 68 -1224.9 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[115f,0f]}",
+   "summon minecraft:zombie 2811.8 68 -1225.9 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[176f,0f]}",
+   "summon minecraft:zombie 2814.0 68 -1216.9 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[150f,0f]}",
+   "summon minecraft:zombie 2814.3 68 -1213.8 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[126f,0f]}",
+   "summon minecraft:zombie 2827.0 68 -1224.9 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[131f,0f]}",
+   "summon minecraft:zombie 2815.0 68 -1222.1 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[188f,0f]}",
+   "summon minecraft:zombie 2831.5 68 -1221.5 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[167f,0f]}",
+   "summon minecraft:zombie 2814.9 68 -1219.9 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f]}",
+   "summon minecraft:zombie 2827.0 68 -1225.2 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[176f,0f]}",
+   "summon minecraft:zombie 2815.0 68 -1222.4 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[172f,0f]}",
+   "summon minecraft:zombie 2818.2 68 -1221.7 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[113f,0f]}",
+   "summon minecraft:zombie 2811.5 68 -1216.5 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[137f,0f]}",
+   "summon minecraft:zombie 2825.8 68 -1220.3 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[138f,0f]}",
+   "summon minecraft:zombie 2825.1 68 -1211.4 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[122f,0f]}",
+   "summon minecraft:zombie 2813.3 68 -1210.6 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[183f,0f]}",
+   "summon minecraft:zombie 2816.0 68 -1223.6 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[168f,0f]}",
+   "summon minecraft:zombie 2835.3 68 -1223.5 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[168f,0f]}",
+   "summon minecraft:zombie 2833.7 68 -1216.1 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[132f,0f]}",
+   "summon minecraft:zombie 2811.9 68 -1226.3 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[189f,0f]}",
+   "summon minecraft:zombie 2815.7 68 -1214.3 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[135f,0f]}",
+   "summon minecraft:zombie 2832.1 68 -1216.3 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[123f,0f]}",
+   "summon minecraft:zombie 2813.9 68 -1214.0 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[121f,0f]}",
+   "summon minecraft:zombie 2815.4 68 -1216.9 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[181f,0f]}",
+   "summon minecraft:zombie 2826.2 68 -1222.0 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[174f,0f]}",
+   "summon minecraft:zombie 2814.7 68 -1226.7 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[130f,0f]}",
+   "summon minecraft:zombie 2821.5 68 -1225.9 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[116f,0f]}",
+   "summon minecraft:zombie 2819.3 68 -1216.7 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[120f,0f]}",
+   "summon minecraft:zombie 2819.1 68 -1211.0 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[191f,0f]}",
+   "summon minecraft:zombie 2827.4 68 -1214.6 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[151f,0f]}",
+   "summon minecraft:zombie 2812.9 68 -1226.4 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[112f,0f]}",
+   "summon minecraft:zombie 2834.5 68 -1214.4 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[176f,0f]}",
+   "summon minecraft:zombie 2809.6 68 -1215.5 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[158f,0f]}",
+   "summon minecraft:zombie 2829.5 68 -1221.3 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[178f,0f]}",
+   "summon minecraft:zombie 2811.1 68 -1217.2 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[176f,0f]}",
+   "summon minecraft:zombie 2834.2 68 -1213.7 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[156f,0f]}",
+   "summon minecraft:zombie 2831.2 68 -1210.5 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[131f,0f]}",
+   "summon minecraft:zombie 2828.2 68 -1210.8 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[175f,0f]}",
+   "summon minecraft:zombie 2820.7 68 -1212.8 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[179f,0f]}",
+   "summon minecraft:zombie 2819.7 68 -1216.5 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[158f,0f]}",
+   "summon minecraft:zombie 2811.2 68 -1215.5 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[197f,0f]}",
+   "summon minecraft:zombie 2833.6 68 -1213.9 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[131f,0f]}",
+   "summon minecraft:zombie 2829.6 68 -1216.5 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[136f,0f]}",
+   "summon minecraft:zombie 2832.5 68 -1225.5 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[153f,0f]}",
+   "summon minecraft:zombie 2809.8 68 -1216.2 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[158f,0f]}",
+   "summon minecraft:zombie 2815.4 68 -1214.4 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[154f,0f]}",
+   "summon minecraft:zombie 2826.2 68 -1210.4 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[127f,0f]}",
+   "summon minecraft:zombie 2809.3 68 -1221.6 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[172f,0f]}",
+   "summon minecraft:zombie 2814.7 68 -1223.9 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[182f,0f]}",
+   "summon minecraft:zombie 2827.5 68 -1219.0 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[172f,0f]}",
+   "summon minecraft:zombie 2818.2 68 -1215.0 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[127f,0f]}",
+   "summon minecraft:zombie 2821.1 68 -1212.5 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[183f,0f]}",
+   "summon minecraft:zombie 2833.6 68 -1220.1 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[143f,0f]}",
+   "summon minecraft:zombie 2817.9 68 -1224.5 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[146f,0f]}",
+   "summon minecraft:zombie 2832.4 68 -1211.7 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[159f,0f]}",
+   "summon minecraft:zombie 2835.6 68 -1222.0 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[107f,0f]}",
+   "summon minecraft:zombie 2821.6 68 -1222.0 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[121f,0f]}",
+   "summon minecraft:zombie 2820.6 68 -1215.7 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[148f,0f]}",
+   "summon minecraft:zombie 2817.8 68 -1211.9 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[192f,0f]}",
+   "summon minecraft:zombie 2821.7 68 -1225.7 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[104f,0f]}",
+   "summon minecraft:zombie 2833.4 68 -1226.3 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[148f,0f]}",
+   "summon minecraft:zombie 2825.0 68 -1221.4 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[165f,0f]}",
+   "summon minecraft:zombie 2809.5 68 -1224.6 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[152f,0f]}",
+   "summon minecraft:zombie 2809.7 68 -1212.1 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[140f,0f]}",
+   "summon minecraft:zombie 2812.9 68 -1226.2 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[161f,0f]}",
+   "summon minecraft:zombie 2821.5 68 -1215.7 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[160f,0f]}",
+   "summon minecraft:zombie 2831.6 68 -1209.7 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[158f,0f]}",
+   "summon minecraft:zombie 2814.6 68 -1218.4 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[127f,0f]}",
+   "summon minecraft:zombie 2809.3 68 -1218.5 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[176f,0f]}",
+   "summon minecraft:zombie 2814.0 68 -1222.1 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[139f,0f]}",
+   "summon minecraft:zombie 2826.2 68 -1213.4 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[137f,0f]}",
+   "summon minecraft:zombie 2831.2 68 -1210.7 {Tags:[\"aff\"],PersistenceRequired:1b,Silent:1b,Rotation:[110f,0f]}"
+  ],
+  "trajet": {
+   "de": [
+    2783.5,
+    80.6,
+    -1273.5,
+    -27.2,
+    5.07
+   ],
+   "a": [
+    2781.276,
+    80.6,
+    -1272.357,
+    -29.2,
+    5.07
+   ],
+   "images": 270,
+   "sous": 2,
+   "obturateur": 0.5,
+   "lissage": 0.7,
+   "monde": "gel",
+   "tick": 3
+  }
+ },
+ {
+  "id": "t10_arme",
+  "x": 2573.0,
+  "y": 67.4,
+  "z": -1868.9,
+  "yaw": -166.94,
+  "pitch": -10.3,
+  "fov": 50,
+  "temps": 12050,
+  "meteo": "clear",
+  "attente": 700,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]",
+   "summon easy_npc:humanoid 2574.5 67 -1872.5 {Tags:[\"aff\",\"aff_heros\"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Invulnerable:1b,Rotation:[-7.4f,0.0f],EasyNPCVersion:3,CustomName:'{\"text\":\"Survivant\"}',CustomNameVisible:0b,DisplayAttribute:[{Type:\"LIGHT_LEVEL\",Int:0},{Type:\"VISIBLE\",Bool:1b},{Type:\"VISIBLE_AT_DAY\",Bool:1b},{Type:\"VISIBLE_AT_NIGHT\",Bool:1b},{Type:\"VISIBLE_IN_CREATIVE\",Bool:1b},{Type:\"VISIBLE_IN_SPECTATOR\",Bool:1b},{Type:\"VISIBLE_IN_STANDARD\",Bool:1b},{Type:\"VISIBLE_TO_OWNER\",Bool:1b},{Type:\"VISIBLE_TO_TEAM\",Bool:1b},{Type:\"INTERACTION_WHEN_INVISIBLE\",Bool:1b},{Type:\"NAME_VISIBILITY\",Text:\"NEVER\"},{Type:\"OPACITY\",Int:100},{Type:\"BOSS_BAR_COLOR\",Text:\"PURPLE\"},{Type:\"BOSS_BAR_RANGE\",Int:32},{Type:\"BOSS_BAR_STYLE\",Text:\"PROGRESS\"},{Type:\"SHOW_BOSS_BAR\",Bool:0b}],VariantType:\"STEVE\",SkinData:{Type:\"RESOURCE_LOCATION\",Texture:\"atheria:textures/entity/affiches/heros.png\"},HandItems:[{id:\"tacz:modern_kinetic_gun\",count:1,components:{\"minecraft:custom_data\":{GunId:\"tacz:m249\",GunCurrentAmmoCount:100}}},{}],HandDropChances:[0.0f,0.0f],ArmorItems:[{},{},{id:\"fracturepoint:nato_mg_chestplate\",count:1},{id:\"fracturepoint:nato_sqad_leader_helmet\",count:1}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],ObjectiveData:{ObjectiveDataSet:[]}}"
+  ],
+  "trajet": {
+   "de": [
+    2573.0,
+    67.4,
+    -1868.9,
+    -166.94,
+    -10.3
+   ],
+   "a": [
+    2573.271,
+    67.8,
+    -1870.069,
+    -166.94,
+    -8.3
+   ],
+   "images": 270,
+   "sous": 2,
+   "obturateur": 0.5,
+   "lissage": 0.7,
+   "monde": "gel",
+   "tick": 3
+  },
+  "emote": "arme_prete",
+  "emote_avance": 160,
+  "emote_duree": 4000
+ },
+ {
+  "id": "t11_explorateur_assis",
+  "x": 3117.8,
+  "y": 66.0,
+  "z": -1458.5,
+  "yaw": 0,
+  "pitch": 6,
+  "fov": 50,
+  "temps": 23650,
+  "meteo": "clear",
+  "attente": 600,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]",
+   "summon easy_npc:humanoid 3117.7 65 -1452.5 {Tags:[\"aff\",\"aff_heros\"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Invulnerable:1b,Rotation:[-90.0f,0.0f],EasyNPCVersion:3,CustomName:'{\"text\":\"Survivant\"}',CustomNameVisible:0b,DisplayAttribute:[{Type:\"LIGHT_LEVEL\",Int:0},{Type:\"VISIBLE\",Bool:1b},{Type:\"VISIBLE_AT_DAY\",Bool:1b},{Type:\"VISIBLE_AT_NIGHT\",Bool:1b},{Type:\"VISIBLE_IN_CREATIVE\",Bool:1b},{Type:\"VISIBLE_IN_SPECTATOR\",Bool:1b},{Type:\"VISIBLE_IN_STANDARD\",Bool:1b},{Type:\"VISIBLE_TO_OWNER\",Bool:1b},{Type:\"VISIBLE_TO_TEAM\",Bool:1b},{Type:\"INTERACTION_WHEN_INVISIBLE\",Bool:1b},{Type:\"NAME_VISIBILITY\",Text:\"NEVER\"},{Type:\"OPACITY\",Int:100},{Type:\"BOSS_BAR_COLOR\",Text:\"PURPLE\"},{Type:\"BOSS_BAR_RANGE\",Int:32},{Type:\"BOSS_BAR_STYLE\",Text:\"PROGRESS\"},{Type:\"SHOW_BOSS_BAR\",Bool:0b}],VariantType:\"STEVE\",SkinData:{Type:\"RESOURCE_LOCATION\",Texture:\"atheria:textures/entity/affiches/heros.png\"},HandItems:[{},{}],HandDropChances:[0.0f,0.0f],ArmorItems:[{},{},{id:\"fracturepoint:iz_backpack_forest\",count:1},{}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],ObjectiveData:{ObjectiveDataSet:[]},NoGravity:1b}",
+   "setblock 3115 65 -1453 air",
+   "setblock 3115 65 -1452 air",
+   "setblock 2873 157 -1290 air",
+   "setblock 2871 157 -1293 air",
+   "setblock 3116 65 -1451 minecraft:lantern",
+   "setblock 3116 65 -1454 sophisticatedbackpacks:netherite_backpack[facing=east]"
+  ],
+  "trajet": {
+   "de": [
+    3117.8,
+    66.0,
+    -1458.5,
+    0,
+    6
+   ],
+   "a": [
+    3116.0,
+    66.0,
+    -1458.5,
+    -3,
+    6
+   ],
+   "images": 270,
+   "sous": 2,
+   "obturateur": 0.5,
+   "lissage": 0.7,
+   "monde": "gel",
+   "tick": 3
+  },
+  "emote": "assis_genoux",
+  "emote_avance": 160,
+  "emote_duree": 4000
+ },
+ {
+  "id": "t12_horizon_phare",
+  "x": 2927,
+  "y": 112,
+  "z": -2931,
+  "yaw": -100,
+  "pitch": 6,
+  "fov": 62,
+  "temps": 12400,
+  "meteo": "clear",
+  "attente": 900,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]"
+  ],
+  "trajet": {
+   "de": [
+    2927,
+    112,
+    -2931,
+    -100,
+    6
+   ],
+   "a": [
+    2928.477,
+    117,
+    -2931.26,
+    -100,
+    10
+   ],
+   "images": 270,
+   "sous": 2,
+   "obturateur": 0.5,
+   "lissage": 0.7,
+   "monde": "gel",
+   "tick": 3
+  }
+ },
+ {
+  "id": "z_nettoyage",
+  "x": 2411.5,
+  "y": 80,
+  "z": -2759.5,
+  "yaw": 0,
+  "pitch": 0,
+  "temps": 6000,
+  "attente": 40,
+  "cmds": [
+   "kill @e[tag=aff]",
+   "kill @e[type=minecraft:zombie,x=2700,y=40,z=-1350,distance=..250]",
+   "tick unfreeze",
+   "setblock 3116 65 -1454 air",
+   "setblock 3116 65 -1451 air",
+   "setblock 3115 65 -1453 air"
+  ]
+ }
+]

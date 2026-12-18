@@ -1,14 +1,14 @@
 ﻿# Test des sons sur la COPIE Atheria-Test-Sons. Lancé par la file PC (verrou "file", client Prism).
 # Ne touche ni l'instance Atheria ni le serveur. Le scénario est dans kubejs\client_scripts\zz_test_sons.js de la copie.
 # 02/12 : le java du jeu est repéré comme DESCENDANT de notre Prism (sa ligne de commande ne contient pas le chemin de
-# l'instance), et il est TOUJOURS fermé par son PID dans le finally, de force au plus tard 25 min après le lancement.
+# l'instance), et il est TOUJOURS fermé par son PID dans le finally, de force au plus tard 10 min après le lancement.
 $ErrorActionPreference = 'Continue'
 $Racine = 'C:\Users\El-Afdal\Desktop\Atheria Zombie Edition'
 $Inst = 'Atheria-Test-Sons'
 $M = "$Racine\instances\$Inst\minecraft"
-$Sortie = "$Racine\outils\sons\inventaire\test-vie"
+$Sortie = "$Racine\outils\sons\inventaire\test-siege2-1312"
 $Prism = 'C:\Users\El-Afdal\AppData\Local\Programs\PrismLauncher\prismlauncher.exe'
-$DelaiMaxMin = 25
+$DelaiMaxMin = 10
 New-Item -ItemType Directory -Force $Sortie | Out-Null
 $Journal = "$Sortie\journal-lanceur.txt"
 function J($t) { "$(Get-Date -Format 'HH:mm:ss') $t" | Tee-Object -FilePath $Journal -Append }
@@ -32,7 +32,9 @@ function JavaDescendants($racinePid, $Depuis) {
 . "$PSScriptRoot\inactivite.ps1"
 J "debut du test (session Windows $((Get-Process -Id $PID).SessionId), inactivite $(Get-Inactivite) s)"
 # Mika actif : on rend la main tout de suite, le guetteur redéposera
-if ((Get-Inactivite) -lt 900) { J "REFUS : Mika est actif, rien lance"; exit 3 }
+$libre = "$PSScriptRoot\pc-libre.txt"   # 13/12 : Mika a dit « le pc est libre » ; vaut 15 min
+$ok = (Test-Path $libre) -and ((Get-Date) - (Get-Item $libre).LastWriteTime).TotalMinutes -lt 15
+if ((Get-Inactivite) -lt 900 -and -not $ok) { J "REFUS : Mika est actif, rien lance"; exit 3 }
 if (Test-Path "$M\saves\test-sons") { $n = "$M\saves\test-sons-avant-$(Get-Date -Format 'HHmmss')"; Rename-Item "$M\saves\test-sons" $n; J "ancien monde renomme en $n" }
 if (Test-Path "$M\logs") { $n = "$M\logs-avant-$(Get-Date -Format 'HHmmss')"; Rename-Item "$M\logs" $n; J "anciens journaux renommes en $n" }
 

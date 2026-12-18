@@ -1,0 +1,26 @@
+APERÇUS TEASERS FIXES D'ATHERIA (16/12/2026) - étape 1 : choix de caméra
+Eevee 32 échantillons, 1280x720 (16:9) et 720x1280 (9:16), sans flou de mouvement (image figée), étalonnage validé du plan appliqué
+(rendu_final/etalonner.py). Scène verrouillée + lumière validée rejouées en mémoire : aucune scène _final ni lanceur modifié.
+Rendus bruts dans brut\, versions remplacées après contrôle dans v1_remplacees\. Réglages exacts des caméras : ..\img*\apercus*.json.
+
+IMAGE 1 - S et A en plein parkour sur les toits (scène C29, lumière du soir validée, image 86 : S au sommet de son saut
+au-dessus de la ruelle de 30 m, A vient de se réceptionner sur le toit d'en face)
+  img1_camA : « Depuis le vide » - caméra suspendue dans la ruelle 6 m sous S, contre-plongée 24 mm (22 mm en 9:16), S se découpe sur le ciel rose du soir, le mur plonge en diagonale.
+  img1_camB : « Vertige » - plongée verticale 20 mm, 4 m au-dessus de S : la ruelle 33 m plus bas comme une faille, S en vol, A accroupie au bord d'en face (en 9:16, S s'élance vers A en haut du cadre).
+  img1_camC : « Au ras du toit » - caméra posée sur le toit d'arrivée à 50 cm du sol, A en avant-plan, S en l'air au-dessus d'elle contre le ciel, 24 mm f/2.8.
+
+IMAGE 7 - Les Coupeurs au barrage (scène C40, image 70 : les cinq immobiles, regards vers l'objectif)
+  img7_camA : « Au ras des bottes » - objectif au sol à 2,4 m du chef, 18 mm, contre-plongée extrême et symétrie centrale, fumée noire des pneus dans le ciel.
+  img7_camB : « Portrait du chef » - 85 mm (70 mm en 9:16) à hauteur d'yeux, f/1.8 : lunettes du chef nettes, masque blanc et feu dans le flou.
+  img7_camC : « Le mur » - téléobjectif 400 mm depuis 87 m au ras de la route, f/2 : barrage écrasé en un seul plan, passage piéton flou devant.
+
+IMAGE 5 - L'avion dans la fumée (scène C19, lumière 16 h 45 validée, image 49 : le nez de l'avion entre dans la fumée)
+  img5_camA : « Contre le mur noir » - 600 mm (450 mm en 9:16) depuis le côté opposé à celui du trailer : l'avion éclairé se détache sur la fumée noire.
+  img5_camB : « Sous la fumée » - caméra sous et derrière l'avion, 24 mm (20 mm en 9:16) : l'avion file vers la colonne noire qui ferme la droite du cadre, halo du soleil à gauche.
+  img5_camC : « Le gouffre » - 3/4 arrière en surplomb à 200 m, 50 mm (40 mm en 9:16) : l'avion minuscule face à la masse noire qui remplit le cadre.
+
+LIMITES CONSTATÉES
+- C19 ne contient que ~100 m de décor autour de la caméra d'origine (jetée + mer) : pas de ville de Mamoudzou sous l'avion,
+  donc pas de « ville en silhouette » sans ajouter du décor. La fumée est faite de plaques tournées vers la caméra d'origine :
+  les caméras restent du même côté (ou de l'autre côté exact), sinon la fumée devient des traits.
+- C40 : le fusil du chef pend le long de sa jambe droite, comme sur l'image validée du trailer.

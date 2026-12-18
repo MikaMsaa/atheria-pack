@@ -1,0 +1,58 @@
+[
+ {
+  "id": "s03_arme_ponton",
+  "x": 3117.4,
+  "y": 66.6,
+  "z": -1456.6,
+  "yaw": 61.7,
+  "pitch": 5.16,
+  "fov": 55,
+  "temps": 12050,
+  "meteo": "clear",
+  "attente": 800,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]",
+   "summon easy_npc:humanoid 3113.5 66 -1454.5 {Tags:[\"aff\",\"aff_heros\"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Invulnerable:1b,Rotation:[-98.3f,0.0f],EasyNPCVersion:3,CustomName:'{\"text\":\"Survivant\"}',CustomNameVisible:0b,DisplayAttribute:[{Type:\"LIGHT_LEVEL\",Int:0},{Type:\"VISIBLE\",Bool:1b},{Type:\"VISIBLE_AT_DAY\",Bool:1b},{Type:\"VISIBLE_AT_NIGHT\",Bool:1b},{Type:\"VISIBLE_IN_CREATIVE\",Bool:1b},{Type:\"VISIBLE_IN_SPECTATOR\",Bool:1b},{Type:\"VISIBLE_IN_STANDARD\",Bool:1b},{Type:\"VISIBLE_TO_OWNER\",Bool:1b},{Type:\"VISIBLE_TO_TEAM\",Bool:1b},{Type:\"INTERACTION_WHEN_INVISIBLE\",Bool:1b},{Type:\"NAME_VISIBILITY\",Text:\"NEVER\"},{Type:\"OPACITY\",Int:100},{Type:\"BOSS_BAR_COLOR\",Text:\"PURPLE\"},{Type:\"BOSS_BAR_RANGE\",Int:32},{Type:\"BOSS_BAR_STYLE\",Text:\"PROGRESS\"},{Type:\"SHOW_BOSS_BAR\",Bool:0b}],VariantType:\"STEVE\",SkinData:{Type:\"RESOURCE_LOCATION\",Texture:\"atheria:textures/entity/affiches/heros.png\"},HandItems:[{id:\"tacz:modern_kinetic_gun\",count:1,components:{\"minecraft:custom_data\":{GunId:\"tacz:m249\",GunCurrentAmmoCount:100}}},{}],HandDropChances:[0.0f,0.0f],ArmorItems:[{},{},{id:\"fracturepoint:nato_mg_chestplate\",count:1},{id:\"fracturepoint:nato_sqad_leader_helmet\",count:1}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],ObjectiveData:{ObjectiveDataSet:[]}}"
+  ],
+  "trajet": {
+   "de": [
+    3117.4,
+    66.6,
+    -1456.6,
+    61.7,
+    5.16
+   ],
+   "a": [
+    3117.068,
+    66.8,
+    -1457.216,
+    56.7,
+    5.16
+   ],
+   "images": 240,
+   "sous": 2,
+   "obturateur": 0.5,
+   "lissage": 0.7,
+   "monde": "horloge"
+  },
+  "emote": "arme_prete",
+  "emote_avance": 160,
+  "emote_duree": 4000
+ },
+ {
+  "id": "z_nettoyage",
+  "x": 2411.5,
+  "y": 80,
+  "z": -2759.5,
+  "yaw": 0,
+  "pitch": 0,
+  "temps": 6000,
+  "meteo": "clear",
+  "attente": 40,
+  "cmds": [
+   "kill @e[tag=aff]",
+   "weather clear"
+  ]
+ }
+]

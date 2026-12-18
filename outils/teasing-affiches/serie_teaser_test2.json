@@ -1,0 +1,109 @@
+[
+ {
+  "id": "v1_ponton_aube",
+  "x": 3109.6,
+  "y": 66.5,
+  "z": -1456.6,
+  "yaw": -73.0,
+  "pitch": 2.0,
+  "fov": 60,
+  "temps": 23700,
+  "meteo": "clear",
+  "attente": 500,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]",
+   "summon easy_npc:humanoid 3117.7 65 -1452.5 {Tags:[\"aff\",\"aff_heros\"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Invulnerable:1b,Rotation:[-90.0f,0.0f],EasyNPCVersion:3,CustomName:'{\"text\":\"Survivant\"}',CustomNameVisible:0b,DisplayAttribute:[{Type:\"LIGHT_LEVEL\",Int:0},{Type:\"VISIBLE\",Bool:1b},{Type:\"VISIBLE_AT_DAY\",Bool:1b},{Type:\"VISIBLE_AT_NIGHT\",Bool:1b},{Type:\"VISIBLE_IN_CREATIVE\",Bool:1b},{Type:\"VISIBLE_IN_SPECTATOR\",Bool:1b},{Type:\"VISIBLE_IN_STANDARD\",Bool:1b},{Type:\"VISIBLE_TO_OWNER\",Bool:1b},{Type:\"VISIBLE_TO_TEAM\",Bool:1b},{Type:\"INTERACTION_WHEN_INVISIBLE\",Bool:1b},{Type:\"NAME_VISIBILITY\",Text:\"NEVER\"},{Type:\"OPACITY\",Int:100},{Type:\"BOSS_BAR_COLOR\",Text:\"PURPLE\"},{Type:\"BOSS_BAR_RANGE\",Int:32},{Type:\"BOSS_BAR_STYLE\",Text:\"PROGRESS\"},{Type:\"SHOW_BOSS_BAR\",Bool:0b}],VariantType:\"STEVE\",SkinData:{Type:\"RESOURCE_LOCATION\",Texture:\"atheria:textures/entity/affiches/heros.png\"},HandItems:[{},{}],HandDropChances:[0.0f,0.0f],ArmorItems:[{},{},{id:\"fracturepoint:iz_backpack_forest\",count:1},{}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],ObjectiveData:{ObjectiveDataSet:[]},NoGravity:1b}",
+   "setblock 3115 65 -1453 air",
+   "setblock 3115 65 -1452 air",
+   "setblock 2873 157 -1290 air",
+   "setblock 2871 157 -1293 air",
+   "setblock 3116 65 -1451 minecraft:lantern",
+   "setblock 3116 65 -1454 sophisticatedbackpacks:netherite_backpack[facing=east]"
+  ],
+  "trajet": {
+   "de": [
+    3109.6,
+    66.5,
+    -1456.6,
+    -73.0,
+    2.0
+   ],
+   "a": [
+    3112.468914267889,
+    66.3,
+    -1455.7228848858317,
+    -72.0,
+    1.5
+   ],
+   "images": 240,
+   "pas": 1,
+   "tick": 3,
+   "sous": 2,
+   "obturateur": 0.5,
+   "lissage": 0.7,
+   "via": [
+    3110.7844571339447,
+    66.45,
+    -1455.7114424429158
+   ],
+   "monde": "gel"
+  }
+ },
+ {
+  "id": "v2_phare_lateral",
+  "x": 2996.6792386781644,
+  "y": 64.6,
+  "z": -3001.8846374586733,
+  "yaw": 50.87,
+  "pitch": -12.0,
+  "fov": 55,
+  "temps": 12000,
+  "meteo": "clear",
+  "attente": 400,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]"
+  ],
+  "trajet": {
+   "de": [
+    2996.6792386781644,
+    64.6,
+    -3001.8846374586733,
+    50.87,
+    -12.0
+   ],
+   "a": [
+    2994.3207613218356,
+    64.9,
+    -3005.1153625413267,
+    56.87,
+    -12.0
+   ],
+   "images": 240,
+   "pas": 1,
+   "tick": 3,
+   "sous": 2,
+   "obturateur": 0.5,
+   "lissage": 0.7,
+   "monde": "gel"
+  }
+ },
+ {
+  "id": "z_nettoyage",
+  "x": 2411.5,
+  "y": 80,
+  "z": -2759.5,
+  "yaw": 0,
+  "pitch": 0,
+  "temps": 6000,
+  "attente": 40,
+  "cmds": [
+   "kill @e[tag=aff]",
+   "tick unfreeze",
+   "setblock 3116 65 -1454 air",
+   "setblock 3116 65 -1451 air",
+   "setblock 3115 65 -1453 air"
+  ]
+ }
+]

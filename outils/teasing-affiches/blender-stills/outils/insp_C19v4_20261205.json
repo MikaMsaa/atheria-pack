@@ -1,0 +1,718 @@
+{
+"scene": "Scene",
+"f": [
+1,
+134
+],
+"res": [
+1920,
+804
+],
+"moteur": "BLENDER_EEVEE",
+"camera": "cam_img",
+"marqueurs": [],
+"armatures": [],
+"objets": [
+"avion",
+"decor_acacia_leaves",
+"decor_acacia_log",
+"decor_acacia_log_top",
+"decor_azalea_leaves",
+"decor_barrel_bottom",
+"decor_barrel_side",
+"decor_barrel_side.001",
+"decor_barrel_top",
+"decor_barrel_top.001",
+"decor_block_barrel_metal_barrel_side",
+"decor_block_barrel_metal_barrel_top",
+"decor_block_palettes_cage_lamp_industrial_iron_lamp",
+"decor_block_palettes_cage_lamp_light_default",
+"decor_block_palettes_cage_lamp_light_default_off",
+"decor_block_palettes_doors_industrial_iron_trapdoor",
+"decor_block_palettes_framed_glass",
+"decor_block_palettes_metal_bars_industrial_iron_bars_post",
+"decor_block_palettes_stone_types_natural_ochrum_0",
+"decor_flowering_azalea_leaves",
+"decor_grass_block_side",
+"decor_grass_block_top",
+"decor_item_bones_arsinoitherium_front_leg_bones",
+"decor_item_bones_arsinoitherium_hind_leg_bones",
+"decor_item_bones_arsinoitherium_neck_vertebrae",
+"decor_item_bones_arsinoitherium_pelvis",
+"decor_item_bones_arsinoitherium_ribcage",
+"decor_item_bones_arsinoitherium_shoulder",
+"decor_item_bones_arsinoitherium_skull",
+"decor_item_bones_arsinoitherium_tail_vertebrae",
+"decor_item_bones_arsinoitherium_teeth",
+"decor_item_bones_coelacanth_second_dorsal_fin",
+"decor_item_bones_coelacanth_skull",
+"decor_item_bones_coelacanth_spine",
+"decor_item_bones_coelacanth_teeth",
+"decor_item_bones_deinotherium_front_leg_bones",
+"decor_item_bones_deinotherium_hind_leg_bones",
+"decor_item_bones_deinotherium_neck_vertebrae",
+"decor_item_bones_deinotherium_pelvis",
+"decor_item_bones_deinotherium_ribcage",
+"decor_item_bones_deinotherium_shoulder",
+"decor_item_bones_deinotherium_skull",
+"decor_item_bones_deinotherium_tail_vertebrae",
+"decor_item_bones_deinotherium_tooth",
+"decor_item_bones_deinotherium_tusk",
+"decor_item_bones_dodo_leg_bones",
+"decor_item_bones_dodo_neck_vertebrae",
+"decor_item_bones_dodo_pelvis",
+"decor_item_bones_dodo_ribcage",
+"decor_item_bones_dodo_shoulder",
+"decor_item_bones_dodo_skull",
+"decor_item_bones_elasmotherium_front_leg_bones",
+"decor_item_bones_elasmotherium_neck_vertebrae",
+"decor_item_bones_elasmotherium_pelvis",
+"decor_item_bones_elasmotherium_shoulder",
+"decor_item_bones_elasmotherium_tail_vertebrae",
+"decor_item_bones_elasmotherium_teeth",
+"decor_item_bones_hyaenodon_front_leg_bones",
+"decor_item_bones_hyaenodon_hind_leg_bones",
+"decor_item_bones_hyaenodon_neck_vertebrae",
+"decor_item_bones_hyaenodon_pelvis",
+"decor_item_bones_hyaenodon_ribcage",
+"decor_item_bones_hyaenodon_shoulder",
+"decor_item_bones_hyaenodon_skull",
+"decor_item_bones_hyaenodon_tail_vertebrae",
+"decor_item_bones_hyaenodon_tooth",
+"decor_item_bones_kairuku_arm_bones",
+"decor_item_bones_kairuku_foot_bones",
+"decor_item_bones_kairuku_leg_bones",
+"decor_item_bones_kairuku_neck_vertebrae",
+"decor_item_bones_kairuku_ribcage",
+"decor_item_bones_kairuku_shoulder",
+"decor_item_bones_kairuku_skull",
+"decor_item_bones_kairuku_tail_vertebrae",
+"decor_item_bones_leptictidium_arm_bones",
+"decor_item_bones_leptictidium_leg_bones",
+"decor_item_bones_leptictidium_neck_vertebrae",
+"decor_item_bones_leptictidium_pelvis",
+"decor_item_bones_leptictidium_ribcage",
+"decor_item_bones_leptictidium_shoulder",
+"decor_item_bones_leptictidium_skull",
+"decor_item_bones_leptictidium_tail_vertebrae",
+"decor_item_bones_leptictidium_teeth",
+"decor_item_bones_mammoth_front_leg_bones",
+"decor_item_bones_mammoth_hind_leg_bones",
+"decor_item_bones_mammoth_skull",
+"decor_item_bones_mammoth_tooth",
+"decor_item_bones_mammoth_tusks",
+"decor_item_bones_megalodon_lower_jaw",
+"decor_item_bones_megalodon_tooth",
+"decor_item_bones_megalodon_upper_jaw",
+"decor_item_bones_megapiranha_body_fins",
+"decor_item_bones_megapiranha_dorsal_fin",
+"decor_item_bones_megapiranha_skull",
+"decor_item_bones_megapiranha_spine",
+"decor_item_bones_megatherium_arm_bones",
+"decor_item_bones_megatherium_hind_leg_bones",
+"decor_item_bones_megatherium_neck_vertebrae",
+"decor_item_bones_megatherium_pelvis",
+"decor_item_bones_megatherium_ribcage",
+"decor_item_bones_megatherium_shoulder",
+"decor_item_bones_megatherium_skull",
+"decor_item_bones_megatherium_tail_vertebrae",
+"decor_item_bones_megatherium_teeth",
+"decor_item_bones_paraceratherium_front_leg_bones",
+"decor_item_bones_paraceratherium_hind_leg_bones",
+"decor_item_bones_paraceratherium_neck_vertebrae",
+"decor_item_bones_paraceratherium_pelvis",
+"decor_item_bones_paraceratherium_ribcage",
+"decor_item_bones_paraceratherium_shoulder",
+"decor_item_bones_paraceratherium_skull",
+"decor_item_bones_paraceratherium_tail_vertebrae",
+"decor_item_bones_paraceratherium_tooth",
+"decor_item_bones_smilodon_front_leg_bones",
+"decor_item_bones_smilodon_hind_leg_bones",
+"decor_item_bones_smilodon_neck_vertebrae",
+"decor_item_bones_smilodon_pelvis",
+"decor_item_bones_smilodon_ribcage",
+"decor_item_bones_smilodon_shoulder",
+"decor_item_bones_smilodon_skull",
+"decor_item_bones_smilodon_tail_vertebrae",
+"decor_item_bones_smilodon_tooth",
+"decor_item_bones_titanis_leg_bones",
+"decor_item_bones_titanis_neck_vertebrae",
+"decor_item_bones_titanis_pelvis",
+"decor_item_bones_titanis_ribcage",
+"decor_item_bones_titanis_shoulder",
+"decor_item_bones_titanis_skull",
+"decor_lapis_ore",
+"decor_moss_block",
+"decor_pipes_connected",
+"decor_sea_lantern",
+"decor_sea_pickle",
+"decor_tall_grass_bottom",
+"decor_tall_grass_top",
+"decor_tall_seagrass_bottom",
+"mts_vulcanair",
+"mts_vulcanair_corps"
+],
+"n_objets": 2673,
+"images": {
+"1": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.788,
+-0.0,
+-1.411
+],
+"OBJ:avion": [
+1250.0,
+262.5,
+300.0
+]
+},
+"5": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.788,
+0.0,
+-1.415
+],
+"OBJ:avion": [
+1252.68,
+250.0,
+300.49
+]
+},
+"9": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.788,
+0.0,
+-1.42
+],
+"OBJ:avion": [
+1255.37,
+237.5,
+300.98
+]
+},
+"13": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.788,
+0.0,
+-1.424
+],
+"OBJ:avion": [
+1258.05,
+225.0,
+301.46
+]
+},
+"17": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.788,
+-0.0,
+-1.428
+],
+"OBJ:avion": [
+1260.73,
+212.5,
+301.95
+]
+},
+"21": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+0.0,
+-1.433
+],
+"OBJ:avion": [
+1263.41,
+200.0,
+302.44
+]
+},
+"25": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+-0.0,
+-1.437
+],
+"OBJ:avion": [
+1266.1,
+187.5,
+302.93
+]
+},
+"29": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+0.0,
+-1.442
+],
+"OBJ:avion": [
+1268.78,
+175.0,
+303.41
+]
+},
+"33": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+0.0,
+-1.446
+],
+"OBJ:avion": [
+1271.46,
+162.5,
+303.9
+]
+},
+"37": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+-0.0,
+-1.451
+],
+"OBJ:avion": [
+1274.15,
+150.0,
+304.39
+]
+},
+"41": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+-0.0,
+-1.455
+],
+"OBJ:avion": [
+1276.83,
+137.5,
+304.88
+]
+},
+"45": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+-0.0,
+-1.46
+],
+"OBJ:avion": [
+1279.51,
+125.0,
+305.37
+]
+},
+"49": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+0.0,
+-1.464
+],
+"OBJ:avion": [
+1282.2,
+112.5,
+305.85
+]
+},
+"53": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+-0.0,
+-1.469
+],
+"OBJ:avion": [
+1284.88,
+100.0,
+306.34
+]
+},
+"57": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+0.0,
+-1.473
+],
+"OBJ:avion": [
+1287.56,
+87.5,
+306.83
+]
+},
+"61": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+0.0,
+-1.478
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"65": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+-0.0,
+-1.482
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"69": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+-0.0,
+-1.487
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"73": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+-0.0,
+-1.491
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"77": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+0.0,
+-1.495
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"81": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+-0.0,
+-1.5
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"85": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.79,
+-0.0,
+-1.504
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"89": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.79,
+0.0,
+-1.509
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"93": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.79,
+-0.0,
+-1.513
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"97": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.79,
+0.0,
+-1.517
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"101": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.79,
+0.0,
+-1.522
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"105": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.79,
+-0.0,
+-1.526
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"109": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+-0.0,
+-1.531
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"113": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+-0.0,
+-1.535
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"117": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+-0.0,
+-1.539
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"121": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+-0.0,
+-1.544
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"125": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+-0.0,
+-1.548
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"129": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+-0.0,
+-1.552
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"133": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+-0.0,
+-1.557
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+},
+"134": {
+"CAM:cam_img": [
+0.0,
+-10.0,
+20.0,
+360.0,
+1.789,
+-0.0,
+-1.558
+],
+"OBJ:avion": [
+1290.24,
+75.0,
+307.32
+]
+}
+}
+}

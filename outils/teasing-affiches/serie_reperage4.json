@@ -1,0 +1,127 @@
+[
+ {
+  "id": "p01_tram_terminus",
+  "x": 2952.5,
+  "y": 75,
+  "z": -608.5,
+  "yaw": -46.59,
+  "pitch": 15.37,
+  "fov": 55,
+  "temps": 1500,
+  "meteo": "clear",
+  "attente": 700,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]"
+  ]
+ },
+ {
+  "id": "p02_tram_haut",
+  "x": 2990.5,
+  "y": 90,
+  "z": -620.5,
+  "yaw": 33.47,
+  "pitch": 33.04,
+  "fov": 50,
+  "temps": 1500,
+  "meteo": "clear",
+  "attente": 700,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]"
+  ]
+ },
+ {
+  "id": "p03_epave_train",
+  "x": 2620.5,
+  "y": 74,
+  "z": -494.5,
+  "yaw": -49.76,
+  "pitch": 15.32,
+  "fov": 55,
+  "temps": 12200,
+  "meteo": "clear",
+  "attente": 700,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]"
+  ]
+ },
+ {
+  "id": "p04_marche_longoni",
+  "x": 2485.5,
+  "y": 67.8,
+  "z": -3002.5,
+  "yaw": -0.0,
+  "pitch": 0.56,
+  "fov": 60,
+  "temps": 1000,
+  "meteo": "clear",
+  "attente": 900,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]"
+  ]
+ },
+ {
+  "id": "p05_marche_longoni_haut",
+  "x": 2485.5,
+  "y": 80,
+  "z": -3010.5,
+  "yaw": -0.0,
+  "pitch": 20.11,
+  "fov": 50,
+  "temps": 1000,
+  "meteo": "clear",
+  "attente": 600,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]"
+  ]
+ },
+ {
+  "id": "p06_troupeau_zamani",
+  "x": -1384.5,
+  "y": 118,
+  "z": 4580.5,
+  "yaw": -120.72,
+  "pitch": 16.65,
+  "fov": 55,
+  "temps": 12100,
+  "meteo": "clear",
+  "attente": 900,
+  "cmds": [
+   "effect clear @moi minecraft:night_vision",
+   "kill @e[tag=aff]",
+   "summon jurassicreborn:brachiosaurus -1357.4 107 4550.5 {Tags:[\"aff\"],PersistenceRequired:1b,DinosaurAge:180000,Rotation:[22f,0f]}",
+   "summon jurassicreborn:brachiosaurus -1350.6 105 4550.2 {Tags:[\"aff\"],PersistenceRequired:1b,DinosaurAge:180000,Rotation:[-170f,0f]}",
+   "summon jurassicreborn:parasaurolophus -1352.8 105 4570.0 {Tags:[\"aff\"],PersistenceRequired:1b,DinosaurAge:180000,Rotation:[-150f,0f]}",
+   "summon jurassicreborn:parasaurolophus -1357.8 106 4560.9 {Tags:[\"aff\"],PersistenceRequired:1b,DinosaurAge:180000,Rotation:[-39f,0f]}",
+   "summon jurassicreborn:parasaurolophus -1342.2 104 4567.8 {Tags:[\"aff\"],PersistenceRequired:1b,DinosaurAge:180000,Rotation:[-46f,0f]}",
+   "summon jurassicreborn:parasaurolophus -1358.0 107 4570.3 {Tags:[\"aff\"],PersistenceRequired:1b,DinosaurAge:180000,Rotation:[148f,0f]}",
+   "summon jurassicreborn:triceratops -1341.4 104 4567.2 {Tags:[\"aff\"],PersistenceRequired:1b,DinosaurAge:180000,Rotation:[-81f,0f]}",
+   "summon jurassicreborn:triceratops -1359.4 107 4555.0 {Tags:[\"aff\"],PersistenceRequired:1b,DinosaurAge:180000,Rotation:[10f,0f]}",
+   "summon jurassicreborn:triceratops -1361.6 107 4562.5 {Tags:[\"aff\"],PersistenceRequired:1b,DinosaurAge:180000,Rotation:[163f,0f]}",
+   "summon jurassicreborn:gallimimus -1353.1 104 4554.0 {Tags:[\"aff\"],PersistenceRequired:1b,DinosaurAge:180000,Rotation:[-54f,0f]}",
+   "summon jurassicreborn:gallimimus -1350.7 105 4550.1 {Tags:[\"aff\"],PersistenceRequired:1b,DinosaurAge:180000,Rotation:[100f,0f]}",
+   "summon jurassicreborn:gallimimus -1340.5 107 4548.2 {Tags:[\"aff\"],PersistenceRequired:1b,DinosaurAge:180000,Rotation:[-31f,0f]}",
+   "summon jurassicreborn:gallimimus -1348.0 105 4569.2 {Tags:[\"aff\"],PersistenceRequired:1b,DinosaurAge:180000,Rotation:[80f,0f]}",
+   "summon jurassicreborn:gallimimus -1358.5 106 4558.2 {Tags:[\"aff\"],PersistenceRequired:1b,DinosaurAge:180000,Rotation:[-33f,0f]}"
+  ]
+ },
+ {
+  "id": "z_nettoyage",
+  "x": 2411.5,
+  "y": 80,
+  "z": -2759.5,
+  "yaw": 0,
+  "pitch": 0,
+  "temps": 6000,
+  "meteo": "clear",
+  "attente": 40,
+  "cmds": [
+   "kill @e[tag=aff]",
+   "weather clear"
+  ]
+ }
+]

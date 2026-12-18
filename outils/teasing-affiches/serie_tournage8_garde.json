@@ -1,0 +1,271 @@
+[
+    {
+        "id":  "x01_lagon_lent",
+        "x":  3113.5,
+        "y":  66.8,
+        "z":  -1461.5,
+        "yaw":  -95,
+        "pitch":  3,
+        "fov":  62,
+        "temps":  23550,
+        "meteo":  "clear",
+        "attente":  700,
+        "cmds":  [
+                     "effect clear @moi minecraft:night_vision",
+                     "kill @e[tag=aff]",
+                     "setblock 3115 65 -1453 air",
+                     "setblock 3115 65 -1452 air",
+                     "setblock 2873 157 -1290 air",
+                     "setblock 2871 157 -1293 air",
+                     "setblock 3116 65 -1451 minecraft:lantern",
+                     "setblock 3116 65 -1454 sophisticatedbackpacks:netherite_backpack[facing=east]"
+                 ],
+        "trajet":  {
+                       "de":  [
+                                  3113.5,
+                                  66.8,
+                                  -1461.5,
+                                  -95,
+                                  3
+                              ],
+                       "a":  [
+                                 3113.998,
+                                 69.8,
+                                 -1461.543,
+                                 -95.0,
+                                 4.5
+                             ],
+                       "images":  450,
+                       "sous":  2,
+                       "obturateur":  0.5,
+                       "lissage":  1.0,
+                       "monde":  "horloge"
+                   }
+    },
+    {
+        "id":  "x02_ponton_steve",
+        "x":  3109.6,
+        "y":  66.5,
+        "z":  -1456.6,
+        "yaw":  -73,
+        "pitch":  2,
+        "fov":  60,
+        "temps":  23700,
+        "meteo":  "clear",
+        "attente":  600,
+        "cmds":  [
+                     "effect clear @moi minecraft:night_vision",
+                     "kill @e[tag=aff]",
+                     "summon easy_npc:humanoid 3117.7 65 -1452.5 {Tags:[\"aff\",\"aff_heros\"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Invulnerable:1b,Rotation:[-90.0f,0.0f],EasyNPCVersion:3,CustomName:\u0027{\"text\":\"Survivant\"}\u0027,CustomNameVisible:0b,DisplayAttribute:[{Type:\"LIGHT_LEVEL\",Int:0},{Type:\"VISIBLE\",Bool:1b},{Type:\"VISIBLE_AT_DAY\",Bool:1b},{Type:\"VISIBLE_AT_NIGHT\",Bool:1b},{Type:\"VISIBLE_IN_CREATIVE\",Bool:1b},{Type:\"VISIBLE_IN_SPECTATOR\",Bool:1b},{Type:\"VISIBLE_IN_STANDARD\",Bool:1b},{Type:\"VISIBLE_TO_OWNER\",Bool:1b},{Type:\"VISIBLE_TO_TEAM\",Bool:1b},{Type:\"INTERACTION_WHEN_INVISIBLE\",Bool:1b},{Type:\"NAME_VISIBILITY\",Text:\"NEVER\"},{Type:\"OPACITY\",Int:100},{Type:\"BOSS_BAR_COLOR\",Text:\"PURPLE\"},{Type:\"BOSS_BAR_RANGE\",Int:32},{Type:\"BOSS_BAR_STYLE\",Text:\"PROGRESS\"},{Type:\"SHOW_BOSS_BAR\",Bool:0b}],VariantType:\"STEVE\",SkinData:{Type:\"RESOURCE_LOCATION\",Texture:\"atheria:textures/entity/affiches/heros.png\"},HandItems:[{},{}],HandDropChances:[0.0f,0.0f],ArmorItems:[{},{},{id:\"fracturepoint:iz_backpack_forest\",count:1},{}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],ObjectiveData:{ObjectiveDataSet:[]},NoGravity:1b}",
+                     "setblock 3115 65 -1453 air",
+                     "setblock 3115 65 -1452 air",
+                     "setblock 2873 157 -1290 air",
+                     "setblock 2871 157 -1293 air",
+                     "setblock 3116 65 -1451 minecraft:lantern",
+                     "setblock 3116 65 -1454 sophisticatedbackpacks:netherite_backpack[facing=east]"
+                 ],
+        "trajet":  {
+                       "de":  [
+                                  3109.6,
+                                  66.5,
+                                  -1456.6,
+                                  -73,
+                                  2
+                              ],
+                       "a":  [
+                                 3112.352,
+                                 66.5,
+                                 -1455.34,
+                                 -72,
+                                 2
+                             ],
+                       "images":  270,
+                       "sous":  2,
+                       "obturateur":  0.5,
+                       "lissage":  0.7,
+                       "monde":  "horloge"
+                   },
+        "emote":  "regarder_au_loin",
+        "emote_avance":  160,
+        "emote_duree":  4000
+    },
+    {
+        "id":  "x03_phare_lateral",
+        "x":  2996.6792386781644,
+        "y":  64.6,
+        "z":  -3001.8846374586733,
+        "yaw":  50.87,
+        "pitch":  -12.0,
+        "fov":  55,
+        "temps":  12000,
+        "meteo":  "clear",
+        "attente":  600,
+        "cmds":  [
+                     "effect clear @moi minecraft:night_vision",
+                     "kill @e[tag=aff]"
+                 ],
+        "trajet":  {
+                       "de":  [
+                                  2996.6792386781644,
+                                  64.6,
+                                  -3001.8846374586733,
+                                  50.87,
+                                  -12.0
+                              ],
+                       "a":  [
+                                 2994.3207613218356,
+                                 64.9,
+                                 -3005.1153625413267,
+                                 56.87,
+                                 -12.0
+                             ],
+                       "images":  270,
+                       "sous":  2,
+                       "obturateur":  0.5,
+                       "lissage":  0.7,
+                       "monde":  "horloge"
+                   }
+    },
+    {
+        "id":  "x04_longoni_voitures",
+        "x":  2780,
+        "y":  105,
+        "z":  -3040,
+        "yaw":  -41.2,
+        "pitch":  18,
+        "fov":  55,
+        "temps":  12300,
+        "meteo":  "clear",
+        "attente":  800,
+        "cmds":  [
+                     "effect clear @moi minecraft:night_vision",
+                     "kill @e[tag=aff]"
+                 ],
+        "trajet":  {
+                       "de":  [
+                                  2780,
+                                  105,
+                                  -3040,
+                                  -41.2,
+                                  18
+                              ],
+                       "a":  [
+                                 2776.238,
+                                 105,
+                                 -3036.707,
+                                 -43.2,
+                                 18
+                             ],
+                       "images":  270,
+                       "sous":  2,
+                       "obturateur":  0.5,
+                       "lissage":  0.7,
+                       "monde":  "horloge"
+                   }
+    },
+    {
+        "id":  "x05_tram_haut",
+        "x":  2990.5,
+        "y":  90,
+        "z":  -620.5,
+        "yaw":  33.47,
+        "pitch":  33.04,
+        "fov":  50,
+        "temps":  12100,
+        "meteo":  "clear",
+        "attente":  800,
+        "cmds":  [
+                     "effect clear @moi minecraft:night_vision",
+                     "kill @e[tag=aff]"
+                 ],
+        "trajet":  {
+                       "de":  [
+                                  2990.5,
+                                  90,
+                                  -620.5,
+                                  33.47,
+                                  33.04
+                              ],
+                       "a":  [
+                                 2988.845,
+                                 88,
+                                 -617.997,
+                                 33.47,
+                                 30.04
+                             ],
+                       "images":  270,
+                       "sous":  2,
+                       "obturateur":  0.5,
+                       "lissage":  0.7,
+                       "monde":  "horloge"
+                   }
+    },
+    {
+        "id":  "x06_troupeau_teleobjectif",
+        "x":  -1262.5,
+        "y":  112.7,
+        "z":  4452.5,
+        "yaw":  90.0,
+        "pitch":  -3,
+        "fov":  30,
+        "temps":  12150,
+        "meteo":  "clear",
+        "attente":  900,
+        "cmds":  [
+                     "effect clear @moi minecraft:night_vision",
+                     "kill @e[tag=aff]",
+                     "summon jurassicreborn:brachiosaurus -1306.5 112 4454.0 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[170f,0f]}",
+                     "summon jurassicreborn:brachiosaurus -1314.5 112 4449.0 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[10f,0f]}",
+                     "summon jurassicreborn:parasaurolophus -1289.5 112 4455.5 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[150f,0f]}",
+                     "summon jurassicreborn:parasaurolophus -1293.5 112 4450.0 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[60f,0f]}",
+                     "summon jurassicreborn:parasaurolophus -1297.5 112 4453.0 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[200f,0f]}",
+                     "summon jurassicreborn:triceratops -1279.5 112 4449.7 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[120f,0f]}",
+                     "summon jurassicreborn:gallimimus -1284.5 112 4456.0 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[80f,0f]}",
+                     "summon jurassicreborn:gallimimus -1286.5 112 4452.0 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[250f,0f]}",
+                     "summon jurassicreborn:triceratops -1298.5 112 4448.0 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[30f,0f]}"
+                 ],
+        "trajet":  {
+                       "de":  [
+                                  -1262.5,
+                                  112.7,
+                                  4452.5,
+                                  90.0,
+                                  -3
+                              ],
+                       "a":  [
+                                 -1262.5,
+                                 112.85000000000001,
+                                 4450.9,
+                                 88.5,
+                                 -3
+                             ],
+                       "images":  450,
+                       "sous":  2,
+                       "obturateur":  0.5,
+                       "lissage":  1.0,
+                       "monde":  "horloge"
+                   }
+    },
+    {
+        "id":  "z_nettoyage",
+        "x":  2411.5,
+        "y":  80,
+        "z":  -2759.5,
+        "yaw":  0,
+        "pitch":  0,
+        "temps":  6000,
+        "meteo":  "clear",
+        "attente":  40,
+        "cmds":  [
+                     "kill @e[tag=aff]",
+                     "weather clear",
+                     "tick unfreeze",
+                     "tick rate 20",
+                     "setblock 3116 65 -1451 air",
+                     "setblock 3116 65 -1454 air",
+                     "setblock 3116 65 -1452 air",
+                     "setblock 3115 65 -1453 air",
+                     "setblock 3115 65 -1452 air"
+                 ]
+    }
+]

@@ -1,0 +1,105 @@
+[
+    {
+        "id":  "s01_troupeau_zamani",
+        "x":  -1274.5,
+        "y":  114.5,
+        "z":  4440.5,
+        "yaw":  45.0,
+        "pitch":  4,
+        "fov":  60,
+        "temps":  12100,
+        "meteo":  "clear",
+        "attente":  900,
+        "cmds":  [
+                     "effect clear @moi minecraft:night_vision",
+                     "kill @e[tag=aff]",
+                     "summon jurassicreborn:brachiosaurus -1291.5 111 4466.0 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[165f,0f]}",
+                     "summon jurassicreborn:brachiosaurus -1303.5 112 4462.4 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[75f,0f]}",
+                     "summon jurassicreborn:parasaurolophus -1283.7 112 4456.8 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[195f,0f]}",
+                     "summon jurassicreborn:parasaurolophus -1291.5 112 4453.2 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[75f,0f]}",
+                     "summon jurassicreborn:parasaurolophus -1297.8 112 4452.5 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[195f,0f]}",
+                     "summon jurassicreborn:triceratops -1282.3 112 4451.1 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[195f,0f]}",
+                     "summon jurassicreborn:triceratops -1289.3 112 4448.3 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[195f,0f]}",
+                     "summon jurassicreborn:gallimimus -1287.2 112 4443.3 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[165f,0f]}",
+                     "summon jurassicreborn:gallimimus -1278.0 112 4453.9 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[-15f,0f]}",
+                     "summon jurassicreborn:gallimimus -1281.6 111 4461.7 {Tags:[\"aff\"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,DinosaurAge:180000,Rotation:[105f,0f]}"
+                 ],
+        "trajet":  {
+                       "de":  [
+                                  -1274.5,
+                                  114.5,
+                                  4440.5,
+                                  45.0,
+                                  4
+                              ],
+                       "a":  [
+                                 -1272.379,
+                                 114.5,
+                                 4442.621,
+                                 49.0,
+                                 4
+                             ],
+                       "images":  240,
+                       "sous":  2,
+                       "obturateur":  0.5,
+                       "lissage":  0.7,
+                       "monde":  "horloge"
+                   }
+    },
+    {
+        "id":  "s02_arme_ponton",
+        "x":  3116.6,
+        "y":  66.35,
+        "z":  -1456.2,
+        "yaw":  61.26,
+        "pitch":  -19.47,
+        "fov":  55,
+        "temps":  12050,
+        "meteo":  "clear",
+        "attente":  800,
+        "cmds":  [
+                     "effect clear @moi minecraft:night_vision",
+                     "kill @e[tag=aff]",
+                     "summon easy_npc:humanoid 3113.5 66 -1454.5 {Tags:[\"aff\",\"aff_heros\"],NoAI:1b,PersistenceRequired:1b,Silent:1b,Invulnerable:1b,Rotation:[-98.7f,0.0f],EasyNPCVersion:3,CustomName:\u0027{\"text\":\"Survivant\"}\u0027,CustomNameVisible:0b,DisplayAttribute:[{Type:\"LIGHT_LEVEL\",Int:0},{Type:\"VISIBLE\",Bool:1b},{Type:\"VISIBLE_AT_DAY\",Bool:1b},{Type:\"VISIBLE_AT_NIGHT\",Bool:1b},{Type:\"VISIBLE_IN_CREATIVE\",Bool:1b},{Type:\"VISIBLE_IN_SPECTATOR\",Bool:1b},{Type:\"VISIBLE_IN_STANDARD\",Bool:1b},{Type:\"VISIBLE_TO_OWNER\",Bool:1b},{Type:\"VISIBLE_TO_TEAM\",Bool:1b},{Type:\"INTERACTION_WHEN_INVISIBLE\",Bool:1b},{Type:\"NAME_VISIBILITY\",Text:\"NEVER\"},{Type:\"OPACITY\",Int:100},{Type:\"BOSS_BAR_COLOR\",Text:\"PURPLE\"},{Type:\"BOSS_BAR_RANGE\",Int:32},{Type:\"BOSS_BAR_STYLE\",Text:\"PROGRESS\"},{Type:\"SHOW_BOSS_BAR\",Bool:0b}],VariantType:\"STEVE\",SkinData:{Type:\"RESOURCE_LOCATION\",Texture:\"atheria:textures/entity/affiches/heros.png\"},HandItems:[{id:\"tacz:modern_kinetic_gun\",count:1,components:{\"minecraft:custom_data\":{GunId:\"tacz:m249\",GunCurrentAmmoCount:100}}},{}],HandDropChances:[0.0f,0.0f],ArmorItems:[{},{},{id:\"fracturepoint:nato_mg_chestplate\",count:1},{id:\"fracturepoint:nato_sqad_leader_helmet\",count:1}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],ObjectiveData:{ObjectiveDataSet:[]}}"
+                 ],
+        "trajet":  {
+                       "de":  [
+                                  3116.6,
+                                  66.35,
+                                  -1456.2,
+                                  61.26,
+                                  -19.47
+                              ],
+                       "a":  [
+                                 3116.263,
+                                 66.55,
+                                 -1456.814,
+                                 56.26,
+                                 -19.47
+                             ],
+                       "images":  240,
+                       "sous":  2,
+                       "obturateur":  0.5,
+                       "lissage":  0.7,
+                       "monde":  "horloge"
+                   },
+        "emote":  "arme_prete",
+        "emote_avance":  160,
+        "emote_duree":  4000
+    },
+    {
+        "id":  "z_nettoyage",
+        "x":  2411.5,
+        "y":  80,
+        "z":  -2759.5,
+        "yaw":  0,
+        "pitch":  0,
+        "temps":  6000,
+        "meteo":  "clear",
+        "attente":  40,
+        "cmds":  [
+                     "kill @e[tag=aff]",
+                     "weather clear"
+                 ]
+    }
+]

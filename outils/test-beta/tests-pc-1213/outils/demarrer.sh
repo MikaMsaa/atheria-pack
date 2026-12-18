@@ -1,0 +1,1 @@
+powershell -NoProfile -c "Start-Process powershell -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','\"C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\outils\test-beta\tests-pc-1213\outils\lancer.ps1\"' -WindowStyle Hidden"

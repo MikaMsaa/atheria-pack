@@ -1,0 +1,99 @@
+[
+    {
+        "id":  "u01_aerien_crepuscule",
+        "x":  2700.5,
+        "y":  200,
+        "z":  -1100.5,
+        "yaw":  -100,
+        "pitch":  14,
+        "fov":  60,
+        "temps":  12300,
+        "meteo":  "clear",
+        "attente":  1100,
+        "cmds":  [
+                     "effect clear @moi minecraft:night_vision",
+                     "kill @e[tag=aff]"
+                 ],
+        "trajet":  {
+                       "de":  [
+                                  2700.5,
+                                  200,
+                                  -1100.5,
+                                  -100,
+                                  14
+                              ],
+                       "a":  [
+                                 2708.378,
+                                 198.5,
+                                 -1101.889,
+                                 -100,
+                                 14
+                             ],
+                       "images":  240,
+                       "sous":  2,
+                       "obturateur":  0.5,
+                       "lissage":  0.7,
+                       "monde":  "horloge"
+                   }
+    },
+    {
+        "id":  "u02_lune_lagon",
+        "x":  3114.5,
+        "y":  68.5,
+        "z":  -1458.5,
+        "yaw":  -90,
+        "pitch":  -6,
+        "fov":  60,
+        "temps":  14400,
+        "meteo":  "clear",
+        "attente":  800,
+        "cmds":  [
+                     "effect clear @moi minecraft:night_vision",
+                     "kill @e[tag=aff]",
+                     "setblock 3115 65 -1453 air",
+                     "setblock 3115 65 -1452 air",
+                     "setblock 2873 157 -1290 air",
+                     "setblock 2871 157 -1293 air",
+                     "setblock 3116 65 -1451 minecraft:lantern",
+                     "setblock 3116 65 -1454 sophisticatedbackpacks:netherite_backpack[facing=east]"
+                 ],
+        "trajet":  {
+                       "de":  [
+                                  3114.5,
+                                  68.5,
+                                  -1458.5,
+                                  -90,
+                                  -6
+                              ],
+                       "a":  [
+                                 3117.0,
+                                 69.1,
+                                 -1458.5,
+                                 -90,
+                                 -8
+                             ],
+                       "images":  520,
+                       "sous":  2,
+                       "obturateur":  0.5,
+                       "lissage":  0.7,
+                       "monde":  "horloge"
+                   }
+    },
+    {
+        "id":  "z_nettoyage",
+        "x":  2411.5,
+        "y":  80,
+        "z":  -2759.5,
+        "yaw":  0,
+        "pitch":  0,
+        "temps":  6000,
+        "meteo":  "clear",
+        "attente":  40,
+        "cmds":  [
+                     "kill @e[tag=aff]",
+                     "weather clear",
+                     "setblock 3116 65 -1451 air",
+                     "setblock 3116 65 -1454 air"
+                 ]
+    }
+]
