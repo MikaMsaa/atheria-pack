@@ -78,6 +78,8 @@ PlayerEvents.loggedIn(event => {
   if (p.isSpectator() || p.isCreative()) return
   // 1re connexion sur le serveur : l'intro (vidéo + hameau) fait déjà ce zoom
   if (/DedicatedServer/.test('' + p.server) && !p.persistentData.getBoolean('atheria_intro_lancee')) return
+  // ouverture du jour J : pas de zoom pour un joueur retenu dans sa case (atheria_ouverture.js)
+  if (typeof atheriaOuvertureRetient == 'function' && atheriaOuvertureRetient(p)) return
   var dernier = p.persistentData.getLong('atheria_zoom_dernier')
   if (dernier > 0 && Date.now() - dernier < ZOOM.PAUSE_MS) return
   ZOOM.attente[p.username] = Date.now()

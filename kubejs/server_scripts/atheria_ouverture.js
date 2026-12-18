@@ -11,13 +11,32 @@
 // Après « lancer », les retardataires du jour 1 sont enfermés à leur tour, voient la vidéo dès que leur jeu est
 // chargé (signal du mod atheria_accueil), puis sont libérés. Le mode s'arrête seul 24 h après « lancer ».
 // Une déconnexion pendant la vidéo : elle repart à la reconnexion. Hors du mode, rien ne change (atheria_intro_video.js).
-// Cabanes : 7 cabanes fermées du hameau (carte gelée, relevé du 3/12), 3 places chacune, porte, point devant la porte.
+//
+// Mika 18/12 (« aucune faille n'est tolérée ») :
+//  - personne ne reste seul dans une case : voir « Répartition » plus bas ;
+//  - « lancer » ne part tout de suite que chez les joueurs dont le jeu est chargé ; chez les autres, dès qu'il l'est ;
+//  - « etat » dit qui charge encore, qui est seul, et qui est en ligne sans être retenu (il ne verrait pas la vidéo) ;
+//  - la fin de la vidéo est suivie de deux façons (signal du script client ET suivi du lecteur Conditional Videos) ;
+//  - une vidéo qui ne se ferme pas : fermée par le serveur au bout de 6 min, ou à la main avec « liberer » ;
+//  - NE JAMAIS poser le fichier vidéo dans /videos du SERVEUR : Conditional Videos l'enverrait alors à chaque joueur
+//    par la connexion du jeu (293 Mo par joueur, d'un bloc). Le fichier arrive chez les joueurs avec le pack.
+// Cabanes : 7 cabanes fermées du hameau (carte gelée, relevé du 3/12 ; cases libres relevées le 18/12) : les 3 premières
+// places sont les places d'origine, les suivantes servent quand on entasse. Porte, point devant la porte.
 var OUV = {
-  cabanes: [{"porte":[2410,66,-2760],"devant":[2411.5,66,-2759.5],"boite":[2406,2410,66,69,-2761,-2758],"places":[[2407.5,66,-2759.5],[2408.5,66,-2758.5],[2408.5,66,-2760.5]],"yaw":-90},{"porte":[2410,66,-2753],"devant":[2411.5,66,-2752.5],"boite":[2405,2410,66,69,-2754,-2751],"places":[[2406.5,66,-2752.5],[2407.5,66,-2751.5],[2407.5,66,-2753.5]],"yaw":-90},{"porte":[2410,67,-2746],"devant":[2411.5,67,-2745.5],"boite":[2406,2410,67,70,-2747,-2744],"places":[[2407.5,67,-2745.5],[2408.5,67,-2746.5],[2408.5,67,-2744.5]],"yaw":-90},{"porte":[2410,66,-2767],"devant":[2411.5,66,-2766.5],"boite":[2406,2410,66,69,-2768,-2765],"places":[[2407.5,66,-2766.5],[2408.5,66,-2765.5],[2408.5,66,-2767.5]],"yaw":-90},{"porte":[2416,67,-2749],"devant":[2415.5,67,-2748.5],"boite":[2417,2421,67,70,-2751,-2747],"places":[[2420.5,67,-2748.5],[2419.5,67,-2749.5],[2418.5,67,-2750.5]],"yaw":90},{"porte":[2417,67,-2758],"devant":[2416.5,67,-2757.5],"boite":[2418,2421,67,70,-2759,-2756],"places":[[2419.5,67,-2757.5],[2418.5,67,-2758.5],[2418.5,67,-2756.5]],"yaw":90},{"porte":[2416,67,-2766],"devant":[2415.5,67,-2765.5],"boite":[2417,2421,67,70,-2767,-2764],"places":[[2419.5,67,-2765.5],[2418.5,67,-2764.5],[2418.5,67,-2766.5]],"yaw":90}],
+  cabanes: [
+    {"porte":[2410,66,-2760],"devant":[2411.5,66,-2759.5],"boite":[2406,2410,66,69,-2761,-2758],"places":[[2407.5,66,-2759.5],[2408.5,66,-2758.5],[2408.5,66,-2760.5],[2408.5,66,-2759.5],[2409.5,66,-2759.5],[2409.5,66,-2758.5]],"yaw":-90},
+    {"porte":[2410,66,-2753],"devant":[2411.5,66,-2752.5],"boite":[2405,2410,66,69,-2754,-2751],"places":[[2406.5,66,-2752.5],[2407.5,66,-2751.5],[2407.5,66,-2753.5],[2407.5,66,-2752.5],[2408.5,66,-2753.5],[2408.5,66,-2752.5],[2408.5,66,-2751.5],[2409.5,66,-2753.5],[2409.5,66,-2752.5],[2409.5,66,-2751.5]],"yaw":-90},
+    {"porte":[2410,67,-2746],"devant":[2411.5,67,-2745.5],"boite":[2406,2410,67,70,-2747,-2744],"places":[[2407.5,67,-2745.5],[2408.5,67,-2746.5],[2408.5,67,-2744.5],[2408.5,67,-2745.5],[2409.5,67,-2746.5],[2409.5,67,-2745.5],[2409.5,67,-2744.5]],"yaw":-90},
+    {"porte":[2410,66,-2767],"devant":[2411.5,66,-2766.5],"boite":[2406,2410,66,69,-2768,-2765],"places":[[2407.5,66,-2766.5],[2408.5,66,-2765.5],[2408.5,66,-2767.5],[2408.5,66,-2766.5],[2409.5,66,-2767.5],[2409.5,66,-2766.5],[2409.5,66,-2765.5]],"yaw":-90},
+    {"porte":[2416,67,-2749],"devant":[2415.5,67,-2748.5],"boite":[2417,2421,67,70,-2751,-2747],"places":[[2420.5,67,-2748.5],[2419.5,67,-2749.5],[2418.5,67,-2750.5],[2417.5,67,-2750.5],[2417.5,67,-2749.5],[2417.5,67,-2748.5],[2417.5,67,-2747.5],[2418.5,67,-2749.5],[2418.5,67,-2748.5],[2418.5,67,-2747.5],[2419.5,67,-2748.5]],"yaw":90},
+    {"porte":[2417,67,-2758],"devant":[2416.5,67,-2757.5],"boite":[2418,2421,67,70,-2759,-2756],"places":[[2419.5,67,-2757.5],[2418.5,67,-2758.5],[2418.5,67,-2756.5],[2418.5,67,-2757.5]],"yaw":90},
+    {"porte":[2416,67,-2766],"devant":[2415.5,67,-2765.5],"boite":[2417,2421,67,70,-2767,-2764],"places":[[2419.5,67,-2765.5],[2418.5,67,-2764.5],[2418.5,67,-2766.5],[2417.5,67,-2766.5],[2417.5,67,-2765.5],[2417.5,67,-2764.5],[2418.5,67,-2765.5]],"yaw":90}
+  ],
   video: 'atheria_ouverture',          // objectif scoreboard = condition Conditional Videos (videos/atheria_ouverture.mp4)
   signalMaxMs: 40000,                  // vidéo lancée au plus tard 40 s après l'arrivée d'un retardataire
   sansVideoMs: 60000,                  // aucune vidéo ouverte 60 s après le lancement (fichier absent) : libération
-  videoMaxMs: 20 * 60000,              // garde-fou : libération 20 min après le lancement quoi qu'il arrive
+  videoMaxMs: 6 * 60000,               // garde-fou : vidéo fermée et libération 6 min après le lancement (vidéo de 1 min 58)
+  base: 3,                             // on remplit une cabane jusqu'à 3 avant d'en ouvrir une autre
   dureeModeMs: 24 * 3600000,           // le mode jour 1 s'arrête seul 24 h après « lancer »
   joueurs: {}                          // en mémoire : nom -> { phase: 'attente'|'pret'|'video', depuis, ouverte }
 }
@@ -42,21 +61,135 @@ function atheriaOuvertureRetient(p) {
   return !p.tags.contains('atheria_ouverture_libre') && !p.tags.contains('atheria_intro_vue')
 }
 
-function ouvCabane(p) {
-  var e = ouvEtat(p.server)
-  var n = p.username
-  if (e.cab[n] == null) {
-    var compte = OUV.cabanes.map(() => 0)
-    Object.keys(e.cab).forEach(k => { compte[e.cab[k]]++ })
-    var meilleure = 0
-    for (var i = 1; i < compte.length; i++) if (compte[i] < compte[meilleure]) meilleure = i
-    e.cab[n] = meilleure
-    e.place = e.place || {}
-    e.place[n] = compte[meilleure] % OUV.cabanes[meilleure].places.length
-    ouvEcrire(p.server, e)
+// ---------- Répartition dans les cabanes (Mika 18/12 : personne seul dans une case, entassés s'il y a du monde) ----------
+// Sur les joueurs retenus EN LIGNE :
+//  - on remplit une cabane jusqu'à 3 avant d'en ouvrir une autre ;
+//  - celui qui ouvrirait une cabane tout seul va plutôt en 4e dans une cabane pleine ; dès que le suivant arrive, ces
+//    deux-là ouvrent la cabane suivante ensemble (un seul déplacement, pour un seul joueur) ;
+//  - une déconnexion laisse quelqu'un seul : un 4e d'une autre cabane le rejoint, sinon il rejoint la cabane occupée
+//    la moins pleine ;
+//  - les 7 cabanes pleines : on entasse dans la moins pleine (cases libres d'abord, puis à plusieurs par case).
+// Seuls cas où un joueur est seul : le tout premier arrivé tant que le deuxième n'est pas là, et un retardataire qui
+// arrive après la vidéo des autres (plus personne à déplacer).
+// occ : une liste de noms par cabane, dans l'ordre d'arrivée ; places : nombre de cases libres par cabane.
+function ouvChoisir(occ, places, base) {
+  var i, n = occ.length, m = -1
+  for (i = 0; i < n; i++) if (occ[i].length == 1) return i
+  for (i = 0; i < n; i++) if (occ[i].length > 0 && occ[i].length < base) return i
+  for (i = 0; i < n; i++) {
+    if (!occ[i].length) continue
+    if (m < 0 || occ[i].length < occ[m].length || (occ[i].length == occ[m].length && places[i] - occ[i].length > places[m] - occ[m].length)) m = i
   }
+  return m < 0 ? 0 : m
+}
+
+// Rend la liste des déplacements [nom, cabane] à faire pour que personne ne soit seul (occ est modifié).
+function ouvEquilibrer(occ, places, base) {
+  var moves = [], n = occ.length, i, tours = 0
+  var plusPleine = () => { var m = -1; for (var k = 0; k < n; k++) if (occ[k].length > base && (m < 0 || occ[k].length > occ[m].length)) m = k; return m }
+  var deplacer = (de, vers) => { var nom = occ[de].pop(); occ[vers].push(nom); moves.push([nom, vers]) }
+  while (tours++ < 100) {
+    var total = 0, trop = 0, vide = -1, seul = -1
+    for (i = 0; i < n; i++) {
+      total += occ[i].length
+      if (occ[i].length > base) trop += occ[i].length - base
+      if (!occ[i].length && vide < 0) vide = i
+      if (occ[i].length == 1 && seul < 0) seul = i
+    }
+    // quelqu'un est seul : un joueur en trop ailleurs le rejoint, sinon il rejoint la cabane occupée la moins pleine
+    if (seul >= 0 && total >= 2) {
+      var d = plusPleine()
+      if (d >= 0) { deplacer(d, seul); continue }
+      var m = -1
+      for (i = 0; i < n; i++) if (i != seul && occ[i].length && (m < 0 || occ[i].length < occ[m].length)) m = i
+      if (m >= 0) { deplacer(seul, m); continue }
+    }
+    // deux joueurs en trop et une cabane vide : ils l'ouvrent à deux (les derniers arrivés des cabanes les plus pleines)
+    if (trop >= 2 && vide >= 0) { deplacer(plusPleine(), vide); deplacer(plusPleine(), vide); continue }
+    break
+  }
+  // un joueur déplacé plusieurs fois dans le même calcul : seule sa dernière cabane compte
+  var dernier = {}, ordre = []
+  moves.forEach(mv => { if (dernier[mv[0]] == null) ordre.push(mv[0]); dernier[mv[0]] = mv[1] })
+  return ordre.map(nom => [nom, dernier[nom]])
+}
+
+// Joueurs retenus en ligne, par cabane, dans l'ordre d'arrivée
+function ouvOccupation(server, e, sauf) {
+  var occ = OUV.cabanes.map(() => [])
+  server.players.forEach(p => {
+    var n = '' + p.username
+    if (n == sauf || e.cab[n] == null || !OUV.cabanes[e.cab[n]] || !p.tags.contains('atheria_ouverture_retenu')) return
+    occ[e.cab[n]].push(n)
+  })
+  occ.forEach(l => l.sort((x, y) => ((e.rang && e.rang[x]) || 0) - ((e.rang && e.rang[y]) || 0)))
+  return occ
+}
+
+// Première case libre de la cabane pour ce joueur (au-delà : à plusieurs par case)
+function ouvCase(e, occ, n) {
+  var i = e.cab[n], prises = {}, nb = OUV.cabanes[i].places.length
+  occ[i].forEach(k => { if (k != n && e.place[k] != null) prises[e.place[k]] = true })
+  for (var k = 0; k < nb; k++) if (!prises[k]) return k
+  return Math.max(0, occ[i].length - 1) % nb
+}
+
+// Applique des déplacements [nom, cabane] : nouvelle cabane, nouvelle case, téléportation, porte fermée, un mot au joueur
+function ouvDeplacer(server, e, occ, moves, sauf) {
+  moves.forEach(mv => {
+    var n = mv[0]
+    e.cab[n] = mv[1]; delete e.place[n]
+    e.place[n] = ouvCase(e, occ, n)
+  })
+  ouvEcrire(server, e)
+  moves.forEach(mv => {
+    var q = server.playerList.getPlayerByName(mv[0])
+    if (!q || mv[0] == sauf) return
+    ouvPlacer(q)
+    ouvPorte(server, OUV.cabanes[mv[1]], false)
+    ouvAction(q, 'minecraft:oak_door', 'On te change de case : personne n\'attend seul.', 'ambre')
+    console.info('[Atheria ouverture] ' + mv[0] + ' déplacé dans la cabane ' + (mv[1] + 1) + ' (personne seul)')
+  })
+}
+
+// Donne une cabane et une case au joueur qui arrive (les autres ne bougent que pour que personne ne soit seul)
+function ouvAttribuer(p) {
+  var s = p.server, e = ouvEtat(s), n = '' + p.username
+  e.cab = e.cab || {}; e.place = e.place || {}; e.rang = e.rang || {}
+  delete e.cab[n]; delete e.place[n]
+  var places = OUV.cabanes.map(c => c.places.length)
+  var occ = ouvOccupation(s, e, n)
+  var i = ouvChoisir(occ, places, OUV.base)
+  occ[i].push(n)
+  e.seq = (e.seq || 0) + 1; e.rang[n] = e.seq
+  e.cab[n] = i
+  e.place[n] = ouvCase(e, occ, n)
+  // avant « lancer » seulement : après, les autres regardent la vidéo, on ne déplace plus personne
+  var moves = e.mode == 'attente' ? ouvEquilibrer(occ, places, OUV.base) : []
+  ouvDeplacer(s, e, occ, moves, n)
+}
+
+// Toutes les 5 s avant « lancer » : oublie les joueurs partis et regroupe celui qu'un départ a laissé seul
+function ouvVeiller(server) {
+  var e = ouvEtat(server)
+  if (e.mode != 'attente' || !e.cab) return
+  e.place = e.place || {}; e.rang = e.rang || {}
+  var change = false
+  Object.keys(e.cab).forEach(k => {
+    var q = server.playerList.getPlayerByName(k)
+    if (q && q.tags.contains('atheria_ouverture_retenu')) return
+    delete e.cab[k]; delete e.place[k]; delete e.rang[k]; change = true
+  })
+  var occ = ouvOccupation(server, e, null)
+  var moves = ouvEquilibrer(occ, OUV.cabanes.map(c => c.places.length), OUV.base)
+  if (moves.length || change) ouvDeplacer(server, e, occ, moves, null)
+}
+
+function ouvCabane(p) {
+  var e = ouvEtat(p.server), n = '' + p.username
+  if (e.cab == null || e.cab[n] == null || !OUV.cabanes[e.cab[n]]) { ouvAttribuer(p); e = ouvEtat(p.server) }
   var c = OUV.cabanes[e.cab[n]]
-  return { c: c, place: c.places[(e.place && e.place[n]) || 0] }
+  return { c: c, place: c.places[((e.place && e.place[n]) || 0) % c.places.length] }
 }
 
 function ouvPlacer(p) {
@@ -101,6 +234,7 @@ function ouvDansCabane(p, c) {
 function ouvRetenir(p) {
   p.addTag('atheria_ouverture_retenu')
   p.server.runCommandSilent('gamemode adventure ' + p.username)
+  ouvAttribuer(p)
   ouvPlacer(p)
   ouvPorte(p.server, ouvCabane(p).c, false)
   var e = ouvEtat(p.server)
@@ -109,11 +243,22 @@ function ouvRetenir(p) {
   p.server.runCommandSilent('scoreboard players set ' + p.username + ' ' + OUV.video + ' 0')
 }
 
+// Le lecteur dit lui-même au serveur quand il charge, joue et finit (Conditional Videos, PlaybackSessions) : on s'en
+// sert en plus du signal du script client, pour qu'un signal perdu ne laisse personne enfermé ni ne coupe une vidéo.
+var OUV_CV = null
+function ouvLecteurOccupe(p) {
+  try {
+    if (OUV_CV == null) OUV_CV = Java.loadClass('org.mateof24.conditionalvideos.world.PlaybackSessions')
+    return !!OUV_CV.isBusy(p)
+  } catch (e) { OUV_CV = false; return null }
+}
+function ouvPret(p) { return p.tags.contains('atheria_monde_pret') }
+
 // Vidéo pour ce joueur (score 0 -> 1 : Conditional Videos ne réagit qu'à un changement)
 function ouvVideo(p) {
   var j = OUV.joueurs[p.username]
   if (!j) return
-  j.phase = 'video'; j.depuis = Date.now(); j.ouverte = false
+  j.phase = 'video'; j.depuis = Date.now(); j.ouverte = false; j.lecteur = false; j.libre = 0
   p.addTag('atheria_muet') // vocal coupé (extension Simple Voice Chat du mod atheria_accueil) et chat coupé (plus bas)
   p.server.runCommandSilent('scoreboard players set ' + p.username + ' ' + OUV.video + ' 1')
   console.info('[Atheria ouverture] vidéo pour ' + p.username)
@@ -123,7 +268,10 @@ function atheriaOuvertureLiberer(p, raison) {
   var n = p.username
   delete OUV.joueurs[n]
   var e = ouvEtat(p.server)
-  var c = e.cab[n] != null ? OUV.cabanes[e.cab[n]] : OUV.cabanes[0]
+  var c = e.cab && e.cab[n] != null && OUV.cabanes[e.cab[n]] ? OUV.cabanes[e.cab[n]] : OUV.cabanes[0]
+  // libéré autrement que par la fin de sa vidéo : on ferme la vidéo si elle est encore à l'écran (figée, ou « liberer »)
+  if (!/^fin de la vidéo/.test('' + raison)) p.server.runCommandSilent('conditionalvideos stop ' + n)
+  if (e.cab) { delete e.cab[n]; if (e.place) delete e.place[n]; if (e.rang) delete e.rang[n]; ouvEcrire(p.server, e) }
   p.removeTag('atheria_muet')
   p.removeTag('atheria_ouverture_retenu')
   p.addTag('atheria_ouverture_libre')
@@ -159,7 +307,12 @@ PlayerEvents.loggedOut(event => {
   var p = event.player
   delete OUV.joueurs[p.username]
   p.removeTag('atheria_muet')
-  if (p.tags.contains('atheria_ouverture_retenu')) p.server.runCommandSilent('scoreboard players set ' + p.username + ' ' + OUV.video + ' 0')
+  if (p.tags.contains('atheria_ouverture_retenu')) {
+    p.server.runCommandSilent('scoreboard players set ' + p.username + ' ' + OUV.video + ' 0')
+    // sa place est rendue : il en retrouvera une à son retour, et « ouvVeiller » regroupe celui qu'il laisse seul
+    var e = ouvEtat(p.server), n = '' + p.username
+    if (e.cab && e.cab[n] != null) { delete e.cab[n]; if (e.place) delete e.place[n]; if (e.rang) delete e.rang[n]; ouvEcrire(p.server, e) }
+  }
 })
 
 // Fin de la vidéo (écran fermé) ou vidéo ouverte : signaux de client_scripts/atheria_intro_video.js
@@ -201,7 +354,7 @@ BlockEvents.rightClicked(event => {
 ServerEvents.tick(event => {
   var s = event.server
   if (s.tickCount % 10) return
-  if (s.tickCount % 100 == 0) ouvRetrouver(s)
+  if (s.tickCount % 100 == 0) { ouvRetrouver(s); ouvVeiller(s) }
   var noms = Object.keys(OUV.joueurs)
   if (!noms.length) return
   var e = null
@@ -211,8 +364,9 @@ ServerEvents.tick(event => {
     var j = OUV.joueurs[n]
     if (!e) e = ouvEtat(s)
     // reste dans sa cabane
-    var c = e.cab[n] != null ? OUV.cabanes[e.cab[n]] : null
-    if (c && !ouvDansCabane(p, c)) ouvPlacer(p)
+    var c = e.cab && e.cab[n] != null ? OUV.cabanes[e.cab[n]] : null
+    if (!c) { c = ouvCabane(p).c; e = ouvEtat(s) }   // place perdue (données abîmées) : on lui en redonne une
+    if (!ouvDansCabane(p, c)) ouvPlacer(p)
     if (s.tickCount % 400 == 0) {
       s.runCommandSilent('effect give ' + n + ' minecraft:saturation 30 0 true')
       if (j.phase == 'attente') {
@@ -221,10 +375,14 @@ ServerEvents.tick(event => {
       }
     }
     // retardataire : vidéo dès que son jeu est chargé et calme (tag du mod atheria_accueil), ou au bout de 40 s
-    if (j.phase == 'pret' && (p.tags.contains('atheria_monde_pret') || Date.now() - j.depuis > OUV.signalMaxMs)) ouvVideo(p)
+    if (j.phase == 'pret' && (ouvPret(p) || Date.now() - j.depuis > OUV.signalMaxMs)) ouvVideo(p)
     if (j.phase == 'video') {
       var d = Date.now() - j.depuis
-      if (!j.ouverte && d > OUV.sansVideoMs) atheriaOuvertureLiberer(p, 'vidéo jamais ouverte')
+      // suivi du lecteur (les 3 premières secondes ne comptent pas : « occupé » est vrai dès l'ordre de lecture)
+      var occupe = d > 3000 ? ouvLecteurOccupe(p) : null
+      if (occupe === true) { j.lecteur = true; j.libre = 0 }
+      else if (occupe === false && j.lecteur && ++j.libre >= 4) { atheriaOuvertureLiberer(p, 'fin de la vidéo (lecteur)'); return }
+      if (!j.ouverte && !j.lecteur && d > OUV.sansVideoMs) atheriaOuvertureLiberer(p, 'vidéo jamais ouverte')
       else if (d > OUV.videoMaxMs) atheriaOuvertureLiberer(p, 'durée maximale')
     }
   })
@@ -236,8 +394,10 @@ ServerEvents.commandRegistry(event => {
   event.register(Commands.literal('atheria_ouverture').requires(src => src.hasPermission(2))
     .then(Commands.literal('activer').executes(ctx => {
       var s = ctx.source.server, e = ouvEtat(s)
+      // « activer » tapé par erreur après « lancer » : on ne remet pas les retardataires en attente
+      if (e.mode == 'video') return dire(ctx, 'La vidéo est déjà lancée : les retardataires la voient en arrivant. Pour refaire attendre tout le monde : /atheria_ouverture fin, puis /atheria_ouverture activer.')
       // répartition neuve à chaque activation (les essais d'avant ne faussent pas le remplissage des cabanes)
-      if (e.mode == 'off' || !e.mode) { e.cab = {}; e.place = {} }
+      if (e.mode == 'off' || !e.mode) { e.cab = {}; e.place = {}; e.rang = {}; e.seq = 0 }
       e.mode = 'attente'; e.cab = e.cab || {}; delete e.depuis
       ouvEcrire(s, e)
       var n = 0
@@ -248,14 +408,21 @@ ServerEvents.commandRegistry(event => {
       var s = ctx.source.server, e = ouvEtat(s)
       if (e.mode == 'off') return dire(ctx, 'Le mode n\'est pas activé : /atheria_ouverture activer d\'abord.')
       ouvRetrouver(s)
+      if (e.mode == 'attente' && !Object.keys(OUV.joueurs).length) return dire(ctx, 'Personne dans les cases : rien n\'est lancé. Attends que les joueurs soient là (/atheria_ouverture etat).')
+      ouvVeiller(s)   // dernier regroupement : personne seul au moment de la vidéo
+      e = ouvEtat(s)
       e.mode = 'video'; e.depuis = Date.now()
       ouvEcrire(s, e)
-      var n = 0
+      var n = 0, charge = []
       Object.keys(OUV.joueurs).forEach(k => {
-        var p = s.playerList.getPlayerByName(k)
-        if (p && OUV.joueurs[k].phase != 'video') { ouvVideo(p); n++ }
+        var p = s.playerList.getPlayerByName(k), j = OUV.joueurs[k]
+        if (!p || j.phase == 'video') return
+        // jeu pas encore chargé (arrivé à l'instant) : la vidéo partira chez lui dès qu'il l'est, 40 s au plus
+        if (ouvPret(p)) { ouvVideo(p); n++ } else { j.phase = 'pret'; j.depuis = Date.now(); charge.push(k) }
       })
-      return dire(ctx, 'Vidéo lancée pour ' + n + ' joueur(s), chat et vocal coupés. Ils seront libérés à la fin de la vidéo. Les retardataires d\'aujourd\'hui la verront en arrivant.')
+      return dire(ctx, 'Vidéo lancée pour ' + n + ' joueur(s), chat et vocal coupés. Ils seront libérés à la fin de la vidéo.'
+        + (charge.length ? ' Jeu encore en chargement chez ' + charge.join(', ') + ' : la vidéo part chez eux dès qu\'il est prêt.' : '')
+        + ' Les retardataires d\'aujourd\'hui la verront en arrivant.')
     }))
     .then(Commands.literal('liberer').then(Commands.argument('joueurs', Arg.PLAYERS.create(event)).executes(ctx => {
       var liste = Arg.PLAYERS.getResult(ctx, 'joueurs'), n = 0
@@ -270,9 +437,28 @@ ServerEvents.commandRegistry(event => {
       return dire(ctx, 'Mode jour 1 terminé (' + n + ' joueur(s) libéré(s)). Les nouveaux joueurs ont de nouveau l\'arrivée normale.')
     }))
     .then(Commands.literal('etat').executes(ctx => {
-      var s = ctx.source.server, e = ouvEtat(s), par = OUV.cabanes.map(() => [])
-      Object.keys(e.cab || {}).forEach(k => par[e.cab[k]].push(k + (OUV.joueurs[k] ? ' (' + OUV.joueurs[k].phase + ')' : '')))
-      var t = 'Mode : ' + e.mode + '\n' + par.map((l, i) => 'Cabane ' + (i + 1) + ' : ' + (l.join(', ') || '-')).join('\n')
+      var s = ctx.source.server, e = ouvEtat(s)
+      e.cab = e.cab || {}
+      var occ = ouvOccupation(s, e, null), total = 0, charge = 0, seuls = 0, libres = []
+      var phases = { attente: 'attend', pret: 'vidéo dès que son jeu est chargé', video: 'regarde la vidéo' }
+      var lignes = occ.map((l, i) => {
+        total += l.length
+        if (l.length == 1) seuls++
+        return 'Case ' + (i + 1) + ' (' + l.length + ') : ' + (l.map(k => {
+          var q = s.playerList.getPlayerByName(k), j = OUV.joueurs[k]
+          var pret = q && ouvPret(q)
+          if (!pret) charge++
+          return k + (j && j.phase != 'attente' ? ' [' + phases[j.phase] + ']' : '') + (pret ? '' : ' [charge encore]')
+        }).join(', ') || '-')
+      })
+      s.players.forEach(q => { if (!q.tags.contains('atheria_ouverture_retenu')) libres.push('' + q.username) })
+      var modes = { off: 'arrêté', attente: 'les joueurs attendent dans les cases', video: 'vidéo lancée' }
+      var t = 'Ouverture : ' + (modes[e.mode] || e.mode) + '. ' + total + ' joueur(s) dans les cases.\n' + lignes.join('\n')
+      if (e.mode == 'attente') {
+        t += '\n' + (total == 0 ? 'Personne dans les cases.' : charge ? charge + ' joueur(s) chargent encore leur jeu : attends quelques secondes avant « lancer ».' : 'Tout le monde est prêt : /atheria_ouverture lancer')
+        if (seuls && total >= 2) t += '\nUn joueur est seul dans sa case : regroupement dans les 5 s.'
+      }
+      if (libres.length && e.mode == 'attente') t += '\nEn ligne mais PAS dans une case (ne verront pas la vidéo) : ' + libres.join(', ')
       return dire(ctx, t)
     })))
 })

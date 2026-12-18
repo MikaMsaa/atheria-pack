@@ -68,3 +68,8 @@ kubejs/assets/fancymenu/
 kubejs/assets/drippyloadingscreen/
 # Code source des mods maison (outils de construction) : sur GitHub pour ne pas le perdre, jamais envoyé aux joueurs
 sources/
+# Vidéo d'ouverture : le pack envoie les morceaux (videos/atheria_ouverture.mp4.001...), le jeu les recolle chez le
+# joueur (mod atheria_accueil). Le fichier recollé et ses repères ne sont jamais indexés.
+videos/atheria_ouverture.mp4
+videos/*.ok
+videos/*.tmp

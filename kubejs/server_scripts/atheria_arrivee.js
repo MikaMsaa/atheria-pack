@@ -62,7 +62,9 @@ function atheriaArriveeTerrain(p, raison) {
   if (!a) return
   if (a.phase != 'terrain') return
   var une = null
-  try { if (typeof atheriaAbsenceUne == 'function') une = atheriaAbsenceUne(p.server, p) } catch (e) { console.warn('[Atheria arrivée] journal : ' + e) }
+  // ouverture du jour J (atheria_ouverture.js) : pas de journal pour un joueur retenu dans sa case, il attend la vidéo
+  var retenu = typeof atheriaOuvertureRetient == 'function' && atheriaOuvertureRetient(p)
+  try { if (!retenu && typeof atheriaAbsenceUne == 'function') une = atheriaAbsenceUne(p.server, p) } catch (e) { console.warn('[Atheria arrivée] journal : ' + e) }
   var siege = typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()
   if (une && (a.expose || siege)) { ARRIVEE.differe[nom] = { une: une, depuis: Date.now() }; une = null }
   if (!une) { atheriaArriveeLiberer(p, raison); return }
