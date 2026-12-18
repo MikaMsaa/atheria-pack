@@ -97,6 +97,7 @@ function clartePourquoi(q, plusieurs) {
     else if (type == 'biome') raisons.push('tu es entré dans ' + (titre || 'la zone demandée'))
     else if (type == 'stat') raisons.push('ta statistique a atteint le seuil (' + titre + ')')
     else if (type == 'checkmark') raisons.push('coché dans le livre')
+    else if (type == 'custom') raisons.push(titre ? titre.charAt(0).toLowerCase() + titre.slice(1) + ', fait pour de vrai' : 'fait pour de vrai')
   })
   if (!raisons.length) return ''
   if (raisons.length > 2) raisons = raisons.slice(0, 2).concat(['…'])

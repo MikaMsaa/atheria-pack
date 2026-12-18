@@ -26,6 +26,13 @@ function airRespirer(joueur) {
   // sérum Zamani (atheria_zamani.js) : l'air ne fait rien, le filtre ne s'use pas
   if (typeof atheriaAEffet == 'function' && atheriaAEffet(joueur, 'atheria:immunite_zamani')) { data.putInt('atheria_air_expo', 0); atheriaHud(joueur, { t: 'air', f: 1, e: 1, m: true }); return }
   var surTete = AIR_MASQUE.test('' + joueur.getHeadArmorItem().getId())
+  // décoction du Foundi (atheria_quetes_preuves.js) : 45 s où l'air ne fait rien, le filtre ne s'use pas ; sert à l'épreuve du souffle
+  if (typeof atheriaDecoctionActive == 'function' && atheriaDecoctionActive(joueur)) {
+    data.putInt('atheria_air_expo', 0)
+    atheriaHud(joueur, { t: 'air', f: 1, e: 1, m: true })
+    if (typeof atheriaEpreuveSouffle == 'function') atheriaEpreuveSouffle(joueur, AIR.periode / 20, surTete)
+    return
+  }
   var artisanal = !surTete && joueur.inventory.count('atheria:masque_artisanal') > 0
   if (surTete || artisanal) {
     var reste = data.getInt('atheria_filtre_reste')
