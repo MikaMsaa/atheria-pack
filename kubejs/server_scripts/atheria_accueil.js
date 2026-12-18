@@ -1,6 +1,8 @@
 // Atheria - arrivée d'un nouveau survivant (Mika 2/12), avec le mod atheria_accueil :
 //  - à la fin du zoom d'intro : réveil dans la case 0, puis le chien du hameau (visible par ce joueur seul)
-//    le mène à Bakoutoubo, puis à la porte du district de Longoni, et reste avec lui jusqu'à la fin du prologue ;
+//    le mène à Bakoutoubo, puis à la porte du district de Longoni. Là, le joueur choisit (Mika 18/12, mod 1.0.13) :
+//    le garder (il devient un vrai chien que tout le monde voit, avec un nom, une race et un collier choisis sur sa
+//    fiche) ou le laisser repartir (il s'éloigne et disparaît dès que le joueur ne le voit plus) ;
 //  - au checkpoint de la PAF (tag q_ch1_checkpoint, près du brigadier Rayek) : photo d'identité et carte de survivant ;
 //  - la mention « Droits CAF » de la carte suit la quête « Dossier CAF ».
 // atheria_intro_video.js appelle atheriaAccueilReveil(p) quand la partie en direct de l'intro démarre.
@@ -66,7 +68,7 @@ ServerEvents.tick(event => {
 function accueilJoueur(p, lent) {
   var d = p.persistentData
   var etat = d.getInt('atheria_accueil_chien')
-  // le chien part quand le prologue est fini (il finit d'abord de guider jusqu'à Longoni)
+  // prologue fini sans avoir décidé pour le chien : la question (le garder ou non) lui est reposée une fois
   if (etat >= 1 && etat <= 3 && !d.getBoolean('atheria_accueil_fin') && lent && accueilFini(p, ACCUEIL.prologue)) {
     d.putBoolean('atheria_accueil_fin', true)
     p.server.runCommandSilent('atheria_accueil chien fin ' + p.username)

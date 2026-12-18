@@ -9,7 +9,8 @@
 // grotte étroite, véhicule) : pas de zoom, le joueur a la main tout de suite.
 // Jamais : à la toute première connexion (l'intro vidéo et le hameau la remplacent), en véhicule, dans l'eau, en l'air,
 // avec un monstre à moins de 12 blocs, ou si le joueur a déjà eu ce zoom il y a moins de 3 min (reconnexions en série).
-// Le zoom attend que l'arrivée protégée (atheria_arrivee.js) ait libéré le joueur : le terrain est chargé.
+// Le zoom attend que l'arrivée protégée (atheria_arrivee.js) ait libéré le joueur : le terrain est chargé et la une
+// du journal est fermée. Pas de zoom pour un retour sans abri (déconnexion en plein combat, chute, lave).
 // Joueur invulnérable pendant le film + 3 s (atheria_cinematiques_protection.js). Essai : /test zoom.
 var ZOOM = {
   Donnees: Java.loadClass('fr.atheria.recit.Donnees'),
@@ -91,6 +92,8 @@ ServerEvents.tick(event => {
     var p = event.server.playerList.getPlayerByName(n)
     if (!p || Date.now() - ZOOM.attente[n] > ZOOM.ATTENTE_MAX_MS) { delete ZOOM.attente[n]; return }
     if (typeof ARRIVEE == 'object' && ARRIVEE.attente[n]) return // terrain pas encore chargé chez lui
+    // retour sans abri (déconnexion en plein combat, chute, lave...) : pas de zoom, il garde la main
+    if (typeof ARRIVEE == 'object' && ARRIVEE.expose && ARRIVEE.expose[n]) { delete ZOOM.attente[n]; console.info('[Atheria zoom] ' + n + ' : pas de zoom (retour sans abri)'); return }
     try {
       var r = zoomDispo(p)
       // juste après la connexion le client n'a pas encore renvoyé « au sol » (test 02/12) : on réessaie 3 s

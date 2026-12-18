@@ -491,8 +491,9 @@ function atheriaFilZoom(p, e) {
 // PISTE LUMINEUSE (Mika 6/12 : « en plus du /objectif, quelque chose de plus intuitif encore ») : des points de lumière
 // ambre se posent au sol, l'un après l'autre, du joueur vers le lieu, sur une trentaine de blocs, visibles par lui seul.
 // Dans Longoni elle suit les rues (réseau de marche des habitants : pas à travers les murs) ; ailleurs, la ligne droite
-// posée sur le terrain. Elle part : à la fin du zoom de repérage, à chaque rappel, et quand le joueur maintient Tab
-// (l'objectif du HUD s'affiche déjà sur Tab ; la piste s'y ajoute, au plus toutes les 3,5 s).
+// posée sur le terrain. Elle part : quand le joueur maintient Tab (l'objectif du HUD s'affiche déjà sur Tab ; la piste
+// s'y ajoute, au plus toutes les 3,5 s) ; et, pendant les quêtes d'introduction seulement (atheriaFilIntro), à la fin
+// du zoom de repérage, à chaque rappel et toutes les 40 s.
 FIL.BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
 FIL.NuitVue = Java.loadClass('net.minecraft.world.effect.MobEffects').NIGHT_VISION
 FIL.piste = { longueur: 34, pas: 1.4, derniere: {} }
@@ -572,7 +573,18 @@ function atheriaFilFouille(p, hex) {
   return l
 }
 
-function atheriaFilPiste(p, hex) {
+// Mika 18/12 : « La traînée jaune (...) sans qu'on appuie sur TAB doit s'afficher automatiquement comme un rappel
+// uniquement pour les quêtes introductives, ensuite quand le joueur aura terminé, il devra appuyer sur TAB ».
+// Les quêtes d'introduction vont de la première connexion à la fin du tour de Longoni (Rayek, Saouda, Mzé Chébani,
+// Eniy, le tableau d'échange : tag q_ch1_tableau, posé à l'ouverture du tableau). Pendant ce temps la piste part
+// toute seule (fin d'un zoom, rappel, changement de lieu, et toutes les 40 s près de l'étape). Ensuite elle ne part
+// plus que sur demande : Tab maintenu (demande = true).
+function atheriaFilIntro(p) {
+  try { return !p.tags.contains('q_ch1_tableau') } catch (e) { return false }
+}
+
+function atheriaFilPiste(p, hex, demande) {
+  if (!demande && !atheriaFilIntro(p)) return false
   var l = atheriaFilLieu(p, hex)
   if (!l || p.isPassenger() || (typeof ZOOM === 'object' && ZOOM.Protection.protege(p))) return false
   if (atheriaFilDistance(p, l) < (FIL.etapes[hex] ? 6 : 2)) return false
@@ -604,7 +616,7 @@ NetworkEvents.dataReceived('atheria_piste', event => {
   try {
     if (p.isSpectator()) return
     var e = atheriaFilEtape(p)
-    if (e && e.quete && atheriaFilLieu(p, e.hex)) atheriaFilPiste(p, e.hex)
+    if (e && e.quete && atheriaFilLieu(p, e.hex)) atheriaFilPiste(p, e.hex, true)
   } catch (x) {
     console.error('[Atheria fil rouge] piste ' + p.username + ' : ' + x)
   }
@@ -742,7 +754,8 @@ function atheriaFilRappel(p, e) {
   var l = atheriaFilLieu(p, e.hex), texte = 'Objectif : ' + (e.titre || 'la suite de l\'histoire')
   if (l) {
     var d = atheriaFilDistance(p, l)
-    texte += d > 12 ? ' · ' + l[2] + ', à ' + d + ' m. Suis la piste au sol.' : ' · ' + l[2] + ', tu y es.'
+    // après les quêtes d'introduction, le rappel dit comment revoir la piste au lieu de la lancer
+    texte += d > 12 ? ' · ' + l[2] + ', à ' + d + ' m. ' + (atheriaFilIntro(p) ? 'Suis la piste au sol.' : 'Maintiens Tab pour voir la piste au sol.') : ' · ' + l[2] + ', tu y es.'
     if (d > 12) atheriaFilPiste(p, e.hex)
   } else texte += ' · maintiens Tab pour le revoir.'
   p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + p.username + ' ~ ~ ~ 0.45 0.8')
@@ -887,13 +900,16 @@ ServerEvents.tick(event => {
         } else atheriaFilRappel(p, e)
       }
       atheriaFilAppel(p, e, now)
-      // 7/12 (Mika : « un joueur qui lit peu ou pas du tout ») : pendant sa première heure, la piste au sol repart
-      // toute seule toutes les 40 s vers l'étape, sans Tab à tenir ; ensuite seulement sur Tab, au zoom et aux rappels
-      if (typeof atheriaProgDebutant === 'function' && atheriaProgDebutant(p)) {
+      // 7/12 (Mika : « un joueur qui lit peu ou pas du tout ») : la piste au sol repart toute seule toutes les 40 s
+      // vers l'étape, sans Tab à tenir. 18/12 (Mika) : seulement pendant les quêtes d'introduction (avant : pendant la
+      // première heure de jeu, quelle que soit la quête) ; ensuite, seulement sur Tab. Et seulement à moins de 200
+      // blocs de l'étape : un joueur parti faire autre chose plus loin n'est pas relancé toutes les 40 s.
+      if (atheriaFilIntro(p)) {
         var lp = atheriaFilLieu(p, e.hex)
         s.piste = (s.piste || 0) + 1
         // une fouille : la piste vers le coffre le plus proche, même à moins de 12 m (il est souvent à deux pas)
-        if (lp && s.piste % 2 == 0 && atheriaFilDistance(p, lp) > (FIL.etapes[e.hex] ? 12 : 4) && !atheriaFilEnCours(p, e.hex)) atheriaFilPiste(p, e.hex)
+        var dp = lp ? atheriaFilDistance(p, lp) : 0
+        if (lp && s.piste % 2 == 0 && dp > (FIL.etapes[e.hex] ? 12 : 4) && dp <= 200 && !atheriaFilEnCours(p, e.hex)) atheriaFilPiste(p, e.hex)
       }
     } catch (x) {
       console.error('[Atheria fil rouge] ' + p.username + ' : ' + x)

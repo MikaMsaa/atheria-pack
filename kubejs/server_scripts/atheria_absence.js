@@ -1,9 +1,9 @@
-// Atheria - « Pendant ton absence » (Mika 27/11, lot gameplay 1) : à la connexion, un écran résume ce que les autres
+// Atheria - « Pendant ton absence » (Mika 27/11, lot gameplay 1) : à la connexion, la une du journal résume ce que les autres
 // survivants ont fait depuis ton départ. Jamais de position : seulement des faits (classements, primes, avant-postes,
 // caisses vidées, arrivées) et les totaux de l'île (infectés, Coupeurs, contrats).
 // Les autres scripts appellent atheriaJournal(server, icone, texte, couleur, auteur) pour noter un fait marquant ;
 // l'auteur ne voit pas ses propres faits. Les totaux viennent du tableau d'honneur (atheriaJournalCompter).
-var ABSENCE = { minMs: 20 * 60 * 1000, garderMs: 14 * 86400 * 1000, max: 200, lignes: 7, delai: 160 }
+var ABSENCE = { minMs: 20 * 60 * 1000, garderMs: 14 * 86400 * 1000, max: 200, lignes: 7 }
 
 function atheriaJournalLire(server) {
   var brut = String(server.persistentData.getString('atheria_journal') || '')
@@ -66,24 +66,44 @@ PlayerEvents.loggedOut(event => {
   p.persistentData.putLong('atheria_absence_depart', Date.now())
 })
 
-PlayerEvents.loggedIn(event => {
-  var p = event.player, d = p.persistentData, server = event.server
-  var depart = d.getLong('atheria_absence_depart')
-  if (!depart) {
-    atheriaJournal(server, 'minecraft:player_head', p.username + ' est arrivé sur l\'île.', 'vert', p.username)
-    return
-  }
-  if (Date.now() - depart < ABSENCE.minMs) return
+// L'encadré « L'île aujourd'hui » de la une : la nuit qui vient, la saison, le monde présent. Jamais de position.
+// Chaque ligne : [étiquette, valeur, couleur facultative]. (Textes de Claude, 18/12.)
+function atheriaAbsenceIle(server, p) {
+  var l = []
+  try {
+    if (typeof nuitDeHorde == 'function') l.push(nuitDeHorde(server.overworld()) ? ['Horde', 'Annoncée cette nuit', 'rouge'] : ['Horde', 'Pas cette nuit'])
+  } catch (e) {}
+  try {
+    if (typeof atheriaSaison == 'function') l.push(['Saison', atheriaSaison().id == 'pluies' ? 'Des pluies' : 'Sèche'])
+  } catch (e) {}
+  try {
+    var n = 0
+    server.players.forEach(q => { if (q.username != p.username && !q.isSpectator()) n++ })
+    l.push(['Survivants', n == 0 ? 'Aucun autre sur l\'île' : n == 1 ? '1 autre sur l\'île' : n + ' autres sur l\'île'])
+  } catch (e) {}
+  return l
+}
+
+// La une « Mayotte Dernière » à montrer à ce joueur qui se connecte, ou null : première connexion (l'introduction
+// la remplace) ou retour après moins de 20 min. C'est atheria_arrivee.js qui l'affiche, joueur tenu à l'abri
+// (Mika 18/12 : « il devrait apparaitre à l'écran et le joueur choisi de le fermer en se connectant »).
+// Sans nouvelle des autres survivants, la une garde sa photo et l'encadré de l'île : jamais une page presque vide.
+function atheriaAbsenceUne(server, p) {
+  var d = p.persistentData, depart = d.getLong('atheria_absence_depart')
+  if (!depart || Date.now() - depart < ABSENCE.minMs) return null
   var avant = {}
   try { avant = JSON.parse(String(d.getString('atheria_absence_totaux') || '{}')) } catch (e) { avant = {} }
-  var lignes = atheriaAbsenceLignes(server, p, depart, avant)
-  if (!lignes.length) return
-  var duree = Date.now() - depart
-  // après les messages d'arrivée (radio, primes), et seulement si aucun autre écran n'est ouvert à ce moment
-  server.scheduleInTicks(ABSENCE.delai, () => {
-    if (!p.isAlive() || p.hasDisconnected()) return
-    atheriaHud(p, { t: 'ecran', genre: 'absence', json: JSON.stringify({ duree: duree, lignes: lignes }) })
-  })
+  return {
+    duree: Date.now() - depart, lignes: atheriaAbsenceLignes(server, p, depart, avant), ile: atheriaAbsenceIle(server, p),
+    titre: 'Rien à signaler depuis ton départ'
+  }
+}
+
+PlayerEvents.loggedIn(event => {
+  var p = event.player
+  if (!p.persistentData.getLong('atheria_absence_depart')) {
+    atheriaJournal(event.server, 'minecraft:player_head', p.username + ' est arrivé sur l\'île.', 'vert', p.username)
+  }
 })
 
 // caisse des contrebandiers (atheria_largages.js) : le premier qui l'ouvre est noté, sans le lieu, et marque un point
