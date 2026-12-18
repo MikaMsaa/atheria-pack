@@ -80,7 +80,7 @@
 	quest.0F1256CA4DD11191.title: "07. Capture d'écran : #GrandeChiasse"
 	quest.0FC4217D14465D15.quest_desc: ["&6SOMACO AGRICULTURE - campagne An -1&r", "", "Sécheresse ? Sol pauvre ? Saison capricieuse ? Découvrez MOUHOGO MAHERY : le manioc qui garde ses racines quand tout le reste abandonne. Testé en conditions contrôlées, conçu pour accompagner les agriculteurs, développé avec des partenaires scientifiques. &6Somaco : nourrir demain, dès aujourd'hui.&r", "", "En bas de page, en tout petit : « Les résultats présentés concernent les lots expérimentaux et ne garantissent pas les mêmes performances dans toutes les conditions de culture. »"]
 	quest.0FC4217D14465D15.title: "11. Publicité Somaco : le manioc qui ne meurt jamais"
-	quest.12D722B612574D8B.quest_desc: ["Recruter 3 Guard Villagers (clic droit sur un villageois avec une épée, en étant apprécié du village)."]
+	quest.12D722B612574D8B.quest_desc: ["Recruter 3 gardes : clic droit sur un villageois avec une épée en main, en étant apprécié du village.", "", "La quête se valide toute seule au 3e garde."]
 	quest.12D722B612574D8B.title: "Une communauté"
 	quest.141EFC1DB5DCC20B.quest_desc: ["&6Objectif :&r retrouver Kamel. Tu l'as prévenu au chapitre 1 : il a quitté les galeries avant la PAF et il se cache sous le pont de la RN1, à Dembeni.", "", "&6Où aller :&r suis la RN1 vers le sud, bien après la station Total. Le repère de ta boussole mène au pont. Kamel t'appelle quand tu approches : descends sous le tablier.", "", "&6Kamel :&r « Tu m'as prévenu, et t'es quand même revenu. Soit t'es un toutou, soit t'as vraiment du temps à perdre. Les galeries se sont effondrées, alors je dors sous ce pont avec les rats. On verra si la route est plus sympa. »"]
 	quest.141EFC1DB5DCC20B.title: "Retrouver Kamel sous le pont"
@@ -137,7 +137,7 @@
 	quest.21D9455054C524BB.title: "La vérité sur le remède"
 	quest.22D0C682AE699DAF.quest_desc: ["&oSi t'as trouvé cette bande, c'est que j'ai pas réussi à sortir Hajar moi-même. Elle s'appelle Hajar. Dans les dossiers, c'est le Sujet 007, mais ce numéro, c'est pas elle. Je l'ai laissée là parce que je croyais pouvoir réparer le projet de l'intérieur. Je me suis plantée. Hajar peut vivre avec le champignon, mais le champignon réagit à la peur et à l'enfermement. La mettez pas en cage pour fabriquer de l'espoir. Vous en tirerez que des morts.&r"]
 	quest.22D0C682AE699DAF.title: "31. Les cassettes de Salto"
-	quest.235D32D61E99382B.quest_desc: ["Traverser un Nid sans tuer d'infecté."]
+	quest.235D32D61E99382B.quest_desc: ["Rester 90 secondes d'affilée dans l'air contaminé, puis en ressortir, sans tuer un seul infecté.", "", "Ça se valide tout seul à la sortie."]
 	quest.235D32D61E99382B.title: "Enfants du Choléra : Le silence utile"
 	quest.23D4C51774CD6BA5.quest_desc: ["Cuisiner 5 plats différents. Chef Moula : « Ça, c'est pas un plat. C'est une attaque contre le moral des troupes. »"]
 	quest.23D4C51774CD6BA5.title: "Cauchemar en cuisine"
@@ -293,7 +293,7 @@
 	quest.51424CD0921ECEA0.title: "Kaizen : ne cours pas"
 	quest.52F9B582C3C0403B.quest_desc: ["Escorter un convoi de Kavelia sur la RN1.", "", "&cPas pour toi si t'as abattu Vinicius."]
 	quest.52F9B582C3C0403B.title: "Coupeurs : escorte sur la RN1"
-	quest.530D756B2A42811C.quest_desc: ["Être présent au Refuge pendant une lune de sang."]
+	quest.530D756B2A42811C.quest_desc: ["Tenir 5 minutes au Refuge de Coconi pendant une lune de sang.", "", "Ça se valide tout seul."]
 	quest.530D756B2A42811C.title: "Refuge de Coconi : Garde de nuit"
 	quest.53D24D03300C9A8F.quest_desc: ["&6Objectif :&r atteindre la station de tram indiquée. Les Passeurs y entrent directement ; les autres passent par Majicavo.", "", "&6Décor :&r panneau « Mise en service : bientôt », daté An -1. Il a été repeint 3 fois ; on lit encore « bientôt »."]
 	quest.53D24D03300C9A8F.title: "Bancoul, terminus depuis toujours"
@@ -394,7 +394,7 @@
 	quest.6C9D815FEFE5DE90.title: "Campagne : le camp"
 	quest.6D2175E423E205B2.quest_desc: ["&6Objectif :&r donner une dose d'antifongique à Kamel, au col, tant qu'il y est. Ça lui donne un peu de temps. Ça change pas la fin.", "", "&6Où chercher :&r si tu n'as pas d'antifongique, ouvre des coffres et des caisses que tu n'as jamais fouillés : au bout de quelques-uns, une dose finit toujours par tomber. Retourne ensuite parler à Kamel, la dose sur toi.", "", "&6Attention :&r Kamel reste au col jusqu'à la fin du jour suivant, pas plus. Il n'y sera plus non plus une fois que tu auras parlé de lui à Zaida.", "", "&6Kamel :&r « Tiens. Elle a toujours eu 5 minutes d'avance. Comme moi. »"]
 	quest.6D2175E423E205B2.title: "Un peu de temps"
-	quest.6D412DF7F17040DB.quest_desc: ["&6Objectif :&r traverser un Nid pendant 30 secondes avec la décoction du Foundi (atheria:decoction_fundi, vendue 10 bons) ou forcer la station en éliminant les gardes."]
+	quest.6D412DF7F17040DB.quest_desc: ["&6Objectif :&r boire la décoction du Foundi (vendue 10 bons), puis rester 30 secondes dans l'air contaminé SANS masque.", "", "La décoction tient 45 secondes : pendant ce temps, l'air ne te fait rien. Ça se valide tout seul."]
 	quest.6D412DF7F17040DB.quest_subtitle: "Alternative au combat"
 	quest.6D412DF7F17040DB.title: "L'épreuve du souffle"
 	quest.6DD52C603198B8C5.quest_desc: ["T'as confié Hajar aux Enfants. Le Foundi t'a montré par où traverser le Nid du labo sans réveiller personne.", "", "Une seule de ces 4 aides s'ouvre : celle du camp à qui t'as confié Hajar."]
@@ -610,7 +610,6 @@
 	task.07EAA2F389CA1196.title: "Badge Somaco (Idriss, stagiaire)"
 	task.085A7CF28245273A.title: "Archive 5 : au fond des galeries, par l'escalier de Kamel"
 	task.0893C255486D6D9A.title: "Trouver le lieu"
-	task.08BB3E436FAD7C19.title: "Décoction du Foundi"
 	task.08CB33B0D4D96E36.title: "Poser une porte (barricade)"
 	task.08DE830BCB3C496E.title: "Kit d'analyse"
 	task.08E1C00AF3183B5F.title: "Être en règle avec les Coupeurs (péage payé ou contourné)"
@@ -672,7 +671,7 @@
 	task.249F65FF2C1800D9.title: "30 archives trouvées"
 	task.24CE822465F0D2D7.title: "Faire le geste « 67 » avant Angellow"
 	task.24E2831762948E78.title: "Un lit"
-	task.254C2E1B19F4B04E.title: "Nid traversé en silence"
+	task.254C2E1B19F4B04E.title: "90 s dans l'air contaminé, sans tuer"
 	task.2594848B4742AFCD.title: "Éliminer 10 infectés"
 	task.25FF76B56D7260C7.title: "Archive 16"
 	task.26D906C53943E1E5.title: "Avoir confié Hajar à ce camp au chapitre 4"
@@ -713,7 +712,7 @@
 	task.3DBBF2FE57930FC9.title: "Tenir le mur est le soir de la sirène (rattrapage possible ensuite)"
 	task.3EFB5EC8C9B255DB.title: "Archive 31"
 	task.405BEE50EC6E62B8.title: "4 lieux"
-	task.411156B0A96AEA0A.title: "J'ai tenu la garde"
+	task.411156B0A96AEA0A.title: "5 min au Refuge sous la lune de sang"
 	task.41383B960CCA80BA.title: "Parler à Eniy"
 	task.416AC095C6EF3C93.title: "Trouver la dernière émission du campus (archive 30)"
 	task.41746BB66029D813.title: "40 archives trouvées"
@@ -744,7 +743,7 @@
 	task.4A28468F61AE8E1A.title: "Fiche de quarantaine"
 	task.4A463DE9E78CD64C.title: "Archive 01"
 	task.4ACA328976676595.title: "Archive 35"
-	task.4B002E49FBF1D50A.title: "Traverser un Nid pendant 30 secondes"
+	task.4B002E49FBF1D50A.title: "30 s dans l'air contaminé, sans masque"
 	task.4C0E9B179C0CF630.title: "Observer le mur des visages gris (archive 21)"
 	task.4C96A074CF82280B.title: "16 cordes (ou des échelles)"
 	task.4CCE08C55DCA5E2E.title: "Puff Mangue Tropicale"

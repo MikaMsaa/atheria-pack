@@ -158,6 +158,8 @@ ItemEvents.rightClicked('atheria:pieces_vehicule', event => {
   routeSon(joueur, 'minecraft:block.anvil.use', 1.3)
   routeXp(joueur, 10)
   atheriaHudAction(joueur, 'atheria:pieces_vehicule', 'Réparations faites : ' + Math.round(repare) + ' points de dégâts en moins.', 'vert')
+  // réparé à fond : il devient celui du joueur et de son alliance (atheria_vehicules_cles.js)
+  if (typeof atheriaVehRepare === 'function') atheriaVehRepare(joueur, v)
   })
 })
 
