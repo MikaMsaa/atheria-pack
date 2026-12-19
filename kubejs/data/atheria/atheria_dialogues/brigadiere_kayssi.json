@@ -271,7 +271,7 @@
        "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
       }
      ],
-     "aller": "cle_ok"
+     "aller": "cle_suite"
     },
     {
      "texte": "Pas encore.",
@@ -340,6 +340,24 @@
      "commande": "atheria_emote {pnj} sp_montrer_devant"
     }
    ]
+  },
+  "cle_suite": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "remise_refusee"
+      ]
+     },
+     "aller": "cle_trop_tard"
+    },
+    {
+     "aller": "cle_ok"
+    }
+   ]
+  },
+  "cle_trop_tard": {
+   "texte": "Trop tard. Les tiens viennent de prévenir Kamel. Ta clé vaut plus rien."
   }
  }
 }

@@ -349,7 +349,7 @@ function vieTour(server) {
       st.mode = 'parle'; st.jusqua = t + 20 * 60 * 3
       console.info('[PNJVIE] ' + tag + ' parle à ' + p.username)
       // le joueur se tourne vers lui (la caméra du dialogue part de la vue du joueur), puis le dialogue s'ouvre
-      server.runCommandSilent('execute as ' + p.username + ' at @s run tp @s ~ ~ ~ facing entity ' + vieUuid(e) + ' eyes')
+      server.runCommandSilent('execute as ' + p.username + ' at @s anchored eyes run tp @s ~ ~ ~ facing entity ' + vieUuid(e) + ' eyes')   // « anchored eyes » : sans lui, le regard partait des pieds et visait 14 à 36° trop haut
       if (f.auto) p.addTag(f.accueil.sauf)
       if (f.accueil.ouvre === false) { vieGeste(e, f.accueil.signe, 40); st.mode = 'retour'; st.i = 0; st.jusqua = t + 60; return }
       server.runCommandSilent('recit dialogue ' + f.accueil.dialogue + ' ' + p.username + ' ' + vieUuid(e))

@@ -487,7 +487,8 @@ EntityEvents.death('minecraft:player', event => {
     var k = 'atheria_evt_' + id
     if (!server.persistentData.contains(k)) continue
     var e = server.persistentData.getCompound(k)
-    if (e.getBoolean('actif')) e.getCompound('morts').putLong(atheriaUuid(p), atheriaTemps(server))
+    // mort SUR PLACE seulement (essai du 19/12 : une mort n'importe où sur l'île comptait 2 min de présence)
+    if (e.getBoolean('actif') && e.contains('dim') && atheriaDansLieu(e, p)) e.getCompound('morts').putLong(atheriaUuid(p), atheriaTemps(server))
   }
 })
 function atheriaEvtTick(server) {
@@ -528,6 +529,21 @@ function atheriaEvtTick(server) {
     }
   }
 }
+// Essai complet des chapitres 1 et 2 (19/12) : les deux soirées démarrent à 21 h à Paris, quelle que soit l'heure du jeu
+// (journée de 15 min, nuit de 10 min). Une fois sur deux elles tombaient en plein jour : « la lune devient rouge » sous
+// le soleil, et les infectés de la horde qui brûlent en arrivant. Tant qu'un événement est en cours, l'horloge du jeu
+// (atheria_cycle.js) passe par ici : de jour, le soleil se couche en 10 secondes ; ensuite la nuit avance normalement,
+// puis l'aube attend la fin de l'événement (« Le jour se lève sur le Refuge »). Renvoie vrai quand l'heure est tenue ici.
+function atheriaEvtNuit(server, level) {
+  var actif = false, d = server.persistentData
+  for (var id in ATHERIA_EVT) { var k = 'atheria_evt_' + id; if (d.contains(k) && d.getCompound(k).getBoolean('actif')) actif = true }
+  if (!actif) return false
+  var t = level.getDayTime(), h = t % 24000
+  if (h >= 13000 && h < 21500) return false
+  if (h < 13000) level.setDayTime(t + Math.min(60, 13000 - h))
+  return true
+}
+
 // ---------- 10/11 (Mika) : la horde des événements marche vers le lieu ----------
 // Pendant la sirène ou la lune de sang, des vagues apparaissent au bord du rayon, hors de vue des joueurs,
 // jamais dans une base protégée (claim Open Parties and Claims), puis marchent vers le centre.
@@ -568,6 +584,9 @@ function atheriaHordePoint(server, level, e) {
     var x = Math.floor(cx + Math.cos(ang) * dist), z = Math.floor(cz + Math.sin(ang) * dist)
     if (!level.isLoaded(ATHERIA_BP.containing(x, 64, z))) continue   // jamais de chargement forcé de tronçon
     var y = atheriaHauteur(level, x, z)
+    // essai à plusieurs du 19/12 : un tiers de la horde de la sirène naissait sur les toits (15 blocs au-dessus du sol)
+    // et n'en descendait pas. Les 8 premiers tirages refusent un point perché ; les 4 derniers prennent ce qu'il y a.
+    if (essai < 8 && y > e.getDouble('y') + 10) continue
     var sol = String(level.getBlock(x, y - 1, z).id)
     if (sol.indexOf('water') >= 0 || sol.indexOf('lava') >= 0) continue
     var proche = false

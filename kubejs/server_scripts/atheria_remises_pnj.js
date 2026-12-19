@@ -353,7 +353,17 @@ ServerEvents.commandRegistry(event => {
   REMISES.liste.forEach(r => {
     racine.then(Commands.literal(r[0]).then(Commands.argument('joueur', Arguments.PLAYER.create(event)).executes(ctx => {
       var p = Arguments.PLAYER.getResult(ctx, 'joueur')
-      if (!remisePossible(p, r)) return 0
+      p.tags.remove('remise_refusee')
+      if (!remisePossible(p, r)) {
+        // Essai à plusieurs (19/12) : deux alliés font les deux choix contraires au même instant, chacun devant son PNJ.
+        // Le premier gagne ; le second, dont le dialogue était déjà ouvert, entendait le PNJ répondre comme si c'était fait.
+        // Le tag envoie son dialogue vers la réplique « trop tard » (noeuds cle_suite et prevenir_suite).
+        try {
+          var t0 = remiseTache(r), td0 = remisesJ().TD.get(p)
+          if (r[4].length > 1 && t0 && td0 && !td0.canStartTasks(t0.getQuest())) p.tags.add('remise_refusee')
+        } catch (e) { }
+        return 0
+      }
       if (r[3]) {
         var pris = false
         qautoSources(p).forEach(s => { if (!pris && String(s.pile.id) === r[3]) { s.prendre(1); pris = true } })

@@ -96,7 +96,8 @@ function clartePourquoi(q, plusieurs) {
     else if (type == 'structure') raisons.push('tu es passé par ' + (titre ? titre.charAt(0).toLowerCase() + titre.slice(1) : 'le lieu demandé'))
     else if (type == 'biome') raisons.push('tu es entré dans ' + (titre || 'la zone demandée'))
     else if (type == 'stat') raisons.push('ta statistique a atteint le seuil (' + titre + ')')
-    else if (type == 'checkmark') raisons.push('coché dans le livre')
+    // case validée par un PNJ (« Prévenir Kamel », remise en main propre) : la page disait « coché dans le livre »
+    else if (type == 'checkmark') raisons.push(titre && typeof remisesQuetesManuelles === 'function' && remisesQuetesManuelles()[String(q.getCodeString())] ? titre.charAt(0).toLowerCase() + titre.slice(1) + ' : fait' : 'coché dans le livre')
     else if (type == 'custom') raisons.push(titre ? titre.charAt(0).toLowerCase() + titre.slice(1) + ', fait pour de vrai' : 'fait pour de vrai')
   })
   if (!raisons.length) return ''

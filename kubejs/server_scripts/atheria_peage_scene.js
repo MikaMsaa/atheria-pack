@@ -387,7 +387,7 @@ function peageTour(server) {
     peageJoueurs(server, sc).forEach(p => { if (b && p.tags.contains('peage_vaincu') && p.distanceToSqr(b) < 4.5 * 4.5 && (!proche || p.distanceToSqr(b) < proche.distanceToSqr(b))) proche = p })
     if (b && proche) {
       sc.bacarParle = true
-      server.runCommandSilent('execute as ' + proche.username + ' at @s run tp @s ~ ~ ~ facing entity ' + String(b.uuid) + ' eyes')
+      server.runCommandSilent('execute as ' + proche.username + ' at @s anchored eyes run tp @s ~ ~ ~ facing entity ' + String(b.uuid) + ' eyes')
       server.runCommandSilent('recit dialogue bacar_b ' + proche.username + ' ' + String(b.uuid))
       server.scheduleInTicks(20 * 40, () => { if (PEAGE.scene === sc) peageNettoyer(server, 'fin de la scène') })
       console.info('[PEAGE] Bacar se rend à ' + proche.username)

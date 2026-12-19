@@ -50,6 +50,8 @@ ServerEvents.tick(event => {
   // « L'attaque de Longoni » règle elle-même l'heure (crépuscule, nuit, aube à la victoire) : atheria_live_siege.js
   if (typeof atheriaSiegeHeure === 'function' && atheriaSiegeHeure()) return
   var level = server.overworld()
+  // la sirène et la lune de sang se jouent de nuit (atheria_campagne.js) : nuit amenée, puis aube retenue
+  if (typeof atheriaEvtNuit === 'function' && atheriaEvtNuit(server, level)) return
   var t = level.getDayTime()
   CYCLE.reste += (t % 24000) < CYCLE.debutNuit ? CYCLE.jourParTick : CYCLE.nuitParTick
   if (CYCLE.reste < 1) return
