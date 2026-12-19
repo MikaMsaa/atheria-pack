@@ -140,13 +140,14 @@ function vieCloches(server, v, moment, enAlerte) {
 function vieDehors(level, ent) { return level.canSeeSky(ent.blockPosition().above()) }
 
 // la nuit, le groupe électrogène du district (Longoni est éclairé) ronronne au centre ; coupé pendant une alerte
-// segments de 12 s fondus, relancés toutes les 9,5 s : jamais de boucle audible
+// segments de 12 s fondus, relancés toutes les 9,5 s : jamais de boucle audible. Volume 1,75 = portée de 28 blocs
+// (16 x 1,75) ; le niveau entendu reste celui de sounds.json (0,55), le jeu plafonne le gain à 1.
 function vieGroupe(server, v, nuit, enAlerte) {
   if (v.nom != 'longoni' || !nuit || enAlerte || VIE.pas < (VIE.groupe[v.nom] || 0)) return
   VIE.groupe[v.nom] = VIE.pas + 190
   var z = v.zone, cx = (z[0] + z[2]) / 2, cz = (z[1] + z[3]) / 2
   var y = server.overworld().getHeight(Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types').MOTION_BLOCKING_NO_LEAVES, Math.floor(cx), Math.floor(cz)) + 1
-  server.runCommandSilent('execute in minecraft:overworld positioned ' + cx + ' ' + y + ' ' + cz + ' run playsound atheria:vie.groupe block @a[distance=..40] ~ ~ ~ 0.55 ' + vieAlea(0.98, 1.02).toFixed(2))
+  server.runCommandSilent('execute in minecraft:overworld positioned ' + cx + ' ' + y + ' ' + cz + ' run playsound atheria:vie.groupe block @a[distance=..30] ~ ~ ~ 1.75 ' + vieAlea(0.98, 1.02).toFixed(2))
 }
 
 function vieVille(server, v, joueurs) {
