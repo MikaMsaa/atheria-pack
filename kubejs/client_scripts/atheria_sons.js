@@ -205,6 +205,7 @@ function atheriaSonsFond(t) {
   var choix = liste.filter(x => x != s.dernierFond)
   var id = choix[Math.floor(Math.random() * choix.length)]
   s.dernierFond = id
+  console.info('[Atheria sons] musique de fond (' + sit + ') : ' + id)
   s.fond = atheriaSonsJouer(id, 'MUSIC', atheriaSonsReglages().musique_fond, 1, 0, 0, 0, true, false)
   if (!s.fond) s.prochainFond = t + 1200
 }
@@ -227,7 +228,7 @@ ClientEvents.tick(event => {
   if (t % 20 == 0) {
     var p = mc.player
     s.dedans = !mc.level.canSeeSky(p.blockPosition().above())
-    try { s.menace = atheriaSonsMenace(p) } catch (e) { s.menace = false }
+    try { s.menace = atheriaSonsMenace(p) } catch (e) { s.menace = false; if (!s.menaceErreur) { s.menaceErreur = true; console.warn('[Atheria sons] monstres proches : ' + e) } }
   }
   try {
     atheriaSonsLit(t)
@@ -257,6 +258,7 @@ function atheriaSonsAmbiance(event) {
 
 // signaux courts : decouverte (premier passage dans un lieu nommé, envoyé par atheria_decouvertes.js), rouge
 function atheriaSonsSignal(nom) {
+  console.info('[Atheria sons] signal : ' + nom)
   atheriaSonsJouer('atheria:signal.' + nom, 'MUSIC', nom == 'rouge' ? atheriaSonsReglages().accents : atheriaSonsReglages().musique_fond, 1, 0, 0, 0, true, false)
 }
 NetworkEvents.dataReceived('atheria_signal', event => { try { atheriaSonsSignal(String(event.data.getString('s') || 'decouverte')) } catch (e) { console.error('[Atheria sons] ' + e) } })
