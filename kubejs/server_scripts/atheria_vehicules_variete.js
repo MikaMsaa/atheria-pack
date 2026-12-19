@@ -9,55 +9,58 @@
 // garde aussi des épaves maison. Le tirage dépend de l'identifiant du véhicule : le même véhicule donne toujours le
 // même résultat, rien n'est stocké. Le remplaçant est une épave aussi (sans moteur, 1 à 3 roues en moins).
 var VVAR = {
-  periode: 40,       // un passage toutes les 2 s
-  parPassage: 3,     // véhicules remplacés au plus par passage
+  periode: 10,       // un passage toutes les 0,5 s : l'épave est remplacée dès qu'elle se charge, donc au loin
+  parPassage: 2,     // véhicules remplacés au plus par passage (4 par seconde)
   loinJoueur: 64,    // personne à moins de 64 blocs ne voit le remplacement
   garde: ['_rouille', '_brulee'],
   supercars: ['evija', 'valkyrie', 'valkyriespider', 'wiesmann', 'gtb', 'pantera', 'sagaris', '037stradale'],
-  vu: {}             // épaves déjà tirées « garder » (mémoire du serveur, le tirage redonnerait le même résultat)
+  vu: {},            // épaves déjà tirées « garder » (mémoire du serveur, le tirage redonnerait le même résultat)
+  lieux: {}          // lieu déjà calculé par chunk (mémoire du serveur)
 }
 
+// Peintures écartées exprès : celles qui portent un texte étranger ou une marque (Polizei, Polizia, CCPD, sponsors de
+// course, poste, boulangerie), les drapeaux étrangers et les camouflages neige. Mayotte : restent « police » et « ambulance ».
 var VVAR_MODELES = {
   'swift': ['svmp', 4.1, 1.7, ['swhite', 'ablue', 'atblue', 'bblue', 'black', 'cgreen', 'dblue', 'lgreen', 'mgrey', 'nyellow', 'sgred', 'silver']],
   'swift3': ['svmp', 3.8, 1.8, ['ayellow', 'ayellow2', 'cblue', 'fred', 'fred2', 'gwhite', 'gyellow', 'gyellow2', 'jgreen', 'mgray', 'oblack', 'silver', 'syellow', 'vviolet']],
   'swiftsedan': ['svmp', 4.1, 1.7, ['swhite', 'ablue', 'atblue', 'bblue', 'black', 'cgreen', 'dblue', 'lgreen', 'mgrey', 'nyellow', 'sgred', 'silver']],
   'swiftgti': ['svmp', 3.9, 1.7, ['swhite', 'ablue', 'atblue', 'bblue', 'black', 'cgreen', 'dblue', 'lgreen', 'mgrey', 'nyellow', 'sgred', 'silver']],
   'swiftcabrio': ['svmp', 3.7, 1.7, ['swhite', 'ablue', 'atblue', 'bblue', 'black', 'cgreen', 'dblue', 'lgreen', 'mgrey', 'nyellow', 'sgred', 'silver']],
-  'megane': ['svmp', 3.9, 1.8, ['bgray', 'black', 'blue', 'bred', 'cinnamon', 'egray', 'fgreen', 'foam', 'fwhite', 'fyellow', 'red', 'sgreen', 'syellow', 'vgreen', 'blanchet']],
-  '480': ['svmp', 3.7, 1.8, ['black', 'cream', 'dgreen', 'fred', 'ggray', 'gray', 'lblue', 'lgray', 'pblue', 'red', 'vgreen', 'vrblue', 'white', 'yellow', 'bergstrom']],
-  'w201': ['svmp', 4.3, 1.8, ['ablue', 'agray', 'awhite', 'black', 'cred', 'egreen', 'ivory', 'lyellow', 'mocca', 'mteal', 'rblue', 'sbeige', 'sred', 'ssilver', 'dtmsonax', 'dtmjets', 'dtmaeg', 'dtmberlin2000', 'dtmapxgpjh', 'dtmapxgpsh', 'dtmfuji', 'roclauda', 'svmp50k']],
+  'megane': ['svmp', 3.9, 1.8, ['bgray', 'black', 'blue', 'bred', 'cinnamon', 'egray', 'fgreen', 'foam', 'fwhite', 'fyellow', 'red', 'sgreen', 'syellow', 'vgreen']],
+  '480': ['svmp', 3.7, 1.8, ['black', 'cream', 'dgreen', 'fred', 'ggray', 'gray', 'lblue', 'lgray', 'pblue', 'red', 'vgreen', 'vrblue', 'white', 'yellow']],
+  'w201': ['svmp', 4.3, 1.8, ['ablue', 'agray', 'awhite', 'black', 'cred', 'egreen', 'ivory', 'lyellow', 'mocca', 'mteal', 'rblue', 'sbeige', 'sred', 'ssilver']],
   'f30': ['svmp', 4.3, 1.9, ['ared', 'ablue', 'ablue2', 'sblue', 'sblue2', 'bblue', 'wquartz', 'swhite', 'swhite2', 'dred', 'black', 'lbeige', 'lfrost', 'cyellow']],
   'hbcosmo': ['svmp', 4.3, 1.7, ['mblue', 'bred', 'bblue', 'ssilver', 'lbeige', 'nsilver', 'tsilver', 'bblack', 'nwhite', 'cblue', 'gred', 'bblack2', 'nsilver2', 'ssilver2']],
   't180': ['svmp', 4.0, 2.0, ['white', 'lgray', 'gray', 'black', 'yellow', 'orange', 'red', 'magenta', 'blue', 'lblue', 'green', 'brown']],
   'flamingo': ['ccynho', 3.7, 1.8, ['red', 'blue', 'yellow', 'bronze', 'orange', 'gray', 'white', 'green']],
-  'x8': ['ccynho', 4.0, 1.6, ['black', 'blue', 'blue2', 'bordeaux', 'cream', 'gray', 'gray2', 'lblue', 'orange', 'red', 'red2', 'silver', 'white', 'wine', 'yellow', 'racer']],
-  'citadel': ['svmp', 4.8, 2.1, ['rred', 'rblue', 'bsun', 'tdawn', 'tturquoise', 'epearl', 'slegacy', 'sblue', 'ffountain', 'srave', 'racemoncetti']],
+  'x8': ['ccynho', 4.0, 1.6, ['black', 'blue', 'blue2', 'bordeaux', 'cream', 'gray', 'gray2', 'lblue', 'orange', 'red', 'red2', 'silver', 'white', 'wine', 'yellow']],
+  'citadel': ['svmp', 4.8, 2.1, ['rred', 'rblue', 'bsun', 'tdawn', 'tturquoise', 'epearl', 'slegacy', 'sblue', 'ffountain', 'srave']],
   'rangerover': ['svmp', 4.4, 2.1, ['ablue', 'agreen', 'asilver', 'black', 'dblue', 'ogreen', 'orange', 'pred', 'pyellow', 'rbronze', 'white', 'yellow']],
   'voscarrion': ['vehiclesofsurvival', 3.6, 1.5, ['']],
   'vosexplorer': ['vehiclesofsurvival', 3.9, 1.8, ['']],
-  'kubel': ['panzerkrieg', 2.7, 1.4, ['raw', 'desert', 'snow']],
-  'campo': ['svmp', 5.0, 1.9, ['rrock', 'bteal', 'cwhite', 'eblack', 'igray', 'lsilver', 'mblue', 'pblue', 'vgreen', 'bred', 'ggreen', 'dirtyrrock', 'dirtybteal', 'dirtycwhite', 'dirtyeblack', 'dirtyigray', 'dirtylsilver', 'dirtymblue', 'dirtypblue', 'dirtyvgreen', 'dirtybred', 'dirtyggreen', 'forestry', 'dirtyforestry', 'dirtyscc']],
+  'kubel': ['panzerkrieg', 2.7, 1.4, ['raw', 'desert']],
+  'campo': ['svmp', 5.0, 1.9, ['rrock', 'bteal', 'cwhite', 'eblack', 'igray', 'lsilver', 'mblue', 'pblue', 'vgreen', 'bred', 'ggreen', 'dirtyrrock', 'dirtybteal', 'dirtycwhite', 'dirtyeblack', 'dirtyigray', 'dirtylsilver', 'dirtymblue', 'dirtypblue', 'dirtyvgreen', 'dirtybred', 'dirtyggreen', 'forestry', 'dirtyforestry']],
   'campod': ['svmp', 5.0, 1.9, ['yyellow', 'tteal']],
   'highwayman': ['oamp', 5.4, 2.3, ['_lightblue', '_red', '_white', '_blue', '_jadegreen', '_seagreen']],
-  'transporter': ['svmp', 4.6, 2.0, ['blgreen', 'cbronze', 'cwhite', 'dblack', 'fred', 'lorange', 'pgrey', 'rblue', 'rsilver', 'igrey', 'creekwoodpost', 'supervan', 'chippys']],
+  'transporter': ['svmp', 4.6, 2.0, ['blgreen', 'cbronze', 'cwhite', 'dblack', 'fred', 'lorange', 'pgrey', 'rblue', 'rsilver', 'igrey']],
   'transportermulti': ['svmp', 4.6, 2.0, ['blgreen', 'blgreen2', 'cbronze', 'cbronze2', 'cwhite', 'dblack', 'dblack2', 'dblack3', 'fred', 'fred2', 'fred3', 'lorange', 'lorange2', 'pgrey', 'pgrey2', 'rblue', 'rblue2', 'rsilver', 'igrey', 'sblue', 'bblue']],
   'm939': ['svmp', 7.4, 2.4, ['tan', 'green', 'metal', 'gray', 'white', 'yellow', 'roadservices']],
   'gmcbrig': ['mtsofficialpack', 7.3, 2.6, ['_black', '_blue', '_green', '_red', '_gray', '_white', '_tan', '_maroon', '_brown', '_cream', '_blackwhite']],
   'mantgx': ['svmp', 5.6, 2.7, ['byellow', 'dorange', 'cred', 'nred', 'ublue', 'sblue', 'vblue', 'tgreen', 'cbrown', 'platinum', 'gray', 'oblack', 'twhite']],
   '260': ['svmp', 10.9, 2.5, ['blank']],
-  'campop': ['svmp', 5.0, 1.9, ['ccpd', 'dirtyccpd', 'ccfd', 'dirtyccfd', 'hmst', 'dirtyhmst', 'roadservices', 'dirtyroadservices', 'roadservicessnowy']],
-  'x8p': ['ccynho', 4.0, 1.6, ['olice', 'cervia', 'rf']],
-  'citadelp': ['svmp', 4.8, 2.1, ['olizia', 'olice']],
-  'transporterp': ['svmp', 4.6, 2.0, ['hmst', 'olizei', 'olice', 'creekwoodambulance', 'undercovergray', 'undercoverblack']],
+  'campop': ['svmp', 5.0, 1.9, ['roadservices', 'dirtyroadservices']],
+  'x8p': ['ccynho', 4.0, 1.6, ['olice']],
+  'citadelp': ['svmp', 4.8, 2.1, ['olice']],
+  'transporterp': ['svmp', 4.6, 2.0, ['olice', 'creekwoodambulance', 'undercovergray', 'undercoverblack']],
   'evija': ['svmp', 4.5, 1.9, ['agreen', 'agreen2', 'agreen3', 'ared', 'awhite', 'cblack', 'lblue', 'syellow', 'syellow2', 'vgray', 'vgreen']],
-  'valkyrie': ['svmp', 4.3, 1.9, ['corange', 'cyellow', 'cyellow2', 'hred', 'hred2', 'iblue', 'iblue2', 'qblue', 'qblue2', 'sgreen', 'sgreen2', 'ssilver', 'ssilver2', 'xgrey', 'xgrey2', 'zwhite', 'zwhite2', 'apxgpsh', 'apxgpjp', 'apxgpjh', 'celebration']],
+  'valkyrie': ['svmp', 4.3, 1.9, ['corange', 'cyellow', 'cyellow2', 'hred', 'hred2', 'iblue', 'iblue2', 'qblue', 'qblue2', 'sgreen', 'sgreen2', 'ssilver', 'ssilver2', 'xgrey', 'xgrey2', 'zwhite', 'zwhite2']],
   'valkyriespider': ['svmp', 4.3, 1.9, ['corange', 'cyellow', 'cyellow2', 'hred', 'hred2', 'iblue', 'iblue2', 'qblue', 'qblue2', 'sgreen', 'sgreen2', 'ssilver', 'ssilver2', 'xgrey', 'xgrey2', 'zwhite', 'zwhite2']],
   'wiesmann': ['svmp', 4.0, 1.8, ['black', 'black2', 'blank', 'blue', 'blue2', 'bronze', 'darkred', 'darkred2', 'grey', 'grey2', 'paleblue', 'red', 'silver', 'silver2', 'yellow']],
   'gtb': ['ccynho', 4.4, 1.9, ['pyellow', 'pred', 'tgreen', 'mgreen', 'titanium', 'csilver', 'brown', 'bbrown', 'mblue', 'ablue', 'rred', 'nred', 'mygreen', 'cblack', 'sbrown', 'lwhite', 'pwhite']],
-  'pantera': ['svmp', 4.3, 1.9, ['agray', 'agray2', 'brick', 'brick2', 'fred', 'fred2', 'fyellow', 'fyellow2', 'lblue', 'lblue2', 'sblue', 'sblue2', 'sgreen', 'sgreen2', 'tobacco', 'white', 'white2', 'racer']],
-  'sagaris': ['svmp', 4.0, 2.0, ['bcherry', 'black', 'cblue', 'corange', 'cream', 'jgreen', 'nblue', 'rglow', 'saturquoise', 'sgreen', 'sgrey', 'silver', 'white', 'fruitsalad', 'kilimanjaro', 'torpedo', 'unionjack']],
+  'pantera': ['svmp', 4.3, 1.9, ['agray', 'agray2', 'brick', 'brick2', 'fred', 'fred2', 'fyellow', 'fyellow2', 'lblue', 'lblue2', 'sblue', 'sblue2', 'sgreen', 'sgreen2', 'tobacco', 'white', 'white2']],
+  'sagaris': ['svmp', 4.0, 2.0, ['bcherry', 'black', 'cblue', 'corange', 'cream', 'jgreen', 'nblue', 'rglow', 'saturquoise', 'sgreen', 'sgrey', 'silver', 'white', 'fruitsalad', 'kilimanjaro', 'torpedo']],
   '037stradale': ['svmp', 3.8, 1.9, ['black', 'blue', 'blue2', 'green', 'orange', 'red', 'red2', 'silver', 'white', 'yellow']],
-  'betamontecarlo': ['svmp', 3.6, 1.8, ['amber', 'amber2', 'green', 'green2', 'lblue', 'lblue2', 'black', 'black2', 'red', 'red2', 'sblue', 'sblue2', 'silver', 'silver2', 'white', 'white2', 'yellow', 'yellow2', 'rallymarlboro', 'rallyalitalia', 'rallydiabolique', 'rallybilstein']],
+  'betamontecarlo': ['svmp', 3.6, 1.8, ['amber', 'amber2', 'green', 'green2', 'lblue', 'lblue2', 'black', 'black2', 'red', 'red2', 'sblue', 'sblue2', 'silver', 'silver2', 'white', 'white2', 'yellow', 'yellow2']],
   'ghia': ['svmp', 4.8, 2.0, ['black', 'red', 'darkred', 'blue', 'darkblue', 'tan', 'brown', 'silver', 'steelred', 'teal', 'yellowcream']],
   'quad': ['mtsofficialpack', 2.1, 0.8, ['_white', '_olive', '_green', '_red', '_yellow', '_tan', '_gray', '_orange']],
 }
@@ -78,9 +81,9 @@ var VVAR_CHOIX = {
     campagne: { garder: 4, rangerover: 2, vosexplorer: 2, t180: 2, '480': 2, megane: 2, swift: 2, quad: 1, kubel: 1, supercar: 0.2 }
   },
   pickup: {
-    ville: { garder: 5, campo: 3, campod: 1, citadel: 2, ghia: 1, highwayman: 1, rangerover: 2, transporter: 2 },
+    ville: { garder: 5, campo: 3, campod: 1, campop: 1, citadel: 2, ghia: 1, highwayman: 1, rangerover: 2, transporter: 2 },
     garage: { garder: 4, ghia: 3, highwayman: 2, campo: 2, citadel: 2 },
-    police: { garder: 2, campop: 5, citadelp: 3 },
+    police: { garder: 2, citadelp: 5 },
     militaire: { garder: 3, campo: 3, vosexplorer: 2 },
     hopital: { garder: 4, transporterp: 2, campo: 2 },
     refugies: { garder: 3, vosexplorer: 4, campod: 2, campo: 2 },
@@ -91,7 +94,7 @@ var VVAR_CHOIX = {
   fourgon: {
     ville: { garder: 4, transporter: 4, transportermulti: 3 },
     garage: { garder: 4, transporter: 3, transportermulti: 2 },
-    police: { garder: 2, 'transporterp:olice|olizei|hmst|undercovergray|undercoverblack': 5 },
+    police: { garder: 2, 'transporterp:olice|undercovergray|undercoverblack': 5 },
     militaire: { garder: 3, transporter: 2 },
     hopital: { garder: 2, 'transporterp:creekwoodambulance': 5 },
     refugies: { garder: 3, transportermulti: 4, transporter: 2 },
@@ -110,11 +113,15 @@ var VVAR_CHOIX = {
   }
 }
 
+// Tirage stable d'après l'identifiant du véhicule, entre 0 et 1. Un multiplicateur par tirage (sel) : avec un seul,
+// la teinte suivait le modèle et on voyait trois fois la même voiture de la même couleur côte à côte.
+// charCodeAt donne NaN sur certaines chaînes venues de Java : on lit les chiffres hexadécimaux de l'UUID.
+var VVAR_MULT = [16807, 48271, 69621, 39373, 40692, 40014, 30345, 45991]
 function vvarHash(s, sel) {
-  // charCodeAt donne NaN sur certaines chaînes venues de Java : on lit les chiffres hexadécimaux de l'UUID
-  var h = sel * 7919, s2 = String(s)
-  for (var i = 0; i < s2.length; i++) h = ((h << 5) - h + ('0123456789abcdef-'.indexOf(s2.charAt(i)) + 1) * (sel + 3)) | 0
-  return ((h >>> 0) % 100000) / 100000
+  var h = 7919 + sel, s2 = String(s), m = VVAR_MULT[sel % VVAR_MULT.length]
+  for (var i = 0; i < s2.length; i++) h = (h * m + '0123456789abcdef-'.indexOf(s2.charAt(i)) + 1) % 2147483647
+  for (var k = 0; k < 3; k++) h = (h * m + 12345) % 2147483647
+  return h / 2147483647
 }
 
 // les champs de definition hérités (packID, systemName) sont invisibles depuis Rhino : on lit le nom d'objet
@@ -143,33 +150,48 @@ function vvarManqueRoue(v) {
   return false
 }
 
-// lieu d'après les coffres des chunks voisins déjà chargés
+// table de butin d'un coffre, sans l'écrire en NBT (coûteux) : coffre Lootr, sinon coffre ordinaire.
+// Ne jamais comparer la clé à null avec != : KubeJS lève une erreur que try ne rattrape pas. On teste « if (t) ».
+function vvarTable(be) {
+  var t = null
+  if (be.getInfoLootTable) t = be.getInfoLootTable()
+  if (!t && be.getLootTable) t = be.getLootTable()
+  return t ? String(t.location()) : ''
+}
+
+// lieu d'après les coffres des 9 chunks autour. null tant qu'un des 9 n'est pas chargé : on repassera, sinon une
+// épave au bord de la zone chargée serait jugée sans voir le garage ou la caserne d'à côté.
 function vvarLieu(level, x, y, z) {
-  var n = { militaire: 0, hopital: 0, police: 0, garage: 0, refugies: 0, ville: 0 }
-  var cx = Math.floor(x) >> 4, cz = Math.floor(z) >> 4, ra = level.registryAccess()
+  var cx = Math.floor(x) >> 4, cz = Math.floor(z) >> 4, cle = cx + ',' + cz
+  if (VVAR.lieux[cle]) return VVAR.lieux[cle]
+  var n = { militaire: 0, hopital: 0, police: 0, garage: 0, refugies: 0, ville: 0 }, chunks = []
   for (var dx = -1; dx <= 1; dx++) for (var dz = -1; dz <= 1; dz++) {
     var ch = level.getChunkSource().getChunkNow(cx + dx, cz + dz)
-    if (ch == null) continue
-    ch.getBlockEntities().values().forEach(be => {
-      var t = ''
-      try { t = String(be.saveWithoutMetadata(ra).getString('LootTable')) } catch (e) { }
-      if (!t) return
+    if (ch == null) return null
+    chunks.push(ch)
+  }
+  for (var i = 0; i < chunks.length; i++) {
+    var it = chunks[i].getBlockEntities().values().iterator()
+    while (it.hasNext()) {
+      var t = vvarTable(it.next())
+      if (!t) continue
       if (t.indexOf('militaire') >= 0) n.militaire++
       else if (t.indexOf('hopital') >= 0) n.hopital++
       else if (t.indexOf('prison') >= 0) n.police++
       else if (t.indexOf('garage') >= 0) n.garage++
       else if (t.indexOf('refugies') >= 0) n.refugies++
       else if (t.indexOf('lostcity') >= 0) n.ville++
-    })
+    }
   }
   var mieux = null
   Object.keys(n).forEach(k => { if (n[k] > 0 && (mieux == null || n[k] > n[mieux] || (k != 'ville' && n[k] == n[mieux]))) mieux = k })
-  if (mieux) return mieux
-  var biome = ''
-  try { biome = String(level.getBiome(Java.loadClass('net.minecraft.core.BlockPos').containing(x, y, z)).unwrapKey().get().location()) } catch (e) { }
-  if (biome.indexOf('beach') >= 0 || biome.indexOf('ocean') >= 0) return 'cote'
-  if (y > 100) return 'montagne'
-  return 'campagne'
+  if (!mieux) {
+    var biome = ''
+    try { biome = String(level.getBiome(Java.loadClass('net.minecraft.core.BlockPos').containing(x, y, z)).unwrapKey().get().location()) } catch (e) { }
+    mieux = biome.indexOf('beach') >= 0 || biome.indexOf('ocean') >= 0 ? 'cote' : y > 100 ? 'montagne' : 'campagne'
+  }
+  VVAR.lieux[cle] = mieux
+  return mieux
 }
 
 // tirage d'un modèle compatible avec la place de l'épave (longueur et largeur à 0,3 / 0,4 bloc près)
@@ -230,32 +252,38 @@ function vvarPasse(server, force) {
   for (var i = 0; i < l.size() && faits < VVAR.parPassage; i++) {
     var v = l.get(i)
     try {
-      if (!v.isValid || vvarPack(v) != 'atheriavh') continue
-      var classe = vvarNom(v), id = String(v.uniqueUUID), sub = String(v.subDefinition.subName)
-      if (VVAR.vu[id] || !VVAR_TAILLES[classe] || VVAR.garde.indexOf(sub) >= 0) continue
-      if (rmtsMoteur(v) != null || !vvarManqueRoue(v)) continue
-      if (proprios[id] || vcleRallye(server, id)) continue
+      if (!v.isValid) continue
+      var id = String(v.uniqueUUID)
+      if (VVAR.vu[id]) continue
+      // jamais concernés (autre pack, épave rouillée ou brûlée) : notés une fois, plus relus à chaque passage
+      if (vvarPack(v) != 'atheriavh') { VVAR.vu[id] = true; continue }
+      var classe = vvarNom(v), sub = String(v.subDefinition.subName)
+      if (!VVAR_TAILLES[classe] || VVAR.garde.indexOf(sub) >= 0) { VVAR.vu[id] = true; continue }
       var x = v.position.x, y = v.position.y, z = v.position.z
-      if (Math.abs(x - TAXI.col[0]) < 30 && Math.abs(z - TAXI.col[2]) < 30) continue
       if (!force) {
         var pres = false
         server.players.forEach(p => { if (p.distanceToSqr(x, y, z) < VVAR.loinJoueur * VVAR.loinJoueur) pres = true })
         if (pres) continue
       }
+      if (rmtsMoteur(v) != null || !vvarManqueRoue(v)) continue
+      if (proprios[id] || vcleRallye(server, id)) continue
+      if (Math.abs(x - TAXI.col[0]) < 30 && Math.abs(z - TAXI.col[2]) < 30) continue
       var lieu = vvarLieu(level, x, y, z)
+      if (!lieu) continue
       var choix = vvarTirer(classe, lieu, id, VVAR_TAILLES[classe][0], VVAR_TAILLES[classe][1])
       if (!choix) { VVAR.vu[id] = true; continue }
+      VVAR.vu[id] = true   // quoi qu'il arrive, on ne retente pas ce véhicule à chaque passage
       if (vvarRemplacer(server, v, choix, id)) {
         faits++
         console.info('[Atheria variété] ' + classe + sub + ' (' + lieu + ') -> ' + choix.modele + ' ' + choix.sub + ' à ' + Math.round(x) + ' ' + Math.round(y) + ' ' + Math.round(z))
       }
-    } catch (e) { console.warn('[Atheria variété] ' + e) }
+    } catch (e) { try { VVAR.vu[String(v.uniqueUUID)] = true } catch (e2) { }; console.warn('[Atheria variété] ' + e) }
   }
   return faits
 }
 
 ServerEvents.tick(event => {
   var server = event.server
-  if (server.tickCount % VVAR.periode != 17 || server.players.isEmpty()) return
+  if (server.tickCount % VVAR.periode != 7 || server.players.isEmpty()) return
   try { vvarPasse(server, false) } catch (e) { console.warn('[Atheria variété] passe ' + e) }
 })
