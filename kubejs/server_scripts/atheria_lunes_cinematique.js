@@ -411,6 +411,8 @@ function lcLancer(p, idLune) {
   if (!LCINE.Protection.lancerCinematique(p, nom)) return false
   if (typeof atheriaCineProteger == 'function') atheriaCineProteger(p, 1) // invulnérable dès ce tick, Récit prend le relais
   lcRenforts(p.server, p.level, r.renfort)
+  // musique de la lune de sang (sans soirée live en cours, qui garde la sienne)
+  if ((LCINE_LUNES[idLune] || {}).genre == 'sang' && typeof atheriaLiveEtat === 'function' && !atheriaLiveEtat(p.server)) p.sendData('atheria_musique', { m: 'lune_sang' })
   console.info('[Atheria] cinématique de lune ' + idLune + ' pour ' + p.username + ' (' + r.scenario.plans.length + ' plans' + (r.renfort ? ', renforts ' + r.renfort.vagues.join('+') : '') + ')')
   return true
 }
