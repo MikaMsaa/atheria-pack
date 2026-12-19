@@ -50,12 +50,32 @@ ServerEvents.tick(event => {
   })
 })
 
+// musique de la horde (hors soirée live, qui garde la sienne) : au début de la horde, puis « stop » à la fin ;
+// un joueur qui se connecte pendant la horde la reçoit aussi
+var SONS_HORDE = { active: false, envoye: {} }
+ServerEvents.tick(event => {
+  var server = event.server
+  if (server.tickCount % 40 != 23 || typeof atheriaHordeActive !== 'function') return
+  if (typeof atheriaLiveEtat === 'function' && atheriaLiveEtat(server)) return
+  var h = atheriaHordeActive(server)
+  if (!h && !SONS_HORDE.active) return
+  if (!h) { SONS_HORDE.active = false; SONS_HORDE.envoye = {}; atheriaSonsMusiqueTous(server, 'stop'); return }
+  SONS_HORDE.active = true
+  server.players.forEach(p => {
+    var k = '' + p.username
+    if (SONS_HORDE.envoye[k]) return
+    SONS_HORDE.envoye[k] = true
+    p.sendData('atheria_musique', { m: 'horde' })
+  })
+})
+PlayerEvents.loggedOut(event => { delete SONS_HORDE.envoye['' + event.player.username] })
+
 // reconnexion ou changement de monde : on renvoie la zone au prochain passage
 PlayerEvents.loggedIn(event => { delete SONS_ZONES.derniere['' + event.player.username] })
 PlayerEvents.loggedOut(event => { delete SONS_ZONES.derniere['' + event.player.username] })
 PlayerEvents.respawned(event => { delete SONS_ZONES.derniere['' + event.player.username] })
 
-// musique des soirées live (appelée par atheria_live.js) : tension, calme, course, fin, stop
+// musique des moments (soirées live, attaque, chapitre, horde) : un moment de client_scripts/atheria_sons.js, ou stop
 function atheriaSonsMusiqueTous(server, humeur) {
   server.players.forEach(p => p.sendData('atheria_musique', { m: humeur }))
 }

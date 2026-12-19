@@ -19,9 +19,9 @@ var LIVE = {
   defs: {},
   faux: []                 // faux joueurs des essais (jamais en jeu normal)
 }
-// musique de chaque soirée (atheria_sons.js) : tension par défaut ; plus calme pour le marché et la chasse aux puffs,
-// rythmée pour le rallye. Elle joue sur le curseur « Musique » de chaque joueur.
-var LIVE_MUSIQUES = { marche: 'calme', puffs: 'calme', rallye: 'course' }
+// musique de chaque soirée (moments de kubejs/client_scripts/atheria_sons.js, pistes atheria:musique.evt.* de sounds.json) :
+// « action » par défaut (convoi, barge, portes, assaut, Zamani). Elle joue sur le curseur « Musique » de chaque joueur.
+var LIVE_MUSIQUES = { marche: 'calme_soiree', puffs: 'calme_soiree', rallye: 'rallye', tournoi: 'tournoi', premiere_nuit: 'premiere_nuit', siege: 'siege_vagues' }
 
 function atheriaLiveMusique(server, e, humeur) {
   if (typeof atheriaSonsMusiqueTous !== 'function') return

@@ -31,6 +31,7 @@ var VIE = {
   calme: {},           // clé (habitant ou paire) -> tick à partir duquel il peut reparler / retravailler
   blesse: {},          // joueur -> tick de la dernière blessure
   moment: {},          // ville -> moment de la journée au dernier passage (cloches)
+  groupe: {},          // ville -> tick du prochain segment du groupe électrogène
   apres: {}            // ville -> tick de fin du dernier danger (réparations, puis la vie reprend peu à peu)
 }
 // au poste : une radio grésille ; un blessé gémit ; un pêcheur lance sa ligne
@@ -136,6 +137,19 @@ function vieCloches(server, v, moment, enAlerte) {
     ' run playsound atheria:vie.gong block @a[distance=..160] ~ ~ ~ 2.5 ' + (moment == 'nuit' ? '0.6' : '0.75')))
 }
 
+function vieDehors(level, ent) { return level.canSeeSky(ent.blockPosition().above()) }
+
+// la nuit, le groupe électrogène du district (Longoni est éclairé) ronronne au centre ; coupé pendant une alerte
+// segments de 12 s fondus, relancés toutes les 9,5 s : jamais de boucle audible. Volume 1,75 = portée de 28 blocs
+// (16 x 1,75) ; le niveau entendu reste celui de sounds.json (0,55), le jeu plafonne le gain à 1.
+function vieGroupe(server, v, nuit, enAlerte) {
+  if (v.nom != 'longoni' || !nuit || enAlerte || VIE.pas < (VIE.groupe[v.nom] || 0)) return
+  VIE.groupe[v.nom] = VIE.pas + 190
+  var z = v.zone, cx = (z[0] + z[2]) / 2, cz = (z[1] + z[3]) / 2
+  var y = server.overworld().getHeight(Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types').MOTION_BLOCKING_NO_LEAVES, Math.floor(cx), Math.floor(cz)) + 1
+  server.runCommandSilent('execute in minecraft:overworld positioned ' + cx + ' ' + y + ' ' + cz + ' run playsound atheria:vie.groupe block @a[distance=..30] ~ ~ ~ 1.75 ' + vieAlea(0.98, 1.02).toFixed(2))
+}
+
 function vieVille(server, v, joueurs) {
   var e = HAB.etat[v.nom]
   if (!e || !e.actif) return
@@ -149,6 +163,9 @@ function vieVille(server, v, joueurs) {
   var depuis = VIE.apres[v.nom] ? t - VIE.apres[v.nom].t : 1e9, reprise = Math.min(1, depuis / 6000)
   var reparer = VIE.apres[v.nom] && VIE.apres[v.nom].horde && depuis < 3600
   vieCloches(server, v, moment, enAlerte)
+  vieGroupe(server, v, nuit, enAlerte)
+  // sous la pluie, personne ne travaille ni ne bavarde à découvert
+  var pluie = level.isRaining()
   joueurs.forEach(p => {
     if (VIE.blesse['' + p.username] > t - 200) return
     var r = VIE.rayonJoueur, r2 = r * r, proches = []
@@ -193,7 +210,7 @@ function vieVille(server, v, joueurs) {
     if (Math.random() > reprise) return
     // travaux, de jour
     if (!nuit) proches.forEach(q => {
-      if (q.sorte != 'travail' || !q.arret) return
+      if (q.sorte != 'travail' || !q.arret || (pluie && vieDehors(level, q.e))) return
       var genre = VIE_TRAVAUX[q.groupe]
       if (!genre || !vieDispo('t:' + q.h[0], t) || !vieDispo(q.h[0], t)) return
       if (Math.random() < 0.5) vieTravail(server, v, q.h, q.e, genre)
@@ -206,12 +223,13 @@ function vieVille(server, v, joueurs) {
       for (var i = 0; i < libres.length && !faite; i++) for (var j = i + 1; j < libres.length && !faite; j++) {
         var a = libres[i], b = libres[j]
         if (a.e.distanceToSqr(b.e) > VIE.pres * VIE.pres || !vieDispo([a.h[0], b.h[0]].sort().join('+'), t)) continue
+        if (pluie && (vieDehors(level, a.e) || vieDehors(level, b.e))) continue
         if (Math.random() < (arme ? 0.2 : 0.4)) { vieConversation(server, v, a, b, nuit, voixF); faite = true }
       }
     }
     // foule : 6 personnes ou plus autour du joueur, de jour : un murmure diffus, porté par les gens présents
     var nb = proches.filter(q => !q.garde || q.arret).length
-    if (!nuit && nb >= 6 && vieDispo('f:' + v.nom + ':' + p.username, t)) {
+    if (!nuit && !pluie && nb >= 6 && vieDispo('f:' + v.nom + ':' + p.username, t)) {
       VIE.calme['f:' + v.nom + ':' + p.username] = t + Math.floor(vieAlea(VIE.pauseFoule[0], VIE.pauseFoule[1]) * 12 / Math.min(12, nb))
       var q = proches[Math.floor(Math.random() * proches.length)]
       vieJouer(server, 'atheria:vie.parle', 'neutral', q.e.x, q.e.y, q.e.z, 0.15 + 0.01 * Math.min(10, nb), q.voix + vieAlea(-0.05, 0.05))
