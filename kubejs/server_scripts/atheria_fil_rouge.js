@@ -521,7 +521,9 @@ function atheriaFilPassages(p, l) {
   var pts = [[p.x, p.y, p.z]]
   var v = (typeof HAB === 'object' && HAB.villes) ? HAB.villes.longoni : null
   if (v && v.reseau && typeof atheriaHabEtapeReseau === 'function') {
-    var ty = lcSol(p.level, l[0], l[1])
+    // 19/12 (Mika : « le point s'affiche tout en haut ») : la hauteur donnée à la main d'abord ; celle de la carte des
+    // hauteurs est le toit du conteneur pour le tableau d'échange, et la piste finissait dessus
+    var ty = l[6] != null ? Math.floor(l[6]) : lcSol(p.level, l[0], l[1])
     var cur = { x: p.x, y: p.y, z: p.z }, parcouru = 0
     for (var i = 0; i < 6 && parcouru < FIL.piste.longueur + 10; i++) {
       var nx = atheriaHabEtapeReseau(v, cur, l[0] + 0.5, ty, l[1] + 0.5, false)
@@ -598,6 +600,8 @@ function atheriaFilPiste(p, hex, demande) {
     if (d < 0.01) continue
     for (var t = (i == 1 ? 1.6 : 0); t < d && reste > 0; t += FIL.piste.pas) {
       var x = a[0] + dx * t / d, z = a[2] + dz * t / d
+      // un objet (tableau, panneau, coffre) est un bloc plein : pas de point dans son bloc, le sol le plus proche y est un toit
+      if (!l[3] && l[6] != null && Math.abs(x - l[0] - 0.5) < 1 && Math.abs(z - l[1] - 0.5) < 1) { reste = 0; break }
       var yy = atheriaFilSolPiste(level, x, y, z)
       if (yy == null) { reste = 0; break }   // vide, eau profonde, falaise : la piste s'arrête là, la boussole prend le relais
       y = yy

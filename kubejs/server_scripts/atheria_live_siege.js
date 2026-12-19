@@ -776,6 +776,7 @@ function siegePresentation(ctx, v) {
     var boss = siegeCreer(ctx, SIEGE.boss, pb, ['siege_boss', 'siege_bouclier', 'siege_figurant', 'siege_c_sud'], true)
     if (boss) {
       uuid = String(boss.uuid); cible = pb
+      siegeBossVuDeLoin(ctx, boss)
       var n = siegeEffectif(ctx), pv = Math.min(1700, 500 + 130 * (n - 1))
       d.bossPv = pv
       ctx.server.runCommandSilent('data merge entity ' + uuid + ' {Rotation:[180f,0f],attributes:[{id:"minecraft:generic.max_health",base:' + pv + '.0d}],Health:' + pv + '.0f}')
@@ -793,6 +794,9 @@ function siegePresentation(ctx, v) {
   }
   // de nuit, une fusée éclairante devant la vedette : on la voit
   if (v >= 2 && !vague.boss && cible) siegeFusee(ctx, cible[0] + 1.5, cible[2] - 3, 60)
+  // l'Obusier aussi (Mika 19/12) : les premières lueurs ne suffisent pas, encore moins avec le shader. Deux fusées devant
+  // lui, côté porte, pour tout le combat (il ne quitte pas sa place).
+  if (vague.boss && cible) { siegeFusee(ctx, cible[0] - 5, cible[2] - 6, 900); siegeFusee(ctx, cible[0] + 5, cible[2] - 6, 900) }
   d.vedette = uuid
   var lance = 0
   if (typeof siegeCineVague === 'function') siegeJoueurs(ctx).forEach(p => { if (siegeCineVague(ctx, p, v, uuid, cible, duree)) lance++ })
@@ -1930,6 +1934,17 @@ function siegeMissionFin(ctx) {
 }
 
 // ---------- le boss : l'Obusier ----------
+// 19/12 (Mika : dans son film, « l'Obusier est invisible ») : un client ne reçoit l'Obusier qu'à moins de 80 blocs de son
+// joueur (portée fixée par son mod), et il attend à 60 blocs du pied de la porte. Derrière la porte, on filmait une avenue
+// vide, puis on tirait sur un boss qu'on ne voyait pas. Le jeu suit une monture aussi loin que le plus lointain de ses
+// passagers : un affichage vide posé sur lui (rien à voir, rien à toucher, portée 160 blocs) le montre à toute la porte.
+function siegeBossVuDeLoin(ctx, boss) {
+  var u = String(boss.uuid), s = ctx.server
+  s.runCommandSilent('kill @e[tag=' + ctx.marque + ',tag=siege_boss_vu]')
+  s.runCommandSilent('execute in minecraft:overworld positioned ' + boss.x + ' ' + boss.y + ' ' + boss.z + ' run summon minecraft:block_display ~ ~ ~ {Tags:["atheria_live","' + ctx.marque + '","siege_boss_vu"]}')
+  s.runCommandSilent('execute in minecraft:overworld positioned ' + boss.x + ' ' + boss.y + ' ' + boss.z + ' run ride @e[type=minecraft:block_display,tag=siege_boss_vu,distance=..2,limit=1,sort=nearest] mount ' + u)
+}
+
 function siegeBossDebut(ctx) {
   var d = ctx.d
   d.boss = { bouclier: true, seuils: [0.66, 0.33], perdu: 0, pv: d.bossPv || 500, x: 2489.5, y: 66, z: -2871.5, escortes: 0 }
@@ -1971,6 +1986,7 @@ function siegeBossTick(ctx, mobs) {
     if (b.perdu >= 8) {
       b.perdu = 0
       var nb = siegeCreer(ctx, SIEGE.boss, [b.x, b.y, b.z], ['siege_boss', 'siege_c_sud'].concat(b.bouclier ? ['siege_bouclier'] : []))
+      if (nb) siegeBossVuDeLoin(ctx, nb)
       if (nb) ctx.server.runCommandSilent('data merge entity ' + nb.uuid + ' {attributes:[{id:"minecraft:generic.max_health",base:' + (d.bossPv || 500) + '.0d}],Health:' + Math.max(20, Math.round(b.pv)) + '.0f}')
     }
     return
@@ -2017,6 +2033,7 @@ function siegeBossMort(ctx, p) {
   var d = ctx.d
   if (d.bossMort) return
   d.bossMort = true
+  ctx.server.runCommandSilent('kill @e[tag=' + ctx.marque + ',tag=siege_boss_vu]')
   siegeRetirerBombes(ctx)
   ctx.etat.inscrits.forEach(k => ctx.score(k, 100))
   if (p && p.isPlayer()) siegeMedaille(ctx, p, 'coup_de_grace', 'Médaille « Coup de grâce » : c\'est toi qui as achevé l\'Obusier.')

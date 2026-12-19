@@ -887,7 +887,7 @@
 	#Compatibility flag only. Must remain false: distant gunshots never fall back to Minecraft vanilla sounds.
 	useVanillaSoundsFallback = false
 	#Log distant gunshot dispatch details for troubleshooting. Can also be toggled with /taczbreach distantgunshots debug.
-	debugDistantGunshots = true
+	debugDistantGunshots = false
 
 [weapon_hud]
 	#Show the client-side 'Weapon Condition: x%' HUD text while holding worn weapons.

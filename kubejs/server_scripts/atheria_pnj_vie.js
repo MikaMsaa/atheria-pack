@@ -81,6 +81,14 @@ function vieAller(e, x, y, z, v) {
   try { return e.getNavigation().moveTo(x, y, z, v) } catch (x1) { return false }
 }
 
+// le joueur est-il dans un dialogue ou une cinématique du Récit ?
+function vieEnDialogue(p) {
+  try {
+    if (!PNJVIE.Protection) PNJVIE.Protection = Java.loadClass('fr.atheria.recit.Protection')
+    return !!PNJVIE.Protection.protege(p)
+  } catch (x) { return false }
+}
+
 function vieArreter(e) { try { e.getNavigation().stop() } catch (x) {} }
 
 function vieRegarder(e, yaw) {
@@ -256,6 +264,15 @@ function vieTour(server) {
     var e = vieTrouver(level, tag, f, st)
     if (!e) return
     if (!f.routine) vieAutoRoutine(level, f)
+
+    // 19/12 (Mika : « bug de caméra quand on interagit avec Bakoutoubo depuis une case ») : un joueur lui parle, dialogue
+    // ouvert au clic pendant sa routine. Il repartait vers son point suivant au milieu de la conversation et la caméra
+    // du dialogue le suivait à travers les murs. Tant qu'un joueur tout proche est en dialogue, il reste et le regarde.
+    if (st.mode == 'routine' || st.mode == 'retour') {
+      var causeur = null
+      proches.forEach(p => { if (!causeur && p.distanceToSqr(e) < 144 && vieEnDialogue(p)) causeur = p })
+      if (causeur) { vieArreter(e); vieRegarderVers(e, causeur); st.marche = 0; return }
+    }
 
     // accueil : le joueur le plus proche qui ne l'a jamais rencontré
     if (f.accueil && (st.mode == 'routine' || st.mode == 'retour')) {

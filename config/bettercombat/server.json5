@@ -6,7 +6,8 @@
 	   - `0.5` (default, fast paced attack initiation) upswing typically lasts 25% of the attack cooldown
 	   - `1.0` (classic setting, realistic attack initiation) upswing typically lasts 50% of the attack cooldown
 	*/
-	"upswing_multiplier": 0.5,
+	// Atheria (Mika 19/12, « légère latence quand on attaque ») : 0.25 au lieu de 0.5, le coup part 2 fois plus tôt après le clic
+	"upswing_multiplier": 0.25,
 	// Bypass damage receive throttling of LivingEntity from player attacks.
 	"allow_fast_attacks": true,
 	// Allows client-side target search and server-side attack request execution against currently mounted entity of the player
