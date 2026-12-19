@@ -35,7 +35,7 @@ StartupEvents.registry('item', event => {
   event.create('atheria:kit_analyse').displayName("Kit d'analyse").texture("atheria:item/kit_analyse").maxStackSize(1)
   event.create('atheria:fusee_eclairante').displayName("Fusée éclairante").texture("atheria:item/fusee_eclairante").maxStackSize(16)
   event.create('atheria:cendre_grise').displayName("Cendre grise").texture("atheria:item/cendre_grise").maxStackSize(16)
-  event.create('atheria:decoction_fundi').displayName("Décoction du Foundi").texture("atheria:item/decoction_fundi").maxStackSize(8).food(food => { food.nutrition(0).saturation(0.0).eatSeconds(2).alwaysEdible().effect("minecraft:water_breathing", 600, 0, 1.0).effect("minecraft:resistance", 600, 0, 1.0) })
+  event.create('atheria:decoction_fundi').displayName("Décoction du Foundi").texture("atheria:item/decoction_fundi").maxStackSize(8).food(food => { food.nutrition(0).saturation(0.0).eatSeconds(2).alwaysEdible().effect("minecraft:water_breathing", 900, 0, 1.0).effect("minecraft:resistance", 900, 0, 1.0) })
   event.create('atheria:dessin_hajar').displayName("Dessin de Hajar").texture("atheria:item/dessin_hajar").maxStackSize(1).rarity("rare")
   event.create('atheria:badge_somaco').displayName("Badge Somaco (Idriss, stagiaire)").texture("atheria:item/badge_somaco").maxStackSize(1).rarity("uncommon")
   event.create('atheria:cassette_salto').displayName("Cassettes de Salto").texture("atheria:item/cassette_salto").maxStackSize(1).rarity("epic")

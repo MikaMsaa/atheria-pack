@@ -798,7 +798,7 @@ function siegePresentation(ctx, v) {
   if (typeof siegeCineVague === 'function') siegeJoueurs(ctx).forEach(p => { if (siegeCineVague(ctx, p, v, uuid, cible, duree)) lance++ })
   d.finPresentation = ctx.secondes + (lance ? duree + 3 : 3)
   if (!lance) ctx.banniere('danger', 'Vague ' + (v + 1) + ' sur ' + SIEGE_VAGUES.length, vague.nom, vague.texte, siegeJoueurs(ctx))
-  if (typeof atheriaLiveMusique === 'function') atheriaLiveMusique(ctx.server, ctx.etat, 'tension')
+  if (typeof atheriaLiveMusique === 'function') atheriaLiveMusique(ctx.server, ctx.etat, vague.boss ? 'siege_boss' : 'siege_vagues')
   siegeGardesGeste(ctx, SIEGE_GESTES.alerte, 1, 40)
 }
 
@@ -1228,7 +1228,7 @@ function siegeFinDebut(ctx, victoire) {
   if (!lance) ctx.banniere(victoire ? 'fin' : 'danger', 'L\'attaque de Longoni', victoire ? 'Le district a tenu' : 'La porte a cédé',
     victoire ? 'L\'Obusier est tombé. La porte du district tient à ' + d.integrite + ' %.' : 'La PAF se replie derrière le second mur. Longoni compte ses blessés.', siegeJoueurs(ctx))
   d.finFilm = ctx.secondes + duree + 2
-  if (typeof atheriaLiveMusique === 'function') atheriaLiveMusique(ctx.server, ctx.etat, victoire ? 'fin' : 'calme')
+  if (typeof atheriaLiveMusique === 'function') atheriaLiveMusique(ctx.server, ctx.etat, victoire ? 'siege_victoire' : 'siege_defaite')
   // tout le monde joue la fin : les gardes sur le mur, les habitants dans Longoni, les joueurs devant la porte au moment du podium
   siegeBarresRetirer(ctx.server); d.bbPorte = null; d.bbBoss = null
   var server = ctx.server, gestes = victoire ? SIEGE_GESTES.victoire : SIEGE_GESTES.defaite
@@ -1350,7 +1350,7 @@ function atheriaSiegeLancer(server) {
   SIEGE_VIF.actif = true; SIEGE_VIF.marque = ctx.marque; SIEGE_VIF.heure = true; SIEGE_VIF.abords = true; SIEGE_VIF.chemin = true
   try { siegeDebut(ctx) } catch (x) { console.error('[Atheria siège] début : ' + x); atheriaLiveEcrire(server, null); siegeNettoyer(ctx); return 'Le lancement a échoué : ' + x }
   atheriaLiveEcrire(server, e)
-  atheriaLiveMusique(server, e, 'tension')
+  atheriaLiveMusique(server, e, 'siege_vagues')
   atheriaLiveEcrire(server, e)
   return 'L\'attaque de Longoni est lancée : tout le monde est amené à la porte du district.'
 }

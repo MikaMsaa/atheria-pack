@@ -9,7 +9,7 @@ var BALISES_ENVOI = {}   // uuid -> [json, heure]
 function atheriaBalisesDe(p) {
   var l = []
   if (String(p.level.dimension) != 'minecraft:overworld') return l
-  ;[typeof atheriaLargBalises === 'function' ? atheriaLargBalises : null, typeof atheriaApBalises === 'function' ? atheriaApBalises : null].forEach(f => {
+  ;[typeof atheriaLargBalises === 'function' ? atheriaLargBalises : null, typeof atheriaApBalises === 'function' ? atheriaApBalises : null, typeof atheriaVehBalises === 'function' ? atheriaVehBalises : null, typeof atheriaReperesBalises === 'function' ? atheriaReperesBalises : null].forEach(f => {
     if (!f) return
     try { f(p).forEach(b => l.push(b)) } catch (x) { console.warn('[Atheria balises] ' + x) }
   })

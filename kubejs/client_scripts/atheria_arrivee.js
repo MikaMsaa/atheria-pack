@@ -25,3 +25,19 @@ ClientEvents.tick(event => {
     console.error('[Atheria arrivée] ' + e)
   }
 })
+
+// La une du journal à la connexion (Mika 18/12) : le serveur tient le joueur à l'abri tant qu'elle est ouverte.
+// On le prévient dès qu'elle est fermée (bouton, Échap), ou au bout de 3 s si elle n'a pas pu s'ouvrir.
+var atheriaJournalUne = { attente: 0, vue: false }
+NetworkEvents.dataReceived('atheria_journal_ouvert', event => { atheriaJournalUne.attente = Date.now(); atheriaJournalUne.vue = false })
+ClientEvents.tick(event => {
+  if (!atheriaJournalUne.attente) return
+  var p = Client.player
+  if (!p) { atheriaJournalUne.attente = 0; return }
+  var ouverte = Client.screen != null && /fr\.atheria\.hud\.Menus/.test('' + Client.screen)
+  if (ouverte) { atheriaJournalUne.vue = true; return }
+  if (atheriaJournalUne.vue || Date.now() - atheriaJournalUne.attente > 3000) {
+    atheriaJournalUne.attente = 0
+    p.sendData('atheria_journal_ferme', {})
+  }
+})

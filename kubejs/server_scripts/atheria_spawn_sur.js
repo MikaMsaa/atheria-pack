@@ -51,6 +51,8 @@ function atheriaCreatureInterdite(e) {
     if (e == null || e.isPlayer() || !e.isLiving()) return false
     if (ZONES_SURES_GARDES.test('' + e.type)) return false
     if (e.tags.contains('ahab') || e.tags.contains('atheria_pnj')) return false
+    // un animal apprivoisé (le chien gardé à la porte du district, un chat, un cheval) entre avec son joueur
+    if (typeof e.getOwnerUUID == 'function' && e.getOwnerUUID() != null) return false
     return true
   } catch (err) {
     return false

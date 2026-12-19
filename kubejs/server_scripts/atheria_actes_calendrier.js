@@ -101,6 +101,7 @@ function actesChapitresAppliquer(server, t) {
     var c = ACTES.chapitres.filter(x => x.n == niveau)[0]
     if (c && t >= ACTES.ouverture && typeof atheriaHudBanniereTous === 'function') {
       atheriaHudBanniereTous(server, 'evenement', 'Histoire', c.nom + ' ouvert', c.titre + '. Ouvre ton carnet de quêtes pour la suite.')
+      if (typeof atheriaSonsMusiqueTous === 'function' && !(typeof atheriaLiveEtat === 'function' && atheriaLiveEtat(server))) atheriaSonsMusiqueTous(server, 'chapitre')
       console.info('[actes] ' + c.nom + ' ouvert')
     }
   }

@@ -333,18 +333,11 @@
 				auto: "invisible"
 				type: "command"
 			}]
-			tasks: [
-				{
-					consume_items: true
-					id: "08BB3E436FAD7C19"
-					item: { count: 1, id: "atheria:decoction_fundi" }
-					type: "item"
-				}
-				{
-					id: "4B002E49FBF1D50A"
-					type: "checkmark"
-				}
-			]
+			tasks: [{
+				icon: { id: "atheria:decoction_fundi" }
+				id: "4B002E49FBF1D50A"
+				type: "custom"
+			}]
 			x: 10.0d
 			y: -2.0d
 		}

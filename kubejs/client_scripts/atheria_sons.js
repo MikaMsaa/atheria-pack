@@ -3,8 +3,13 @@
 //  - Ambiance : segments de 12 s (5 variantes, fondus de 2,5 s) relancés toutes les 9,5 s, qui se chevauchent :
 //    jamais de boucle audible, entrée et sortie en fondu. Sons faits maison (outil de synthèse du projet), libres de droits.
 //  - Accents rares (corbeaux, métal, gravats, infecté lointain) : 1 toutes les 35 à 90 s, jamais deux fois le même de suite.
-//  - Musique des soirées live : pistes du jeu ramenées au niveau de la musique normale, 1 à 2 min de silence entre deux.
-//    La musique normale du jeu se tait pendant ce temps.
+//  - Musique de fond (Mika 18/12 : « ne pas ressentir de vide ») : elle suit la situation du joueur (jour, nuit, refuge,
+//    ruines dangereuses, sous terre) et remplace la liste de Minecraft (music.game est vide dans kubejs/assets/minecraft).
+//    2 à 5 min de silence entre deux pistes. Zone rouge et zone contaminée : aucune musique, le silence fait peur.
+//    Monstre agressif tout près : pas de nouvelle piste.
+//  - Musique des moments (soirées live, attaque de Longoni, horde, lune de sang, chapitre) : le serveur envoie
+//    'atheria_musique' {m: <moment>} ; chaque moment = un événement atheria:musique.evt.<moment> de sounds.json, à
+//    remplacer par la piste choisie par Mika. Elle passe devant la musique de fond.
 // Les accents passent par des événements atheria:accent.* sans sous-titre : pas de faux « Un husk grogne » à l'écran.
 // Réglages du joueur : curseur « Ambiance/Environnement » pour les ambiances et accents, « Musique » pour les soirées
 // (Options > Musique et sons). En plus, kubejs/config/atheria_sons.json : ambiances, accents, musique_live (0 à 1).
@@ -24,13 +29,33 @@ var ATHERIA_SONS_BASE = {
              ['atheria:accent.chaine', 0.5, 0.45, 0.6, 9], ['atheria:accent.rafale', 0.22, 0.85, 0.95, 0]],
     gaz:    [['atheria:accent.bulles', 0.3, 0.5, 0.65, 8], ['atheria:accent.sifflement', 0.12, 0.45, 0.55, 9]]
   },
-  musiques: {
-    // pistes du jeu (les joueurs les ont déjà), choisies hors de la rotation normale quand c'est possible
-    tension: ['atheria:musique.live.precipice', 'atheria:musique.live.rubedo', 'atheria:musique.live.chrysopoeia', 'atheria:musique.live.deeper', 'atheria:musique.live.eld_unknown'],
-    calme: ['atheria:musique.live.comforting_memories', 'atheria:musique.live.featherfall', 'atheria:musique.live.echo_in_the_wind'],
-    course: ['atheria:musique.live.creator', 'atheria:musique.live.otherside', 'atheria:musique.live.precipice'],
-    fin: ['atheria:musique.live.relic']
+  // musique de fond par situation (pistes du jeu, volumes ramenés à -18,5 LUFS dans sounds.json)
+  fonds: {
+    jour: ['atheria:musique.live.echo_in_the_wind', 'atheria:musique.live.left_to_bloom', 'atheria:musique.fond.one_more_day',
+           'atheria:musique.fond.wending', 'atheria:musique.live.featherfall', 'atheria:musique.live.comforting_memories', 'atheria:musique.fond.a_familiar_room'],
+    refuge: ['atheria:musique.live.comforting_memories', 'atheria:musique.fond.a_familiar_room', 'atheria:musique.fond.one_more_day', 'atheria:musique.live.left_to_bloom'],
+    nuit: ['atheria:musique.live.eld_unknown', 'atheria:musique.live.deeper', 'atheria:musique.fond.ancestry', 'atheria:musique.fond.labyrinthine',
+           'atheria:musique.fond.so_below', 'atheria:musique.live.echo_in_the_wind'],
+    danger: ['atheria:musique.live.eld_unknown', 'atheria:musique.fond.labyrinthine', 'atheria:musique.fond.so_below', 'atheria:musique.live.deeper'],
+    grotte: ['atheria:musique.fond.ancestry', 'atheria:musique.live.deeper', 'atheria:musique.fond.so_below', 'atheria:musique.fond.labyrinthine', 'atheria:musique.live.eld_unknown']
   },
+  // moments : [boucle, pause min, pause max en ticks entre deux passages]. Une piste de Mika faite pour boucler : pause 20.
+  moments: {
+    siege_vagues: [true, 400, 900], siege_boss: [true, 200, 400], siege_victoire: [false], siege_defaite: [false],
+    horde: [true, 600, 1200], lune_sang: [false], chapitre: [false], premiere_nuit: [true, 1200, 2400],
+    rallye: [true, 200, 400], tournoi: [true, 600, 1200], action: [true, 1200, 2400], calme_soiree: [true, 1200, 2400], fin_soiree: [false]
+  },
+  prioritaires: ['siege_boss', 'siege_victoire', 'siege_defaite', 'horde', 'lune_sang', 'chapitre'],
+  // anciens noms envoyés par les scripts de soirée
+  alias: { tension: 'action', calme: 'calme_soiree', course: 'rallye', fin: 'fin_soiree' },
+  fondSilenceMin: 2400, fondSilenceMax: 6000, fondPremier: 600,
+  // vie de l'île selon l'heure (Mika 18/12) : [son, volume, hauteur min, max, distance, heure début, heure fin, nombre de cris]
+  // chiens errants au lever et à la tombée du jour, roussettes au crépuscule, un chien qui hurle au loin la nuit.
+  // Jamais en zone rouge ni contaminée, ni sous terre. Sous la pluie : seulement les gouttes, à l'abri.
+  ile: [['atheria:ile.chien', 0.22, 0.85, 1.05, 34, 22800, 1500, 3], ['atheria:ile.chien', 0.2, 0.85, 1.05, 34, 11500, 13500, 3],
+        ['atheria:ile.roussette', 0.14, 0.5, 0.65, 14, 11800, 14200, 4], ['atheria:ile.chien_hurle', 0.1, 0.9, 1.0, 48, 14500, 21500, 1]],
+  ileMin: 500, ileMax: 1400,
+  goutte: ['atheria:ile.goutte', 0.3, 0.9, 1.1, 3],
   segmentTicks: 190,           // 9,5 s : le segment suivant démarre pendant le fondu de sortie du précédent
   accentMin: 700, accentMax: 1800,
   silenceMin: 1200, silenceMax: 2400,
@@ -39,15 +64,16 @@ var ATHERIA_SONS_BASE = {
 var ATHERIA_SONS = {
   zone: '', prochainLit: 0, prochainAccent: 0, dernierAccent: -1, tick: 0, dedans: false,
   humeur: '', piste: null, prochainePiste: 0, dernierePiste: '', fin: false,
+  fond: null, prochainFond: 0, dernierFond: '', menace: false, prochainIle: 0, prochaineGoutte: 0,
   reglages: null
 }
 
 function atheriaSonsReglages() {
   if (ATHERIA_SONS.reglages) return ATHERIA_SONS.reglages
-  var r = { ambiances: 1, accents: 1, musique_live: 1 }
+  var r = { ambiances: 1, accents: 1, musique_live: 1, musique_fond: 1 }
   try {
     var lu = JsonIO.read(ATHERIA_SONS_FICHIER)
-    if (lu) ['ambiances', 'accents', 'musique_live'].forEach(k => { if (lu[k] != null) r[k] = Math.max(0, Math.min(1, Number(lu[k]))) })
+    if (lu) ['ambiances', 'accents', 'musique_live', 'musique_fond'].forEach(k => { if (lu[k] != null) r[k] = Math.max(0, Math.min(1, Number(lu[k]))) })
     else JsonIO.write(ATHERIA_SONS_FICHIER, r)
   } catch (e) { console.warn('[Atheria sons] réglages : ' + e) }
   ATHERIA_SONS.reglages = r
@@ -95,46 +121,120 @@ function atheriaSonsAccent(t, p) {
   atheriaSonsJouer(a[0], 'AMBIENT', v, h, p.x + Math.cos(ang) * d, p.y + atheriaSonsAleatoire(1, 4), p.z + Math.sin(ang) * d, false, true)
 }
 
+function atheriaSonsHeure(h, a, b) { return a <= b ? (h >= a && h < b) : (h >= a || h < b) }
+
+function atheriaSonsIle(t, p) {
+  var s = ATHERIA_SONS, z = s.zone, lvl = Client.level, B = ATHERIA_SONS_BASE
+  if (z == 'rouge' || z == 'gaz' || p.y < 50) return
+  var vol = atheriaSonsReglages().accents
+  if (lvl.isRaining()) {
+    // à l'abri sous la pluie : quelques gouttes qui tombent du toit, tout près
+    if (!s.dedans || t < s.prochaineGoutte) return
+    s.prochaineGoutte = t + Math.floor(atheriaSonsAleatoire(30, 110))
+    var g = B.goutte, an = Math.random() * Math.PI * 2
+    atheriaSonsJouer(g[0], 'WEATHER', g[1] * vol, atheriaSonsAleatoire(g[2], g[3]), p.x + Math.cos(an) * g[4], p.y + 1.5, p.z + Math.sin(an) * g[4], false, true)
+    return
+  }
+  if (t < s.prochainIle) return
+  s.prochainIle = t + Math.floor(atheriaSonsAleatoire(B.ileMin, B.ileMax))
+  var h = lvl.getDayTime() % 24000
+  var choix = B.ile.filter(a => atheriaSonsHeure(h, a[5], a[6]))
+  if (!choix.length) return
+  var a = choix[Math.floor(Math.random() * choix.length)], n = 1 + Math.floor(Math.random() * a[7])
+  var ang = Math.random() * Math.PI * 2, d = a[4] * atheriaSonsAleatoire(0.7, 1.2), v = a[1] * vol * (s.dedans ? 0.6 : 1)
+  var x = p.x + Math.cos(ang) * d, y = p.y + atheriaSonsAleatoire(2, 8), zz = p.z + Math.sin(ang) * d
+  // plusieurs cris du même endroit, espacés comme un vrai animal
+  for (var i = 0; i < n; i++) {
+    (function (k) {
+      ATHERIA_SONS_ILE_FILE.push([t + k * Math.floor(atheriaSonsAleatoire(12, 30)), a[0], v * atheriaSonsAleatoire(0.85, 1.1), atheriaSonsAleatoire(a[2], a[3]), x, y, zz])
+    })(i)
+  }
+}
+var ATHERIA_SONS_ILE_FILE = []
+function atheriaSonsIleFile(t) {
+  for (var i = ATHERIA_SONS_ILE_FILE.length - 1; i >= 0; i--) {
+    var c = ATHERIA_SONS_ILE_FILE[i]
+    if (c[0] > t) continue
+    ATHERIA_SONS_ILE_FILE.splice(i, 1)
+    atheriaSonsJouer(c[1], 'AMBIENT', c[2], c[3], c[4], c[5], c[6], false, true)
+  }
+}
+
 function atheriaSonsMusique(t) {
   var s = ATHERIA_SONS, mc = Client, sm = mc.getSoundManager()
-  if (!s.humeur) return
-  // la musique normale du jeu se tait pendant la soirée
+  // la musique de situation du jeu (boss, etc.) se tait : c'est ce script qui la remplace
   try {
     var mm = mc.getMusicManager(), sit = mc.getSituationalMusic()
     if (sit && mm.isPlayingMusic(sit)) mm.stopPlaying()
   } catch (e) { }
+  if (!s.humeur) { atheriaSonsFond(t); return }
+  // un moment commence pendant la musique de fond : elle laisse la place
+  if (s.fond && sm.isActive(s.fond)) { sm.stop(s.fond); s.fond = null; s.prochainePiste = Math.max(s.prochainePiste, t + 20) }
   if (s.piste && sm.isActive(s.piste)) return
+  var m = ATHERIA_SONS_BASE.moments[s.humeur] || [false]
   if (s.piste) {
-    // piste finie : silence avant la suivante ; la musique de fin ne joue qu'une fois
+    // piste finie : pause avant la suivante ; un moment qui ne boucle pas, ou la fin demandée : retour à la musique de fond
     s.piste = null
-    if (s.fin) { s.humeur = ''; s.fin = false; return }
-    s.prochainePiste = t + Math.floor(atheriaSonsAleatoire(ATHERIA_SONS_BASE.silenceMin, ATHERIA_SONS_BASE.silenceMax))
+    if (s.fin || !m[0]) { s.humeur = ''; s.fin = false; s.prochainFond = t + Math.floor(atheriaSonsAleatoire(1200, 2400)); return }
+    s.prochainePiste = t + Math.floor(atheriaSonsAleatoire(m[1], m[2]))
     return
   }
   if (t < s.prochainePiste) return
-  var liste = (ATHERIA_SONS_BASE.musiques[s.humeur] || []).filter(x => x != s.dernierePiste)
-  if (!liste.length) liste = ATHERIA_SONS_BASE.musiques[s.humeur] || []
-  if (!liste.length) { s.humeur = ''; return }
-  var id = liste[Math.floor(Math.random() * liste.length)]
-  s.dernierePiste = id
-  s.piste = atheriaSonsJouer(id, 'MUSIC', atheriaSonsReglages().musique_live, 1, 0, 0, 0, true, false)
+  s.piste = atheriaSonsJouer('atheria:musique.evt.' + s.humeur, 'MUSIC', atheriaSonsReglages().musique_live, 1, 0, 0, 0, true, false)
   if (!s.piste) s.humeur = ''
+}
+
+// situation du joueur pour la musique de fond ; '' = silence
+function atheriaSonsSituation() {
+  var z = ATHERIA_SONS.zone, mc = Client, p = mc.player
+  if (z == 'rouge' || z == 'gaz' || ATHERIA_SONS.menace) return ''
+  if (p.y < 50 && ATHERIA_SONS.dedans) return 'grotte'
+  if (z == 'refuge') return 'refuge'
+  var h = mc.level.getDayTime() % 24000
+  if (z == 'danger') return 'danger'
+  return (h > 13000 && h < 23000) ? 'nuit' : 'jour'
+}
+
+function atheriaSonsFond(t) {
+  var s = ATHERIA_SONS, sm = Client.getSoundManager()
+  if (s.fond && sm.isActive(s.fond)) return
+  if (s.fond) { s.fond = null; s.prochainFond = t + Math.floor(atheriaSonsAleatoire(ATHERIA_SONS_BASE.fondSilenceMin, ATHERIA_SONS_BASE.fondSilenceMax)); return }
+  if (t < s.prochainFond) return
+  var sit = atheriaSonsSituation(), liste = ATHERIA_SONS_BASE.fonds[sit]
+  if (!liste) { s.prochainFond = t + 200; return }   // silence : on regarde à nouveau dans 10 s
+  var choix = liste.filter(x => x != s.dernierFond)
+  var id = choix[Math.floor(Math.random() * choix.length)]
+  s.dernierFond = id
+  console.info('[Atheria sons] musique de fond (' + sit + ') : ' + id)
+  s.fond = atheriaSonsJouer(id, 'MUSIC', atheriaSonsReglages().musique_fond, 1, 0, 0, 0, true, false)
+  if (!s.fond) s.prochainFond = t + 1200
+}
+
+// un monstre agressif à moins de 16 blocs : pas de nouvelle piste de fond (vérifié chaque seconde)
+function atheriaSonsMenace(p) {
+  var Monster = Java.loadClass('net.minecraft.world.entity.monster.Monster')
+  var AABB = Java.loadClass('net.minecraft.world.phys.AABB')
+  var bb = new AABB(p.x - 16, p.y - 8, p.z - 16, p.x + 16, p.y + 8, p.z + 16)
+  return Client.level.getEntitiesOfClass(Monster, bb).size() > 0
 }
 
 ClientEvents.tick(event => {
   var mc = Client, s = ATHERIA_SONS
   if (!mc.player || !mc.level) {
-    s.zone = ''; s.humeur = ''; s.piste = null; s.fin = false
+    s.zone = ''; s.humeur = ''; s.piste = null; s.fin = false; s.fond = null; s.prochainFond = s.tick + ATHERIA_SONS_BASE.fondPremier; s.prochainIle = s.tick + 600
     return
   }
   var t = ++s.tick
   if (t % 20 == 0) {
     var p = mc.player
     s.dedans = !mc.level.canSeeSky(p.blockPosition().above())
+    try { s.menace = atheriaSonsMenace(p) } catch (e) { s.menace = false; if (!s.menaceErreur) { s.menaceErreur = true; console.warn('[Atheria sons] monstres proches : ' + e) } }
   }
   try {
     atheriaSonsLit(t)
     atheriaSonsAccent(t, mc.player)
+    atheriaSonsIle(t, mc.player)
+    atheriaSonsIleFile(t)
     atheriaSonsMusique(t)
   } catch (e) {
     console.error('[Atheria sons] ' + e)
@@ -148,32 +248,42 @@ function atheriaSonsAmbiance(event) {
   var s = ATHERIA_SONS, z = String(event.data.getString('z') || '')
   if (z == s.zone) return
   console.info('[Atheria sons] ambiance : ' + (s.zone || 'aucune') + ' -> ' + (z || 'aucune'))
+  // entrée en zone rouge : un coup sourd, au plus une fois par minute
+  if (z == 'rouge' && s.tick > (s.signalRouge || 0)) { s.signalRouge = s.tick + 1200; atheriaSonsSignal('rouge') }
   s.zone = z
   s.prochainLit = 0
   s.dernierAccent = -1
   s.prochainAccent = s.tick + Math.floor(atheriaSonsAleatoire(300, 900))
 }
 
-// musique de soirée : m = tension, calme, course (début), fin (une piste puis rien), stop (plus rien après la piste en cours)
+// signaux courts : decouverte (premier passage dans un lieu nommé, envoyé par atheria_decouvertes.js), rouge
+function atheriaSonsSignal(nom) {
+  console.info('[Atheria sons] signal : ' + nom)
+  atheriaSonsJouer('atheria:signal.' + nom, 'MUSIC', nom == 'rouge' ? atheriaSonsReglages().accents : atheriaSonsReglages().musique_fond, 1, 0, 0, 0, true, false)
+}
+NetworkEvents.dataReceived('atheria_signal', event => { try { atheriaSonsSignal(String(event.data.getString('s') || 'decouverte')) } catch (e) { console.error('[Atheria sons] ' + e) } })
+
+// musique du moment : m = un moment de ATHERIA_SONS_BASE.moments (ou un ancien nom), stop (plus rien après la piste en cours)
 NetworkEvents.dataReceived('atheria_musique', event => { try { atheriaSonsRecuMusique(event) } catch (e) { console.error('[Atheria sons] ' + e) } })
 function atheriaSonsRecuMusique(event) {
   var s = ATHERIA_SONS, m = String(event.data.getString('m') || '')
+  m = ATHERIA_SONS_BASE.alias[m] || m
   if (m == 'stop') {
     // on laisse finir la piste en cours plutôt que de la couper net
     if (s.piste) s.fin = true
     else s.humeur = ''
     return
   }
-  if (m == 'fin') {
-    // une piste joue encore : elle finit normalement et sert de fin (jamais de musique coupée net) ;
-    // sinon, la musique de fin, une fois
-    if (s.piste) { s.fin = true; return }
-    s.humeur = 'fin'; s.fin = true; s.prochainePiste = s.tick + 40
-    return
-  }
-  console.info('[Atheria sons] musique de soirée : ' + m)
-  if (!ATHERIA_SONS_BASE.musiques[m] || s.humeur == m) return
-  s.humeur = m; s.fin = false; s.prochainePiste = s.tick + 60
+  if (!ATHERIA_SONS_BASE.moments[m] || s.humeur == m) return
+  console.info('[Atheria sons] musique du moment : ' + m)
+  var boucle = ATHERIA_SONS_BASE.moments[m][0]
+  // une fin (victoire, fin de soirée) attend la fin de la piste en cours au lieu de la couper ; un autre moment la remplace
+  if (!boucle && s.piste && Client.getSoundManager().isActive(s.piste) && (m == 'fin_soiree')) { s.fin = true; return }
+  // un moment fort (boss, horde, lune, fin d'attaque) coupe la piste en cours ; sinon elle finit et la suivante suit le moment
+  var actif = s.piste && Client.getSoundManager().isActive(s.piste)
+  if (actif && ATHERIA_SONS_BASE.prioritaires.indexOf(m) >= 0) { Client.getSoundManager().stop(s.piste); s.piste = null; actif = false }
+  s.humeur = m; s.fin = false
+  if (!actif) { s.piste = null; s.prochainePiste = s.tick + 40 }
 }
 
 // Mika 6/12 : « les zombies ne spawnent pas dans les zones sûres mais on entend quand même leurs sons ». Les cris

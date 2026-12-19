@@ -19,6 +19,8 @@ function atheriaTempsTous(server) {
 }
 
 function atheriaRattrapageActif(p) {
+  // 18/12 (Mika, point 7) : 2 chapitres de retard ou plus sur le calendrier (atheria_missions_semaine.js) comptent aussi
+  if (typeof atheriaRetardChapitres === 'function' && atheriaRetardChapitres(p) >= 2) return true
   var t = atheriaTempsTous(p.server), mien = t[p.username] || 0
   var autres = Object.keys(t).filter(k => k != p.username).map(k => t[k]).sort((a, b) => a - b)
   if (autres.length == 0) return false

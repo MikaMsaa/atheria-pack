@@ -109,9 +109,15 @@ function atheriaContratsAfficher(p) {
       var icone = atheriaContratIcone(d)
       liste.push([d[2], Math.min(c.fait, d[4]), d[4], d[0], icone, d[0] == 'lieu' ? d[3] : null])
     })
+    // missions de la semaine (atheria_missions_semaine.js) : sous les contrats du jour
+    if (typeof atheriaMissionsLignes === 'function') try { atheriaMissionsLignes(p).forEach(l => liste.push(l)) } catch (e) { console.warn('[Atheria contrats] missions ' + e) }
+    // la paie des missions de la semaine n'est pas celle des contrats : le HUD (1.1.26) l'écrit sur leurs fiches
+    var semaine = null
+    if (typeof MISSIONS !== 'undefined') semaine = { bons: MISSIONS.bons, xp: MISSIONS.xp, bonus: MISSIONS.bonus,
+      fin: 7 * 86400000 - ((maintenant + 3 * 86400000) % (7 * 86400000)) }
     atheriaHud(p, { t: 'ecran', genre: 'contrats', json: JSON.stringify({
       liste: liste, recompense: CONTRATS.recompense[etat.stade], bonus: CONTRATS.bonus,
-      minuit: 86400000 - (maintenant % 86400000), x: p.x, z: p.z
+      minuit: 86400000 - (maintenant % 86400000), x: p.x, z: p.z, semaine: semaine
     }) })
     return 1
   }
