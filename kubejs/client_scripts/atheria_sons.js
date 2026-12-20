@@ -121,6 +121,19 @@ function atheriaSonsAccent(t, p) {
   atheriaSonsJouer(a[0], 'AMBIENT', v, h, p.x + Math.cos(ang) * d, p.y + atheriaSonsAleatoire(1, 4), p.z + Math.sin(ang) * d, false, true)
 }
 
+// Mika 19/12 : « certaines musiques se chevauchent ». Avant chaque piste : la musique du menu, qui continue en jeu
+// jusqu'à sa fin, est attendue ; toute autre musique encore active (piste d'un autre mod, piste perdue après un
+// rechargement des scripts) est coupée. Une seule musique à la fois.
+function atheriaSonsMenuJoue() {
+  try { return Client.getMusicManager().isPlayingMusic(Java.loadClass('net.minecraft.sounds.Musics').MENU) } catch (e) { return false }
+}
+function atheriaSonsPiste(id, reglage) {
+  var sm = Client.getSoundManager()
+  try { Client.getMusicManager().stopPlaying() } catch (e) { }
+  sm.stop(null, Java.loadClass('net.minecraft.sounds.SoundSource').MUSIC)
+  return atheriaSonsJouer(id, 'MUSIC', reglage, 1, 0, 0, 0, true, false)
+}
+
 function atheriaSonsHeure(h, a, b) { return a <= b ? (h >= a && h < b) : (h >= a || h < b) }
 
 function atheriaSonsIle(t, p) {
@@ -180,7 +193,7 @@ function atheriaSonsMusique(t) {
     return
   }
   if (t < s.prochainePiste) return
-  s.piste = atheriaSonsJouer('atheria:musique.evt.' + s.humeur, 'MUSIC', atheriaSonsReglages().musique_live, 1, 0, 0, 0, true, false)
+  s.piste = atheriaSonsPiste('atheria:musique.evt.' + s.humeur, atheriaSonsReglages().musique_live)
   if (!s.piste) s.humeur = ''
 }
 
@@ -200,13 +213,14 @@ function atheriaSonsFond(t) {
   if (s.fond && sm.isActive(s.fond)) return
   if (s.fond) { s.fond = null; s.prochainFond = t + Math.floor(atheriaSonsAleatoire(ATHERIA_SONS_BASE.fondSilenceMin, ATHERIA_SONS_BASE.fondSilenceMax)); return }
   if (t < s.prochainFond) return
+  if (atheriaSonsMenuJoue()) { s.prochainFond = t + 100; return }   // la musique du menu finit d'abord
   var sit = atheriaSonsSituation(), liste = ATHERIA_SONS_BASE.fonds[sit]
   if (!liste) { s.prochainFond = t + 200; return }   // silence : on regarde à nouveau dans 10 s
   var choix = liste.filter(x => x != s.dernierFond)
   var id = choix[Math.floor(Math.random() * choix.length)]
   s.dernierFond = id
   console.info('[Atheria sons] musique de fond (' + sit + ') : ' + id)
-  s.fond = atheriaSonsJouer(id, 'MUSIC', atheriaSonsReglages().musique_fond, 1, 0, 0, 0, true, false)
+  s.fond = atheriaSonsPiste(id, atheriaSonsReglages().musique_fond)
   if (!s.fond) s.prochainFond = t + 1200
 }
 
@@ -221,6 +235,7 @@ function atheriaSonsMenace(p) {
 ClientEvents.tick(event => {
   var mc = Client, s = ATHERIA_SONS
   if (!mc.player || !mc.level) {
+    if (s.fond || s.piste) { try { if (s.fond) mc.getSoundManager().stop(s.fond); if (s.piste) mc.getSoundManager().stop(s.piste) } catch (e) { } }
     s.zone = ''; s.humeur = ''; s.piste = null; s.fin = false; s.fond = null; s.prochainFond = s.tick + ATHERIA_SONS_BASE.fondPremier; s.prochainIle = s.tick + 600
     return
   }
