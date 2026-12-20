@@ -32,7 +32,11 @@ var REMISES = {
     // d'Eniy (diamant, pomme dorée, stimpack...) étaient pris un par un dès qu'ils étaient ramassés.
     ['r_formation_eniy', '1DCE6688692A4CA1', [['*', true]], [], []],
     ['r_stocks_eniy', '34BC9253A676741C', [['*', true]], [], []],
-    ['r_infos_bacar', '2828D1DFBBCE36E2', [['*', true]], ['peage_paye'], []]
+    ['r_infos_bacar', '2828D1DFBBCE36E2', [['*', true]], ['peage_paye'], []],
+    // Essai du chapitre 3 (20/12) : l'attelle, la trousse et l'antifongique de Routouba, puis les 2 morphines de
+    // Skipoutchou, partaient toutes seules de l'inventaire, n'importe où, sans jamais voir le blessé ni le chef.
+    ['r_soigner_routouba', '6F78FABA9ECBE203', [['*', true]], [], []],
+    ['r_soins_skip', '74E97CF7DD469DB3', [['*', true]], [], []]
   ],
   // LIVRAISONS (contrôle du 11/12) : contrats et commandes répétables qui demandent des matières (pierre, fer, bois,
   // pommes de terre, poisson, essence, échantillons, colis...). La remise automatique les prenait dans l'inventaire dès
@@ -63,7 +67,14 @@ var REMISES = {
     ['q_dossier_caf', '2ED5CAB404CB326D'],
     // Kayssi ne fait sa proposition qu'une fois l'étape « Choix exclusif » ouverte (caisse livrée et archives réunies) :
     // avant, elle la faisait dès la rencontre avec Kamel, et l'étape se validait toute seule plus tard, sans la voir.
-    ['q_kayssi_convoque', '39FBED3BC64098C7']
+    ['q_kayssi_convoque', '39FBED3BC64098C7'],
+    // chapitre 3 : Routouba et Skipoutchou disent ce qu'ils attendent tant que l'étape est ouverte
+    ['q_brassard', '6F78FABA9ECBE203'],
+    ['q_prix_soins', '74E97CF7DD469DB3'],
+    // le terminal du labo 7 reste éteint tant que les 3 relais ne sont pas faits (il donnait le dossier dès l'acte III)
+    ['q_labo7', '493426E2E8FDAC97'],
+    // Skipoutchou ne recrute qu'une fois la preuve du labo 7 en main (elle recrutait dès l'acte III, avant les relais)
+    ['q_skip_ouverte', '7C08E676813C9413']
   ],
   // Dossier CAF (revue du chapitre 1) : les quatre papiers se remettent au Brigadier Rayek, un par un ou tous ensemble
   // (/atheria_remise dossier_caf). Avant, chaque papier disparaissait de l'inventaire dès qu'il était ramassé, et les
@@ -378,8 +389,10 @@ ServerEvents.commandRegistry(event => {
   REMISES.groupes.forEach(g => {
     racine.then(Commands.literal(g[0]).then(Commands.argument('joueur', Arguments.PLAYER.create(event)).executes(ctx => {
       var p = Arguments.PLAYER.getResult(ctx, 'joueur')
+      // refusée (un allié vient de fermer cette voie, ou l'étape est déjà faite) : le dialogue le lit et le dit
+      p.tags.remove('remise_refusee')
       var etat = remiseGroupeReste(p, g)
-      if (!etat) return 0
+      if (!etat) { p.tags.add('remise_refusee'); return 0 }
       etat.reste.forEach(x => {
         if (!x.pris) return
         var pris = 0

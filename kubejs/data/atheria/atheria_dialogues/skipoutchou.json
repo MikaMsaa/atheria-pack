@@ -102,10 +102,26 @@
     {
      "si": {
       "tag": [
+       "r_soins_skip"
+      ]
+     },
+     "aller": "soins"
+    },
+    {
+     "si": {
+      "tag": [
        "l_skipoutchou"
       ]
      },
      "aller": "livraison"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_prix_soins"
+      ]
+     },
+     "aller": "soins_demande"
     },
     {
      "aller": "suite_normale"
@@ -127,7 +143,7 @@
     {
      "texte": "Tout est là.",
      "style": "accepter",
-     "aller": "plan_ok",
+     "aller": "plan_suite",
      "actions": [
       {
        "commande": "atheria_remise r_plan_skip {joueur}"
@@ -180,7 +196,7 @@
     {
      "si": {
       "tag": [
-       "acte_3"
+       "q_skip_ouverte"
       ]
      },
      "aller": "q_ch3_skip"
@@ -237,6 +253,97 @@
      "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
     }
    ]
+  },
+  "soins_demande": {
+   "lignes": [
+    {
+     "texte": "Il me faut 2 morphines. Y en a à l'hôpital de Mamoudzou, si t'as le cran."
+    },
+    {
+     "texte": "Ou dans la réserve du Refuge, si t'as pas de scrupules. Je demande pas d'où elles viennent."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_a_voix_basse"
+    }
+   ]
+  },
+  "soins": {
+   "lignes": [
+    {
+     "texte": "T'as les morphines ? Je demande pas d'où elles viennent."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_en_bas"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Donner les 2 morphines.",
+     "style": "accepter",
+     "aller": "soins_suite",
+     "actions": [
+      {
+       "commande": "atheria_remise r_soins_skip {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Pas encore.",
+     "style": "refuser",
+     "aller": "q_ch3_skip_refus",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ]
+  },
+  "soins_suite": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "remise_refusee"
+      ]
+     },
+     "aller": "soins_deja"
+    },
+    {
+     "aller": "livraison_ok"
+    }
+   ]
+  },
+  "soins_deja": {
+   "texte": "Les tiens me les ont déjà apportées. Garde les tiennes, t'en auras besoin."
+  },
+  "plan_suite": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "remise_refusee"
+      ]
+     },
+     "aller": "plan_trop_tard"
+    },
+    {
+     "aller": "plan_ok"
+    }
+   ]
+  },
+  "plan_trop_tard": {
+   "texte": "Trop tard. Les tiens viennent de tout porter à Kayssi. Dégage de mon camp."
   }
  }
 }

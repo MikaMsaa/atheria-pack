@@ -151,7 +151,7 @@ function vieDisponible(p) {
 // Réglages par PNJ dans PNJVIE_AUTO.reglages ; les PNJ d'une scène (péage), les objets (terminal, coffre-fort, émetteur,
 // cache) et Kamel mordu n'ont pas de fiche.
 var PNJVIE_AUTO = {
-  sans: ['vinicius', 'bacar_b', 'kamel_morsure', 'terminal_du_labo_7', 'coffre_fort_de_salto', 'emetteur_du_benara', 'cache_finale'],
+  sans: ['vinicius', 'bacar_b', 'kamel_morsure', 'terminal_du_labo_7', 'reserve_du_refuge', 'coffre_fort_de_salto', 'emetteur_du_benara', 'cache_finale'],
   // laisse (blocs), vitesse, accueil:false (pas d'approche), ouvre:false (fait signe mais n'ouvre pas le dialogue),
   // fixe:true (pas de tournée, il reste à sa place), geste (à sa place), signe, rayon.
   // Avec une laisse de 1 à 3, il ne vient pas jusqu'au joueur : il lui fait signe et lui parle de sa place.

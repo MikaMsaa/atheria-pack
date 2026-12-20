@@ -13,7 +13,9 @@ var LIEUX = {
     ['7E6A92B0E930C82A', 2768, 55, -576, 2815, 90, -529, 'station Total de la RN1'],
     ['6A91E4C2C4CF261A', -1072, 100, 1184, -1025, 140, 1231, 'station radio du Bénara'],
     ['742E6B567C39CEBE', -2064, 160, 1296, -2017, 320, 1343, 'tour Structory du relais'],
-    ['56458C01695EE994', -1056, 60, 2560, -993, 140, 2623, 'mine du relais'],
+    // essai du chapitre 3 (20/12) : le lot 20 n'a jamais été construit (sol nu), le fusible est dans la mine 300 blocs
+    // plus au sud. La zone suit cette mine-là (galeries relevées sur la carte gelée, sous la surface).
+    ['56458C01695EE994', -1091, -29, 2778, -948, 60, 2918, 'mine du relais'],
     ['5187751F1A618264', -3744, 20, 1024, -3681, 100, 1087, 'bunker du relais']
   ],
   taches: null,

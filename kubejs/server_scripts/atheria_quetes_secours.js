@@ -20,6 +20,8 @@ var SECOURS = {
     'atheria:caisse_medocs': [['31F9C96D127AC985', 1, 1]],
     'atheria:carnet_hajar': [['2A9091C73ECDC72B', 1, 0]],
     'atheria:carnet_rayade_fin': [['28026FE646BBE4AE', 1, 0]],
+    // essai du chapitre 3 (20/12) : le boîtier ne se fabrique pas et sa tâche est une étape, pas un objet : perdu avant la tour, c'était bloqué
+    'atheria:boitier_ecoute': [['12513C8854D79388', 1, 1]],
     'atheria:carte_galeries': [['0F2DE7104370AD3A', 1, 0]],
     'atheria:cle_cellule': [['221C0AF33E98BBBD', 1, 1]],
     'atheria:cle_galeries': [['0EC6937C2372F6C4', 1, 1]],
@@ -133,6 +135,7 @@ var SECOURS = {
     'atheria:carnet_survivant': "Carnet de survivant (signé « R. »)",
     'atheria:carte_caf': "Carte CAF",
     'atheria:carte_citoyen': "Carte citoyen",
+    'atheria:boitier_ecoute': "Boîtier d'écoute",
     'atheria:carte_galeries': "Carte des galeries",
     'atheria:cle_cellule': "Clé de cellule",
     'atheria:cle_galeries': "Clé des galeries",
