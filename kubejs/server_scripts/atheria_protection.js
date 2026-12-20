@@ -103,7 +103,8 @@ function atheriaProtegeA(dim, x, z) {
 function atheriaProtectionLibre(p) {
   try {
     if (!p || !p.isPlayer()) return false
-    if (('' + p.getClass().getName()).indexOf('FakePlayer') >= 0) return false
+    // getClass() n'est pas ouvert aux scripts (l'appel levait une erreur : même les admins en créatif étaient bloqués) ; toString donne « FakePlayer[...] » / « DeployerFakePlayer[...] »
+    if (('' + p.toString()).indexOf('FakePlayer') >= 0) return false
     return p.isCreative() || p.isSpectator()
   } catch (e) { return false }
 }
