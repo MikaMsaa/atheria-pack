@@ -15,7 +15,7 @@ var ALLIANCE_OBJ = {
   // [clé, texte (« N » = objectif), objectif par membre (au moins 2 membres comptés), objectif fixe]
   pool: [
     ['infectes', 'Abattre N infectés, à plusieurs', 60, 0],
-    ['contrats', 'Remplir N contrats de la radio', 6, 0],
+    ['contrats', 'Remplir N contrats de Hodina FM', 6, 0],
     ['horde', 'Repousser une horde sans mourir (N membres)', 0, 2],
     ['avantposte', 'Repousser N attaques sur vos avant-postes', 0, 2],
     ['raid', 'Repousser N raids sur vos bases', 0, 2],

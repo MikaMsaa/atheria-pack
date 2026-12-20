@@ -121,7 +121,7 @@ function atheriaContratsAfficher(p) {
     }) })
     return 1
   }
-  p.tell(Text.gold('— Contrats radio du jour —'))
+  p.tell(Text.gold('— Contrats du jour de Hodina FM —'))
   etat.liste.forEach(c => {
     var d = atheriaContratDef(c.cle)
     if (!d) return

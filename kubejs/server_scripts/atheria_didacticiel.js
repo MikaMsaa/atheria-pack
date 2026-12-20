@@ -21,7 +21,7 @@ var DIDA = {
     soif: ['La soif', 'L\'eau des rivières rend malade : fais-la bouillir sur un feu avant de la boire.'],
     blessures: ['Les blessures', 'Chaque partie du corps se soigne à part. Bandages et attelles : clic droit, puis choisis la partie. [[keybinds.show_wounds]] montre tes blessures. Tête ou torse à 0 : tu tombes à terre, un autre joueur peut te relever.'],
     bruit: ['Le bruit', 'Un coup de feu s\'entend de loin et attire les infectés. Le couteau, lui, est silencieux.'],
-    radio: ['La radio', 'Les nouvelles de l\'île arrivent maintenant à droite de l\'écran : largages, primes, contrats. Rien à faire, écoute.'],
+    radio: ['Hodina FM', 'Les nouvelles de l\'île arrivent maintenant à droite de l\'écran : largages, primes, contrats. Rien à faire, écoute.'],
     air: ['L\'air contaminé', 'Ici, l\'air empoisonne. Un masque avec un filtre te laisse respirer, le temps que le filtre tienne.'],
     nuit: ['La nuit', 'Les infectés sortent. Dormir ne fait plus passer la nuit, mais ça soigne : trouve un abri sûr.'],
     cendres: ['Les cendres', 'Le ciel vire au gris : l\'air du dehors devient toxique. Abrite-toi ou porte un masque avec un filtre.'],

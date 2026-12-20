@@ -315,7 +315,7 @@ function zamaniBraconnage(p, raison) {
   d.putLong('atheria_prime_fin', maintenant + ZAMANI.braconDuree)
   p.addTag('atheria_recherche')
   atheriaHudRadioTous(server, 'primes', '« Skipoutchou paie ' + prime + ' bons CAF pour ' + p.username + '. Il massacre les Zamani. »')
-  atheriaHudBanniere(p, 'danger', 'Braconnage', 'Les Goblini mettent ta tête à prix', prime + ' bons CAF. La radio donne ta position toutes les 5 minutes pendant 2 heures.')
+  atheriaHudBanniere(p, 'danger', 'Braconnage', 'Les Goblini mettent ta tête à prix', prime + ' bons CAF. Hodina FM donne ta position toutes les 5 minutes pendant 2 heures.')
   if (typeof atheriaJournal === 'function') atheriaJournal(server, 'atheria:trophee_zamani', p.username + ' est recherché pour braconnage : ' + prime + ' bons CAF.', 'rouge')
 }
 

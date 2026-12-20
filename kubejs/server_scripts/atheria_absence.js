@@ -55,7 +55,7 @@ function atheriaAbsenceLignes(server, p, depuis, avant) {
   if (d('infectes') > 0) tues.push(atheriaNombre(d('infectes')) + (d('infectes') > 1 ? ' infectés' : ' infecté'))
   if (d('coupeurs') > 0) tues.push(atheriaNombre(d('coupeurs')) + (d('coupeurs') > 1 ? ' Coupeurs' : ' Coupeur'))
   if (tues.length) phrase = 'abattu ' + tues.join(' et ')
-  if (d('contrats') > 0) phrase += (phrase ? ' et ' : '') + 'rempli ' + atheriaNombre(d('contrats')) + (d('contrats') > 1 ? ' contrats radio' : ' contrat radio')
+  if (d('contrats') > 0) phrase += (phrase ? ' et ' : '') + 'rempli ' + atheriaNombre(d('contrats')) + (d('contrats') > 1 ? ' contrats de Hodina FM' : ' contrat de Hodina FM')
   if (phrase) lignes.push(['minecraft:zombie_head', 'Les survivants ont ' + phrase + '.', 'ambre'])
   return lignes
 }
