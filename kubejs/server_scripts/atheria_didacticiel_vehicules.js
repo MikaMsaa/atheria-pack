@@ -18,7 +18,7 @@ var DIDA_VH = {
   cleSec: 180,
   textes: {
     proche: ['Les véhicules', 'Clic droit sur un siège pour monter. Il manque une pièce ? Prends-la en main : l\'hologramme vert montre où elle va. Tout est dans F4 > Véhicules.'],
-    epave: ['Une épave', 'Moteur ou roues manquants : trouve-les dans les ruines ou fabrique-les aux établis, puis clic droit sur le véhicule avec la pièce en main.'],
+    epave: ['Une épave', 'Moteur ou roues manquants : trouve-les dans les ruines ou fabrique-les aux établis, puis clic droit avec la pièce en main. Pas d\'hologramme vert : elle n\'est pas à la taille de ce véhicule.'],
     monte: ['Au volant', 'Z avancer, S freiner, Q D tourner, N frein à main, G phares. Les touches restent en bas de l\'écran tant que tu conduis. [[key.sneak]] pour descendre.'],
     vide: ['Réservoir vide', 'Essence : essence trouvée ou essence artisanale (bioéthanol). Diesel : gazole, huile ou créosote. Bidon ou jerrycan : clic droit sur le véhicule.'],
     tableau: ['Le tableau de bord', 'U ouvre le tableau de bord complet : moteur, phares, clignotants, radio. Avec la clé à molette, clic droit sur le véhicule pour choisir les cadrans.'],

@@ -55,7 +55,7 @@ function atheriaAbsenceLignes(server, p, depuis, avant) {
   if (d('infectes') > 0) tues.push(atheriaNombre(d('infectes')) + (d('infectes') > 1 ? ' infectés' : ' infecté'))
   if (d('coupeurs') > 0) tues.push(atheriaNombre(d('coupeurs')) + (d('coupeurs') > 1 ? ' Coupeurs' : ' Coupeur'))
   if (tues.length) phrase = 'abattu ' + tues.join(' et ')
-  if (d('contrats') > 0) phrase += (phrase ? ' et ' : '') + 'rempli ' + atheriaNombre(d('contrats')) + (d('contrats') > 1 ? ' contrats radio' : ' contrat radio')
+  if (d('contrats') > 0) phrase += (phrase ? ' et ' : '') + 'rempli ' + atheriaNombre(d('contrats')) + (d('contrats') > 1 ? ' contrats de Hodina FM' : ' contrat de Hodina FM')
   if (phrase) lignes.push(['minecraft:zombie_head', 'Les survivants ont ' + phrase + '.', 'ambre'])
   return lignes
 }
@@ -71,7 +71,8 @@ PlayerEvents.loggedOut(event => {
 function atheriaAbsenceIle(server, p) {
   var l = []
   try {
-    if (typeof nuitDeHorde == 'function') l.push(nuitDeHorde(server.overworld()) ? ['Horde', 'Annoncée cette nuit', 'rouge'] : ['Horde', 'Pas cette nuit'])
+    // bêta 20/12 : plus de nuit de horde annoncée, les hordes viennent au hasard (atheria_hordes.js)
+    if (typeof atheriaHordeActive == 'function' && atheriaHordeActive(server, p)) l.push(['Horde', 'Sur toi en ce moment', 'rouge'])
   } catch (e) {}
   try {
     if (typeof atheriaSaison == 'function') l.push(['Saison', atheriaSaison().id == 'pluies' ? 'Des pluies' : 'Sèche'])

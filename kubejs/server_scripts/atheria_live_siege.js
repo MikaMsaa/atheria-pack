@@ -35,8 +35,11 @@ var SIEGE = {
   reparation: { rayon: 9, pasSec: 4, max: 10, points: 6 },
   // barre de vie posée sur la porte (entités d'affichage, rien sur la carte) : coin bas-ouest, longueur, hauteur
   barre: { x: 2480, y: 71.15, z: -2955.97, l: 12, h: 0.7 },   // sur le chant de la passerelle, au-dessus de l'ouverture
-  vagueMaxSec: 420,
-  bossMaxSec: 720,
+  vagueMaxSec: 300,                     // garde-fou : ne doit servir que si une créature est coincée (bêta 20/12 : 420 s, il partait à chaque vague)
+  trainardsSec: 45,                     // 3 créatures ou moins (ou le dixième de la vague) et plus rien à lâcher : montrées après 12 s, retirées après 45 s (75 s avant le 20/12)
+  invitesMax: 12,                       // créatures nées pendant une vague (Sirène, Obusier, nids) qui comptent avec elle, au plus
+  porteSansApparition: 30,              // rien n'apparaît à moins de 30 blocs de la porte (bêta 20/12 : « certains zombies spawnent sur la porte »)
+  bossMaxSec: 600,
   points: { base: 10, evo: 25, hyper: 80, nid: 150, boss: 400, refugie: 60, projecteur: 80, caisse: 120, bonus: 20 },
   classement: 'points',                  // 'points' (missions comprises) ou 'tues' (nombre de zombies seulement)
   boss: 'spore:howitzer', bossNom: 'l\'Obusier',
@@ -107,7 +110,7 @@ var SIEGE_NOMS = { 'spore:leaper': 'Sauteur', 'spore:slasher': 'Sauteur', 'spore
   'spore:hivetumor': 'Tumeur-ruche', 'spore:howitzer': 'Obusier' }
 
 // ce qui se lit à chaque tick : gardé en mémoire, recalculé chaque seconde depuis l'état enregistré (survit à /reload)
-var SIEGE_VIF = { abords: false, chemin: false, heure: false, actif: false, marque: '', double: 0, mortel: 0, dedans: {}, recent: {} }
+var SIEGE_VIF = { phase: '', invites: 0, abords: false, chemin: false, heure: false, actif: false, marque: '', double: 0, mortel: 0, dedans: {}, recent: {} }
 var SiegeAABB = Java.loadClass('net.minecraft.world.phys.AABB')
 
 // ---------- compte à rebours (hors soirée) ----------
@@ -215,6 +218,8 @@ function siegeSol(level, x, z, rayon) {
   for (var essai = 0; essai < 14; essai++) {
     var px = Math.floor(x + (essai ? (Math.random() * 2 - 1) * rayon : 0)), pz = Math.floor(z + (essai ? (Math.random() * 2 - 1) * rayon : 0))
     if (siegeDansMurs(level, px, pz)) continue
+    var gx = px - SIEGE.porte[0], gz = pz - SIEGE.porte[2]
+    if (gx * gx + gz * gz < SIEGE.porteSansApparition * SIEGE.porteSansApparition) continue
     var y = portesSol(level, px, pz)
     if (y == null || y > 72) continue   // pas sur un toit
     return [px + 0.5, y, pz + 0.5]
@@ -351,7 +356,8 @@ function siegeReprendrePrets(server) {
 // ---------- gardes de la PAF ----------
 function siegeGardeSnbt(ctx, poste, i, loin) {
   var tenue = typeof atheriaEqpTenue === 'function' ? atheriaEqpTenue('paf', i) : null
-  var main = typeof HAB_ARMES !== 'undefined' ? HAB_ARMES.pistolet : '{id:"tacz:modern_kinetic_gun",count:1,components:{"minecraft:custom_data":{GunId:"tacz:glock_17",GunCurrentAmmoCount:17}}}'
+  // fusil d'assaut (bêta 20/12 : au pistolet, la PAF n'aidait pas assez) ; tir plus rapide et plus loin plus bas
+  var main = '{id:"tacz:modern_kinetic_gun",count:1,components:{"minecraft:custom_data":{GunId:"tacz:ak47",GunCurrentAmmoCount:30}}}'
   var nom = typeof atheriaPnjNom === 'function' ? atheriaPnjNom(poste[4], '#D8D2C4') : '\'{"text":"' + poste[4] + '"}\''
   var aff = typeof atheriaPnjAffichage === 'function' ? atheriaPnjAffichage('MOUSE_OVER') + ',' : ''
   var skins = typeof PNUIT === 'object' ? PNUIT.postes.map(q => q[3]) : ['garde_01_sergent']
@@ -362,8 +368,8 @@ function siegeGardeSnbt(ctx, poste, i, loin) {
     'EntityAttribute:{IsAttackableByPlayers:0b,IsAttackableByMonsters:0b,IsAttackableByFactions:0b,IsInvulnerable:1b,IsKnockbackResistant:1b,IsExplosionResistant:1b,HealthRegeneration:0.0d},' +
     'VariantType:"STEVE",SkinData:{Type:"RESOURCE_LOCATION",Texture:"atheria:textures/entity/habitants/' + skin + '.png"},' +
     'HandItems:[' + main + ',{}],HandDropChances:[0.0f,0.0f],' + (tenue ? 'ArmorItems:' + tenue + ',' : '') + 'ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],' +
-    'attributes:[{id:"minecraft:generic.follow_range",base:' + (loin ? 56 : 40) + '.0d},{id:"minecraft:generic.movement_speed",base:0.0d},{id:"minecraft:generic.attack_damage",base:5.0d}],' +
-    'ObjectiveData:{ObjectiveDataSet:[{Type:"FLOAT",Prio:0},{Type:"GUN_ATTACK",Prio:2,SpeedModifier:1.0d,AttackInterval:' + (loin ? 40 : 28) + ',AttackRadius:' + (loin ? 44 : 26) + '.0f},{Type:"ATTACK_MONSTER",Prio:2},{Type:"LOOK_AT_PLAYER",Prio:7}]}}'
+    'attributes:[{id:"minecraft:generic.follow_range",base:' + (loin ? 72 : 56) + '.0d},{id:"minecraft:generic.movement_speed",base:0.0d},{id:"minecraft:generic.attack_damage",base:5.0d}],' +
+    'ObjectiveData:{ObjectiveDataSet:[{Type:"FLOAT",Prio:0},{Type:"GUN_ATTACK",Prio:2,SpeedModifier:1.0d,AttackInterval:' + (loin ? 30 : 22) + ',AttackRadius:' + (loin ? 64 : 44) + '.0f},{Type:"ATTACK_MONSTER",Prio:2},{Type:"LOOK_AT_PLAYER",Prio:7}]}}'
 }
 
 function siegeGardes(ctx) {
@@ -410,14 +416,29 @@ function siegeLacher(ctx, vague, n, tags) {
   return faits
 }
 
+// un animal sauvage du jeu de base : ni nommé, ni tenu en laisse, ni à quelqu'un
+function siegeProie(c) {
+  try {
+    if (!c.isAnimal() || ('' + c.type).indexOf('minecraft:') != 0 || c.hasCustomName() || c.isPersistenceRequired() || c.isVehicle()) return false
+    if (c.isLeashed && c.isLeashed()) return false
+    return !c.nbt.contains('Owner')
+  } catch (e) { return false }
+}
+
 // une créature sans cible avance vers la porte par les points de passage de son couloir
 function siegeGuider(m) {
   try {
     if (m.isNoAi()) return
     var cible = m.getTarget()
-    // un infecté resté sur un réfugié (qui ne peut pas mourir) lâche prise et reprend la route de la porte
-    if (cible != null && cible.tags.contains('atheria_refugie')) m.setTarget(null)
-    else if (cible != null) return
+    // Seul un joueur détourne un infecté de la porte. Il lâche un réfugié ou un habitant (qui ne peuvent pas mourir) ; et,
+    // vu au banc le 20/12, un infecté restait sur les cochons de l'avenue et la vague ne finissait qu'au retrait des
+    // traînards : au bout de 6 s sur un animal sauvage il l'achève (ce que font les infectés), puis reprend la route.
+    if (cible != null && !cible.isPlayer()) {
+      var n = m.persistentData.getInt('siege_distrait') + 1
+      m.persistentData.putInt('siege_distrait', n)
+      if (n >= 3 && siegeProie(cible)) cible.kill()
+      m.setTarget(null)
+    } else if (cible != null) return
   } catch (e) { return }
   var cle = m.tags.contains('siege_c_est') ? 'est' : m.tags.contains('siege_c_ouest') ? 'ouest' : 'sud'
   var route = SIEGE.couloirs[cle].route, but = null
@@ -610,6 +631,8 @@ function siegeVagueDebut(ctx, v) {
   d.totalVague = d.aLacher; d.laches = 0; d.tuesVague = 0; d.porteVague = 0; d.trainards = 0
   d.elites = vague.elites.map(e => [e[0], e[1] + Math.floor(e[2] * n / 4)])
   d.mission = null; d.defi = null; d.defiFait = false; d.statut = 0
+  SIEGE_VIF.invites = 0; SIEGE_VIF.phase = d.phase
+  siegeCouloirsCharges(ctx, 'add')
   if (SIEGE.heures[vague.heure]) d.heureCible = SIEGE.heures[vague.heure]
   if (v == 0) ctx.banniere('danger', 'Vague 1 sur ' + SIEGE_VAGUES.length, vague.nom, vague.texte, siegeJoueurs(ctx))
   // les figurants de la cinématique se réveillent et comptent dans la vague
@@ -666,10 +689,11 @@ function siegeVagueTick(ctx) {
   siegeDefiTick(ctx, t)
   d.restants = restants + d.aLacher
   // traînards : quand il n'en reste presque plus, on les montre, puis on les retire s'ils sont coincés
-  if (d.aLacher <= 0 && restants > 0 && restants <= 3 && d.phase == 'vague' && !(d.mission && d.mission.cle == 'nids' && siegeMissionBloque(ctx))) {
+  // (3 au moins, ou le dixième de la vague : à 8 joueurs, 4 coincés tenaient la vague jusqu'au garde-fou)
+  if (d.aLacher <= 0 && restants > 0 && restants <= Math.max(3, Math.ceil(d.totalVague / 10)) && d.phase == 'vague' && !(d.mission && d.mission.cle == 'nids' && siegeMissionBloque(ctx))) {
     d.trainards++
     if (d.trainards == 12) ctx.server.runCommandSilent('effect give @e[tag=' + ctx.marque + ',tag=atheria_siege_mob,tag=!siege_nid] minecraft:glowing 120 0 true')
-    if (d.trainards >= 75) mobs.forEach(m => { if (!m.tags.contains('siege_nid')) m.discard() })
+    if (d.trainards >= SIEGE.trainardsSec) mobs.forEach(m => { if (!m.tags.contains('siege_nid')) m.discard() })
   } else d.trainards = 0
   // le boss vient de tomber (ou la porte) : le film de fin est lancé, la vague n'a plus rien à décider
   if (d.phase == 'final') return
@@ -681,9 +705,10 @@ function siegeVagueTick(ctx) {
 
 function siegeVagueFin(ctx, mobs, forcee) {
   var d = ctx.d, vague = SIEGE_VAGUES[d.v]
-  if (forcee) mobs.forEach(m => m.discard())
+  mobs.forEach(m => { if (!m.tags.contains('siege_nid')) m.discard() })
   siegeMissionFin(ctx)
-  d.phase = 'pause'; d.tPhase = ctx.secondes
+  d.restants = 0; d.phase = 'pause'; d.tPhase = ctx.secondes; SIEGE_VIF.phase = 'pause'
+  siegeChampVider(ctx)
   if (d.porteVague == 0) {
     // défi commun : personne n'a touché la porte
     siegeJoueurs(ctx).forEach(p => { if (ctx.inscrit(p)) siegePoints(ctx, p, 40) })
@@ -776,6 +801,7 @@ function siegePresentation(ctx, v) {
     var boss = siegeCreer(ctx, SIEGE.boss, pb, ['siege_boss', 'siege_bouclier', 'siege_figurant', 'siege_c_sud'], true)
     if (boss) {
       uuid = String(boss.uuid); cible = pb
+      siegeBossVuDeLoin(ctx, boss)
       var n = siegeEffectif(ctx), pv = Math.min(1700, 500 + 130 * (n - 1))
       d.bossPv = pv
       ctx.server.runCommandSilent('data merge entity ' + uuid + ' {Rotation:[180f,0f],attributes:[{id:"minecraft:generic.max_health",base:' + pv + '.0d}],Health:' + pv + '.0f}')
@@ -793,6 +819,9 @@ function siegePresentation(ctx, v) {
   }
   // de nuit, une fusée éclairante devant la vedette : on la voit
   if (v >= 2 && !vague.boss && cible) siegeFusee(ctx, cible[0] + 1.5, cible[2] - 3, 60)
+  // l'Obusier aussi (Mika 19/12) : les premières lueurs ne suffisent pas, encore moins avec le shader. Deux fusées devant
+  // lui, côté porte, pour tout le combat (il ne quitte pas sa place).
+  if (vague.boss && cible) { siegeFusee(ctx, cible[0] - 5, cible[2] - 6, 900); siegeFusee(ctx, cible[0] + 5, cible[2] - 6, 900) }
   d.vedette = uuid
   var lance = 0
   if (typeof siegeCineVague === 'function') siegeJoueurs(ctx).forEach(p => { if (siegeCineVague(ctx, p, v, uuid, cible, duree)) lance++ })
@@ -1184,7 +1213,9 @@ function siegeStatut(ctx, p) {
 function siegeSeconde(ctx, s) {
   var d = ctx.d
   SIEGE_VIF.actif = true; SIEGE_VIF.marque = ctx.marque; SIEGE_VIF.heure = true; SIEGE_VIF.abords = true; SIEGE_VIF.chemin = true
-  SIEGE_VIF.double = d.doubleJusqua > s; SIEGE_VIF.mortel = d.mortelJusqua > s
+  SIEGE_VIF.double = d.doubleJusqua > s; SIEGE_VIF.mortel = d.mortelJusqua > s; SIEGE_VIF.phase = d.phase || ''
+  // répit : pas un infecté sur le champ de bataille (bêta 20/12 : « aucun zombie ne doit être présent durant les 2 minutes »)
+  if (d.phase == 'pause' && s % 3 == 0) siegeChampVider(ctx)
   siegeHorloge(ctx)
   siegeJoueursTick(ctx)
   // les gardes du mur ont disparu (redémarrage du serveur, nettoyage d'un autre script) : on les remet à leur poste
@@ -1286,7 +1317,21 @@ function siegeRetirerBombes(ctx) {
   return n
 }
 
+// Les points d'apparition sont à 80-120 blocs de la porte : au-delà de la distance de simulation (6 tronçons sur le
+// serveur), un infecté y restait figé ou n'apparaissait pas, et la vague ne finissait qu'au garde-fou (bêta 20/12).
+// Les tronçons des couloirs (points d'apparition + route) restent chargés pendant l'attaque : une vingtaine en tout.
+function siegeCouloirsCharges(ctx, op) {
+  var vus = {}
+  Object.keys(SIEGE.couloirs).forEach(k => SIEGE.couloirs[k].pts.concat(SIEGE.couloirs[k].route).forEach(p => {
+    var cle = (p[0] >> 4) + ',' + (p[1] >> 4)
+    if (vus[cle]) return
+    vus[cle] = 1
+    ctx.server.runCommandSilent('execute in minecraft:overworld run forceload ' + op + ' ' + p[0] + ' ' + p[1])
+  }))
+}
+
 function siegeNettoyer(ctx) {
+  siegeCouloirsCharges(ctx, 'remove')
   var d = ctx.d, server = ctx.server
   server.getAllLevels().forEach(level => level.getEntities().forEach(m => {
     try {
@@ -1494,9 +1539,36 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.EntityJoinLevelEvent',
   try {
     if (e.isPlayer() || !e.isLiving() || e.tags.contains('atheria_live') || !siegeDansChamp(e.x, e.z)) return
     if (typeof atheriaEstMonstre === 'function' && !atheriaEstMonstre(e)) return
-    e.addTag('atheria_live'); e.addTag(SIEGE_VIF.marque); e.addTag('atheria_siege_mob'); e.addTag('siege_' + siegeClasse('' + e.type)); e.addTag('siege_invite')
+    // Bêta 20/12 : tout monstre apparu sur le champ était adopté par la vague (apparitions naturelles, hordes, monstres
+    // rechargés avec leur tronçon) : le compteur ne faisait que monter, le garde-fou finissait chaque vague et des
+    // infectés arrivaient pendant le répit. Seuls comptent maintenant ceux qui naissent d'un infecté de la vague (Sirène,
+    // Obusier, nids), pendant la vague, à moins de 10 blocs de lui, et pas plus de invitesMax par vague. Le reste n'apparaît pas.
+    var enVague = SIEGE_VIF.phase == 'vague' || SIEGE_VIF.phase == 'boss'
+    if (enVague && SIEGE_VIF.invites < SIEGE.invitesMax && siegeNeDUnInfecte(level, e)) {
+      SIEGE_VIF.invites++
+      e.addTag('atheria_live'); e.addTag(SIEGE_VIF.marque); e.addTag('atheria_siege_mob'); e.addTag('siege_' + siegeClasse('' + e.type)); e.addTag('siege_invite')
+      return
+    }
+    event.setCanceled(true)
   } catch (err) { }
 })
+
+function siegeNeDUnInfecte(level, e) {
+  var l = level.getEntities(null, new SiegeAABB(e.x - 10, e.y - 6, e.z - 10, e.x + 10, e.y + 6, e.z + 10))
+  for (var i = 0; i < l.size(); i++) if (l.get(i).tags.contains('atheria_siege_mob')) return true
+  return false
+}
+
+// répit : retire tout monstre resté sur le champ de bataille (traînard, nid exclu, monstre d'avant l'attaque)
+function siegeChampVider(ctx) {
+  var c = SIEGE.champ, level = ctx.server.overworld()
+  try {
+    level.getEntities(null, new SiegeAABB(c[0], level.getMinBuildHeight(), c[1], c[2] + 1, level.getMaxBuildHeight(), c[3] + 1)).forEach(m => {
+      if (m.isPlayer() || !m.isAlive() || m.tags.contains('siege_nid') || m.tags.contains('atheria_siege_garde') || m.tags.contains('atheria_refugie')) return
+      if (m.tags.contains('atheria_siege_mob') || (typeof atheriaEstMonstre === 'function' && atheriaEstMonstre(m) && !m.tags.contains('atheria_live'))) m.discard()
+    })
+  } catch (e) { console.error('[Atheria siège] vider : ' + e) }
+}
 
 // mort d'un joueur pendant l'attaque : il repart de la porte, rien n'est perdu
 PlayerEvents.respawned(event => {
@@ -1930,6 +2002,17 @@ function siegeMissionFin(ctx) {
 }
 
 // ---------- le boss : l'Obusier ----------
+// 19/12 (Mika : dans son film, « l'Obusier est invisible ») : un client ne reçoit l'Obusier qu'à moins de 80 blocs de son
+// joueur (portée fixée par son mod), et il attend à 60 blocs du pied de la porte. Derrière la porte, on filmait une avenue
+// vide, puis on tirait sur un boss qu'on ne voyait pas. Le jeu suit une monture aussi loin que le plus lointain de ses
+// passagers : un affichage vide posé sur lui (rien à voir, rien à toucher, portée 160 blocs) le montre à toute la porte.
+function siegeBossVuDeLoin(ctx, boss) {
+  var u = String(boss.uuid), s = ctx.server
+  s.runCommandSilent('kill @e[tag=' + ctx.marque + ',tag=siege_boss_vu]')
+  s.runCommandSilent('execute in minecraft:overworld positioned ' + boss.x + ' ' + boss.y + ' ' + boss.z + ' run summon minecraft:block_display ~ ~ ~ {Tags:["atheria_live","' + ctx.marque + '","siege_boss_vu"]}')
+  s.runCommandSilent('execute in minecraft:overworld positioned ' + boss.x + ' ' + boss.y + ' ' + boss.z + ' run ride @e[type=minecraft:block_display,tag=siege_boss_vu,distance=..2,limit=1,sort=nearest] mount ' + u)
+}
+
 function siegeBossDebut(ctx) {
   var d = ctx.d
   d.boss = { bouclier: true, seuils: [0.66, 0.33], perdu: 0, pv: d.bossPv || 500, x: 2489.5, y: 66, z: -2871.5, escortes: 0 }
@@ -1971,6 +2054,7 @@ function siegeBossTick(ctx, mobs) {
     if (b.perdu >= 8) {
       b.perdu = 0
       var nb = siegeCreer(ctx, SIEGE.boss, [b.x, b.y, b.z], ['siege_boss', 'siege_c_sud'].concat(b.bouclier ? ['siege_bouclier'] : []))
+      if (nb) siegeBossVuDeLoin(ctx, nb)
       if (nb) ctx.server.runCommandSilent('data merge entity ' + nb.uuid + ' {attributes:[{id:"minecraft:generic.max_health",base:' + (d.bossPv || 500) + '.0d}],Health:' + Math.max(20, Math.round(b.pv)) + '.0f}')
     }
     return
@@ -2017,6 +2101,7 @@ function siegeBossMort(ctx, p) {
   var d = ctx.d
   if (d.bossMort) return
   d.bossMort = true
+  ctx.server.runCommandSilent('kill @e[tag=' + ctx.marque + ',tag=siege_boss_vu]')
   siegeRetirerBombes(ctx)
   ctx.etat.inscrits.forEach(k => ctx.score(k, 100))
   if (p && p.isPlayer()) siegeMedaille(ctx, p, 'coup_de_grace', 'Médaille « Coup de grâce » : c\'est toi qui as achevé l\'Obusier.')

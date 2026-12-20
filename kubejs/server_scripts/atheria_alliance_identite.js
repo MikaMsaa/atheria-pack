@@ -65,6 +65,55 @@ function atheriaAllianceIdentiteRafraichir(server) { ALLIANCE_PREFIXES = {} }
 
 function atheriaAllianceEquipeVanilla(id) { return 'al_' + String(id).replace(/-/g, '').substring(0, 12) }
 
+// Tir allié (bêta 20/12, Mika : « le chef de l'alliance doit pouvoir définir si oui ou non dans son alliance le tir allié est
+// autorisé ») : équipe vanilla al_<id> friendlyFire, interdit par défaut. Réglé par le propriétaire de l'équipe FTB.
+var ALLIANCE_TIR = {}   // équipe vanilla -> réglage déjà appliqué
+function atheriaAllianceTirAllie(server, id) {
+  try { return !!JSON.parse(String(server.persistentData.getString('atheria_alliance_tir') || '{}'))[id] } catch (e) { return false }
+}
+function atheriaAllianceTirRegler(server, id, oui) {
+  var m = {}
+  try { m = JSON.parse(String(server.persistentData.getString('atheria_alliance_tir') || '{}')) } catch (e) { }
+  if (oui) m[id] = true; else delete m[id]
+  server.persistentData.putString('atheria_alliance_tir', JSON.stringify(m))
+  var equipe = atheriaAllianceEquipeVanilla(id)
+  ALLIANCE_TIR[equipe] = oui
+  server.runCommandSilent('team modify ' + equipe + ' friendlyFire ' + oui)
+}
+
+ServerEvents.commandRegistry(event => {
+  var C = event.commands
+  var regler = (ctx, oui) => {
+    var p = ctx.source.player
+    if (!p) return 0
+    try {
+      var api = Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI').api(), t = api.getManager().getTeamForPlayerID(p.uuid)
+      if (!t.isPresent() || t.get().isPlayerTeam()) { atheriaHudActionDemandee(p, 'minecraft:shield', 'Tu n\'es dans aucune alliance.', 'rouge'); return 0 }
+      var team = t.get()
+      if (String(team.getOwner()) != String(p.uuid)) { atheriaHudActionDemandee(p, 'minecraft:shield', 'Seul le chef de l\'alliance règle le tir allié.', 'rouge'); return 0 }
+      var id = String(team.getId())
+      atheriaAllianceTirRegler(ctx.source.server, id, oui)
+      ctx.source.server.players.forEach(q => {
+        if (atheriaAlliance(q).id == id) atheriaHudBanniere(q, oui ? 'danger' : 'info', 'Alliance', oui ? 'Tir allié autorisé' : 'Tir allié interdit',
+          oui ? p.username + ' l\'a autorisé : vos balles touchent aussi vos alliés. Attention à ce qui est devant vous.' : p.username + ' l\'a interdit : vos balles ne blessent plus vos alliés.')
+      })
+      return 1
+    } catch (e) { console.warn('[Atheria alliances] tir allié ' + e); return 0 }
+  }
+  // « bascule » : le bouton de la fiche d'alliance (HUD 1.1.30), qui renvoie la fiche à jour
+  var basculer = ctx => {
+    var p = ctx.source.player
+    if (!p) return 0
+    var r = regler(ctx, !atheriaAllianceTirAllie(ctx.source.server, atheriaAlliance(p).id))
+    if (typeof atheriaRenMontrer === 'function') atheriaRenMontrer(p)
+    return r
+  }
+  event.register(C.literal('alliance_tir')
+    .then(C.literal('oui').executes(ctx => regler(ctx, true)))
+    .then(C.literal('non').executes(ctx => regler(ctx, false)))
+    .then(C.literal('bascule').executes(basculer)))
+})
+
 ServerEvents.tick(event => {
   var server = event.server
   if (server.tickCount % 200 != 37) return
@@ -82,8 +131,13 @@ ServerEvents.tick(event => {
     if (!sb.getPlayerTeam(voulue)) {
       server.runCommandSilent('team add ' + voulue)
       server.runCommandSilent('team modify ' + voulue + ' color ' + c.texte)
-      server.runCommandSilent('team modify ' + voulue + ' friendlyFire false')
       server.runCommandSilent('team modify ' + voulue + ' seeFriendlyInvisibles true')
+    }
+    // tir allié : réglé par le chef (/alliance_tir oui|non, ou le bouton de la fiche /alliance), interdit par défaut
+    var tir = atheriaAllianceTirAllie(server, a.id)
+    if (ALLIANCE_TIR[voulue] !== tir) {
+      ALLIANCE_TIR[voulue] = tir
+      server.runCommandSilent('team modify ' + voulue + ' friendlyFire ' + tir)
     }
     // le niveau de renommée devant le nom (◆, ◆2, ◆3…), changé seulement quand il bouge
     if (ALLIANCE_PREFIXES[voulue] != prefixe) {

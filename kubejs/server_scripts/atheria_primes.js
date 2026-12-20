@@ -83,7 +83,7 @@ function atheriaPrimeMeurtre(tueur, victime) {
   if (typeof atheriaDiscord === 'function') atheriaDiscord(D => D.recherche(tueur.username, nouvelle,
     liste.length + ' survivants abattus en moins de 24 heures. La prime tient 2 heures, payée à qui l\'arrête.'))
   if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:skeleton_skull', tueur.username + ' est recherché : ' + nouvelle + ' bons CAF sur sa tête.', 'rouge')
-  atheriaHudBanniere(tueur, 'danger', 'Avis de recherche', 'Ta tête est mise à prix', nouvelle + ' bons CAF. La radio donne ta position toutes les 5 minutes pendant 2 heures.')
+  atheriaHudBanniere(tueur, 'danger', 'Avis de recherche', 'Ta tête est mise à prix', nouvelle + ' bons CAF. Hodina FM donne ta position toutes les 5 minutes pendant 2 heures.')
 }
 
 // position des recherchés toutes les 5 minutes

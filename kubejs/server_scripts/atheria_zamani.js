@@ -315,7 +315,7 @@ function zamaniBraconnage(p, raison) {
   d.putLong('atheria_prime_fin', maintenant + ZAMANI.braconDuree)
   p.addTag('atheria_recherche')
   atheriaHudRadioTous(server, 'primes', '« Skipoutchou paie ' + prime + ' bons CAF pour ' + p.username + '. Il massacre les Zamani. »')
-  atheriaHudBanniere(p, 'danger', 'Braconnage', 'Les Goblini mettent ta tête à prix', prime + ' bons CAF. La radio donne ta position toutes les 5 minutes pendant 2 heures.')
+  atheriaHudBanniere(p, 'danger', 'Braconnage', 'Les Goblini mettent ta tête à prix', prime + ' bons CAF. Hodina FM donne ta position toutes les 5 minutes pendant 2 heures.')
   if (typeof atheriaJournal === 'function') atheriaJournal(server, 'atheria:trophee_zamani', p.username + ' est recherché pour braconnage : ' + prime + ' bons CAF.', 'rouge')
 }
 
@@ -375,3 +375,83 @@ ServerEvents.recipes(event => {
   // la selle se coud (il n'y en a presque pas sur la carte) : cuir, ficelle, fer
   event.shaped('minecraft:saddle', ['CCC', 'F F', 'I I'], { C: 'minecraft:leather', F: 'minecraft:string', I: 'minecraft:iron_ingot' }).id('atheria:selle')
 })
+
+// ---------------------------------------------------------------- fléchettes : dire ce qui se passe
+// Bêta 20/12 « les fléchettes tranquillisantes ne fonctionnent pas ou je ne sais pas comment les utiliser ». Le mod endort
+// bien (100 s environ) mais ne dit rien : touché, raté et chargeur vide sont maintenant annoncés, avec la suite à faire.
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.ProjectileImpactEvent', event => {
+  try {
+    var f = event.getProjectile()
+    if (f.level.isClientSide() || ('' + f.type) != 'jurassicreborn:tranquilizer_dart') return
+    var p = f.getOwner()
+    if (!p || !p.isPlayer()) return
+    var r = event.getRayTraceResult(), t = ('' + r.getType()) == 'ENTITY' ? r.getEntity() : null
+    var e = t ? zamaniEspece(t.type) : null
+    // revue du 20/12 (banc) : une seule fléchette qui touche annonçait « Raté » 2 fois puis « Touché » (le mod signale aussi
+    // les herbes traversées). Un seul message par fléchette : « Touché » tout de suite, « Raté » une demi-seconde après
+    // si elle n'a rien endormi entre-temps.
+    // (la fléchette plantée au sol signale son choc à chaque tick : sans cette marque, « Raté » revenait sans fin)
+    var marque = f.persistentData
+    if (marque.getBoolean('atheria_dit')) return
+    if (!e) {
+      if (marque.getBoolean('atheria_vol')) return
+      marque.putBoolean('atheria_vol', true)
+      var autre = !!t
+      p.server.scheduleInTicks(10, () => {
+        if (marque.getBoolean('atheria_dit')) return
+        marque.putBoolean('atheria_dit', true)
+        atheriaHudAction(p, 'jurassicreborn:dart_tranquilizer', autre ? 'Ça n\'endort que les Zamani.' : 'Raté. La fléchette retombe vite : vise un peu au-dessus, à moins de 20 blocs.', 'ambre')
+      })
+      return
+    }
+    marque.putBoolean('atheria_dit', true)
+    var nom = e[1]
+    p.server.runCommandSilent('playsound minecraft:entity.arrow.hit_player player ' + p.username + ' ~ ~ ~ 0.6 1.4')
+    atheriaHudAction(p, 'jurassicreborn:dart_tranquilizer', 'Touché : ' + nom + ' s\'endort pour 1 min 30 environ. Approche et nourris-le à la main (' + (e[3] == 'AGGRESSIVE' ? 'viande' : 'plantes') + ') : ' + zamaniRepas(e) + ' repas.', 'vert')
+  } catch (err) { console.warn('[Atheria Zamani] fléchette : ' + err) }
+})
+ItemEvents.rightClicked('jurassicreborn:dart_gun', event => {
+  var p = event.player
+  if (p.level.isClientSide() || p.isCreative()) return
+  var a = false
+  var inv = p.getInventory()
+  for (var i = 0; i < inv.getContainerSize() && !a; i++) { var id = '' + inv.getItem(i).id; if (id.indexOf('jurassicreborn:dart_') == 0 && id != 'jurassicreborn:dart_gun') a = true }
+  if (!a) atheriaHudAction(p, 'jurassicreborn:dart_tranquilizer', 'Chargeur vide : garde des fléchettes tranquillisantes dans ton sac, le pistolet les prend tout seul.', 'rouge')
+})
+
+// ---------------------------------------------------------------- bébés Zamani
+// Bêta 20/12 « les bébés dinosaures sont trop petits et font trop mal pour leur taille (impossible à toucher) ».
+// Leurs coups suivent leur croissance (un bébé à 10 % frappe à 25 % de l'adulte, puis jusqu'à 100 % à l'âge adulte) et,
+// tant qu'ils ont moins de la moitié de leur croissance, ils sont dessinés et touchés plus grands (taille x1,6 à x1).
+var ZAMANI_BEBE = { tailleMax: 1.6, id: null }
+function zamaniCroissance(m) {
+  try { return Math.max(0, Math.min(100, m.getAgePercentage())) / 100 } catch (e) { return 1 }
+}
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent', event => {
+  try {
+    var a = event.getSource().actual
+    if (!a || a.level.isClientSide() || ('' + a.type).indexOf('jurassicreborn:') != 0) return
+    var c = zamaniCroissance(a)
+    if (c < 1) event.setAmount(event.getAmount() * Math.max(0.25, Math.min(1, 0.25 + (c - 0.1) * 0.83)))
+  } catch (err) { }
+})
+function zamaniBebesTaille(server) {
+  try {
+    if (!ZAMANI_BEBE.id) ZAMANI_BEBE.id = Java.loadClass('net.minecraft.resources.ResourceLocation').parse('atheria:bebe_zamani')
+    var Attrs = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes')
+    var AM = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier')
+    var OP = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation')
+    server.overworld().getEntities().forEach(m => {
+      if (('' + m.type).indexOf('jurassicreborn:') != 0 || !m.isAlive() || !m.isLiving()) return
+      var inst = m.getAttribute(Attrs.SCALE)
+      if (!inst) return
+      var c = zamaniCroissance(m), bonus = c < 0.5 ? (ZAMANI_BEBE.tailleMax - 1) * (1 - c / 0.5) : 0
+      bonus = Math.round(bonus * 10) / 10
+      var avant = inst.getModifier(ZAMANI_BEBE.id)
+      if ((avant ? avant.amount() : 0) == bonus) return
+      inst['removeModifier(net.minecraft.resources.ResourceLocation)'](ZAMANI_BEBE.id)
+      if (bonus > 0) inst.addPermanentModifier(new AM(ZAMANI_BEBE.id, bonus, OP.ADD_MULTIPLIED_BASE))
+    })
+  } catch (err) { console.warn('[Atheria Zamani] bébés : ' + err) }
+}
+ServerEvents.tick(event => { if (event.server.tickCount % 200 == 117) zamaniBebesTaille(event.server) })

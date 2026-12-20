@@ -71,7 +71,18 @@ var FIL = {
     '5A8B4FD3F0FF2C27': [-950, -990, 'Iwania, Coconi', 'dialogue.iwania', null, 'Iwania, à Coconi. La photo du taxi est pour elle.'],
     '0721B568A986E09C': [-808, -932, 'Angellow, Coconi', 'dialogue.angellow', null, 'Angellow traîne au petit camp à l\'est de Coconi.'],
     '787E9EDF134DE7C1': [-1010, -860, 'Le Refuge de Coconi', 'dialogue.zaida', null, 'Le Refuge se prépare à la lune de sang : Zaida attend des rondins de chêne, du fer et de la poudre.'],
-    '28153527678D4A6C': [-1010, -860, 'Le Refuge de Coconi', null, null, 'Tiens une nuit au Refuge de Coconi, puis repousse les infectés.', 73.6]
+    '28153527678D4A6C': [-1010, -860, 'Le Refuge de Coconi', null, null, 'Tiens une nuit au Refuge de Coconi, puis repousse les infectés.', 73.6],
+    // essai du chapitre 3 (20/12) : le chapitre n'avait aucune étape ici. Le rappel et la piste renvoyaient donc à la
+    // dernière étape connue encore ouverte, « Un peu de temps », au col de Kamel, à l'opposé de Routouba.
+    // La mine et le bunker pointent leur entrée (relevée sur la carte gelée), pas le coffre au fond.
+    '6F78FABA9ECBE203': [-904, -1035, 'Routouba, devant le barrage de Coconi', 'dialogue.routouba', 'Toi... approche. J\'ai besoin d\'aide.', 'Routouba est blessé devant le barrage de Coconi. Il lui faut une attelle, une trousse de soins et un antifongique.'],
+    '51424CD0921ECEA0': [-2040, 1320, 'Tour du relais', null, null, 'Monte tout en haut de la tour du relais et installe le boîtier d\'écoute.'],
+    '1BED2FF43B0A15BB': [-1042, 2914, 'La carrière, entrée de la mine', null, null, 'Le fusible Somaco est au fond de la mine de la carrière. Garde un masque et 2 filtres.'],
+    '71C022316E8788CC': [-3704, 1065, 'Bunker du relais', null, null, 'Le journal de l\'opérateur est dans le bunker du relais. Mieux vaut y aller à plusieurs.'],
+    '493426E2E8FDAC97': [-1805, -5096, 'Labo 7', null, null, 'Le terminal du labo 7 est au sous-sol. Il attend un code à 4 chiffres : la radio te l\'a donné.'],
+    '7C08E676813C9413': [-2118, -96, 'Skipoutchou, camp des Goblini', 'dialogue.skipoutchou', 'Par ici. On t\'attendait.', 'Skipoutchou tient le camp caché des Goblini.'],
+    '74E97CF7DD469DB3': [-2118, -96, 'Skipoutchou, camp des Goblini', 'dialogue.skipoutchou', null, 'Skipoutchou attend 2 morphines. Porte-les-lui au camp des Goblini.'],
+    '7EF891538C7A0155': [-2118, -96, 'Skipoutchou, camp des Goblini', 'dialogue.skipoutchou', null, 'Porte le dossier du labo 7, le journal de l\'opérateur et le kit d\'analyse à Skipoutchou.']
   },
   zoom: { min: 12, max: 110, glisse: 3.4, arret: 2.8, recul: 4.5 },   // 7/12 : 6 s (4 s, « trop court pour se repérer »)
   etat: {}               // nom -> { cle, depuis (ms de jeu sans avancée), rappels, prochainAppel }
@@ -110,7 +121,7 @@ function atheriaFilEtape(p) {
   if (!FIL.SQF || !FIL.SQF.INSTANCE) return null
   var f = FIL.SQF.INSTANCE, td = f['getOrCreateTeamData(net.minecraft.world.entity.Entity)'](p)
   if (!td) return null
-  var avance = 0, connue = null, premiere = null, principale = null
+  var avance = 0, connue = null, premiere = null, principale = null, sansLieu = null
   f.getAllChapters().forEach(ch => {
     try { if (atheriaFilHex(ch.getGroup()) != FIL.groupe) return } catch (e) { return }
     var duChapitre = []
@@ -119,7 +130,8 @@ function atheriaFilEtape(p) {
       if (td.isCompleted(q) || !td.canStartTasks(q)) return
       var hex = atheriaFilHex(q)
       if (!premiere) premiere = { quete: q, hex: hex }
-      if (!FIL.etapes[hex]) return
+      // étape de l'histoire sans lieu (la radio, les échantillons) : elle passe avant une annexe qui a un lieu
+      if (!FIL.etapes[hex]) { if (!sansLieu && atheriaFilAvance(q, td)) sansLieu = { quete: q, hex: hex }; return }
       if (!connue) connue = { quete: q, hex: hex }
       if (!principale && atheriaFilAvance(q, td)) duChapitre.push({ quete: q, hex: hex, x: Number(q.getX()), y: Number(q.getY()) })
     })
@@ -128,7 +140,7 @@ function atheriaFilEtape(p) {
       principale = duChapitre[0]
     }
   })
-  var e = principale || connue || premiere
+  var e = principale || sansLieu || connue || premiere
   if (!e) return { quete: null, hex: '', titre: '', avance: avance }
   var titre = ''
   try { titre = String(e.quete.getTitle().getString()).replace(/§./g, '') } catch (x) {}
@@ -521,7 +533,9 @@ function atheriaFilPassages(p, l) {
   var pts = [[p.x, p.y, p.z]]
   var v = (typeof HAB === 'object' && HAB.villes) ? HAB.villes.longoni : null
   if (v && v.reseau && typeof atheriaHabEtapeReseau === 'function') {
-    var ty = lcSol(p.level, l[0], l[1])
+    // 19/12 (Mika : « le point s'affiche tout en haut ») : la hauteur donnée à la main d'abord ; celle de la carte des
+    // hauteurs est le toit du conteneur pour le tableau d'échange, et la piste finissait dessus
+    var ty = l[6] != null ? Math.floor(l[6]) : lcSol(p.level, l[0], l[1])
     var cur = { x: p.x, y: p.y, z: p.z }, parcouru = 0
     for (var i = 0; i < 6 && parcouru < FIL.piste.longueur + 10; i++) {
       var nx = atheriaHabEtapeReseau(v, cur, l[0] + 0.5, ty, l[1] + 0.5, false)
@@ -598,6 +612,8 @@ function atheriaFilPiste(p, hex, demande) {
     if (d < 0.01) continue
     for (var t = (i == 1 ? 1.6 : 0); t < d && reste > 0; t += FIL.piste.pas) {
       var x = a[0] + dx * t / d, z = a[2] + dz * t / d
+      // un objet (tableau, panneau, coffre) est un bloc plein : pas de point dans son bloc, le sol le plus proche y est un toit
+      if (!l[3] && l[6] != null && Math.abs(x - l[0] - 0.5) < 1 && Math.abs(z - l[1] - 0.5) < 1) { reste = 0; break }
       var yy = atheriaFilSolPiste(level, x, y, z)
       if (yy == null) { reste = 0; break }   // vide, eau profonde, falaise : la piste s'arrête là, la boussole prend le relais
       y = yy

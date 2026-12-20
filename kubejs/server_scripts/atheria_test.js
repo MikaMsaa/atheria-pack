@@ -103,7 +103,7 @@ ServerEvents.commandRegistry(event => {
       d.putLong('atheria_prime_fin', Date.now() + PRIME_DUREE)
       p.addTag('atheria_recherche')
       atheriaRadio(s, '« Avis à tous : ' + p.username + ' abat les siens. Prime : 30 bons CAF pour qui l\'arrête. »')
-      atheriaHudBanniere(p, 'danger', 'Avis de recherche', 'Ta tête est mise à prix', '30 bons CAF. La radio donne ta position toutes les 5 minutes.')
+      atheriaHudBanniere(p, 'danger', 'Avis de recherche', 'Ta tête est mise à prix', '30 bons CAF. Hodina FM donne ta position toutes les 5 minutes.')
     }))
     .then(C.literal('fin').executes(ctx => joueur(ctx, (p) => {
       var d = p.persistentData

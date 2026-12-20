@@ -53,10 +53,12 @@ function atheriaCarteAllies(p) {
   if (typeof atheriaBalisesDe == 'function') atheriaBalisesDe(p).forEach(b => l.push([String(b[1]), Math.round(b[2]), Math.round(b[3]), '', 'cible', b[4] | 0, String(b[0]), b[5] | 0]))
   try {
     var a = typeof atheriaAlliance == 'function' ? atheriaAlliance(p) : null
-    if (!a || a.id == String(p.uuid)) return l
+    // Mika 20/12 : un admin en créatif ou spectateur voit tous les joueurs (pour s'y téléporter depuis la carte)
+    var admin = p.hasPermissions(2) && (p.isCreative() || p.isSpectator())
+    if (!admin && (!a || a.id == String(p.uuid))) return l
     p.server.players.forEach(q => {
       if (String(q.uuid) == String(p.uuid) || q.isSpectator() || String(q.level.dimension) != 'minecraft:overworld') return
-      if (atheriaAlliance(q).id != a.id) return
+      if (!admin && atheriaAlliance(q).id != a.id) return
       l.push([String(q.username), Math.round(q.x), Math.round(q.z), String(q.uuid)])
     })
   } catch (e) { }
@@ -79,7 +81,17 @@ ServerEvents.tick(event => {
     atheriaCarteMarquer(p)
   })
   if (t % CARTE.sauvegarde == 11) server.players.forEach(p => atheriaCarteSauver(p))
+  // Mika 20/12 : la minicarte montre aussi les alliés et les balises (HUD 1.1.29) : la liste de la carte part toutes
+  // les 2 s, carte ouverte ou non, seulement quand elle a changé
+  if (t % 40 == 23) server.players.forEach(p => {
+    var json = String(p.level.dimension) == 'minecraft:overworld' ? JSON.stringify(atheriaCarteAllies(p)) : '[]'
+    var k = String(p.uuid)
+    if (CARTE_MINI[k] === json) return
+    CARTE_MINI[k] = json
+    atheriaHud(p, { t: 'carte_allies', json: json })
+  })
 })
+var CARTE_MINI = {}   // uuid -> dernière liste envoyée à la minicarte
 
 PlayerEvents.loggedIn(event => {
   var p = event.player
@@ -90,6 +102,7 @@ PlayerEvents.loggedIn(event => {
 PlayerEvents.loggedOut(event => {
   atheriaCarteSauver(event.player)
   delete CARTE_JOUEURS[atheriaUuid(event.player)]
+  delete CARTE_MINI[String(event.player.uuid)]
 })
 
 ServerEvents.commandRegistry(event => {

@@ -29,6 +29,8 @@ var PNJQ = {
     ['dialogue.k2', -1087.5, 71, -879.5, -90],   // K2 : Entrée ouest de Coconi, étals
     ['dialogue.zaida', -1025.5, 73, -829.5, 180],   // Zaida : Salle commune du Refuge de Coconi
     ['dialogue.terminal_du_labo_7', -1798.5, 77, -5096.5, -90],   // Terminal du labo 7 : Bunker du labo 7
+    // essai du chapitre 3 (20/12) : le « chemin A » du Prix des soins (voler le Refuge) n'existait pas en jeu
+    ['dialogue.reserve_du_refuge', -1016.5, 73, -827.5, 180],   // Réserve du Refuge : devant le coffre de la remise, salle commune de Coconi
     ['dialogue.skipoutchou', -2117.5, 112, -95.5, 0],   // Skipoutchou : Camp caché des Goblini
     ['dialogue.emetteur_du_benara', 232.5, 241, 1434.5, 180],   // Émetteur du Bénara : Station de l'émetteur, mont Bénara
     ['dialogue.kamel_feu', 1047.5, 103, -64.5, 90],   // Kamel (feu de camp) : Ruines C34, feu de camp
@@ -59,7 +61,7 @@ var PNJQ = {
   // skin imposé (le PNJ posé sur la carte gelée a gardé le skin par défaut) ; pour changer un skin plus tard, il suffit de
   // remplacer l'image du pack, sans toucher à la carte
   peaux: { 'dialogue.bakoutoubo': 'atheria:textures/entity/pnj/bakoutoubo.png' },
-  caches: { 'dialogue.terminal_du_labo_7': 1, 'dialogue.coffre_fort_de_salto': 1, 'dialogue.emetteur_du_benara': 1 },
+  caches: { 'dialogue.terminal_du_labo_7': 1, 'dialogue.reserve_du_refuge': 1, 'dialogue.coffre_fort_de_salto': 1, 'dialogue.emetteur_du_benara': 1 },
   absent: {},
   stats: { remis: 0, recrees: 0, doubles: 0 },
   J: null

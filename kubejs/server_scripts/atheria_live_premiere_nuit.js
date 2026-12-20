@@ -154,6 +154,9 @@ ServerEvents.tick(event => {
   var server = event.server
   if (server.tickCount % 200 != 131) return
   try {
+    // Bêta 20/12 (Mika) : la défense automatique de la porte est retirée, remplacée par « L'attaque de Longoni ». Elle ne se
+    // lance plus toute seule ; l'équipe peut encore la jouer à la main (/live premiere_nuit start 0).
+    return
     if (server.persistentData.getBoolean('atheria_premiere_nuit_faite')) return
     if (typeof atheriaHordeActive !== 'function' || !atheriaHordeActive(server)) return
     var t = server.overworld().getDayTime() % 24000

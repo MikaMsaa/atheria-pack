@@ -198,7 +198,7 @@
        "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
       }
      ],
-     "aller": "prevenir_ok"
+     "aller": "prevenir_suite"
     },
     {
      "texte": "J'ai pas encore décidé.",
@@ -219,6 +219,24 @@
      "commande": "atheria_emote {pnj} sp_montrer_devant"
     }
    ]
+  },
+  "prevenir_suite": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "remise_refusee"
+      ]
+     },
+     "aller": "prevenir_trop_tard"
+    },
+    {
+     "aller": "prevenir_ok"
+    }
+   ]
+  },
+  "prevenir_trop_tard": {
+   "texte": "Trop tard. Les tiens viennent de donner ma clé à Kayssi. Garde tes belles paroles."
   }
  }
 }

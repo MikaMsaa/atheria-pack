@@ -24,10 +24,16 @@
        "commande": "summon spore:inf_human ~-2 ~ ~"
       },
       {
+       "commande": "summon spore:inf_human ~ ~ ~2"
+      },
+      {
+       "commande": "summon spore:inf_human ~ ~ ~-2"
+      },
+      {
        "commande": "playsound minecraft:block.note_block.bass master {joueur} ~ ~ ~ 1 0.5"
       },
       {
-       "message": "CODE ERRONÉ. Alarme déclenchée."
+       "message": "Mot de passe incorrect. Avez-vous essayé 1234 ? Alarme déclenchée."
       }
      ],
      "fin": true
@@ -60,10 +66,16 @@
        "commande": "summon spore:inf_human ~-2 ~ ~"
       },
       {
+       "commande": "summon spore:inf_human ~ ~ ~2"
+      },
+      {
+       "commande": "summon spore:inf_human ~ ~ ~-2"
+      },
+      {
        "commande": "playsound minecraft:block.note_block.bass master {joueur} ~ ~ ~ 1 0.5"
       },
       {
-       "message": "CODE ERRONÉ. Alarme déclenchée."
+       "message": "Mot de passe incorrect. Avez-vous essayé 1234 ? Alarme déclenchée."
       }
      ],
      "fin": true
@@ -94,7 +106,7 @@
     {
      "si": {
       "tag": [
-       "acte_3"
+       "q_labo7"
       ]
      },
      "aller": "q_ch3_terminal"

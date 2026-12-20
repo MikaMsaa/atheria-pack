@@ -20,7 +20,7 @@ var HONNEUR = {
     ['experience', 'Survivant de la semaine', 'points d\'expérience'],
     ['infectes', 'Nettoyeur', 'infectés abattus'],
     ['coupeurs', 'Terreur des Coupeurs', 'Coupeurs abattus'],
-    ['contrats', 'Voix de la radio', 'contrats remplis'],
+    ['contrats', 'Voix de Hodina FM', 'contrats remplis'],
     ['avantpostes', 'Maître des avant-postes', 'avant-postes pris'],
     ['cargaisons', 'Chasseur de cargaisons', 'cargaisons trouvées']
   ],

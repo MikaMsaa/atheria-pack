@@ -17,20 +17,9 @@ var LUNES_DE_SANG = [
 // 11000 et 12400), et « La premiere nuit » (lancement entre 12500 et 15000 si #horde vaut 1) ne se lancait jamais.
 // On regarde maintenant le jour prevu de la horde de chaque joueur : prevue aujourd'hui ou en retard (elle partira ce
 // soir a 18000), ou deja en cours. Une fois lancee, The Hordes repousse le jour prevu d'une semaine.
-function nuitDeHorde(level) {
-  var jour = Math.floor(level.getDayTime() / 24000)
-  try {
-    var data = HordeSavedData.getData(level)
-    for (var player of level.getPlayers()) {
-      var ev = data['getEvent(net.minecraft.server.level.ServerPlayer)'](player)
-      if (ev && (ev.isActive() || jour >= ev.getNextDay())) return true
-    }
-    return false
-  } catch (e) {
-    // Repli : hordes tous les 7 jours (hordeSpawnDays = 7, sans variation)
-    return jour > 0 && jour % 7 == 0
-  }
-}
+// Bêta 20/12 (Mika) : plus de nuits de horde programmées. The Hordes ne lance plus rien (hordesCommandOnly) ; les hordes
+// viennent au hasard chercher un joueur (atheria_hordes.js) et ne bloquent plus la lune de sang.
+function nuitDeHorde(level) { return false }
 
 ServerEvents.tick(event => {
   var server = event.server

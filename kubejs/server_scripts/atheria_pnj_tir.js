@@ -9,6 +9,7 @@
 var PNJ_TIR = {
   erreur: 3.5,   // degrés d'écart au hasard, en lacet et en tangage
   degats: 4,     // dégâts d'une balle de PNJ sur un joueur ou un monstre (la flèche d'Easy NPC en faisait 2 à 5)
+  degatsSiege: 6, // garde de la PAF sur un infecté de « L'attaque de Longoni » (bêta 20/12 : « la PAF ne nous aidait pas énormément ») : 3 balles pour un infecté de base (9 = vagues vidées en 15 s sans les joueurs, banc 20/12)
   pret: {},      // id d'entité -> tick où l'arme est dégainée
   touche: {},    // id de la victime -> tick de la dernière balle de PNJ qui l'a blessée
   panne: 0
@@ -108,6 +109,6 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
     var v = event.getEntity(), cle = '' + v.getId(), t = v.level.getServer().getTickCount()
     if (PNJ_TIR.touche[cle] && t - PNJ_TIR.touche[cle] < 10 && t >= PNJ_TIR.touche[cle]) { event.setCanceled(true); return }
     PNJ_TIR.touche[cle] = t
-    event.setAmount(PNJ_TIR.degats)
+    event.setAmount(a.tags.contains('atheria_siege_garde') && v.tags.contains('atheria_siege_mob') ? PNJ_TIR.degatsSiege : PNJ_TIR.degats)
   } catch (e) {}
 })

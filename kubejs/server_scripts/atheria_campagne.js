@@ -216,9 +216,14 @@ ItemEvents.rightClicked(event => {
     atheriaHudBanniere(player, 'signal', '104.0 MHz', '', '« ...si vous entendez ce message, venez au Bénara. Nous avons un remède. Nous avons de l\'eau. Venez au Bénara... »')
     player.addTag('radio_voix')
     // énigme du chapitre 3 : trois points hauts éloignés d'au moins 300 blocs
-    if (player.tags.contains('acte_3') && player.y >= 120) {
+    // le joueur doit savoir pourquoi un point ne compte pas (trop bas, trop près d'un autre)
+    if (player.tags.contains('acte_3') && !player.tags.contains('radio_3_points') && player.y < 100) {
+      atheriaHudAction(player, 'atheria:radio_portative', 'Trop bas pour un point d\'écoute : altitude ' + Math.floor(player.y) + ', il faut 100 ou plus.', 'ambre')
+    }
+    if (player.tags.contains('acte_3') && player.y >= 100) {
       var data = player.persistentData
-      var pts = data.getString('atheria_radio').split(';').filter(s => s.length > 0)
+      // String(...) : sur la chaîne Java, « s.length » est une méthode, le filtre vidait la liste et on restait à 1 / 3 pour toujours
+      var pts = String(data.getString('atheria_radio')).split(';').filter(s => s.length > 0)
       var x = Math.floor(player.x), z = Math.floor(player.z)
       var loin = pts.every(p => {
         var c = p.split(',')
@@ -227,7 +232,10 @@ ItemEvents.rightClicked(event => {
       if (loin) {
         pts.push(x + ',' + z)
         data.putString('atheria_radio', pts.join(';'))
-        atheriaHudBanniere(player, 'quete', 'Point d\'écoute ' + pts.length + ' / 3', '', 'Le signal vient de plus loin que le Bénara.')
+        // les « 4 chiffres » de l'énigme : la fréquence complète, 104.7, est le code du terminal du labo 7 (elle n'était dite nulle part)
+        atheriaHudBanniere(player, 'quete', 'Point d\'écoute ' + pts.length + ' / 3', ['Tu notes : 1 0 _ . _', 'Tu notes : 1 0 4 . _', 'Fréquence complète : 104.7 MHz'][Math.min(2, pts.length - 1)], pts.length >= 3 ? 'Retiens ces 4 chiffres : 1, 0, 4, 7.' : 'Le signal vient de plus loin que le Bénara.')
+      } else if (pts.length < 3) {
+        atheriaHudAction(player, 'atheria:radio_portative', 'Trop près d\'un point déjà relevé (' + pts.length + ' / 3). Éloigne-toi d\'au moins 300 blocs.', 'ambre')
       }
       if (pts.length >= 3) player.addTag('radio_3_points')
     }
@@ -236,8 +244,12 @@ ItemEvents.rightClicked(event => {
   }
 
   if (id === 'atheria:boitier_ecoute') {
-    if (player.y < 120) {
-      atheriaHudAction(player, 'atheria:boitier_ecoute', 'Trop bas. Faut l\'installer en haut d\'une tour (altitude 120 ou plus).', 'ambre')
+    // essai du chapitre 3 (20/12) : il se posait sur n'importe quelle colline. Il va en haut de la tour du relais.
+    var tour = LIEUX.zones.filter(z => z[0] == '742E6B567C39CEBE')[0]
+    if (player.x < tour[1] || player.x > tour[4] + 1 || player.z < tour[3] || player.z > tour[6] + 1) {
+      atheriaHudAction(player, 'atheria:boitier_ecoute', 'Pas ici. Le boîtier s\'installe tout en haut de la tour du relais.', 'ambre')
+    } else if (player.y < 204) {
+      atheriaHudAction(player, 'atheria:boitier_ecoute', 'Trop bas. Monte tout en haut de la tour.', 'ambre')
     } else {
       event.item.shrink(1)
       player.addTag('boitier_installe')
@@ -487,7 +499,8 @@ EntityEvents.death('minecraft:player', event => {
     var k = 'atheria_evt_' + id
     if (!server.persistentData.contains(k)) continue
     var e = server.persistentData.getCompound(k)
-    if (e.getBoolean('actif')) e.getCompound('morts').putLong(atheriaUuid(p), atheriaTemps(server))
+    // mort SUR PLACE seulement (essai du 19/12 : une mort n'importe où sur l'île comptait 2 min de présence)
+    if (e.getBoolean('actif') && e.contains('dim') && atheriaDansLieu(e, p)) e.getCompound('morts').putLong(atheriaUuid(p), atheriaTemps(server))
   }
 })
 function atheriaEvtTick(server) {
@@ -528,6 +541,21 @@ function atheriaEvtTick(server) {
     }
   }
 }
+// Essai complet des chapitres 1 et 2 (19/12) : les deux soirées démarrent à 21 h à Paris, quelle que soit l'heure du jeu
+// (journée de 15 min, nuit de 10 min). Une fois sur deux elles tombaient en plein jour : « la lune devient rouge » sous
+// le soleil, et les infectés de la horde qui brûlent en arrivant. Tant qu'un événement est en cours, l'horloge du jeu
+// (atheria_cycle.js) passe par ici : de jour, le soleil se couche en 10 secondes ; ensuite la nuit avance normalement,
+// puis l'aube attend la fin de l'événement (« Le jour se lève sur le Refuge »). Renvoie vrai quand l'heure est tenue ici.
+function atheriaEvtNuit(server, level) {
+  var actif = false, d = server.persistentData
+  for (var id in ATHERIA_EVT) { var k = 'atheria_evt_' + id; if (d.contains(k) && d.getCompound(k).getBoolean('actif')) actif = true }
+  if (!actif) return false
+  var t = level.getDayTime(), h = t % 24000
+  if (h >= 13000 && h < 21500) return false
+  if (h < 13000) level.setDayTime(t + Math.min(60, 13000 - h))
+  return true
+}
+
 // ---------- 10/11 (Mika) : la horde des événements marche vers le lieu ----------
 // Pendant la sirène ou la lune de sang, des vagues apparaissent au bord du rayon, hors de vue des joueurs,
 // jamais dans une base protégée (claim Open Parties and Claims), puis marchent vers le centre.
@@ -568,6 +596,9 @@ function atheriaHordePoint(server, level, e) {
     var x = Math.floor(cx + Math.cos(ang) * dist), z = Math.floor(cz + Math.sin(ang) * dist)
     if (!level.isLoaded(ATHERIA_BP.containing(x, 64, z))) continue   // jamais de chargement forcé de tronçon
     var y = atheriaHauteur(level, x, z)
+    // essai à plusieurs du 19/12 : un tiers de la horde de la sirène naissait sur les toits (15 blocs au-dessus du sol)
+    // et n'en descendait pas. Les 8 premiers tirages refusent un point perché ; les 4 derniers prennent ce qu'il y a.
+    if (essai < 8 && y > e.getDouble('y') + 10) continue
     var sol = String(level.getBlock(x, y - 1, z).id)
     if (sol.indexOf('water') >= 0 || sol.indexOf('lava') >= 0) continue
     var proche = false

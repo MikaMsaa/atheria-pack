@@ -81,6 +81,14 @@ function vieAller(e, x, y, z, v) {
   try { return e.getNavigation().moveTo(x, y, z, v) } catch (x1) { return false }
 }
 
+// le joueur est-il dans un dialogue ou une cinématique du Récit ?
+function vieEnDialogue(p) {
+  try {
+    if (!PNJVIE.Protection) PNJVIE.Protection = Java.loadClass('fr.atheria.recit.Protection')
+    return !!PNJVIE.Protection.protege(p)
+  } catch (x) { return false }
+}
+
 function vieArreter(e) { try { e.getNavigation().stop() } catch (x) {} }
 
 function vieRegarder(e, yaw) {
@@ -143,7 +151,7 @@ function vieDisponible(p) {
 // Réglages par PNJ dans PNJVIE_AUTO.reglages ; les PNJ d'une scène (péage), les objets (terminal, coffre-fort, émetteur,
 // cache) et Kamel mordu n'ont pas de fiche.
 var PNJVIE_AUTO = {
-  sans: ['vinicius', 'bacar_b', 'kamel_morsure', 'terminal_du_labo_7', 'coffre_fort_de_salto', 'emetteur_du_benara', 'cache_finale'],
+  sans: ['vinicius', 'bacar_b', 'kamel_morsure', 'terminal_du_labo_7', 'reserve_du_refuge', 'coffre_fort_de_salto', 'emetteur_du_benara', 'cache_finale'],
   // laisse (blocs), vitesse, accueil:false (pas d'approche), ouvre:false (fait signe mais n'ouvre pas le dialogue),
   // fixe:true (pas de tournée, il reste à sa place), geste (à sa place), signe, rayon.
   // Avec une laisse de 1 à 3, il ne vient pas jusqu'au joueur : il lui fait signe et lui parle de sa place.
@@ -257,6 +265,15 @@ function vieTour(server) {
     if (!e) return
     if (!f.routine) vieAutoRoutine(level, f)
 
+    // 19/12 (Mika : « bug de caméra quand on interagit avec Bakoutoubo depuis une case ») : un joueur lui parle, dialogue
+    // ouvert au clic pendant sa routine. Il repartait vers son point suivant au milieu de la conversation et la caméra
+    // du dialogue le suivait à travers les murs. Tant qu'un joueur tout proche est en dialogue, il reste et le regarde.
+    if (st.mode == 'routine' || st.mode == 'retour') {
+      var causeur = null
+      proches.forEach(p => { if (!causeur && p.distanceToSqr(e) < 144 && vieEnDialogue(p)) causeur = p })
+      if (causeur) { vieArreter(e); vieRegarderVers(e, causeur); st.marche = 0; return }
+    }
+
     // accueil : le joueur le plus proche qui ne l'a jamais rencontré
     if (f.accueil && (st.mode == 'routine' || st.mode == 'retour')) {
       var nouveau = null, nd = 1e9
@@ -332,7 +349,7 @@ function vieTour(server) {
       st.mode = 'parle'; st.jusqua = t + 20 * 60 * 3
       console.info('[PNJVIE] ' + tag + ' parle à ' + p.username)
       // le joueur se tourne vers lui (la caméra du dialogue part de la vue du joueur), puis le dialogue s'ouvre
-      server.runCommandSilent('execute as ' + p.username + ' at @s run tp @s ~ ~ ~ facing entity ' + vieUuid(e) + ' eyes')
+      server.runCommandSilent('execute as ' + p.username + ' at @s anchored eyes run tp @s ~ ~ ~ facing entity ' + vieUuid(e) + ' eyes')   // « anchored eyes » : sans lui, le regard partait des pieds et visait 14 à 36° trop haut
       if (f.auto) p.addTag(f.accueil.sauf)
       if (f.accueil.ouvre === false) { vieGeste(e, f.accueil.signe, 40); st.mode = 'retour'; st.i = 0; st.jusqua = t + 60; return }
       server.runCommandSilent('recit dialogue ' + f.accueil.dialogue + ' ' + p.username + ' ' + vieUuid(e))
