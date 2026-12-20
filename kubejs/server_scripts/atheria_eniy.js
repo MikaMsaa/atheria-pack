@@ -13,33 +13,55 @@
 var ENIY_ARTICLES = [
   // [clé, nom, objet à donner (syntaxe /give), nombre, prix de base, stade mini, rayon,
   //  stock de la semaine (tout le serveur), limite par joueur et par semaine, exclusif « Ali Baba » (vendu seulement ici)]
+  // Élargi le 20/12 (Mika : « élargir le catalogue tout en gardant l'équilibre ») : 28 -> 48 articles. Les nouveaux sont du
+  // confort, des découvertes de mods et des calibres en plus ; un seul pistolet, au stade 2, 3 par semaine pour tout le serveur.
   ['ration', 'Ration de la PAF', 'atheria:ration', 2, 5, 1, 'survie', 60, 10, false],
   ['filtre', 'Filtre à charbon', 'atheria:filtre', 2, 6, 1, 'survie', 40, 8, false],
   ['essence', 'Bidon d\'essence', 'atheria:bidon_essence', 1, 8, 1, 'survie', 30, 4, false],
   ['fusee', 'Fusée éclairante', 'atheria:fusee_eclairante', 2, 6, 1, 'survie', 20, 4, false],
   ['chocolat', 'Chocolat de Dubaï « artisanal »', 'atheria:chocolat_dubai', 1, 40, 1, 'survie', 3, 1, true],
+  ['gourde', 'Gourde militaire', 'thirstcanteen:military_bottle', 1, 7, 1, 'survie', 15, 1, false],
+  ['lampe', 'Lampe torche', 'flashlight:flashlight', 1, 7, 1, 'survie', 12, 1, false],
+  ['pile', 'Piles de lampe (x2)', 'flashlight:battery', 2, 3, 1, 'survie', 30, 4, false],
+  ['siphon', 'Kit de siphon', 'atheria:kit_siphon', 1, 4, 2, 'survie', 12, 2, false],
   ['bandage', 'Bandages', 'firstaid:bandage', 3, 4, 1, 'soins', 40, 8, false],
+  ['pansement', 'Pansements', 'firstaid:plaster', 3, 3, 1, 'soins', 40, 8, false],
   ['trousse', 'Trousse de soins', 'atheria:trousse_soins', 1, 10, 1, 'soins', 20, 3, false],
   ['antifongique', 'Antifongique', 'atheria:antifongique', 1, 12, 2, 'soins', 12, 2, false],
   ['morphine', 'Morphine', 'firstaid:morphine', 1, 15, 3, 'soins', 8, 2, false],
+  ['adrenaline', 'Injecteur d\'adrénaline', 'firstaid:adrenaline_injector', 1, 10, 3, 'soins', 8, 2, false],
+  ['defibrillateur', 'Défibrillateur', 'firstaid:defibrillator', 1, 14, 3, 'soins', 4, 1, false],
   ['stimpack', 'Stimpack militaire', 'militaristic_armor:stimpack', 1, 25, 4, 'soins', 5, 1, true],
+  ['couteau', 'Couteau de combat', 'militaristic_armor:combat_knife', 1, 2, 1, 'armes', 15, 1, false],
   ['9mm', 'Munitions 9 mm (x20)', 'tacz:ammo[minecraft:custom_data={AmmoId:"tacz:9mm"}]', 20, 12, 2, 'armes', 30, 5, false],
   ['12g', 'Cartouches calibre 12 (x10)', 'tacz:ammo[minecraft:custom_data={AmmoId:"tacz:12g"}]', 10, 14, 2, 'armes', 25, 4, false],
+  ['45acp', 'Munitions .45 (x20)', 'tacz:ammo[minecraft:custom_data={AmmoId:"tacz:45acp"}]', 20, 12, 2, 'armes', 25, 4, false],
+  ['pistolet', 'Pistolet Glock 17', 'tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:glock_17",GunCurrentAmmoCount:17,HasBulletInBarrel:1b}]', 1, 34, 2, 'armes', 3, 1, false],
   ['556', 'Munitions 5,56 mm (x20)', 'tacz:ammo[minecraft:custom_data={AmmoId:"tacz:556x45"}]', 20, 22, 3, 'armes', 15, 3, false],
+  ['762', 'Munitions 7,62 mm (x20)', 'tacz:ammo[minecraft:custom_data={AmmoId:"tacz:762x39"}]', 20, 15, 3, 'armes', 15, 3, false],
+  ['viseur', 'Viseur point rouge', 'tacz:attachment[minecraft:custom_data={AttachmentId:"tacz:sight_t1"}]', 1, 8, 3, 'armes', 6, 1, false],
   ['308', 'Munitions .308 (x10)', 'tacz:ammo[minecraft:custom_data={AmmoId:"tacz:308"}]', 10, 26, 4, 'armes', 10, 2, false],
   ['grenade', 'Grenade à fragmentation', 'tacz_tactical_breaching:frag_grenade', 1, 30, 4, 'armes', 6, 1, false],
+  ['silencieux', 'Silencieux', 'tacz:attachment[minecraft:custom_data={AttachmentId:"tacz:muzzle_silencer_mirage"}]', 1, 18, 4, 'armes', 3, 1, false],
   ['masque', 'Masque à gaz', 'tacz_tactical_breaching:gas_mask', 1, 35, 2, 'equipement', 6, 1, false],
   ['casque', 'Casque camo forêt', 'fracturepoint:iz_helmet_forest', 1, 30, 2, 'equipement', 6, 1, false],
+  ['rangers', 'Rangers camo forêt', 'fracturepoint:iz_boots_forest', 1, 36, 2, 'equipement', 6, 1, false],
   ['gilet', 'Gilet porte-plaques camo forêt', 'fracturepoint:iz_chestplate_forest', 1, 45, 3, 'equipement', 4, 1, false],
+  ['jambieres', 'Pantalon renforcé camo forêt', 'fracturepoint:iz_leggings_forest', 1, 40, 3, 'equipement', 4, 1, false],
   ['plaque', 'Plaque kevlar niveau IIIA', 'fracturepoint:kevlar_plate_level_iiia', 1, 40, 3, 'equipement', 4, 1, false],
+  ['filtre_militaire', 'Filtre militaire de masque', 'tacz_tactical_breaching:military_filter', 1, 16, 3, 'equipement', 8, 2, false],
   ['vision', 'Lunettes de vision nocturne simples', 'fracturepoint:simple_nvg_goggles', 1, 120, 4, 'equipement', 2, 1, true],
   ['batterie', 'Batterie de vision nocturne', 'fracturepoint:nvg_battery', 1, 20, 4, 'equipement', 6, 2, false],
   ['marmite', 'Marmite (Farmer\'s Delight)', 'farmersdelight:cooking_pot', 1, 15, 1, 'outils', 5, 1, false],
   ['sac', 'Sac à dos', 'sophisticatedbackpacks:backpack', 1, 20, 1, 'outils', 8, 1, false],
-  ['coffre', 'Coffre-fort personnel', 'minecraft:ender_chest', 1, 60, 2, 'outils', 4, 1, false],
   ['couchage', 'Sac de couchage', 'comforts:sleeping_bag_brown', 1, 10, 1, 'outils', 10, 1, false],
+  ['poele', 'Poêle (Farmer\'s Delight)', 'farmersdelight:skillet', 1, 4, 1, 'outils', 8, 1, false],
+  ['graines', 'Graines de tomate (x4)', 'farmersdelight:tomato_seeds', 4, 1, 1, 'outils', 20, 2, false],
+  ['coffre', 'Coffre-fort personnel', 'minecraft:ender_chest', 1, 60, 2, 'outils', 4, 1, false],
   ['manivelle', 'Manivelle (Create)', 'create:hand_crank', 1, 12, 2, 'outils', 10, 2, false],
-  ['engrenage', 'Engrenages (Create, x4)', 'create:cogwheel', 4, 12, 2, 'outils', 20, 3, false],
+  ['engrenage', 'Engrenages Create (x4)', 'create:cogwheel', 4, 12, 2, 'outils', 20, 3, false],
+  ['cle_meca', 'Clé de mécano', 'mts:mts.wrench', 1, 4, 2, 'outils', 8, 1, false],
+  ['jerrican', 'Jerrican vide', 'mts:mts.jerrycan', 1, 10, 2, 'outils', 8, 1, false],
   ['passe', 'Passe-partout d\'Eniy', 'atheria:passe_eniy', 1, 150, 3, 'outils', 2, 1, true]
 ]
 var ENIY_RAYONS = { survie: 'Survie', soins: 'Soins', armes: 'Armes et munitions', equipement: 'Équipement', outils: 'Outils' }
@@ -173,7 +195,7 @@ function atheriaEniyReassort(server) {
 
 // clé de marché d'un article (atheria_eco_marche.js) : tacz:ammo{tacz:9mm} pour les munitions
 function atheriaEniyCle(a) {
-  var m = String(a[2]).match(/(AmmoId|GunId):"([^"]+)"/)
+  var m = String(a[2]).match(/(AmmoId|GunId|AttachmentId):"([^"]+)"/)
   return String(a[2]).split('[')[0] + (m ? '{' + m[2] + '}' : '')
 }
 // Ce qu'Eniy paie au comptoir (spores, trophées, cuir) : le prix écrit, toujours. Revue du 16/12 : ces prix suivaient le
@@ -221,7 +243,7 @@ function atheriaEniyTarifs(p, rayon) {
     if (rayon && a[6] != rayon) return
     var reste = atheriaEniyReste(a, p.server), perso = atheriaEniyResteJoueur(a, p)
     var ligne = a[1] + ' : ' + atheriaEniyPrix(a, p) + ' bons' + (a[9] ? ' [exclusif]' : '') + (reste == 0 ? '  (épuisé jusqu\'à lundi)' : '  (stock ' + reste + (perso < a[8] ? ', encore ' + perso + ' pour toi' : '') + ')')
-    if (a[5] > stade) p.tell(Text.darkGray(ligne + '  (« Reviens quand t\'auras un peu plus de bouteille. »)'))
+    if (a[5] > stade) p.tell(Text.darkGray(ligne + '  (s\'ouvre au stade ' + a[5] + ')'))
     else if (reste == 0 || perso == 0) p.tell(Text.darkGray(ligne + (perso == 0 ? '  (ta limite de la semaine)' : '')))
     else if (a[0] == promo) p.tell(Text.green(ligne + '  (promo de la semaine)'))
     else p.tell(Text.gray(ligne))
@@ -242,7 +264,7 @@ function atheriaEniyDire(p, ecran, texte, couleur) {
 function atheriaEniyAcheter(p, cle, ecran) {
   var a = ENIY_ARTICLES.filter(x => x[0] == cle)[0]
   if (!a) return 0
-  if (a[5] > atheriaEniyStade(p)) { atheriaEniyDire(p, ecran, 'Eniy : « Ça, c\'est pour ceux qui ont tenu un peu plus longtemps que toi. Reviens plus tard. »', 'gray'); return 0 }
+  if (a[5] > atheriaEniyStade(p)) { atheriaEniyDire(p, ecran, 'Eniy : « Ça, c\'est pour ceux qui ont tenu un peu plus longtemps que toi. Reviens plus tard. » (S\'ouvre au stade ' + a[5] + '.)', 'gray'); return 0 }
   if (atheriaEniyReste(a, p.server) <= 0) { atheriaEniyDire(p, ecran, 'Eniy : « Rupture de stock. Ça revient lundi. »', 'red'); return 0 }
   if (atheriaEniyResteJoueur(a, p) <= 0) { atheriaEniyDire(p, ecran, 'Eniy : « Un par client et par semaine pour ' + a[1].toLowerCase() + '. Pas de revendeurs. À part moi. »', 'red'); return 0 }
   var prix = atheriaEniyPrix(a, p)
@@ -294,9 +316,10 @@ function atheriaEniyEcran(p, onglet, ecran) {
     marche: atheriaSemaine() == 'marche',
     rayons: Object.keys(ENIY_RAYONS).map(k => [k, ENIY_RAYONS[k]]),
     // [clé, nom, objet, nombre, prix, bloqué par le stade, rayon, promo, stock restant, reste pour le joueur, exclusif]
-    // ... puis [11] tendance du cours (-1, 0, 1), [12] stock de la semaine
+    // ... puis [11] tendance du cours (-1, 0, 1), [12] stock de la semaine, [13] stade qui ouvre l'article
     articles: ENIY_ARTICLES.map(a => [a[0], a[1], a[2], a[3], atheriaEniyPrix(a, p), a[5] > stade, a[6], a[0] == promo, atheriaEniyReste(a, p.server), atheriaEniyResteJoueur(a, p), !!a[9],
-      typeof atheriaCoursTendance == 'function' ? atheriaCoursTendance(p.server, atheriaEniyCle(a)) : 0, atheriaEniyStock(a, p.server)]),
+      typeof atheriaCoursTendance == 'function' ? atheriaCoursTendance(p.server, atheriaEniyCle(a)) : 0, atheriaEniyStock(a, p.server), a[5]]),
+    stade: stade,
     // l'écran n'a la place que pour six bandes : ce que le joueur possède d'abord, puis ce qu'Eniy recherche
     rachat: ENIY_RACHAT.map(r => [r[0], r[1], atheriaEniyRachatPrix(r, p.server) * (r[0] == recherche ? 2 : 1), r[3], atheriaEniyCompterRachat(p, r), r[0] == recherche])
       .sort((x, y) => (y[4] > 0) - (x[4] > 0) || y[5] - x[5]),
