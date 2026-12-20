@@ -659,9 +659,9 @@ ServerEvents.tick(event => {
     } else if (now - re.t > 12000) {
       server.runCommandSilent('forceload remove ' + atheriaLargZone(re.lieu, re.rayon))
       if (re.rayon < 80) {
-        // rien de plat à 40 blocs : on élargit une fois
-        re.rayon = 80; re.t = now
-        server.runCommandSilent('forceload add ' + atheriaLargZone(re.lieu, 80))
+        // rien de plat : on élargit pas à pas (12 -> 40 -> 80) pour rester près du point demandé
+        re.rayon = re.rayon < 40 ? 40 : 80; re.t = now
+        server.runCommandSilent('forceload add ' + atheriaLargZone(re.lieu, re.rayon))
       } else {
         console.warn('[Atheria largage] aucun sol franc vers ' + re.lieu[0] + ' (' + re.lieu[1] + ', ' + re.lieu[2] + ')')
         if (re.dit) atheriaContrebande(server, '« Trop de vent sur ' + re.lieu[0] + ', l\'avion fait demi-tour. Ce sera pour la prochaine. »', 'Caisse ' + LARG.types[re.type].radio)
@@ -813,15 +813,23 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.bus.api.EventPriority').LOWES
 
 ServerEvents.commandRegistry(event => {
   var C = event.commands, A = event.arguments
-  var lancer = (ctx, type, x, z) => {
+  var lancer = (ctx, type, x, z) => { try { return lancer0(ctx, type, x, z) } catch (err) { console.warn("[Atheria largage] lancer : " + err); throw err } }
+  var lancer0 = (ctx, type, x, z) => {
     var server = ctx.source.server, e = atheriaLargEtat(server)
     if (!LARG.types[type]) { ctx.source.sendFailure(Text.of('Type : vert, rouge ou noir')); return 0 }
     if (e.recherche || e.chute) { ctx.source.sendFailure(Text.of('Un largage est déjà en route.')); return 0 }
-    var lieu = x == null ? LARG.lieux[Math.floor(Math.random() * LARG.lieux.length)] : ['ici', Math.floor(x), Math.floor(z)]
-    e.recherche = { type: type, lieu: [lieu[0], lieu[1], lieu[2]], t: Date.now(), rayon: x == null ? 40 : 12, sx: lieu[1], sz: lieu[2], dit: 0 }
+    var p = ctx.source.player, lieu
+    if (x != null) lieu = ['ici', Math.floor(x), Math.floor(z)]
+    else if (p) {
+      // un admin en jeu sans coordonnées : la caisse tombe devant lui, à 35 blocs, pour qu'il voie l'avion et le parachute
+      var v = p.getLookAngle(), n = Math.max(0.01, Math.sqrt(v.x() * v.x() + v.z() * v.z()))
+      lieu = ['ici', Math.floor(p.getX() + v.x() / n * 35), Math.floor(p.getZ() + v.z() / n * 35)]
+    } else lieu = LARG.lieux[Math.floor(Math.random() * LARG.lieux.length)]
+    var proche = lieu[0] == 'ici'
+    e.recherche = { type: type, lieu: [lieu[0], lieu[1], lieu[2]], t: Date.now(), rayon: proche ? 12 : 40, sx: lieu[1], sz: lieu[2], dit: 0 }
     server.runCommandSilent('forceload add ' + atheriaLargZone(e.recherche.lieu, e.recherche.rayon))
     atheriaLargSauver(server)
-    ctx.source.sendSystemMessage(Text.of('largage ' + type + ' lancé vers ' + lieu[0] + ' (' + lieu[1] + ', ' + lieu[2] + ')'))
+    ctx.source.sendSystemMessage(Text.of('Largage ' + type + ' lancé vers ' + lieu[0] + ' (' + lieu[1] + ', ' + lieu[2] + ') : avion dans 3 s, caisse au sol dans 20 s environ.'))
     return 1
   }
   event.register(C.literal('largage').requires(s => s.hasPermission(2))

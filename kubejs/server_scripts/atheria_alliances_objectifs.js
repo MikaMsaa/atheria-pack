@@ -16,7 +16,7 @@ var ALLIANCE_OBJ = {
   pool: [
     ['infectes', 'Abattre N infectés, à plusieurs', 60, 0],
     ['contrats', 'Remplir N contrats de la radio', 6, 0],
-    ['horde', 'Tenir jusqu\'à l\'aube une nuit de horde (N membres)', 0, 2],
+    ['horde', 'Repousser une horde sans mourir (N membres)', 0, 2],
     ['avantposte', 'Repousser N attaques sur vos avant-postes', 0, 2],
     ['raid', 'Repousser N raids sur vos bases', 0, 2],
     ['danger', 'Passer N minutes dans les zones les plus dangereuses (palier 5)', 15, 0],

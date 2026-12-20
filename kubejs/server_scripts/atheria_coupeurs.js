@@ -21,8 +21,13 @@ var COUPEURS = {
   // audit qualité 4/12 (usure sur 30 jours) : au stade 5 le péage (20) coûtait plus qu'un contrat du jour (14) ;
   // plafonné à 12 pour rester un choix, pas une taxe
   peage: [0, 0, 6, 8, 10, 12],
-  nombre: [0, 0, 3, 4, 6, 8],
-  tireurs: [0, 0, 0, 1, 2, 3], // postés en hauteur quand le terrain le permet
+  // bêta 20/12 (Mika : « un joueur armé peut très facilement s'en débarrasser… seul armé d'un glock et ils étaient 4 ; il faut
+  // que le fait de refuser de payer soit dangereux, il faut équilibrer cependant ») : un tireur dès le stade 2, plus de vie,
+  // tir plus rapide et plus loin, des renforts quand la bande fond, et un joueur mis à terre est dépouillé (2 fois le péage).
+  nombre: [0, 0, 4, 5, 6, 8],
+  tireurs: [0, 0, 1, 2, 3, 4], // postés en hauteur quand le terrain le permet
+  renforts: [0, 0, 2, 2, 3, 3], // sifflés quand la moitié de la bande est tombée, une fois
+  volFois: 2,                  // à terre : ils prennent 2 fois le péage (ce qu'il a sur lui au plus) et s'en vont
   vieMin: 4,                // minutes avant qu'ils repartent
   rayonGroupe: 40,          // blocs : les joueurs proches sont arrêtés ensemble
   skins: ['coupeur_1', 'coupeur_2', 'coupeur_3', 'coupeur_4']
@@ -63,10 +68,10 @@ function atheriaCoupeursTenue(stade, i) {
 function atheriaCoupeursSnbt(stade, i, cible) {
   var tireur = atheriaCoupeursTireur(stade, i)
   var obj = tireur
-    ? '{Type:"GUN_ATTACK",Prio:2,SpeedModifier:1.0d,AttackInterval:30,AttackRadius:16.0f}'
+    ? '{Type:"GUN_ATTACK",Prio:2,SpeedModifier:1.0d,AttackInterval:18,AttackRadius:26.0f}'
     : '{Type:"MELEE_ATTACK",Prio:2,SpeedModifier:1.15d}'
   var skin = COUPEURS.skins[Math.floor(Math.random() * COUPEURS.skins.length)]
-  var vie = 18 + stade * 3
+  var vie = 24 + stade * 5
   return '{CustomName:\'{"text":"Coupeur de route","color":"#C84A3A"}\',' + atheriaPnjAffichage('NEVER') + ',EasyNPCVersion:3,PersistenceRequired:1b,EntityAttribute:{IsAttackableByPlayers:1b,IsAttackableByMonsters:1b,IsAttackableByFactions:1b,IsInvulnerable:0b,IsKnockbackResistant:0b,IsExplosionResistant:0b,HealthRegeneration:0.0d},Tags:["atheria_coupeur","atheria_coupeur_' + cible + '","atheria_ne_' + Math.floor(Date.now() / 60000) + '"],' +
     'VariantType:"STEVE",SkinData:{Type:"RESOURCE_LOCATION",Texture:"atheria:textures/entity/coupeurs/' + skin + '.png"},' +
     'HandItems:[' + atheriaCoupeursArme(stade, i) + ',' + atheriaCoupeursMainGauche(stade, i) + '],HandDropChances:[0.0f,0.0f],' +
@@ -84,9 +89,9 @@ function atheriaCoupeursSol(level, x, z) {
   return y
 }
 
-function atheriaCoupeursSortir(p, groupe) {
+function atheriaCoupeursSortir(p, groupe, renfort) {
   groupe = groupe || [p]
-  var stade = atheriaCoupeursStade(p), n = COUPEURS.nombre[Math.min(5, stade)] + Math.min(3, groupe.length - 1)
+  var stade = atheriaCoupeursStade(p), n = renfort ? COUPEURS.renforts[Math.min(5, stade)] : COUPEURS.nombre[Math.min(5, stade)] + Math.min(3, groupe.length - 1)
   var level = p.level, faits = 0
   // ils sortent derrière et sur les côtés du joueur, à 14-22 blocs
   var yaw = (p.yRot + 180) * Math.PI / 180
@@ -103,6 +108,8 @@ function atheriaCoupeursSortir(p, groupe) {
     faits++
   }
   if (faits == 0) return
+  if (!renfort) { p.persistentData.putInt('atheria_coupeurs_n', faits); p.persistentData.putBoolean('atheria_coupeurs_renfort', false); p.persistentData.putBoolean('atheria_coupeurs_vole', false) }
+  else { atheriaHudAction(p, 'minecraft:goat_horn', 'Un sifflet : d\'autres Coupeurs arrivent.', 'rouge'); return }
   // la bande est rattachée à p (départ après 4 min ou s'il s'éloigne) ; les autres ne sont pas arrêtés une deuxième fois entre-temps
   groupe.forEach(q => {
     q.persistentData.putLong('atheria_coupeurs_fin', Date.now() + COUPEURS.vieMin * 60 * 1000)
@@ -242,6 +249,15 @@ ServerEvents.tick(event => {
     }
     // départ des Coupeurs : après 4 min, ou si le joueur est loin
     var fc = d.getLong('atheria_coupeurs_fin')
+    // à terre pendant l'embuscade : ils le dépouillent et s'en vont
+    if (fc && now < fc && !d.getBoolean('atheria_coupeurs_vole') && typeof atheriaATerre === 'function' && atheriaATerre(p)) {
+      d.putBoolean('atheria_coupeurs_vole', true)
+      var du = COUPEURS.peage[Math.min(5, atheriaCoupeursStade(p))] * COUPEURS.volFois
+      var pris = atheriaRetirer(p, 'atheria:bon_caf', Math.min(du, atheriaCompter(p, 'atheria:bon_caf'))) || 0
+      if (pris > 0 && typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'peage_coupeurs', -pris)
+      atheriaHudBanniere(p, 'danger', 'Coupeurs', 'Dépouillé', pris > 0 ? '« On avait dit ' + (du / COUPEURS.volFois) + '. Maintenant c\'est ' + pris + '. » Ils prennent tes bons et disparaissent.' : '« Même pas de quoi payer ? » Ils te laissent là et disparaissent.')
+      server.scheduleInTicks(60, () => { p.level.getEntities().filter(e => e.tags.contains('atheria_coupeur_' + p.username)).forEach(e => e.discard()); d.remove('atheria_coupeurs_fin') })
+    }
     if (fc && server.tickCount % 100 == 7) {
       var restants = p.level.getEntities().filter(e => e.tags.contains('atheria_coupeur_' + p.username))
       restants.forEach(e => { if (now >= fc || e.distanceTo(p) > 80) e.discard() })
@@ -289,10 +305,18 @@ function atheriaCoupeursVictoire(mort) {
   // le Coupeur qui meurt n'est déjà plus vivant (vie à 0) : il ne compte pas
   var vivants = 0
   mort.level.getEntities().forEach(x => { if (x.isAlive() && x.tags.contains('atheria_coupeur_' + cible)) vivants++ })
-  if (vivants > 0) return
   var p = mort.server.getPlayerList().getPlayerByName(cible)
   if (!p) return
   var d = p.persistentData
+  // la moitié de la bande est tombée : ils sifflent des renforts (une fois)
+  if (vivants > 0) {
+    if (!d.getBoolean('atheria_coupeurs_renfort') && vivants * 2 <= d.getInt('atheria_coupeurs_n') && d.getLong('atheria_coupeurs_fin') > Date.now()) {
+      d.putBoolean('atheria_coupeurs_renfort', true)
+      p.server.runCommandSilent('execute at ' + p.username + ' run playsound minecraft:item.goat_horn.sound.0 hostile @a[distance=..60] ~ ~ ~ 1 1.2')
+      p.server.scheduleInTicks(100, () => { if (p.isAlive() && d.getLong('atheria_coupeurs_fin') > Date.now()) atheriaCoupeursSortir(p, [p], true) })
+    }
+    return
+  }
   d.putLong('atheria_laissez_passer', Date.now() + COUPEURS.laissezPasserMin * 60 * 1000)
   d.remove('atheria_coupeurs_fin')
   atheriaHudBanniere(p, 'fin', 'Coupeurs repoussés', 'Tranquille pour 2 heures', '« Lui, on le laisse passer. Faites tourner. »')
