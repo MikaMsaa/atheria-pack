@@ -10,7 +10,7 @@
 
 [server_lighting]
 	#Places temporary invisible light blocks from the server so other players see the flashlight affect nearby blocks.
-	serverVisibleLights = true
+	serverVisibleLights = false
 	#Maximum server-side block light range in blocks. Keep lower than the visual beam for performance.
 	# Default: 15
 	# Range: 4 ~ 32

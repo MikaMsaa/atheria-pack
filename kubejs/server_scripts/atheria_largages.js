@@ -562,7 +562,7 @@ function atheriaLargSuivrePorteurs(server, now) {
     var dernier = d.getLong('atheria_noir_vu')
     if (!dernier) {
       d.putLong('atheria_noir_vu', now)
-      atheriaHudBanniere(p, 'danger', 'Caisse noire', 'Tu es marqué', 'Tant que tu ne ramènes pas ce butin dans le district de Longoni, la radio dira où tu es toutes les minutes. Le cacher ne coupe pas le signal tout de suite.')
+      atheriaHudBanniere(p, 'danger', 'Caisse noire', 'Tu es marqué', 'Tant que tu ne ramènes pas ce butin dans le district de Longoni, Hodina FM dira où tu es toutes les minutes. Le cacher ne coupe pas le signal tout de suite.')
       return
     }
     if (now - dernier < LARG.revelationNoire * 1000) return
