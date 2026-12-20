@@ -168,6 +168,27 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerInteractE
   }
 })
 
+// bêta 20/12 « le porteur ne réussit pas à porter la personne à tous les coups » : à terre, le joueur est couché (boîte
+// de 0,6 bloc de haut) et le clic tombe souvent sur le bloc sous lui. Un clic droit accroupi, main vide, sur un bloc à
+// moins de 2,5 blocs d'un joueur à terre le prend aussi (le plus proche du bloc visé).
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickBlock', event => {
+  try {
+    var p = event.getEntity()
+    if (p.level.isClientSide() || String(event.getHand()) != 'MAIN_HAND') return
+    if (!p.isShiftKeyDown() || !p.getMainHandItem().isEmpty() || PORTAGE.liens[String(p.uuid)]) return
+    if (String(p.getOffhandItem().id).indexOf('firstaid:') == 0) return
+    var b = event.getPos(), cible = null, best = 6.25
+    p.level.getPlayers().forEach(q => {
+      if (atheriaMemeJoueur(q, p) || q.isPassenger() || p.distanceToSqr(q) > 16) return
+      var d = q.distanceToSqr(b.x + 0.5, b.y + 1, b.z + 0.5)
+      if (d <= best && atheriaATerre(q)) { best = d; cible = q }
+    })
+    if (cible && atheriaPortagePrendre(p, cible)) event.setCanceled(true)
+  } catch (e) {
+    console.error('[Atheria portage] prise au sol : ' + e)
+  }
+})
+
 // mains prises : pas de tir ni de coup
 NativeEvents.onEvent('com.tacz.guns.api.event.common.GunShootEvent', event => {
   var p = event.getShooter()

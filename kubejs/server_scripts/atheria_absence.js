@@ -71,7 +71,8 @@ PlayerEvents.loggedOut(event => {
 function atheriaAbsenceIle(server, p) {
   var l = []
   try {
-    if (typeof nuitDeHorde == 'function') l.push(nuitDeHorde(server.overworld()) ? ['Horde', 'Annoncée cette nuit', 'rouge'] : ['Horde', 'Pas cette nuit'])
+    // bêta 20/12 : plus de nuit de horde annoncée, les hordes viennent au hasard (atheria_hordes.js)
+    if (typeof atheriaHordeActive == 'function' && atheriaHordeActive(server, p)) l.push(['Horde', 'Sur toi en ce moment', 'rouge'])
   } catch (e) {}
   try {
     if (typeof atheriaSaison == 'function') l.push(['Saison', atheriaSaison().id == 'pluies' ? 'Des pluies' : 'Sèche'])

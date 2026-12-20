@@ -34,6 +34,10 @@ var AP = {
   maxParAlliance: 2,
   alerteMs: 5 * 60 * 1000,  // au plus une alerte d'attaque toutes les 5 minutes par lieu
   voyage: { prix: 5, attente: 10, combat: 30 },
+  // bêta 20/12 (Mika : « après l'avoir capturé, il n'y a pas de stuff instantanément, d'accord pour les 3 h mais au moins
+  // juste après ») : la prise remplit la caisse tout de suite (bons d'une heure + l'avantage du lieu une fois).
+  // Une même alliance n'a cette prime qu'une fois toutes les 6 h par lieu : se le repasser entre amis ne rapporte rien.
+  primePriseHeures: 6, primeBonsMin: 4,
   lieux: [
     // [clé, nom, x, z, avantage]
     ['total', 'la station Total de la RN1', 2791, -553, 'carburant'],
@@ -397,6 +401,13 @@ ServerEvents.tick(event => {
         if (typeof atheriaHonneur === 'function') atheriaHonneur(q, 'avantpostes', 1, 'ap:' + l[0])
       })
       atheriaHudRadioTous(server, 'avantpostes', 'tient maintenant ' + atheriaApNom(l) + (ancien ? ', pris à ' + ancien : '') + '.', a.nom)
+      // prime de prise : la caisse se remplit tout de suite (une fois par alliance, par lieu et par 6 h)
+      if (!s.primes) s.primes = {}
+      if (!s.primes[a.id] || now - s.primes[a.id] >= AP.primePriseHeures * 3600 * 1000) {
+        s.primes[a.id] = now
+        s.du = Math.min(AP.caisseMax, (s.du || 0) + Math.max(AP.primeBonsMin, AP.gainHeure * atheriaApMembres(a.id)))
+        if (AP.avantages[l[4]].heures) s.duProd = Math.min(AP.avantages[l[4]].stock, (s.duProd || 0) + 1)
+      }
       atheriaApEntretien(server, l, s)
       if (typeof atheriaRenommee === 'function') atheriaRenommee(server, a.id, a.nom, 'avantposte_pris')
       if (ancienId && typeof atheriaRenDeclarerRivalite === 'function' && atheriaAllianceGroupe(ancienId) && atheriaAllianceGroupe(a.id)) atheriaRenDeclarerRivalite(server, a, { id: ancienId, nom: ancien }, atheriaApNom(l) + ' pris')
@@ -412,6 +423,14 @@ ServerEvents.tick(event => {
         server.runCommandSilent('summon minecraft:firework_rocket ' + (s.socle.x + 0.5) + ' ' + (s.socle.y + 12) + ' ' + (s.socle.z + 0.5) + ' {LifeTime:25,FireworksItem:{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{flight_duration:2,explosions:[{shape:"large_ball",colors:[I;' + rvb + '],fade_colors:[I;16777215],has_trail:1b,has_twinkle:1b}]}}}}')
       }
       atheriaApBarre(server, l, s, 'tenu par ' + a.nom, 'green', AP.dureePrise)
+      try { atheriaApLivrer(server, l, s) } catch (x) { console.warn('[Atheria avant-postes] prime ' + x) }
+      // tout le serveur le sait (bêta 20/12 : « les avant-postes capturés doivent notifier le serveur ») : bannière pour ceux
+      // qui ne sont ni de l'alliance qui le prend ni de celle qui le perd (elles ont la leur), et Discord
+      server.players.forEach(q => {
+        var aq = atheriaAlliance(q).id
+        if (aq != a.id && aq != ancienId) atheriaHudBanniere(q, 'info', 'Avant-poste pris', l[1], a.nom + ' tient maintenant ' + atheriaApNom(l) + (ancien ? ', pris à ' + ancien : '') + '. Son faisceau est à leurs couleurs sur la carte.')
+      })
+      if (typeof atheriaDiscord === 'function') atheriaDiscord(D => D.breve(a.nom + ' tient maintenant ' + atheriaApNom(l) + (ancien ? ', pris à ' + ancien : '') + '.'))
     }
   })
   if (change) atheriaApEcrire(server, e)

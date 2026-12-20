@@ -57,15 +57,12 @@ ServerEvents.tick(event => {
   var server = event.server
   if (server.tickCount % 40 != 23 || typeof atheriaHordeActive !== 'function') return
   if (typeof atheriaLiveEtat === 'function' && atheriaLiveEtat(server)) return
-  var h = atheriaHordeActive(server)
-  if (!h && !SONS_HORDE.active) return
-  if (!h) { SONS_HORDE.active = false; SONS_HORDE.envoye = {}; atheriaSonsMusiqueTous(server, 'stop'); return }
-  SONS_HORDE.active = true
+  // musique de horde pour ceux qu'une horde concerne (cible ou à moins de 48 blocs), plus pour tout le serveur (bêta 20/12)
   server.players.forEach(p => {
-    var k = '' + p.username
-    if (SONS_HORDE.envoye[k]) return
-    SONS_HORDE.envoye[k] = true
-    p.sendData('atheria_musique', { m: 'horde' })
+    var k = '' + p.username, h = atheriaHordeActive(server, p)
+    if (h == !!SONS_HORDE.envoye[k]) return
+    if (h) SONS_HORDE.envoye[k] = true; else delete SONS_HORDE.envoye[k]
+    p.sendData('atheria_musique', { m: h ? 'horde' : 'stop' })
   })
 })
 PlayerEvents.loggedOut(event => { delete SONS_HORDE.envoye['' + event.player.username] })
