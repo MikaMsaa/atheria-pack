@@ -100,9 +100,18 @@ ServerEvents.commandRegistry(event => {
       return 1
     } catch (e) { console.warn('[Atheria alliances] tir allié ' + e); return 0 }
   }
+  // « bascule » : le bouton de la fiche d'alliance (HUD 1.1.30), qui renvoie la fiche à jour
+  var basculer = ctx => {
+    var p = ctx.source.player
+    if (!p) return 0
+    var r = regler(ctx, !atheriaAllianceTirAllie(ctx.source.server, atheriaAlliance(p).id))
+    if (typeof atheriaRenMontrer === 'function') atheriaRenMontrer(p)
+    return r
+  }
   event.register(C.literal('alliance_tir')
     .then(C.literal('oui').executes(ctx => regler(ctx, true)))
-    .then(C.literal('non').executes(ctx => regler(ctx, false))))
+    .then(C.literal('non').executes(ctx => regler(ctx, false)))
+    .then(C.literal('bascule').executes(basculer)))
 })
 
 ServerEvents.tick(event => {
@@ -124,7 +133,7 @@ ServerEvents.tick(event => {
       server.runCommandSilent('team modify ' + voulue + ' color ' + c.texte)
       server.runCommandSilent('team modify ' + voulue + ' seeFriendlyInvisibles true')
     }
-    // tir allié : réglé par le chef (/alliance tir_allie oui|non), interdit par défaut
+    // tir allié : réglé par le chef (/alliance_tir oui|non, ou le bouton de la fiche /alliance), interdit par défaut
     var tir = atheriaAllianceTirAllie(server, a.id)
     if (ALLIANCE_TIR[voulue] !== tir) {
       ALLIANCE_TIR[voulue] = tir

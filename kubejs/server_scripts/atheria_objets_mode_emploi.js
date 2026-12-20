@@ -7,7 +7,7 @@ var MODE_EMPLOI = {
   // objets qui ont déjà leur clic (campagne, fusée, véhicules, carte routière) ou qui se mangent : on ne dit rien
   sans: ['carnet_survivant', 'radio_portative', 'boitier_ecoute', 'carte_caf', 'cendre_grise', 'fusee_eclairante', 'kit_siphon',
     'pieces_vehicule', 'carte_routiere', 'bidon_essence', 'antifongique', 'decoction_fundi', 'chocolat_dubai', 'ration',
-    'ration_luxe', 'trousse_soins', 'poisson_seche', 'serum_zamani'],
+    'ration_luxe', 'trousse_soins', 'poisson_seche', 'serum_zamani', 'sifflet_zamani'],
   textes: {
     masque_artisanal: 'Garde ce masque dans ton sac : il filtre l\'air tout seul tant qu\'il te reste un filtre à charbon.',
     detecteur_gaz: 'Garde-le dans ton sac quand tu descends sous terre : plus il bipe vite, plus une poche de gaz est proche. Ne casse pas la roche là où il s\'affole.',

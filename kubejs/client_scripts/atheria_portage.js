@@ -14,6 +14,7 @@ var PORTAGE_CLIENT = {
   tic: 0,
   vueAvant: null, vueDos: false,
   CameraType: Java.loadClass('net.minecraft.client.CameraType'),
+  Pose: Java.loadClass('net.minecraft.world.entity.Pose'),
   emotes: null
 }
 try { PORTAGE_CLIENT.emotes = Java.loadClass('fr.atheria.emotes.Emotes') } catch (e) { }
@@ -78,6 +79,22 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
       mc.options.setCameraType(PORTAGE_CLIENT.vueAvant)
       PORTAGE_CLIENT.vueAvant = null
     }
+    // bêta 20/12, vue du porté qui saute : First Aid change la pose d'un joueur à terre selon la place autour de lui
+    // (allongé ou accroupi), à chaque tick ; porté, il frôle les murs et les portes, sa pose et la hauteur de ses yeux
+    // alternaient, et son corps basculait sur le dos du porteur. Tant qu'il est porté et à terre, il reste en pose
+    // « debout » : c'est le dessin plus haut qui le couche en travers des épaules (le serveur fait de même).
+    if (PORTAGE_VISEE.FA) mc.level.players.forEach(p => {
+      var v = p.getVehicle()
+      if (!v || !v.isPlayer()) return
+      var m = PORTAGE_VISEE.FA.getExistingDamageModel(p)
+      if (m != null && m.isUnconscious()) p.setForcedPose(PORTAGE_CLIENT.Pose.STANDING)
+    })
+    // règle HUD (aucun chevauchement) : à terre, First Aid écrit aussi sa consigne en rouge dans la barre d'action du jeu,
+    // sous notre bandeau « Tu es à terre… ». Son écran central dit déjà la même chose : on vide cette ligne.
+    if (PORTAGE_HUD && PORTAGE_VISEE.FA) {
+      var moi = PORTAGE_VISEE.FA.getExistingDamageModel(mc.player)
+      if (moi != null && moi.isUnconscious()) mc.gui.setOverlayMessage(Text.of(''), false)
+    }
     PORTAGE_CLIENT.tic = (PORTAGE_CLIENT.tic + 1) % 10
     if (PORTAGE_CLIENT.tic != 0 || !PORTAGE_CLIENT.emotes) return
     var premiere = mc.options.getCameraType().isFirstPerson()
@@ -120,6 +137,10 @@ NetworkEvents.dataReceived('atheria_portage', event => {
       atheriaPortageAction('minecraft:leather_chestplate', refus ? d.getString('nom') + ' est à terre. ' + refus
         : d.getString('nom') + ' est à terre. ' + (vide ? '' : 'Vide ta main, puis ') + acc + ' + ' + use + ' sur lui : le porter sur ton dos.', refus ? 'ambre' : '')
     } else if (etat == 'a_terre') {
+      // revue du 20/12 (règle HUD, aucun chevauchement) : l'écran « À TERRE » de First Aid dit déjà « Un joueur peut te
+      // relever ou te porter » ; à une grande échelle d'interface ses lignes descendent jusqu'à ce bandeau. On ne l'affiche
+      // plus quand First Aid est là.
+      if (PORTAGE_VISEE.FA) return
       // 16/12 : défibrillateur en main, First Aid ajoute trois lignes (auto-défibrillation, barre de charge) et son texte
       // descend jusqu'à cette bande : on ne l'affiche pas, la consigne de First Aid suffit.
       try {

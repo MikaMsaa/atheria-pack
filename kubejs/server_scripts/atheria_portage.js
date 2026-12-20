@@ -96,9 +96,6 @@ function atheriaPortagePrendre(porteur, porte) {
   if (refus) { atheriaHudAction(porteur, 'minecraft:barrier', refus, 'rouge'); return false }
   if (!porte['startRiding(net.minecraft.world.entity.Entity,boolean)'](porteur, true)) return false
   PORTAGE.liens[String(porteur.uuid)] = String(porte.uuid)
-  // à terre, First Aid le tient allongé (pose de nage) ; en passager le jeu ne met plus sa pose à jour :
-  // on le remet en pose debout, le client le couche lui-même en travers des épaules (sinon il serait tourné deux fois)
-  try { porte.setPose(Java.loadClass('net.minecraft.world.entity.Pose').STANDING) } catch (e) { }
   atheriaPortageSynchro(porteur)
   porteur.persistentData.putInt('atheria_portage_accroupi', 0)
   porteur.persistentData.putDouble('atheria_portage_sol', porteur.y)
@@ -138,6 +135,8 @@ function atheriaPortagePoser(porteur, raison) {
   if (!porte) return
   porte.sendData('atheria_portage', { etat: 'fin' })
   if (atheriaMemeJoueur(porte.getVehicle(), porteur)) porte.stopRiding()
+  // encore à terre : First Aid reprend sa pose dès le prochain tick ; relevé entre-temps : plus personne ne la rendrait
+  try { if (!atheriaATerre(porte)) porte.setForcedPose(null) } catch (e) { }
   atheriaPortageSynchro(porteur)
   if (String(porte.level.dimension) == String(porteur.level.dimension)) {
     var yaw = (typeof lcRegard === 'function' ? lcRegard(porteur)[0] : porteur.getYaw()) * Math.PI / 180
@@ -214,8 +213,28 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
   } catch (err) { }
 })
 
+// Bêta 20/12 « la POV du porté lag en permanence, n'est pas du tout fluide ». Cause : à chaque tick, First Aid choisit la
+// pose du joueur à terre selon la place autour de lui (allongé s'il y a 1,4 bloc de large de libre, accroupi sinon). Porté,
+// il passe sans arrêt près d'un mur, sous une porte ou des feuilles : la pose alternait, donc la hauteur de ses yeux aussi
+// (0,4 puis 1,27 bloc), et sa caméra sautait ; pour les autres, son corps basculait sur le dos du porteur. Tant qu'il est
+// porté, la pose reste « debout » : c'est le client qui le couche en travers des épaules (client_scripts : même règle).
+var PORTAGE_POSE = null
+function atheriaPortagePose(server) {
+  var ks = Object.keys(PORTAGE.liens)
+  if (!ks.length) return
+  if (!PORTAGE_POSE) PORTAGE_POSE = Java.loadClass('net.minecraft.world.entity.Pose').STANDING
+  var UUID = Java.loadClass('java.util.UUID')
+  ks.forEach(k => {
+    try {
+      var porte = server.getPlayerList().getPlayer(UUID.fromString(PORTAGE.liens[k]))
+      if (porte && porte.isPassenger() && atheriaATerre(porte)) porte.setForcedPose(PORTAGE_POSE)
+    } catch (e) { }
+  })
+}
+
 ServerEvents.tick(event => {
   var server = event.server
+  atheriaPortagePose(server)
   if (server.tickCount % PORTAGE.periode != 3) return
   // porteurs en cours
   Object.keys(PORTAGE.liens).forEach(k => {

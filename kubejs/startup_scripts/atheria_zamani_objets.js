@@ -6,6 +6,8 @@ StartupEvents.registry('item', event => {
   event.create('atheria:serum_zamani').displayName('Sérum Zamani').texture('atheria:item/serum_zamani').maxStackSize(8).rarity('rare')
     .food(food => { food.nutrition(0).saturation(0.0).eatSeconds(1.6).alwaysEdible() })
   // dent des grands Zamani abattus : Eniy la rachète cher (le braconnage, lui, coûte une prime sur ta tête)
+  // sifflet taillé dans un os : appelle ses Zamani apprivoisés (server_scripts/atheria_zamani_lien.js)
+  event.create('atheria:sifflet_zamani').displayName('Sifflet à Zamani').texture('atheria:item/sifflet_zamani').maxStackSize(1)
   event.create('atheria:trophee_zamani').displayName('Trophée de Zamani').texture('atheria:item/trophee_zamani').maxStackSize(16).rarity('uncommon')
 })
 

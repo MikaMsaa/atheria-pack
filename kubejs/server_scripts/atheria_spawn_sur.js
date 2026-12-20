@@ -53,6 +53,9 @@ function atheriaCreatureInterdite(e) {
     if (e.tags.contains('ahab') || e.tags.contains('atheria_pnj')) return false
     // un animal apprivoisé (le chien gardé à la porte du district, un chat, un cheval) entre avec son joueur
     if (typeof e.getOwnerUUID == 'function' && e.getOwnerUUID() != null) return false
+    // un Zamani apprivoisé aussi (Jurassic Reborn range son maître ailleurs : getOwner). Avant le 20/12 il était retiré
+    // du monde dès qu'il suivait son joueur dans le hameau ou le district.
+    if (('' + e.type).indexOf('jurassicreborn:') == 0 && typeof e.getOwner == 'function' && e.getOwner() != null) return false
     return true
   } catch (err) {
     return false

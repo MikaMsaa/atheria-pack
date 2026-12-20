@@ -207,6 +207,10 @@ function atheriaRenMontrer(p) {
     if (!d.membres.length) Object.keys(enLigne).forEach(u => d.membres.push([enLigne[u], 1]))
     d.avantpostes = typeof AP !== 'undefined' ? AP.lieux.filter(l => atheriaApEtat(server)[l[0]].tenu == a.id).map(l => [l[0] == 'total' ? 'Station Total' : l[1], AP.avantages[l[4]].court]) : []
     d.maxAp = typeof AP !== 'undefined' ? AP.maxParAlliance : 2
+    // tir allié (réglé par le chef) : état, et si ce joueur peut le changer
+    d.tir = typeof atheriaAllianceTirAllie === 'function' && atheriaAllianceTirAllie(server, a.id) ? 1 : 0
+    d.chef = 0
+    try { var tm = Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI').api().getManager().getTeamForPlayerID(p.uuid); d.chef = tm.isPresent() && String(tm.get().getOwner()) == String(p.uuid) ? 1 : 0 } catch (z) { }
     // contrats de la semaine (atheria_alliances_objectifs.js) : [texte, avancée, objectif, rempli]
     d.contrats = []
     try {

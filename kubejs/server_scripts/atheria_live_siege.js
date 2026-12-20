@@ -36,6 +36,7 @@ var SIEGE = {
   // barre de vie posée sur la porte (entités d'affichage, rien sur la carte) : coin bas-ouest, longueur, hauteur
   barre: { x: 2480, y: 71.15, z: -2955.97, l: 12, h: 0.7 },   // sur le chant de la passerelle, au-dessus de l'ouverture
   vagueMaxSec: 300,                     // garde-fou : ne doit servir que si une créature est coincée (bêta 20/12 : 420 s, il partait à chaque vague)
+  trainardsSec: 45,                     // 3 créatures ou moins (ou le dixième de la vague) et plus rien à lâcher : montrées après 12 s, retirées après 45 s (75 s avant le 20/12)
   invitesMax: 12,                       // créatures nées pendant une vague (Sirène, Obusier, nids) qui comptent avec elle, au plus
   porteSansApparition: 30,              // rien n'apparaît à moins de 30 blocs de la porte (bêta 20/12 : « certains zombies spawnent sur la porte »)
   bossMaxSec: 600,
@@ -415,14 +416,29 @@ function siegeLacher(ctx, vague, n, tags) {
   return faits
 }
 
+// un animal sauvage du jeu de base : ni nommé, ni tenu en laisse, ni à quelqu'un
+function siegeProie(c) {
+  try {
+    if (!c.isAnimal() || ('' + c.type).indexOf('minecraft:') != 0 || c.hasCustomName() || c.isPersistenceRequired() || c.isVehicle()) return false
+    if (c.isLeashed && c.isLeashed()) return false
+    return !c.nbt.contains('Owner')
+  } catch (e) { return false }
+}
+
 // une créature sans cible avance vers la porte par les points de passage de son couloir
 function siegeGuider(m) {
   try {
     if (m.isNoAi()) return
     var cible = m.getTarget()
-    // un infecté resté sur un réfugié (qui ne peut pas mourir) lâche prise et reprend la route de la porte
-    if (cible != null && cible.tags.contains('atheria_refugie')) m.setTarget(null)
-    else if (cible != null) return
+    // Seul un joueur détourne un infecté de la porte. Il lâche un réfugié ou un habitant (qui ne peuvent pas mourir) ; et,
+    // vu au banc le 20/12, un infecté restait sur les cochons de l'avenue et la vague ne finissait qu'au retrait des
+    // traînards : au bout de 6 s sur un animal sauvage il l'achève (ce que font les infectés), puis reprend la route.
+    if (cible != null && !cible.isPlayer()) {
+      var n = m.persistentData.getInt('siege_distrait') + 1
+      m.persistentData.putInt('siege_distrait', n)
+      if (n >= 3 && siegeProie(cible)) cible.kill()
+      m.setTarget(null)
+    } else if (cible != null) return
   } catch (e) { return }
   var cle = m.tags.contains('siege_c_est') ? 'est' : m.tags.contains('siege_c_ouest') ? 'ouest' : 'sud'
   var route = SIEGE.couloirs[cle].route, but = null
@@ -673,10 +689,11 @@ function siegeVagueTick(ctx) {
   siegeDefiTick(ctx, t)
   d.restants = restants + d.aLacher
   // traînards : quand il n'en reste presque plus, on les montre, puis on les retire s'ils sont coincés
-  if (d.aLacher <= 0 && restants > 0 && restants <= 3 && d.phase == 'vague' && !(d.mission && d.mission.cle == 'nids' && siegeMissionBloque(ctx))) {
+  // (3 au moins, ou le dixième de la vague : à 8 joueurs, 4 coincés tenaient la vague jusqu'au garde-fou)
+  if (d.aLacher <= 0 && restants > 0 && restants <= Math.max(3, Math.ceil(d.totalVague / 10)) && d.phase == 'vague' && !(d.mission && d.mission.cle == 'nids' && siegeMissionBloque(ctx))) {
     d.trainards++
     if (d.trainards == 12) ctx.server.runCommandSilent('effect give @e[tag=' + ctx.marque + ',tag=atheria_siege_mob,tag=!siege_nid] minecraft:glowing 120 0 true')
-    if (d.trainards >= 75) mobs.forEach(m => { if (!m.tags.contains('siege_nid')) m.discard() })
+    if (d.trainards >= SIEGE.trainardsSec) mobs.forEach(m => { if (!m.tags.contains('siege_nid')) m.discard() })
   } else d.trainards = 0
   // le boss vient de tomber (ou la porte) : le film de fin est lancé, la vague n'a plus rien à décider
   if (d.phase == 'final') return
@@ -690,7 +707,7 @@ function siegeVagueFin(ctx, mobs, forcee) {
   var d = ctx.d, vague = SIEGE_VAGUES[d.v]
   mobs.forEach(m => { if (!m.tags.contains('siege_nid')) m.discard() })
   siegeMissionFin(ctx)
-  d.phase = 'pause'; d.tPhase = ctx.secondes; SIEGE_VIF.phase = 'pause'
+  d.restants = 0; d.phase = 'pause'; d.tPhase = ctx.secondes; SIEGE_VIF.phase = 'pause'
   siegeChampVider(ctx)
   if (d.porteVague == 0) {
     // défi commun : personne n'a touché la porte

@@ -403,8 +403,10 @@ ServerEvents.tick(event => {
       atheriaHudRadioTous(server, 'avantpostes', 'tient maintenant ' + atheriaApNom(l) + (ancien ? ', pris à ' + ancien : '') + '.', a.nom)
       // prime de prise : la caisse se remplit tout de suite (une fois par alliance, par lieu et par 6 h)
       if (!s.primes) s.primes = {}
+      var prime = false
       if (!s.primes[a.id] || now - s.primes[a.id] >= AP.primePriseHeures * 3600 * 1000) {
         s.primes[a.id] = now
+        prime = true
         s.du = Math.min(AP.caisseMax, (s.du || 0) + Math.max(AP.primeBonsMin, AP.gainHeure * atheriaApMembres(a.id)))
         if (AP.avantages[l[4]].heures) s.duProd = Math.min(AP.avantages[l[4]].stock, (s.duProd || 0) + 1)
       }
@@ -413,7 +415,7 @@ ServerEvents.tick(event => {
       if (ancienId && typeof atheriaRenDeclarerRivalite === 'function' && atheriaAllianceGroupe(ancienId) && atheriaAllianceGroupe(a.id)) atheriaRenDeclarerRivalite(server, a, { id: ancienId, nom: ancien }, atheriaApNom(l) + ' pris')
       server.players.forEach(q => {
         var aq = atheriaAlliance(q).id
-        if (aq == a.id) atheriaHudBanniere(q, 'fin', 'Avant-poste pris', l[1], 'Votre faisceau est allumé. Avantage : ' + AP.avantages[l[4]].texte + '. Les gains vont dans la caisse au pied du faisceau.')
+        if (aq == a.id) atheriaHudBanniere(q, 'fin', 'Avant-poste pris', l[1], 'Votre faisceau est allumé. Avantage : ' + AP.avantages[l[4]].texte + '. ' + (prime ? 'La prime de prise est déjà dans la caisse au pied du faisceau ; les gains suivants y arrivent chaque heure.' : 'Les gains vont dans la caisse au pied du faisceau.'))
         else if (ancienId && aq == ancienId) atheriaHudBanniere(q, 'danger', 'Avant-poste perdu', l[1], a.nom + ' vous l\'a pris. Il se reprend de la même façon : 3 minutes sur place.')
       })
       if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:white_banner', a.nom + ' a pris ' + atheriaApNom(l) + (ancien ? ' à ' + ancien : '') + '.', 'bleu')

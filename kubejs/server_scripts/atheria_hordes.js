@@ -203,7 +203,7 @@ function atheriaHordeLancer(server, p) {
   server.players.forEach(o => {
     if (o.distanceToSqr(p) > 48 * 48) return
     atheriaHordeFiche(o, id).putBoolean('atheria_horde_paye', false)
-    atheriaHudBanniere(o, 'danger', 'Horde', o == p ? 'Ils viennent pour toi' : 'Une horde approche',
+    atheriaHudBanniere(o, 'danger', 'Horde', String(o.username) == h.cible ? 'Ils viennent pour toi' : 'Une horde approche',
       'Le bruit les a attirés. Ils seront là dans ' + HORDE.alerteSec + ' secondes : trouve un endroit à défendre. Chaque infecté abattu se paye.')
     server.runCommandSilent('execute as ' + o.username + ' at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.9 0.8')
   })
@@ -213,8 +213,10 @@ function atheriaHordeLancer(server, p) {
 
 function atheriaHordeVague(server, h, p) {
   var level = p.level, stade = atheriaHordeStade(p), autour = 0
-  server.players.forEach(o => { if (o != p && !o.isSpectator() && o.distanceToSqr(p) < 40 * 40) autour++ })
-  var n = 4 + 2 * stade + 2 * autour, faits = 0
+  // les objets Java ne se comparent pas avec == d'un appel à l'autre : on compare les noms
+  server.players.forEach(o => { if (String(o.username) != h.cible && !o.isSpectator() && o.distanceToSqr(p) < 40 * 40) autour++ })
+  // stade 1 (pas encore d'arme à feu) : 4 par vague au lieu de 6, pour qu'un nouveau au corps à corps ait sa chance
+  var n = (stade <= 1 ? 4 : 4 + 2 * stade) + 2 * autour, faits = 0
   for (var essai = 0; essai < n * 4 && faits < n; essai++) {
     var a = Math.random() * Math.PI * 2, d = HORDE.distMin + Math.random() * (HORDE.distMax - HORDE.distMin)
     var x = Math.floor(p.x + Math.cos(a) * d), z = Math.floor(p.z + Math.sin(a) * d)

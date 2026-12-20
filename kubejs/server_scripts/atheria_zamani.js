@@ -387,10 +387,24 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.ProjectileImpactEvent'
     if (!p || !p.isPlayer()) return
     var r = event.getRayTraceResult(), t = ('' + r.getType()) == 'ENTITY' ? r.getEntity() : null
     var e = t ? zamaniEspece(t.type) : null
+    // revue du 20/12 (banc) : une seule fléchette qui touche annonçait « Raté » 2 fois puis « Touché » (le mod signale aussi
+    // les herbes traversées). Un seul message par fléchette : « Touché » tout de suite, « Raté » une demi-seconde après
+    // si elle n'a rien endormi entre-temps.
+    // (la fléchette plantée au sol signale son choc à chaque tick : sans cette marque, « Raté » revenait sans fin)
+    var marque = f.persistentData
+    if (marque.getBoolean('atheria_dit')) return
     if (!e) {
-      atheriaHudAction(p, 'jurassicreborn:dart_tranquilizer', t ? 'Ça n\'endort que les Zamani.' : 'Raté. La fléchette retombe vite : vise un peu au-dessus, à moins de 20 blocs.', 'ambre')
+      if (marque.getBoolean('atheria_vol')) return
+      marque.putBoolean('atheria_vol', true)
+      var autre = !!t
+      p.server.scheduleInTicks(10, () => {
+        if (marque.getBoolean('atheria_dit')) return
+        marque.putBoolean('atheria_dit', true)
+        atheriaHudAction(p, 'jurassicreborn:dart_tranquilizer', autre ? 'Ça n\'endort que les Zamani.' : 'Raté. La fléchette retombe vite : vise un peu au-dessus, à moins de 20 blocs.', 'ambre')
+      })
       return
     }
+    marque.putBoolean('atheria_dit', true)
     var nom = e[1]
     p.server.runCommandSilent('playsound minecraft:entity.arrow.hit_player player ' + p.username + ' ~ ~ ~ 0.6 1.4')
     atheriaHudAction(p, 'jurassicreborn:dart_tranquilizer', 'Touché : ' + nom + ' s\'endort pour 1 min 30 environ. Approche et nourris-le à la main (' + (e[3] == 'AGGRESSIVE' ? 'viande' : 'plantes') + ') : ' + zamaniRepas(e) + ' repas.', 'vert')
