@@ -24,7 +24,9 @@ var MASQUES = {
     'dialogue.kamel_feu': ['q_ch2_feu'],
     // revue du chapitre 2 : il ne disparaît plus dès qu'on est resté auprès de lui (on ne pouvait plus lui donner
     // l'antifongique de « Un peu de temps »), mais quand il est « parti » : atheria_kamel_col.js
-    'dialogue.kamel_morsure': ['kamel_parti']
+    'dialogue.kamel_morsure': ['kamel_parti'],
+    // chapitre 4 : « Hajar disparaît dans la confusion », quel que soit le camp choisi (elle reste pour les autres alliances)
+    'dialogue.hajar': ['choix_hajar_goblini', 'choix_hajar_enfants', 'choix_hajar_paf', 'choix_hajar_fuite']
   },
   // Mika 6/12 au soir : « tant qu'on n'est pas arrivé à la quête en question, il est invisible aux yeux des joueurs ».
   // Tag du PNJ -> quêtes de son étape : il n'est visible que si l'une d'elles est ouverte pour l'alliance du joueur

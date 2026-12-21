@@ -317,8 +317,9 @@ EntityEvents.death(event => {
   if (!killer || !killer.isPlayer()) return
   if (!ATHERIA_INFECTES.test(String(event.entity.type))) return
   var server = killer.server
-  if (atheriaRetirer(killer, 'atheria:plaque_station', 9999) > 0) {
-    atheriaHudBanniere(killer, 'danger', 'Station', '', 'Le bruit a réveillé toute la station. Tes plaques tombent en poussière.')
+  // atheria_chapitre4.js : sacs à dos compris, et les 3 stations redonnent leur plaque
+  if ((typeof plaquesTomber === 'function' ? plaquesTomber(killer) : atheriaRetirer(killer, 'atheria:plaque_station', 9999)) > 0) {
+    atheriaHudBanniere(killer, 'danger', 'Station', '', 'Le bruit a réveillé toute la station. Tes plaques tombent en poussière : il faut les reprendre aux 3 stations.')
   }
   if (killer.tags.contains('cendre_grise')) {
     atheriaCendreRetire(killer, 'Le sang de l\'infecté a lavé ta cendre. Ils te voient à nouveau.')

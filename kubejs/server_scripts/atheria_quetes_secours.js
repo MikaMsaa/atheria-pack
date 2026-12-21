@@ -8,7 +8,8 @@
 //  - quelques objets servent toute la saison (carnet, cartes, montre de Kamel) : ils sont rendus même sans quête en attente ;
 //  - délai de 5 minutes entre deux demandes ; chaque objet rendu est noté dans le journal du serveur ;
 //  - quand un objet attendu quitte l'inventaire, le joueur reçoit une fois le rappel de la commande.
-// Les plaques de station (ch4) ne sont pas concernées : les perdre fait partie de la quête.
+// Les plaques de station (ch4) ne sont pas concernées : les perdre fait partie de la quête, et les 3 stations les
+// redonnent (atheria_chapitre4.js).
 // Liste générée depuis les quêtes : objet -> [identifiant de tâche FTB, nombre demandé, 1 si la quête consomme l'objet].
 var SECOURS = {
   vus: 'atheria_objets_vus',
@@ -201,6 +202,8 @@ function secoursCompter(p) {
 
 // nombre encore attendu par les quêtes de l'alliance du joueur (0 si toutes ses tâches sont finies)
 function secoursAttendu(p, id) {
+  // chapitre 4 : le carnet donné à Hajar est devenu le carnet de Hajar, il n'est plus « perdu »
+  if (id == 'atheria:carnet_survivant' && p.tags.contains('q_ch4_hajar')) return 0
   if (SECOURS.toujours[id]) return SECOURS.toujours[id]
   var J = secoursJ(), f = J.SQF.INSTANCE, td = J.TD.get(p), max = 0
   var liste = SECOURS.taches[id] || []

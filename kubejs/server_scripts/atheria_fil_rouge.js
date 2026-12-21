@@ -82,7 +82,22 @@ var FIL = {
     '493426E2E8FDAC97': [-1805, -5096, 'Labo 7', null, null, 'Le terminal du labo 7 est au sous-sol. Il attend un code à 4 chiffres : la radio te l\'a donné.'],
     '7C08E676813C9413': [-2118, -96, 'Skipoutchou, camp des Goblini', 'dialogue.skipoutchou', 'Par ici. On t\'attendait.', 'Skipoutchou tient le camp caché des Goblini.'],
     '74E97CF7DD469DB3': [-2118, -96, 'Skipoutchou, camp des Goblini', 'dialogue.skipoutchou', null, 'Skipoutchou attend 2 morphines. Porte-les-lui au camp des Goblini.'],
-    '7EF891538C7A0155': [-2118, -96, 'Skipoutchou, camp des Goblini', 'dialogue.skipoutchou', null, 'Porte le dossier du labo 7, le journal de l\'opérateur et le kit d\'analyse à Skipoutchou.']
+    '7EF891538C7A0155': [-2118, -96, 'Skipoutchou, camp des Goblini', 'dialogue.skipoutchou', null, 'Porte le dossier du labo 7, le journal de l\'opérateur et le kit d\'analyse à Skipoutchou.'],
+    // essai du chapitre 4 (21/12) : même défaut que le chapitre 3, aucune étape ici. Lieux relevés sur la carte gelée.
+    // Les plaques, l'épreuve du souffle et Hajar changent de lieu selon l'avancée du joueur (FIL.suites, plus bas).
+    '5AFEC1D96C7E93F3': [2578, -2010, 'Bouche du tram, Majicavo', null, null, 'Prépare la descente : un masque à gaz, 6 filtres, une lampe, 16 fusées éclairantes ou torches, 16 cordes ou échelles. On descend par la bouche du tram, à Majicavo.', 58],
+    '53D24D03300C9A8F': [2502, -2997, 'Station Bancoul, sous Longoni', null, null, 'La station Bancoul est sous Longoni : on y arrive par le tunnel du tram depuis Majicavo, ou par ses escaliers dans Longoni. Fouille le coffre du quai.', 56],
+    '3A9B2F03982A532A': [2133, -2768, 'Station des veilleurs', null, null, 'Décroche la plaque des 3 stations sans tuer un seul infecté : Majicavo, Bancoul et la station des veilleurs.', 54],
+    '7B7250D709503272': [2135, -2752, 'Mur des visages gris', null, null, 'Le mur des noms est au fond du camp des Enfants du Choléra, à la station des veilleurs. Fouille le coffre à son pied.', 54],
+    '36375EC332F2867E': [2120, -2754, 'Le Foundi Flat, station des veilleurs', 'dialogue.le_foundi_flat', null, 'Le Foundi Flat veut savoir ce que tu viens chercher. Va lui répondre.', 54],
+    '6D412DF7F17040DB': [2072, -2760, 'Le Nid, au bout du quai', null, null, 'Épreuve du souffle : bois la décoction du Foundi (il la vend 10 bons) à l\'entrée du Nid, puis tiens 30 secondes dedans, sans masque.', 55],
+    '285F52D5CAB0AF0B': [2110, -2760, 'Hajar, la rame aux dessins', 'dialogue.hajar', null, 'Hajar veut dessiner dans ton carnet de survivant. Va la voir dans sa rame.', 55],
+    '0365BFF187CC6303': [2110, -2760, 'Hajar, la rame aux dessins', null, null, 'Garde sur toi le carnet de Hajar et le dossier du labo 7. Si l\'un des deux est perdu : /objets_perdus.', 55],
+    '3F2732E6F1341840': [2110, -2760, 'Hajar, la rame aux dessins', 'dialogue.hajar', null, 'La PAF descend dans les galeries. Retourne voir Hajar, dans sa rame, et décide à qui la confier.', 55],
+    '73819ABC084FE688': [2110, -2760, 'Hajar, la rame aux dessins', 'dialogue.hajar', null, 'La PAF descend dans les galeries. Retourne voir Hajar, dans sa rame, et décide à qui la confier.', 55],
+    '43DD52F72F246C26': [2110, -2760, 'Hajar, la rame aux dessins', 'dialogue.hajar', null, 'La PAF descend dans les galeries. Retourne voir Hajar, dans sa rame, et décide à qui la confier.', 55],
+    '706A4445534DC455': [2110, -2760, 'Hajar, la rame aux dessins', 'dialogue.hajar', null, 'La PAF descend dans les galeries. Retourne voir Hajar, dans sa rame, et décide à qui la confier.', 55],
+    '681401614C468910': [2110, -2760, 'Hajar, la rame aux dessins', 'dialogue.hajar', null, 'La PAF descend dans les galeries. Retourne voir Hajar, dans sa rame, et décide à qui la confier.', 55]
   },
   zoom: { min: 12, max: 110, glisse: 3.4, arret: 2.8, recul: 4.5 },   // 7/12 : 6 s (4 s, « trop court pour se repérer »)
   etat: {}               // nom -> { cle, depuis (ms de jeu sans avancée), rappels, prochainAppel }
@@ -677,6 +692,21 @@ function filRempartEst(p, hex) {
   }
   return [2470, -3139, 'Échelle du rempart nord', null, null, 'Le mur est se rejoint par le haut des remparts. Monte par l\'échelle du rempart nord, côté mer.', 66]
 }
+// chapitre 4. Les plaques : la station la plus proche parmi celles dont le joueur n'a pas encore la plaque.
+FIL.suites['3A9B2F03982A532A'] = p => {
+  if (typeof CH4 === 'undefined') return null
+  var bits = p.persistentData.getInt(CH4.plaques.cle), mieux = null, dm = 0
+  CH4.plaques.stations.forEach((st, i) => {
+    if (bits & (1 << i)) return
+    var d = (p.x - st[0]) * (p.x - st[0]) + (p.z - st[2]) * (p.z - st[2])
+    if (!mieux || d < dm) { mieux = st; dm = d }
+  })
+  if (!mieux) return null
+  return [mieux[0], mieux[2], 'Plaque de ' + mieux[3], null, null, FIL.etapes['3A9B2F03982A532A'][5], mieux[1]]
+}
+// Hajar ne parle qu'à qui a la confiance du Foundi ou a réussi l'épreuve du souffle : sinon, d'abord le Nid
+FIL.suites['285F52D5CAB0AF0B'] = p => (p.tags.contains('confiance_fundi') || p.tags.contains('q_ch4_souffle')) ? null
+  : [2072, -2760, 'Le Nid, au bout du quai', null, null, 'Hajar ne te parlera qu\'après l\'épreuve du souffle : la décoction du Foundi (10 bons chez lui), puis 30 secondes dans le Nid, sans masque.', 55]
 FIL.suites['442B76F23894199F'] = p => filRempartEst(p, '442B76F23894199F')
 FIL.suites['1A91DBAE0D5C0377'] = p => filRempartEst(p, '1A91DBAE0D5C0377')
 
@@ -707,6 +737,14 @@ function atheriaFilLieu(p, hex) {
 }
 
 FIL.enCours = {
+  // le chapitre 4 s'ouvre à sa date (atheria_actes_calendrier.js) : d'ici là, on peut seulement se préparer
+  '5AFEC1D96C7E93F3': p => p.tags.contains('chapitre_4') ? null
+    : 'Le chapitre 4 n\'est pas encore ouvert. En attendant, prépare la descente : un masque à gaz, 6 filtres, une lampe, 16 fusées éclairantes ou torches, 16 cordes ou échelles.',
+  '3A9B2F03982A532A': p => {
+    if (typeof plaquesPortees !== 'function') return null
+    var n = plaquesPortees(p)
+    return n > 0 ? 'Plaques de station : ' + n + ' / 3. Un seul infecté tué, et elles tombent toutes en poussière.' : null
+  },
   '06C4167A8B705FE2': p => {
     if (!p.tags.contains('corvee_pioche') || p.tags.contains('l_mze') || typeof pitieCompte !== 'function') return null
     var a = Math.min(32, pitieCompte(p, 'minecraft:stone_bricks')), b = Math.min(16, pitieCompte(p, 'minecraft:iron_ingot'))

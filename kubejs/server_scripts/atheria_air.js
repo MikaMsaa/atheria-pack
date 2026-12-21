@@ -114,7 +114,9 @@ ServerEvents.tick(event => {
     if (joueur.isCreative() || joueur.isSpectator() || !joueur.isAlive()) return
     airFiltreVisuel(joueur)
     // zone contaminée, ou zone rouge (palier 5 de la grille des paliers, atheria_zones_rouges.js)
-    if (joueur.level.dimension != 'minecraft:overworld' || !(airBiome(joueur) || (typeof atheriaZoneRougeAir === 'function' && atheriaZoneRougeAir(joueur)))) {
+    // ... ou le Nid des veilleurs (atheria_chapitre4.js) : air toxique, mais pas d'infectés en plus à 30 blocs du camp des Enfants
+    var nid = typeof atheriaNidAir === 'function' && atheriaNidAir(joueur)
+    if (joueur.level.dimension != 'minecraft:overworld' || !(nid || airBiome(joueur) || (typeof atheriaZoneRougeAir === 'function' && atheriaZoneRougeAir(joueur)))) {
       // sortie de la zone : la jauge s'efface
       if (joueur.persistentData.getBoolean('atheria_air_dans')) {
         joueur.persistentData.putBoolean('atheria_air_dans', false)
@@ -124,7 +126,7 @@ ServerEvents.tick(event => {
     }
     joueur.persistentData.putBoolean('atheria_air_dans', true)
     airRespirer(joueur)
-    if (infectes && ('' + joueur.level.getDifficulty()).toLowerCase() != 'peaceful' && joueur.level.getGameRules().getBoolean(Java.loadClass('net.minecraft.world.level.GameRules').RULE_DOMOBSPAWNING)) airInfectes(joueur)
+    if (infectes && !nid && ('' + joueur.level.getDifficulty()).toLowerCase() != 'peaceful' && joueur.level.getGameRules().getBoolean(Java.loadClass('net.minecraft.world.level.GameRules').RULE_DOMOBSPAWNING)) airInfectes(joueur)
   })
 })
 

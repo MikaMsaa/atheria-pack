@@ -37,8 +37,14 @@ var QAUTO = {
   matieres: {
     'atheria:bidon_essence': true, 'atheria:batterie': true, 'atheria:ration': true, 'atheria:filtre': true,
     'atheria:trousse_soins': true, 'atheria:antifongique': true, 'atheria:echantillon_spore': true,
-    'atheria:kit_analyse': true, 'atheria:poisson_seche': true, 'atheria:filet': true
+    'atheria:kit_analyse': true, 'atheria:poisson_seche': true, 'atheria:filet': true,
+    // essai du chapitre 4 (21/12) : les 3 plaques de « Ne réveille personne » ne partent qu'ensemble. Remises une à une,
+    // tuer un infecté ensuite ne coûtait plus rien (atheria_chapitre4.js).
+    'atheria:plaque_station': true
   },
+  // objets qui valent aussi pour une tâche « avoir sur soi » : le récit du chapitre 4 dit « 16 fusées ou torches » et
+  // « une corde ou 16 échelles », la tâche ne connaissait que les fusées et les cordes. tâche -> objet accepté en plus
+  equivalents: { '53570E9E00CFC5CD': 'minecraft:torch', '4C96A074CF82280B': 'minecraft:ladder' },
   J: null,
   taches: null,
   jalonsListe: null,
@@ -156,8 +162,8 @@ function qautoJoueur(p) {
     var max = Number(t.getMaxProgress()), fait = Number(td.getProgress(t)), reste = max - fait
     if (reste <= 0) return
     if (!sources) sources = qautoSources(p)
-    var dispo = 0
-    sources.forEach(x => { if (!x.pile.isEmpty() && t.test(x.pile)) dispo += x.pile.getCount() })
+    var dispo = 0, aussi = QAUTO.equivalents[String(t.getCodeString())]
+    sources.forEach(x => { if (!x.pile.isEmpty() && (t.test(x.pile) || (aussi && String(x.pile.id) === aussi))) dispo += x.pile.getCount() })
     if (dispo <= 0) return
     if (t.consumesResources()) {
       if (QAUTO.courantsEnUneFois && qautoMatiere(t) && !qautoLotComplet(td, q, sources)) return

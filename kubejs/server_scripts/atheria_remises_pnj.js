@@ -14,7 +14,18 @@ var REMISES = {
     // Revue du chapitre 2 (12/12) : « Un peu de temps » dit « donner une dose d'antifongique à Kamel », mais la dose
     // partait de l'inventaire dès qu'on la ramassait, n'importe où, et Kamel avait déjà disparu. C'est lui qui la reçoit,
     // au col, tant qu'il y est (tag kamel_parti : atheria_kamel_col.js).
-    ['r_antifongique_kamel', '6D2175E423E205B2', '1ACCD454FE56AC5A', 'atheria:antifongique', ['kamel_parti']]
+    ['r_antifongique_kamel', '6D2175E423E205B2', '1ACCD454FE56AC5A', 'atheria:antifongique', ['kamel_parti']],
+    // Essai du chapitre 4 (21/12). « La fille aux racines » : le carnet de survivant partait tout seul dès que l'étape
+    // s'ouvrait, puis Hajar ne trouvait plus de carnet où dessiner (ou l'inverse si on lui parlait d'abord) : dans les deux
+    // sens la suite restait fermée. C'est Hajar qui prend le carnet et rend le sien (hajar.json).
+    ['r_carnet_hajar', '285F52D5CAB0AF0B', '46DD647011220E1E', 'atheria:carnet_survivant', []],
+    // « À qui confier Hajar ? » : le choix se cochait dans le livre, loin d'elle. Il se fait devant elle : l'étape, puis
+    // l'une des 4 suites (une seule possible pour l'alliance, max_completable_dependents).
+    ['r_hajar_decider', '3F2732E6F1341840', '65B5C14D9B34B24D', null, []],
+    ['r_hajar_goblini', '73819ABC084FE688', '5D16286DA6DD2DCF', null, ['choix_hajar_enfants', 'choix_hajar_paf', 'choix_hajar_fuite']],
+    ['r_hajar_enfants', '43DD52F72F246C26', '7F8F162AE60FEFB3', null, ['choix_hajar_goblini', 'choix_hajar_paf', 'choix_hajar_fuite']],
+    ['r_hajar_paf', '706A4445534DC455', '768694F0706B5C83', null, ['choix_hajar_goblini', 'choix_hajar_enfants', 'choix_hajar_fuite']],
+    ['r_hajar_fuite', '681401614C468910', '1EBB593BD6290378', null, ['choix_hajar_goblini', 'choix_hajar_enfants', 'choix_hajar_paf']]
   ],
   // Remises de plusieurs objets ou de plusieurs exemplaires (contrôle du 11/12, suite du même travail du chapitre 2 au 5) :
   // les trois choix où l'objet EST le choix et que la remise automatique faisait à la place du joueur.
@@ -74,7 +85,11 @@ var REMISES = {
     // le terminal du labo 7 reste éteint tant que les 3 relais ne sont pas faits (il donnait le dossier dès l'acte III)
     ['q_labo7', '493426E2E8FDAC97'],
     // Skipoutchou ne recrute qu'une fois la preuve du labo 7 en main (elle recrutait dès l'acte III, avant les relais)
-    ['q_skip_ouverte', '7C08E676813C9413']
+    ['q_skip_ouverte', '7C08E676813C9413'],
+    // chapitre 4 : Hajar ne parle du carnet qu'une fois l'étape ouverte (elle le prenait dès l'ouverture du chapitre,
+    // avant le Foundi), et le Foundi explique l'épreuve tant qu'elle est ouverte
+    ['q_hajar_ouverte', '285F52D5CAB0AF0B'],
+    ['q_souffle_ouverte', '6D412DF7F17040DB']
   ],
   // Dossier CAF (revue du chapitre 1) : les quatre papiers se remettent au Brigadier Rayek, un par un ou tous ensemble
   // (/atheria_remise dossier_caf). Avant, chaque papier disparaissait de l'inventaire dès qu'il était ramassé, et les
