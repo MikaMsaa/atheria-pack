@@ -47,8 +47,6 @@ tag @a[tag=rep_goblini_2] add camp_ok_remede
 tag @a[tag=rep_coconi_2] add camp_ok_graine
 tag @a[tag=rep_enfants_1] add camp_ok_graine
 tag @a[tag=rep_paf_2] add camp_ok_ordre
-tag @a[tag=rep_passeurs_2] add kwassa_ok
-execute as @a if items entity @s container.* atheria:montre_kamel run tag @s add kwassa_ok
 tag @a[tag=traversee_sud,tag=acte_4] add traversee_ok
 execute as @a[tag=titre_presque_perso,tag=!annonce_presque_perso] run tellraw @a ["", {"text": "★ ", "color": "gold"}, {"selector": "@s", "color": "yellow"}, {"text": " obtient le titre ", "color": "gray"}, {"text": "« Presque un personnage »", "color": "gold", "bold": true}]
 tag @a[tag=titre_presque_perso,tag=!annonce_presque_perso] add annonce_presque_perso

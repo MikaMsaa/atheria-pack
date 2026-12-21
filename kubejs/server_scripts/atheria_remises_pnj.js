@@ -47,7 +47,10 @@ var REMISES = {
     // Essai du chapitre 3 (20/12) : l'attelle, la trousse et l'antifongique de Routouba, puis les 2 morphines de
     // Skipoutchou, partaient toutes seules de l'inventaire, n'importe où, sans jamais voir le blessé ni le chef.
     ['r_soigner_routouba', '6F78FABA9ECBE203', [['*', true]], [], []],
-    ['r_soins_skip', '74E97CF7DD469DB3', [['*', true]], [], []]
+    ['r_soins_skip', '74E97CF7DD469DB3', [['*', true]], [], []],
+    // Essai du chapitre 5 (21/12) : « La pirogue du Sud » dit « convaincre Ichame avec 16 poissons séchés et 2 filets »,
+    // mais le lot partait tout seul, n'importe où, et fermait la barge et le kwassa. C'est Ichame qui reçoit, au ponton.
+    ['r_pirogue_ichame', '699EF5DA33366EE8', [['*', true]], [], []]
   ],
   // LIVRAISONS (contrôle du 11/12) : contrats et commandes répétables qui demandent des matières (pierre, fer, bois,
   // pommes de terre, poisson, essence, échantillons, colis...). La remise automatique les prenait dans l'inventaire dès
@@ -79,6 +82,9 @@ var REMISES = {
     // Kayssi ne fait sa proposition qu'une fois l'étape « Choix exclusif » ouverte (caisse livrée et archives réunies) :
     // avant, elle la faisait dès la rencontre avec Kamel, et l'étape se validait toute seule plus tard, sans la voir.
     ['q_kayssi_convoque', '39FBED3BC64098C7'],
+    // chapitre 5 : Kayssi ne réclame les cassettes qu'une fois le bureau de Pax fouillé (étape « Kayssi » ouverte). Avant,
+    // elle les prenait dès le coffre-fort ouvert : le joueur choisissait sans avoir lu le journal de Pax.
+    ['q_kayssi_bandes', '6BCD1A8EB604DCF6'],
     // chapitre 3 : Routouba et Skipoutchou disent ce qu'ils attendent tant que l'étape est ouverte
     ['q_brassard', '6F78FABA9ECBE203'],
     ['q_prix_soins', '74E97CF7DD469DB3'],
@@ -89,7 +95,9 @@ var REMISES = {
     // chapitre 4 : Hajar ne parle du carnet qu'une fois l'étape ouverte (elle le prenait dès l'ouverture du chapitre,
     // avant le Foundi), et le Foundi explique l'épreuve tant qu'elle est ouverte
     ['q_hajar_ouverte', '285F52D5CAB0AF0B'],
-    ['q_souffle_ouverte', '6D412DF7F17040DB']
+    ['q_souffle_ouverte', '6D412DF7F17040DB'],
+    // chapitre 5 : Ichame donne le prix de la pirogue tant que cette voie est ouverte
+    ['q_pirogue_ouverte', '699EF5DA33366EE8']
   ],
   // Dossier CAF (revue du chapitre 1) : les quatre papiers se remettent au Brigadier Rayek, un par un ou tous ensemble
   // (/atheria_remise dossier_caf). Avant, chaque papier disparaissait de l'inventaire dès qu'il était ramassé, et les

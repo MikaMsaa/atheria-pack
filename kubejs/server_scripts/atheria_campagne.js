@@ -302,6 +302,8 @@ BlockEvents.placed(event => {
   else if (id.endsWith('_bed') || id.startsWith('comforts:')) p.addTag('pose_lit')
   else if (id.endsWith('chest') || id.endsWith('barrel')) p.addTag('pose_coffre')
   else if (id.endsWith('campfire')) p.addTag('pose_feu')
+  // chapitre 5 : le camp avancé ne compte que près du campus Somaco (atheria_chapitre5.js)
+  if (typeof ch5Camp === 'function') ch5Camp(p, id, event.block)
   else if (id.endsWith('_sign') || id.includes('sign_post')) {
     // « Une tombe, pas une quête » : le panneau ne compte que posé à la station radio, quête ouverte (atheria_tombe_rayade.js).
     // Avant, n'importe quel panneau posé n'importe où et n'importe quand validait la tombe.

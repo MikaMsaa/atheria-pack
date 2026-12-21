@@ -136,6 +136,7 @@ ServerEvents.tick(event => {
     for (var i = 0; i < ZONES_HISTOIRE.length; i++) {
       var z = ZONES_HISTOIRE[i]
       if (z.boites.length == 0 || (z.eau && p.isInWater()) || !atheriaZoneDedans(z, p) || atheriaZoneOuverte(z, p)) continue
+      if (z.eau && typeof leonArrive === 'function' && leonArrive(p)) continue
       if (z.passe && atheriaRetirer(p, 'atheria:passe_eniy', 1) == 1) {
         p.addTag('atheria_ouvert_' + z.cle)
         atheriaHudBanniere(p, 'signal', 'PASSE-PARTOUT D\'ENIY', null, 'Le passe-partout fait son office : ' + z.nom + ' t\'est ouvert pour de bon. « Satisfait ou... satisfait. »')

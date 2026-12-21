@@ -32,6 +32,9 @@ var PROTECTION = {
     ['jetee', 3056, -1472, 3119, -1441],
     ['quai_gt', 3030, -722, 3118, -659],
     ['quai_pt', 3235, -734, 3321, -672],
+    // le laboratoire central est collé au sud du lot du campus, hors du lieu « somaco » : sans cette zone, le Koro du
+    // labo (calamité Spore) perce les murs en 30 secondes et s'en va (essai du chapitre 5, 21/12)
+    ['labo_somaco', 4180, -640, 4220, -600],
     ['crique', 3059, -159, 3135, -86],
     ['peage', 1571, -84, 1657, -11],
     ['ruines', 1009, -100, 1084, -29],

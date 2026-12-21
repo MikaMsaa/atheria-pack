@@ -45,6 +45,10 @@ var QAUTO = {
   // objets qui valent aussi pour une tâche « avoir sur soi » : le récit du chapitre 4 dit « 16 fusées ou torches » et
   // « une corde ou 16 échelles », la tâche ne connaissait que les fusées et les cordes. tâche -> objet accepté en plus
   equivalents: { '53570E9E00CFC5CD': 'minecraft:torch', '4C96A074CF82280B': 'minecraft:ladder' },
+  // essai du chapitre 5 (21/12) : quêtes dont les objets ne partent que sur place. quête -> [x1, z1, x2, z2]
+  // « Remettre la barge en état » : au quai de Grande-Terre, barge comprise. Avant, porter 32 lingots, 4 bidons et une
+  // batterie n'importe où sur l'île choisissait la barge à la place du joueur et fermait le kwassa et la pirogue.
+  lieux: { '260DEED43C02DC33': [3030, -722, 3150, -659] },
   J: null,
   taches: null,
   jalonsListe: null,
@@ -159,6 +163,8 @@ function qautoJoueur(p) {
     if (td.isCompleted(t)) return
     var q = t.getQuest()
     if (!td.canStartTasks(q)) return
+    var lieu = QAUTO.lieux[String(q.getCodeString())]
+    if (lieu && (p.x < lieu[0] || p.x > lieu[2] + 1 || p.z < lieu[1] || p.z > lieu[3] + 1)) return
     var max = Number(t.getMaxProgress()), fait = Number(td.getProgress(t)), reste = max - fait
     if (reste <= 0) return
     if (!sources) sources = qautoSources(p)

@@ -97,7 +97,21 @@ var FIL = {
     '73819ABC084FE688': [2110, -2760, 'Hajar, la rame aux dessins', 'dialogue.hajar', null, 'La PAF descend dans les galeries. Retourne voir Hajar, dans sa rame, et décide à qui la confier.', 55],
     '43DD52F72F246C26': [2110, -2760, 'Hajar, la rame aux dessins', 'dialogue.hajar', null, 'La PAF descend dans les galeries. Retourne voir Hajar, dans sa rame, et décide à qui la confier.', 55],
     '706A4445534DC455': [2110, -2760, 'Hajar, la rame aux dessins', 'dialogue.hajar', null, 'La PAF descend dans les galeries. Retourne voir Hajar, dans sa rame, et décide à qui la confier.', 55],
-    '681401614C468910': [2110, -2760, 'Hajar, la rame aux dessins', 'dialogue.hajar', null, 'La PAF descend dans les galeries. Retourne voir Hajar, dans sa rame, et décide à qui la confier.', 55]
+    '681401614C468910': [2110, -2760, 'Hajar, la rame aux dessins', 'dialogue.hajar', null, 'La PAF descend dans les galeries. Retourne voir Hajar, dans sa rame, et décide à qui la confier.', 55],
+    // essai du chapitre 5 (21/12) : aucune étape ici non plus. Lieux relevés sur la carte gelée. La traversée et Kayssi
+    // changent de lieu selon ce que le joueur porte et où il se trouve (FIL.suites, plus bas).
+    '59990559384B94F7': [3078, -696, 'La barge, quai de Grande-Terre', null, null, 'Acte IV : la radio du Bénara s\'est tue. Tout se joue à Petite-Terre, de l\'autre côté du lagon.', 66],
+    '7332D9F934E02B37': [3078, -696, 'La barge, quai de Grande-Terre', null, null, 'Prépare la traversée : 3 bidons d\'essence, 10 rations, 2 trousses de soins et 8 filtres. Le lot part d\'un coup dès que tu portes tout.', 66],
+    '260DEED43C02DC33': [3078, -696, 'La barge, quai de Grande-Terre', null, null, 'Traverser vers Petite-Terre, 3 façons : retaper la barge ici (32 lingots de fer, 4 bidons d\'essence, 1 batterie), montrer la montre de Kamel aux Passeurs de la crique des contrebandiers, ou porter 16 poissons séchés et 2 filets à Ichame, au ponton du Sud.', 66],
+    '23DE5676485339A9': [3095, -112, 'Crique des contrebandiers', null, null, 'Les Passeurs de la crique prêtent un kwassa à qui porte la montre de Kamel, ou à qui a 2 d\'aura chez eux.', 64],
+    '699EF5DA33366EE8': [2532, 5181, 'Ichame, ponton des Pêcheurs du Sud', 'dialogue.jeffrey', null, 'Ichame prête une pirogue contre 16 poissons séchés et 2 filets. Parle-lui avec tout le lot sur toi.', 64],
+    '5AB49E6829EAB379': [4177, -498, 'Coffre de la zone grise', null, null, 'Monte un camp avancé à moins de 200 blocs du campus Somaco, hors de ses murs : un lit, un coffre et un feu de camp. L\'archive 30 est dans le coffre au pied de l\'escalier, au sud du campus.', 72],
+    '396DA7AECFF1846F': [4270, -708, 'Squelette d\'Idriss, parking du campus', null, null, 'Le badge Somaco est resté au cou d\'un squelette, sur le parking de la grande halle du campus.', 71],
+    '7EFAD255B29B4EBA': [4166, -678, 'Coffre-fort de Salto, tour Somaco', 'dialogue.coffre_fort_de_salto', null, 'Le coffre-fort de Salto est dans son bureau, en haut de la tour Somaco. Le code tient en 3 nombres : l\'année de la catastrophe, le numéro du sujet, la fréquence de l\'émetteur.', 83],
+    '21D9455054C524BB': [4200, -621, 'Laboratoire central', null, null, 'Le Koro garde le laboratoire central du campus. Abats-le et ramasse le dossier du remède. Mieux vaut y aller à plusieurs.', 69],
+    '77620AD34B3B06B8': [487, -4824, 'Bunker de commandement de la PAF', null, null, 'Le journal de Pax est dans son bunker de commandement, loin au nord-ouest de Longoni. Fouille le coffre du fond.', 84],
+    '6BCD1A8EB604DCF6': [2360, -3054, 'Brigadière Kayssi, QG de Longoni', 'dialogue.brigadiere_kayssi', null, 'Kayssi veut les cassettes de Salto. Tu peux les lui donner, ou lui montrer le journal de Pax. Elle attend au QG de Longoni et sur le quai de Petite-Terre.', 67],
+    '74D7FFD525B59A3E': [232, 1434, 'Émetteur du mont Bénara', 'dialogue.emetteur_du_benara', null, 'Monte à l\'émetteur du mont Bénara avec les cassettes de Salto et lance la vraie bande.', 241]
   },
   zoom: { min: 12, max: 110, glisse: 3.4, arret: 2.8, recul: 4.5 },   // 7/12 : 6 s (4 s, « trop court pour se repérer »)
   etat: {}               // nom -> { cle, depuis (ms de jeu sans avancée), rappels, prochainAppel }
@@ -707,6 +721,19 @@ FIL.suites['3A9B2F03982A532A'] = p => {
 // Hajar ne parle qu'à qui a la confiance du Foundi ou a réussi l'épreuve du souffle : sinon, d'abord le Nid
 FIL.suites['285F52D5CAB0AF0B'] = p => (p.tags.contains('confiance_fundi') || p.tags.contains('q_ch4_souffle')) ? null
   : [2072, -2760, 'Le Nid, au bout du quai', null, null, 'Hajar ne te parlera qu\'après l\'épreuve du souffle : la décoction du Foundi (10 bons chez lui), puis 30 secondes dans le Nid, sans masque.', 55]
+// chapitre 5. La traversée : qui a la montre de Kamel (ou 2 d'aura chez les Passeurs) a déjà son kwassa à la crique.
+function filSansBadge(p) {
+  return (!p.tags.contains('atheria_ouvert_somaco') && typeof pitieCompte === 'function' && pitieCompte(p, 'atheria:badge_somaco') < 1)
+    ? 'Sans badge, le bâtiment Somaco reste fermé. Chaque allié prend le sien sur le squelette du parking, devant la grande halle.' : null
+}
+FIL.suites['260DEED43C02DC33'] = p => (p.tags.contains('rep_passeurs_2') || (typeof pitieCompte === 'function' && pitieCompte(p, 'atheria:montre_kamel') > 0))
+  ? [3095, -112, 'Crique des contrebandiers', null, null, 'Tu as ce qu\'il faut pour le kwassa : les Passeurs de la crique des contrebandiers reconnaissent la montre de Kamel. Sinon, la barge se retape au quai de Grande-Terre et Ichame prête une pirogue au ponton du Sud.', 64] : null
+// Kayssi est à deux endroits pendant l'acte IV : le guide montre la plus proche
+FIL.suites['6BCD1A8EB604DCF6'] = p => {
+  var a = FIL.etapes['6BCD1A8EB604DCF6'], da = (p.x - a[0]) * (p.x - a[0]) + (p.z - a[1]) * (p.z - a[1])
+  var db = (p.x - 3258) * (p.x - 3258) + (p.z + 706) * (p.z + 706)
+  return db < da ? [3258, -706, 'Brigadière Kayssi, quai de Petite-Terre', a[3], null, a[5], 66] : null
+}
 FIL.suites['442B76F23894199F'] = p => filRempartEst(p, '442B76F23894199F')
 FIL.suites['1A91DBAE0D5C0377'] = p => filRempartEst(p, '1A91DBAE0D5C0377')
 
@@ -740,6 +767,18 @@ FIL.enCours = {
   // le chapitre 4 s'ouvre à sa date (atheria_actes_calendrier.js) : d'ici là, on peut seulement se préparer
   '5AFEC1D96C7E93F3': p => p.tags.contains('chapitre_4') ? null
     : 'Le chapitre 4 n\'est pas encore ouvert. En attendant, prépare la descente : un masque à gaz, 6 filtres, une lampe, 16 fusées éclairantes ou torches, 16 cordes ou échelles.',
+  // le chapitre 5 s'ouvre à sa date, avec l'acte IV
+  '59990559384B94F7': p => p.tags.contains('acte_4') ? null
+    : 'Le chapitre 5 n\'est pas encore ouvert. En attendant, prépare la traversée : 3 bidons d\'essence, 10 rations, 2 trousses de soins et 8 filtres.',
+  '5AB49E6829EAB379': p => {
+    if (typeof ch5CampManque !== 'function') return null
+    var m = ch5CampManque(p)
+    return m.length < 3 ? 'Camp avancé : ' + (3 - m.length) + ' / 3.' + (m.length ? ' Il manque ' + m.join(' et ') + ', à moins de 200 blocs du campus.' : ' Il reste l\'archive 30, dans le coffre au sud du campus.') : null
+  },
+  // en alliance, le badge d'un allié valide l'étape pour tous, mais la porte ne s'ouvre qu'à celui qui en porte un
+  '7EFAD255B29B4EBA': p => filSansBadge(p),
+  '21D9455054C524BB': p => filSansBadge(p),
+  '74D7FFD525B59A3E': p => p.tags.contains('cassettes_rendues') ? 'Tu as rendu les cassettes à Kayssi : la vraie voix ne partira pas de ton alliance. Cette étape est facultative.' : null,
   '3A9B2F03982A532A': p => {
     if (typeof plaquesPortees !== 'function') return null
     var n = plaquesPortees(p)

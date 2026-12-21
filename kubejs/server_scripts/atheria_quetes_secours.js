@@ -27,6 +27,9 @@ var SECOURS = {
     'atheria:cle_cellule': [['221C0AF33E98BBBD', 1, 1]],
     'atheria:cle_galeries': [['0EC6937C2372F6C4', 1, 1]],
     'atheria:dossier_remede': [['5A2A30445A5E0DEC', 1, 0]],
+    // essai du chapitre 5 (21/12) : le coffre-fort ne donne les cassettes qu'une fois ; perdues, ni Kayssi ni l'émetteur
+    // ne pouvaient plus rien en faire. Attendues tant que « Diffuser la vraie voix » n'est pas faite (voir secoursAttendu).
+    'atheria:cassette_salto': [['20987667B11C1905', 1, 0]],
     'atheria:dossier_symbiose': [['5990632078F233A9', 1, 0], ['6FC3657BBE4CBC19', 1, 0], ['495287597CD29FEA', 1, 0]],
     'atheria:fiche_quarantaine': [['4A28468F61AE8E1A', 1, 0], ['6C56F88FD36BB6E0', 1, 1]],
     'atheria:fusible_somaco': [['541EC5A9F88AC188', 1, 0]],
@@ -141,6 +144,7 @@ var SECOURS = {
     'atheria:cle_cellule': "Clé de cellule",
     'atheria:cle_galeries': "Clé des galeries",
     'atheria:dossier_remede': "Dossier remède",
+    'atheria:cassette_salto': "Cassettes de Salto",
     'atheria:dossier_symbiose': "Dossier VENOM",
     'atheria:fiche_quarantaine': "Fiche de quarantaine",
     'atheria:fusible_somaco': "Fusible Somaco",
@@ -204,6 +208,8 @@ function secoursCompter(p) {
 function secoursAttendu(p, id) {
   // chapitre 4 : le carnet donné à Hajar est devenu le carnet de Hajar, il n'est plus « perdu »
   if (id == 'atheria:carnet_survivant' && p.tags.contains('q_ch4_hajar')) return 0
+  // chapitre 5 : rendues à Kayssi, les cassettes sont à la PAF pour de bon
+  if (id == 'atheria:cassette_salto' && p.tags.contains('cassettes_rendues')) return 0
   if (SECOURS.toujours[id]) return SECOURS.toujours[id]
   var J = secoursJ(), f = J.SQF.INSTANCE, td = J.TD.get(p), max = 0
   var liste = SECOURS.taches[id] || []

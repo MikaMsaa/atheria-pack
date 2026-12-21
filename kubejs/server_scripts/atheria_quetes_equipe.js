@@ -34,7 +34,8 @@ var EQUIPE = {
     ['ch1', 'le choix du chapitre 1', ['choix_ch1_paf', 'choix_ch1_passeurs']],
     ['hajar', 'le sort de Hajar', ['choix_hajar_goblini', 'choix_hajar_enfants', 'choix_hajar_paf', 'choix_hajar_fuite']],
     ['final', 'le camp du final', ['camp_final_remede', 'camp_final_graine', 'camp_final_ordre', 'camp_final_mer']],
-    ['fundi', 'la réponse au Foundi', ['confiance_fundi', 'fundi_hostile']]
+    ['fundi', 'la réponse au Foundi', ['confiance_fundi', 'fundi_hostile']],
+    ['kayssi', 'la réponse à Kayssi', ['kayssi_alliee', 'cassettes_rendues']]
   ],
   // tag présent dans l'alliance -> tags retirés à toute l'alliance
   annule: { vinicius_abattu: ['coupeurs_ok'], traitre_goblini: ['confiance_goblini'] },
@@ -44,7 +45,8 @@ var EQUIPE = {
     choix_hajar_paf: 'Hajar remise à la PAF', choix_hajar_fuite: 'la fuite avec Hajar',
     camp_final_remede: 'le camp du Remède', camp_final_graine: 'le camp de la Graine',
     camp_final_ordre: 'le camp de l\'Ordre', camp_final_mer: 'le camp de la Mer',
-    confiance_fundi: 'la confiance du Foundi', fundi_hostile: 'la colère du Foundi'
+    confiance_fundi: 'la confiance du Foundi', fundi_hostile: 'la colère du Foundi',
+    kayssi_alliee: 'Kayssi ralliée contre Pax', cassettes_rendues: 'les cassettes rendues à la PAF'
   },
   // choix exclusifs du livre : [quête mère, [[quête fille, tag qui dit que l'alliance a pris cette voie], ...]]
   livre: [
