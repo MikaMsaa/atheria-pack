@@ -55,6 +55,8 @@ function atheriaSurvieMeteoLibre(server) {
   var d = server.persistentData
   if (d.getLong('atheria_tempete_fin') > Date.now()) return false
   if (typeof atheriaSiegeEnCours == 'function' && atheriaSiegeEnCours()) return false
+  // soirée en direct : pas de pluie de saison (au rallye, la route mouillée fait glisser les voitures dans les épingles)
+  if (typeof atheriaLiveEtat == 'function' && atheriaLiveEtat(server)) return false
   return true
 }
 

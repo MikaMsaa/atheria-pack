@@ -5,7 +5,7 @@
 //  - caisses basses, posées sur la route par rangées : on les prend en roulant dessus ;
 //  - caisses hautes, sur le bas-côté, à hauteur de vitre : un occupant les attrape en les regardant au passage
 //    (12 blocs au plus). C'est le travail des équipiers, et elles donnent plus souvent les bons bonus.
-// Le bonus obtenu va dans la réserve de la voiture (2 places, 3 pour le pickup). Le premier de la réserve apparaît dans
+// Le bonus obtenu va dans la réserve de la voiture (2 places, 3 pour la Pantera). Le premier de la réserve apparaît dans
 // la main de chaque occupant, dernière case de la barre d'objets : clic droit pour le lancer (ou la touche jeter, ou
 // /rallye bonus). Ce qui se trouvait dans cette case est rangé ailleurs dans l'inventaire, jamais perdu.
 // Le tirage dépend du rang : en tête on reçoit surtout de quoi gêner derrière soi, en queue de quoi revenir.
@@ -404,7 +404,7 @@ function ralBonusSeconde(server, s) {
         if (c.i > q.idx + 170) break
         if (!c.pose && s >= c.t && level.isLoaded(new ATHERIA_BP(Math.floor(c.x), Math.floor(c.y), Math.floor(c.z)))) rbPoserCaisse(server, c)
       }
-      // l'atout de l'ambulance : un bonus offert à intervalle régulier
+      // l'atout de la Citadel : un bonus offert à intervalle régulier
       if (m.don && s > RAL.depart && (s - RAL.depart) % m.don == 0 && q.stock.length < m.stock) rbDonner(server, q, rbTirage(q, false), null)
       // les pneus ne restent jamais à plat hors d'un effet (balle perdue, choc)
       if (!(q.effets.creve > 0)) { var v = ralV(server, q); if (v != null) rmtsCrever(v, false) }
