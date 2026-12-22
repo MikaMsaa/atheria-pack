@@ -141,6 +141,8 @@ function atheriaSiegeCompte(server, minutes) {
   server.runCommandSilent('execute as @a at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.5 0.8')
   atheriaHudRadioTous(server, 'paf', 'Une horde marche sur le district de Longoni. Elle sera à la porte du district dans ' + siegeDuree(mn) + '. Trouve une arme, des soins et des munitions. Dehors, les abords du district ne sont plus sûrs.')
   if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:bell', 'La PAF annonce une horde en marche vers le district de Longoni.', 'rouge')
+  // les joueurs pas encore connectés l'apprennent sur le Discord (hors plafond d'annonces : atheria_discord 1.1.5)
+  if (typeof atheriaDiscord === 'function') atheriaDiscord(D => D.majeur('danger', 'Une horde marche sur Longoni', 'Elle sera à la porte du district dans ' + siegeDuree(mn) + '. Connecte-toi pour défendre le district.'))
   return 'Compte à rebours lancé : ' + siegeDuree(mn) + '. Rappels automatiques. Tu lances l\'attaque avec /siege lancer.'
 }
 
@@ -637,6 +639,7 @@ function siegeVagueDebut(ctx, v) {
   siegeCouloirsCharges(ctx, 'add')
   if (SIEGE.heures[vague.heure]) d.heureCible = SIEGE.heures[vague.heure]
   if (v == 0) ctx.banniere('danger', 'Vague 1 sur ' + SIEGE_VAGUES.length, vague.nom, vague.texte, siegeJoueurs(ctx))
+  if (v == 0 && typeof atheriaDiscord === 'function') atheriaDiscord(D => D.majeur('danger', 'L\'attaque de Longoni a commencé', SIEGE_VAGUES.length + ' vagues avant l\'aube. ' + n + (n > 1 ? ' survivants défendent' : ' survivant défend') + ' la porte du district. Il est encore temps de les rejoindre.'))
   // les figurants de la cinématique se réveillent et comptent dans la vague
   ctx.server.runCommandSilent('execute as @e[tag=' + ctx.marque + ',tag=siege_figurant] run data merge entity @s {NoAI:0b}')
   ctx.server.runCommandSilent('tag @e[tag=' + ctx.marque + ',tag=siege_figurant] remove siege_figurant')
@@ -1274,6 +1277,11 @@ function siegeFinDebut(ctx, victoire) {
     server.scheduleInTicks(150, () => siegeHabitantsFete(ctx))
     var podium = siegeClassement(ctx).slice(0, 3).map(x => x[0])
     server.scheduleInTicks(125, () => siegeJoueurs(ctx).forEach(p => siegeGeste(p, podium.indexOf('' + p.username) >= 0 ? 'victoire' : 'sp_applaudir', 110, Math.floor(Math.random() * 10))))
+  }
+  if (typeof atheriaDiscord === 'function') {
+    var top = siegeClassement(ctx).slice(0, 3).map((x, i) => (i + 1) + '. ' + x[0] + ' (' + x[1] + ' points)').join(', ')
+    atheriaDiscord(D => D.majeur(victoire ? 'evenement' : 'danger', victoire ? 'Longoni a tenu' : 'La porte du district a cédé',
+      (victoire ? 'L\'Obusier est tombé. La porte du district tient à ' + d.integrite + ' %.' : 'La PAF s\'est repliée derrière le second mur.') + (top ? ' Podium : ' + top + '.' : '')))
   }
   console.info('[Atheria siège] fin : ' + (victoire ? 'victoire' : 'défaite') + ', porte ' + d.integrite + ' %')
 }
