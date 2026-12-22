@@ -43,9 +43,9 @@ var ATHERIA_SONS_BASE = {
   moments: {
     siege_vagues: [true, 400, 900], siege_boss: [true, 200, 400], siege_victoire: [false], siege_defaite: [false],
     horde: [true, 600, 1200], lune_sang: [false], chapitre: [false], premiere_nuit: [true, 1200, 2400],
-    rallye: [true, 200, 400], tournoi: [true, 600, 1200], chm: [true, 400, 900], action: [true, 1200, 2400], calme_soiree: [true, 1200, 2400], fin_soiree: [false]
+    rallye: [true, 200, 400], tournoi: [true, 600, 1200], chm: [true, 400, 900], chm_hajar: [true, 200, 400], action: [true, 1200, 2400], calme_soiree: [true, 1200, 2400], fin_soiree: [false]
   },
-  prioritaires: ['siege_boss', 'siege_victoire', 'siege_defaite', 'horde', 'lune_sang', 'chapitre', 'chm'],
+  prioritaires: ['siege_boss', 'siege_victoire', 'siege_defaite', 'horde', 'lune_sang', 'chapitre', 'chm_hajar'],
   // anciens noms envoyés par les scripts de soirée
   alias: { tension: 'action', calme: 'calme_soiree', course: 'rallye', fin: 'fin_soiree' },
   fondSilenceMin: 2400, fondSilenceMax: 6000, fondPremier: 600,

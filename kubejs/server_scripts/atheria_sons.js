@@ -77,8 +77,9 @@ function atheriaSonsMusiqueTous(server, humeur) {
   server.players.forEach(p => p.sendData('atheria_musique', { m: humeur }))
 }
 
-// Mika 22/12 : musique d'un moment lancée à la main, pour une soirée menée par l'équipe (la nuit du CHM) ou un essai.
-//   /atheria_musique <moment>   ex. chm, horde, siege_boss, calme_soiree, fin_soiree (liste dans client_scripts/atheria_sons.js)
+// Mika 22/12 : musique d'un moment lancée à la main (essai, soirée improvisée). La nuit du CHM a la sienne toute seule
+// (soirée live « chm » : LIVE_MUSIQUES de atheria_live.js, puis « chm_hajar » à la salle de Hajar).
+//   /atheria_musique <moment>   ex. chm, chm_hajar, horde, siege_boss, calme_soiree, fin_soiree (liste dans client_scripts/atheria_sons.js)
 //   /atheria_musique stop       la piste en cours finit, puis la musique de fond reprend
 ServerEvents.commandRegistry(event => {
   var { commands: Commands, arguments: Arg } = event
