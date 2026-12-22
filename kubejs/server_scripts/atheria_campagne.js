@@ -543,7 +543,7 @@ function atheriaEvtTick(server) {
       if (e.getInt('ecoule') % 60 === 0) {
         var presents = 0
         server.players.forEach(p => { if (atheriaCompte(p) && p.isAlive() && atheriaDansLieu(e, p)) presents++ })
-        if (presents > 0) atheriaHordeVague(server, id, e, presents)
+        if (presents > 0) atheriaEvtVague(server, id, e, presents)
       }
       if (e.getInt('ecoule') >= e.getInt('duree')) atheriaEvtFin(server, id)
     } else if (e.getBoolean('fini')) {
@@ -635,7 +635,10 @@ function atheriaHordePoint(server, level, e) {
   }
   return null
 }
-function atheriaHordeVague(server, id, e, presents) {
+// 22/12 : s'appelait atheriaHordeVague, comme la vague des hordes aléatoires d'atheria_hordes.js (20/12). Les fonctions sont
+// communes à tous les scripts et la dernière chargée gagne : aucune vague ne venait plus pendant la sirène ni la lune de sang,
+// avec une erreur par minute dans le journal.
+function atheriaEvtVague(server, id, e, presents) {
   var level = server.getLevel(e.getString('dim'))
   if (!level) return
   var plafond = Math.min(60, 10 + 6 * presents)
