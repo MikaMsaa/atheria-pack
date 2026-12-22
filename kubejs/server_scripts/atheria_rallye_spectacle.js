@@ -52,7 +52,7 @@ function rspPos(i, lat, h, av) {
 }
 function rspDemi(i) { var t = ralTrace(); return +t.larg.charAt(Math.max(0, Math.min(t.n - 1, i))) >= 3 ? 5 : 4 }
 function rspSon(server, pos, son, rayon, volume, hauteur) {
-  rspCmd(server, 'playsound ' + son + ' master @a[x=' + Math.floor(pos[0]) + ',y=' + Math.floor(pos[1]) + ',z=' + Math.floor(pos[2]) + ',distance=..' + rayon + '] ' + rspN(pos[0]) + ' ' + rspN(pos[1]) + ' ' + rspN(pos[2]) + ' ' + (volume || 1) + ' ' + (hauteur || 1))
+  rspCmd(server, 'playsound ' + son + ' master @a[x=' + Math.floor(pos[0]) + ',y=' + Math.floor(pos[1]) + ',z=' + Math.floor(pos[2]) + ',distance=..' + rayon + '] ' + rspN(pos[0]) + ' ' + rspN(pos[1]) + ' ' + rspN(pos[2]) + ' ' + (volume || 1) + ' ' + (hauteur || 1) + ' 0.25')   // portée 16 x volume : plus loin, entendu de loin (volume min 0,25)
 }
 function rspPlein(level, x, y, z) { try { return lcPlein(level, x, y, z) } catch (e) { return !level.getBlockState(new ATHERIA_BP(Math.floor(x), Math.floor(y), Math.floor(z))).isAir() } }
 // un endroit où poser les pieds, à deux blocs au plus de la hauteur de la route ; null s'il n'y en a pas

@@ -280,6 +280,8 @@ function siegeMedaille(ctx, p, cle, texte) {
   ctx.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.5 1.2')
 }
 
+// playsound ne porte qu'à 16 x volume blocs : au-delà, le dernier nombre (volume minimal) fait entendre le son de loin,
+// dans sa direction, au lieu de rien (Mika 22/12, passe finale du son)
 function siegeSon(ctx, son, volume, hauteur) {
   ctx.server.runCommandSilent('execute as @a[x=' + SIEGE.champ[0] + ',y=-64,z=' + SIEGE.champ[1] + ',dx=' + (SIEGE.champ[2] - SIEGE.champ[0]) + ',dy=400,dz=' + (SIEGE.champ[3] - SIEGE.champ[1]) + '] at @s run playsound ' + son + ' hostile @s ~ ~ ~ ' + (volume || 1) + ' ' + (hauteur || 1))
 }
@@ -518,7 +520,7 @@ function siegeBarreSuivre(ctx) {
       var cx = b.x + b.l / 2, n = Math.min(60, 12 + (d.barreVue - pct) * 6)
       s.runCommandSilent('execute in minecraft:overworld run particle minecraft:block{block_state:"minecraft:iron_block"} ' + cx + ' 68 ' + (b.z + 0.4) + ' 3 1.6 0.2 0.2 ' + n + ' force')
       s.runCommandSilent('execute in minecraft:overworld run particle minecraft:crit ' + cx + ' 68 ' + (b.z + 0.6) + ' 3 1.4 0.3 0.4 ' + Math.round(n / 2) + ' force')
-      s.runCommandSilent('execute in minecraft:overworld positioned ' + cx + ' 67 ' + b.z + ' run playsound minecraft:entity.zombie.attack_iron_door hostile @a[distance=..48] ~ ~ ~ 1.2 ' + (0.6 + Math.random() * 0.3).toFixed(2))
+      s.runCommandSilent('execute in minecraft:overworld positioned ' + cx + ' 67 ' + b.z + ' run playsound minecraft:entity.zombie.attack_iron_door hostile @a[distance=..48] ~ ~ ~ 1.2 ' + (0.6 + Math.random() * 0.3).toFixed(2) + ' 0.15')
     } else {
       s.runCommandSilent('data merge entity ' + sel + ' {block_state:{Name:"' + bloc + '"},' + tr + ',start_interpolation:0,interpolation_duration:12}')
       s.runCommandSilent('data merge entity @e[tag=' + ctx.marque + ',tag=siege_barre_trace,limit=1] {' + tr2 + ',start_interpolation:0,interpolation_duration:12}')
@@ -872,7 +874,7 @@ function siegeBonusLacher(ctx, x, y, z, force) {
   ctx.server.runCommandSilent('execute in minecraft:overworld run summon item_display ' + x.toFixed(2) + ' ' + (y + 1.0).toFixed(2) + ' ' + z.toFixed(2) +
     ' {item:{id:"' + b.icone + '",count:1},billboard:"center",Glowing:1b,glow_color_override:16763904,brightness:{sky:15,block:15},' +
     'transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]},Tags:["atheria_live","' + ctx.marque + '","atheria_siege_bonus"]}')
-  ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + x.toFixed(2) + ' ' + y.toFixed(2) + ' ' + z.toFixed(2) + ' run playsound minecraft:block.note_block.chime player @a[distance=..40] ~ ~ ~ 1.5 1.4')
+  ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + x.toFixed(2) + ' ' + y.toFixed(2) + ' ' + z.toFixed(2) + ' run playsound minecraft:block.note_block.chime player @a[distance=..40] ~ ~ ~ 1.5 1.4 0.2')
 }
 
 function siegeBonusPrendre(ctx, b, p) {
@@ -911,7 +913,7 @@ function siegeMortier(ctx, auteur) {
     var pos = c[0].toFixed(1) + ' ' + c[1].toFixed(1) + ' ' + c[2].toFixed(1)
     server.runCommandSilent('execute in minecraft:overworld positioned ' + pos + ' run particle minecraft:explosion_emitter ~ ~1 ~ 1.5 0.5 1.5 0 3 force')
     server.runCommandSilent('execute in minecraft:overworld positioned ' + pos + ' run particle minecraft:flash ~ ~2 ~ 0 0 0 0 1 force')
-    server.runCommandSilent('execute in minecraft:overworld positioned ' + pos + ' run playsound minecraft:entity.generic.explode hostile @a[distance=..96] ~ ~ ~ 4 0.7')
+    server.runCommandSilent('execute in minecraft:overworld positioned ' + pos + ' run playsound minecraft:entity.generic.explode hostile @a[distance=..96] ~ ~ ~ 4 0.7 0.25')
     var par = server.playerList.getPlayerByName(auteur) ? ' by ' + auteur : ''
     server.runCommandSilent('execute in minecraft:overworld positioned ' + pos + ' as @e[tag=atheria_siege_mob,tag=!siege_nid,distance=..6.5] run damage @s 70 minecraft:explosion' + par)
   }))
@@ -1872,7 +1874,7 @@ function siegeMissionTick(ctx, mobs) {
       pt.etat = 2; ms.faits++
       siegeProjecteurPoser(ctx, i, pt, true)
       pt.qui.forEach(nom => { var p = ctx.trouver(nom); if (!p) return; var f = siegeActif(ctx, p); f.proj++; siegePoints(ctx, p, SIEGE.points.projecteur) })
-      ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + pt.x + ' ' + pt.y + ' ' + pt.z + ' run playsound minecraft:block.beacon.activate player @a[distance=..80] ~ ~ ~ 3 1.2')
+      ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + pt.x + ' ' + pt.y + ' ' + pt.z + ' run playsound minecraft:block.beacon.activate player @a[distance=..80] ~ ~ ~ 3 1.2 0.2')
       if (ms.faits >= ms.pts.length) {
         d.doubleJusqua = ctx.secondes + 30
         siegeRadio(ctx, 'Plein feu : les 3 projecteurs sont rallumés. On les voit tous. Points doublés pendant 30 secondes.')

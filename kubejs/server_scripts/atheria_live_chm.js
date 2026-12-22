@@ -229,6 +229,8 @@ function chmHajarTick(ctx, joueurs) {
 function chmPhase(ctx, n) {
   var d = ctx.d, s = ctx.server, level = s.overworld()
   d.phase = n
+  // musique (fil des sons, 22/12) : « chm » posée par le cadre live, « chm_hajar » dès la salle de Hajar ; retour en arrière en répétition
+  if (typeof atheriaLiveMusique === 'function' && n < 4) { var mus = n == 3 ? 'chm_hajar' : 'chm'; if (ctx.etat.musique != mus) atheriaLiveMusique(s, ctx.etat, mus) }
   if (n == 1) {
     ctx.banniere('danger', 'La nuit du CHM', 'Le siège', 'La lune de sang se lève sur Mamoudzou. Les infectés convergent sur l\'hôpital. Chaque camp défend son objectif.')
     ctx.radio('Ils arrivent de partout. Tenez jusqu\'à la brèche.', 'La nuit du CHM :')
