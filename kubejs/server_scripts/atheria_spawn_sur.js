@@ -63,8 +63,12 @@ function atheriaCreatureInterdite(e) {
 }
 
 // soirée live (« La fermeture des portes ») : la horde a le droit de passer sur le chemin sûr de la RN1, jamais dans les murs
-function atheriaLiveExempte(e) {
-  try { return e.tags.contains('atheria_live') } catch (err) { return false }
+// 22/12, soirée du récit « La sirène » (« Horde au mur est ! ») : sa horde était retirée à 32 blocs du mur, sous les yeux des
+// défenseurs. Elle a le droit de venir jusqu'au pied du mur de Longoni : jamais dans les murs, sur le chemin sûr ni au hameau.
+function atheriaLiveExempte(e, zs) {
+  try {
+    return e.tags.contains('atheria_live') || (zs != null && zs.nom == 'longoni_abords' && e.tags.contains('atheria_horde'))
+  } catch (err) { return false }
 }
 
 // « L'attaque de Longoni » (atheria_live_siege.js, Mika 12/12 : « durant ce temps les zombies pourront spawn proche de la
@@ -94,7 +98,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.EntityJoinLevelEvent',
   var e = event.getEntity()
   var zs = atheriaZoneSure(level, e.x, e.z)
   if (zs == null) return
-  if (zs.monstresSeulement ? !atheriaZoneRouverte(zs) && atheriaEstMonstre(e) && !atheriaLiveExempte(e) : atheriaCreatureInterdite(e)) event.setCanceled(true)
+  if (zs.monstresSeulement ? !atheriaZoneRouverte(zs) && atheriaEstMonstre(e) && !atheriaLiveExempte(e, zs) : atheriaCreatureInterdite(e)) event.setCanceled(true)
 })
 
 // aucun dégât venu d'un monstre (flèche tirée de dehors comprise) pour un joueur dans une zone sûre
@@ -103,7 +107,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
   if (!v.isPlayer() || v.level.isClientSide() || atheriaZoneSure(v.level, v.x, v.z) == null) return
   var src = event.getSource(), a = src.actual
   var zv = atheriaZoneSure(v.level, v.x, v.z)
-  if (a != null && atheriaEstMonstre(a) && !(zv.monstresSeulement && (atheriaLiveExempte(a) || atheriaZoneRouverte(zv)))) event.setCanceled(true)
+  if (a != null && atheriaEstMonstre(a) && !(zv.monstresSeulement && (atheriaLiveExempte(a, zv) || atheriaZoneRouverte(zv)))) event.setCanceled(true)
 })
 
 // Joueurs : invulnérables tant qu'ils sont dans la zone (bloque aussi First Aid, qui répartit les dégâts avant les
@@ -156,7 +160,7 @@ ServerEvents.tick(event => {
     if (!proche) return
     try {
       level.getEntities(null, new AtheriaAABB(r[0], level.getMinBuildHeight(), r[1], r[2] + 1, level.getMaxBuildHeight(), r[3] + 1)).forEach(e => {
-        if ((zs.monstresSeulement ? !atheriaZoneRouverte(zs) && atheriaEstMonstre(e) && !atheriaLiveExempte(e) : atheriaCreatureInterdite(e)) && e.isAlive()) e.discard()
+        if ((zs.monstresSeulement ? !atheriaZoneRouverte(zs) && atheriaEstMonstre(e) && !atheriaLiveExempte(e, zs) : atheriaCreatureInterdite(e)) && e.isAlive()) e.discard()
       })
     } catch (err) {
       console.error('[Atheria zones sûres] ' + zs.nom + ' : ' + err)
