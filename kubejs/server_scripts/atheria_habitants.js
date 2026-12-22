@@ -741,6 +741,8 @@ function atheriaHabAlerte(cible, joueur) {
   if (!joueur || !joueur.isPlayer() || joueur.isCreative() || joueur.isSpectator()) return
   var q = atheriaHabQui(cible)
   if (!q) return
+  // pendant l'attaque de Longoni, un tir perdu sur un habitant ne retourne pas la garde contre un défenseur
+  if (atheriaHabSiege(q)) return
   var v = HAB.villes[q.n], e = HAB.etat[q.n], now = atheriaHabMaintenant()
   e.alerte = e.alerte || {}
   v.habitants.forEach(h => {
@@ -777,6 +779,8 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
     // dans les murs, aucun dégât ne passe (Easy NPC laisse passer les coups d'un joueur en créatif, entre autres)
     var q = atheriaHabQui(t)
     var mid = '' + event.getSource().type().msgId()
+    // attaque de Longoni (serveur 20/12 : 5 habitants morts, tirs perdus, chien, chutes) : rien ne les blesse jusqu'à la fin
+    if (q && mid != 'genericKill' && mid != 'outOfWorld' && atheriaHabSiege(q)) { event.setCanceled(true); return }
     if (q && mid != 'genericKill' && mid != 'outOfWorld' && atheriaHabDansMurs(HAB.villes[q.n], t.x, t.z)) {
       event.setCanceled(true)
       // bêta 6/12 (n°3) : « les coups sur la PAF ne font aucun dégât » ; le joueur sait maintenant pourquoi
@@ -811,6 +815,10 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingChangeTar
 })
 
 // ville et identifiant d'un habitant d'après ses étiquettes (ahab, ahab.<ville>, ahab.<id>)
+function atheriaHabSiege(q) {
+  return q && q.n == 'longoni' && typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()
+}
+
 function atheriaHabQui(ent) {
   if (!ent.tags.contains('ahab')) return null
   var n = null, id = null
