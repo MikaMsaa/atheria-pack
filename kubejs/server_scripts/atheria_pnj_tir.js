@@ -31,6 +31,9 @@ function pnjTirCamp(e) {
   if (!e || !e.tags) return null
   if (e.tags.contains('atheria_coupeur')) return 'coupeur'
   if (e.tags.contains('ahab')) return 'ahab'
+  // la nuit du CHM (atheria_live_chm.js) : Pax et son escorte d'un côté, Kayssi de l'autre
+  if (e.tags.contains('chm_pax') || e.tags.contains('chm_paf')) return 'chm_paf'
+  if (e.tags.contains('chm_kayssi')) return 'chm_kayssi'
   return null
 }
 

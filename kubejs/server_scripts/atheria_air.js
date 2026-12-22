@@ -116,7 +116,8 @@ ServerEvents.tick(event => {
     // zone contaminée, ou zone rouge (palier 5 de la grille des paliers, atheria_zones_rouges.js)
     // ... ou le Nid des veilleurs (atheria_chapitre4.js) : air toxique, mais pas d'infectés en plus à 30 blocs du camp des Enfants
     var nid = typeof atheriaNidAir === 'function' && atheriaNidAir(joueur)
-    if (joueur.level.dimension != 'minecraft:overworld' || !(nid || airBiome(joueur) || (typeof atheriaZoneRougeAir === 'function' && atheriaZoneRougeAir(joueur)))) {
+    // la nuit du CHM (atheria_live_chm.js) : l'air de Mamoudzou ne compte pas sur le terrain de la nuit
+    if (joueur.level.dimension != 'minecraft:overworld' || (typeof atheriaChmAirLibre === 'function' && atheriaChmAirLibre(joueur)) || !(nid || airBiome(joueur) || (typeof atheriaZoneRougeAir === 'function' && atheriaZoneRougeAir(joueur)))) {
       // sortie de la zone : la jauge s'efface
       if (joueur.persistentData.getBoolean('atheria_air_dans')) {
         joueur.persistentData.putBoolean('atheria_air_dans', false)

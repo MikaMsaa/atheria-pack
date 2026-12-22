@@ -1022,37 +1022,40 @@ function siegeCarteCodec() {
 }
 // « Block{minecraft:stone}[axis=y] » -> « minecraft:stone »
 function siegeCarteId(etat) { var t = '' + etat, a = t.indexOf('{'), b = t.indexOf('}'); return a >= 0 && b > a ? t.substring(a + 1, b) : t }
-function siegeCartePhoto(server) {
+// champ, cle, yHaut : pour une autre soirée que l'attaque de Longoni (la nuit du CHM garde sa propre photo)
+function siegeCartePhoto(server, champ, cle, yHaut) {
   try {
     var pd = server.persistentData
-    if (pd.contains(SIEGE_CARTE.cle)) { console.info('[Atheria siège] carte : la photo d\'avant est gardée'); return }
-    var level = server.overworld(), codec = siegeCarteCodec(), racine = new SIEGE_CARTE.Tag(), n = 0, c = SIEGE.champ
+    cle = cle || SIEGE_CARTE.cle; yHaut = yHaut || SIEGE_CARTE.yHaut
+    if (pd.contains(cle)) { console.info('[Atheria siège] carte : la photo d\'avant est gardée'); return }
+    var level = server.overworld(), codec = siegeCarteCodec(), racine = new SIEGE_CARTE.Tag(), n = 0, c = champ || SIEGE.champ
     for (var cx = c[0] >> 4; cx <= c[2] >> 4; cx++) for (var cz = c[1] >> 4; cz <= c[3] >> 4; cz++) {
       var chunk = level.getChunk(cx, cz), t = new SIEGE_CARTE.Tag()
-      for (var y = SIEGE_CARTE.yBas; y <= SIEGE_CARTE.yHaut; y += 16) {
+      for (var y = SIEGE_CARTE.yBas; y <= yHaut; y += 16) {
         t.put('' + y, codec.encodeStart(SIEGE_CARTE.ops, chunk.getSection(chunk.getSectionIndex(y)).getStates()).getOrThrow())
         n++
       }
       racine.put(cx + ',' + cz, t)
     }
-    pd.put(SIEGE_CARTE.cle, racine)
-    console.info('[Atheria siège] carte : photo du champ de bataille prise (' + n + ' sections)')
+    pd.put(cle, racine)
+    console.info('[Atheria siège] carte : photo du champ de bataille prise (' + n + ' sections, ' + cle + ')')
   } catch (e) { console.error('[Atheria siège] carte, photo : ' + e) }
 }
 // renvoie le nombre de blocs remis (-1 si la photo n'a pas pu être lue)
-function siegeCarteRemettre(server) {
+function siegeCarteRemettre(server, cle, yHaut) {
   var pd = server.persistentData
-  if (!pd.contains(SIEGE_CARTE.cle)) return 0
+  cle = cle || SIEGE_CARTE.cle; yHaut = yHaut || SIEGE_CARTE.yHaut
+  if (!pd.contains(cle)) return 0
   var remis = 0, vus = 0, liste = []
   try {
-    var level = server.overworld(), codec = siegeCarteCodec(), racine = pd.getCompound(SIEGE_CARTE.cle)
+    var level = server.overworld(), codec = siegeCarteCodec(), racine = pd.getCompound(cle)
     var libre = typeof PROTECTION === 'object' ? PROTECTION.poseLibre : /^$/
     var Bloc = Java.loadClass('net.minecraft.world.level.block.Block')
     var cles = []
     racine.getAllKeys().forEach(k => cles.push('' + k))
-    cles.forEach(cle => {
-      var a = cle.split(','), cx = Number(a[0]), cz = Number(a[1]), chunk = level.getChunk(cx, cz), t = racine.getCompound(cle)
-      for (var y0 = SIEGE_CARTE.yBas; y0 <= SIEGE_CARTE.yHaut; y0 += 16) {
+    cles.forEach(tr => {
+      var a = tr.split(','), cx = Number(a[0]), cz = Number(a[1]), chunk = level.getChunk(cx, cz), t = racine.getCompound(tr)
+      for (var y0 = SIEGE_CARTE.yBas; y0 <= yHaut; y0 += 16) {
         if (!t.contains('' + y0)) continue
         var avant = t.get('' + y0), sec = chunk.getSection(chunk.getSectionIndex(y0))
         vus++
@@ -1072,9 +1075,9 @@ function siegeCarteRemettre(server) {
         }
       }
     })
-    pd.remove(SIEGE_CARTE.cle)
+    pd.remove(cle)
     console.info('[Atheria siège] carte remise en état : ' + remis + ' bloc(s) sur ' + vus + ' sections' + (liste.length ? ' : ' + liste.join(' ; ') : ''))
-    if (remis > 0 && typeof atheriaProtectionJournal === 'function') atheriaProtectionJournal('attaque de Longoni : ' + remis + ' bloc(s) de la carte remis en place')
+    if (remis > 0 && typeof atheriaProtectionJournal === 'function') atheriaProtectionJournal((cle == SIEGE_CARTE.cle ? 'attaque de Longoni' : cle) + ' : ' + remis + ' bloc(s) de la carte remis en place')
     return remis
   } catch (e) { console.error('[Atheria siège] carte, remise en état : ' + e); return -1 }
 }
