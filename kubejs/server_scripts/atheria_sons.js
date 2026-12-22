@@ -76,3 +76,17 @@ PlayerEvents.respawned(event => { delete SONS_ZONES.derniere['' + event.player.u
 function atheriaSonsMusiqueTous(server, humeur) {
   server.players.forEach(p => p.sendData('atheria_musique', { m: humeur }))
 }
+
+// Mika 22/12 : musique d'un moment lancée à la main, pour une soirée menée par l'équipe (la nuit du CHM) ou un essai.
+//   /atheria_musique <moment>   ex. chm, horde, siege_boss, calme_soiree, fin_soiree (liste dans client_scripts/atheria_sons.js)
+//   /atheria_musique stop       la piste en cours finit, puis la musique de fond reprend
+ServerEvents.commandRegistry(event => {
+  var { commands: Commands, arguments: Arg } = event
+  event.register(Commands.literal('atheria_musique').requires(src => src.hasPermission(2))
+    .then(Commands.argument('moment', Arg.WORD.create(event)).executes(ctx => {
+      var m = '' + Arg.WORD.getResult(ctx, 'moment')
+      atheriaSonsMusiqueTous(ctx.source.server, m)
+      ctx.source.sendSystemMessage(Text.of('Musique « ' + m + ' » envoyée à ' + ctx.source.server.players.size() + ' joueur(s).'))
+      return 1
+    })))
+})

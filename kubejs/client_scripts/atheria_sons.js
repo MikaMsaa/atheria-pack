@@ -43,9 +43,9 @@ var ATHERIA_SONS_BASE = {
   moments: {
     siege_vagues: [true, 400, 900], siege_boss: [true, 200, 400], siege_victoire: [false], siege_defaite: [false],
     horde: [true, 600, 1200], lune_sang: [false], chapitre: [false], premiere_nuit: [true, 1200, 2400],
-    rallye: [true, 200, 400], tournoi: [true, 600, 1200], action: [true, 1200, 2400], calme_soiree: [true, 1200, 2400], fin_soiree: [false]
+    rallye: [true, 200, 400], tournoi: [true, 600, 1200], chm: [true, 400, 900], action: [true, 1200, 2400], calme_soiree: [true, 1200, 2400], fin_soiree: [false]
   },
-  prioritaires: ['siege_boss', 'siege_victoire', 'siege_defaite', 'horde', 'lune_sang', 'chapitre'],
+  prioritaires: ['siege_boss', 'siege_victoire', 'siege_defaite', 'horde', 'lune_sang', 'chapitre', 'chm'],
   // anciens noms envoyés par les scripts de soirée
   alias: { tension: 'action', calme: 'calme_soiree', course: 'rallye', fin: 'fin_soiree' },
   fondSilenceMin: 2400, fondSilenceMax: 6000, fondPremier: 600,
@@ -127,6 +127,14 @@ function atheriaSonsAccent(t, p) {
 function atheriaSonsMenuJoue() {
   try { return Client.getMusicManager().isPlayingMusic(Java.loadClass('net.minecraft.sounds.Musics').MENU) } catch (e) { return false }
 }
+// Mika 22/12 (passe finale) : la vidéo d'ouverture ou d'intro a sa propre bande son, et la musique des écrans de
+// chargement (mod atheria_accueil) finit en fondu toute seule : pendant ce temps, aucune piste ici.
+function atheriaSonsEcranMusical() {
+  var e = Client.screen ? '' + Client.screen : ''
+  if (/conditionalvideos|watermedia/i.test(e)) return 'video'
+  try { if (Java.loadClass('fr.atheria.accueil.client.SonChargement').protegee()) return 'chargement' } catch (x) { }
+  return ''
+}
 function atheriaSonsPiste(id, reglage) {
   var sm = Client.getSoundManager()
   try { Client.getMusicManager().stopPlaying() } catch (e) { }
@@ -180,6 +188,15 @@ function atheriaSonsMusique(t) {
     var mm = mc.getMusicManager(), sit = mc.getSituationalMusic()
     if (sit && mm.isPlayingMusic(sit)) mm.stopPlaying()
   } catch (e) { }
+  var ecran = atheriaSonsEcranMusical()
+  if (ecran == 'video') {
+    if (s.fond && sm.isActive(s.fond)) { sm.stop(s.fond); s.fond = null; s.prochainFond = t + 600 }
+    if (s.piste && sm.isActive(s.piste)) { sm.stop(s.piste); s.piste = null; s.prochainePiste = t + 200 }
+    return
+  }
+  if (ecran == 'chargement') return
+  // une de nos pistes joue : toute autre musique (lune d'Enhanced Celestials, boss d'un mod...) est arrêtée
+  if (t % 20 == 0 && ((s.fond && sm.isActive(s.fond)) || (s.piste && sm.isActive(s.piste)))) { try { mc.getMusicManager().stopPlaying() } catch (e) { } }
   if (!s.humeur) { atheriaSonsFond(t); return }
   // un moment commence pendant la musique de fond : elle laisse la place
   if (s.fond && sm.isActive(s.fond)) { sm.stop(s.fond); s.fond = null; s.prochainePiste = Math.max(s.prochainePiste, t + 20) }
