@@ -95,6 +95,8 @@ ServerEvents.tick(event => {
   // ni pendant le compte à rebours de l'attaque de Longoni : les jours comptent de nouveau (Mika 22/12), et le soir de
   // l'ouverture une tempête pouvait se lever sur les nouveaux joueurs dans le dernier quart d'heure avant l'appel à la porte
   if (typeof atheriaSiegeAbordsOuverts == 'function' && atheriaSiegeAbordsOuverts()) return
+  // ni pendant la sirène ou la lune de sang du récit : 25 minutes de présence sur place, et la lune rouge exige un ciel dégagé
+  if (typeof atheriaEvtEnCours == 'function' && atheriaEvtEnCours(server)) return
   if (server.overworld().getDayTime() / 24000 < TEMPETE.jourMini) return
   var derniere = data.getLong('atheria_tempete_derniere')
   if (derniere && Date.now() - derniere < TEMPETE.ecartMin * 60 * 1000) return

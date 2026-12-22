@@ -76,6 +76,8 @@ function chmJoueurs(ctx) { return ctx.joueurs().filter(p => !atheriaLiveFaux(p) 
 
 // air respirable sur le terrain de la nuit (appelé par atheria_air.js)
 function atheriaChmAirLibre(p) { return CHM_VIF.actif && chmDans(p.x, p.z, CHM.zone) }
+// vrai pendant la nuit du CHM : elle règle elle-même l'heure chaque seconde (lu par atheria_cycle.js)
+function atheriaChmHeure() { return CHM_VIF.actif }
 
 // ---------- camps : équipes colorées, et retour à l'alliance à la fin ----------
 function chmEquipes(ctx) {
@@ -287,12 +289,12 @@ function chmSeconde(ctx, sec) {
   CHM_VIF.actif = true; CHM_VIF.marque = ctx.marque
   // une phase par seconde, dans l'ordre (un /chm phase 3 joue aussi la brèche juste avant)
   for (var n = 1; n <= CHM.phases.length; n++) if (sec >= CHM.phases[n - 1] * 60 && d.phase < n) { chmPhase(ctx, n); break }
-  // la nuit avance de la tombée (13 000) à l'aube (23 500)
-  if (sec % 10 == 0) {
-    var fin = CHM.phases[3] * 60, t = Math.min(1, sec / fin)
-    level.setDayTime(Math.floor(d.jour0 / 24000) * 24000 + 13000 + Math.floor(t * 10500))
-  }
-  if (sec % 30 == 1) s.runCommandSilent('ec setLunarEvent ' + CHM.lune)
+  // la nuit avance de la tombée (13 000) à l'aube (23 500), chaque seconde (22/12 : par pas de 10 s, la couleur de la lune
+  // de sang montait par à-coups)
+  var fin = CHM.phases[3] * 60, t = Math.min(1, sec / fin)
+  level.setDayTime(Math.floor(d.jour0 / 24000) * 24000 + 13000 + Math.floor(t * 10500))
+  // reposée seulement si elle n'est pas levée (22/12) : chaque pose relance la montée de la couleur du ciel
+  if (sec % 30 == 1 && !(typeof lunesDeSangLevee === 'function' && lunesDeSangLevee(level))) s.runCommandSilent('ec setLunarEvent ' + CHM.lune)
   // camps : couleurs, anneau au-dessus de la tête
   if (sec % 2 == 0) s.players.forEach(p => {
     var c = chmCampDe(p)
@@ -435,8 +437,10 @@ function chmFin(ctx) {
   s.players.forEach(p => { if (p.isSpectator() && p.tags.contains('chm_spectateur')) chmAuCamp(ctx, p) })
   s.overworld().getEntities().forEach(m => { try { if (m.tags.contains(ctx.marque)) m.discard() } catch (e) { } })
   if (typeof siegeCarteRemettre === 'function') siegeCarteRemettre(s, CHM.carteCle, CHM.carteHaut)
-  s.runCommandSilent('ec setLunarEvent ' + CHM.luneFin)
+  // l'heure d'abord, la lune ensuite (22/12) : éteinte à l'heure de la nuit du CHM, la lune de sang restait inscrite pour
+  // ce jour-là et se relevait une fois l'heure d'avant remise
   if (d.jour0 != null) s.overworld().setDayTime(d.jour0)
+  s.runCommandSilent('ec setLunarEvent ' + CHM.luneFin)
   CHM_VIF.actif = false
   if (d.gagnant && typeof finalClore === 'function') {
     // titres de la nuit avant l'épilogue

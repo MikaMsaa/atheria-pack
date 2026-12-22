@@ -59,6 +59,9 @@ ServerEvents.tick(event => {
   if (server.getPlayerCount() == 0) return
   // « L'attaque de Longoni » règle elle-même l'heure (crépuscule, nuit, aube à la victoire) : atheria_live_siege.js
   if (typeof atheriaSiegeHeure === 'function' && atheriaSiegeHeure()) return
+  // la nuit du CHM aussi (110 minutes de la tombée de la nuit à l'aube, atheria_live_chm.js). 22/12 : l'horloge continuait
+  // d'avancer ici entre deux réglages, et la lune reculait de 3 degrés toutes les 10 secondes
+  if (typeof atheriaChmHeure === 'function' && atheriaChmHeure()) return
   var level = server.overworld()
   // la sirène et la lune de sang se jouent de nuit (atheria_campagne.js) : nuit amenée, puis aube retenue
   if (typeof atheriaEvtNuit === 'function' && atheriaEvtNuit(server, level)) return

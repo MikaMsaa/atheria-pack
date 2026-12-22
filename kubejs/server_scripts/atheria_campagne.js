@@ -465,6 +465,7 @@ function atheriaEvtFin(server, id) {
   if (!e.getBoolean('actif')) return 0
   e.putBoolean('actif', false)
   e.putBoolean('fini', true)
+  if (id == 'lune_de_sang') server.runCommandSilent('ec setLunarEvent enhancedcelestials2core:default')
   atheriaHordeNettoie(server, id)
   var seuil = Math.max(10, e.getInt('ecoule') * 0.5)
   var pres = e.getCompound('presence'), val = e.getCompound('valides')
@@ -516,6 +517,22 @@ function atheriaEvtTick(server) {
     if (!e.contains('dim')) continue
     if (e.getBoolean('actif')) {
       e.putInt('ecoule', e.getInt('ecoule') + 10)
+      // 22/12 : la lune de sang du récit est une vraie lune de sang d'Enhanced Celestials (avant, seul le bandeau le disait).
+      // Elle ne se voit que par ciel dégagé : toutes les 30 s, une tempête de cendres en cours s'arrête et la pluie cesse
+      // (elle ne revient pas avant la fin de la soirée). 10 s plus tard, une fois la nuit tombée, la lune est posée.
+      if (id == 'lune_de_sang' && e.getInt('ecoule') % 30 == 10) {
+        if (typeof atheriaTempeteFin === 'function' && server.persistentData.getLong('atheria_tempete_fin')) atheriaTempeteFin(server)
+        server.runCommandSilent('weather clear 36000')
+      }
+      // Posée une seule fois (reposée seulement si elle a disparu) : chaque pose relance la montée de la couleur, qui suit
+      // l'horloge du jeu sur 100 ticks. Sur l'horloge arrêtée de 21500 elle resterait invisible : on recule d'abord à 21000.
+      if (id == 'lune_de_sang' && e.getInt('ecoule') % 30 == 20 && typeof lunesDeSangLevee === 'function' && !lunesDeSangLevee(server.overworld())) {
+        var niv = server.overworld(), tl = niv.getDayTime(), hl = tl % 24000
+        if (hl >= 13000) {
+          if (hl > 21000) niv.setDayTime(tl - (hl - 21000))
+          server.runCommandSilent('ec setLunarEvent enhancedcelestials2defaultlunarevents:blood_moon')
+        }
+      }
       var pres = e.getCompound('presence'), morts = e.getCompound('morts')
       server.players.forEach(p => {
         if (!atheriaCompte(p)) return
@@ -549,14 +566,21 @@ function atheriaEvtTick(server) {
 // le soleil, et les infectés de la horde qui brûlent en arrivant. Tant qu'un événement est en cours, l'horloge du jeu
 // (atheria_cycle.js) passe par ici : de jour, le soleil se couche en 10 secondes ; ensuite la nuit avance normalement,
 // puis l'aube attend la fin de l'événement (« Le jour se lève sur le Refuge »). Renvoie vrai quand l'heure est tenue ici.
+// 22/12 : une soirée démarrée en toute fin de nuit restait figée à cette heure-là (lune couchée, lueur de l'aube, infectés
+// qui brûlent après 23460) : l'horloge revient à 21500, l'heure où l'aube attend.
 function atheriaEvtNuit(server, level) {
-  var actif = false, d = server.persistentData
-  for (var id in ATHERIA_EVT) { var k = 'atheria_evt_' + id; if (d.contains(k) && d.getCompound(k).getBoolean('actif')) actif = true }
-  if (!actif) return false
+  if (!atheriaEvtEnCours(server)) return false
   var t = level.getDayTime(), h = t % 24000
   if (h >= 13000 && h < 21500) return false
   if (h < 13000) level.setDayTime(t + Math.min(60, 13000 - h))
+  else if (h > 21500) level.setDayTime(t - (h - 21500))
   return true
+}
+// vrai pendant la sirène ou la lune de sang du récit (lu aussi par atheria_tempetes.js et atheria_survie.js)
+function atheriaEvtEnCours(server) {
+  var d = server.persistentData
+  for (var id in ATHERIA_EVT) { var k = 'atheria_evt_' + id; if (d.contains(k) && d.getCompound(k).getBoolean('actif')) return true }
+  return false
 }
 
 // ---------- 10/11 (Mika) : la horde des événements marche vers le lieu ----------

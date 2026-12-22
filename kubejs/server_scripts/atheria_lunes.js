@@ -21,9 +21,30 @@ var LUNES_DE_SANG = [
 // viennent au hasard chercher un joueur (atheria_hordes.js) et ne bloquent plus la lune de sang.
 function nuitDeHorde(level) { return false }
 
+// 22/12 : les jours comptent de nouveau (25 min par jour de jeu), le jour 10 arrive donc 4 h après l'ouverture. Or le récit
+// annonce la « première lune de sang » avec la soirée du Refuge de Coconi (calendrier : 11 jours après l'ouverture).
+// Aucune lune de sang naturelle tant que cette soirée n'est pas jouée ou que sa date n'est pas passée.
+function lunesAvantRecit(server) {
+  try {
+    var d = server.persistentData, k = 'atheria_evt_lune_de_sang'
+    if (d.contains(k) && d.getCompound(k).getBoolean('fini')) return false
+    return Date.now() < ACTES.evenements.lune_de_sang.date
+  } catch (e) { return false }
+}
+
+// vrai si une lune de sang est levée, naturelle ou posée par le récit (faux sous la pluie, qui la masque)
+function lunesDeSangLevee(level) {
+  try {
+    var f = EC2.lunarForecastWorldData(level).orElse(null)
+    return !!f && ('' + f.currentLunarEventHolder()).indexOf('blood_moon') >= 0
+  } catch (e) { return false }
+}
+
 ServerEvents.tick(event => {
   var server = event.server
-  if (server.tickCount % 100 != 0) return
+  // toutes les secondes (avant le 22/12 : toutes les 5 s) : quand la sirène ou la lune de sang du récit démarre de jour,
+  // le soleil se couche en 10 secondes (atheriaEvtNuit) et la fenêtre de contrôle ne dure que 23 ticks
+  if (server.tickCount % 20 != 0) return
   var level = server.overworld()
   var heure = level.getDayTime() % 24000
   // EC2 lance l'evenement a 13300 (avant le 01/12 : 12500) : on verifie entre 11000 et 12400, avant son lever
@@ -43,9 +64,13 @@ ServerEvents.tick(event => {
   var raison = null
   if (jour < LUNES_JOUR_MIN) raison = 'avant le jour ' + LUNES_JOUR_MIN
   else if (nuitDeHorde(level)) raison = 'nuit de horde'
+  else if (lunesAvantRecit(server)) raison = 'avant la première lune de sang du récit'
   if (!raison) return
 
   if (forecast.removeLunarEvent(0)) {
+    // le relevé ci-dessous a pu noter cette lune juste avant (coucher de soleil en 10 s d'une soirée du récit) : #lune restait
+    // à 1 toute la nuit, avec le renfort d'infectés d'une lune de sang qui n'avait pas lieu
+    LUNES_CE_SOIR = 0
     console.info('[Atheria] ' + ceSoir + ' annulee (jour ' + jour + ', ' + raison + ')')
   }
 })
