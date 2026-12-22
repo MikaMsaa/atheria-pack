@@ -115,10 +115,28 @@ function atheriaBugContexte(p) {
   return c
 }
 
-function atheriaBugEnregistrer(p, categorie, texte) {
-  var server = p.server, pd = server.persistentData
-  var numero = pd.getInt('atheria_bug_numero') + 1
+// Le compteur vit dans les données du monde : il repart à 0 quand le monde est remplacé (20/12 : n°1 en double,
+// memoire/0001.txt de l'ancien n°1 écrasée). On repart donc toujours après le plus grand n° déjà dans rapports.jsonl,
+// et on saute tout n° dont la mémoire ou les captures existent déjà : un retour n'en écrase jamais un autre.
+function atheriaBugProchainNumero(server) {
+  var pd = server.persistentData, numero = pd.getInt('atheria_bug_numero')
+  var f = atheriaBugFichier(BUG.jsonl)
+  if (f.exists()) {
+    var lignes = BUG_FU.readLines(f, 'UTF-8')
+    for (var i = 0; i < lignes.size(); i++) {
+      try { var n = parseInt(JSON.parse('' + lignes.get(i)).n); if (n > numero) numero = n } catch (e) {}
+    }
+  }
+  numero++
+  var nnnn = k => { var s = '' + k; while (s.length < 4) s = '0' + s; return s }
+  while (atheriaBugFichier('memoire/' + nnnn(numero) + '.txt').exists() || atheriaBugFichier('captures/' + nnnn(numero)).exists()) numero++
   pd.putInt('atheria_bug_numero', numero)
+  return numero
+}
+
+function atheriaBugEnregistrer(p, categorie, texte) {
+  var server = p.server
+  var numero = atheriaBugProchainNumero(server)
   var propre = ('' + texte).replace(/[\t\r\n]+/g, ' ').trim().substring(0, BUG.longueurMax)
   var r = { n: numero, date_reunion: atheriaBugHeure(4), date_paris: atheriaBugHeure(1), joueur: p.username, categorie: categorie, texte: propre }
   var c = atheriaBugContexte(p)
