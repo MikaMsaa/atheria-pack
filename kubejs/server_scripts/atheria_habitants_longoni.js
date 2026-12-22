@@ -25,7 +25,7 @@ atheriaHabitantsVille('longoni', {
     abri_13: [2470, 66, -2966],
     abri_14: [2455, 66, -3038],
     abri_15: [2490, 66, -2984],
-    abri_16: [2453, 66, -2995],
+    abri_16: [2454, 66, -2995],   // 22/12 : décalé d'un bloc, une échelle validée par Mika occupe 2453 66..79 -2995
     abri_17: [2475, 66, -3063],
     abri_18: [2458, 66, -3054],
     abri_19: [2550, 64, -3112],

@@ -1,6 +1,6 @@
 {
   "_aide": "Stades des joueurs et directeur d'apparitions (mod atheria-bestiaire 1.1.0, Mika 22/11). Plan : https://claude.ai/artifact/8kTtzEmvcNKFSmnhh2dHco. /reload relit ce fichier.",
-  "_aide_stades": "Stade = le plus haut de : quetes (un tag joueur qui commence par un des prefixes : stades 2, 3, 4, 5), equipement (armure + robustesse >= seuils : stades 2, 3, 4, 5 ; une arme a feu = stade 2), temps (jour du serveur >= plancher_jours : stades 2, 3).",
+  "_aide_stades": "Stade = le plus haut de : quetes (un tag joueur qui commence par un des prefixes : stades 2, 3, 4, 5), equipement (armure + robustesse >= seuils : stades 2, 3, 4, 5 ; une arme a feu = stade 2), temps (jour du serveur >= plancher_jours : stades 2, 3). Mika 22/12 : plancher_jours vide, le temps ne monte plus les stades (une journee de jeu dure 25 min : tout le serveur serait au stade 3 en 12 h) ; ce sont les chapitres hebdomadaires (tags q_chN_, acte_3, acte_5) et l equipement qui les montent.",
   "prefixes_quetes": [
     [
       "q_ch2_"
@@ -27,10 +27,7 @@
   "armes_stade_2": [
     "tacz:modern_kinetic_gun"
   ],
-  "plancher_jours": [
-    14,
-    28
-  ],
+  "plancher_jours": [],
   "_aide_distance": "distance_bonus : [distance au spawn en blocs, stades en plus]. Loin de Longoni, les infectes qui apparaissent ont un stade d avance (Mika 22/11 : danger selon la distance).",
   "distance_bonus": [
     [

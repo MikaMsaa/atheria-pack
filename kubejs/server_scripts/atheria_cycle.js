@@ -8,11 +8,21 @@
 // Mika 7/12 : les testeurs sont arrivés au jour 150 alors que personne ne restait connecté (cette horloge avançait même
 // serveur vide ; le palier de difficulté du bestiaire monte avec le jour : stade 2 au jour 14, stade 3 au jour 28).
 //  - serveur vide : l'heure ne bouge plus (comme le cycle vanilla avec The Hordes, pauseEventServer) ;
-//  - boucleJour1 : pour l'instant, on reste au jour 1 et à la nuit 1 (à la fin de la nuit 1, retour à l'aube du jour 1) ;
-//    passer à false le jour où le temps doit de nouveau compter ;
+//  - boucleJour1 : pendant la bêta (depuis le 7/12) on restait au jour 1 et à la nuit 1 (à la fin de la nuit 1, retour à
+//    l'aube du jour 1). Mika 22/12 (carte de décision « Faire compter les jours de jeu dès l'ouverture, ou rester bloqué
+//    au jour 1 ? ») : « Le temps compte, paliers par chapitre ». Donc boucleJour1 false : on reste au jour 1 jusqu'à
+//    l'ouverture de la saison (CYCLE.debut : bêta, répétition, remise à neuf et attente du jour J ne consomment aucun
+//    jour), puis les jours comptent (tempêtes de cendres dès le jour 3, monticules de spores dès le jour 7, lunes de sang
+//    dès le jour 10). La difficulté, elle, ne monte plus avec les jours mais avec les chapitres : plancher_jours vide dans
+//    kubejs/data/atheria/atheria_directeur/reglages.json, et montée d'Improved Mobs coupée (« Enable difficulty scaling »
+//    dans config/improvedmobs/common.toml : elle ajoutait 1 point par jour de jeu à chaque joueur, soit jusqu'à 6 fois la
+//    vie et 4 fois les dégâts des zombies classiques). Remettre boucleJour1 à true bloque de nouveau tout au jour 1 ;
 //  - remise au jour 1 une seule fois (repère atheria_cycle_remise) : heure à l'aube du jour 1, calendrier des lunes
 //    recalculé ; les hordes prévues au jour 150+ sont ramenées au jour 7 à la connexion de chaque joueur.
-var CYCLE = { jourParTick: 2 / 3, nuitParTick: 1, debutNuit: 12000, reste: 0, boucleJour1: true, remise: 1 }
+var CYCLE = { jourParTick: 2 / 3, nuitParTick: 1, debutNuit: 12000, reste: 0, boucleJour1: false, debut: global.atheriaSaisonDate(0, 0), remise: 1 }
+
+// vrai tant que l'heure doit revenir à l'aube du jour 1 à la fin de la nuit (lu aussi par atheria_live_siege.js)
+function cycleBoucle() { return CYCLE.boucleJour1 || Date.now() < CYCLE.debut }
 
 ServerEvents.loaded(event => {
   var server = event.server
@@ -58,6 +68,6 @@ ServerEvents.tick(event => {
   var n = Math.floor(CYCLE.reste)
   CYCLE.reste -= n
   var nt = t + n
-  if (CYCLE.boucleJour1 && nt >= 24000) nt = nt % 24000
+  if (nt >= 24000 && cycleBoucle()) nt = nt % 24000
   level.setDayTime(nt)
 })

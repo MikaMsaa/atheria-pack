@@ -1107,7 +1107,7 @@ function siegeDebut(ctx) {
   // horloge : le crépuscule du jour en cours si on y est encore, sinon celui du lendemain ; jamais de retour d'un jour.
   // Lancée en pleine nuit, l'attaque revient au crépuscule du MÊME jour (le film d'entrée était presque noir, vu au
   // banc le 12/12) : le numéro du jour ne change pas, donc le calendrier de la saison ne bouge pas.
-  var t = level.getDayTime(), tod = t % 24000, boucle = typeof CYCLE === 'object' && CYCLE.boucleJour1
+  var t = level.getDayTime(), tod = t % 24000, boucle = typeof cycleBoucle === 'function' && cycleBoucle()
   d.jour = boucle ? 0 : Math.floor(t / 24000) * 24000
   d.heure = tod
   if (tod >= 22500) { d.heure = 0; if (!boucle) d.jour += 24000 }

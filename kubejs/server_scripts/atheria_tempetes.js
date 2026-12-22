@@ -92,6 +92,9 @@ ServerEvents.tick(event => {
   if (server.tickCount % 1200 != 600 || server.players.isEmpty()) return
   // pas de tempête qui se lève pendant une soirée en direct (pluie sur la route du rallye, air toxique en plein spectacle)
   if (typeof atheriaLiveEtat == 'function' && atheriaLiveEtat(server)) return
+  // ni pendant le compte à rebours de l'attaque de Longoni : les jours comptent de nouveau (Mika 22/12), et le soir de
+  // l'ouverture une tempête pouvait se lever sur les nouveaux joueurs dans le dernier quart d'heure avant l'appel à la porte
+  if (typeof atheriaSiegeAbordsOuverts == 'function' && atheriaSiegeAbordsOuverts()) return
   if (server.overworld().getDayTime() / 24000 < TEMPETE.jourMini) return
   var derniere = data.getLong('atheria_tempete_derniere')
   if (derniere && Date.now() - derniere < TEMPETE.ecartMin * 60 * 1000) return
