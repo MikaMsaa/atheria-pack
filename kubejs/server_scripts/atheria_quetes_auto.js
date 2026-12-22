@@ -48,7 +48,9 @@ var QAUTO = {
   // essai du chapitre 5 (21/12) : quêtes dont les objets ne partent que sur place. quête -> [x1, z1, x2, z2]
   // « Remettre la barge en état » : au quai de Grande-Terre, barge comprise. Avant, porter 32 lingots, 4 bidons et une
   // batterie n'importe où sur l'île choisissait la barge à la place du joueur et fermait le kwassa et la pirogue.
-  lieux: { '260DEED43C02DC33': [3030, -722, 3150, -659] },
+  // essai du chapitre final (22/12) : « Fortifier ou préparer l'assaut » se livre au CHM (les deux bâtiments et le parvis).
+  // Avant, les 64 planches, 16 lingots et 16 barreaux partaient n'importe où sur l'île, à 2 km de l'hôpital.
+  lieux: { '260DEED43C02DC33': [3030, -722, 3150, -659], '08A6475AF12F1C4E': [2856, -1305, 2955, -1180] },
   J: null,
   taches: null,
   jalonsListe: null,

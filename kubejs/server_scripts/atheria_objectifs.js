@@ -19,6 +19,10 @@ function atheriaObjSon(p, s) {
 }
 
 function atheriaObjTitre(o) {
+  // tâche « objet » sans titre à elle : le serveur la nommait en anglais (« 16x Iron Ingot ») ; le client traduit [[objet:…]]
+  try {
+    if (typeof o.getItemStack === 'function' && !String(o.getRawTitle()) && typeof clarteObjet === 'function') return Number(o.getMaxProgress()) + ' × ' + clarteObjet(o.getItemStack())
+  } catch (e) { }
   try { return String(o.getTitle().getString()).replace(/§./g, '') } catch (e) { return '' }
 }
 

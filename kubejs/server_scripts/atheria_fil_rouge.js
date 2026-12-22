@@ -833,6 +833,31 @@ FIL.enCours['787E9EDF134DE7C1'] = p => {
   return 'La lune de sang peut se lever d\'un soir à l\'autre : ce sera annoncé à l\'écran. D\'ici là, réunis 64 rondins de chêne, 32 lingots de fer et 16 poudres à canon pour Zaida.'
 }
 FIL.ditAuDebut = { '75904C602107C24C': 1, '241F0E35768EBFE6': 1, '442B76F23894199F': 1, '67F798064B271A21': 1 }
+
+// ---------- chapitre final « CHM » (essai complet du 22/12) : le guide restait muet sur tout le chapitre ----------
+// le final s'ouvre à sa date, avec l'acte V ; Mamoudzou est une zone rouge, d'où le masque et les filtres
+FIL.enCours['4B7CD6BD8DBD12A9'] = p => p.tags.contains('acte_5') ? null
+  : 'Le final n\'est pas encore ouvert. En attendant, prépare la nuit du CHM : un masque à gaz et des filtres, des soins, des munitions, 64 planches de chêne, 16 lingots de fer et 16 barreaux de fer.'
+// le choix du camp : le rappel ne pousse vers aucun camp (avant, l'objectif affiché était « Le remède maintenant » pour
+// tout le monde), il dit ceux que l'aura du joueur lui ouvre
+FIL.choixFinal = p => {
+  var l = []
+  if (p.tags.contains('camp_ok_remede')) l.push('le Remède (Goblini)')
+  if (p.tags.contains('camp_ok_graine')) l.push('la Graine (Coconi, Enfants)')
+  if (p.tags.contains('camp_ok_ordre')) l.push('l\'Ordre (PAF)')
+  l.push('la Mer')
+  return 'Choisis ton camp pour la nuit du CHM, dans le livre de quêtes. Un seul camp pour toute ton alliance, et pour de bon. Ouverts pour toi : ' + l.join(', ') + '.'
+}
+;['245F66FF2440AA69', '3F28E6DC0392B4E8', '31347BC822048BBB', '547954D5039113D5'].forEach(h => { FIL.enCours[h] = FIL.choixFinal })
+FIL.ditAuDebut['245F66FF2440AA69'] = 1
+FIL.etapes['08A6475AF12F1C4E'] = [2907, -1299, 'CHM de Mamoudzou, entrée principale', null, null, 'Apporte au CHM, en une seule fois : 64 planches de chêne, 16 lingots de fer et 16 barreaux de fer.', 67]
+FIL.enCours['08A6475AF12F1C4E'] = p => {
+  if (typeof pitieCompte !== 'function') return null
+  var a = Math.min(64, pitieCompte(p, 'minecraft:oak_planks')), b = Math.min(16, pitieCompte(p, 'minecraft:iron_ingot')), c = Math.min(16, pitieCompte(p, 'minecraft:iron_bars'))
+  return a + b + c >= 96 ? null : 'Pour le CHM : ' + a + '/64 planches de chêne, ' + b + '/16 lingots de fer, ' + c + '/16 barreaux de fer. Tout se remet d\'un coup, sur place.'
+}
+FIL.etapes['3116CC0BE2DA1218'] = [2907, -1299, 'CHM de Mamoudzou, entrée principale', null, null, 'La nuit du CHM sera annoncée à l\'écran. D\'ici là, garde de quoi tenir : masque, filtres, soins et munitions.', 67]
+FIL.enCours['3116CC0BE2DA1218'] = p => FIL.etapes['3116CC0BE2DA1218'][5]
 function atheriaFilEnCours(p, hex) {
   try { return FIL.enCours[hex] ? FIL.enCours[hex](p) : null } catch (e) { return null }
 }
