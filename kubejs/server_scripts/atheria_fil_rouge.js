@@ -763,13 +763,23 @@ function atheriaFilLieu(p, hex) {
   return l
 }
 
+// 22/12 (rejeu d'un nouveau joueur) : chapitre 1 fini, le rappel disait « Objectif : Acte II : la route s'ouvre · maintiens
+// Tab pour le revoir » toute la semaine. Un chapitre encore fermé dit sa date d'ouverture (calendrier des actes).
+function filOuvreLe(n) {
+  try { var c = ACTES.chapitres.filter(x => x.n == n)[0]; if (c && c.date > Date.now()) return 'ouvre le ' + filDateTexte(c.date) } catch (e) { }
+  return 'n\'est pas encore ouvert'
+}
 FIL.enCours = {
+  '5DEC794FEF4D5D59': p => p.tags.contains('acte_2') ? null
+    : 'Le chapitre 2 ' + filOuvreLe(2) + '. D\'ici là : les contrats d\'Eniy, les annexes du livre de quêtes, et des munitions pour la route.',
+  '5B0ECAC042DCC8D8': p => p.tags.contains('acte_3') ? null
+    : 'Le chapitre 3 ' + filOuvreLe(3) + '. D\'ici là, prépare la suite : 2 morphines, des soins et des munitions.',
   // le chapitre 4 s'ouvre à sa date (atheria_actes_calendrier.js) : d'ici là, on peut seulement se préparer
   '5AFEC1D96C7E93F3': p => p.tags.contains('chapitre_4') ? null
-    : 'Le chapitre 4 n\'est pas encore ouvert. En attendant, prépare la descente : un masque à gaz, 6 filtres, une lampe, 16 fusées éclairantes ou torches, 16 cordes ou échelles.',
+    : 'Le chapitre 4 ' + filOuvreLe(4) + '. En attendant, prépare la descente : un masque à gaz, 6 filtres, une lampe, 16 fusées éclairantes ou torches, 16 cordes ou échelles.',
   // le chapitre 5 s'ouvre à sa date, avec l'acte IV
   '59990559384B94F7': p => p.tags.contains('acte_4') ? null
-    : 'Le chapitre 5 n\'est pas encore ouvert. En attendant, prépare la traversée : 3 bidons d\'essence, 10 rations, 2 trousses de soins et 8 filtres.',
+    : 'Le chapitre 5 ' + filOuvreLe(5) + '. En attendant, prépare la traversée : 3 bidons d\'essence, 10 rations, 2 trousses de soins et 8 filtres.',
   '5AB49E6829EAB379': p => {
     if (typeof ch5CampManque !== 'function') return null
     var m = ch5CampManque(p)
@@ -837,7 +847,7 @@ FIL.ditAuDebut = { '75904C602107C24C': 1, '241F0E35768EBFE6': 1, '442B76F2389419
 // ---------- chapitre final « CHM » (essai complet du 22/12) : le guide restait muet sur tout le chapitre ----------
 // le final s'ouvre à sa date, avec l'acte V ; Mamoudzou est une zone rouge, d'où le masque et les filtres
 FIL.enCours['4B7CD6BD8DBD12A9'] = p => p.tags.contains('acte_5') ? null
-  : 'Le final n\'est pas encore ouvert. En attendant, prépare la nuit du CHM : un masque à gaz et des filtres, des soins, des munitions, 64 planches de chêne, 16 lingots de fer et 16 barreaux de fer.'
+  : 'Le final ' + filOuvreLe(6) + '. En attendant, prépare la nuit du CHM : un masque à gaz et des filtres, des soins, des munitions, 64 planches de chêne, 16 lingots de fer et 16 barreaux de fer.'
 // le choix du camp : le rappel ne pousse vers aucun camp (avant, l'objectif affiché était « Le remède maintenant » pour
 // tout le monde), il dit ceux que l'aura du joueur lui ouvre
 FIL.choixFinal = p => {

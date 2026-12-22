@@ -93,7 +93,10 @@ ServerEvents.tick(event => {
       if (p.isSpectator()) return
       var d = p.persistentData
       if (!d.getBoolean('atheria_prog_ancien')) {
-        var enAttente = (typeof ARRIVEE !== 'undefined' && ARRIVEE.attente[p.username]) || (typeof INTRO_VIDEO !== 'undefined' && INTRO_VIDEO.attente[p.username])
+        // jour de l'ouverture (22/12) : l'attente dans la case puis la vidéo ne comptent pas non plus. Sinon, après
+        // 20 min d'attente, les 4 rappels de Bakoutoubo étaient passés porte fermée et l'équipement de départ tombait
+        // tout seul à la sortie (« 15 min de jeu sans Bakoutoubo »), avant même d'avoir vu le hameau.
+        var enAttente = (typeof ARRIVEE !== 'undefined' && ARRIVEE.attente[p.username]) || (typeof INTRO_VIDEO !== 'undefined' && INTRO_VIDEO.attente[p.username]) || p.tags.contains('atheria_ouverture_retenu')
         var sec = d.getInt('atheria_prog_sec')
         if (!enAttente && sec < PROG.debutantSec) d.putInt('atheria_prog_sec', sec + PROG.periode / 20)
         // Mika 6/12 (joueur qui ne lit rien) : tant qu'il n'a pas parlé à Bakoutoubo, rien d'autre ne lui dit quoi faire.

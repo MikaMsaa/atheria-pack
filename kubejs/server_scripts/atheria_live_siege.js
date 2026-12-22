@@ -132,25 +132,32 @@ function siegeDuree(min) {
   return min + ' minute' + (min > 1 ? 's' : '')
 }
 
-function atheriaSiegeCompte(server, minutes) {
+// « differe » (secondes) : l'annonce attend ce délai, le compte à rebours tourne déjà (gardé dans l'état : survit à /reload)
+function atheriaSiegeCompte(server, minutes, differe) {
   var m = siegeMeta(server)
   var mn = minutes == null ? SIEGE.prepMin : minutes
   m.fin = Date.now() + mn * 60000; m.dits = {}; m.pret = false
+  if (differe) m.annonce = Date.now() + differe * 1000; else delete m.annonce
   siegeMetaEcrire(server, m)
   SIEGE_VIF.abords = true
+  if (!differe) siegeCompteAnnoncer(server, mn)
+  return 'Compte à rebours lancé : ' + siegeDuree(mn) + '. Rappels automatiques. Tu lances l\'attaque avec /siege lancer.'
+}
+
+function siegeCompteAnnoncer(server, mn) {
   server.runCommandSilent('execute as @a at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.5 0.8')
   atheriaHudRadioTous(server, 'paf', 'Une horde marche sur le district de Longoni. Elle sera à la porte du district dans ' + siegeDuree(mn) + '. Trouve une arme, des soins et des munitions. Dehors, les abords du district ne sont plus sûrs.')
   if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:bell', 'La PAF annonce une horde en marche vers le district de Longoni.', 'rouge')
   // les joueurs pas encore connectés l'apprennent sur le Discord (hors plafond d'annonces : atheria_discord 1.1.5)
   if (typeof atheriaDiscord === 'function') atheriaDiscord(D => D.majeur('danger', 'Une horde marche sur Longoni', 'Elle sera à la porte du district dans ' + siegeDuree(mn) + '. Connecte-toi pour défendre le district.'))
-  return 'Compte à rebours lancé : ' + siegeDuree(mn) + '. Rappels automatiques. Tu lances l\'attaque avec /siege lancer.'
 }
 
-// appelé par atheria_ouverture.js à la première libération du hameau : le compte part une seule fois
 function atheriaSiegeDepuisOuverture(server) {
   var m = siegeMeta(server)
   if (m.fin || m.joue || atheriaLiveEtat(server)) return
-  console.info('[Atheria siège] ' + atheriaSiegeCompte(server, null))
+  // 22/12 : le cor et la radio tombaient à la seconde où le nouveau joueur ouvrait les yeux dans sa case, par-dessus le
+  // plan du réveil et le « Suis-le » du chien. L'annonce attend 90 s ; l'attaque reste à 1 h 30 de la sortie des cases.
+  console.info('[Atheria siège] ' + atheriaSiegeCompte(server, null, 90))
 }
 
 function siegeOperateurs(server, texte) {
@@ -164,6 +171,11 @@ function siegeCompteTick(server) {
   SIEGE_VIF.abords = true
   var reste = m.fin - Date.now()
   if (reste > 0) {
+    if (m.annonce) {
+      if (Date.now() < m.annonce) return
+      delete m.annonce; siegeMetaEcrire(server, m)
+      siegeCompteAnnoncer(server, Math.round(reste / 60000))
+    }
     SIEGE.rappels.forEach(mn => {
       if (reste <= mn * 60000 && reste > (mn - 1) * 60000 && !m.dits['r' + mn]) {
         m.dits['r' + mn] = true

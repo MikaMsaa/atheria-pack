@@ -82,7 +82,8 @@ ServerEvents.tick(event => {
 
 PlayerEvents.loggedIn(event => {
   var p = event.player
-  p.server.scheduleInTicks(400, () => { try { if (p.isAlive()) atheriaSaisonAnnonce(p) } catch (e) { } })
+  // pas pour le nouveau qui attend dans sa case ou n'a pas encore lu son carnet : une seule information à la fois (22/12)
+  p.server.scheduleInTicks(400, () => { try { if (p.isAlive() && !p.tags.contains('atheria_ouverture_retenu') && !(typeof ppasEnCours === 'function' && ppasEnCours(p))) atheriaSaisonAnnonce(p) } catch (e) { } })
 })
 
 // cultures en saison sèche : 40 % de pousses en moins, sauf terre arrosée (eau à 4 blocs)
