@@ -132,7 +132,9 @@ function atheriaSonsMenuJoue() {
 function atheriaSonsEcranMusical() {
   var e = Client.screen ? '' + Client.screen : ''
   if (/conditionalvideos|watermedia/i.test(e)) return 'video'
-  try { if (Java.loadClass('fr.atheria.accueil.client.SonChargement').protegee()) return 'chargement' } catch (x) { }
+  // protegee() repasse à faux dès le début du fondu de sortie (3 s) : on attend encore 10 s (test PC 23/12)
+  try { if (Java.loadClass('fr.atheria.accueil.client.SonChargement').protegee()) ATHERIA_SONS.chargementVu = ATHERIA_SONS.tick } catch (x) { }
+  if (ATHERIA_SONS.chargementVu && ATHERIA_SONS.tick - ATHERIA_SONS.chargementVu < 200) return 'chargement'
   return ''
 }
 function atheriaSonsPiste(id, reglage) {
