@@ -59,6 +59,8 @@ function atheriaSurvieMeteoLibre(server) {
   if (typeof atheriaLiveEtat == 'function' && atheriaLiveEtat(server)) return false
   // soirée du récit (sirène, lune de sang) : pas de pluie de saison non plus, la lune rouge ne se voit que par ciel dégagé
   if (typeof atheriaEvtEnCours == 'function' && atheriaEvtEnCours(server)) return false
+  // 23/12 : ni le jour d'une lune de sang naturelle, pour la même raison (atheria_lunes.js)
+  if (typeof lunesDeSangCeSoir == 'function' && lunesDeSangCeSoir(server.overworld())) return false
   return true
 }
 
