@@ -481,3 +481,41 @@ EntityEvents.spawned('corpse:corpse', event => {
     console.info('[Atheria ouverture] corps de joueur d\'avant l\'ouverture retiré en ' + Math.floor(e.x) + ' ' + Math.floor(e.y) + ' ' + Math.floor(e.z))
   } catch (x) { }
 })
+
+// Remise à neuf du jour 1, suite : la porte du district. Ses battants tiennent par 2 colles Create, qui sont des entités,
+// et sa fonction de pose (datapack atheria_porte_district) ne les voit pas tant que le serveur est vide : il est en pause,
+// les blocs se chargent à la demande mais pas les entités. Lancée depuis la console, elle ajoute 2 colles sans retirer
+// les anciennes ni un battant resté en mouvement. Avec des données neuves, elle part donc une fois, à la première
+// connexion, zone et entités chargées, et son résultat est contrôlé. Sans le datapack (banc), rien ne se passe.
+var OUV_PORTE = { zone: '2464 -2962 2508 -2952', troncons: [[154, -186], [155, -186], [156, -186], [154, -185], [155, -185], [156, -185]], enCours: false }
+function atheriaOuverturePorte(server, essai) {
+  var level = server.overworld(), CP = Java.loadClass('net.minecraft.world.level.ChunkPos')
+  var finir = () => { server.runCommandSilent('forceload remove ' + OUV_PORTE.zone); OUV_PORTE.enCours = false }
+  if (!OUV_PORTE.troncons.every(t => level.areEntitiesLoaded(CP.asLong(t[0], t[1])))) {
+    if (essai < 12) server.scheduleInTicks(50, () => atheriaOuverturePorte(server, essai + 1))
+    else { finir(); console.warn('[Atheria ouverture] porte du district : zone pas chargée après 30 s, nouvel essai à la prochaine connexion') }
+    return
+  }
+  var compter = type => level.getEntities().filter(e => ('' + e.type).indexOf(type) >= 0 && e.x > 2464 && e.x < 2509 && e.z > -2962 && e.z < -2951).length
+  var avant = compter('create:super_glue')
+  server.runCommandSilent('function atheria_porte:poser')
+  // la fonction pose les battants ouverts, puis le mécanisme les referme (6 s mesurées) : pendant le trajet les colles
+  // voyagent dans les battants et ne se comptent pas, d'où un contrôle toutes les 5 s, 4 fois au plus
+  var controler = reste => server.scheduleInTicks(100, () => {
+    var colles = compter('create:super_glue'), enRoute = compter('contraption')
+    if ((colles != 2 || enRoute) && reste > 1) { controler(reste - 1); return }
+    finir()
+    if (colles != 2 || enRoute) { console.warn('[Atheria ouverture] porte du district : ' + colles + ' colle(s) et ' + enRoute + ' battant(s) en mouvement après 20 s, nouvel essai à la prochaine connexion'); return }
+    server.persistentData.putBoolean('atheria_porte_reposee', true)
+    console.info('[Atheria ouverture] porte du district reposée et refermée (2 colles, ' + avant + ' avant)')
+  })
+  controler(4)
+}
+PlayerEvents.loggedIn(event => {
+  var server = event.server
+  if (OUV_PORTE.enCours || server.persistentData.getBoolean('atheria_porte_reposee')) return
+  if (!server.functions.get('atheria_porte:poser').isPresent()) return
+  OUV_PORTE.enCours = true
+  server.runCommandSilent('forceload add ' + OUV_PORTE.zone)
+  server.scheduleInTicks(100, () => atheriaOuverturePorte(server, 0))
+})
