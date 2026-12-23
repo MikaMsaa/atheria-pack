@@ -1,12 +1,14 @@
-// Atheria : le chien guide ne se blesse pas dans les défenses du district (chevaux de frise, barbelés).
+// Atheria : le chien guide ne se blesse pas dans les défenses du district (chevaux de frise, barbelés) ni sur un feu de camp.
 //
 // Répétition du 23/12 (banc, 10 joueurs à la porte du district) : 1 chien tué en 5 s dans un cheval de frise à 14 blocs de
 // la route (10 coups de 4), 1 autre blessé dans les barbelés. Le chien mort, son joueur n'a plus le choix de le garder.
-// Il reste mortel pour tout le reste (chute, feu, noyade, explosion, coups de son joueur) : Mika 18/12, « le même
+// Essai du 23/12 (banc, 25 joueurs neufs qui sortent des cases) : 1 chien sur 25 mort en 20 s sur le feu de camp du
+// hameau, 36 s après la sortie, sans que son joueur ait bougé.
+// Il reste mortel pour tout le reste (chute, feu, lave, noyade, explosion, coups de son joueur) : Mika 18/12, « le même
 // comportement qu'un chien normal ». Le mod l'épargne déjà des monstres et des autres joueurs.
 // Le type de dégâts ne suffit pas : les barbelés frappent en « generic », comme /damage. On regarde donc aussi les blocs
 // qu'il touche. Ne concerne que le chien guide ; un chien gardé devient un loup du jeu de base.
-var CHIEN_DEFENSES = /^(mcwfences:.*cheval_de_frise|simply_traps:.*barbed_wire.*)$/
+var CHIEN_DEFENSES = /^(mcwfences:.*cheval_de_frise|simply_traps:.*barbed_wire.*|minecraft:(soul_)?campfire)$/
 
 function atheriaChienToucheDefense(e) {
   var b = e.getBoundingBox(), l = e.level
@@ -26,6 +28,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
     var s = event.getSource()
     if (s.actual != null) return
     var type = '' + s.getType()
-    if ((type == 'cactus' || type == 'generic') && atheriaChienToucheDefense(e)) event.setCanceled(true)
+    // « inFire » = feu de camp ou flamme : seul le feu de camp passe, grâce aux blocs touchés
+    if ((type == 'cactus' || type == 'generic' || type == 'inFire') && atheriaChienToucheDefense(e)) event.setCanceled(true)
   } catch (err) { }
 })
