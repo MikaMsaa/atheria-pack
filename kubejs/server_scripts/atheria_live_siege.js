@@ -22,6 +22,7 @@ var SIEGE = {
   prepMin: 90,
   rappels: [60, 30, 15, 10, 5, 3, 1],
   porte: [2487, 66, -2958], rayonPorte: 8,
+  rayonCible: 24,                       // un joueur ne détourne un infecté de sa route qu'à moins de 24 blocs
   integrite: 100,
   porteMaxParVague: 25,                 // ce qu'une vague peut retirer au plus à la porte (sur 100) : pas de défaite avant la vague 4
   degatPorte: { base: 2, evo: 4, hyper: 10 },
@@ -49,11 +50,15 @@ var SIEGE = {
   couloirs: {
     sud: { pts: [[2489, -2866], [2490, -2852], [2478, -2840]], route: [[2489, -2900], [2488, -2940]] },
     est: { pts: [[2574, -2872], [2590, -2873]], route: [[2530, -2872], [2494, -2876], [2489, -2915], [2488, -2940]] },
-    ouest: { pts: [[2402, -2838], [2398, -2905]], route: [[2440, -2880], [2476, -2886], [2486, -2915], [2488, -2940]] }
+    // Ouest : par la rue au nord de l'enclos (z -2876..-2872), dégagée jusqu'à l'avenue, comme la route de l'est.
+    // L'ancienne route coupait par le fossé et l'enclos clôturé (x 2448-2479, z -2908..-2877), et la cour de l'ouest
+    // (x 2400-2415, z -2920..-2890) est encombrée de citernes Create que la recherche de chemin croit traversables :
+    // au banc du 23/12, les infectés de l'ouest s'y entassaient et n'arrivaient pas.
+    ouest: { pts: [[2406, -2880], [2416, -2875]], route: [[2440, -2873], [2484, -2874], [2489, -2900], [2488, -2940]] }
   },
   // fusées éclairantes de la PAF, tirées quand la nuit tombe (vague 3) : la porte, l'avenue, la rue de l'est, la rue de l'ouest
   fusees: [[2484, -2946], [2494, -2946], [2485, -2926], [2493, -2906], [2486, -2886], [2492, -2866], [2488, -2848],
-    [2512, -2876], [2534, -2872], [2556, -2873], [2578, -2872], [2470, -2890], [2452, -2884], [2432, -2880], [2412, -2850]],
+    [2512, -2876], [2534, -2872], [2556, -2873], [2578, -2872], [2466, -2874], [2446, -2874], [2426, -2874], [2408, -2878]],
   // gardes en plus des six postes de « La première nuit » : les deux tours de la porte, le toit du grand immeuble
   // derrière le mur, et un toit du faubourg
   postes: [[2474, 76, -2957, 'garde_02', 'Houmadi'], [2495, 76, -2957, 'garde_06', 'Nassur'],
@@ -228,14 +233,14 @@ function siegeEntites(ctx, tag) {
 }
 
 // sol praticable près d'un point (même règle que « La fermeture des portes »), jamais dans les murs ; null sinon
-function siegeSol(level, x, z, rayon) {
+function siegeSol(level, x, z, rayon, yMax) {
   for (var essai = 0; essai < 14; essai++) {
     var px = Math.floor(x + (essai ? (Math.random() * 2 - 1) * rayon : 0)), pz = Math.floor(z + (essai ? (Math.random() * 2 - 1) * rayon : 0))
     if (siegeDansMurs(level, px, pz)) continue
     var gx = px - SIEGE.porte[0], gz = pz - SIEGE.porte[2]
     if (gx * gx + gz * gz < SIEGE.porteSansApparition * SIEGE.porteSansApparition) continue
     var y = portesSol(level, px, pz)
-    if (y == null || y > 72) continue   // pas sur un toit
+    if (y == null || y > (yMax || 72)) continue   // pas sur un toit
     return [px + 0.5, y, pz + 0.5]
   }
   return null
@@ -402,6 +407,28 @@ function siegeGardes(ctx) {
   return postes.length
 }
 
+// Le mod Spore retire chaque minute les infectés « en trop » dans le monde (config/spore-startup.toml : 60 de base, 35 évolués,
+// 20 hyper), les plus loin des joueurs d'abord. Pendant l'attaque c'étaient ceux de la vague qui venaient d'apparaître :
+// 10 à 22 retirés sur 78 par vague au banc du 23/12, 18 sur 72 en vague 4 (« Despawned 18 mobs » dans le journal). Il ne
+// part que si la vague dépasse ces plafonds, donc à 7 ou 8 joueurs et plus : la bêta du 20/12 ne l'a pas connu (aucune
+// ligne « Despawned » dans ses journaux), le soir de l'ouverture le connaîtrait. La vague tient déjà son propre plafond
+// (SIEGE.plafond) : ce ménage est suspendu pendant l'attaque et rendu à la fin. Rien n'est écrit dans le fichier de
+// config, la valeur ne change qu'en mémoire.
+// L'état est rangé dans global.atheriaRelais (créé au démarrage, il survit à /reload) : un rechargement en pleine attaque
+// ne fait pas oublier qu'il faut rendre le ménage à la fin.
+var SIEGE_SPORE = (global.atheriaRelais && global.atheriaRelais.siegeSpore) || { valeur: null, suspendu: false, avant: false }
+if (global.atheriaRelais) global.atheriaRelais.siegeSpore = SIEGE_SPORE
+function siegeSporeMenage(suspendre) {
+  if (SIEGE_SPORE.suspendu == suspendre) return
+  try {
+    if (!SIEGE_SPORE.valeur) SIEGE_SPORE.valeur = Java.loadClass('com.Harbinger.Spore.core.SConfig').SERVER.dissableDespawnSystem
+    var v = SIEGE_SPORE.valeur
+    if (suspendre) { SIEGE_SPORE.avant = !!v.get(); v.set(true) } else v.set(SIEGE_SPORE.avant)
+    SIEGE_SPORE.suspendu = suspendre
+    console.info('[Atheria siège] ménage des infectés du mod Spore ' + (suspendre ? 'suspendu' : 'rendu'))
+  } catch (e) { SIEGE_SPORE.suspendu = suspendre; console.error('[Atheria siège] ménage du mod Spore : ' + e) }
+}
+
 // ---------- créatures ----------
 function siegeCreer(ctx, id, pos, tags, sansIA) {
   var level = ctx.server.overworld()
@@ -424,13 +451,30 @@ function siegeTirage(types) {
   return types[0][0]
 }
 
+// repose une créature coincée sur un point de passage : jamais au pied de la porte, jamais sous les yeux d'un joueur
+function siegeDeloger(m, but) {
+  var level = m.level, gx = but[0] - SIEGE.porte[0], gz = but[1] - SIEGE.porte[2]
+  if (gx * gx + gz * gz < 900) return false
+  if (level.getNearestPlayer(m, 32) != null || level.getNearestPlayer(but[0], SIEGE.porte[1], but[1], 24, false) != null) return false
+  var pos = siegeSol(level, but[0], but[1], 3, SIEGE.porte[1] + 2)
+  if (!pos) return false
+  // dans le journal du serveur : c'est ce qui dit, après une soirée, où une route accroche
+  console.info('[Atheria siège] reposé sur sa route : ' + m.type + ' de ' + Math.floor(m.x) + ' ' + Math.floor(m.z) + ' à ' + pos[0] + ' ' + pos[2])
+  m.teleportTo(pos[0], pos[1], pos[2])
+  m.persistentData.putInt('siege_fixe', 0)
+  SIEGE_VIF.deloges = (SIEGE_VIF.deloges || 0) + 1
+  return true
+}
+
 // fait apparaître jusqu'à n créatures de la vague dans ses couloirs ; rend le nombre réellement apparu
 function siegeLacher(ctx, vague, n, tags) {
   var level = ctx.server.overworld(), faits = 0
   for (var essai = 0; essai < n * 3 && faits < n; essai++) {
     var cle = vague.couloirs[Math.floor(Math.random() * vague.couloirs.length)], c = SIEGE.couloirs[cle]
     var pt = c.pts[Math.floor(Math.random() * c.pts.length)]
-    var pos = siegeSol(level, pt[0], pt[1], 7)
+    // les points d'apparition sont entre 66 et 68 : un toit bas ou un poteau (70 à 72) passait la règle générale et
+    // l'infecté y restait
+    var pos = siegeSol(level, pt[0], pt[1], 7, SIEGE.porte[1] + 2)
     if (!pos) continue
     if (siegeCreer(ctx, siegeTirage(vague.types), pos, ['siege_c_' + cle].concat(tags || []))) faits++
   }
@@ -459,17 +503,45 @@ function siegeGuider(m) {
       m.persistentData.putInt('siege_distrait', n)
       if (n >= 3 && siegeProie(cible)) cible.kill()
       m.setTarget(null)
-    } else if (cible != null) return
+    } else if (cible != null) {
+      // Un joueur ne détourne un infecté de sa route que de près. Les infectés se passent leur cible : à 100 blocs de la
+      // porte ils visaient déjà un défenseur, coupaient tout droit vers lui et restaient contre une clôture ou dans un
+      // fossé (banc 23/12 : 9 à 14 coincés par vague 4, et le garde-fou qui partait à chaque fois).
+      var lache = SIEGE.rayonCible + 8
+      if (m.tags.contains('siege_boss') || m.distanceToSqr(cible) < lache * lache) return
+      m.setTarget(null)
+    }
   } catch (e) { return }
   var cle = m.tags.contains('siege_c_est') ? 'est' : m.tags.contains('siege_c_ouest') ? 'ouest' : 'sud'
   var route = SIEGE.couloirs[cle].route, but = null
-  for (var i = 0; i < route.length && !but; i++) {
-    var dx = route[i][0] - m.x, dz = route[i][1] - m.z
-    // prochain point pas encore dépassé (plus près de la porte que la créature)
-    var dPorteM = Math.abs(m.x - SIEGE.porte[0]) + Math.abs(m.z - SIEGE.porte[2]), dPorteR = Math.abs(route[i][0] - SIEGE.porte[0]) + Math.abs(route[i][1] - SIEGE.porte[2])
-    if (dPorteR < dPorteM - 4 && dx * dx + dz * dz > 36) but = route[i]
+  // Point de passage en cours, retenu sur la créature : elle ne revient pas à un point déjà passé. Un point est passé dès
+  // qu'elle est à 6 blocs de lui, ou plus près de la porte que lui (à 4 près).
+  var wp = m.persistentData.getInt('siege_wp'), dPorteM = Math.abs(m.x - SIEGE.porte[0]) + Math.abs(m.z - SIEGE.porte[2])
+  for (; wp < route.length; wp++) {
+    var p = route[wp], dx = p[0] - m.x, dz = p[1] - m.z
+    if (Math.abs(p[0] - SIEGE.porte[0]) + Math.abs(p[1] - SIEGE.porte[2]) < dPorteM - 4 && dx * dx + dz * dz > 36) { but = p; break }
   }
+  m.persistentData.putInt('siege_wp', wp)
   if (!but) but = [SIEGE.porte[0], SIEGE.porte[2] + 3]
+  // coincé : n'a pas quitté un rayon d'un bloc et demi en 20 s (clôture, marche, auvent trop bas). On le repose au point
+  // de passage suivant de sa route plutôt que d'attendre le garde-fou. Ni le boss, ni un figurant de film, ni un passager.
+  if (!m.isPassenger() && !m.tags.contains('siege_boss') && !m.tags.contains('siege_figurant')) try {
+    var pd = m.persistentData, ax = m.x - pd.getDouble('siege_gx'), az = m.z - pd.getDouble('siege_gz')
+    if (ax * ax + az * az >= 2.25) { pd.putDouble('siege_gx', m.x); pd.putDouble('siege_gz', m.z); pd.putInt('siege_fixe', 0) }
+    else {
+      var fixe = pd.getInt('siege_fixe') + 1
+      pd.putInt('siege_fixe', fixe)
+      if (fixe >= 10 && siegeDeloger(m, but)) return
+      // Contre un obstacle que la recherche de chemin ne voit pas (une épave de voiture, une citerne), il le longe : 6 blocs
+      // sur le côté de sa route, et de l'autre côté si celui-là est fermé. Pas devant la porte, où il doit rester.
+      if (fixe >= 3 && m.horizontalCollision && dPorteM > SIEGE.rayonPorte + 6) {
+        if (fixe == 6) pd.putInt('siege_cote', pd.getInt('siege_cote') ? 0 : 1)
+        var ux = but[0] - m.x, uz = but[1] - m.z, ul = Math.sqrt(ux * ux + uz * uz) || 1, cote = pd.getInt('siege_cote') ? -6 : 6
+        m.getNavigation().moveTo(m.x - uz / ul * cote, SIEGE.porte[1], m.z + ux / ul * cote, 1.05)
+        return
+      }
+    }
+  } catch (e) { }
   // jamais plus de 30 blocs d'un coup : au-delà, la recherche de chemin abandonne
   var ex = but[0] - m.x, ez = but[1] - m.z, l = Math.sqrt(ex * ex + ez * ez)
   if (l > 30) { ex = ex / l * 30; ez = ez / l * 30 }
@@ -728,6 +800,7 @@ function siegeVagueTick(ctx) {
   if (d.aLacher <= 0 && restants > 0 && restants <= Math.max(3, Math.ceil(d.totalVague / 10)) && d.phase == 'vague' && !(d.mission && d.mission.cle == 'nids' && siegeMissionBloque(ctx))) {
     d.trainards++
     if (d.trainards == 12) ctx.server.runCommandSilent('effect give @e[tag=' + ctx.marque + ',tag=atheria_siege_mob,tag=!siege_nid] minecraft:glowing 120 0 true')
+    if (d.trainards == SIEGE.trainardsSec) console.info('[Atheria siège] vague ' + (d.v + 1) + ' : ' + restants + ' traînard(s) retiré(s)')
     if (d.trainards >= SIEGE.trainardsSec) mobs.forEach(m => { if (!m.tags.contains('siege_nid')) m.discard() })
   } else d.trainards = 0
   // le boss vient de tomber (ou la porte) : le film de fin est lancé, la vague n'a plus rien à décider
@@ -753,7 +826,8 @@ function siegeVagueFin(ctx, mobs, forcee) {
   d.repare = 0; d.repareProg = 0
   siegeSon(ctx, 'minecraft:entity.player.levelup', 0.7, 0.8)
   if (typeof atheriaLiveMusique === 'function') atheriaLiveMusique(ctx.server, ctx.etat, 'calme')
-  console.info('[Atheria siège] vague ' + (d.v + 1) + ' finie' + (forcee ? ' (temps dépassé)' : '') + ', porte ' + d.integrite + ' %')
+  console.info('[Atheria siège] vague ' + (d.v + 1) + ' finie' + (forcee ? ' (temps dépassé)' : '') + ', porte ' + d.integrite + ' %' + (SIEGE_VIF.deloges ? ', ' + SIEGE_VIF.deloges + ' infecté(s) reposé(s) sur leur route' : ''))
+  SIEGE_VIF.deloges = 0
 }
 
 // le répit entre deux vagues (2 minutes) : ravitaillement, classement, la porte à consolider, puis la vague suivante.
@@ -963,6 +1037,9 @@ function siegeFusee(ctx, x, z, sec, sansFumee) {
   try {
     if (typeof fuseeListe !== 'function') return false
     var level = ctx.server.overworld(), pos = siegeSol(level, x, z, 2)
+    // siegeSol refuse tout point à moins de 30 blocs de la porte (règle des apparitions du 20/12) : depuis, les 2 fusées
+    // de la porte n'étaient plus tirées (13 sur 15). Une fusée n'est pas une apparition : là, on prend le sol du point même.
+    if (!pos) { var ys = portesSol(level, Math.floor(x), Math.floor(z)); if (ys != null && ys <= 72) pos = [Math.floor(x) + 0.5, ys, Math.floor(z) + 0.5] }
     if (!pos) return false
     var bx = Math.floor(pos[0]), by = Math.floor(pos[1]), bz = Math.floor(pos[2]), b = level.getBlock(bx, by, bz)
     if (('' + b.id) != 'minecraft:air') { by++; b = level.getBlock(bx, by, bz) }
@@ -1256,6 +1333,7 @@ function siegeSeconde(ctx, s) {
   var d = ctx.d
   SIEGE_VIF.actif = true; SIEGE_VIF.marque = ctx.marque; SIEGE_VIF.heure = true; SIEGE_VIF.abords = true; SIEGE_VIF.chemin = true
   SIEGE_VIF.double = d.doubleJusqua > s; SIEGE_VIF.mortel = d.mortelJusqua > s; SIEGE_VIF.phase = d.phase || ''
+  siegeSporeMenage(true)
   // répit : pas un infecté sur le champ de bataille (bêta 20/12 : « aucun zombie ne doit être présent durant les 2 minutes »)
   if (d.phase == 'pause' && s % 3 == 0) siegeChampVider(ctx)
   siegeHorloge(ctx)
@@ -1454,6 +1532,7 @@ ServerEvents.tick(event => {
     var e = atheriaLiveEtat(server)
     if (!e || e.nom != 'siege') {
       if (SIEGE_VIF.actif) { SIEGE_VIF.actif = false; SIEGE_VIF.heure = false; SIEGE_VIF.chemin = false; SIEGE_VIF.double = false; SIEGE_VIF.mortel = false }
+      siegeSporeMenage(false)
       siegeCompteTick(server)
       // hors attaque, une arme prêtée par la PAF n'existe pas
       if (server.tickCount % 200 == 11) siegeReprendrePrets(server)
@@ -1565,8 +1644,10 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingChangeTar
   if (!SIEGE_VIF.actif) return
   try {
     var m = event.getEntity(), t = event.getNewAboutToBeSetTarget()
-    if (!t || t.isPlayer() || !m.tags.contains('atheria_siege_mob')) return
-    event.setCanceled(true)
+    if (!t || !m.tags.contains('atheria_siege_mob')) return
+    // ... et un joueur seulement de près (SIEGE.rayonCible) : les infectés se passent leur cible de proche en proche, toute
+    // la vague visait un défenseur à 100 blocs et quittait sa route. Le boss garde sa portée.
+    if (!t.isPlayer() || (!m.tags.contains('siege_boss') && m.distanceToSqr(t) > SIEGE.rayonCible * SIEGE.rayonCible)) event.setCanceled(true)
   } catch (err) { }
 })
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent', event => {
