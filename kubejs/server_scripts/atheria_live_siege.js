@@ -110,7 +110,7 @@ var SIEGE_NOMS = { 'spore:leaper': 'Sauteur', 'spore:slasher': 'Sauteur', 'spore
   'spore:hivetumor': 'Tumeur-ruche', 'spore:howitzer': 'Obusier' }
 
 // ce qui se lit à chaque tick : gardé en mémoire, recalculé chaque seconde depuis l'état enregistré (survit à /reload)
-var SIEGE_VIF = { phase: '', invites: 0, abords: false, chemin: false, heure: false, actif: false, marque: '', double: 0, mortel: 0, dedans: {}, recent: {} }
+var SIEGE_VIF = { phase: '', invites: 0, abords: false, chemin: false, heure: false, actif: false, marque: '', double: 0, mortel: 0, dedans: {}, recent: {}, touche: {} }
 var SiegeAABB = Java.loadClass('net.minecraft.world.phys.AABB')
 
 // ---------- compte à rebours (hors soirée) ----------
@@ -250,7 +250,7 @@ function siegeFiche(d, nom) {
 // le joueur a fait quelque chose d'utile : il compte comme présent (récompenses) et n'est plus « oisif »
 function siegeActif(ctx, p) {
   var f = siegeFiche(ctx.d, p.username)
-  f.oisif = 0; f.vu = ctx.secondes
+  f.oisif = 0; f.vu = ctx.secondes; f.va = ctx.d.v
   if (!ctx.inscrit(p)) ctx.inscrire(p)
   return f
 }
@@ -268,10 +268,15 @@ function siegeJoueurs(ctx) {
   return ctx.joueurs().filter(p => !atheriaLiveFaux(p) && siegeParticipe(p) && (siegeDansChamp(p.x, p.z) || siegeDansMurs(p.level, p.x, p.z)))
 }
 
-// combien de joueurs se battent vraiment (taille des vagues) : actifs depuis moins de 90 s, 1 au moins
+// combien de joueurs se battent vraiment (taille des vagues) : amenés à la porte, et utiles (infecté touché ou abattu, porte
+// consolidée, mission, bonus) pendant la vague en cours ou la précédente, répit compris ; 1 au moins.
+// Avant le 23/12 : « utiles depuis moins de 90 s ». Les 2 minutes de répit vieillissaient tout le monde et, dès la vague 2,
+// les vagues et l'Obusier étaient taillés pour 1 à 4 joueurs, même à 10 (répétition du 23/12 : « 9 créatures pour 1 joueur(s) »
+// à la vague 6 avec 10 joueurs à la porte). 90 s de combat ne suffisaient pas non plus : les derniers infectés d'une vague
+// sont abattus par 3 ou 4 joueurs, et la suivante était taillée pour eux seuls.
 function siegeEffectif(ctx) {
-  var n = 0
-  Object.keys(ctx.d.j).forEach(k => { if (ctx.secondes - ctx.d.j[k].vu < 90 && ctx.trouver(k)) n++ })
+  var n = 0, d = ctx.d
+  Object.keys(d.j).forEach(k => { var f = d.j[k]; if (f.kit && f.va >= d.v - 1 && ctx.trouver(k)) n++ })
   return Math.max(1, n + LIVE.faux.length)
 }
 
@@ -351,7 +356,7 @@ function siegeAmener(ctx, p, raison) {
   ctx.server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + pos[0] + ' ' + pos[1] + ' ' + pos[2] + ' 0 0')
   if (typeof ARRIVEE === 'object' && ARRIVEE.attente[p.username]) { ARRIVEE.attente[p.username].x = pos[0]; ARRIVEE.attente[p.username].y = pos[1]; ARRIVEE.attente[p.username].z = pos[2] }
   if (typeof atheriaCineProteger === 'function') atheriaCineProteger(p, raison == 'mort' ? 5 : 4)
-  f.vu = ctx.secondes; f.dedans = 0; f.perche = 0; f.oisif = 0
+  f.vu = ctx.secondes; f.va = d.v; f.dedans = 0; f.perche = 0; f.oisif = 0
   if (!f.kit) {
     f.kit = true
     if (SIEGE.pretArme && !siegeAUneArme(p)) {
@@ -640,12 +645,22 @@ function siegeHabitantsFete(ctx) {
 }
 
 // ---------- vagues ----------
+function siegeElitesAVenir(d) {
+  var n = 0
+  ;(d.elites || []).forEach(e => { n += e[1] })
+  return n
+}
+
 function siegeVagueDebut(ctx, v) {
   var d = ctx.d, vague = SIEGE_VAGUES[v], n = siegeEffectif(ctx)
   d.v = v; d.phase = vague.boss ? 'boss' : 'vague'; d.tPhase = ctx.secondes
   d.aLacher = vague.total[0] + vague.total[1] * n
-  d.totalVague = d.aLacher; d.laches = 0; d.tuesVague = 0; d.porteVague = 0; d.trainards = 0
+  d.laches = 0; d.tuesVague = 0; d.porteVague = 0; d.trainards = 0
   d.elites = vague.elites.map(e => [e[0], e[1] + Math.floor(e[2] * n / 4)])
+  // le total affiché compte aussi les élites à venir et les figurants du film (ils se réveillent plus bas) : sans eux,
+  // le compteur « encore N infectés » dépassait le total annoncé
+  d.totalVague = d.aLacher + siegeElitesAVenir(d) + siegeEntites(ctx, 'siege_figurant').filter(m => !m.tags.contains('siege_boss') && !m.tags.contains('siege_nid')).length
+  d.restants = d.totalVague
   d.mission = null; d.defi = null; d.defiFait = false; d.statut = 0
   SIEGE_VIF.invites = 0; SIEGE_VIF.phase = d.phase
   siegeCouloirsCharges(ctx, 'add')
@@ -669,6 +684,9 @@ function siegeVagueTick(ctx) {
   var mobs = siegeEntites(ctx, 'atheria_siege_mob')
   var n = siegeEffectif(ctx)
   var plafond = Math.min(SIEGE.plafond.max, SIEGE.plafond.base + SIEGE.plafond.parJoueur * n)
+  // ce qui reste à venir, relevé AVANT les apparitions de cette seconde : la liste `mobs` ne les contient pas encore,
+  // et le compteur « encore N infectés » plongeait d'un paquet pendant une seconde toutes les 4 secondes
+  var aVenir = d.aLacher + siegeElitesAVenir(d)
   // apparitions par paquets, toutes les 4 secondes
   if (t % 4 == 1 && d.aLacher > 0 && mobs.length < plafond) {
     var k = siegeLacher(ctx, vague, Math.min(d.aLacher, 4 + n, plafond - mobs.length))
@@ -704,7 +722,7 @@ function siegeVagueTick(ctx) {
   // sur le mur, entre deux tirs : on recharge, on montre une cible
   if (t % 9 == 4) siegeGardesGeste(ctx, SIEGE_GESTES.combat, 0.25, 60)
   siegeDefiTick(ctx, t)
-  d.restants = restants + d.aLacher
+  d.restants = restants + aVenir
   // traînards : quand il n'en reste presque plus, on les montre, puis on les retire s'ils sont coincés
   // (3 au moins, ou le dixième de la vague : à 8 joueurs, 4 coincés tenaient la vague jusqu'au garde-fou)
   if (d.aLacher <= 0 && restants > 0 && restants <= Math.max(3, Math.ceil(d.totalVague / 10)) && d.phase == 'vague' && !(d.mission && d.mission.cle == 'nids' && siegeMissionBloque(ctx))) {
@@ -819,7 +837,9 @@ function siegePresentation(ctx, v) {
     if (boss) {
       uuid = String(boss.uuid); cible = pb
       siegeBossVuDeLoin(ctx, boss)
-      var n = siegeEffectif(ctx), pv = Math.min(1700, 500 + 130 * (n - 1))
+      // 1024 = le plus de points de vie que le jeu accepte : au-delà (6 joueurs et plus), la barre démarrait à 61 % et la
+      // deuxième escorte arrivait dès la chute de la première, sans que l'Obusier ait été touché (banc 23/12)
+      var n = siegeEffectif(ctx), pv = Math.min(1024, 500 + 130 * (n - 1))
       d.bossPv = pv
       ctx.server.runCommandSilent('data merge entity ' + uuid + ' {Rotation:[180f,0f],attributes:[{id:"minecraft:generic.max_health",base:' + pv + '.0d}],Health:' + pv + '.0f}')
     }
@@ -1167,6 +1187,8 @@ function siegeJoueursTick(ctx) {
   ctx.joueurs().forEach(p => {
     if (atheriaLiveFaux(p) || !siegeParticipe(p)) return
     var f = siegeFiche(d, p.username), nom = '' + p.username   // chaîne JavaScript : la longueur d'une chaîne Java n'est pas un nombre ici
+    // il a touché un infecté de l'attaque depuis la dernière seconde : il se bat, il compte pour la taille des vagues
+    if (SIEGE_VIF.touche[nom]) { f.va = d.v; delete SIEGE_VIF.touche[nom] }
     // arrivé pendant l'attaque (connexion, sortie du hameau) : amené à la porte après 12 s
     if (!f.kit && !siegeEnCine(p)) {
       // un nouveau qui n'a pas encore lu son carnet reste tranquille au hameau : on ne le jette pas dans la bataille
@@ -1518,6 +1540,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
   if (a == null || !a.isPlayer()) return
   var nom = '' + a.username
   if (SIEGE_VIF.dedans[nom]) { event.setCanceled(true); return }
+  SIEGE_VIF.touche[nom] = true
   if (v.tags.contains('siege_bouclier')) {
     event.setCanceled(true)
     if (!(SIEGE_VIF.recent['b' + nom] > Date.now())) {
@@ -1651,6 +1674,8 @@ ServerEvents.commandRegistry(event => {
       var c = atheriaLiveCtx(s, e)
       siegeMissionFin(c)
       siegeEntites(c, 'atheria_siege_mob').forEach(m => m.discard())
+      // saut de vague : tous ceux qui ont été amenés à la porte comptent pour la taille de cette vague
+      Object.keys(c.d.j).forEach(k => { if (c.d.j[k].kit) c.d.j[k].va = n - 2 })
       siegePresentation(c, n - 1)
       atheriaLiveEcrire(s, e)
       return dire(ctx, 'Vague ' + n + ' : présentation lancée.')
