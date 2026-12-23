@@ -468,3 +468,16 @@ ServerEvents.commandRegistry(event => {
       return dire(ctx, t)
     })))
 })
+
+// Remise à neuf du jour 1 : seuls les blocs de la carte sont reposés, pas les entités. Un corps de joueur d'avant
+// l'ouverture (bêta, répétition) restait donc sur la carte avec son contenu, et passé 30 minutes n'importe qui peut le
+// fouiller. Une fois la saison ouverte, il disparaît dès que son tronçon se charge. Les corps d'après l'ouverture restent.
+var OUV_MENAGE = { avant: global.atheriaSaisonDate(0, 0) }
+EntityEvents.spawned('corpse:corpse', event => {
+  try {
+    var e = event.entity, t = e.nbt.getCompound('Death').getLong('Timestamp')
+    if (Date.now() < OUV_MENAGE.avant || t <= 0 || t >= OUV_MENAGE.avant) return
+    event.server.scheduleInTicks(1, () => { if (!e.isRemoved()) e.discard() })
+    console.info('[Atheria ouverture] corps de joueur d\'avant l\'ouverture retiré en ' + Math.floor(e.x) + ' ' + Math.floor(e.y) + ' ' + Math.floor(e.z))
+  } catch (x) { }
+})
