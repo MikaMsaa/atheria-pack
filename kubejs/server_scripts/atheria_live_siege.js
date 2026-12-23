@@ -534,7 +534,7 @@ function siegeBarreSuivre(ctx) {
       var cx = b.x + b.l / 2, n = Math.min(60, 12 + (d.barreVue - pct) * 6)
       s.runCommandSilent('execute in minecraft:overworld run particle minecraft:block{block_state:"minecraft:iron_block"} ' + cx + ' 68 ' + (b.z + 0.4) + ' 3 1.6 0.2 0.2 ' + n + ' force')
       s.runCommandSilent('execute in minecraft:overworld run particle minecraft:crit ' + cx + ' 68 ' + (b.z + 0.6) + ' 3 1.4 0.3 0.4 ' + Math.round(n / 2) + ' force')
-      s.runCommandSilent('execute in minecraft:overworld positioned ' + cx + ' 67 ' + b.z + ' run playsound minecraft:entity.zombie.attack_iron_door hostile @a[distance=..48] ~ ~ ~ 1.2 ' + (0.6 + Math.random() * 0.3).toFixed(2) + ' 0.15')
+      s.runCommandSilent('execute in minecraft:overworld positioned ' + cx + ' 67 ' + b.z + ' run playsound minecraft:entity.zombie.attack_iron_door hostile @a[distance=..96] ~ ~ ~ 1.2 ' + (0.6 + Math.random() * 0.3).toFixed(2) + ' 0.15')
     } else {
       s.runCommandSilent('data merge entity ' + sel + ' {block_state:{Name:"' + bloc + '"},' + tr + ',start_interpolation:0,interpolation_duration:12}')
       s.runCommandSilent('data merge entity @e[tag=' + ctx.marque + ',tag=siege_barre_trace,limit=1] {' + tr2 + ',start_interpolation:0,interpolation_duration:12}')
