@@ -183,6 +183,10 @@ function atheriaSonsIleFile(t) {
   }
 }
 
+function atheriaSonsNotreMusique() {
+  var s = ATHERIA_SONS, sm = Client.getSoundManager()
+  return !!((s.fond && sm.isActive(s.fond)) || (s.piste && sm.isActive(s.piste)) || (s.siege && s.siege.inst && sm.isActive(s.siege.inst)))
+}
 function atheriaSonsMusique(t) {
   var s = ATHERIA_SONS, mc = Client, sm = mc.getSoundManager()
   // la musique de situation du jeu (boss, etc.) se tait : c'est ce script qui la remplace
@@ -199,7 +203,7 @@ function atheriaSonsMusique(t) {
   }
   if (ecran == 'chargement') return
   // une de nos pistes joue : toute autre musique (lune d'Enhanced Celestials, boss d'un mod...) est arrêtée
-  if (t % 20 == 0 && ((s.fond && sm.isActive(s.fond)) || (s.piste && sm.isActive(s.piste)) || (s.siege && s.siege.inst && sm.isActive(s.siege.inst)))) { try { mc.getMusicManager().stopPlaying() } catch (e) { } }
+  if (t % 20 == 0 && atheriaSonsNotreMusique()) { try { mc.getMusicManager().stopPlaying() } catch (e) { } }
   if (s.siege) { atheriaSiegeTick(t); return }
   if (!s.humeur) { atheriaSonsFond(t); return }
   // un moment commence pendant la musique de fond : elle laisse la place
@@ -419,8 +423,11 @@ function atheriaSonsRecuMusique(event) {
 // qui ne sont pas tout près sont coupés ; un monstre à moins de 8 blocs (à la porte) s'entend toujours.
 NativeEvents.onEvent('net.neoforged.neoforge.client.event.sound.PlaySoundEvent', event => {
   try {
-    if (ATHERIA_SONS.zone != 'refuge') return
     var s = event.getSound()
+    // test PC 23/12 : la musique de Spore (they_awaken) partait par-dessus Pusher. Une de nos pistes joue :
+    // toute autre musique est refusée avant même de démarrer (une seule musique à la fois).
+    if (s != null && String(s.getSource()).toLowerCase() == 'music' && String(s.getLocation()).indexOf('atheria:') != 0 && atheriaSonsNotreMusique()) { event.setSound(null); return }
+    if (ATHERIA_SONS.zone != 'refuge') return
     if (s == null || String(s.getSource()).toLowerCase() != 'hostile') return
     var id = String(s.getLocation())
     if (id.indexOf('ambient') < 0 && id.indexOf('growl') < 0 && id.indexOf('idle') < 0) return
