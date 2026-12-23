@@ -237,7 +237,12 @@ function atheriaLiveConnexion(p) {
   var server = p.server, m = atheriaLiveMemoire(server)
   var change = atheriaLivePayer(p, m)
   var en = atheriaLiveEtat(server)
-  if (en && en.phase == 'encours' && en.musique && typeof atheriaSonsMusiqueTous === 'function') server.scheduleInTicks(200, () => p.sendData('atheria_musique', { m: en.musique }))
+  if (en && en.phase == 'encours' && en.musique && typeof atheriaSonsMusiqueTous === 'function') server.scheduleInTicks(200, () => {
+    // une soirée peut avoir une musique par joueur (rallye : celle de la course pour un équipier revenu en pleine épreuve)
+    var def = LIVE.defs[en.nom], m = en.musique
+    try { if (def && def.musiqueDe) m = def.musiqueDe(p) || m } catch (e) { }
+    p.sendData('atheria_musique', { m: m })
+  })
   var vues = String(p.persistentData.getString('atheria_live_vues') || '').split(',').filter(x => x)
   var manquees = m.soirees.filter(s => s.presents.indexOf(p.username) < 0 && vues.indexOf(String(s.fin)) < 0)
   m.soirees.forEach(s => { if (vues.indexOf(String(s.fin)) < 0) vues.push(String(s.fin)) })
