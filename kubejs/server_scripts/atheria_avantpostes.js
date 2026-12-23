@@ -588,7 +588,7 @@ function atheriaApVoyage(p) {
         if (!pt) return atheriaHudAction(q, 'minecraft:oak_boat', 'Le passeur ne trouve pas où accoster. Réessaie plus tard.', 'rouge')
         if (atheriaRetirer(q, 'atheria:bon_caf', AP.voyage.prix) !== AP.voyage.prix) return
         if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(q, 'voyage_sada', -AP.voyage.prix)
-        if (q.isPassenger()) q.stopRiding()
+        if (q.isPassenger()) { if (typeof rmtsFaireDescendre === 'function') rmtsFaireDescendre(q); if (q.isPassenger()) q.stopRiding() }
         q.teleportTo(pt.x + 0.5, pt.y, pt.z + 0.5)
         atheriaHudBanniere(q, 'info', 'Voyage', l[1], 'Le passeur te dépose au port. Le retour se fait à pied ou en véhicule.')
       })

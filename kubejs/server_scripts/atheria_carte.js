@@ -124,6 +124,7 @@ ServerEvents.commandRegistry(event => {
       var HM = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
       var y = p.level.getChunk(x >> 4, z >> 4).getHeight(HM.MOTION_BLOCKING_NO_LEAVES, x & 15, z & 15) + 1
       if (y <= p.level.getMinBuildHeight() + 1) y = p.level.getHeight(HM.MOTION_BLOCKING_NO_LEAVES, x, z) + 1
+      if (p.isPassenger() && typeof rmtsFaireDescendre === 'function') rmtsFaireDescendre(p)   // descente propre d'un véhicule (atheria_rallye_mts.js)
       p.teleportTo(x + 0.5, y, z + 0.5)
       return 1
     }))))

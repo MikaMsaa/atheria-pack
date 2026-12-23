@@ -353,7 +353,9 @@ function siegePlace(ctx, i) {
 function siegeAmener(ctx, p, raison) {
   var d = ctx.d, f = siegeFiche(d, p.username)
   var pos = siegePlace(ctx, d.places++)
-  try { if (p.isPassenger()) p.stopRiding() } catch (e) { }
+  // descente propre d'un véhicule : sorti par stopRiding seul, le joueur était ramené à côté de sa voiture au tick suivant
+  // par Immersive Vehicles et manquait le début ; le serveur pouvait même tomber (banc 23/12, atheria_rallye_mts.js)
+  try { if (p.isPassenger()) { if (typeof rmtsFaireDescendre === 'function') rmtsFaireDescendre(p); if (p.isPassenger()) p.stopRiding() } } catch (e) { }
   var loin = Math.sqrt((p.x - SIEGE.porte[0]) * (p.x - SIEGE.porte[0]) + (p.z - SIEGE.porte[2]) * (p.z - SIEGE.porte[2]))
   if (raison == 'debut' && loin > 400) {
     p.persistentData.putString('atheria_siege_retour', [p.x.toFixed(1), p.y.toFixed(1), p.z.toFixed(1), Date.now()].join(' '))
@@ -1821,6 +1823,7 @@ ServerEvents.commandRegistry(event => {
     var m = siegeMeta(p.server)
     if (Date.now() - (m.finie || 0) > 15 * 60000) { p.persistentData.remove('atheria_siege_retour'); atheriaHudActionDemandee(p, 'minecraft:compass', 'Trop tard : le retour n\'était proposé que 15 minutes.', 'ambre'); return 1 }
     p.persistentData.remove('atheria_siege_retour')
+    if (p.isPassenger() && typeof rmtsFaireDescendre === 'function') rmtsFaireDescendre(p)   // descente propre d'un véhicule (atheria_rallye_mts.js)
     p.server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + brut[0] + ' ' + brut[1] + ' ' + brut[2])
     if (typeof atheriaCineProteger === 'function') atheriaCineProteger(p, 4)
     return 1
