@@ -290,7 +290,7 @@ function atheriaSiegeCoupe(rang, apres, cible) {
   })
   return best
 }
-function atheriaSiegeRecu(m) {
+function atheriaSiegeRecu(m, corne) {
   var s = ATHERIA_SONS, sm = Client.getSoundManager(), now = Date.now(), A = ATHERIA_SIEGE
   if (s.fond && sm.isActive(s.fond)) { sm.stop(s.fond); s.fond = null }
   var q = s.siege
@@ -310,7 +310,7 @@ function atheriaSiegeRecu(m) {
   }
   if (m == 'siege_repit') {
     if (dansCalme) return
-    var depart = now + A.corne - (A.chute - A.arret) * A.T
+    var depart = now + (corne != null ? corne : A.corne) - (A.chute - A.arret) * A.T   // r envoyé par le serveur : secondes jusqu'à la corne
     if (action) depart = atheriaSiegeCoupe(1, now + 300, depart) || now
     q.coupe = { t: Math.max(now, depart), vers: 'repit' }
     return
@@ -439,7 +439,7 @@ function atheriaSonsRecuMusique(event) {
   var s = ATHERIA_SONS, m = String(event.data.getString('m') || '')
   m = ATHERIA_SONS_BASE.alias[m] || m
   var enCours = s.siege ? s.siege.cfg : null
-  if ((/^siege_/.test(m) || (m == 'stop' && enCours == ATHERIA_SIEGE)) && atheriaSiegeDispo(ATHERIA_SIEGE)) { console.info('[Atheria sons] musique du moment : ' + m); atheriaSiegeRecu(m); return }
+  if ((/^siege_/.test(m) || (m == 'stop' && enCours == ATHERIA_SIEGE)) && atheriaSiegeDispo(ATHERIA_SIEGE)) { console.info('[Atheria sons] musique du moment : ' + m); atheriaSiegeRecu(m, event.data.contains('r') ? event.data.getDouble('r') * 1000 : null); return }
   if ((/^rallye/.test(m) || ((m == 'stop' || m == 'fin_soiree') && enCours == ATHERIA_RALLYE)) && atheriaSiegeDispo(ATHERIA_RALLYE)) { console.info('[Atheria sons] musique du moment : ' + m); atheriaRallyeRecu(m); return }
   if (m == 'stop') {
     // on laisse finir la piste en cours plutôt que de la couper net
