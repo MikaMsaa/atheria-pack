@@ -856,7 +856,7 @@ function siegeVagueFin(ctx, mobs, forcee) {
   siegeGardesGeste(ctx, SIEGE_GESTES.repit, 0.6, 60)
   d.repare = 0; d.repareProg = 0
   siegeSon(ctx, 'minecraft:entity.player.levelup', 0.7, 0.8)
-  if (typeof atheriaLiveMusique === 'function') atheriaLiveMusique(ctx.server, ctx.etat, 'calme')
+  if (typeof atheriaLiveMusique === 'function') atheriaLiveMusique(ctx.server, ctx.etat, 'siege_repit')
   console.info('[Atheria siège] vague ' + (d.v + 1) + ' finie' + (forcee ? ' (temps dépassé)' : '') + ', porte ' + d.integrite + ' %' + (SIEGE_VIF.deloges ? ', ' + SIEGE_VIF.deloges + ' infecté(s) reposé(s) sur leur route' : ''))
   SIEGE_VIF.deloges = 0
 }
@@ -1557,7 +1557,7 @@ function atheriaSiegeLancer(server) {
   SIEGE_VIF.actif = true; SIEGE_VIF.marque = ctx.marque; SIEGE_VIF.heure = true; SIEGE_VIF.abords = true; SIEGE_VIF.chemin = true
   try { siegeDebut(ctx) } catch (x) { console.error('[Atheria siège] début : ' + x); atheriaLiveEcrire(server, null); siegeNettoyer(ctx); return 'Le lancement a échoué : ' + x }
   atheriaLiveEcrire(server, e)
-  atheriaLiveMusique(server, e, 'siege_vagues')
+  atheriaLiveMusique(server, e, 'siege_debut')
   atheriaLiveEcrire(server, e)
   return 'L\'attaque de Longoni est lancée : tout le monde est amené à la porte du district.'
 }
