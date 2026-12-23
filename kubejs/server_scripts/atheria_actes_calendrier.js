@@ -192,7 +192,8 @@ PlayerEvents.loggedIn(event => {
   var nom = '' + event.player.username
   delete ACTES_ENVOI[nom]
   // le carnet du joueur reçoit la liste une fois ses étiquettes posées (atheria:boucle) et son jeu prêt
-  event.server.scheduleInTicks(100, () => { var p = event.server.getPlayer(nom); if (p) actesChapitresEnvoyer(p, true) })
+  // getPlayerByName, pas server.getPlayer(nom) : celui-ci cherche d'abord un UUID, échoue sur un pseudo et l'envoi n'avait jamais lieu
+  event.server.scheduleInTicks(100, () => { var p = event.server.getPlayerList().getPlayerByName(nom); if (p) actesChapitresEnvoyer(p, true) })
 })
 
 ServerEvents.tick(event => {
