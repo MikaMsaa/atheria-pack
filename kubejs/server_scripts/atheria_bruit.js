@@ -47,8 +47,10 @@ function bruitAttirer(level, x, y, z, portee, genre) {
     mob.getNavigation().moveTo(x, y, z, BRUIT_VITESSE)
     attires.push(mob)
   }
-  // Les errances du mob reprennent vite le dessus : la marche est relancée quelques fois
-  if (attires.length > 0) bruitRelancer(level, attires, x, y, z, BRUIT_RELANCES)
+  // Les errances du mob reprennent vite le dessus : la marche est relancée quelques fois. Pas pour un moteur : il rappelle
+  // de lui-même toutes les 3 s, et relancer la marche vers un endroit qu'il a déjà quitté coûtait cher pour rien
+  // (banc 23/12, rallye à 12 voitures : le tiers du temps du serveur passait dans ces relances)
+  if (attires.length > 0 && genre != 'moteur') bruitRelancer(level, attires, x, y, z, BRUIT_RELANCES)
   if (attires.length > 0) bruitSignaler(level, x, y, z, portee, genre, attires.length)
   return attires.length
 }
@@ -101,27 +103,6 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.level.ExplosionEvent$Detonate
   }
 })
 
-// Véhicules (Mika 6/12) : un moteur qui roule s'entend de loin. Toutes les 5 s, un joueur assis dans un véhicule MTS
-// qui a parcouru au moins 12 blocs attire les infectés autour de lui (40 blocs, 60 la nuit). Les montures Zamani
-// (jurassicreborn) ne font pas de bruit de moteur.
-var BRUIT_VEHICULE = { periode: 100, distanceMin: 12, portee: 40 }
-var bruitVehPos = {}
-ServerEvents.tick(event => {
-  var server = event.server
-  if (server.tickCount % BRUIT_VEHICULE.periode != 37) return
-  server.players.forEach(p => {
-    var k = '' + p.username
-    try {
-      var v = p.isPassenger() ? p.getVehicle() : null
-      if (!v || ('' + v.getType()).indexOf('jurassicreborn') >= 0 || ('' + v.getType()).indexOf('mts') < 0) { delete bruitVehPos[k]; return }
-      var avant = bruitVehPos[k]
-      bruitVehPos[k] = { x: p.getX(), z: p.getZ(), d: '' + p.level.dimension }
-      if (!avant || avant.d != bruitVehPos[k].d) return
-      if (Math.hypot(p.getX() - avant.x, p.getZ() - avant.z) < BRUIT_VEHICULE.distanceMin) return
-      bruitAttirer(p.level, p.getX(), p.getY(), p.getZ(), BRUIT_VEHICULE.portee, 'vehicule')
-    } catch (e) {
-      console.error('[Atheria bruit] véhicule de ' + k + ' : ' + e)
-    }
-  })
-})
-PlayerEvents.loggedOut(event => { delete bruitVehPos['' + event.player.username] })
+// Véhicules (Mika 6/12) : un moteur qui tourne s'entend de loin. Le bruit est émis par atheria_contenu_routes.js (toutes
+// les 3 s, 40 blocs, moins avec Bricolage 3). Le second émetteur qui vivait ici (toutes les 5 s pour chaque joueur assis
+// dans un véhicule en mouvement) le doublait, ignorait Bricolage 3 et comptait chaque passager : retiré le 23/12.
