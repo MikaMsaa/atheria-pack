@@ -9,7 +9,7 @@
 //   /test cargaison [fin]      la caisse des contrebandiers posée à moins de 20 blocs, annonce radio comprise
 //   /test coupeurs [attaque]   les Coupeurs t'arrêtent (péage) ; « attaque » : ils sortent directement
 //   /test prime [fin]          te voilà recherché (prime de 30 bons, position à la radio)
-//   /test pvp proteger|finir|normal   protection des 5 premières heures : forcée, retirée, ou comptée normalement
+//   /test pvp proteger|finir|normal   protection des 3 premières heures : forcée, retirée, ou comptée normalement
 //   /test gaz                  une poche de gaz à 2 blocs devant toi
 //   /test pompe [semaine]      remplit les pompes de la station la plus proche, ou force sa livraison de la semaine
 //   /test zone                 palier du lieu (butin et danger), zone sûre, zone rouge, bonus de quêtes
@@ -23,7 +23,7 @@ var TEST_LISTE = [
   ['cargaison', 'caisse des contrebandiers près de toi', '/test cargaison fin pour la retirer'],
   ['coupeurs', 'les Coupeurs t\'arrêtent (péage)', 'attaque : ils sortent directement'],
   ['prime', 'tu deviens recherché', '/test prime fin pour l\'effacer'],
-  ['pvp finir', 'plus de protection des 5 h', 'proteger : protégé 5 h ; normal : temps de jeu réel'],
+  ['pvp finir', 'plus de protection des 3 h', 'proteger : protégé 3 h ; normal : temps de jeu réel'],
   ['gaz', 'poche de gaz devant toi', 'une flamme la fait exploser'],
   ['zone', 'palier du lieu, zone sûre, zone rouge', ''],
   ['pompe', 'remplit les pompes de la station la plus proche', 'semaine : livraison de la semaine, au hasard'],
@@ -113,9 +113,9 @@ ServerEvents.commandRegistry(event => {
     }))))
 
   racine.then(C.literal('pvp')
-    .then(C.literal('proteger').executes(ctx => joueur(ctx, (p) => { p.persistentData.putLong('atheria_pvp_test', Date.now() + 5 * 3600 * 1000); testDire(p, 'Protégé contre les joueurs pendant 5 h (essai).') })))
+    .then(C.literal('proteger').executes(ctx => joueur(ctx, (p) => { p.persistentData.putLong('atheria_pvp_test', Date.now() + PVP_DEBUT.heures * 3600 * 1000); testDire(p, 'Protégé contre les joueurs pendant ' + PVP_DEBUT.heures + ' h (essai).') })))
     .then(C.literal('finir').executes(ctx => joueur(ctx, (p) => { p.persistentData.putLong('atheria_pvp_test', -1); testDire(p, 'Plus de protection : les joueurs peuvent te blesser.', 'ambre') })))
-    .then(C.literal('normal').executes(ctx => joueur(ctx, (p) => { p.persistentData.remove('atheria_pvp_test'); var m = atheriaPvpProtectionMin(p); testDire(p, m > 0 ? 'Protection normale : encore ' + atheriaPvpDuree(m) + ' de jeu.' : 'Protection normale : finie pour toi (plus de 5 h de jeu).') }))))
+    .then(C.literal('normal').executes(ctx => joueur(ctx, (p) => { p.persistentData.remove('atheria_pvp_test'); var m = atheriaPvpProtectionMin(p); testDire(p, m > 0 ? 'Protection normale : encore ' + atheriaPvpDuree(m) + ' de jeu.' : 'Protection normale : finie pour toi (plus de ' + PVP_DEBUT.heures + ' h de jeu).') }))))
 
   racine.then(C.literal('gaz').executes(ctx => joueur(ctx, (p) => {
     var v = p.getLookAngle()

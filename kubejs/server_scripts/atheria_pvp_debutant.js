@@ -1,9 +1,12 @@
-// Atheria - protection des nouveaux arrivants (Mika 27/11, lot gameplay 1) : pas de PvP pendant les 5 premières heures
-// de jeu d'un joueur, ensuite chacun se débrouille. Le temps compté est le temps de jeu réel sur le serveur
-// (statistique « temps de jeu »), pas le temps écoulé depuis la première connexion.
+// Atheria - protection des nouveaux arrivants (Mika 27/11, lot gameplay 1) : pas de PvP pendant les premières heures
+// de jeu d'un joueur, ensuite chacun se débrouille. Mika 23/12 : « le PvP sera actif après 3h au lieu de 5 ».
+// La durée est PVP_DEBUT.heures ; la leçon « Les autres survivants » (atheria_didacticiel.js) et l'aide de /test la citent en dur.
+// Le temps compté est le temps de jeu réel sur le serveur (statistique « temps de jeu »), pas le temps écoulé depuis la
+// première connexion. Le jour de l'ouverture, l'attente dans les cases avant le lancement ne compte pas (23/12) : avec
+// 3 h, un joueur arrivé 45 minutes en avance aurait perdu sa protection pendant l'attaque de Longoni.
 // La protection marche dans les deux sens : un nouveau ne peut pas être blessé par un joueur, et il ne peut blesser
 // personne, pour qu'on ne s'en serve pas comme d'un bouclier. Balles, flèches et explosions allumées par un joueur comptent.
-var PVP_DEBUT = { heures: 5, rappelMs: 4000, rappels: {} }
+var PVP_DEBUT = { heures: 3, rappelMs: 4000, rappels: {} }
 
 function atheriaTempsJeuTicks(p) {
   try {
@@ -20,7 +23,7 @@ function atheriaPvpProtectionMin(p) {
   var force = p.persistentData.getLong('atheria_pvp_test')
   if (force == -1) return 0
   if (force > 0) { if (Date.now() < force) return Math.ceil((force - Date.now()) / 60000); p.persistentData.remove('atheria_pvp_test') }
-  var restant = PVP_DEBUT.heures * 72000 - atheriaTempsJeuTicks(p)
+  var restant = PVP_DEBUT.heures * 72000 - (atheriaTempsJeuTicks(p) - p.persistentData.getInt('atheria_pvp_attente'))
   return restant > 0 ? Math.ceil(restant / 1200) : 0
 }
 
@@ -71,9 +74,11 @@ ServerEvents.tick(event => {
   var server = event.server
   if (server.tickCount % 200) return
   server.players.forEach(p => {
+    // retenu dans sa case le jour de l'ouverture : ces 200 ticks ne consomment pas sa protection
+    if (p.tags.contains('atheria_ouverture_retenu')) p.persistentData.putInt('atheria_pvp_attente', p.persistentData.getInt('atheria_pvp_attente') + 200)
     if (p.persistentData.getBoolean('atheria_pvp_libre')) return
     if (atheriaPvpProtectionMin(p) > 0) return
     p.persistentData.putBoolean('atheria_pvp_libre', true)
-    atheriaHudBanniere(p, 'danger', 'Fin de la protection', 'Les autres survivants', 'Tes 5 premières heures sont passées. À partir de maintenant, les autres joueurs peuvent t\'attaquer, et toi aussi.')
+    atheriaHudBanniere(p, 'danger', 'Fin de la protection', 'Les autres survivants', 'Tes ' + PVP_DEBUT.heures + ' premières heures sont passées. À partir de maintenant, les autres joueurs peuvent t\'attaquer, et toi aussi.')
   })
 })

@@ -123,7 +123,7 @@ function atheriaJoueurDebout(p) {
 }
 
 // Les alliances présentes parmi « joueurs » (déjà filtrés par distance) : { id: { a: {id, nom}, joueurs: [], seul } }.
-// Un nouveau venu encore protégé du PvP (5 premières heures) ne peut ni être délogé ni déloger personne : dès qu'une
+// Un nouveau venu encore protégé du PvP (premières heures) ne peut ni être délogé ni déloger personne : dès qu'une
 // alliance non protégée est là, il ne compte plus (il ne bloque pas une caisse ou un avant-poste derrière sa protection).
 function atheriaPresences(joueurs) {
   var pres = {}

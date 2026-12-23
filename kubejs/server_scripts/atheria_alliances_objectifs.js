@@ -1,5 +1,5 @@
 // Atheria - objectifs communs des alliances (Mika 6/12 : « donner plus d'objectifs communs : contrats d'équipe et
-// avant-postes à tenir »). Le PvP coupé 5 h, les alliances de 4 et les primes existent déjà.
+// avant-postes à tenir »). Le PvP coupé les premières heures, les alliances de 4 et les primes existent déjà.
 // 1. CONTRATS D'ALLIANCE de la semaine (lundi minuit, heure de La Réunion) : chaque alliance d'au moins 2 joueurs
 //    (équipe FTB Teams) tire 3 contrats que tous ses membres font avancer ensemble. Chacun rempli paye CHAQUE membre,
 //    même hors ligne (il touche à sa reconnexion) ; les 3 remplis donnent en plus une caisse d'alliance à chacun.
