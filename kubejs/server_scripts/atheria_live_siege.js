@@ -132,23 +132,32 @@ function siegeDuree(min) {
   return min + ' minute' + (min > 1 ? 's' : '')
 }
 
-function atheriaSiegeCompte(server, minutes) {
+// « differe » (secondes) : l'annonce attend ce délai, le compte à rebours tourne déjà (gardé dans l'état : survit à /reload)
+function atheriaSiegeCompte(server, minutes, differe) {
   var m = siegeMeta(server)
   var mn = minutes == null ? SIEGE.prepMin : minutes
   m.fin = Date.now() + mn * 60000; m.dits = {}; m.pret = false
+  if (differe) m.annonce = Date.now() + differe * 1000; else delete m.annonce
   siegeMetaEcrire(server, m)
   SIEGE_VIF.abords = true
-  server.runCommandSilent('execute as @a at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.5 0.8')
-  atheriaHudRadioTous(server, 'paf', 'Une horde marche sur le district de Longoni. Elle sera à la porte du district dans ' + siegeDuree(mn) + '. Trouve une arme, des soins et des munitions. Dehors, les abords du district ne sont plus sûrs.')
-  if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:bell', 'La PAF annonce une horde en marche vers le district de Longoni.', 'rouge')
+  if (!differe) siegeCompteAnnoncer(server, mn)
   return 'Compte à rebours lancé : ' + siegeDuree(mn) + '. Rappels automatiques. Tu lances l\'attaque avec /siege lancer.'
 }
 
-// appelé par atheria_ouverture.js à la première libération du hameau : le compte part une seule fois
+function siegeCompteAnnoncer(server, mn) {
+  server.runCommandSilent('execute as @a at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.5 0.8')
+  atheriaHudRadioTous(server, 'paf', 'Une horde marche sur le district de Longoni. Elle sera à la porte du district dans ' + siegeDuree(mn) + '. Trouve une arme, des soins et des munitions. Dehors, les abords du district ne sont plus sûrs.')
+  if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:bell', 'La PAF annonce une horde en marche vers le district de Longoni.', 'rouge')
+  // les joueurs pas encore connectés l'apprennent sur le Discord (hors plafond d'annonces : atheria_discord 1.1.5)
+  if (typeof atheriaDiscord === 'function') atheriaDiscord(D => D.majeur('danger', 'Une horde marche sur Longoni', 'Elle sera à la porte du district dans ' + siegeDuree(mn) + '. Connecte-toi pour défendre le district.'))
+}
+
 function atheriaSiegeDepuisOuverture(server) {
   var m = siegeMeta(server)
   if (m.fin || m.joue || atheriaLiveEtat(server)) return
-  console.info('[Atheria siège] ' + atheriaSiegeCompte(server, null))
+  // 22/12 : le cor et la radio tombaient à la seconde où le nouveau joueur ouvrait les yeux dans sa case, par-dessus le
+  // plan du réveil et le « Suis-le » du chien. L'annonce attend 90 s ; l'attaque reste à 1 h 30 de la sortie des cases.
+  console.info('[Atheria siège] ' + atheriaSiegeCompte(server, null, 90))
 }
 
 function siegeOperateurs(server, texte) {
@@ -162,6 +171,11 @@ function siegeCompteTick(server) {
   SIEGE_VIF.abords = true
   var reste = m.fin - Date.now()
   if (reste > 0) {
+    if (m.annonce) {
+      if (Date.now() < m.annonce) return
+      delete m.annonce; siegeMetaEcrire(server, m)
+      siegeCompteAnnoncer(server, Math.round(reste / 60000))
+    }
     SIEGE.rappels.forEach(mn => {
       if (reste <= mn * 60000 && reste > (mn - 1) * 60000 && !m.dits['r' + mn]) {
         m.dits['r' + mn] = true
@@ -280,6 +294,8 @@ function siegeMedaille(ctx, p, cle, texte) {
   ctx.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.5 1.2')
 }
 
+// playsound ne porte qu'à 16 x volume blocs : au-delà, le dernier nombre (volume minimal) fait entendre le son de loin,
+// dans sa direction, au lieu de rien (Mika 22/12, passe finale du son)
 function siegeSon(ctx, son, volume, hauteur) {
   ctx.server.runCommandSilent('execute as @a[x=' + SIEGE.champ[0] + ',y=-64,z=' + SIEGE.champ[1] + ',dx=' + (SIEGE.champ[2] - SIEGE.champ[0]) + ',dy=400,dz=' + (SIEGE.champ[3] - SIEGE.champ[1]) + '] at @s run playsound ' + son + ' hostile @s ~ ~ ~ ' + (volume || 1) + ' ' + (hauteur || 1))
 }
@@ -518,7 +534,7 @@ function siegeBarreSuivre(ctx) {
       var cx = b.x + b.l / 2, n = Math.min(60, 12 + (d.barreVue - pct) * 6)
       s.runCommandSilent('execute in minecraft:overworld run particle minecraft:block{block_state:"minecraft:iron_block"} ' + cx + ' 68 ' + (b.z + 0.4) + ' 3 1.6 0.2 0.2 ' + n + ' force')
       s.runCommandSilent('execute in minecraft:overworld run particle minecraft:crit ' + cx + ' 68 ' + (b.z + 0.6) + ' 3 1.4 0.3 0.4 ' + Math.round(n / 2) + ' force')
-      s.runCommandSilent('execute in minecraft:overworld positioned ' + cx + ' 67 ' + b.z + ' run playsound minecraft:entity.zombie.attack_iron_door hostile @a[distance=..48] ~ ~ ~ 1.2 ' + (0.6 + Math.random() * 0.3).toFixed(2))
+      s.runCommandSilent('execute in minecraft:overworld positioned ' + cx + ' 67 ' + b.z + ' run playsound minecraft:entity.zombie.attack_iron_door hostile @a[distance=..48] ~ ~ ~ 1.2 ' + (0.6 + Math.random() * 0.3).toFixed(2) + ' 0.15')
     } else {
       s.runCommandSilent('data merge entity ' + sel + ' {block_state:{Name:"' + bloc + '"},' + tr + ',start_interpolation:0,interpolation_duration:12}')
       s.runCommandSilent('data merge entity @e[tag=' + ctx.marque + ',tag=siege_barre_trace,limit=1] {' + tr2 + ',start_interpolation:0,interpolation_duration:12}')
@@ -635,6 +651,7 @@ function siegeVagueDebut(ctx, v) {
   siegeCouloirsCharges(ctx, 'add')
   if (SIEGE.heures[vague.heure]) d.heureCible = SIEGE.heures[vague.heure]
   if (v == 0) ctx.banniere('danger', 'Vague 1 sur ' + SIEGE_VAGUES.length, vague.nom, vague.texte, siegeJoueurs(ctx))
+  if (v == 0 && typeof atheriaDiscord === 'function') atheriaDiscord(D => D.majeur('danger', 'L\'attaque de Longoni a commencé', SIEGE_VAGUES.length + ' vagues avant l\'aube. ' + n + (n > 1 ? ' survivants défendent' : ' survivant défend') + ' la porte du district. Il est encore temps de les rejoindre.'))
   // les figurants de la cinématique se réveillent et comptent dans la vague
   ctx.server.runCommandSilent('execute as @e[tag=' + ctx.marque + ',tag=siege_figurant] run data merge entity @s {NoAI:0b}')
   ctx.server.runCommandSilent('tag @e[tag=' + ctx.marque + ',tag=siege_figurant] remove siege_figurant')
@@ -872,7 +889,7 @@ function siegeBonusLacher(ctx, x, y, z, force) {
   ctx.server.runCommandSilent('execute in minecraft:overworld run summon item_display ' + x.toFixed(2) + ' ' + (y + 1.0).toFixed(2) + ' ' + z.toFixed(2) +
     ' {item:{id:"' + b.icone + '",count:1},billboard:"center",Glowing:1b,glow_color_override:16763904,brightness:{sky:15,block:15},' +
     'transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]},Tags:["atheria_live","' + ctx.marque + '","atheria_siege_bonus"]}')
-  ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + x.toFixed(2) + ' ' + y.toFixed(2) + ' ' + z.toFixed(2) + ' run playsound minecraft:block.note_block.chime player @a[distance=..40] ~ ~ ~ 1.5 1.4')
+  ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + x.toFixed(2) + ' ' + y.toFixed(2) + ' ' + z.toFixed(2) + ' run playsound minecraft:block.note_block.chime player @a[distance=..40] ~ ~ ~ 1.5 1.4 0.2')
 }
 
 function siegeBonusPrendre(ctx, b, p) {
@@ -911,7 +928,7 @@ function siegeMortier(ctx, auteur) {
     var pos = c[0].toFixed(1) + ' ' + c[1].toFixed(1) + ' ' + c[2].toFixed(1)
     server.runCommandSilent('execute in minecraft:overworld positioned ' + pos + ' run particle minecraft:explosion_emitter ~ ~1 ~ 1.5 0.5 1.5 0 3 force')
     server.runCommandSilent('execute in minecraft:overworld positioned ' + pos + ' run particle minecraft:flash ~ ~2 ~ 0 0 0 0 1 force')
-    server.runCommandSilent('execute in minecraft:overworld positioned ' + pos + ' run playsound minecraft:entity.generic.explode hostile @a[distance=..96] ~ ~ ~ 4 0.7')
+    server.runCommandSilent('execute in minecraft:overworld positioned ' + pos + ' run playsound minecraft:entity.generic.explode hostile @a[distance=..96] ~ ~ ~ 4 0.7 0.25')
     var par = server.playerList.getPlayerByName(auteur) ? ' by ' + auteur : ''
     server.runCommandSilent('execute in minecraft:overworld positioned ' + pos + ' as @e[tag=atheria_siege_mob,tag=!siege_nid,distance=..6.5] run damage @s 70 minecraft:explosion' + par)
   }))
@@ -1022,37 +1039,40 @@ function siegeCarteCodec() {
 }
 // « Block{minecraft:stone}[axis=y] » -> « minecraft:stone »
 function siegeCarteId(etat) { var t = '' + etat, a = t.indexOf('{'), b = t.indexOf('}'); return a >= 0 && b > a ? t.substring(a + 1, b) : t }
-function siegeCartePhoto(server) {
+// champ, cle, yHaut : pour une autre soirée que l'attaque de Longoni (la nuit du CHM garde sa propre photo)
+function siegeCartePhoto(server, champ, cle, yHaut) {
   try {
     var pd = server.persistentData
-    if (pd.contains(SIEGE_CARTE.cle)) { console.info('[Atheria siège] carte : la photo d\'avant est gardée'); return }
-    var level = server.overworld(), codec = siegeCarteCodec(), racine = new SIEGE_CARTE.Tag(), n = 0, c = SIEGE.champ
+    cle = cle || SIEGE_CARTE.cle; yHaut = yHaut || SIEGE_CARTE.yHaut
+    if (pd.contains(cle)) { console.info('[Atheria siège] carte : la photo d\'avant est gardée'); return }
+    var level = server.overworld(), codec = siegeCarteCodec(), racine = new SIEGE_CARTE.Tag(), n = 0, c = champ || SIEGE.champ
     for (var cx = c[0] >> 4; cx <= c[2] >> 4; cx++) for (var cz = c[1] >> 4; cz <= c[3] >> 4; cz++) {
       var chunk = level.getChunk(cx, cz), t = new SIEGE_CARTE.Tag()
-      for (var y = SIEGE_CARTE.yBas; y <= SIEGE_CARTE.yHaut; y += 16) {
+      for (var y = SIEGE_CARTE.yBas; y <= yHaut; y += 16) {
         t.put('' + y, codec.encodeStart(SIEGE_CARTE.ops, chunk.getSection(chunk.getSectionIndex(y)).getStates()).getOrThrow())
         n++
       }
       racine.put(cx + ',' + cz, t)
     }
-    pd.put(SIEGE_CARTE.cle, racine)
-    console.info('[Atheria siège] carte : photo du champ de bataille prise (' + n + ' sections)')
+    pd.put(cle, racine)
+    console.info('[Atheria siège] carte : photo du champ de bataille prise (' + n + ' sections, ' + cle + ')')
   } catch (e) { console.error('[Atheria siège] carte, photo : ' + e) }
 }
 // renvoie le nombre de blocs remis (-1 si la photo n'a pas pu être lue)
-function siegeCarteRemettre(server) {
+function siegeCarteRemettre(server, cle, yHaut) {
   var pd = server.persistentData
-  if (!pd.contains(SIEGE_CARTE.cle)) return 0
+  cle = cle || SIEGE_CARTE.cle; yHaut = yHaut || SIEGE_CARTE.yHaut
+  if (!pd.contains(cle)) return 0
   var remis = 0, vus = 0, liste = []
   try {
-    var level = server.overworld(), codec = siegeCarteCodec(), racine = pd.getCompound(SIEGE_CARTE.cle)
+    var level = server.overworld(), codec = siegeCarteCodec(), racine = pd.getCompound(cle)
     var libre = typeof PROTECTION === 'object' ? PROTECTION.poseLibre : /^$/
     var Bloc = Java.loadClass('net.minecraft.world.level.block.Block')
     var cles = []
     racine.getAllKeys().forEach(k => cles.push('' + k))
-    cles.forEach(cle => {
-      var a = cle.split(','), cx = Number(a[0]), cz = Number(a[1]), chunk = level.getChunk(cx, cz), t = racine.getCompound(cle)
-      for (var y0 = SIEGE_CARTE.yBas; y0 <= SIEGE_CARTE.yHaut; y0 += 16) {
+    cles.forEach(tr => {
+      var a = tr.split(','), cx = Number(a[0]), cz = Number(a[1]), chunk = level.getChunk(cx, cz), t = racine.getCompound(tr)
+      for (var y0 = SIEGE_CARTE.yBas; y0 <= yHaut; y0 += 16) {
         if (!t.contains('' + y0)) continue
         var avant = t.get('' + y0), sec = chunk.getSection(chunk.getSectionIndex(y0))
         vus++
@@ -1072,9 +1092,9 @@ function siegeCarteRemettre(server) {
         }
       }
     })
-    pd.remove(SIEGE_CARTE.cle)
+    pd.remove(cle)
     console.info('[Atheria siège] carte remise en état : ' + remis + ' bloc(s) sur ' + vus + ' sections' + (liste.length ? ' : ' + liste.join(' ; ') : ''))
-    if (remis > 0 && typeof atheriaProtectionJournal === 'function') atheriaProtectionJournal('attaque de Longoni : ' + remis + ' bloc(s) de la carte remis en place')
+    if (remis > 0 && typeof atheriaProtectionJournal === 'function') atheriaProtectionJournal((cle == SIEGE_CARTE.cle ? 'attaque de Longoni' : cle) + ' : ' + remis + ' bloc(s) de la carte remis en place')
     return remis
   } catch (e) { console.error('[Atheria siège] carte, remise en état : ' + e); return -1 }
 }
@@ -1087,7 +1107,7 @@ function siegeDebut(ctx) {
   // horloge : le crépuscule du jour en cours si on y est encore, sinon celui du lendemain ; jamais de retour d'un jour.
   // Lancée en pleine nuit, l'attaque revient au crépuscule du MÊME jour (le film d'entrée était presque noir, vu au
   // banc le 12/12) : le numéro du jour ne change pas, donc le calendrier de la saison ne bouge pas.
-  var t = level.getDayTime(), tod = t % 24000, boucle = typeof CYCLE === 'object' && CYCLE.boucleJour1
+  var t = level.getDayTime(), tod = t % 24000, boucle = typeof cycleBoucle === 'function' && cycleBoucle()
   d.jour = boucle ? 0 : Math.floor(t / 24000) * 24000
   d.heure = tod
   if (tod >= 22500) { d.heure = 0; if (!boucle) d.jour += 24000 }
@@ -1269,6 +1289,11 @@ function siegeFinDebut(ctx, victoire) {
     server.scheduleInTicks(150, () => siegeHabitantsFete(ctx))
     var podium = siegeClassement(ctx).slice(0, 3).map(x => x[0])
     server.scheduleInTicks(125, () => siegeJoueurs(ctx).forEach(p => siegeGeste(p, podium.indexOf('' + p.username) >= 0 ? 'victoire' : 'sp_applaudir', 110, Math.floor(Math.random() * 10))))
+  }
+  if (typeof atheriaDiscord === 'function') {
+    var top = siegeClassement(ctx).slice(0, 3).map((x, i) => (i + 1) + '. ' + x[0] + ' (' + x[1] + ' points)').join(', ')
+    atheriaDiscord(D => D.majeur(victoire ? 'evenement' : 'danger', victoire ? 'Longoni a tenu' : 'La porte du district a cédé',
+      (victoire ? 'L\'Obusier est tombé. La porte du district tient à ' + d.integrite + ' %.' : 'La PAF s\'est repliée derrière le second mur.') + (top ? ' Podium : ' + top + '.' : '')))
   }
   console.info('[Atheria siège] fin : ' + (victoire ? 'victoire' : 'défaite') + ', porte ' + d.integrite + ' %')
 }
@@ -1869,7 +1894,7 @@ function siegeMissionTick(ctx, mobs) {
       pt.etat = 2; ms.faits++
       siegeProjecteurPoser(ctx, i, pt, true)
       pt.qui.forEach(nom => { var p = ctx.trouver(nom); if (!p) return; var f = siegeActif(ctx, p); f.proj++; siegePoints(ctx, p, SIEGE.points.projecteur) })
-      ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + pt.x + ' ' + pt.y + ' ' + pt.z + ' run playsound minecraft:block.beacon.activate player @a[distance=..80] ~ ~ ~ 3 1.2')
+      ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + pt.x + ' ' + pt.y + ' ' + pt.z + ' run playsound minecraft:block.beacon.activate player @a[distance=..80] ~ ~ ~ 3 1.2 0.2')
       if (ms.faits >= ms.pts.length) {
         d.doubleJusqua = ctx.secondes + 30
         siegeRadio(ctx, 'Plein feu : les 3 projecteurs sont rallumés. On les voit tous. Points doublés pendant 30 secondes.')

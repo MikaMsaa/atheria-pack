@@ -55,6 +55,12 @@ function atheriaSurvieMeteoLibre(server) {
   var d = server.persistentData
   if (d.getLong('atheria_tempete_fin') > Date.now()) return false
   if (typeof atheriaSiegeEnCours == 'function' && atheriaSiegeEnCours()) return false
+  // soirée en direct : pas de pluie de saison (au rallye, la route mouillée fait glisser les voitures dans les épingles)
+  if (typeof atheriaLiveEtat == 'function' && atheriaLiveEtat(server)) return false
+  // soirée du récit (sirène, lune de sang) : pas de pluie de saison non plus, la lune rouge ne se voit que par ciel dégagé
+  if (typeof atheriaEvtEnCours == 'function' && atheriaEvtEnCours(server)) return false
+  // 23/12 : ni le jour d'une lune de sang naturelle, pour la même raison (atheria_lunes.js)
+  if (typeof lunesDeSangCeSoir == 'function' && lunesDeSangCeSoir(server.overworld())) return false
   return true
 }
 
@@ -80,7 +86,8 @@ ServerEvents.tick(event => {
 
 PlayerEvents.loggedIn(event => {
   var p = event.player
-  p.server.scheduleInTicks(400, () => { try { if (p.isAlive()) atheriaSaisonAnnonce(p) } catch (e) { } })
+  // pas pour le nouveau qui attend dans sa case ou n'a pas encore lu son carnet : une seule information à la fois (22/12)
+  p.server.scheduleInTicks(400, () => { try { if (p.isAlive() && !p.tags.contains('atheria_ouverture_retenu') && !(typeof ppasEnCours === 'function' && ppasEnCours(p))) atheriaSaisonAnnonce(p) } catch (e) { } })
 })
 
 // cultures en saison sèche : 40 % de pousses en moins, sauf terre arrosée (eau à 4 blocs)

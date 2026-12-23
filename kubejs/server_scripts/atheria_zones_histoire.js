@@ -66,7 +66,7 @@ var ZONES_HISTOIRE = [
   {
     // l'intérieur du CHM, toutes hauteurs (héliport compris) ; le parvis et la voie des ambulances restent ouverts
     cle: 'chm', nom: 'le CHM', passe: false,
-    boites: [[2870, ZH_BAS, -1297, 2944, ZH_HAUT, -1245], [2883, 77, -1244, 2887, 81, -1230], [2876, ZH_BAS, -1229, 2911, ZH_HAUT, -1188]],
+    boites: [[2870, ZH_BAS, -1297, 2944, ZH_HAUT, -1245], [2883, 74, -1244, 2887, 81, -1230], [2876, ZH_BAS, -1229, 2911, ZH_HAUT, -1188]],
     ouverte: p => atheriaZoneMarque(p, 'acte_5'),
     refus: 'Les portes du CHM sont barricadées de l\'intérieur. Elles s\'ouvriront que pour la dernière nuit.'
   }
@@ -136,6 +136,7 @@ ServerEvents.tick(event => {
     for (var i = 0; i < ZONES_HISTOIRE.length; i++) {
       var z = ZONES_HISTOIRE[i]
       if (z.boites.length == 0 || (z.eau && p.isInWater()) || !atheriaZoneDedans(z, p) || atheriaZoneOuverte(z, p)) continue
+      if (z.eau && typeof leonArrive === 'function' && leonArrive(p)) continue
       if (z.passe && atheriaRetirer(p, 'atheria:passe_eniy', 1) == 1) {
         p.addTag('atheria_ouvert_' + z.cle)
         atheriaHudBanniere(p, 'signal', 'PASSE-PARTOUT D\'ENIY', null, 'Le passe-partout fait son office : ' + z.nom + ' t\'est ouvert pour de bon. « Satisfait ou... satisfait. »')

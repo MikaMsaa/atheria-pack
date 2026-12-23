@@ -31,6 +31,9 @@ function pnjTirCamp(e) {
   if (!e || !e.tags) return null
   if (e.tags.contains('atheria_coupeur')) return 'coupeur'
   if (e.tags.contains('ahab')) return 'ahab'
+  // la nuit du CHM (atheria_live_chm.js) : Pax et son escorte d'un côté, Kayssi de l'autre
+  if (e.tags.contains('chm_pax') || e.tags.contains('chm_paf')) return 'chm_paf'
+  if (e.tags.contains('chm_kayssi')) return 'chm_kayssi'
   return null
 }
 
@@ -75,8 +78,15 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.EntityJoinLevelEvent',
     if (event.getLevel().isClientSide()) return
     var f = event.getEntity()
     if (('' + f.type) != 'minecraft:arrow') return
+    // flèche qu'on ne pourra pas sauvegarder (objet de ramassage ou arme vide, comme celles d'Easy NPC) : plantée dans un
+    // mur, elle lâchait une erreur à chaque déchargement du chunk (event du 20/12). Elle disparaît 6 s après son départ.
+    var arme = f.getWeaponItem()
+    if (f.getPickupItemStackOrigin().isEmpty() || (arme != null && arme.isEmpty()))
+      event.getLevel().getServer().scheduleInTicks(120, () => { try { if (f.isAlive()) f.discard() } catch (e) {} })
     var o = f.getOwner()
-    if (o == null || o.isPlayer() || !o.isLiving() || pnjTirCamp(o) == null) return
+    // tout PNJ d'Easy NPC armé tire de vraies balles, même sans camp (garde posé à la main : /bug du 6/12 « arc bruit
+    // flèche auto » à la porte du district) ; le camp ne sert qu'à éviter les tirs entre alliés
+    if (o == null || o.isPlayer() || !o.isLiving() || (pnjTirCamp(o) == null && ('' + o.type).indexOf('easy_npc:') != 0)) return
     if (('' + o.getMainHandItem().id) != 'tacz:modern_kinetic_gun') return
     var r = pnjTirTaCZ(o)
     if (r == 'NOT_DRAW' || r == 'IS_DRAWING') {

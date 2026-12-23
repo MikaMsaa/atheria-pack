@@ -189,6 +189,8 @@ function atheriaHordeRefus(p) {
   if (!p.tags.contains('q_ch1_checkpoint')) return 'nouveau (avant Rayek)'
   if (typeof atheriaZoneSure === 'function' && atheriaZoneSure(p.level, p.x, p.z) != null) return 'zone sûre'
   if (typeof atheriaLiveEtat === 'function' && atheriaLiveEtat(p.server)) return 'soirée live en cours'
+  // 22/12 : la sirène et la lune de sang du récit ont déjà leur horde (atheria_campagne.js) : pas de horde au hasard par-dessus
+  if (typeof atheriaEvtEnCours === 'function' && atheriaEvtEnCours(p.server)) return 'soirée du récit en cours'
   if (typeof atheriaCineProtege === 'function' && atheriaCineProtege(p)) return 'cinématique'
   return ''
 }

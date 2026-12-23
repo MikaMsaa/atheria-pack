@@ -39,16 +39,10 @@ execute if score #acte atheria matches 2.. run tag @a add acte_2
 execute if score #acte atheria matches 3.. run tag @a add acte_3
 execute if score #acte atheria matches 4.. run tag @a add acte_4
 execute if score #acte atheria matches 5.. run tag @a add acte_5
-execute if score #final atheria matches 1.. run tag @a[tag=camp_final_remede] add final_termine
-execute if score #final atheria matches 1.. run tag @a[tag=camp_final_graine] add final_termine
-execute if score #final atheria matches 1.. run tag @a[tag=camp_final_ordre] add final_termine
-execute if score #final atheria matches 1.. run tag @a[tag=camp_final_mer] add final_termine
 tag @a[tag=rep_goblini_2] add camp_ok_remede
 tag @a[tag=rep_coconi_2] add camp_ok_graine
 tag @a[tag=rep_enfants_1] add camp_ok_graine
 tag @a[tag=rep_paf_2] add camp_ok_ordre
-tag @a[tag=rep_passeurs_2] add kwassa_ok
-execute as @a if items entity @s container.* atheria:montre_kamel run tag @s add kwassa_ok
 tag @a[tag=traversee_sud,tag=acte_4] add traversee_ok
 execute as @a[tag=titre_presque_perso,tag=!annonce_presque_perso] run tellraw @a ["", {"text": "★ ", "color": "gold"}, {"selector": "@s", "color": "yellow"}, {"text": " obtient le titre ", "color": "gray"}, {"text": "« Presque un personnage »", "color": "gold", "bold": true}]
 tag @a[tag=titre_presque_perso,tag=!annonce_presque_perso] add annonce_presque_perso

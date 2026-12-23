@@ -37,8 +37,20 @@ var QAUTO = {
   matieres: {
     'atheria:bidon_essence': true, 'atheria:batterie': true, 'atheria:ration': true, 'atheria:filtre': true,
     'atheria:trousse_soins': true, 'atheria:antifongique': true, 'atheria:echantillon_spore': true,
-    'atheria:kit_analyse': true, 'atheria:poisson_seche': true, 'atheria:filet': true
+    'atheria:kit_analyse': true, 'atheria:poisson_seche': true, 'atheria:filet': true,
+    // essai du chapitre 4 (21/12) : les 3 plaques de « Ne réveille personne » ne partent qu'ensemble. Remises une à une,
+    // tuer un infecté ensuite ne coûtait plus rien (atheria_chapitre4.js).
+    'atheria:plaque_station': true
   },
+  // objets qui valent aussi pour une tâche « avoir sur soi » : le récit du chapitre 4 dit « 16 fusées ou torches » et
+  // « une corde ou 16 échelles », la tâche ne connaissait que les fusées et les cordes. tâche -> objet accepté en plus
+  equivalents: { '53570E9E00CFC5CD': 'minecraft:torch', '4C96A074CF82280B': 'minecraft:ladder' },
+  // essai du chapitre 5 (21/12) : quêtes dont les objets ne partent que sur place. quête -> [x1, z1, x2, z2]
+  // « Remettre la barge en état » : au quai de Grande-Terre, barge comprise. Avant, porter 32 lingots, 4 bidons et une
+  // batterie n'importe où sur l'île choisissait la barge à la place du joueur et fermait le kwassa et la pirogue.
+  // essai du chapitre final (22/12) : « Fortifier ou préparer l'assaut » se livre au CHM (les deux bâtiments et le parvis).
+  // Avant, les 64 planches, 16 lingots et 16 barreaux partaient n'importe où sur l'île, à 2 km de l'hôpital.
+  lieux: { '260DEED43C02DC33': [3030, -722, 3150, -659], '08A6475AF12F1C4E': [2856, -1305, 2955, -1180] },
   J: null,
   taches: null,
   jalonsListe: null,
@@ -153,11 +165,13 @@ function qautoJoueur(p) {
     if (td.isCompleted(t)) return
     var q = t.getQuest()
     if (!td.canStartTasks(q)) return
+    var lieu = QAUTO.lieux[String(q.getCodeString())]
+    if (lieu && (p.x < lieu[0] || p.x > lieu[2] + 1 || p.z < lieu[1] || p.z > lieu[3] + 1)) return
     var max = Number(t.getMaxProgress()), fait = Number(td.getProgress(t)), reste = max - fait
     if (reste <= 0) return
     if (!sources) sources = qautoSources(p)
-    var dispo = 0
-    sources.forEach(x => { if (!x.pile.isEmpty() && t.test(x.pile)) dispo += x.pile.getCount() })
+    var dispo = 0, aussi = QAUTO.equivalents[String(t.getCodeString())]
+    sources.forEach(x => { if (!x.pile.isEmpty() && (t.test(x.pile) || (aussi && String(x.pile.id) === aussi))) dispo += x.pile.getCount() })
     if (dispo <= 0) return
     if (t.consumesResources()) {
       if (QAUTO.courantsEnUneFois && qautoMatiere(t) && !qautoLotComplet(td, q, sources)) return

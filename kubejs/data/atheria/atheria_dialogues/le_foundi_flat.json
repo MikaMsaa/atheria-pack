@@ -76,7 +76,8 @@
     {
      "commande": "atheria_emote {pnj} sp_non_de_la_tete"
     }
-   ]
+   ],
+   "suite": "fundi_epreuve"
   },
   "fundi_remede": {
    "lignes": [
@@ -88,7 +89,8 @@
     {
      "commande": "atheria_emote {pnj} sp_montrer_du_doigt"
     }
-   ]
+   ],
+   "suite": "fundi_epreuve"
   },
   "fundi_sais_pas": {
    "lignes": [
@@ -124,6 +126,26 @@
     {
      "commande": "atheria_emote {pnj} sp_chut"
     }
+   ],
+   "choix": [
+    {
+     "texte": "Prendre une décoction (10 bons).",
+     "style": "accepter",
+     "fin": true,
+     "actions": [
+      {
+       "commande": "atheria_decoction {joueur}"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Partir.",
+     "style": "refuser",
+     "fin": true
+    }
    ]
   },
   "repos": {
@@ -151,6 +173,18 @@
   },
   "suite_normale": {
    "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "q_ch4_fundi"
+      ],
+      "sans_tag": [
+       "confiance_fundi",
+       "q_ch4_souffle"
+      ]
+     },
+     "aller": "fundi_epreuve"
+    },
     {
      "si": {
       "tag": [
@@ -217,6 +251,41 @@
    "actions": [
     {
      "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
+    }
+   ]
+  },
+  "fundi_epreuve": {
+   "lignes": [
+    {
+     "texte": "Tu veux lui parler ? Respire d'abord avec eux."
+    },
+    {
+     "texte": "Au bout du quai, le Nid. 30 secondes dedans, sans masque. Ma décoction te tiendra debout 45 secondes, pas une de plus."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Prendre la décoction (10 bons).",
+     "style": "accepter",
+     "fin": true,
+     "actions": [
+      {
+       "commande": "atheria_decoction {joueur}"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Plus tard.",
+     "style": "refuser",
+     "fin": true
     }
    ]
   }

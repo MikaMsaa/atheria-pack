@@ -122,6 +122,8 @@ ServerEvents.tick(event => {
     var a = typeof atheriaAlliance === 'function' ? atheriaAlliance(p) : null
     var seul = !a || a.id == String(p.uuid)
     var actuelle = sb.getPlayersTeam(p.username)
+    // nuit du CHM : le joueur porte la couleur de son camp, son alliance le reprend à la fin (atheria_live_chm.js)
+    if (actuelle && String(actuelle.getName()).indexOf('chm_') == 0) return
     var voulue = seul ? null : atheriaAllianceEquipeVanilla(a.id)
     if (actuelle && String(actuelle.getName()).indexOf('al_') == 0 && String(actuelle.getName()) != voulue) server.runCommandSilent('team leave ' + p.username)
     if (!voulue) return

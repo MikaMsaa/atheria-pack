@@ -75,7 +75,8 @@ function atheriaEpreuveSouffle(p, pas, masque) {
   d.putInt('atheria_souffle_s', s)
   if (s >= PREUVES.souffle.secondes) {
     d.putInt('atheria_souffle_s', 0)
-    preuvesValider(p, PREUVES.souffle.tache, 'atheria:decoction_fundi', 'Épreuve du souffle réussie : tu as respiré le Nid.')
+    // q_ch4_souffle : lu par le dialogue de Hajar (hajar.json), partagé à l'alliance comme tous les tags q_ch
+    if (preuvesValider(p, PREUVES.souffle.tache, 'atheria:decoction_fundi', 'Épreuve du souffle réussie : tu as respiré le Nid. Hajar t\'attend.')) p.addTag('q_ch4_souffle')
   } else atheriaHudAction(p, 'atheria:decoction_fundi', 'Épreuve du souffle : ' + s + ' / ' + PREUVES.souffle.secondes + ' s', '', s / PREUVES.souffle.secondes)
 }
 

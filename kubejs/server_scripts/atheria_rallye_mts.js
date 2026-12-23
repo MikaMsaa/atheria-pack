@@ -89,10 +89,10 @@ function rmtsTrouver(server, id) {
 
 // ---------- poser, placer, retirer ----------
 // lacet : 0 = capot vers +z, comme les angles du mod. Renvoie le véhicule, moteur V8 en place, plein fait, frein à main serré.
-function rmtsPoser(server, modele, sub, x, y, z, lacet) {
+function rmtsPoser(server, modele, sub, x, y, z, lacet, pack) {
   var c = rmtsC(), w = rmtsMonde(server)
-  var objet = c.Pack.getItem(RMTS.pack, modele, sub)
-  if (objet == null) throw new Error('véhicule inconnu : ' + modele + sub)
+  var objet = c.Pack.getItem(pack || RMTS.pack, modele, sub)
+  if (objet == null) throw new Error('véhicule inconnu : ' + (pack || RMTS.pack) + ':' + modele + sub)
   var v = new c.Phys(w, null, objet, null)
   v.position.set(x, y, z); v.prevPosition.set(x, y, z)
   v.orientation.setToAngles(new c.P3(0, lacet, 0)); v.prevOrientation.set(v.orientation)
@@ -107,22 +107,34 @@ function rmtsPoser(server, modele, sub, x, y, z, lacet) {
   return v
 }
 
-// Le V8 à la place du moteur d'origine (ou d'un moteur perdu)
+// Le moteur de course : celui que le modèle porte d'origine (le V8 pour les voitures de la maison ; les sportives du
+// catalogue gardent le leur, qui tient sous leur capot et a son propre bruit : le V8 dépassait de leur carrosserie).
 function rmtsMoteurPoser(v) {
   var c = rmtsC(), defs = v.definition.parts, emp = -1
   for (var i = 0; i < defs.size(); i++) if (String(defs.get(i).types).indexOf('engine') >= 0) emp = i
   if (emp < 0) return false
-  var actuel = v.partsInSlots.get(emp)
-  if (actuel != null && String(actuel.definition.systemName) == RMTS.moteur) return true
-  if (actuel != null) v.removePart(actuel, false, true)
-  v.addPartFromStack(c.Pack.getItem('mtsofficialpack', RMTS.moteur).getNewStack(null), null, emp, true, false)
+  if (v.partsInSlots.get(emp) != null) return true
+  var origine = defs.get(emp).defaultPart
+  var nom = origine != null ? String(origine).split(':') : ['mtsofficialpack', RMTS.moteur]
+  v.addPartFromStack(c.Pack.getItem(nom[0], nom[1]).getNewStack(null), null, emp, true, false)
   return true
 }
 
+// Portières des sportives : ouvertes au paddock (le siège se prend d'un seul clic, portière fermée il en faut deux),
+// refermées pour la course. Les voitures de la maison n'ont pas ces variables : sans effet sur elles.
+function rmtsPortes(v, ouvertes) {
+  ['doorleft', 'doorright', 'doorrleft', 'doorrright'].forEach(nom => {
+    var x = rmtsVar(v, nom)
+    if ((x.currentValue > 0) != ouvertes) x.setTo(ouvertes ? 1 : 0, true)
+  })
+}
+
+// Le plein, avec le carburant du moteur (essence, ou électricité pour une voiture électrique)
 function rmtsPlein(v) {
   try {
-    var c = rmtsC(), niveau = v.fuelTank.getFluidLevel(), max = v.fuelTank.getMaxLevel()
-    if (niveau < max * 0.5) v.fuelTank.fill('gasoline', c.Tank.WILDCARD_FLUID_MOD, max - niveau, true)
+    var c = rmtsC(), niveau = v.fuelTank.getFluidLevel(), max = v.fuelTank.getMaxLevel(), m = rmtsMoteur(v)
+    var carburant = m != null ? String(m.definition.engine.fuelType) : 'gasoline'
+    if (niveau < max * 0.5) v.fuelTank.fill(carburant, c.Tank.WILDCARD_FLUID_MOD, max - niveau, true)
   } catch (e) { }
 }
 
@@ -304,7 +316,7 @@ function rmtsBoite(v, etat) {
   var m = rmtsMoteur(v)
   if (m == null || !m.running) return
   var g = m.currentGearVar.currentValue
-  if (g < 1) return
+  if (g < 1 || m.definition.engine.isAutomatic) return   // une boîte automatique d'origine passe ses rapports seule
   etat.att = (etat.att || 0) - 1
   if (etat.att > 0) return
   var d = m.definition.engine, nb = d.gearRatios.size() - 2, max = Math.min(nb, etat.rapportMax || 99)

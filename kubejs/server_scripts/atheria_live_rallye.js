@@ -36,26 +36,39 @@ var RALLYE = {
   grilleIdx: 10, grillePas: 12, grilleEcart: 2.0,   // grille : deux files, un rang tous les 12 points du tracé
   horsDist: 25, horsSec: 5, sensAlerte: 4, sensSec: 10, bloqueSec: 6, immobileAlerte: 20, immobileSec: 60,
   absenceSec: 120, relaisSec: 10,
+  antiDerive: 3,          // gain de vitesse permis en virage (blocs par seconde, chaque seconde)
   portes: ['Porte du district de Longoni', 'Station Total', 'Péage de Bacar', 'Camp de la RN1', 'Carrefour de Coconi'],
-  ordre: ['berline', 'pickup', 'fourgon', 'ambulance'],
-  // Toutes ont le même moteur. plafond : vitesse de pointe (blocs par seconde) ; aide : coup de pouce à la relance pour
-  // les plus lourdes ; stock : bonus en réserve ; duree : part de la durée des pièges subis ; don : un bonus offert
-  // toutes les « don » secondes.
+  ordre: ['valkyrie', 'evija', 'pantera', '037stradale', 'citadel', 'rangerover'],
+  // Les sportives du catalogue (décision du 21/12 : les plus belles parmi celles qui tiennent tout le parcours, mesurées
+  // sur le banc). Chacune garde son moteur d'origine. plafond : vitesse de pointe (blocs par seconde) ; aide : coup de
+  // pouce au-delà de la vitesse « aideDes » ; stock : bonus en réserve ; duree : part de la durée des pièges subis ; don : un bonus offert
+  // toutes les « don » secondes ; pack : le paquet de véhicules du modèle. Peintures unies seulement.
   modeles: {
-    berline: { nom: 'Berline', places: 4, plafond: 27.0, aide: 0, stock: 2, duree: 1, don: 0, subs: ['_rouge', '_bleu', '_jaune', '_vert', '_noir', '_blanc'],
-      plus: 'la plus rapide en pointe, 4 places', moins: '2 bonus en réserve' },
-    pickup: { nom: 'Pickup', places: 2, plafond: 26.2, aide: 0, stock: 3, duree: 1, don: 0, subs: ['_bleu', '_rouge', '_vert', '_jaune', '_blanc', '_noir'],
+    valkyrie: { nom: 'Valkyrie', pack: 'svmp', places: 2, plafond: 27.4, aide: 3, aideDes: 15, stock: 1, duree: 1, don: 0, subs: ['hred', 'iblue', 'plime', 'corange', 'qblue', 'sgreen'],
+      plus: 'la plus rapide en pointe', moins: '1 seul bonus en réserve' },
+    evija: { nom: 'Evija', pack: 'svmp', places: 2, plafond: 24.9, aide: 0, stock: 2, duree: 1, don: 0, subs: ['lblue', 'awhite', 'ared', 'lgold', 'cblack', 'agreen'],
+      plus: 'électrique, la relance la plus vive', moins: 'la moins rapide en pointe' },
+    pantera: { nom: 'Pantera', pack: 'svmp', places: 2, plafond: 27.0, aide: 5.2, aideDes: 12, stock: 3, duree: 1, don: 0, subs: ['fyellow', 'fred', 'lblue', 'agray', 'lgold', 'brick'],
       plus: '3 bonus en réserve', moins: 'un peu moins rapide en pointe' },
-    fourgon: { nom: 'Fourgon', places: 2, plafond: 25.6, aide: 1.5, stock: 2, duree: 0.5, don: 0, subs: ['_jaune', '_blanc', '_bleu', '_rouge', '_vert', '_gris'],
-      plus: 'pièges et attaques durent moitié moins', moins: 'le moins rapide en pointe' },
-    ambulance: { nom: 'Ambulance', places: 2, plafond: 25.9, aide: 3, stock: 2, duree: 1, don: 45, subs: ['_blanc'],
-      plus: 'un bonus offert toutes les 45 secondes', moins: 'lourde, elle relance moins vite' }
+    '037stradale': { nom: '037 Stradale', pack: 'svmp', places: 2, plafond: 27.0, aide: 10, aideDes: 3, stock: 2, duree: 0.5, don: 0, subs: ['white', 'red', 'blue', 'yellow', 'green', 'silver'],
+      plus: 'pièges et attaques durent moitié moins', moins: 'un peu plus lente sur l\'ensemble du parcours' },
+    citadel: { nom: 'Citadel', pack: 'svmp', places: 2, plafond: 26.8, aide: 1.5, aideDes: 16, stock: 2, duree: 1, don: 45, subs: ['vbull', 'rred', 'rblue', 'mcyan', 'bsun', 'bromberry'],
+      plus: 'un bonus offert toutes les 45 secondes', moins: 'un peu moins rapide en pointe' },
+    rangerover: { nom: 'Range Rover', pack: 'svmp', places: 4, plafond: 27.0, aide: 10, aideDes: 3, stock: 2, duree: 1, don: 0, subs: ['ogreen', 'dblue', 'pred', 'asilver', 'black', 'orange'],
+      plus: '4 places, le seul pour un équipage complet', moins: 'le plus lent, et large pour les voies du péage de Bacar' }
   },
   // passages ouverts le temps de l'épreuve : x1, y1, z1, x2, y2, z2
   ouvertures: [
     [2546, 67, -1866, 2557, 72, -1822],   // poste de contrôle de la RN1 (deux murs, barrière, lampadaires sur la chaussée)
     [1601, 69, -50, 1605, 72, -31],       // péage de Bacar : les deux murs en chicane derrière les cabines
-    [1612, 70, -44, 1612, 73, -44]        // péage de Bacar : barrière levée qui dépasse dans la première voie
+    [1612, 70, -44, 1612, 73, -44],       // péage de Bacar : barrière levée qui dépasse dans la première voie
+    // esplanade juste après le départ : lampadaires et poteaux à lanterne à moins de 5 blocs de la trajectoire,
+    // 1 à 2 voitures sur 12 s'y bloquaient à chaque course (essais du 21/12). Un poteau par boîte : le sol reste en place.
+    [2440, 68, -2790, 2440, 71, -2790], [2443, 68, -2789, 2443, 71, -2789], [2433, 68, -2785, 2433, 70, -2785],
+    [2441, 68, -2780, 2441, 71, -2780], [2432, 68, -2777, 2432, 71, -2777], [2433, 68, -2778, 2433, 71, -2778],
+    [2438, 67, -2767, 2438, 70, -2767], [2439, 67, -2765, 2439, 70, -2765], [2438, 67, -2755, 2438, 70, -2755],
+    [2438, 67, -2752, 2438, 70, -2752], [2441, 67, -2745, 2441, 69, -2745], [2434, 67, -2740, 2434, 70, -2740],
+    [2442, 67, -2739, 2442, 69, -2739], [2437, 68, -2731, 2437, 71, -2730]
   ],
   embuscades: [1, 2, 3],
   infectes: ['spore:inf_human', 'spore:inf_human', 'spore:inf_wanderer', 'minecraft:zombie', 'minecraft:husk']
@@ -186,7 +199,8 @@ function ralV(server, q) {
   return v
 }
 
-function ralObjet(q) { return 'mts:' + RMTS.pack + '.' + q.modele + q.sub }
+function ralPack(modele) { return RALLYE.modeles[modele].pack || RMTS.pack }
+function ralObjet(q) { return 'mts:' + ralPack(q.modele) + '.' + q.modele + q.sub }
 
 function ralPoserVoiture(server, modele) {
   var pris = {}, nb = 0
@@ -195,7 +209,8 @@ function ralPoserVoiture(server, modele) {
   for (var i = 0; i < RALLYE.voituresMax; i++) if (!pris[i]) { k = i; break }
   if (k < 0) return null
   var m = RALLYE.modeles[modele], sub = m.subs[nb % m.subs.length], c = ralCase(k)
-  var v = rmtsPoser(server, modele, sub, c.x, c.y + 0.6, c.z, c.lacet)
+  var v = rmtsPoser(server, modele, sub, c.x, c.y + 0.6, c.z, c.lacet, ralPack(modele))
+  rmtsPortes(v, true)
   var q = { n: RAL.prochain++, modele: modele, sub: sub, id: rmtsId(v), caseK: k, membres: [], idx: c.i, idxAvant: c.i, sur: c.i, ecart: 0, porte: 0,
     stock: [], effets: {}, boite: {}, gel: 0, hors: 0, sens: 0, immobile: 0, pousse: 0, vide: 0, sansPilote: 0, perdue: 0, fini: 0, place: 0 }
   RAL.voitures.push(q)
@@ -426,7 +441,7 @@ function ralPaddock(ctx, s) {
   RAL.voitures.forEach(q => {
     if (q.retiree) return
     var v = ralV(server, q), c = ralCase(q.caseK)
-    if (v == null) { q.perdue = (q.perdue || 0) + 1; if (q.perdue >= 3 && !q.membres.length) { var nv = rmtsPoser(server, q.modele, q.sub, c.x, c.y + 0.6, c.z, c.lacet); q.id = rmtsId(nv); RAL_V[q.n] = nv; q.perdue = 0 } return }
+    if (v == null) { q.perdue = (q.perdue || 0) + 1; if (q.perdue >= 3 && !q.membres.length) { var nv = rmtsPoser(server, q.modele, q.sub, c.x, c.y + 0.6, c.z, c.lacet, ralPack(q.modele)); q.id = rmtsId(nv); RAL_V[q.n] = nv; q.perdue = 0 } return }
     q.perdue = 0
     var dx = v.position.x - c.x, dz = v.position.z - c.z
     if (dx * dx + dz * dz > 1.5) rmtsPlacer(v, c.x, c.y + 0.6, c.z, c.lacet)
@@ -437,7 +452,9 @@ function ralPaddock(ctx, s) {
   RAL.voitures.forEach(q => { if (!q.retiree && q.membres.length) { equipages++; assis += q.membres.length } })
   server.players.forEach(p => { if (ralValide(p)) surZone++ })
   var reste = RAL.finPaddock - s
-  if (equipages > 0 && assis >= surZone && reste > RALLYE.pretSec && s >= 30) { RAL.finPaddock = s + RALLYE.pretSec; reste = RALLYE.pretSec }
+  if (equipages > 0 && assis >= surZone && reste > RALLYE.pretSec && s >= 30) { RAL.avantAvance = RAL.finPaddock; RAL.finPaddock = s + RALLYE.pretSec; reste = RALLYE.pretSec }
+  // quelqu'un redescend pendant ce départ avancé (pour changer de voiture) : on rend le temps prévu, sinon la grille part sans lui
+  else if (RAL.avantAvance && assis < surZone) { RAL.finPaddock = RAL.avantAvance; RAL.avantAvance = 0; reste = RAL.finPaddock - s }
   if (reste == 60 && !RAL.dits.m1) { RAL.dits.m1 = true; ralRadio(server, 'Départ dans une minute à la porte du district de Longoni. Tape /rallye pour venir choisir une voiture.') }
   // affichage : assis, où on en est ; à pied sur la zone, quoi faire
   server.players.forEach(p => {
@@ -466,6 +483,8 @@ function ralVersGrille(ctx, s) {
     ctx.terminer()
     return
   }
+  // route sèche pour la course : sous la pluie les voitures glissent dans les épingles (une tempête en cours garde sa pluie)
+  if (!(server.persistentData.getLong('atheria_tempete_fin') > Date.now())) server.runCommandSilent('weather clear')
   // tirage au sort de la grille
   for (var i = equipages.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), tmp = equipages[i]; equipages[i] = equipages[j]; equipages[j] = tmp }
   equipages.forEach((q, k) => {
@@ -473,6 +492,7 @@ function ralVersGrille(ctx, s) {
     q.caseK = k; q.idx = c.i; q.idxAvant = c.i; q.sur = c.i
     if (v == null) return
     rmtsPlacer(v, c.x, c.y + 0.6, c.z, c.lacet)
+    rmtsPortes(v, false)
     rmtsDemarrer(v)
     rmtsPhares(v, true)
     if (!q.aPilote) { var p = ralJoueur(server, q.membres[0]); if (p) rmtsAsseoir(v, p, 0) }
@@ -512,7 +532,12 @@ function ralGrille(ctx, s) {
 // Renvoie les membres en ligne. Chacun à sa place : le pilote au volant, les équipiers sur un autre siège.
 function ralTenir(ctx, q, v) {
   var server = ctx.server, enLigne = ralEnLigne(server, q)
+  // protégés ici, avant tout retour : un équipage arrivé n'a plus de voiture et attendait les autres sans protection
+  // (essai du 21/12 : arrivés tués à Coconi par un dinosaure et une bande de Coupeurs)
+  enLigne.forEach(p => atheriaCineProteger(p, 3))
   if (!enLigne.length) {
+    // un équipage arrivé garde son classement même s'il se déconnecte ensuite
+    if (q.fini) return enLigne
     q.vide = (q.vide || 0) + 1
     if (q.vide >= RALLYE.absenceSec) ralAbandon(server, q, 'absent')
     return enLigne
@@ -534,7 +559,6 @@ function ralTenir(ctx, q, v) {
   q.membres.forEach((nom, k) => {
     var p = ralJoueur(server, nom)
     if (!ralValide(p)) return
-    atheriaCineProteger(p, 3)
     if (q.rangee) return
     var place = rmtsPlace(v, p)
     if (k == 0 ? place == 0 : place > 0) return
@@ -576,7 +600,15 @@ function ralTick(server, tick) {
     if (tick % 20 == q.n % 20) rmtsDemarrer(v)
     var m = RALLYE.modeles[q.modele], plafond = m.plafond
     if (typeof ralBonusVoiture === 'function') plafond = ralBonusVoiture(server, q, v, tick, plafond)
-    if (m.aide && v.throttleVar.currentValue > 0.5) rmtsPousser(v, m.aide, plafond * 0.85)
+    // Les moteurs d'origine n'ont pas tous la même allonge : l'aide prolonge chacun jusqu'à sa vitesse de pointe, à partir
+    // de « aideDes » (en dessous, c'est le moteur seul, par les roues) et seulement en ligne droite. Braquée, une voiture
+    // qui accélère fort part tout droit (le mod fait glisser selon l'accélération : avec l'aide en virage, ou avec les
+    // moteurs de la Valkyrie et de l'Evija, les voitures sortaient dans la descente vers Coconi, essais du 21/12). En
+    // virage, aucune voiture ne gagne donc plus de « antiDerive » blocs par seconde chaque seconde.
+    var braque = Math.abs(v.rudderInputVar.currentValue), vit = rmtsVitesse(v)
+    if (m.aide && braque < 10 && v.throttleVar.currentValue > 0.5 && vit >= (m.aideDes || 0)) rmtsPousser(v, m.aide, plafond)
+    if (braque > 15 && vit > 8 && q.vitAv && vit > q.vitAv + RALLYE.antiDerive / 20) v.motion.scale((q.vitAv + RALLYE.antiDerive / 20) / vit)
+    q.vitAv = rmtsVitesse(v)
     rmtsBrider(v, plafond)
     if ((tick + q.n) % 2 == 0) {
       ralProgres(q, v)
@@ -708,7 +740,7 @@ function ralCourse(ctx, s) {
         q.perdue = (q.perdue || 0) + 1
         if (q.perdue >= 3) {
           var c = ralPoint(q.sur, 0)
-          try { var nv = rmtsPoser(server, q.modele, q.sub, c.x, c.y + 0.6, c.z, c.lacet); q.id = rmtsId(nv); RAL_V[q.n] = nv; rmtsDemarrer(nv); q.gel = 40; q.perdue = 0 } catch (e) { console.error('[Atheria rallye] voiture de secours : ' + e) }
+          try { var nv = rmtsPoser(server, q.modele, q.sub, c.x, c.y + 0.6, c.z, c.lacet, ralPack(q.modele)); q.id = rmtsId(nv); RAL_V[q.n] = nv; rmtsDemarrer(nv); q.gel = 40; q.perdue = 0 } catch (e) { console.error('[Atheria rallye] voiture de secours : ' + e) }
         }
       }
       return
@@ -979,7 +1011,7 @@ ServerEvents.commandRegistry(event => {
     // opérateurs
     .then(Commands.literal('depart').requires(src => src.hasPermission(2)).executes(ctx => {
       if (!RAL.on || RAL.phase != 'paddock') return dire(ctx, 'Le paddock n\'est pas ouvert.')
-      RAL.finPaddock = Math.min(RAL.finPaddock, RAL.s + 10)
+      RAL.finPaddock = Math.min(RAL.finPaddock, RAL.s + 10); RAL.avantAvance = 0
       return dire(ctx, 'Départ avancé : grille dans 10 s.')
     }))
     .then(Commands.literal('etat').requires(src => src.hasPermission(2)).executes(ctx => {

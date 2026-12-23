@@ -90,7 +90,17 @@ ServerEvents.tick(event => {
 
   // tirage une fois par minute
   if (server.tickCount % 1200 != 600 || server.players.isEmpty()) return
+  // pas de tempête qui se lève pendant une soirée en direct (pluie sur la route du rallye, air toxique en plein spectacle)
+  if (typeof atheriaLiveEtat == 'function' && atheriaLiveEtat(server)) return
+  // ni pendant le compte à rebours de l'attaque de Longoni : les jours comptent de nouveau (Mika 22/12), et le soir de
+  // l'ouverture une tempête pouvait se lever sur les nouveaux joueurs dans le dernier quart d'heure avant l'appel à la porte
+  if (typeof atheriaSiegeAbordsOuverts == 'function' && atheriaSiegeAbordsOuverts()) return
+  // ni pendant la sirène ou la lune de sang du récit : 25 minutes de présence sur place, et la lune rouge exige un ciel dégagé
+  if (typeof atheriaEvtEnCours == 'function' && atheriaEvtEnCours(server)) return
   if (server.overworld().getDayTime() / 24000 < TEMPETE.jourMini) return
+  // 23/12 : ni le jour d'une lune de sang. Le contrôle plus bas (#lune) ne vaut qu'une fois la lune levée : une tempête
+  // partie au crépuscule la masquait toute la nuit (10 minutes de pluie de cendres pour 10 minutes de nuit).
+  if (typeof lunesDeSangCeSoir == 'function' && lunesDeSangCeSoir(server.overworld())) return
   var derniere = data.getLong('atheria_tempete_derniere')
   if (derniere && Date.now() - derniere < TEMPETE.ecartMin * 60 * 1000) return
   var sb = server.scoreboard, o = sb.getObjective('atheria')

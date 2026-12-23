@@ -35,7 +35,7 @@
        "commande": "execute as {joueur} if items entity @s container.* atheria:carnet_survivant run give @s atheria:carnet_hajar 1"
       },
       {
-       "commande": "clear {joueur} atheria:carnet_survivant 1"
+       "commande": "atheria_remise r_carnet_hajar {joueur}"
       },
       {
        "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
@@ -46,6 +46,16 @@
      ],
      "fin": true,
      "style": "accepter"
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "fin": true,
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
     }
    ],
    "actions": [
@@ -81,6 +91,54 @@
     {
      "si": {
       "tag": [
+       "choix_hajar_goblini"
+      ]
+     },
+     "aller": "partie"
+    },
+    {
+     "si": {
+      "tag": [
+       "choix_hajar_enfants"
+      ]
+     },
+     "aller": "partie"
+    },
+    {
+     "si": {
+      "tag": [
+       "choix_hajar_paf"
+      ]
+     },
+     "aller": "partie"
+    },
+    {
+     "si": {
+      "tag": [
+       "choix_hajar_fuite"
+      ]
+     },
+     "aller": "partie"
+    },
+    {
+     "si": {
+      "tag": [
+       "r_hajar_decider"
+      ]
+     },
+     "aller": "sort"
+    },
+    {
+     "si": {
+      "tag": [
+       "r_hajar_enfants"
+      ]
+     },
+     "aller": "sort"
+    },
+    {
+     "si": {
+      "tag": [
        "q_ch4_hajar"
       ]
      },
@@ -89,13 +147,169 @@
     {
      "si": {
       "tag": [
-       "chapitre_4"
+       "r_carnet_hajar",
+       "confiance_fundi"
       ]
      },
      "aller": "q_ch4_hajar"
     },
     {
+     "si": {
+      "tag": [
+       "r_carnet_hajar",
+       "q_ch4_souffle"
+      ]
+     },
+     "aller": "q_ch4_hajar"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_hajar_ouverte",
+       "confiance_fundi"
+      ]
+     },
+     "aller": "sans_carnet"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_hajar_ouverte",
+       "q_ch4_souffle"
+      ]
+     },
+     "aller": "sans_carnet"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_hajar_ouverte"
+      ]
+     },
+     "aller": "barrage"
+    },
+    {
      "aller": "repos"
+    }
+   ]
+  },
+  "sans_carnet": {
+   "texte": "T'as pas ton carnet. Reviens avec, je dessine dedans.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_pencher_la_tete"
+    }
+   ]
+  },
+  "barrage": {
+   "texte": "Le Foundi a dit pas encore. D'abord tu respires avec eux, dans le Nid. Après je te parle.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_non_de_la_tete"
+    }
+   ]
+  },
+  "sort": {
+   "lignes": [
+    {
+     "texte": "T'entends ? Ça tire, là-haut. La PAF descend."
+    },
+    {
+     "texte": "Les Comocos se réveillent. Je peux pas rester. Je pars avec qui ?"
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_remise r_hajar_decider {joueur}"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_regarder_derriere"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Je te confie aux Goblini.",
+     "si": {
+      "tag": "confiance_goblini"
+     },
+     "aller": "sort_suite",
+     "actions": [
+      {
+       "commande": "atheria_remise r_hajar_goblini {joueur}"
+      }
+     ]
+    },
+    {
+     "texte": "Reste avec les Enfants.",
+     "aller": "sort_suite",
+     "actions": [
+      {
+       "commande": "atheria_remise r_hajar_enfants {joueur}"
+      }
+     ]
+    },
+    {
+     "texte": "Je te remets à la PAF.",
+     "aller": "sort_suite",
+     "actions": [
+      {
+       "commande": "atheria_remise r_hajar_paf {joueur}"
+      }
+     ]
+    },
+    {
+     "texte": "Pars. Toute seule.",
+     "si": {
+      "tag": "confiance_fundi"
+     },
+     "aller": "sort_suite",
+     "actions": [
+      {
+       "commande": "atheria_remise r_hajar_fuite {joueur}"
+      }
+     ]
+    }
+   ]
+  },
+  "sort_suite": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "remise_refusee"
+      ]
+     },
+     "aller": "sort_trop_tard"
+    },
+    {
+     "aller": "sort_ok"
+    }
+   ]
+  },
+  "sort_ok": {
+   "texte": "D'accord. Garde le carnet. Le lac vert, c'est là-bas qu'il faut aller.",
+   "actions": [
+    {
+     "commande": "atheria_hajar_sortie {joueur}"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
+    }
+   ]
+  },
+  "sort_trop_tard": {
+   "texte": "Les tiens ont déjà choisi pour moi.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules"
+    }
+   ]
+  },
+  "partie": {
+   "texte": "Faut que j'y aille.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_regarder_derriere"
     }
    ]
   }

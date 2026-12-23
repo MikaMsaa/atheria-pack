@@ -302,6 +302,8 @@ BlockEvents.placed(event => {
   else if (id.endsWith('_bed') || id.startsWith('comforts:')) p.addTag('pose_lit')
   else if (id.endsWith('chest') || id.endsWith('barrel')) p.addTag('pose_coffre')
   else if (id.endsWith('campfire')) p.addTag('pose_feu')
+  // chapitre 5 : le camp avancé ne compte que près du campus Somaco (atheria_chapitre5.js)
+  if (typeof ch5Camp === 'function') ch5Camp(p, id, event.block)
   else if (id.endsWith('_sign') || id.includes('sign_post')) {
     // « Une tombe, pas une quête » : le panneau ne compte que posé à la station radio, quête ouverte (atheria_tombe_rayade.js).
     // Avant, n'importe quel panneau posé n'importe où et n'importe quand validait la tombe.
@@ -317,8 +319,9 @@ EntityEvents.death(event => {
   if (!killer || !killer.isPlayer()) return
   if (!ATHERIA_INFECTES.test(String(event.entity.type))) return
   var server = killer.server
-  if (atheriaRetirer(killer, 'atheria:plaque_station', 9999) > 0) {
-    atheriaHudBanniere(killer, 'danger', 'Station', '', 'Le bruit a réveillé toute la station. Tes plaques tombent en poussière.')
+  // atheria_chapitre4.js : sacs à dos compris, et les 3 stations redonnent leur plaque
+  if ((typeof plaquesTomber === 'function' ? plaquesTomber(killer) : atheriaRetirer(killer, 'atheria:plaque_station', 9999)) > 0) {
+    atheriaHudBanniere(killer, 'danger', 'Station', '', 'Le bruit a réveillé toute la station. Tes plaques tombent en poussière : il faut les reprendre aux 3 stations.')
   }
   if (killer.tags.contains('cendre_grise')) {
     atheriaCendreRetire(killer, 'Le sang de l\'infecté a lavé ta cendre. Ils te voient à nouveau.')
@@ -462,6 +465,7 @@ function atheriaEvtFin(server, id) {
   if (!e.getBoolean('actif')) return 0
   e.putBoolean('actif', false)
   e.putBoolean('fini', true)
+  if (id == 'lune_de_sang') server.runCommandSilent('ec setLunarEvent enhancedcelestials2core:default')
   atheriaHordeNettoie(server, id)
   var seuil = Math.max(10, e.getInt('ecoule') * 0.5)
   var pres = e.getCompound('presence'), val = e.getCompound('valides')
@@ -513,6 +517,22 @@ function atheriaEvtTick(server) {
     if (!e.contains('dim')) continue
     if (e.getBoolean('actif')) {
       e.putInt('ecoule', e.getInt('ecoule') + 10)
+      // 22/12 : la lune de sang du récit est une vraie lune de sang d'Enhanced Celestials (avant, seul le bandeau le disait).
+      // Elle ne se voit que par ciel dégagé : toutes les 30 s, une tempête de cendres en cours s'arrête et la pluie cesse
+      // (elle ne revient pas avant la fin de la soirée). 10 s plus tard, une fois la nuit tombée, la lune est posée.
+      if (id == 'lune_de_sang' && e.getInt('ecoule') % 30 == 10) {
+        if (typeof atheriaTempeteFin === 'function' && server.persistentData.getLong('atheria_tempete_fin')) atheriaTempeteFin(server)
+        server.runCommandSilent('weather clear 36000')
+      }
+      // Posée une seule fois (reposée seulement si elle a disparu) : chaque pose relance la montée de la couleur, qui suit
+      // l'horloge du jeu sur 100 ticks. Sur l'horloge arrêtée de 21500 elle resterait invisible : on recule d'abord à 21000.
+      if (id == 'lune_de_sang' && e.getInt('ecoule') % 30 == 20 && typeof lunesDeSangLevee === 'function' && !lunesDeSangLevee(server.overworld())) {
+        var niv = server.overworld(), tl = niv.getDayTime(), hl = tl % 24000
+        if (hl >= 13000) {
+          if (hl > 21000) niv.setDayTime(tl - (hl - 21000))
+          server.runCommandSilent('ec setLunarEvent enhancedcelestials2defaultlunarevents:blood_moon')
+        }
+      }
       var pres = e.getCompound('presence'), morts = e.getCompound('morts')
       server.players.forEach(p => {
         if (!atheriaCompte(p)) return
@@ -523,7 +543,7 @@ function atheriaEvtTick(server) {
       if (e.getInt('ecoule') % 60 === 0) {
         var presents = 0
         server.players.forEach(p => { if (atheriaCompte(p) && p.isAlive() && atheriaDansLieu(e, p)) presents++ })
-        if (presents > 0) atheriaHordeVague(server, id, e, presents)
+        if (presents > 0) atheriaEvtVague(server, id, e, presents)
       }
       if (e.getInt('ecoule') >= e.getInt('duree')) atheriaEvtFin(server, id)
     } else if (e.getBoolean('fini')) {
@@ -546,14 +566,21 @@ function atheriaEvtTick(server) {
 // le soleil, et les infectés de la horde qui brûlent en arrivant. Tant qu'un événement est en cours, l'horloge du jeu
 // (atheria_cycle.js) passe par ici : de jour, le soleil se couche en 10 secondes ; ensuite la nuit avance normalement,
 // puis l'aube attend la fin de l'événement (« Le jour se lève sur le Refuge »). Renvoie vrai quand l'heure est tenue ici.
+// 22/12 : une soirée démarrée en toute fin de nuit restait figée à cette heure-là (lune couchée, lueur de l'aube, infectés
+// qui brûlent après 23460) : l'horloge revient à 21500, l'heure où l'aube attend.
 function atheriaEvtNuit(server, level) {
-  var actif = false, d = server.persistentData
-  for (var id in ATHERIA_EVT) { var k = 'atheria_evt_' + id; if (d.contains(k) && d.getCompound(k).getBoolean('actif')) actif = true }
-  if (!actif) return false
+  if (!atheriaEvtEnCours(server)) return false
   var t = level.getDayTime(), h = t % 24000
   if (h >= 13000 && h < 21500) return false
   if (h < 13000) level.setDayTime(t + Math.min(60, 13000 - h))
+  else if (h > 21500) level.setDayTime(t - (h - 21500))
   return true
+}
+// vrai pendant la sirène ou la lune de sang du récit (lu aussi par atheria_tempetes.js et atheria_survie.js)
+function atheriaEvtEnCours(server) {
+  var d = server.persistentData
+  for (var id in ATHERIA_EVT) { var k = 'atheria_evt_' + id; if (d.contains(k) && d.getCompound(k).getBoolean('actif')) return true }
+  return false
 }
 
 // ---------- 10/11 (Mika) : la horde des événements marche vers le lieu ----------
@@ -608,7 +635,10 @@ function atheriaHordePoint(server, level, e) {
   }
   return null
 }
-function atheriaHordeVague(server, id, e, presents) {
+// 22/12 : s'appelait atheriaHordeVague, comme la vague des hordes aléatoires d'atheria_hordes.js (20/12). Les fonctions sont
+// communes à tous les scripts et la dernière chargée gagne : aucune vague ne venait plus pendant la sirène ni la lune de sang,
+// avec une erreur par minute dans le journal.
+function atheriaEvtVague(server, id, e, presents) {
   var level = server.getLevel(e.getString('dim'))
   if (!level) return
   var plafond = Math.min(60, 10 + 6 * presents)

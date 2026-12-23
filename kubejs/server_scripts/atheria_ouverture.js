@@ -363,6 +363,9 @@ ServerEvents.tick(event => {
     if (!p) { delete OUV.joueurs[n]; return }
     var j = OUV.joueurs[n]
     if (!e) e = ouvEtat(s)
+    // la vidéo est lancée mais ce joueur est resté « en attente » (22/12, vu au banc : après « kubejs reload
+    // server-scripts », la commande « lancer » agit sur l'ancienne mémoire du script et personne ne sortait) : il suit
+    if (j.phase == 'attente' && e.mode == 'video') { j.phase = 'pret'; j.depuis = Date.now() }
     // reste dans sa cabane
     var c = e.cab && e.cab[n] != null ? OUV.cabanes[e.cab[n]] : null
     if (!c) { c = ouvCabane(p).c; e = ouvEtat(s) }   // place perdue (données abîmées) : on lui en redonne une
@@ -411,6 +414,9 @@ ServerEvents.commandRegistry(event => {
       if (e.mode == 'attente' && !Object.keys(OUV.joueurs).length) return dire(ctx, 'Personne dans les cases : rien n\'est lancé. Attends que les joueurs soient là (/atheria_ouverture etat).')
       ouvVeiller(s)   // dernier regroupement : personne seul au moment de la vidéo
       e = ouvEtat(s)
+      // 22/12 : l'attente dans les cases dure souvent plus qu'une journée de jeu (15 min). Sans ça, la vidéo pouvait se
+      // finir en pleine nuit et les premiers pas se faire dans le noir. Premier lancement : aube du jour en cours.
+      if (e.mode == 'attente') { try { var niv = s.overworld(); niv.setDayTime(Math.floor(niv.getDayTime() / 24000) * 24000) } catch (x) { } }
       e.mode = 'video'; e.depuis = Date.now()
       ouvEcrire(s, e)
       var n = 0, charge = []

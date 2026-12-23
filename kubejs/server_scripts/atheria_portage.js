@@ -10,7 +10,7 @@
 // On le pose tout seul (au sol, derrière soi, sur un bloc libre) quand : le porté se relève (soigné) ou meurt, le porteur
 // tombe à terre, meurt ou se déconnecte, monte à une échelle, nage, monte dans un véhicule, change de monde, ou qu'une
 // cinématique commence pour l'un des deux. Une déconnexion du porté libère le porteur.
-// Mika 7/12 : on peut porter N'IMPORTE QUEL joueur à terre, en toute circonstance (alliance ou non, 5 premières heures,
+// Mika 7/12 : on peut porter N'IMPORTE QUEL joueur à terre, en toute circonstance (alliance ou non, premières heures protégées,
 // zone sûre) : seule la main vide est exigée. Restent les empêchements physiques (déjà porté, échelle, eau, cinématique).
 var PORTAGE = {
   periode: 5,
