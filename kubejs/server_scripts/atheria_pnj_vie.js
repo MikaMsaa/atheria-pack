@@ -131,6 +131,9 @@ function vieDisponible(p) {
   if (p.isSpectator() || p.isCreative()) return false
   if (!p.tags.contains('atheria_intro_vue')) return false
   try { if (atheriaCineProtege(p)) return false } catch (x) {}
+  // pas en pleine attaque de Longoni, sur le champ de bataille : Rayek arrêtait un défenseur qui n'avait pas encore passé son
+  // contrôle et lui ouvrait son dialogue au milieu d'une vague (banc 23/12). Le clic sur lui marche toujours.
+  try { if (SIEGE_VIF.actif && siegeDansChamp(p.x, p.z)) return false } catch (x) {}
   // pas pendant l'arrivée (terrain qui charge), la vidéo d'intro ni les 6 premières secondes après la connexion
   try { if (ARRIVEE.attente[p.username]) return false } catch (x) {}
   try { if (INTRO_VIDEO.attente[p.username] || INTRO_VIDEO.video[p.username]) return false } catch (x) {}
