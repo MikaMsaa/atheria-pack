@@ -888,6 +888,7 @@ function tnRejoindre(ctx, p) {
   var d = ctx.d, n = '' + p.username
   if (d.j[n] && tnDansArene(p)) return 'Tu es déjà dans le tournoi.'
   if (p.isSleeping() || !p.isAlive()) return 'Pas maintenant.'
+  if (typeof INTRO_VIDEO !== 'undefined' && (INTRO_VIDEO.attente[n] || INTRO_VIDEO.lancee[n])) return 'Attends la fin de l\'introduction.'
   if (typeof atheriaATerre === 'function' && atheriaATerre(p)) return 'Pas quand tu es à terre.'
   if (typeof atheriaCombatDernierCoup === 'function') { try { var dc = atheriaCombatDernierCoup(n); if (dc[0] && Date.now() - dc[0] < 20000) return 'Tu viens d\'être touché par un joueur : attends 20 s.' } catch (x) {} }
   if (p.persistentData.contains('atheria_cine_jusqua') && Number(p.persistentData.getLong('atheria_cine_jusqua')) > Date.now()) return 'Attends la fin de la scène.'
@@ -931,7 +932,10 @@ atheriaLiveDeclarer('tournoi', {
     // présents dans l'arène : hors arène (déconnexion, /tp) = sortis du jeu en cours
     tnJoueurs(d).forEach(n => {
       var p = ctx.trouver(n)
-      if (!p || !tnDansArene(p)) { if (d.m && d.j[n].etat == 'vivant') tnTombeCtx(ctx, n, null); return }
+      if (!p) { if (d.m && d.j[n].etat == 'vivant') tnTombeCtx(ctx, n, null); return }
+      // sorti de l'arène par autre chose que /tournoi quitter (scène, téléportation d'un admin) : il retrouve son sac,
+      // garde ses points et peut revenir avec /tournoi
+      if (!tnDansArene(p)) { if (d.j[n].etat == 'vivant' && d.m) tnTombeCtx(ctx, n, null); if (p.persistentData.contains('atheria_tournoi_sac')) { tnSortir(ctx.server, p); ctx.action(p, 'minecraft:ender_eye', 'Tu as quitté l\'arène : ton sac t\'est rendu. /tournoi pour revenir.', 'ambre') } d.j[n].etat = 'parti'; return }
       if (p.y < 40) { if (d.j[n].etat == 'vivant') tnTombeCtx(ctx, n, null); else tnVue(ctx.server, p) }
       if (d.j[n].etat != 'vivant' && (Math.abs(p.x - 160) > 150 || Math.abs(p.z - 160) > 150 || p.y > 135)) tnVue(ctx.server, p)
     })
