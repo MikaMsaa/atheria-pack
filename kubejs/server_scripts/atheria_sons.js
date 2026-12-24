@@ -73,8 +73,9 @@ PlayerEvents.loggedOut(event => { delete SONS_ZONES.derniere['' + event.player.u
 PlayerEvents.respawned(event => { delete SONS_ZONES.derniere['' + event.player.username] })
 
 // musique des moments (soirées live, attaque, chapitre, horde) : un moment de client_scripts/atheria_sons.js, ou stop
-function atheriaSonsMusiqueTous(server, humeur) {
-  server.players.forEach(p => p.sendData('atheria_musique', { m: humeur }))
+// r (facultatif) : secondes jusqu'à la corne de la vague suivante, pour le répit de l'attaque (le client cale la chute dessus)
+function atheriaSonsMusiqueTous(server, humeur, r) {
+  server.players.forEach(p => p.sendData('atheria_musique', r == null ? { m: humeur } : { m: humeur, r: r }))
 }
 
 // Mika 22/12 : musique d'un moment lancée à la main (essai, soirée improvisée). La nuit du CHM a la sienne toute seule

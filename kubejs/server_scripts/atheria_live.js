@@ -23,10 +23,10 @@ var LIVE = {
 // « action » par défaut (convoi, barge, portes, assaut, Zamani). Elle joue sur le curseur « Musique » de chaque joueur.
 var LIVE_MUSIQUES = { marche: 'calme_soiree', puffs: 'calme_soiree', rallye: 'rallye', tournoi: 'tournoi', premiere_nuit: 'premiere_nuit', siege: 'siege_debut', chm: 'chm' }
 
-function atheriaLiveMusique(server, e, humeur) {
+function atheriaLiveMusique(server, e, humeur, r) {
   if (typeof atheriaSonsMusiqueTous !== 'function') return
   if (e) e.musique = humeur
-  atheriaSonsMusiqueTous(server, humeur)
+  atheriaSonsMusiqueTous(server, humeur, r)
 }
 
 function atheriaLiveDeclarer(nom, def) {

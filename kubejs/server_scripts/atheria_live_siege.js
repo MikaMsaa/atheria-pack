@@ -856,7 +856,7 @@ function siegeVagueFin(ctx, mobs, forcee) {
   siegeGardesGeste(ctx, SIEGE_GESTES.repit, 0.6, 60)
   d.repare = 0; d.repareProg = 0
   siegeSon(ctx, 'minecraft:entity.player.levelup', 0.7, 0.8)
-  if (typeof atheriaLiveMusique === 'function') atheriaLiveMusique(ctx.server, ctx.etat, 'siege_repit')
+  if (typeof atheriaLiveMusique === 'function') atheriaLiveMusique(ctx.server, ctx.etat, 'siege_repit', SIEGE.pauseSec - 6)   // 6 : la corne sonne à 6 s de la fin du répit (siegePauseTick)
   console.info('[Atheria siège] vague ' + (d.v + 1) + ' finie' + (forcee ? ' (temps dépassé)' : '') + ', porte ' + d.integrite + ' %' + (SIEGE_VIF.deloges ? ', ' + SIEGE_VIF.deloges + ' infecté(s) reposé(s) sur leur route' : ''))
   SIEGE_VIF.deloges = 0
 }
