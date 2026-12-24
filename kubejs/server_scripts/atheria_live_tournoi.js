@@ -62,6 +62,16 @@ function tnHasard(l) { return l[Math.floor(Math.random() * l.length)] }
 function tnMelanger(l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t } return l }
 function tnDist(a, x, z) { var dx = a.x - x, dz = a.z - z; return Math.sqrt(dx * dx + dz * dz) }
 function tnMode(p, nom) { try { p.setGameMode(TN_MODES.byName(nom, TN_MODES.SURVIVAL)) } catch (x) { console.error('[Atheria tournoi] mode : ' + x) } }
+// arène prête : la remise à neuf (datapack atheria_arene, score #etape) est finie ; elle dure environ 1 min 30
+var TN_SCORE = Java.loadClass('net.minecraft.world.scores.ScoreHolder')
+function tnArenePrete(server) {
+  try {
+    var sb = server.getScoreboard(), o = sb.getObjective('atheria_arene')
+    if (!o) return true
+    var sc = sb.getPlayerScoreInfo(TN_SCORE.forNameOnly('#etape'), o)
+    return !sc || sc.value() < 1
+  } catch (x) { return true }
+}
 function tnCmd(server, c) { server.runCommandSilent('execute in ' + TN.dim + ' run ' + c) }
 function tnFusil(id) {
   var g = TN.armes[id]
@@ -179,6 +189,7 @@ function tnApparaitre(ctx, m, nom, s, point) {
   ctx.server.runCommandSilent('effect clear ' + nom)
   ctx.server.runCommandSilent('effect give ' + nom + ' minecraft:saturation infinite 0 true')
   if (jeu.effets) jeu.effets(ctx, m, nom).forEach(ef => ctx.server.runCommandSilent('effect give ' + nom + ' ' + ef + ' true'))
+  if (typeof tnsEffetsRoue === 'function') tnsEffetsRoue(ctx, nom)
   d.j[nom].etat = 'vivant'
   if (typeof tnsApparition === 'function') tnsApparition(ctx, nom)
   m.prot[nom] = s + 3
@@ -235,6 +246,7 @@ function tnLancerJeu(ctx, s) {
   }
   d.eqPrevu = null
   m.pts0 = {}; tnJoueurs(d).forEach(n => { m.pts0[n] = d.j[n].pts | 0 })   // pour le « + ce jeu » du classement
+  m.idx = d.i
   d.m = m; d.phase = 'jeu'
   if (jeu.debut) jeu.debut(ctx, m, s, noms)
   if (!jeu.sansApparition) noms.forEach(n => tnApparaitre(ctx, m, n, s))
@@ -258,6 +270,7 @@ function tnFinJeu(ctx, s, raison) {
     lignes.push('Podium du jeu : ' + res.ordre.slice(0, 3).map((n, i) => (i + 1) + '. ' + n).join(', ') + '.')
   }
   Object.keys(m.bonus).forEach(n => { if (d.j[n]) d.j[n].pts += m.bonus[n] })
+  if (typeof tnsDoubler === 'function') tnsDoubler(ctx, m, m.idx)
   tnJoueurs(d).forEach(n => ctx.fixerScore(n, d.j[n].pts))
   if (jeu.finir) jeu.finir(ctx, m)
   tnNettoyer(ctx.server, ctx.marque)
@@ -271,6 +284,7 @@ function tnFinJeu(ctx, s, raison) {
     if (typeof tnsResultats === 'function') tnsResultats(ctx, ((lf || 0) + 0.8) * 20, m.jeu == 'finale' ? 'Le tournoi d\'Angellow' : 'Classement du tournoi',
       m.jeu == 'finale' ? 'Classement final' : 'Après ' + TN_JEUX[m.jeu].nom + ' · jeu ' + d.i + ' sur ' + d.prog.length, m.pts0,
       m.jeu == 'finale' ? 'Les 3 premiers reçoivent bons CAF, points d\'honneur et leur titre à la sortie.' : '')
+    if (m.jeu != 'finale' && typeof tnsJokerCarte === 'function') tnsJokerCarte(ctx, ((lf || 0) + 0.8 + 19) * 20)
     // après la finale, la soirée attend la fin du podium et du classement final avant de rendre chacun chez soi
     if (m.jeu == 'finale') d.reprise = Math.max(d.reprise, s + Math.ceil(lf || 0) + 20)
     if (typeof tnsBouquet === 'function') { tnsBouquet(ctx, 4, [res.camp == 'a' ? TNS_ROUGE : res.camp == 'b' ? TNS_BLEU : TNS_OR, 16777215]); tnsAcclamer(ctx, 'joie', 1) }
@@ -354,6 +368,8 @@ function tnMedailles(ctx, m, a, v, s) {
   if (m.multi[a] == 3) l.push(['Triplé', 3])
   if (m.serie[a] == 5) l.push(['Série de 5', 5])
   if (m.dernier[a] == v) { l.push(['Vengeance', 1]); m.dernier[a] = null }
+  if (typeof tnsNemesis === 'function') tnsNemesis(ctx, a, v, l)
+  m.dernierFrag = a
   l.forEach(x => tnBonus(m, a, x[1]))
   if (typeof tnsAcclamer === 'function') tnsAcclamer(ctx, 'joie', l.length ? 0.9 : 0.35)
   if (l.some(x => x[1] >= 3) && typeof tnsGeste === 'function') tnsGeste(ctx, 'rire', 2)
@@ -637,7 +653,10 @@ var TN_JEUX = {
       else if (x.phase == 'manche') {
         var pl = x.j.map(n => ctx.trouver(n))
         if (!pl[0] || !pl[1]) { tnFinaleManche(ctx, m, s, pl[0] ? x.j[0] : x.j[1]); return }
-        if (s >= x.mfin) { tnFinaleManche(ctx, m, s, pl[0].health == pl[1].health ? tnHasard(x.j) : pl[0].health > pl[1].health ? x.j[0] : x.j[1]); return }
+        if (s >= x.mfin) {
+          if (typeof tnsDrapeau === 'function') { tnsDrapeau(ctx, m, s, pl); return }
+          tnFinaleManche(ctx, m, s, pl[0].health == pl[1].health ? tnHasard(x.j) : pl[0].health > pl[1].health ? x.j[0] : x.j[1]); return
+        }
         if (s % 2 == 0) x.j.forEach(n => ctx.action(ctx.trouver(n), 'tacz:modern_kinetic_gun', x.j[0] + ' ' + x.sc[0] + ' - ' + x.sc[1] + ' ' + x.j[1] + ' · ' + (x.mfin - s) + ' s', 'ambre', (x.mfin - s) / 40))
       }
     },
@@ -932,6 +951,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
 function tnRejoindre(ctx, p) {
   var d = ctx.d, n = '' + p.username
   if (d.j[n] && tnDansArene(p)) return 'Tu es déjà dans le tournoi.'
+  p.persistentData.remove('tn_suivi_libre')
   if (p.isSleeping() || !p.isAlive()) return 'Pas maintenant.'
   if (typeof INTRO_VIDEO !== 'undefined' && (INTRO_VIDEO.attente[n] || INTRO_VIDEO.lancee[n])) return 'Attends la fin de l\'introduction.'
   if (typeof atheriaATerre === 'function' && atheriaATerre(p)) return 'Pas quand tu es à terre.'
@@ -966,6 +986,7 @@ atheriaLiveDeclarer('tournoi', {
   surPlace: (ctx, p) => !!ctx.d.j && !!ctx.d.j[p.username] && tnDansArene(p),
   podium: ctx => ctx.d.podium ? ctx.d.podium.map(n => [n]) : null,
   // pose de l'arène dès l'annonce (environ 1 min, dimension vide la première fois)
+  pret: server => tnArenePrete(server),
   preparer: ctx => { ctx.server.runCommandSilent('execute in ' + TN.dim + ' run function atheria_arene:' + (ctx.server.persistentData.getBoolean('atheria_arene_posee') ? 'remettre_a_neuf' : 'installer')); ctx.server.persistentData.putBoolean('atheria_arene_posee', true) },
   debut: ctx => {
     var d = ctx.d
@@ -982,6 +1003,8 @@ atheriaLiveDeclarer('tournoi', {
   },
   seconde: (ctx, s) => {
     var d = ctx.d
+    // la remise à neuf de l'arène (45 s après une soirée) finit par « forceload remove all » : on recharge la place
+    if (s >= (d.chargeA || 0)) { d.chargeA = s + 30; tnCmd(ctx.server, 'forceload add 128 128 191 191'); tnCmd(ctx.server, 'forceload add 96 144 111 159') }
     // présents dans l'arène : hors arène (déconnexion, /tp) = sortis du jeu en cours
     tnJoueurs(d).forEach(n => {
       var p = ctx.trouver(n)
@@ -1012,6 +1035,7 @@ atheriaLiveDeclarer('tournoi', {
       // le film du jeu d'abord (lieu, règle, équipes alignées, compte à rebours d'Angellow), puis le jeu
       var id = d.prog[d.i], jeu = TN_JEUX[id], noms = tnPresents(ctx)
       d.eqPrevu = jeu.equipes && noms.length >= (jeu.min || 2) ? tnEquipes(d, noms) : null
+      if (typeof tnsRoueTirer === 'function') tnsRoueTirer(ctx, id)
       var lp = typeof tnsPresenter === 'function' && noms.length >= (jeu.min || 2) ? tnsPresenter(ctx, id, d.i + 1, d.prog.filter(x => x != 'finale').length, noms, d.eqPrevu) : 0
       if (lp > 0) { d.phase = 'presentation'; d.lanceA = s + Math.ceil(lp); return }
       tnLancerJeu(ctx, s)
@@ -1023,6 +1047,7 @@ atheriaLiveDeclarer('tournoi', {
     m.joue.forEach(n => { var j = d.j[n]; if (j && j.etat == 'mort' && m.r[n] >= 0 && s >= m.r[n]) { var p = ctx.trouver(n); if (p && tnDansArene(p)) tnApparaitre(ctx, m, n, s) } })
     TN_JEUX[m.jeu].seconde(ctx, m, s)
     if (d.m && typeof tnsBarre === 'function') tnsBarre(ctx, d.m, s)
+    if (d.m && typeof tnsSeconde === 'function') tnsSeconde(ctx, d.m, s)
     if (d.m && d.phase == 'jeu' && s >= d.m.fin) tnFinJeu(ctx, s, 'Temps écoulé.')
     // jeu d'équipe sans adversaire : fini
     if (d.m && d.m.eq && d.m.jeu != 'sabotage' && (!d.m.eq.a.some(n => tnPresents(ctx).indexOf(n) >= 0) || !d.m.eq.b.some(n => tnPresents(ctx).indexOf(n) >= 0))) tnFinJeu(ctx, s, 'Un camp n\'a plus personne.')
@@ -1071,6 +1096,7 @@ ServerEvents.commandRegistry(event => {
     var p = cx.source.player
     if (!p) return 0
     if (!tnEtat(p.server) || !p.persistentData.contains('atheria_tournoi_spec')) return dire(p, 'Seulement pour les spectateurs du tournoi.')
+    p.persistentData.putBoolean('tn_suivi_libre', true)   // il choisit sa vue : la régie automatique le laisse faire
     if (qui == null) { try { p.setCamera(p) } catch (x) {} tnVue(p.server, p); return 1 }
     var c = null
     p.server.players.forEach(q => { if (q.username.toLowerCase() == String(qui).toLowerCase()) c = q })
@@ -1117,7 +1143,9 @@ ServerEvents.commandRegistry(event => {
   event.register(Commands.literal('tournoi').executes(rejoindre)
     .then(Commands.literal('quitter').executes(quitter))
     .then(Commands.literal('classe').then(Commands.argument('classe', Arg.WORD.create(event)).executes(cx => classe(cx, String(Arg.WORD.getResult(cx, 'classe'))))))
-    .then(Commands.literal('acheter').then(Commands.argument('objet', Arg.WORD.create(event)).executes(cx => acheter(cx, String(Arg.WORD.getResult(cx, 'objet')))))))
+    .then(Commands.literal('acheter').then(Commands.argument('objet', Arg.WORD.create(event)).executes(cx => acheter(cx, String(Arg.WORD.getResult(cx, 'objet'))))))
+    .then(Commands.literal('joker').executes(cx => { var p = cx.source.player; if (!p) return 0; var r = avecCtx(cx.source, ctx => tnsJokerPrendre(ctx, '' + p.username)); return r ? dire(p, r) : 1 }))
+    .then(Commands.literal('vote').then(Commands.argument('choix', Arg.WORD.create(event)).executes(cx => { var p = cx.source.player; if (!p) return 0; var r = avecCtx(cx.source, ctx => tnsVoter(ctx, '' + p.username, String(Arg.WORD.getResult(cx, 'choix')))); if (r) return dire(p, r); atheriaHudAction(p, 'minecraft:paper', 'Vote enregistré.', 'vert'); return 1 }))))
   // « /live tournoi … » : le nœud littéral passe avant l'argument <nom> de /live
   var lancer = (cx, mn) => { cx.source.sendSystemMessage(Text.of(atheriaLiveLancer(cx.source.server, 'tournoi', mn))); return 1 }
   var manche = (cx, quoi) => {

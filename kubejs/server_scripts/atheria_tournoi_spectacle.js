@@ -147,6 +147,7 @@ function tnsPresenter(ctx, id, numero, total, noms, eq) {
     f.plan(TNS.equipes, tnsTrajet(level, [[[131, 68.5, 160], [155, 68.5, 160]], [[131, 70, 160], [155, 70, 160]]], [162, 66.5, 160]), [162, 66.5, 160])
     f.texte(f.t - TNS.equipes + 0.3, 'Rouges : ' + eq.a.join(', ') + '. Bleus : ' + eq.b.join(', ') + '.', TNS.equipes - 0.4)
   }
+  tnsRoueFilm(ctx, f)
   tnsDecompte(ctx, f, level)
   f.noir()
   return tnsLancerTous(ctx, noms, f, 'jeu')
@@ -310,8 +311,12 @@ function tnsHudTous(ctx, o) { tnPresents(ctx).forEach(n => tnsHud(ctx.trouver(n)
 function tnsBarre(ctx, m, s) {
   var jeu = TN_JEUX[m.jeu], reste = m.fin - s, total = jeu.duree
   if (m.jeu == 'sabotage' && m.pfin) { reste = m.pfin - s; total = m.ph == 'achat' ? 15 : m.ph == 'posee' ? 40 : 105 }
-  if (m.jeu == 'finale' && m.x && m.x.mfin && m.x.phase == 'manche') { reste = m.x.mfin - s; total = 40 }
-  var base = { q: 'barre', jeu: jeu.nom, reste: Math.max(0, reste | 0), total: total, obj: m.obj || '' }
+  var obj = m.obj || ''
+  if (m.jeu == 'finale' && m.x && m.x.mfin && m.x.phase == 'manche') {
+    reste = m.x.mfin - s; total = 40
+    if (m.x.drapeauManche === m.x.n && m.x.dfin) { reste = m.x.dfin - s; total = 15; obj = 'Le drapeau est au centre : touche-le pour gagner la manche.' }
+  }
+  var base = { q: 'barre', jeu: jeu.nom, reste: Math.max(0, reste | 0), total: total, obj: obj }
   if (m.eq) { base.sa = m.sc.a | 0; base.sb = m.sc.b | 0 }
   tnPresents(ctx).forEach(n => { var o = tnsCopie(base); if (m.eq) o.camp = tnCamp(m, n); tnsHud(ctx.trouver(n), o) })
 }
@@ -343,7 +348,7 @@ function tnsChoixAchat(ctx, m, n) {
   var p = ctx.trouver(n)
   if (!p) return
   var argent = m.argent[n] | 0, reste = Math.max(1, (m.pfin - ctx.secondes) | 0)
-  var o = Object.keys(TN.magasin).map(k => { var it = TN.magasin[k]; return { nom: it[0], texte: it[2] == 'arme' ? 'Remplace ton arme principale.' : it[2] == 'gilet' ? 'Protège le torse et la tête.' : '3 grenades au plus.', prix: it[1] + ' j', cmd: 'tournoi acheter ' + k, c: it[2] == 'arme' ? 'rouge' : it[2] == 'gilet' ? 'bleu' : 'or', actif: argent >= it[1] } })
+  var o = Object.keys(TN.magasin).map(k => { var it = TN.magasin[k]; return { nom: it[0], texte: it[2] == 'arme' ? 'Arme principale.' : it[2] == 'gilet' ? 'Torse et tête.' : '3 au plus.', prix: it[1] + ' j', cmd: 'tournoi acheter ' + k, c: it[2] == 'arme' ? 'rouge' : it[2] == 'gilet' ? 'bleu' : 'or', actif: argent >= it[1] } })
   tnsHud(p, { q: 'choix', titre: 'Achats · ' + argent + ' jetons', sous: (tnCamp(m, n) == m.att ? 'Tu attaques.' : 'Tu défends.') + ' Clique pour acheter. Tu peux aussi prendre les objets du présentoir.', duree: reste, rester: true, o: o })
 }
 
@@ -365,7 +370,6 @@ function tnsInvitation(ctx) {
     if (typeof atheriaCombatDernierCoup === 'function') { var dc = atheriaCombatDernierCoup(n); if (dc && dc[0] && Date.now() - dc[0] < 20000) return }
     tnsHud(p, { q: 'choix', titre: 'Le tournoi d\'Angellow', sous: tnJoueurs(d).length + ' inscrits. Les inscriptions ferment dans ' + Math.ceil(reste / 60) + ' min.', duree: 20,
       o: [{ nom: 'Combattre', texte: 'Ton sac est mis de côté et te sera rendu à la fin. Rien n\'est perdu.', cmd: 'tournoi', c: 'or' },
-        { nom: 'Regarder', texte: 'Suivre le tournoi comme spectateur, sans combattre.', cmd: 'suivre', c: 'bleu' },
         { nom: 'Plus tard', texte: 'Fermer. /tournoi reste possible jusqu\'à la fin des inscriptions.', cmd: '', c: 'gris' }] })
   })
 }
@@ -379,4 +383,175 @@ function tnsResultats(ctx, apresTicks, titre, sous, pts0, recompense) {
   server.scheduleInTicks(Math.max(1, apresTicks | 0), () => {
     try { noms.forEach(n => { var p = server.playerList.getPlayerByName(n); if (p && tnDansArene(p)) tnsHud(p, tnsCopie(o)) }) } catch (x) { console.warn('[Atheria tournoi] classement : ' + x) }
   })
+}
+
+// ---------------------------------------------------------------- idées de la soirée : roue d'Angellow, joker, némésis, régie, drapeau de la finale, vote du public
+// La roue tourne avant les jeux 2, 4 et 6 : une règle surprise pour tout le jeu (annoncée dans le film du jeu).
+TNS.roue = [
+  { id: 'presses', nom: 'Pressés', texte: 'Tout le monde court plus vite.', effets: ['minecraft:speed infinite 1'] },
+  { id: 'plume', nom: 'Plume', texte: 'Tout le monde saute plus haut.', effets: ['minecraft:jump_boost infinite 2'] },
+  { id: 'coriaces', nom: 'Coriaces', texte: 'Les combats durent plus longtemps.', effets: ['minecraft:resistance infinite 0'] },
+  { id: 'double', nom: 'Points doubles', texte: 'Ce jeu compte double au classement.', effets: [] },
+  { id: 'rien', nom: 'Case vide', texte: 'La roue s\'arrête sur la case vide : règles normales.', effets: [] }
+]
+
+function tnsRoueTirer(ctx, id) {
+  var d = ctx.d
+  d.roue = null
+  if (id == 'finale' || [1, 3, 5].indexOf(d.i) < 0) return null
+  d.roue = tnHasard(TNS.roue).id
+  return d.roue
+}
+function tnsRoue(d) { var r = null; TNS.roue.forEach(x => { if (x.id == d.roue) r = x }); return r }
+
+// la roue dans le film : les cases défilent puis s'arrêtent
+function tnsRoueFilm(ctx, f) {
+  var r = tnsRoue(ctx.d)
+  if (!r) return
+  var t0 = Math.max(0.2, f.t - 4.2)
+  for (var k = 0; k < 7; k++) f.texte(t0 + k * 0.3, 'La roue d\'Angellow : ' + TNS.roue[k % TNS.roue.length].nom, 0.3)
+  f.titre(t0 + 2.2, r.nom.toUpperCase(), 'La roue d\'Angellow', r.texte, 2.2)
+  f.son(t0 + 2.2, 'minecraft:block.note_block.bell', 1, 1.4)
+  tnsGeste(ctx, 'six_seven', (t0 + 2.2) * 20)
+}
+
+function tnsEffetsRoue(ctx, nom) {
+  var r = tnsRoue(ctx.d)
+  if (r) r.effets.forEach(ef => ctx.server.runCommandSilent('effect give ' + nom + ' ' + ef + ' true'))
+}
+
+// joker : une fois dans la soirée, un joueur double ses points d'un jeu (choisi pendant l'entracte, par une carte)
+function tnsJokerCarte(ctx, apresTicks) {
+  var d = ctx.d, suite = d.i < d.prog.length ? TN_JEUX[d.prog[d.i]] : null
+  if (!suite || d.prog[d.i] == 'finale') return
+  var server = ctx.server, noms = tnPresents(ctx).filter(n => d.j[n] && d.j[n].joker == null)
+  server.scheduleInTicks(Math.max(1, apresTicks | 0), () => noms.forEach(n => {
+    var p = server.playerList.getPlayerByName(n)
+    if (p && tnDansArene(p)) tnsHud(p, { q: 'choix', titre: 'Ton joker', sous: 'Une seule fois dans la soirée : tes points du prochain jeu comptent double.', duree: 12,
+      o: [{ nom: 'Jouer le joker', texte: 'Sur ' + suite.nom + '.', cmd: 'tournoi joker', c: 'or' }, { nom: 'Le garder', texte: 'Pour un jeu où tu te sens plus fort.', cmd: '', c: 'gris' }] })
+  }))
+}
+function tnsJokerPrendre(ctx, n) {
+  var d = ctx.d, j = d.j[n]
+  if (!j) return 'Tu n\'es pas dans le tournoi.'
+  if (j.joker != null) return 'Ton joker est déjà joué.'
+  if (d.phase != 'entracte' && d.phase != 'presentation') return 'Le joker se joue entre deux jeux.'
+  if (d.i >= d.prog.length || d.prog[d.i] == 'finale') return 'Pas de joker pour la finale.'
+  j.joker = d.i
+  ctx.radio(n + ' joue son joker sur ' + TN_JEUX[d.prog[d.i]].nom + '.', 'Zaida :')
+  return null
+}
+
+// points doublés (joker ou roue) : appelé à la fin d'un jeu, avant l'écriture des scores ; idx = rang du jeu dans le programme
+function tnsDoubler(ctx, m, idx) {
+  var d = ctx.d, r = tnsRoue(d), tous = r && r.id == 'double'
+  tnJoueurs(d).forEach(n => {
+    var gain = (d.j[n].pts | 0) - ((m.pts0 && m.pts0[n]) | 0)
+    if (gain > 0 && (tous || (d.j[n].joker != null && d.j[n].joker == idx))) d.j[n].pts += gain
+  })
+  d.roue = null
+}
+
+// némésis : celui qui t'a mis KO 3 fois dans la soirée ; l'abattre rapporte une médaille
+function tnsNemesis(ctx, a, v, l) {
+  var d = ctx.d
+  if (!a || !v) return
+  if (!d.nem) d.nem = {}
+  var nv = d.nem[v] = d.nem[v] || {}
+  nv[a] = (nv[a] || 0) + 1
+  if (nv[a] == 3) { var pv = ctx.trouver(v); if (pv) ctx.action(pv, 'minecraft:wither_skeleton_skull', a + ' est ta némésis. Abats-le pour une médaille.', 'rouge') }
+  var na = d.nem[a]
+  if (na && (na[v] | 0) >= 3) { na[v] = 0; l.push(['Némésis abattue', 3]) }
+}
+
+// régie automatique : un spectateur sans réapparition (éliminé, hors du duel) suit le dernier joueur qui a marqué, toutes les 6 s
+function tnsRegie(ctx, m, s) {
+  if (s % 6) return
+  var d = ctx.d
+  tnPresents(ctx).forEach(n => {
+    var j = d.j[n], p = ctx.trouver(n)
+    if (!p || !j || j.etat == 'vivant' || p.persistentData.getBoolean('tn_suivi_libre')) return
+    if (m.joue.indexOf(n) >= 0 && m.r[n] !== -1) return   // il revient bientôt : il garde la vue sur son adversaire
+    // en équipe, on ne regarde que son camp (comme dans les jeux de tir : pas d'informations sur l'adversaire)
+    var camp = m.eq ? tnCamp(m, n) : null, vivants = tnVivants(ctx, m, camp)
+    if (!vivants.length) return
+    var star = m.dernierFrag && vivants.indexOf(m.dernierFrag) >= 0 ? m.dernierFrag : vivants[0], ps = ctx.trouver(star)
+    if (ps) { try { p.setCamera(ps) } catch (x) {} }
+  })
+}
+
+// drapeau de la finale : au bout des 40 s, un drapeau au centre ; le premier qui le touche gagne la manche (15 s, sinon le plus en forme)
+function tnsDrapeau(ctx, m, s, pl) {
+  var x = m.x, cx = (TN.duel[0][0] + TN.duel[1][0]) / 2, cz = (TN.duel[0][1] + TN.duel[1][1]) / 2
+  if (x.drapeauManche !== x.n) {
+    x.drapeauManche = x.n; x.dfin = s + 15
+    tnPoser(ctx, m, 'drapeau', cx, 65, cz, 'minecraft:red_banner')
+    ctx.radio('Le drapeau est au centre : le premier qui le touche gagne la manche.', 'Angellow arbitre :')
+    x.j.forEach(n => { var p = ctx.trouver(n); if (p) tnsHud(p, { q: 'medaille', nom: 'Le drapeau', pts: 'au centre' }) })
+    return false
+  }
+  for (var i = 0; i < 2; i++) if (pl[i] && tnDist(pl[i], cx, cz) < 1.6) { tnRetirer(ctx, 'drapeau'); tnFinaleManche(ctx, m, s, x.j[i], x.j[i] + ' prend le drapeau.'); return true }
+  if (s >= x.dfin) { tnRetirer(ctx, 'drapeau'); tnFinaleManche(ctx, m, s, pl[0].health == pl[1].health ? tnHasard(x.j) : pl[0].health > pl[1].health ? x.j[0] : x.j[1]); return true }
+  if (s % 2 == 0) tnCmd(ctx.server, 'particle minecraft:end_rod ' + cx + ' 70 ' + cz + ' 0.1 4 0.1 0.01 20 force')
+  return false
+}
+
+// vote du public : toutes les 2 min d'un jeu, ceux qui regardent choisissent un coup de théâtre (10 s pour voter)
+TNS.votes = [
+  { id: 'largage', nom: 'Largage', texte: 'Une caisse d\'armes tombe sur la place. Premier arrivé, premier servi.', c: 'or' },
+  { id: 'ruee', nom: 'La ruée', texte: 'Tout le monde court plus vite pendant 20 s.', c: 'rouge' },
+  { id: 'nuit', nom: 'Coupure', texte: 'Le courant saute : 8 s de quasi-nuit pour les combattants.', c: 'bleu' }
+]
+function tnsVote(ctx, m, s) {
+  var d = ctx.d
+  if (m.jeu == 'finale' || m.jeu == 'sabotage') return
+  if (!m.voteA) m.voteA = m.t0 + 120
+  if (m.vote && s >= m.vote.fin) {
+    var c = {}, best = null
+    Object.keys(m.vote.voix).forEach(n => { var k = m.vote.voix[n]; c[k] = (c[k] || 0) + 1; if (!best || c[k] > c[best]) best = k })
+    m.vote = null
+    if (best) tnsVoteAppliquer(ctx, m, s, best, c[best])
+    return
+  }
+  if (m.vote || s < m.voteA) return
+  m.voteA = s + 120
+  // ceux qui regardent pour de bon (éliminés, hors du jeu) ; jamais un joueur qui réapparaît dans 3 s
+  var regard = tnPresents(ctx).filter(n => d.j[n].etat != 'vivant' && (m.joue.indexOf(n) < 0 || m.r[n] == -1))
+  if (!regard.length) return
+  // le largage donne une arme : seulement dans les jeux où l'on ramasse des armes, jamais dans la course aux armes
+  var o = TNS.votes.filter(v => v.id != 'largage' || ['zone', 'point', 'papiers'].indexOf(m.jeu) >= 0).map(v => ({ nom: v.nom, texte: v.texte, cmd: 'tournoi vote ' + v.id, c: v.c }))
+  m.vote = { fin: s + 10, voix: {}, ids: o.map(x => x.cmd.split(' ')[2]) }
+  regard.forEach(n => tnsHud(ctx.trouver(n), { q: 'choix', titre: 'Le public décide', sous: 'Tu regardes : choisis le prochain coup de théâtre. 10 s pour voter.', duree: 10, o: o }))
+}
+function tnsVoter(ctx, n, id) {
+  var m = ctx.d.m
+  if (!m || !m.vote) return 'Pas de vote en ce moment.'
+  if (ctx.d.j[n] && ctx.d.j[n].etat == 'vivant' && m.joue.indexOf(n) >= 0) return 'Le vote est pour ceux qui regardent.'
+  if (m.vote.ids.indexOf(id) < 0) return 'Ce choix n\'est pas proposé.'
+  m.vote.voix[n] = id
+  return null
+}
+function tnsVoteAppliquer(ctx, m, s, id, nb) {
+  var v = null
+  TNS.votes.forEach(x => { if (x.id == id) v = x })
+  if (!v) return
+  ctx.radio('Le public a choisi (' + nb + ' voix) : ' + v.nom + '. ' + v.texte, 'Zaida :')
+  var vivants = tnVivants(ctx, m)
+  if (id == 'ruee') vivants.forEach(n => ctx.server.runCommandSilent('effect give ' + n + ' minecraft:speed 20 1 true'))
+  if (id == 'nuit') vivants.forEach(n => ctx.server.runCommandSilent('effect give ' + n + ' minecraft:darkness 8 0 true'))
+  if (id == 'largage') { m.largage = [159.5, 160.5]; tnPoser(ctx, m, 'largage', 159.5, 65, 160.5, 'minecraft:chest'); tnCmd(ctx.server, 'summon minecraft:firework_rocket 159.5 66 160.5 {LifeTime:30}') }
+}
+function tnsLargageSeconde(ctx, m) {
+  if (!m.largage) return
+  var pris = null
+  tnVivants(ctx, m).forEach(n => { var p = ctx.trouver(n); if (!pris && p && tnDist(p, m.largage[0], m.largage[1]) < 1.8) pris = p })
+  if (pris) { m.largage = null; tnRetirer(ctx, 'largage'); tnCaisse(ctx, pris); ctx.radio(pris.username + ' a pris le largage.', 'Zaida :') }
+  else tnCmd(ctx.server, 'particle minecraft:campfire_signal_smoke ' + m.largage[0] + ' 66 ' + m.largage[1] + ' 0.2 2 0.2 0.02 3 force')
+}
+
+// chaque seconde d'un jeu
+function tnsSeconde(ctx, m, s) {
+  tnsRegie(ctx, m, s)
+  tnsVote(ctx, m, s)
+  tnsLargageSeconde(ctx, m)
 }

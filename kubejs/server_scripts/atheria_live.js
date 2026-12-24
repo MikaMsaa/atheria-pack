@@ -224,7 +224,8 @@ ServerEvents.tick(event => {
           atheriaHudRadioTous(server, def.radio || 'semaine', def.rappel || def.annonce, def.titre + ', dans ' + mn + ' min :')
         }
       })
-      var partie = reste <= 0
+      // def.pret : la soirée attend que son lieu soit prêt (arène en cours de remise à neuf)
+      var partie = reste <= 0 && (!def.pret || def.pret(server))
       if (partie) {
         e.phase = 'encours'
         e.t0 = Date.now()
@@ -305,7 +306,7 @@ ServerEvents.commandRegistry(event => {
       var e = atheriaLiveEtat(ctx.source.server)
       if (!e) return dire(ctx, 'Aucune soirée en cours. Soirées : ' + Object.keys(LIVE.defs).join(', '))
       var sc = Object.keys(e.scores).map(k => k + ' ' + e.scores[k]).join(', ')
-      return dire(ctx, LIVE.defs[e.nom].titre + ' : ' + (e.phase == 'annonce' ? 'début dans ' + Math.ceil((e.t0 - Date.now()) / 60000) + ' min' : 'en cours depuis ' + Math.floor((Date.now() - e.t0) / 60000) + ' min') + '. Scores : ' + (sc || 'aucun') + '.')
+      return dire(ctx, LIVE.defs[e.nom].titre + ' : ' + (e.phase == 'annonce' ? (e.t0 > Date.now() ? 'début dans ' + Math.ceil((e.t0 - Date.now()) / 60000) + ' min' : 'début dès que le lieu est prêt') : 'en cours depuis ' + Math.floor((Date.now() - e.t0) / 60000) + ' min') + '. Scores : ' + (sc || 'aucun') + '.')
     }))
     .then(Commands.argument('nom', Arg.STRING.create(event))
       .then(Commands.literal('start')
