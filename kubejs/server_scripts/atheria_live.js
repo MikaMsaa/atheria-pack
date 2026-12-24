@@ -21,12 +21,12 @@ var LIVE = {
 }
 // musique de chaque soirée (moments de kubejs/client_scripts/atheria_sons.js, pistes atheria:musique.evt.* de sounds.json) :
 // « action » par défaut (convoi, barge, portes, assaut, Zamani). Elle joue sur le curseur « Musique » de chaque joueur.
-var LIVE_MUSIQUES = { marche: 'calme_soiree', puffs: 'calme_soiree', rallye: 'rallye', tournoi: 'tournoi', premiere_nuit: 'premiere_nuit', siege: 'siege_vagues', chm: 'chm' }
+var LIVE_MUSIQUES = { marche: 'calme_soiree', puffs: 'calme_soiree', rallye: 'rallye', tournoi: 'tournoi', premiere_nuit: 'premiere_nuit', siege: 'siege_debut', chm: 'chm' }
 
-function atheriaLiveMusique(server, e, humeur) {
+function atheriaLiveMusique(server, e, humeur, r) {
   if (typeof atheriaSonsMusiqueTous !== 'function') return
   if (e) e.musique = humeur
-  atheriaSonsMusiqueTous(server, humeur)
+  atheriaSonsMusiqueTous(server, humeur, r)
 }
 
 function atheriaLiveDeclarer(nom, def) {
@@ -237,7 +237,12 @@ function atheriaLiveConnexion(p) {
   var server = p.server, m = atheriaLiveMemoire(server)
   var change = atheriaLivePayer(p, m)
   var en = atheriaLiveEtat(server)
-  if (en && en.phase == 'encours' && en.musique && typeof atheriaSonsMusiqueTous === 'function') server.scheduleInTicks(200, () => p.sendData('atheria_musique', { m: en.musique }))
+  if (en && en.phase == 'encours' && en.musique && typeof atheriaSonsMusiqueTous === 'function') server.scheduleInTicks(200, () => {
+    // une soirée peut avoir une musique par joueur (rallye : celle de la course pour un équipier revenu en pleine épreuve)
+    var def = LIVE.defs[en.nom], m = en.musique
+    try { if (def && def.musiqueDe) m = def.musiqueDe(p) || m } catch (e) { }
+    p.sendData('atheria_musique', { m: m })
+  })
   var vues = String(p.persistentData.getString('atheria_live_vues') || '').split(',').filter(x => x)
   var manquees = m.soirees.filter(s => s.presents.indexOf(p.username) < 0 && vues.indexOf(String(s.fin)) < 0)
   m.soirees.forEach(s => { if (vues.indexOf(String(s.fin)) < 0) vues.push(String(s.fin)) })

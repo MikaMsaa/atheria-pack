@@ -329,11 +329,18 @@ ServerEvents.tick(event => {
   routeEtat.tick++
   var server = event.server
   if (routeEtat.tick % ROUTE.moteurPeriode == 0) {
+    var entendus = {}
     server.players.forEach(joueur => {
       var siege = joueur.getVehicle()
       if (siege == null || ('' + siege.getType()).indexOf('mts') < 0) return
       var v = routeVehiculeProche(joueur, 12)
-      if (v != null && v.enginesRunning) bruitAttirer(joueur.level, joueur.x, joueur.y, joueur.z, joueur.tags.contains('skill_bricolage_3') ? ROUTE.moteurPortee * 0.65 : ROUTE.moteurPortee, 'moteur')
+      if (v == null || !v.enginesRunning) return
+      // un seul bruit par véhicule, pas un par passager ; aucun pour une voiture du rallye (route fermée, et les infectés
+      // attirés n'arrivaient qu'après son passage, sur la route des voitures suivantes)
+      var id = '' + v.uniqueUUID
+      if (entendus[id] || (typeof vcleRallye === 'function' && vcleRallye(server, id))) return
+      entendus[id] = true
+      bruitAttirer(joueur.level, joueur.x, joueur.y, joueur.z, joueur.tags.contains('skill_bricolage_3') ? ROUTE.moteurPortee * 0.65 : ROUTE.moteurPortee, 'moteur')
     })
   }
   if (routeEtat.tick % ROUTE.meutePeriode == 0) {

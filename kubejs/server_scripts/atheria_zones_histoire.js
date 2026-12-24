@@ -132,6 +132,9 @@ ServerEvents.tick(event => {
     // arrivée protégée, vidéo d'intro ou cinématique : le joueur est tenu en place ailleurs
     if ((typeof ARRIVEE !== 'undefined' && ARRIVEE.attente[p.username]) || (typeof INTRO_VIDEO !== 'undefined' && INTRO_VIDEO.attente[p.username]) ||
       (typeof atheriaCineProtege === 'function' && atheriaCineProtege(p))) return
+    // équipage du rallye : la course le tient. Sa protection de 3 s ne suffisait pas : serveur ralenti, elle tombait, et les
+    // pilotes pas encore passés au contrôle étaient sortis de voiture en pleine course et renvoyés au hameau (banc 23/12)
+    if (typeof ralDe === 'function' && ralDe(p.username) != null) return
     var pd = p.persistentData, fermee = null
     for (var i = 0; i < ZONES_HISTOIRE.length; i++) {
       var z = ZONES_HISTOIRE[i]
@@ -153,7 +156,9 @@ ServerEvents.tick(event => {
       pd.putBoolean('atheria_zone_ok', true)
       return
     }
-    if (p.isPassenger()) p.stopRiding()
+    // descente propre d'un véhicule : sorti par stopRiding seul, le joueur était ramené à côté de sa voiture au tick suivant
+    // par Immersive Vehicles, et le serveur tombait si le secteur de la voiture se déchargeait entre-temps (banc 23/12)
+    if (p.isPassenger()) { if (typeof rmtsFaireDescendre === 'function') rmtsFaireDescendre(p); if (p.isPassenger()) p.stopRiding() }
     var sx = pd.getDouble('atheria_zone_x'), sy = pd.getDouble('atheria_zone_y'), sz = pd.getDouble('atheria_zone_z')
     if (pd.getBoolean('atheria_zone_ok') && (sx - p.x) * (sx - p.x) + (sz - p.z) * (sz - p.z) < 48 * 48 && sy > -60) p.teleportTo(sx, sy, sz)
     else {

@@ -70,6 +70,7 @@ function chmSol(level, x, z) {
   return y
 }
 function chmTp(server, p, x, y, z, tangage) {
+  if (p.isPassenger() && typeof rmtsFaireDescendre === 'function') rmtsFaireDescendre(p)   // descente propre d'un véhicule (atheria_rallye_mts.js)
   server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + x + ' ' + y + ' ' + z + ' ' + p.getYaw().toFixed(1) + ' ' + tangage)
 }
 function chmJoueurs(ctx) { return ctx.joueurs().filter(p => !atheriaLiveFaux(p) && chmDans(p.x, p.z, CHM.zone)) }

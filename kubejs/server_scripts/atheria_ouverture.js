@@ -233,7 +233,9 @@ function ouvDansCabane(p, c) {
 
 function ouvRetenir(p) {
   p.addTag('atheria_ouverture_retenu')
-  p.server.runCommandSilent('gamemode adventure ' + p.username)
+  // changement direct, pas la commande « gamemode » : elle écrivait « Votre mode de jeu a été changé » dans le chat du
+  // joueur, à l'entrée dans la case puis au réveil (vrai client, 24/12)
+  p.setGameMode('adventure')
   ouvAttribuer(p)
   ouvPlacer(p)
   ouvPorte(p.server, ouvCabane(p).c, false)
@@ -276,7 +278,7 @@ function atheriaOuvertureLiberer(p, raison) {
   p.removeTag('atheria_ouverture_retenu')
   p.addTag('atheria_ouverture_libre')
   p.server.runCommandSilent('scoreboard players set ' + n + ' ' + OUV.video + ' 0')
-  p.server.runCommandSilent('gamemode survival ' + n)
+  p.setGameMode('survival')
   // l'arrivée normale ne rejouera ni la vidéo d'intro ni le zoom (atheria_intro_video.js)
   p.persistentData.putBoolean('atheria_intro_lancee', true)
   p.persistentData.putBoolean('atheria_intro_commencee', true)
@@ -297,7 +299,7 @@ PlayerEvents.loggedIn(event => {
   var p = event.player
   if (!atheriaOuvertureRetient(p)) {
     // libéré d'avance mais resté en aventure (arrêt du serveur au mauvais moment)
-    if (p.tags.contains('atheria_ouverture_retenu')) { p.removeTag('atheria_ouverture_retenu'); p.removeTag('atheria_muet'); p.server.runCommandSilent('gamemode survival ' + p.username) }
+    if (p.tags.contains('atheria_ouverture_retenu')) { p.removeTag('atheria_ouverture_retenu'); p.removeTag('atheria_muet'); p.setGameMode('survival') }
     return
   }
   ouvRetenir(p)
@@ -403,9 +405,13 @@ ServerEvents.commandRegistry(event => {
       if (e.mode == 'off' || !e.mode) { e.cab = {}; e.place = {}; e.rang = {}; e.seq = 0 }
       e.mode = 'attente'; e.cab = e.cab || {}; delete e.depuis
       ouvEcrire(s, e)
+      // une répétition faite avant (compte à rebours, attaque d'essai) ne doit pas bloquer celui du vrai soir
+      var efface = false
+      try { efface = typeof atheriaSiegeRemettre === 'function' && atheriaSiegeRemettre(s) } catch (x) { console.error('[Atheria ouverture] siège : ' + x) }
       var n = 0
       s.players.forEach(p => { if (atheriaOuvertureRetient(p) && !OUV.joueurs[p.username]) { ouvRetenir(p); n++ } })
-      return dire(ctx, 'Ouverture du jour 1 activée : les nouveaux joueurs se réveillent enfermés dans les cabanes du hameau (' + n + ' déjà en ligne). Quand tout le monde est là : /atheria_ouverture lancer')
+      return dire(ctx, 'Ouverture du jour 1 activée : les nouveaux joueurs se réveillent enfermés dans les cabanes du hameau (' + n + ' déjà en ligne). Quand tout le monde est là : /atheria_ouverture lancer'
+        + (efface ? ' Le compte à rebours et l\'attaque d\'essai d\'avant sont effacés : le compte à rebours partira à la sortie des cases.' : ''))
     }))
     .then(Commands.literal('lancer').executes(ctx => {
       var s = ctx.source.server, e = ouvEtat(s)
@@ -416,7 +422,11 @@ ServerEvents.commandRegistry(event => {
       e = ouvEtat(s)
       // 22/12 : l'attente dans les cases dure souvent plus qu'une journée de jeu (15 min). Sans ça, la vidéo pouvait se
       // finir en pleine nuit et les premiers pas se faire dans le noir. Premier lancement : aube du jour en cours.
-      if (e.mode == 'attente') { try { var niv = s.overworld(); niv.setDayTime(Math.floor(niv.getDayTime() / 24000) * 24000) } catch (x) { } }
+      if (e.mode == 'attente') {
+        try { var niv = s.overworld(); niv.setDayTime(Math.floor(niv.getDayTime() / 24000) * 24000) } catch (x) { }
+        // même raison qu'à « activer » : un essai d'attaque fait entre « activer » et ce premier « lancer »
+        try { if (typeof atheriaSiegeRemettre === 'function') atheriaSiegeRemettre(s) } catch (x) { console.error('[Atheria ouverture] siège : ' + x) }
+      }
       e.mode = 'video'; e.depuis = Date.now()
       ouvEcrire(s, e)
       var n = 0, charge = []
@@ -467,4 +477,58 @@ ServerEvents.commandRegistry(event => {
       if (libres.length && e.mode == 'attente') t += '\nEn ligne mais PAS dans une case (ne verront pas la vidéo) : ' + libres.join(', ')
       return dire(ctx, t)
     })))
+})
+
+// Remise à neuf du jour 1 : seuls les blocs de la carte sont reposés, pas les entités. Un corps de joueur d'avant
+// l'ouverture (bêta, répétition) restait donc sur la carte avec son contenu, et passé 30 minutes n'importe qui peut le
+// fouiller. Une fois la saison ouverte, il disparaît dès que son tronçon se charge. Les corps d'après l'ouverture restent.
+var OUV_MENAGE = { avant: global.atheriaSaisonDate(0, 0) }
+EntityEvents.spawned('corpse:corpse', event => {
+  try {
+    var e = event.entity, t = e.nbt.getCompound('Death').getLong('Timestamp')
+    if (Date.now() < OUV_MENAGE.avant || t <= 0 || t >= OUV_MENAGE.avant) return
+    event.server.scheduleInTicks(1, () => { if (!e.isRemoved()) e.discard() })
+    console.info('[Atheria ouverture] corps de joueur d\'avant l\'ouverture retiré en ' + Math.floor(e.x) + ' ' + Math.floor(e.y) + ' ' + Math.floor(e.z))
+  } catch (x) { }
+})
+
+// Remise à neuf du jour 1, suite : la porte du district. Ses battants tiennent par 2 colles Create, qui sont des entités,
+// et sa fonction de pose (datapack atheria_porte_district) ne les voit pas tant que le serveur est vide : il est en pause,
+// les blocs se chargent à la demande mais pas les entités. Lancée depuis la console, elle ajoute 2 colles sans retirer
+// les anciennes ni un battant resté en mouvement. Avec des données neuves, elle part donc une fois, à la première
+// connexion, zone et entités chargées, et son résultat est contrôlé. Sans le datapack (banc), rien ne se passe.
+// La même pose corrige une porte remise par ses régions alors que ses colles sont restées ailleurs (panneau d'un bloc du 20/12).
+var OUV_PORTE = { zone: '2464 -2962 2508 -2952', troncons: [[154, -186], [155, -186], [156, -186], [154, -185], [155, -185], [156, -185]], enCours: false }
+function atheriaOuverturePorte(server, essai) {
+  var level = server.overworld(), CP = Java.loadClass('net.minecraft.world.level.ChunkPos')
+  var finir = () => { server.runCommandSilent('forceload remove ' + OUV_PORTE.zone); OUV_PORTE.enCours = false }
+  if (!OUV_PORTE.troncons.every(t => level.areEntitiesLoaded(CP.asLong(t[0], t[1])))) {
+    if (essai < 12) server.scheduleInTicks(50, () => atheriaOuverturePorte(server, essai + 1))
+    else { finir(); console.warn('[Atheria ouverture] porte du district : zone pas chargée après 30 s, nouvel essai à la prochaine connexion') }
+    return
+  }
+  // dans la boîte de la porte : les x des colles, ou des battants en mouvement
+  var voir = type => level.getEntities().filter(e => ('' + e.type).indexOf(type) >= 0 && e.x > 2464 && e.x < 2509 && e.z > -2962 && e.z < -2951).map(e => Math.floor(e.x))
+  var avant = voir('create:super_glue').length
+  server.runCommandSilent('function atheria_porte:poser')
+  // la fonction pose la porte ouverte, puis le mécanisme la referme (6 s mesurées) : pendant le trajet les colles voyagent
+  // dans les battants et ne se comptent pas, d'où un contrôle toutes les 5 s, 4 fois au plus
+  var controler = reste => server.scheduleInTicks(100, () => {
+    var colles = voir('create:super_glue'), enRoute = voir('contraption').length
+    if ((colles.length != 2 || enRoute) && reste > 1) { controler(reste - 1); return }
+    finir()
+    if (colles.length != 2 || enRoute) { console.warn('[Atheria ouverture] porte du district : ' + colles.length + ' colle(s) et ' + enRoute + ' battant(s) en mouvement après 20 s, nouvel essai à la prochaine connexion'); return }
+    server.persistentData.putBoolean('atheria_porte_reposee', true)
+    // fermée : les 2 battants se touchent au milieu (colles en x 2483 et 2489) ; ouverte : rangés dans les montants (2477 et 2495)
+    console.info('[Atheria ouverture] porte du district reposée, ' + (colles.every(x => x > 2479 && x < 2493) ? 'fermée' : 'ouverte') + ' (2 colles, ' + avant + ' avant)')
+  })
+  controler(4)
+}
+PlayerEvents.loggedIn(event => {
+  var server = event.server
+  if (OUV_PORTE.enCours || server.persistentData.getBoolean('atheria_porte_reposee')) return
+  if (!server.functions.get('atheria_porte:poser').isPresent()) return
+  OUV_PORTE.enCours = true
+  server.runCommandSilent('forceload add ' + OUV_PORTE.zone)
+  server.scheduleInTicks(100, () => atheriaOuverturePorte(server, 0))
 })

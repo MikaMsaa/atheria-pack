@@ -404,8 +404,10 @@ function ralBonusSeconde(server, s) {
         if (c.i > q.idx + 170) break
         if (!c.pose && s >= c.t && level.isLoaded(new ATHERIA_BP(Math.floor(c.x), Math.floor(c.y), Math.floor(c.z)))) rbPoserCaisse(server, c)
       }
-      // l'atout de la Citadel : un bonus offert à intervalle régulier
-      if (m.don && s > RAL.depart && (s - RAL.depart) % m.don == 0 && q.stock.length < m.stock) rbDonner(server, q, rbTirage(q, false), null)
+      // l'atout de la Citadel : un bonus offert à intervalle régulier. Compté en ticks depuis le départ : avec les secondes
+      // de la soirée (qui suivent l'horloge), une seconde sautée faisait perdre le bonus
+      var dons = m.don ? Math.floor((server.tickCount - RAL.tickDepart) / 20 / m.don) : 0
+      if (dons > (q.dons || 0)) { q.dons = dons; if (q.stock.length < m.stock) rbDonner(server, q, rbTirage(q, false), null) }
       // les pneus ne restent jamais à plat hors d'un effet (balle perdue, choc)
       if (!(q.effets.creve > 0)) { var v = ralV(server, q); if (v != null) rmtsCrever(v, false) }
     }

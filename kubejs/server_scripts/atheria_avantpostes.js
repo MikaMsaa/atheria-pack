@@ -149,6 +149,24 @@ function atheriaApRetirerSocle(server, so) {
   server.runCommandSilent('fill ' + (so.x - 1) + ' ' + so.y + ' ' + (so.z - 1) + ' ' + (so.x + 1) + ' ' + (so.y + 2) + ' ' + (so.z + 1) + ' minecraft:air')
 }
 
+// un socle resté debout près du point prévu (fer 3 x 3 sous une balise, à ciel ouvert), le plus proche d'abord, ou null
+// shortcut: un socle coiffé d'un bloc n'est pas retrouvé (carte des hauteurs), à revoir si une remise à neuf garde des constructions de joueurs
+function atheriaApSocleDebout(level, cx, cz, rayon) {
+  var BP = TERRAIN.BP
+  for (var d = 0; d <= rayon; d++) {
+    for (var dx = -d; dx <= d; dx++) for (var dz = -d; dz <= d; dz++) {
+      if (Math.max(Math.abs(dx), Math.abs(dz)) != d) continue
+      var x = cx + dx, z = cz + dz, haut = level.getHeight(TERRAIN.HM.MOTION_BLOCKING_NO_LEAVES, x, z)
+      for (var y = haut - 1; y >= haut - 2; y--) {   // la balise, ou le verre de couleur posé dessus
+        if (atheriaTerrainId(level.getBlockState(BP.containing(x, y, z))) != 'minecraft:beacon') continue
+        var so = { x: x, y: y - 1, z: z }
+        if (atheriaApBlocs(so).every(b => atheriaTerrainId(level.getBlockState(BP.containing(b[0], b[1], b[2]))) == b[3])) return so
+      }
+    }
+  }
+  return null
+}
+
 // pose le socle : cherche un carré plat de 5 x 5 (à défaut 3 x 3) de vrai sol au plus près du point prévu
 function atheriaApPoser(server, l, ici) {
   var cx = ici ? ici.x : l[2], cz = ici ? ici.z : l[3]
@@ -158,6 +176,18 @@ function atheriaApPoser(server, l, ici) {
     if (!ici && s.socle && level.isLoaded(TERRAIN.BP.containing(s.socle.x, s.socle.y, s.socle.z)) && atheriaSolBas(level, s.socle.x, s.socle.y, s.socle.z)) {
       atheriaApEntretien(server, l, s)
       console.info('[Atheria avant-postes] socle de ' + l[1] + ' conservé en ' + s.socle.x + ' ' + s.socle.y + ' ' + s.socle.z)
+      return
+    }
+    // données du serveur remises à neuf (jour 1) : le socle resté sur la carte est repris, caisse vidée, au lieu d'en poser un second à côté
+    var debout = !ici && !s.socle ? atheriaApSocleDebout(level, cx, cz, 36) : null
+    if (debout) {
+      s.socle = debout
+      var reste = atheriaApCaisse(server, s)
+      if (reste) { reste.clearContent(); reste.setChanged() }   // sans setChanged, le tronçon n'est pas réenregistré et le contenu revient
+      delete AP_ANNEAUX[l[0]]
+      atheriaApEntretien(server, l, s)
+      atheriaApEcrire(server, e)
+      console.info('[Atheria avant-postes] socle de ' + l[1] + ' retrouvé en ' + debout.x + ' ' + debout.y + ' ' + debout.z + ' (caisse vidée)')
       return
     }
     var pt = atheriaSolPlatProche(level, cx, cz, 2, 16) || atheriaSolPlatProche(level, cx, cz, 1, 16) || atheriaSolPlatProche(level, cx, cz, 1, 30)
@@ -558,7 +588,7 @@ function atheriaApVoyage(p) {
         if (!pt) return atheriaHudAction(q, 'minecraft:oak_boat', 'Le passeur ne trouve pas où accoster. Réessaie plus tard.', 'rouge')
         if (atheriaRetirer(q, 'atheria:bon_caf', AP.voyage.prix) !== AP.voyage.prix) return
         if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(q, 'voyage_sada', -AP.voyage.prix)
-        if (q.isPassenger()) q.stopRiding()
+        if (q.isPassenger()) { if (typeof rmtsFaireDescendre === 'function') rmtsFaireDescendre(q); if (q.isPassenger()) q.stopRiding() }
         q.teleportTo(pt.x + 0.5, pt.y, pt.z + 0.5)
         atheriaHudBanniere(q, 'info', 'Voyage', l[1], 'Le passeur te dépose au port. Le retour se fait à pied ou en véhicule.')
       })

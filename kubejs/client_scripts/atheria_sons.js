@@ -41,7 +41,7 @@ var ATHERIA_SONS_BASE = {
   },
   // moments : [boucle, pause min, pause max en ticks entre deux passages]. Une piste de Mika faite pour boucler : pause 20.
   moments: {
-    siege_vagues: [true, 400, 900], siege_boss: [true, 200, 400], siege_victoire: [false], siege_defaite: [false],
+    siege_debut: [true, 400, 900], siege_vagues: [true, 400, 900], siege_repit: [true, 200, 400], siege_boss: [true, 200, 400], siege_victoire: [false], siege_defaite: [false],
     horde: [true, 600, 1200], lune_sang: [false], chapitre: [false], premiere_nuit: [true, 1200, 2400],
     rallye: [true, 200, 400], tournoi: [true, 600, 1200], chm: [true, 400, 900], chm_hajar: [true, 200, 400], action: [true, 1200, 2400], calme_soiree: [true, 1200, 2400], fin_soiree: [false]
   },
@@ -64,7 +64,7 @@ var ATHERIA_SONS_BASE = {
 var ATHERIA_SONS = {
   zone: '', prochainLit: 0, prochainAccent: 0, dernierAccent: -1, tick: 0, dedans: false,
   humeur: '', piste: null, prochainePiste: 0, dernierePiste: '', fin: false,
-  fond: null, prochainFond: 0, dernierFond: '', menace: false, prochainIle: 0, prochaineGoutte: 0,
+  fond: null, siege: null, prochainFond: 0, dernierFond: '', menace: false, prochainIle: 0, prochaineGoutte: 0,
   reglages: null
 }
 
@@ -132,7 +132,9 @@ function atheriaSonsMenuJoue() {
 function atheriaSonsEcranMusical() {
   var e = Client.screen ? '' + Client.screen : ''
   if (/conditionalvideos|watermedia/i.test(e)) return 'video'
-  try { if (Java.loadClass('fr.atheria.accueil.client.SonChargement').protegee()) return 'chargement' } catch (x) { }
+  // protegee() repasse à faux dès le début du fondu de sortie (3 s) : on attend encore 10 s (test PC 23/12)
+  try { if (Java.loadClass('fr.atheria.accueil.client.SonChargement').protegee()) ATHERIA_SONS.chargementVu = ATHERIA_SONS.tick } catch (x) { }
+  if (ATHERIA_SONS.chargementVu && ATHERIA_SONS.tick - ATHERIA_SONS.chargementVu < 200) return 'chargement'
   return ''
 }
 function atheriaSonsPiste(id, reglage) {
@@ -181,6 +183,10 @@ function atheriaSonsIleFile(t) {
   }
 }
 
+function atheriaSonsNotreMusique() {
+  var s = ATHERIA_SONS, sm = Client.getSoundManager()
+  return !!((s.fond && sm.isActive(s.fond)) || (s.piste && sm.isActive(s.piste)) || (s.siege && s.siege.inst && sm.isActive(s.siege.inst)))
+}
 function atheriaSonsMusique(t) {
   var s = ATHERIA_SONS, mc = Client, sm = mc.getSoundManager()
   // la musique de situation du jeu (boss, etc.) se tait : c'est ce script qui la remplace
@@ -192,11 +198,13 @@ function atheriaSonsMusique(t) {
   if (ecran == 'video') {
     if (s.fond && sm.isActive(s.fond)) { sm.stop(s.fond); s.fond = null; s.prochainFond = t + 600 }
     if (s.piste && sm.isActive(s.piste)) { sm.stop(s.piste); s.piste = null; s.prochainePiste = t + 200 }
+    if (s.siege) { if (s.siege.inst) sm.stop(s.siege.inst); s.siege = null }
     return
   }
   if (ecran == 'chargement') return
   // une de nos pistes joue : toute autre musique (lune d'Enhanced Celestials, boss d'un mod...) est arrêtée
-  if (t % 20 == 0 && ((s.fond && sm.isActive(s.fond)) || (s.piste && sm.isActive(s.piste)))) { try { mc.getMusicManager().stopPlaying() } catch (e) { } }
+  if (t % 20 == 0 && atheriaSonsNotreMusique()) { try { mc.getMusicManager().stopPlaying() } catch (e) { } }
+  if (s.siege) { atheriaSiegeTick(t); return }
   if (!s.humeur) { atheriaSonsFond(t); return }
   // un moment commence pendant la musique de fond : elle laisse la place
   if (s.fond && sm.isActive(s.fond)) { sm.stop(s.fond); s.fond = null; s.prochainePiste = Math.max(s.prochainePiste, t + 20) }
@@ -212,6 +220,136 @@ function atheriaSonsMusique(t) {
   if (t < s.prochainePiste) return
   s.piste = atheriaSonsPiste('atheria:musique.evt.' + s.humeur, atheriaSonsReglages().musique_live)
   if (!s.piste) s.humeur = ''
+}
+
+// Mika 23/12 : l'attaque de Longoni joue « Pusher » (Justice feat. Gesaffelstein), qu'il a choisi, en morceaux qui
+// s'enchaînent à la mesure (113,37 BPM). Fichiers de son dossier privé, jamais dans GitHub (générateur siege_pusher.py
+// dans sources/atheria-sons-1.1). Lancement : le début du morceau, l'intro calme passe sur la cinématique d'entrée.
+// Fin de vague : l'action s'arrête net comme dans le morceau (3:00,5), le calme de 3:02-4:11 puis la montée de 4:11,
+// dont la chute (4:50) tombe sur la corne de la vague suivante. Vague : l'action en boucle (raccords cousus dans les
+// fichiers). Victoire : la fin du morceau ; défaite ou arrêt : l'arrêt net et le calme, en fondu. Sans les fichiers
+// (téléchargement raté), les anciens moments siege_* de sounds.json jouent comme avant.
+var ATHERIA_SIEGE = {
+  id: 'siege', titre: 'attaque de Longoni', essai: 'siege_repit', fins: ['victoire', 'defaite'], suite: 'action',
+  T: 529.2312,      // un temps, en ms
+  arret: 341, chute: 548,
+  corne: 114000,    // ms entre le début du répit et la corne (atheria_live_siege.js : pauseSec 120, corne à 6 s de la fin)
+  // [début dans le fichier (s), premier temps du morceau d'origine, nombre de temps]
+  cartes: {
+    debut: [[0.048, 0, 324], [171.532, 548, 220], [287.96, 176, 148], [366.294, 548, 220], [482.721, 176, 148]],
+    repit: [[0.0, 341, 427], [225.99, 176, 148], [304.324, 548, 220], [420.751, 176, 148]],
+    action: [[0.0, 548, 220], [116.428, 176, 148], [194.762, 548, 220], [311.19, 176, 148]],
+    victoire: [[0.0, 772, null]],
+    defaite: [[0.0, 341, 63]]
+  },
+  dispo: null
+}
+// Mika 23/12 : le rallye de la RN1 joue « Blood Drain -Again- » (thème d'Eltnum), qu'il a choisi, pour chaque joueur.
+// Fichiers de son dossier privé (générateur rallye_blood_drain.py). Moments envoyés joueur par joueur par le rallye :
+// rallye (paddock) : silence ; rallye_intro (10 s avant le départ) : l'intro, dont la chute de 0:10 tombe sur le vert ;
+// rallye_action (au vert) : rien si l'intro y est déjà, sinon l'action part tout de suite depuis 0:10 ; puis la boucle
+// (le morceau revient à son début vers 3:07 : raccord cousu dans le fichier) ; rallye_arrivee (ligne franchie, abandon),
+// fin ou stop : le dernier coup du morceau sur le premier temps qui vient.
+var ATHERIA_RALLYE = {
+  id: 'rallye', titre: 'rallye', essai: 'rallye_course', fins: ['fin'], suite: 'boucle',
+  T: 631.6454, arret: null, chute: 16,
+  cartes: {
+    course: [[0.112, 0, 300], [189.587, 20, 280], [366.433, 20, 280], [543.279, 20, 280]],
+    boucle: [[0.0, 16, 284], [179.373, 20, 280], [356.219, 20, 280]],
+    fin: [[0.0, 316, null]]
+  },
+  dispo: null
+}
+function atheriaSiegeDispo(A) {
+  if (A.dispo == null) {
+    try { A.dispo = !!Client.getResourceManager().getResource(Java.loadClass('net.minecraft.resources.ResourceLocation').parse('atheria:sounds/musique/' + A.id + '/' + A.essai + '.ogg')).isPresent() } catch (e) { A.dispo = false }
+    console.info('[Atheria sons] ' + A.titre + ' : ' + (A.dispo ? 'morceaux de Mika' : 'fichiers absents, anciennes pistes'))
+  }
+  return A.dispo
+}
+function atheriaSiegeJouer(nom) {
+  var s = ATHERIA_SONS, q = s.siege
+  if (q.inst) Client.getSoundManager().stop(q.inst)
+  q.nom = nom; q.coupe = null; q.t0 = Date.now(); s.piste = null
+  q.inst = atheriaSonsPiste('atheria:musique.' + q.cfg.id + '.' + nom, atheriaSonsReglages().musique_live)
+  console.info('[Atheria sons] ' + q.cfg.titre + ' : ' + nom)
+  if (!q.inst) s.siege = null   // musique des soirées à 0 : rien
+}
+// instants (ms) du fichier en cours où tombe le temps de rang `rang` dans la mesure (0 = le premier, 1 = le deuxième),
+// hors calme et montée du répit ; le plus proche de `cible` (ou le premier) parmi ceux d'après `apres`
+function atheriaSiegeCoupe(rang, apres, cible) {
+  var q = ATHERIA_SONS.siege, A = q.cfg, best = null
+  ;(A.cartes[q.nom] || []).forEach(m => {
+    for (var i = 0; i < (m[2] || 0); i++) {
+      var k = m[1] + i
+      if ((rang >= 0 && k % 4 != rang) || (A.arret != null && k >= A.arret && k < A.chute)) continue
+      var t = q.t0 + m[0] * 1000 + i * A.T
+      if (t < apres) continue
+      if (best == null || (cible == null ? t < best : Math.abs(t - cible) < Math.abs(best - cible))) best = t
+    }
+  })
+  return best
+}
+function atheriaSiegeRecu(m, corne) {
+  var s = ATHERIA_SONS, sm = Client.getSoundManager(), now = Date.now(), A = ATHERIA_SIEGE
+  if (s.fond && sm.isActive(s.fond)) { sm.stop(s.fond); s.fond = null }
+  var q = s.siege
+  if (q && q.cfg != A) { if (q.inst) sm.stop(q.inst); q = s.siege = null }
+  if (q && m == s.humeur) return   // même moment renvoyé (joueur qui revient, deuxième message) : rien ne change
+  s.humeur = m == 'stop' ? '' : m
+  var joue = q && q.inst && sm.isActive(q.inst)
+  var dansCalme = joue && q.nom == 'repit' && now < q.t0 + (A.chute - A.arret) * A.T
+  var action = joue && !dansCalme && (q.nom == 'debut' || q.nom == 'action' || q.nom == 'repit')
+  if (!q) q = s.siege = { cfg: A, nom: '', inst: null, t0: 0, coupe: null }
+  if (m == 'siege_debut') { if (!joue) atheriaSiegeJouer('debut'); return }
+  if (m == 'siege_vagues' || m == 'siege_boss') {
+    if (dansCalme && q.t0 + (A.chute - A.arret) * A.T - now > 40000) q.coupe = { t: now, vers: 'action' }   // arrivé en plein répit : la vague part sans attendre la chute
+    else if (!joue || q.nom == 'victoire' || q.nom == 'defaite') q.coupe = { t: now, vers: 'action' }
+    else if (q.coupe && q.coupe.vers == 'repit') q.coupe = null
+    return
+  }
+  if (m == 'siege_repit') {
+    if (dansCalme) return
+    var depart = now + (corne != null ? corne : A.corne) - (A.chute - A.arret) * A.T   // r envoyé par le serveur : secondes jusqu'à la corne
+    // coupe sur une mesure (≡1), sinon une demi-mesure (≡3), sinon n'importe quel temps : la chute doit tomber à 0,3 s de la corne au plus
+    if (action) { var c = null; [1, 3, -1].some(r => { var t = atheriaSiegeCoupe(r, now + 300, depart); if (t != null && (c == null || Math.abs(t - depart) < Math.abs(c - depart))) c = t; return c != null && Math.abs(c - depart) <= 300 }); depart = c || now }
+    q.coupe = { t: Math.max(now, depart), vers: 'repit' }
+    return
+  }
+  if (m == 'siege_victoire') { q.coupe = { t: (action && atheriaSiegeCoupe(0, now + 100, null)) || now, vers: 'victoire' }; return }
+  // défaite, ou soirée arrêtée : l'arrêt net et le calme en fondu ; en plein calme, on s'arrête là
+  if (action) q.coupe = { t: atheriaSiegeCoupe(1, now + 100, null) || now, vers: 'defaite' }
+  else { if (joue && q.nom != 'victoire' && q.nom != 'defaite') sm.stop(q.inst); if (!joue || (q.nom != 'victoire' && q.nom != 'defaite')) { s.siege = null; s.humeur = '' } }
+}
+function atheriaRallyeRecu(m) {
+  var s = ATHERIA_SONS, sm = Client.getSoundManager(), now = Date.now(), A = ATHERIA_RALLYE
+  if (s.fond && sm.isActive(s.fond)) { sm.stop(s.fond); s.fond = null }
+  if (s.piste && sm.isActive(s.piste)) { sm.stop(s.piste); s.piste = null }
+  var q = s.siege
+  if (q && q.cfg != A) { if (q.inst) sm.stop(q.inst); q = null }
+  var joue = q && q.inst && sm.isActive(q.inst)
+  if (!q) q = s.siege = { cfg: A, nom: '', inst: null, t0: 0, coupe: null }
+  s.humeur = m
+  if (m == 'rallye') return   // paddock : silence, l'intro part avec le film de la grille
+  if (m == 'rallye_intro') { if (!joue || q.nom == 'fin') atheriaSiegeJouer('course'); return }
+  if (m == 'rallye_action') {
+    // l'intro tombe d'elle-même sur 0:10 ; si elle n'y est pas (serveur qui rame, joueur qui revient), l'action part là
+    var chute = q.nom == 'course' ? q.t0 + A.cartes.course[0][0] * 1000 + A.chute * A.T : 0
+    if (!joue || q.nom == 'fin' || (q.nom == 'course' && now < chute - 400)) q.coupe = { t: now, vers: 'boucle' }
+    return
+  }
+  // ligne franchie, abandon, fin de soirée : le dernier coup du morceau sur le premier temps qui vient
+  if (joue && q.nom != 'fin') q.coupe = { t: atheriaSiegeCoupe(0, now + 100, null) || now, vers: 'fin' }
+  else if (!joue) { s.siege = null; s.humeur = '' }
+}
+function atheriaSiegeTick(t) {
+  var s = ATHERIA_SONS, q = s.siege, sm = Client.getSoundManager(), now = Date.now()
+  if (s.fond && sm.isActive(s.fond)) { sm.stop(s.fond); s.fond = null }
+  if (q.coupe && now >= q.coupe.t - 25) { atheriaSiegeJouer(q.coupe.vers); return }   // à ±25 ms près (un tick dure 50 ms)
+  if (q.coupe || (q.inst && sm.isActive(q.inst)) || !q.nom) return   // sans nom : attente (paddock du rallye)
+  if (q.inst && now - q.t0 < 2000) { console.warn('[Atheria sons] ' + q.cfg.titre + ' : ' + q.nom + ' ne joue pas, anciennes pistes'); q.cfg.dispo = false; s.siege = null; return }
+  if (q.cfg.fins.indexOf(q.nom) >= 0 || !q.inst) { s.siege = null; s.humeur = ''; s.prochainFond = t + Math.floor(atheriaSonsAleatoire(1200, 2400)); return }
+  atheriaSiegeJouer(q.cfg.suite)   // vague ou course très longue : la boucle repart
 }
 
 // situation du joueur pour la musique de fond ; '' = silence
@@ -252,7 +390,8 @@ function atheriaSonsMenace(p) {
 ClientEvents.tick(event => {
   var mc = Client, s = ATHERIA_SONS
   if (!mc.player || !mc.level) {
-    if (s.fond || s.piste) { try { if (s.fond) mc.getSoundManager().stop(s.fond); if (s.piste) mc.getSoundManager().stop(s.piste) } catch (e) { } }
+    if (s.fond || s.piste || s.siege) { try { if (s.fond) mc.getSoundManager().stop(s.fond); if (s.piste) mc.getSoundManager().stop(s.piste); if (s.siege && s.siege.inst) mc.getSoundManager().stop(s.siege.inst) } catch (e) { } }
+    s.siege = null; ATHERIA_SIEGE.dispo = null; ATHERIA_RALLYE.dispo = null
     s.zone = ''; s.humeur = ''; s.piste = null; s.fin = false; s.fond = null; s.prochainFond = s.tick + ATHERIA_SONS_BASE.fondPremier; s.prochainIle = s.tick + 600
     return
   }
@@ -300,6 +439,9 @@ NetworkEvents.dataReceived('atheria_musique', event => { try { atheriaSonsRecuMu
 function atheriaSonsRecuMusique(event) {
   var s = ATHERIA_SONS, m = String(event.data.getString('m') || '')
   m = ATHERIA_SONS_BASE.alias[m] || m
+  var enCours = s.siege ? s.siege.cfg : null
+  if ((/^siege_/.test(m) || (m == 'stop' && enCours == ATHERIA_SIEGE)) && atheriaSiegeDispo(ATHERIA_SIEGE)) { console.info('[Atheria sons] musique du moment : ' + m); atheriaSiegeRecu(m, event.data.contains('r') ? event.data.getDouble('r') * 1000 : null); return }
+  if ((/^rallye/.test(m) || ((m == 'stop' || m == 'fin_soiree') && enCours == ATHERIA_RALLYE)) && atheriaSiegeDispo(ATHERIA_RALLYE)) { console.info('[Atheria sons] musique du moment : ' + m); atheriaRallyeRecu(m); return }
   if (m == 'stop') {
     // on laisse finir la piste en cours plutôt que de la couper net
     if (s.piste) s.fin = true
@@ -323,8 +465,11 @@ function atheriaSonsRecuMusique(event) {
 // qui ne sont pas tout près sont coupés ; un monstre à moins de 8 blocs (à la porte) s'entend toujours.
 NativeEvents.onEvent('net.neoforged.neoforge.client.event.sound.PlaySoundEvent', event => {
   try {
-    if (ATHERIA_SONS.zone != 'refuge') return
     var s = event.getSound()
+    // test PC 23/12 : la musique de Spore (they_awaken) partait par-dessus Pusher. Une de nos pistes joue :
+    // toute autre musique est refusée avant même de démarrer (une seule musique à la fois).
+    if (s != null && String(s.getSource()).toLowerCase() == 'music' && String(s.getLocation()).indexOf('atheria:') != 0 && atheriaSonsNotreMusique()) { event.setSound(null); return }
+    if (ATHERIA_SONS.zone != 'refuge') return
     if (s == null || String(s.getSource()).toLowerCase() != 'hostile') return
     var id = String(s.getLocation())
     if (id.indexOf('ambient') < 0 && id.indexOf('growl') < 0 && id.indexOf('idle') < 0) return

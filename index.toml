@@ -1635,7 +1635,7 @@ hash = "16f5afa1e91b186270d6a91a5f432a854848c1cb0cf1c44645858a3efa9e1b16"
 
 [[files]]
 file = "config/jade/hide-entities.json"
-hash = "3741bb54a4535fb5a00fb0ee1f4386f3dd17834aebdf9e89c21fcd3307109709"
+hash = "0b542fe13b8e3182de022fdfcb5cfb228ff4107ff94796501ee5a579535bd60d"
 
 [[files]]
 file = "config/jade/jade.json"
@@ -2025,7 +2025,7 @@ hash = "2fd87badb88eca90e20d0e2a30beb4fdac903751aa1e8af306e7b986965ec598"
 
 [[files]]
 file = "config/spoiled-common.toml"
-hash = "586fdc74529e30d867411aad5773c2b86758ed495c02a70f2e7b8f029e360eb1"
+hash = "27dc68491f3a124ec41978b7aec195f316e7552ef8df6731ba7d69463e6e5c13"
 
 [[files]]
 file = "config/spore-common.toml"
@@ -3566,7 +3566,7 @@ hash = "b31c6da2e5aee8f8151d45feca6b7bdaa292d6f092e2f7d8033178dd973b777f"
 
 [[files]]
 file = "kubejs/assets/atheria/sounds.json"
-hash = "49a4358ea5d180873d907e9acb007919efb688473afbff7026dcce10a0cbf26c"
+hash = "d7db8d902032f25b8852f831f7b03902ce03b2a031ecb5ca9716d093ed7b5a6b"
 
 [[files]]
 file = "kubejs/assets/atheria/sounds/ambiance/danger_1.ogg"
@@ -3779,6 +3779,46 @@ hash = "3125fc20b5f927e3ac202f65a93ba4f3b40b55114fac712730acb181dcaa72fd"
 [[files]]
 file = "kubejs/assets/atheria/sounds/interface/sac_ouvre_3.ogg"
 hash = "3a0c9f5639af0f30fa0b490803b56bf986955d7da4764f4dcc181a01c4f9e8ce"
+
+[[files]]
+file = "kubejs/assets/atheria/sounds/musique/rallye/rallye_boucle.ogg.pw.toml"
+hash = "e5f32749170138449a916715c9cd3175e600603261b319c7f6eaedd029ff689a"
+metafile = true
+
+[[files]]
+file = "kubejs/assets/atheria/sounds/musique/rallye/rallye_course.ogg.pw.toml"
+hash = "4c9ca94ca467efc56a383ad6c331b29c3eea9b901adcb148571f8b13ed0f8dad"
+metafile = true
+
+[[files]]
+file = "kubejs/assets/atheria/sounds/musique/rallye/rallye_fin.ogg.pw.toml"
+hash = "f6706400babc898f4b0f98adb5ea75a66b79199ea030b7edeae48c9396a0b0e2"
+metafile = true
+
+[[files]]
+file = "kubejs/assets/atheria/sounds/musique/siege/siege_action.ogg.pw.toml"
+hash = "cf337dc895b4c87b78d9ac71d76467f89dbe19e1b05d1562460af32d8664a6b0"
+metafile = true
+
+[[files]]
+file = "kubejs/assets/atheria/sounds/musique/siege/siege_debut.ogg.pw.toml"
+hash = "3b83d90c10542758d9e42cad168f238364aa3e707e1a8dfcf287577ac749cdd6"
+metafile = true
+
+[[files]]
+file = "kubejs/assets/atheria/sounds/musique/siege/siege_defaite.ogg.pw.toml"
+hash = "8541a0919912eecde1736f215732714256540d35aafa1ca4bb4a31f68c1ed04c"
+metafile = true
+
+[[files]]
+file = "kubejs/assets/atheria/sounds/musique/siege/siege_repit.ogg.pw.toml"
+hash = "b946cdd011b14148230d91f3fe060677f32e8d4215b48d3d2443c3a0cc62ab67"
+metafile = true
+
+[[files]]
+file = "kubejs/assets/atheria/sounds/musique/siege/siege_victoire.ogg.pw.toml"
+hash = "246f6368fe43834425fe1d8c73b84696344277d5c2b1416f04be6c56b4a9ed08"
+metafile = true
 
 [[files]]
 file = "kubejs/assets/atheria/sounds/signal/decouverte.ogg"
@@ -5633,6 +5673,11 @@ file = "kubejs/assets/atheria/textures/quetes/survie_plan.png.mcmeta"
 hash = "bdbbf7400771a8c80815e7e2496b7083b2ed6de642bfb36962e8576262f2df36"
 
 [[files]]
+file = "kubejs/assets/atheria_accueil/sounds/chargement_musique.ogg.pw.toml"
+hash = "063c876a9ccfe2c86ea816f7bb20abe6311a13aa5d76aad84abf390c105c50f2"
+metafile = true
+
+[[files]]
 file = "kubejs/assets/atheria_hud/quetes_cibles.json"
 hash = "a6c42dbd5cebc9bc360b4fcde065979ef7224e15b1eb48e24bcc5f22a8307563"
 
@@ -6598,7 +6643,7 @@ hash = "05ede26b6dcb0e39dd9b805137a0f59d5556a7884413b474a1cd9c16b7ace085"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_reperes.js"
-hash = "d449a0da3a1d2546e1f01a5caba0a1648de69e85916cb936c3165215bacd05df"
+hash = "1c0f317a6687250d3203288c70dd131b6613ad850acd5abc7a95954063e7c793"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_shader_verrou.js"
@@ -6606,7 +6651,7 @@ hash = "35244559f63aee8a65e7aaea29393ab9f4fb9f916ddd1cbf7d7b205cf84df8c1"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_sons.js"
-hash = "850c1639384b08a2eaff9b0616855c83e9b19fa631b419713b70271b0429e2fd"
+hash = "22882223fc3b5c69e2f78f747d7ac82e4e44581dc4988c7dd1e79056d643fbed"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_stimpack.js"
@@ -17406,7 +17451,7 @@ hash = "e2184b8c966018afc0a2e3436b389f006eda706e7148f4b176a9758c2ac23c31"
 
 [[files]]
 file = "mods/atheria-maj.jar"
-hash = "fe6141a2ba21ab94080c2986a30e300843890f72aa7042d61cfb7233b5faaea6"
+hash = "9514a0e5e9a47880d27c495201c77c532a1cbb4474987e569506de4468b99f53"
 
 [[files]]
 file = "mods/atheria-monde.jar"
@@ -17421,16 +17466,16 @@ file = "mods/atheria-vehicules-9.jar"
 hash = "c6c48ec10a0c6daf26a604e646a080194c8dfedaaa20cce7d33825777502ce28"
 
 [[files]]
-file = "mods/atheria_accueil-1.0.14.jar"
-hash = "f42dfc18ef985ce5cd1565bfb7fa9228e8358651fc8cfd5401efd54efd0499f2"
+file = "mods/atheria_accueil-1.0.15.jar"
+hash = "9e7961ea85836813f9dc6bdc1bd440a23afc5f4a901751c048df2380d1975373"
 
 [[files]]
 file = "mods/atheria_admin-1.0.1.jar"
 hash = "f7de45ec78a54f04bcb1e88d3586809249211b71d0ce589e8189dcd8c870f748"
 
 [[files]]
-file = "mods/atheria_correctifs-1.0.13.jar"
-hash = "7c180f3013cfe2dbe193b5cd2b3fd524081839c692e2b0676d89adf98966351a"
+file = "mods/atheria_correctifs-1.0.16.jar"
+hash = "e5589bcfd831d550ba2a9e51452eb853a648fc3493069ce8632bc29376842c22"
 
 [[files]]
 file = "mods/atheria_emotes-1.0.5.jar"
@@ -18487,7 +18532,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "03814aed3310d787a2ec2b56ffd889fd4bee679da69388727db7f21021c23c9d"
+hash = "e69895af54227c2d445d6875acfdda1027ac45c1dfa723d94605d8545fedce5d"
 preserve = true
 
 [[files]]

@@ -12,7 +12,7 @@ var SEMAINES = [
   ['marche', 'Le marché noir d\'Eniy', 'Eniy a un client « à Dubaï ». Cette semaine, il rachète le butin des infectés 50 % plus cher.'],
   ['cendres', 'Vents de cendres', 'Le vent a tourné vers l\'île. 2 fois plus de tempêtes de cendres cette semaine.'],
   ['radio', 'Hodina FM paie double', 'Ça capte bien cette semaine : les contrats du jour de Hodina FM payent 50 % de plus.'],
-  ['cargaison', 'Cargaison supplémentaire', 'Les contrebandiers ont un bateau en plus. Une caisse de plus dimanche à 20 h.']
+  ['cargaison', 'Cargaison supplémentaire', 'Les contrebandiers ont un bateau en plus. Une caisse de plus dimanche à 20 h, heure de Paris.']
 ]
 
 function atheriaSemaineInfo() {

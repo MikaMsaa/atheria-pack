@@ -16,7 +16,8 @@ var RMTS = {
   K: 7,
   pack: 'atheriavh',
   moteur: 'enginefordfe428',
-  cle: 'atheria_rallye_vehicules'   // liste des voitures posées par le rallye (pour ne jamais en laisser sur la carte)
+  cle: 'atheria_rallye_vehicules',  // liste des voitures posées par le rallye (pour ne jamais en laisser sur la carte)
+  marque: 'atheria_epreuve'         // variable à 1 sur chaque voiture posée, gardée avec elle sur le disque
 }
 
 function rmtsC() {
@@ -101,10 +102,24 @@ function rmtsPoser(server, modele, sub, x, y, z, lacet, pack) {
   v.addPartsPostAddition(null, null)
   rmtsMoteurPoser(v)
   rmtsVar(v, 'p_brake').setTo(1, true)
+  rmtsVar(v, RMTS.marque).setTo(1, false)
   v.isCreative = true
   rmtsPlein(v)
   rmtsNoter(server, v)
+  rmtsEveil(v, true)
   return v
+}
+
+// Voiture de l'épreuve : jamais mise en sommeil par atheria_correctifs (à partir du 1.0.16), pour que l'épreuve la retrouve
+// toujours par son identifiant, comme avant ce sommeil. Endormie, sans équipage et hors de portée de tout joueur, elle se
+// décharge avec son tronçon (banc 23/12 : introuvable 20 s après la déconnexion de son pilote, retrouvée à son retour ;
+// éveillée, trouvée pendant toute l'absence). Rien n'est gardé au redémarrage (rmtsPurger retire alors les voitures restées).
+// Sans ce mod : sans effet.
+function rmtsEveil(v, oui) {
+  try {
+    var e = Java.loadClass('fr.atheria.correctifs.SommeilVehicules').EVEILLES
+    if (oui) e.add(v.uniqueUUID); else e.remove(v.uniqueUUID)
+  } catch (err) { }
 }
 
 // Le moteur de course : celui que le modèle porte d'origine (le V8 pour les voitures de la maison ; les sportives du
@@ -160,10 +175,12 @@ function rmtsPlacer(v, x, y, z, lacet) {
 // prochain chargement. L'entité porteuse est donc retirée ici, tout de suite.
 function rmtsDetruire(server, v) {
   var id = rmtsId(v), x = v.position.x, y = v.position.y, z = v.position.z
+  rmtsEveil(v, false)
   try { rmtsSieges(v).forEach(s => { if (s.rider != null) s.removeRider() }) } catch (e) { }
   try {
     var c = rmtsC()
     server.overworld().getEntitiesWithin(AABB.of(x - 8, y - 8, z - 8, x + 8, y + 8, z + 8)).forEach(e => {
+      rmtsOterMonture(e)   // siège d'un passager encore à bord à l'instant du retrait
       if (('' + e.getType()) != 'mts:builder_existing') return
       if (('' + e.saveWithoutId(new c.Nbt()).getString('uniqueUUID')) == id) e.discard()
     })
@@ -178,7 +195,33 @@ function rmtsRetirer(server, v) {
   rmtsOublier(server, id)
 }
 
-// Après l'épreuve (ou au démarrage du serveur) : retire toute voiture encore notée. Une voiture introuvable est
+// La liste du serveur ne suffit pas : après une coupure, ou pour une voiture restée introuvable 3 fois, elle n'y est
+// plus, et la voiture restait sur la carte pour toujours (PC 24/12 : une berline d'un ancien essai sur la première case
+// de la grille, la n° 1 posée dessus, perchée à 37 degrés jusqu'au feu vert). La marque, elle, suit la voiture.
+function rmtsMarquee(v) { return v.containsVariable(RMTS.marque) && rmtsVar(v, RMTS.marque).currentValue > 0 }
+
+// Retire toute voiture d'épreuve chargée que l'épreuve en cours ne connaît pas (garder : identifiants à laisser).
+function rmtsBalayer(server, garder) {
+  var l = []
+  rmtsMonde(server).getEntitiesExtendingType(rmtsC().Phys).forEach(v => { if (v.isValid && rmtsMarquee(v) && !(garder && garder[rmtsId(v)])) l.push(v) })
+  l.forEach(v => rmtsDetruire(server, v))
+  return l.length
+}
+
+// Premier véhicule à l'arrêt, hors de garder, dont l'emprise au sol touche le rectangle de demi-côtés lx, lz autour de
+// ce point (une voiture de joueur garée là, même en travers ou à cheval sur la case) ; null s'il n'y en a pas.
+// Un véhicule qui roule ne fait que passer : il ne compte pas.
+function rmtsEtranger(server, x, y, z, lx, lz, garder) {
+  var trouve = null
+  rmtsMonde(server).getEntitiesExtendingType(rmtsC().Phys).forEach(v => {
+    if (trouve != null || !v.isValid || v.velocity > 0.05 || (garder && garder[rmtsId(v)])) return
+    var b = v.encompassingBox   // demi-côtés à 0 tant que le véhicule n'a pas vécu un tick : il compte alors par son centre
+    if (Math.abs(v.position.x - x) < lx + b.widthRadius && Math.abs(v.position.z - z) < lz + b.depthRadius && Math.abs(v.position.y - y) < 4) trouve = v
+  })
+  return trouve
+}
+
+// Après l'épreuve (ou au démarrage du serveur) : retire toute voiture encore notée, puis toute voiture marquée. Une voiture introuvable est
 // cherchée trois fois, son chunk chargé de force entre-temps, puis oubliée. À appeler toutes les 2 secondes tant que
 // la liste n'est pas vide. Renvoie le nombre de voitures encore attendues.
 function rmtsPurger(server, garder) {
@@ -198,6 +241,7 @@ function rmtsPurger(server, garder) {
     reste.push(id + ':' + x + ':' + z + ':' + (essais + 1))
   })
   rmtsListeEcrire(server, reste)
+  rmtsBalayer(server, garder)
   return reste.length
 }
 
@@ -232,8 +276,17 @@ function rmtsEstPassager(s, p) {
 // Détache le joueur de sa monture sans toucher au siège qu'elle désigne (il peut être occupé par un autre), et vide
 // la mémoire du mod pour ce joueur : sans ça, la prochaine mise en place échoue sur une attache qui n'existe plus.
 function rmtsDetacher(p) {
-  try { var b = p.getVehicle(); if (b != null && ('' + b.getType()).indexOf('mts') >= 0) b.entity = null } catch (e) { }
+  var b = null
+  try { b = p.getVehicle(); if (b != null && ('' + b.getType()).indexOf('mts') >= 0) b.entity = null } catch (e) { }
   try { rmtsC().WP.getWrapperFor(p).setRiding(null) } catch (e) { try { p.stopRiding() } catch (e2) { } }
+  rmtsOterMonture(b)
+}
+
+// La monture quittée (l'entité « siège » du mod) se retire d'elle-même au tick suivant, sauf si son tronçon cesse de tourner
+// avant (joueur téléporté dans la foulée) ou si elle vient d'être détachée : elle restait alors dans le monde, et le mod
+// la signalait en erreur au rechargement du tronçon (« Found a seat not linked to an entity », 14 à 20 par course, banc 23/12).
+function rmtsOterMonture(b) {
+  try { if (b != null && ('' + b.getType()) == 'mts:builder_seat' && b.getPassengers().isEmpty()) b.discard() } catch (e) { }
 }
 
 function rmtsSiegeDe(p) {
@@ -277,9 +330,10 @@ function rmtsAsseoir(v, p, k) {
 }
 
 function rmtsFaireDescendre(p) {
-  var s = rmtsSiegeDe(p)
+  var b = p.getVehicle(), s = rmtsSiegeDe(p)
   if (s != null) { try { s.removeRider() } catch (e) { } }
   else rmtsDetacher(p)
+  rmtsOterMonture(b)
 }
 
 // ---------- état de marche ----------

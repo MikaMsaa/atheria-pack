@@ -26,7 +26,15 @@
 var RALLYE = {
   paddockSec: 240,        // temps pour choisir sa voiture
   pretSec: 20,            // une fois tous les joueurs connectés assis, le départ est avancé
-  grilleSec: 12,          // tirage de la grille et compte à rebours
+  // La musique du rallye (Mika 23/12 : « l'action commence à 0:10 donc à partir du moment où les joueurs accélèreront
+  // elle débutera là, le début de la musique sera inclus dans la cinématique avant le départ »). Temps en millisecondes
+  // après l'envoi de l'introduction aux joueurs (moment « rallye_intro » de client_scripts/atheria_sons.js) : les 5 feux
+  // rouges s'allument tous les 2 temps du morceau (631,6 ms par temps, le premier à 112 ms : temps 6, 8, 10, 12 et 14),
+  // le vert tombe sur le 16e temps, là où l'action commence (10 218 ms). Chaque valeur = le temps du morceau + 30 ms (le
+  // son met 20 à 40 ms à démarrer chez le joueur) - 25 ms (le serveur agit au premier tick qui suit, soit 0 à 50 ms plus
+  // tard). Mesuré sur le banc le 23/12 : feux et vert à moins de 45 ms de leur temps.
+  introSansFilmMs: 1500,  // sans le film de la grille, l'introduction part 1,5 s après le tirage
+  feuxMs: [3905, 5170, 6435, 7695, 8960], vertMs: 10225,
   apresPremierSec: 180,   // la course s'arrête 3 min après le premier arrivé
   courseMaxSec: 1800,
   podiumSec: 25,
@@ -35,7 +43,9 @@ var RALLYE = {
   equipageMax: 4,
   grilleIdx: 10, grillePas: 12, grilleEcart: 2.0,   // grille : deux files, un rang tous les 12 points du tracé
   horsDist: 25, horsSec: 5, sensAlerte: 4, sensSec: 10, bloqueSec: 6, immobileAlerte: 20, immobileSec: 60,
-  absenceSec: 120, relaisSec: 10,
+  // absenceSec : un équipage entièrement déconnecté garde sa voiture, arrêtée sur la route, le temps de relancer un jeu
+  // planté (2 à 3 minutes avec ce pack) ; au-delà il est retiré de la course
+  absenceSec: 240, relaisSec: 10,
   antiDerive: 3,          // gain de vitesse permis en virage (blocs par seconde, chaque seconde)
   portes: ['Porte du district de Longoni', 'Station Total', 'Péage de Bacar', 'Camp de la RN1', 'Carrefour de Coconi'],
   ordre: ['valkyrie', 'evija', 'pantera', '037stradale', 'citadel', 'rangerover'],
@@ -81,7 +91,7 @@ var RAL_C = null
 
 function ralNeuf(marque) {
   return { on: true, phase: 'paddock', marque: marque, voitures: [], prochain: 1, finPaddock: RALLYE.paddockSec, s: 0,
-    tGrille: 0, depart: 0, tickDepart: 0, arrivees: 0, premierFini: 0, tPodium: 0, premiers: {}, poses: {}, embusques: {}, dits: {} }
+    introMs: 0, feux: 0, tickDepart: 0, arrivees: 0, premierFini: 0, tPodium: 0, premiers: {}, poses: {}, embusques: {}, dits: {} }
 }
 
 // ---------- tracé ----------
@@ -137,6 +147,18 @@ function ralDe(nom) {
     if (!q.abandon && !q.retiree && q.membres.indexOf(nom) >= 0) return q
   }
   return null
+}
+
+// Pris par le rallye : équipier, joueur amené au paddock, ou présent autour du paddock et de la grille tant que les voitures
+// ne sont pas parties. Le paddock s'ouvre à 18 blocs du poste de Rayek : sur le PC (24/12), un joueur qui n'avait pas passé
+// son contrôle y recevait le plan de repérage du fil rouge (caméra prise 9 s) et pouvait être arrêté par Rayek. Les deux
+// (atheria_pnj_vie.js, atheria_fil_rouge.js) le laissent tranquille ; le clic sur Rayek marche toujours.
+function atheriaRallyePris(p) {
+  if (!RAL.on) return false
+  if (ralDe(p.username) || p.persistentData.contains('atheria_rallye_retour')) return true
+  if (RAL.phase != 'paddock' && RAL.phase != 'grille') return false
+  var c = ralPoint(RALLYE.grilleIdx + RALLYE.grillePas * 3, 0), dx = p.x - c.x, dz = p.z - c.z
+  return dx * dx + dz * dz < RALLYE.rayonPaddock * RALLYE.rayonPaddock
 }
 
 function ralSon(server, p, son, volume, hauteur) {
@@ -202,11 +224,35 @@ function ralV(server, q) {
 function ralPack(modele) { return RALLYE.modeles[modele].pack || RMTS.pack }
 function ralObjet(q) { return 'mts:' + ralPack(q.modele) + '.' + q.modele + q.sub }
 
+// identifiants des voitures de l'épreuve en cours : celles que le ménage doit laisser
+function ralGarder() {
+  var g = {}
+  RAL.voitures.forEach(q => { if (!q.retiree && q.id) g[q.id] = true })
+  return g
+}
+
+// Case de la grille occupée par un véhicule qui n'est pas de l'épreuve (voiture de joueur garée là) : rien n'y est posé,
+// la voiture de l'épreuve resterait perchée dessus. Les opérateurs sont prévenus une fois par case.
+function ralCaseLibre(server, k) {
+  // emprise d'une voiture de l'épreuve sur sa case : 1,5 bloc de part et d'autre, 4 devant et derrière, selon le lacet
+  var c = ralCase(k), a = c.lacet * Math.PI / 180, co = Math.abs(Math.cos(a)), si = Math.abs(Math.sin(a))
+  var v = rmtsEtranger(server, c.x, c.y, c.z, co * 1.5 + si * 4, si * 1.5 + co * 4, ralGarder())
+  if (v == null) return true
+  RAL.genes = RAL.genes || {}
+  if (!RAL.genes[k]) {
+    RAL.genes[k] = 1
+    var texte = 'Rallye : un véhicule qui n\'est pas de l\'épreuve occupe la case ' + (k + 1) + ' de la grille (' + Math.floor(v.position.x) + ' ' + Math.floor(v.position.y) + ' ' + Math.floor(v.position.z) + '). Rien n\'y sera posé tant qu\'il y reste.'
+    console.warn('[Atheria rallye] ' + texte)
+    server.players.forEach(p => { if (p.hasPermissions(2)) p.tell(Text.gold(texte)) })
+  }
+  return false
+}
+
 function ralPoserVoiture(server, modele) {
   var pris = {}, nb = 0
   RAL.voitures.forEach(q => { if (!q.retiree) pris[q.caseK] = true; if (q.modele == modele) nb++ })
   var k = -1
-  for (var i = 0; i < RALLYE.voituresMax; i++) if (!pris[i]) { k = i; break }
+  for (var i = 0; i < RALLYE.voituresMax; i++) if (!pris[i] && ralCaseLibre(server, i)) { k = i; break }
   if (k < 0) return null
   var m = RALLYE.modeles[modele], sub = m.subs[nb % m.subs.length], c = ralCase(k)
   var v = rmtsPoser(server, modele, sub, c.x, c.y + 0.6, c.z, c.lacet, ralPack(modele))
@@ -431,6 +477,11 @@ function ralDescendu(ctx, q, nom) {
 function ralPaddock(ctx, s) {
   var server = ctx.server, t = ralTrace()
   ralPaddockEquipages(ctx)
+  // Au lancement, personne près de la grille : ses véhicules ne sont chargés qu'un instant après la pose des voitures.
+  // Une voiture d'épreuve oubliée est retirée dès qu'elle paraît ; une voiture libre posée sur un véhicule étranger
+  // (ou rejointe par lui) quitte sa case, et la règle suivante la repose sur une case libre.
+  rmtsBalayer(server, ralGarder())
+  RAL.voitures.forEach(q => { if (!q.retiree && !q.membres.length && !ralCaseLibre(server, q.caseK)) ralRetirerVoiture(server, q) })
   // toujours une voiture libre de chaque modèle, tant qu'il reste de la place sur la grille
   RALLYE.ordre.forEach(modele => {
     var libre = false
@@ -441,7 +492,7 @@ function ralPaddock(ctx, s) {
   RAL.voitures.forEach(q => {
     if (q.retiree) return
     var v = ralV(server, q), c = ralCase(q.caseK)
-    if (v == null) { q.perdue = (q.perdue || 0) + 1; if (q.perdue >= 3 && !q.membres.length) { var nv = rmtsPoser(server, q.modele, q.sub, c.x, c.y + 0.6, c.z, c.lacet, ralPack(q.modele)); q.id = rmtsId(nv); RAL_V[q.n] = nv; q.perdue = 0 } return }
+    if (v == null) { q.perdue = (q.perdue || 0) + 1; if (q.perdue >= 3 && !q.membres.length) { q.id = null; rmtsBalayer(server, ralGarder()); var nv = rmtsPoser(server, q.modele, q.sub, c.x, c.y + 0.6, c.z, c.lacet, ralPack(q.modele)); q.id = rmtsId(nv); RAL_V[q.n] = nv; q.perdue = 0 } return }
     q.perdue = 0
     var dx = v.position.x - c.x, dz = v.position.z - c.z
     if (dx * dx + dz * dz > 1.5) rmtsPlacer(v, c.x, c.y + 0.6, c.z, c.lacet)
@@ -455,7 +506,7 @@ function ralPaddock(ctx, s) {
   if (equipages > 0 && assis >= surZone && reste > RALLYE.pretSec && s >= 30) { RAL.avantAvance = RAL.finPaddock; RAL.finPaddock = s + RALLYE.pretSec; reste = RALLYE.pretSec }
   // quelqu'un redescend pendant ce départ avancé (pour changer de voiture) : on rend le temps prévu, sinon la grille part sans lui
   else if (RAL.avantAvance && assis < surZone) { RAL.finPaddock = RAL.avantAvance; RAL.avantAvance = 0; reste = RAL.finPaddock - s }
-  if (reste == 60 && !RAL.dits.m1) { RAL.dits.m1 = true; ralRadio(server, 'Départ dans une minute à la porte du district de Longoni. Tape /rallye pour venir choisir une voiture.') }
+  if (reste <= 60 && reste > 45 && !RAL.dits.m1) { RAL.dits.m1 = true; ralRadio(server, 'Départ dans une minute à la porte du district de Longoni. Tape /rallye pour venir choisir une voiture.') }
   // affichage : assis, où on en est ; à pied sur la zone, quoi faire
   server.players.forEach(p => {
     if (!ralValide(p)) return
@@ -483,12 +534,15 @@ function ralVersGrille(ctx, s) {
     ctx.terminer()
     return
   }
-  // route sèche pour la course : sous la pluie les voitures glissent dans les épingles (une tempête en cours garde sa pluie)
-  if (!(server.persistentData.getLong('atheria_tempete_fin') > Date.now())) server.runCommandSilent('weather clear')
+  ralCielClair(server)
   // tirage au sort de la grille
   for (var i = equipages.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), tmp = equipages[i]; equipages[i] = equipages[j]; equipages[j] = tmp }
-  equipages.forEach((q, k) => {
-    var v = ralV(server, q), c = ralCase(k)
+  // les cases libres d'abord, dans l'ordre ; une case gênée par un véhicule étranger ne sert que s'il n'en reste plus
+  var cases = [], genees = []
+  for (var n = 0; n < RALLYE.voituresMax; n++) (ralCaseLibre(server, n) ? cases : genees).push(n)
+  cases = cases.concat(genees)
+  equipages.forEach((q, rang) => {
+    var k = cases[rang], v = ralV(server, q), c = ralCase(k)
     q.caseK = k; q.idx = c.i; q.idxAvant = c.i; q.sur = c.i
     if (v == null) return
     rmtsPlacer(v, c.x, c.y + 0.6, c.z, c.lacet)
@@ -497,35 +551,90 @@ function ralVersGrille(ctx, s) {
     rmtsPhares(v, true)
     if (!q.aPilote) { var p = ralJoueur(server, q.membres[0]); if (p) rmtsAsseoir(v, p, 0) }
     // avec le spectacle, le film de la grille part tout de suite : la place est dite après lui, juste avant les feux
-    if (typeof rspGrille !== 'function') ralBanniere(server, q, 'Équipage n° ' + q.n, 'Tirage de la grille : ' + (k + 1) + (k ? 'e' : 're') + ' place sur ' + equipages.length + '. Pilote : ' + q.membres[0] + '.')
+    if (typeof rspGrille !== 'function') ralBanniere(server, q, 'Équipage n° ' + q.n, 'Tirage de la grille : ' + (rang + 1) + (rang ? 'e' : 're') + ' place sur ' + equipages.length + '. Pilote : ' + q.membres[0] + '.')
   })
   RAL.phase = 'grille'
-  RAL.tGrille = s
-  RAL.grilleSec = RALLYE.grilleSec
   RAL.nbGrille = equipages.length
-  try { if (typeof rspGrille === 'function') RAL.grilleSec = rspGrille(ctx, equipages) } catch (e) { console.error('[Atheria rallye] film de la grille : ' + e) }
+  // le film de la grille dit quand la musique doit commencer (sur son titre) ; les feux et le départ suivent la musique
+  var avant = RALLYE.introSansFilmMs
+  try { if (typeof rspGrille === 'function') avant = rspGrille(ctx, equipages) || avant } catch (e) { console.error('[Atheria rallye] film de la grille : ' + e) }
+  RAL.introMs = Date.now() + avant
+  RAL.introDit = false
+  RAL.feux = 0
   ralRadio(server, equipages.length + (equipages.length > 1 ? ' équipages' : ' équipage') + ' sur la grille. Départ dans quelques secondes.')
 }
 
+// Route sèche pour toute l'épreuve : sous la pluie les voitures glissent dans les épingles. Une tempête de cendres en
+// cours est arrêtée par sa propre fin (pluie, air toxique au paddock), et le temps clair est tenu 30 minutes, la durée
+// maximale de la course : « weather clear » seul ne garantit que 10 minutes.
+function ralCielClair(server) {
+  try { if (server.persistentData.getLong('atheria_tempete_fin') > Date.now() && typeof atheriaTempeteFin === 'function') atheriaTempeteFin(server) } catch (e) { console.error('[Atheria rallye] fin de la tempête : ' + e) }
+  server.runCommandSilent('weather clear ' + RALLYE.courseMaxSec * 20)
+}
+
+// ---------- musique ----------
+// Chaque joueur a la sienne (client_scripts/atheria_sons.js) : « rallye_intro » pendant le film de la grille, l'action
+// au feu vert (« rallye_action », sans effet si l'introduction y arrive déjà), « rallye_arrivee » quand sa course finit.
+function ralMusique(p, moment) {
+  try { p.sendData('atheria_musique', { m: moment }) } catch (e) { }
+}
+function ralMusiqueEquipage(server, q, moment) {
+  q.membres.forEach(nom => { var p = ralJoueur(server, nom); if (p != null) ralMusique(p, moment) })
+}
+// à la connexion (atheria_live.js) : un équipier qui revient en pleine course retrouve la musique de la course
+function ralMusiqueDe(p) {
+  var q = ralDe(p.username)
+  return q && !q.fini && RAL.phase == 'course' ? 'rallye_action' : 'rallye'
+}
+
 function ralGrille(ctx, s) {
-  var server = ctx.server, reste = (RAL.grilleSec || RALLYE.grilleSec) - (s - RAL.tGrille), feux = false
+  var server = ctx.server
   RAL.voitures.forEach(q => { if (!q.retiree && !q.abandon) ralTenir(ctx, q, ralV(server, q)) })
-  try { if (typeof rspCompte === 'function') { rspCompte(ctx, reste); feux = true } } catch (e) { console.error('[Atheria rallye] feux : ' + e) }
-  if (!feux && reste <= 3 && reste > 0) RAL.voitures.forEach(q => {
-    if (q.retiree || q.abandon) return
-    ralEnLigne(server, q).forEach(p => { atheriaHudBanniere(p, 'evenement', 'Rallye de la RN1', String(reste), 'Moteurs !'); ralSon(server, p, 'minecraft:block.note_block.pling', 1, 0.8) })
-  })
-  if (reste <= 0) {
-    RAL.phase = 'course'
-    RAL.depart = s
-    RAL.tickDepart = server.tickCount
-    RAL.voitures.forEach(q => {
-      if (q.retiree || q.abandon) return
-      q.gel = 0
-      ralEnLigne(server, q).forEach(p => { ralSoigner(p); atheriaHudBanniere(p, 'evenement', 'Rallye de la RN1', 'Partez !', 'Première porte : la station Total. Clic droit pour lancer un bonus.'); ralSon(server, p, 'minecraft:block.note_block.pling', 1, 1.6) })
+}
+
+// Chaque tick de la grille : l'introduction de la musique, les 5 feux rouges sur ses temps, le vert là où l'action
+// commence. Tout est compté à l'horloge depuis l'envoi de l'introduction, pas en ticks : un serveur qui ralentit ne
+// décale pas le départ par rapport à la musique que les joueurs entendent.
+function ralGrilleTick(server) {
+  var ms = Date.now() - RAL.introMs
+  if (ms < 0) return
+  if (!RAL.introDit) {
+    // envoi en retard (scripts rechargés pendant la grille, serveur figé) : l'horloge repart de l'envoi, pour que les feux
+    // et le feu vert restent sur la musique que les joueurs entendent (banc 23/12 : 4,2 s de retard après un /reload)
+    if (ms > 400) { RAL.introMs = Date.now(); ms = 0 }
+    RAL.introDit = true
+    RAL.voitures.forEach(q => { if (!q.retiree && !q.abandon) ralMusiqueEquipage(server, q, 'rallye_intro') })
+    // ceux qui regardent le départ à pied l'entendent aussi, jusqu'à ce que les voitures soient parties
+    var c = ralPoint(RALLYE.grilleIdx + 30, 0), r2 = (RALLYE.rayonPaddock + 20) * (RALLYE.rayonPaddock + 20)
+    RAL.aPied = []
+    server.players.forEach(p => {
+      if (!ralValide(p) || ralDe(p.username) || (p.x - c.x) * (p.x - c.x) + (p.z - c.z) * (p.z - c.z) > r2) return
+      RAL.aPied.push('' + p.username)
+      ralMusique(p, 'rallye_intro')
     })
-    try { if (typeof rspDepart === 'function') rspDepart(ctx) } catch (e) { console.error('[Atheria rallye] départ : ' + e) }
   }
+  var n = 0
+  RALLYE.feuxMs.forEach(t => { if (ms >= t) n++ })
+  if (n > RAL.feux && ms < RALLYE.vertMs) {
+    RAL.feux = n
+    try {
+      if (typeof rspCompte === 'function') rspCompte(server, n)
+      else if (n >= 3) RAL.voitures.forEach(q => { if (!q.retiree && !q.abandon) ralBanniere(server, q, String(6 - n), 'Moteurs !') })
+    } catch (e) { console.error('[Atheria rallye] feux : ' + e) }
+  }
+  if (ms >= RALLYE.vertMs) ralDepart(server)
+}
+
+function ralDepart(server) {
+  RAL.phase = 'course'
+  RAL.tickDepart = server.tickCount
+  RAL.voitures.forEach(q => {
+    if (q.retiree || q.abandon) return
+    q.gel = 0
+    ralMusiqueEquipage(server, q, 'rallye_action')
+    ralEnLigne(server, q).forEach(p => { ralSoigner(p); atheriaHudBanniere(p, 'evenement', 'Rallye de la RN1', 'Partez !', 'Première porte : la station Total. Clic droit pour lancer un bonus.'); ralSon(server, p, 'minecraft:block.note_block.pling', 1, 1.6) })
+  })
+  try { if (typeof rspDepart === 'function') rspDepart(server) } catch (e) { console.error('[Atheria rallye] départ : ' + e) }
 }
 
 // ---------- équipages tenus en ordre (grille et course) ----------
@@ -534,7 +643,10 @@ function ralTenir(ctx, q, v) {
   var server = ctx.server, enLigne = ralEnLigne(server, q)
   // protégés ici, avant tout retour : un équipage arrivé n'a plus de voiture et attendait les autres sans protection
   // (essai du 21/12 : arrivés tués à Coconi par un dinosaure et une bande de Coupeurs)
-  enLigne.forEach(p => atheriaCineProteger(p, 3))
+  // tout membre connecté, même encore retenu par l'arrivée protégée de sa connexion : sans ça, un joueur qui n'a pas
+  // passé le contrôle de Rayek et revient en pleine course était renvoyé au hameau par les zones de l'histoire dans
+  // l'instant entre sa libération et la seconde suivante (essai du 23/12)
+  q.membres.forEach(nom => { var m = ralJoueur(server, nom); if (m != null) atheriaCineProteger(m, 3) })
   if (!enLigne.length) {
     // un équipage arrivé garde son classement même s'il se déconnecte ensuite
     if (q.fini) return enLigne
@@ -563,7 +675,10 @@ function ralTenir(ctx, q, v) {
     var place = rmtsPlace(v, p)
     if (k == 0 ? place == 0 : place > 0) return
     var dx = p.x - v.position.x, dz = p.z - v.position.z
-    if (dx * dx + dz * dz > 100) { p.teleportTo(v.position.x, v.position.y + 1.5, v.position.z); return }   // assis à la seconde suivante
+    // loin (reconnexion) : amené à la voiture, assis à la seconde suivante. Jusqu'à 48 blocs il est assis tout de suite :
+    // à 10 blocs, un équipier descendu à pleine vitesse n'était jamais remis à bord tant que la voiture roulait (elle
+    // fait plus de 20 blocs par seconde ; essai du 23/12)
+    if (dx * dx + dz * dz > 2304) { p.teleportTo(v.position.x, v.position.y + 1.5, v.position.z); return }
     var but = 0
     if (k > 0) { but = -1; for (var j = 1; j < sieges.length; j++) if (sieges[j].rider == null) { but = j; break } }
     if (but < 0) return
@@ -634,6 +749,7 @@ function ralArrivee(server, q, tick) {
   q.place = ++RAL.arrivees
   q.tFini = RAL.s
   if (!RAL.premierFini) RAL.premierFini = RAL.s
+  ralMusiqueEquipage(server, q, 'rallye_arrivee')
   console.info('[Atheria rallye] n° ' + q.n + ' ' + q.modele + ' arrivé ' + q.place + 'e en ' + q.fini + ' s, ' + (q.remises || 0) + ' remises : ' + q.membres.join(', '))
   var rang = q.place == 1 ? 'Vainqueurs !' : q.place + 'e place'
   ralEnLigne(server, q).forEach(p => {
@@ -684,6 +800,7 @@ function ralAbandon(server, q, raison) {
   q.abandon = true
   q.raison = raison
   var membres = q.membres.slice()
+  if (!q.fini) ralMusiqueEquipage(server, q, 'rallye_arrivee')
   try { if (typeof rspBarreRetirer === 'function') rspBarreRetirer(server, q) } catch (e) { }
   ralRetirerVoiture(server, q)
   console.info('[Atheria rallye] n° ' + q.n + ' retiré de la course (' + raison + ')' + (q.px != null ? ' en ' + q.px + ' ' + q.pz : '') + ' : ' + membres.join(', '))
@@ -707,7 +824,14 @@ function ralRangs() {
 }
 
 function ralCourse(ctx, s) {
-  var server = ctx.server, t = ralTrace(), temps = s - RAL.depart
+  // le chrono suit les ticks, comme les temps officiels : les secondes de la soirée suivent l'horloge, et une seconde
+  // sautée ou vue deux fois se voyait à l'écran (0 min 03, 0 min 05, 0 min 05 ; essai du 23/12)
+  var server = ctx.server, t = ralTrace(), temps = Math.floor((server.tickCount - RAL.tickDepart) / 20)
+  // les voitures sont parties : la musique s'arrête pour ceux qui regardaient le départ à pied
+  if (RAL.aPied && temps >= 12) {
+    RAL.aPied.forEach(nom => { var p = ralJoueur(server, nom); if (p != null && !ralDe(nom)) ralMusique(p, 'rallye_arrivee') })
+    RAL.aPied = null
+  }
   var rangs = ralRangs(), enCourse = 0, parId = {}
   // classement : les arrivés par ordre d'arrivée, puis les autres par avancée
   rangs.sort((a, b) => {
@@ -740,7 +864,7 @@ function ralCourse(ctx, s) {
         q.perdue = (q.perdue || 0) + 1
         if (q.perdue >= 3) {
           var c = ralPoint(q.sur, 0)
-          try { var nv = rmtsPoser(server, q.modele, q.sub, c.x, c.y + 0.6, c.z, c.lacet, ralPack(q.modele)); q.id = rmtsId(nv); RAL_V[q.n] = nv; rmtsDemarrer(nv); q.gel = 40; q.perdue = 0 } catch (e) { console.error('[Atheria rallye] voiture de secours : ' + e) }
+          try { q.id = null; rmtsBalayer(server, ralGarder()); var nv = rmtsPoser(server, q.modele, q.sub, c.x, c.y + 0.6, c.z, c.lacet, ralPack(q.modele)); q.id = rmtsId(nv); RAL_V[q.n] = nv; rmtsDemarrer(nv); q.gel = 40; q.perdue = 0 } catch (e) { console.error('[Atheria rallye] voiture de secours : ' + e) }
         }
       }
       return
@@ -749,7 +873,9 @@ function ralCourse(ctx, s) {
     q.px = Math.floor(v.position.x); q.pz = Math.floor(v.position.z)
     if ((s + q.n) % 5 == 0) rmtsNoterPos(server, q.id, q.px, q.pz)
     var alerte = null
-    if (q.gel <= 0 && !q.sansPilote) {
+    // équipage déconnecté (q.vide) : la voiture attend à l'arrêt. Sans cette exception, la règle « immobile » le retirait
+    // de la course au bout de 60 s, bien avant le délai d'absence (essai du 23/12)
+    if (q.gel <= 0 && !q.sansPilote && !q.vide) {
       var vit = rmtsVitesse(v), cap = rmtsCap(v), face = cap.x * t.dx[q.idx] + cap.z * t.dz[q.idx]
       if (q.ecart < 4 && vit > 3 && face > 0.3) q.sur = q.idx
       if (q.ecart > RALLYE.horsDist) {
@@ -801,7 +927,12 @@ function ralCourse(ctx, s) {
   })
   try { if (typeof ralBonusSeconde === 'function') ralBonusSeconde(server, s) } catch (e) { console.error('[Atheria rallye] bonus : ' + e) }
   var reste = RAL.premierFini ? RALLYE.apresPremierSec - (s - RAL.premierFini) : 9999
-  if (RAL.premierFini && (reste == 60 || reste == 30 || reste == 10) && enCourse) RAL.voitures.forEach(q => { if (!q.fini && !q.abandon && !q.retiree) ralBanniere(server, q, 'Plus que ' + reste + ' s', 'La course s\'arrête ' + Math.round(RALLYE.apresPremierSec / 60) + ' minutes après le premier arrivé.', 'info') })
+  // rappels à 60, 30 et 10 s : chacun une seule fois, même si sa seconde exacte est sautée
+  var palier = reste <= 10 ? 10 : reste <= 30 ? 30 : reste <= 60 ? 60 : 0
+  if (RAL.premierFini && palier && RAL.dits.fin != palier && enCourse) {
+    RAL.dits.fin = palier
+    RAL.voitures.forEach(q => { if (!q.fini && !q.abandon && !q.retiree) ralBanniere(server, q, 'Plus que ' + palier + ' s', 'La course s\'arrête ' + Math.round(RALLYE.apresPremierSec / 60) + ' minutes après le premier arrivé.', 'info') })
+  }
   if (!enCourse || reste <= 0 || temps >= RALLYE.courseMaxSec) ralFinCourse(ctx, s)
 }
 
@@ -822,7 +953,7 @@ function ralFinCourse(ctx, s) {
     var texte = q.fini ? (k + 1) + (k ? 'e' : 'er') + ' en ' + ralChrono(q.fini) : (k + 1) + 'e, arrêté à ' + Math.round(t.s[q.idx] / 100) / 10 + ' km sur ' + Math.round(t.s[t.n - 1] / 100) / 10
     if (!q.abandon) ralBanniere(server, q, k == 0 && q.fini ? 'Victoire' : 'Course terminée', 'Équipage n° ' + q.n + ' : ' + texte + '. Retour à ton point de départ dans ' + RALLYE.podiumSec + ' s.', k == 0 ? 'quete' : 'fin')
     // ceux qui roulent encore s'arrêtent là
-    if (!q.fini && !q.abandon) q.gel = 99999
+    if (!q.fini && !q.abandon) { q.gel = 99999; ralMusiqueEquipage(server, q, 'rallye_arrivee') }
   })
   ctx.d.podium = podium
   RAL.phase = 'podium'
@@ -846,7 +977,9 @@ function ralRaz(server) {
   })
   try { rmtsPurger(server) } catch (e) { console.error('[Atheria rallye] purge : ' + e) }
   server.players.forEach(p => { try { ralSortir(p) } catch (e) { console.error('[Atheria rallye] sortie de ' + p.username + ' : ' + e) } })
-  if (RAL.marque) server.runCommandSilent('execute in minecraft:overworld run kill @e[tag=' + RAL.marque + ']')
+  // retrait direct, pas « kill » : tués, les spectateurs et les infectés des portes restés dans un chunk chargé mais à
+  // l'arrêt (loin de tout joueur) gardaient leur corps, et tombaient devant le premier joueur qui passait (essai du 23/12)
+  if (RAL.marque) server.overworld().getEntities().forEach(e => { if (e.tags.contains(RAL.marque)) e.discard() })
   server.runCommandSilent('execute in minecraft:overworld run kill @e[type=minecraft:text_display,tag=ral_etiq]')
   ralRefermer(server)
   var a = ralPoint(0, 0), b = ralPoint(RALLYE.grilleIdx + RALLYE.grillePas * 7, 0)
@@ -866,6 +999,7 @@ atheriaLiveDeclarer('rallye', {
   objets: [['atheria:pieces_vehicule', 2], ['atheria:bidon_essence', 1]],
   titreGagnant: ['roi_rn1', 'Roi de la RN1'],
   surPlace: (ctx, p) => ctx.inscrit(p),
+  musiqueDe: p => ralMusiqueDe(p),
   podium: ctx => ctx.d.podium || null,
   debut: ctx => {
     var server = ctx.server
@@ -876,7 +1010,9 @@ atheriaLiveDeclarer('rallye', {
     var a = ralPoint(0, 0), b = ralPoint(RALLYE.grilleIdx + RALLYE.grillePas * 7, 0)
     var o = [Math.floor(Math.min(a.x, b.x)), 0, Math.floor(Math.min(a.z, b.z)), Math.floor(Math.max(a.x, b.x)), 0, Math.floor(Math.max(a.z, b.z))]
     ralCharger(server, o, true)
+    ralCielClair(server)
     ralOuvrir(server)
+    rmtsBalayer(server)   // voitures d'une épreuve coupée net, restées sur la carte
     RALLYE.ordre.forEach(modele => ralPoserVoiture(server, modele))
     try { if (typeof rspDebut === 'function') rspDebut(ctx) } catch (e) { console.error('[Atheria rallye] décor du départ : ' + e) }
     ralArche(server, RALLYE.grilleIdx + RALLYE.grillePas * 6, true)   // sans effet si le portique du spectacle est déjà posé
@@ -911,16 +1047,20 @@ ServerEvents.tick(event => {
   var server = event.server, tick = server.tickCount
   if (!RAL.on) {
     // des voitures du rallye restées sur la carte après une coupure : cherchées et retirées
-    if (tick % 40 == 0 && rmtsListe(server).length && !atheriaLiveEtat(server)) rmtsPurger(server)
+    // (liste vide : un tour toutes les 20 s suffit, pour les voitures marquées qui n'y sont plus)
+    if (tick % 40 == 0 && (rmtsListe(server).length || tick % 400 == 0) && !atheriaLiveEtat(server)) rmtsPurger(server)
     return
   }
+  // protection renouvelée à chaque tick, et non chaque seconde de jeu : serveur ralenti, 20 ticks duraient plus que ses 3 s
+  // et elle tombait pour tous d'un coup, pilotes vulnérables et renvoyés au hameau par les zones de l'histoire (banc 23/12)
+  RAL.voitures.forEach(q => { if (!q.abandon && (q.fini || !q.retiree)) q.membres.forEach(nom => { var m = ralJoueur(server, nom); if (m != null) atheriaCineProteger(m, 3) }) })
   try { ralTick(server, tick) } catch (e) { if (tick % 100 == 0) console.error('[Atheria rallye] tick : ' + e) }
+  if (RAL.phase == 'grille') try { ralGrilleTick(server) } catch (e) { if (tick % 100 == 0) console.error('[Atheria rallye] grille : ' + e) }
   // voitures retirées de la course mais restées sur la carte (chunk déchargé au moment du retrait) : cherchées et retirées
   if (tick % 40 == 20) {
     try {
-      var garder = {}, nb = 0
-      RAL.voitures.forEach(q => { if (!q.retiree && q.id) { garder[q.id] = true; nb++ } })
-      if (rmtsListe(server).length > nb) rmtsPurger(server, garder)
+      var garder = ralGarder()
+      if (rmtsListe(server).length > Object.keys(garder).length) rmtsPurger(server, garder); else rmtsBalayer(server, garder)
     } catch (e) { if (tick % 400 == 20) console.error('[Atheria rallye] purge en course : ' + e) }
   }
 })
@@ -991,6 +1131,7 @@ function ralCmdAbandon(p, confirme) {
   if (q.membres.length > 1) {
     // un équipier s'en va : les autres continuent
     q.membres = q.membres.filter(n => n != p.username)
+    ralMusique(p, 'rallye_arrivee')
     rmtsFaireDescendre(p)
     ralSortir(p)
     atheriaHudBanniere(p, 'fin', 'Rallye de la RN1', 'Course arrêtée', 'Tu as quitté ton équipage. Tu es revenu à ton point de départ.')

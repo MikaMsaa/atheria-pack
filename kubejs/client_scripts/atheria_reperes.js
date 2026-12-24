@@ -53,6 +53,8 @@ ClientEvents.tick(event => {
     var it = jeu.getWaypoints().iterator(), fini = []
     while (it.hasNext()) {
       var w = it.next()
+      // ancien nom posé par le didacticiel avant le 12/12 (« Porte RN1 » banni) : retiré où que soit le joueur
+      if (('' + w.getName()) === 'Porte RN1 de Longoni') { fini.push(w); continue }
       if (ATHERIA_REPERES_AUTO.indexOf('' + w.getName()) < 0) continue
       var dx = p.x - w.getX(), dz = p.z - w.getZ()
       if (dx * dx + dz * dz < 100) fini.push(w)

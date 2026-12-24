@@ -69,6 +69,7 @@ function tournoiPublic(ctx) { return tournoiPresents(ctx).filter(p => !atheriaLi
 function tournoiTp(server, p, x, y, z, vers) {
   if (atheriaLiveFaux(p)) { p.setPos(x, y, z); return }
   if (typeof atheriaArriveeLiberer === 'function') atheriaArriveeLiberer(p, 'tournoi')
+  if (p.isPassenger() && typeof rmtsFaireDescendre === 'function') rmtsFaireDescendre(p)   // descente propre d'un véhicule (atheria_rallye_mts.js)
   server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + x.toFixed(2) + ' ' + y + ' ' + z.toFixed(2) +
     (vers ? ' facing ' + vers[0] + ' ' + (y + 1) + ' ' + vers[1] : ''))
 }

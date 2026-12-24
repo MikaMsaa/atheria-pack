@@ -464,6 +464,7 @@ FIL.lueurZones = {
 // lance le zoom de repérage ; renvoie true s'il est parti
 function atheriaFilZoom(p, e) {
   if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return false   // pas de zoom pendant l'attaque de Longoni
+  if (typeof atheriaRallyePris === 'function' && atheriaRallyePris(p)) return false     // ni pour un joueur pris par le rallye
   // pas de plan de repérage vers un coffre à fouiller (PR 90) : seulement vers les lieux fixes de l'histoire
   var l = FIL.etapes[e.hex] ? atheriaFilLieu(p, e.hex) : null
   if (!l || typeof ZOOM !== 'object' || typeof lcChemin !== 'function') return false

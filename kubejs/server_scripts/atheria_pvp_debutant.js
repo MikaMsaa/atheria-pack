@@ -16,6 +16,13 @@ function atheriaTempsJeuTicks(p) {
   }
 }
 
+// le compte à rebours de l'attaque de Longoni est parti, ou l'attaque a eu lieu (état tenu par atheria_live_siege.js)
+function atheriaPvpCompteParti(server) {
+  if (typeof siegeMeta !== 'function') return false
+  var m = siegeMeta(server)
+  return !!(m.fin || m.joue)
+}
+
 // minutes de protection restantes (0 = plus protégé)
 function atheriaPvpProtectionMin(p) {
   if (!p || !p.isPlayer()) return 0
@@ -23,7 +30,8 @@ function atheriaPvpProtectionMin(p) {
   var force = p.persistentData.getLong('atheria_pvp_test')
   if (force == -1) return 0
   if (force > 0) { if (Date.now() < force) return Math.ceil((force - Date.now()) / 60000); p.persistentData.remove('atheria_pvp_test') }
-  var restant = PVP_DEBUT.heures * 72000 - (atheriaTempsJeuTicks(p) - p.persistentData.getInt('atheria_pvp_attente'))
+  // l'attente est comptée par paquets de 200 ticks : sans le plancher à 0, un joueur encore dans sa case lisait « 3 h 01 »
+  var restant = PVP_DEBUT.heures * 72000 - Math.max(0, atheriaTempsJeuTicks(p) - p.persistentData.getInt('atheria_pvp_attente'))
   return restant > 0 ? Math.ceil(restant / 1200) : 0
 }
 
@@ -74,8 +82,9 @@ ServerEvents.tick(event => {
   var server = event.server
   if (server.tickCount % 200) return
   server.players.forEach(p => {
-    // retenu dans sa case le jour de l'ouverture : ces 200 ticks ne consomment pas sa protection
-    if (p.tags.contains('atheria_ouverture_retenu')) p.persistentData.putInt('atheria_pvp_attente', p.persistentData.getInt('atheria_pvp_attente') + 200)
+    // retenu dans sa case le jour de l'ouverture : ces 200 ticks ne consomment pas sa protection. Mika 23/12 : les 3 heures
+    // partent avec le compte à rebours de l'attaque (préparation et attaque comprises) : plus de pause une fois qu'il est lancé
+    if (p.tags.contains('atheria_ouverture_retenu') && !atheriaPvpCompteParti(server)) p.persistentData.putInt('atheria_pvp_attente', p.persistentData.getInt('atheria_pvp_attente') + 200)
     if (p.persistentData.getBoolean('atheria_pvp_libre')) return
     if (atheriaPvpProtectionMin(p) > 0) return
     p.persistentData.putBoolean('atheria_pvp_libre', true)
