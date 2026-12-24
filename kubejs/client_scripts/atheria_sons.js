@@ -282,7 +282,7 @@ function atheriaSiegeCoupe(rang, apres, cible) {
   ;(A.cartes[q.nom] || []).forEach(m => {
     for (var i = 0; i < (m[2] || 0); i++) {
       var k = m[1] + i
-      if (k % 4 != rang || (A.arret != null && k >= A.arret && k < A.chute)) continue
+      if ((rang >= 0 && k % 4 != rang) || (A.arret != null && k >= A.arret && k < A.chute)) continue
       var t = q.t0 + m[0] * 1000 + i * A.T
       if (t < apres) continue
       if (best == null || (cible == null ? t < best : Math.abs(t - cible) < Math.abs(best - cible))) best = t
@@ -311,7 +311,8 @@ function atheriaSiegeRecu(m, corne) {
   if (m == 'siege_repit') {
     if (dansCalme) return
     var depart = now + (corne != null ? corne : A.corne) - (A.chute - A.arret) * A.T   // r envoyé par le serveur : secondes jusqu'à la corne
-    if (action) depart = atheriaSiegeCoupe(1, now + 300, depart) || now
+    // coupe sur une mesure (≡1), sinon une demi-mesure (≡3), sinon n'importe quel temps : la chute doit tomber à 0,3 s de la corne au plus
+    if (action) { var c = null; [1, 3, -1].some(r => { var t = atheriaSiegeCoupe(r, now + 300, depart); if (t != null && (c == null || Math.abs(t - depart) < Math.abs(c - depart))) c = t; return c != null && Math.abs(c - depart) <= 300 }); depart = c || now }
     q.coupe = { t: Math.max(now, depart), vers: 'repit' }
     return
   }
