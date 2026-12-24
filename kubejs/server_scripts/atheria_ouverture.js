@@ -405,9 +405,13 @@ ServerEvents.commandRegistry(event => {
       if (e.mode == 'off' || !e.mode) { e.cab = {}; e.place = {}; e.rang = {}; e.seq = 0 }
       e.mode = 'attente'; e.cab = e.cab || {}; delete e.depuis
       ouvEcrire(s, e)
+      // une répétition faite avant (compte à rebours, attaque d'essai) ne doit pas bloquer celui du vrai soir
+      var efface = false
+      try { efface = typeof atheriaSiegeRemettre === 'function' && atheriaSiegeRemettre(s) } catch (x) { console.error('[Atheria ouverture] siège : ' + x) }
       var n = 0
       s.players.forEach(p => { if (atheriaOuvertureRetient(p) && !OUV.joueurs[p.username]) { ouvRetenir(p); n++ } })
-      return dire(ctx, 'Ouverture du jour 1 activée : les nouveaux joueurs se réveillent enfermés dans les cabanes du hameau (' + n + ' déjà en ligne). Quand tout le monde est là : /atheria_ouverture lancer')
+      return dire(ctx, 'Ouverture du jour 1 activée : les nouveaux joueurs se réveillent enfermés dans les cabanes du hameau (' + n + ' déjà en ligne). Quand tout le monde est là : /atheria_ouverture lancer'
+        + (efface ? ' Le compte à rebours et l\'attaque d\'essai d\'avant sont effacés : le compte à rebours partira à la sortie des cases.' : ''))
     }))
     .then(Commands.literal('lancer').executes(ctx => {
       var s = ctx.source.server, e = ouvEtat(s)
@@ -418,7 +422,11 @@ ServerEvents.commandRegistry(event => {
       e = ouvEtat(s)
       // 22/12 : l'attente dans les cases dure souvent plus qu'une journée de jeu (15 min). Sans ça, la vidéo pouvait se
       // finir en pleine nuit et les premiers pas se faire dans le noir. Premier lancement : aube du jour en cours.
-      if (e.mode == 'attente') { try { var niv = s.overworld(); niv.setDayTime(Math.floor(niv.getDayTime() / 24000) * 24000) } catch (x) { } }
+      if (e.mode == 'attente') {
+        try { var niv = s.overworld(); niv.setDayTime(Math.floor(niv.getDayTime() / 24000) * 24000) } catch (x) { }
+        // même raison qu'à « activer » : un essai d'attaque fait entre « activer » et ce premier « lancer »
+        try { if (typeof atheriaSiegeRemettre === 'function') atheriaSiegeRemettre(s) } catch (x) { console.error('[Atheria ouverture] siège : ' + x) }
+      }
       e.mode = 'video'; e.depuis = Date.now()
       ouvEcrire(s, e)
       var n = 0, charge = []

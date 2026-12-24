@@ -184,6 +184,18 @@ function atheriaSiegeDepuisOuverture(server) {
   console.info('[Atheria siège] ' + atheriaSiegeCompte(server, null, 90))
 }
 
+// La cérémonie d'ouverture commence (« activer », puis premier « lancer ») : ce qui reste d'un essai fait avant est effacé
+// (compte à rebours, arrêté ou non, et attaque d'essai jouée). Sans ça, après une répétition faite une fois le serveur
+// remis à neuf, le compte à rebours ne partait pas à la sortie des cases le vrai soir, et l'attente dans les cases
+// comptait dans les 3 h sans PvP (atheria_pvp_debutant.js). Jamais pendant une soirée en cours.
+function atheriaSiegeRemettre(server) {
+  var m = siegeMeta(server)
+  if (atheriaLiveEtat(server) || !(m.fin || m.joue || m.finie)) return false
+  siegeMetaEcrire(server, {}); SIEGE_VIF.abords = false
+  console.info('[Atheria siège] essais d\'avant effacés : le compte à rebours partira à la sortie des cases')
+  return true
+}
+
 function siegeOperateurs(server, texte) {
   server.players.forEach(p => { if (p.hasPermissions(2)) p.tell(Text.gold('[Attaque de Longoni] ' + texte)) })
   console.info('[Atheria siège] ' + texte)
