@@ -294,3 +294,89 @@ function tnsExplosion(ctx, x, y, z) {
   tnCmd(ctx.server, 'particle minecraft:flame ' + x + ' ' + (y + 1) + ' ' + z + ' 1.5 1.5 1.5 0.2 80 force')
   for (var k = 0; k < 4; k++) ctx.server.scheduleInTicks(1 + k * 20, () => tnCmd(ctx.server, 'particle minecraft:campfire_cosy_smoke ' + x + ' ' + (y + 1) + ' ' + z + ' 1.2 0.5 1.2 0.03 30 force'))
 }
+
+// ---------------------------------------------------------------- interfaces (HUD 1.1.32, canal « epreuve », commun avec le rallye)
+// Un client sans HUD 1.1.32 ignore ces paquets : les messages radio et la barre d'action restent en secours.
+var TNS_DC = Java.loadClass('net.minecraft.core.component.DataComponents')
+function tnsHud(p, o) {
+  if (!p || typeof atheriaHud !== 'function' || (typeof atheriaLiveFaux === 'function' && atheriaLiveFaux(p))) return
+  o.t = 'epreuve'
+  atheriaHud(p, o)
+}
+function tnsCopie(o) { var r = {}; Object.keys(o).forEach(k => { r[k] = o[k] }); return r }
+function tnsHudTous(ctx, o) { tnPresents(ctx).forEach(n => tnsHud(ctx.trouver(n), tnsCopie(o))) }
+
+// barre de match, chaque seconde : jeu, temps, scores des camps, objectif du moment (m.obj)
+function tnsBarre(ctx, m, s) {
+  var jeu = TN_JEUX[m.jeu], reste = m.fin - s, total = jeu.duree
+  if (m.jeu == 'sabotage' && m.pfin) { reste = m.pfin - s; total = m.ph == 'achat' ? 15 : m.ph == 'posee' ? 40 : 105 }
+  if (m.jeu == 'finale' && m.x && m.x.mfin && m.x.phase == 'manche') { reste = m.x.mfin - s; total = 40 }
+  var base = { q: 'barre', jeu: jeu.nom, reste: Math.max(0, reste | 0), total: total, obj: m.obj || '' }
+  if (m.eq) { base.sa = m.sc.a | 0; base.sb = m.sc.b | 0 }
+  tnPresents(ctx).forEach(n => { var o = tnsCopie(base); if (m.eq) o.camp = tnCamp(m, n); tnsHud(ctx.trouver(n), o) })
+}
+
+// une ligne du fil des frags, pour tout le monde
+function tnsFrag(ctx, m, a, v, pa) {
+  var arme = ''
+  try {
+    if (pa) {
+      var it = pa.mainHandItem, id = '' + it.id, cd = it.get(TNS_DC.CUSTOM_DATA), g = cd ? '' + cd.copyTag().getString('GunId') : ''
+      // le nom de l'arme : celui du tournoi pour les fusils, sinon couteau ou coup
+      arme = g ? (TN.noms[g.replace('tacz:', '')] || g.replace('tacz:', '')) : tnAuCouteau(pa) ? (it.get(TNS_DC.CUSTOM_NAME) ? ('' + it.get(TNS_DC.CUSTOM_NAME).getString()).toLowerCase() : 'couteau') : id.indexOf('throwable') >= 0 ? 'grenade' : ''
+    }
+  } catch (x) {}
+  tnsHudTous(ctx, { q: 'frag', a: a || '', v: v, ca: m.eq ? (tnCamp(m, a) == 'a' ? 'rouge' : 'bleu') : 'or', cv: m.eq ? (tnCamp(m, v) == 'a' ? 'rouge' : 'bleu') : '', arme: a ? arme : 'chute' })
+}
+
+function tnsMedailles(p, l) { l.forEach(x => tnsHud(p, { q: 'medaille', nom: x[0], pts: '+' + x[1] })) }
+
+// écran de classe pendant l'attente de la réapparition (point chaud, papiers)
+function tnsChoixClasse(ctx, p, delai) {
+  var txt = { assaut: 'M4A1 et Glock 17. Le kit de base, bon partout.', eclaireur: 'MP5 et Glock 17. Tu cours plus vite.', tireur: 'Kar98 et Glock 17. Pour tenir une rue de loin.', choc: 'M870 et Glock 17. Pour les couloirs et les portes.' }
+  var o = Object.keys(TN.classes).map(k => ({ nom: TN.classes[k][0], texte: txt[k] || '', cmd: 'tournoi classe ' + k, c: k == 'assaut' ? 'rouge' : k == 'eclaireur' ? 'bleu' : k == 'tireur' ? 'or' : 'gris' }))
+  tnsHud(p, { q: 'choix', titre: 'Choisis ta classe', sous: 'Tu reviens dans ' + delai + ' s avec ce kit.', duree: Math.max(2, delai), o: o })
+}
+
+// écran d'achat du sabotage (reste ouvert pour plusieurs achats ; renvoyé après chaque achat avec le solde à jour)
+function tnsChoixAchat(ctx, m, n) {
+  var p = ctx.trouver(n)
+  if (!p) return
+  var argent = m.argent[n] | 0, reste = Math.max(1, (m.pfin - ctx.secondes) | 0)
+  var o = Object.keys(TN.magasin).map(k => { var it = TN.magasin[k]; return { nom: it[0], texte: it[2] == 'arme' ? 'Remplace ton arme principale.' : it[2] == 'gilet' ? 'Protège le torse et la tête.' : '3 grenades au plus.', prix: it[1] + ' j', cmd: 'tournoi acheter ' + k, c: it[2] == 'arme' ? 'rouge' : it[2] == 'gilet' ? 'bleu' : 'or', actif: argent >= it[1] } })
+  tnsHud(p, { q: 'choix', titre: 'Achats · ' + argent + ' jetons', sous: (tnCamp(m, n) == m.att ? 'Tu attaques.' : 'Tu défends.') + ' Clique pour acheter. Tu peux aussi prendre les objets du présentoir.', duree: reste, rester: true, o: o })
+}
+
+// écran de pari pour les spectateurs d'un duel de la finale
+function tnsChoixPari(ctx, m, s) {
+  var x = m.x
+  if (!x) return
+  var o = []
+  x.j.forEach((n, i) => [5, 10].forEach(b => o.push({ nom: n, texte: 'Miser ' + b + ' bons CAF sur ' + n + '. Gagné : la mise doublée à la sortie.', prix: b + ' bons', cmd: 'parier ' + n + ' ' + b, c: i == 0 ? 'rouge' : 'bleu' })))
+  tnPresents(ctx).filter(n => x.j.indexOf(n) < 0).forEach(n => tnsHud(ctx.trouver(n), { q: 'choix', titre: 'Les paris sont ouverts', sous: x.j[0] + ' contre ' + x.j[1] + '. 20 bons au plus par duel.', duree: Math.max(2, (x.debut - s) | 0), o: o }))
+}
+
+// carte d'inscription, à chaque annonce, pour qui n'est pas en combat ni au volant
+function tnsInvitation(ctx) {
+  var d = ctx.d, reste = Math.max(0, TN.inscriptionSec - ctx.secondes)
+  ctx.server.players.forEach(p => {
+    var n = '' + p.username
+    if (d.j[n] || tnDansArene(p) || p.vehicle || p.isSleeping() || p.persistentData.contains('atheria_cine_jusqua')) return
+    if (typeof atheriaCombatDernierCoup === 'function') { var dc = atheriaCombatDernierCoup(n); if (dc && dc[0] && Date.now() - dc[0] < 20000) return }
+    tnsHud(p, { q: 'choix', titre: 'Le tournoi d\'Angellow', sous: tnJoueurs(d).length + ' inscrits. Les inscriptions ferment dans ' + Math.ceil(reste / 60) + ' min.', duree: 20,
+      o: [{ nom: 'Combattre', texte: 'Ton sac est mis de côté et te sera rendu à la fin. Rien n\'est perdu.', cmd: 'tournoi', c: 'or' },
+        { nom: 'Regarder', texte: 'Suivre le tournoi comme spectateur, sans combattre.', cmd: 'suivre', c: 'bleu' },
+        { nom: 'Plus tard', texte: 'Fermer. /tournoi reste possible jusqu\'à la fin des inscriptions.', cmd: '', c: 'gris' }] })
+  })
+}
+
+// classement du tournoi à l'entracte (écran fermable) ; à la fin de la soirée, avec les récompenses
+function tnsResultats(ctx, apresTicks, titre, sous, pts0, recompense) {
+  var d = ctx.d, l = tnClassement(d).slice(0, 16).map((n, i) => ({ r: '' + (i + 1), n: n, v: (d.j[n].pts | 0) + ' pts', e: pts0 && pts0[n] != null && d.j[n].pts - pts0[n] > 0 ? '+' + (d.j[n].pts - pts0[n]) : '', c: i == 0 ? 'or' : '' }))
+  var o = { q: 'resultats', titre: titre, sous: sous, colonnes: ['Rang', 'Joueur', 'Points', 'Ce jeu'], l: l, recompense: recompense || '', duree: 18 }
+  var noms = tnPresents(ctx)
+  var server = ctx.server
+  server.scheduleInTicks(Math.max(1, apresTicks | 0), () => {
+    try { noms.forEach(n => { var p = server.playerList.getPlayerByName(n); if (p && tnDansArene(p)) tnsHud(p, tnsCopie(o)) }) } catch (x) { console.warn('[Atheria tournoi] classement : ' + x) }
+  })
+}

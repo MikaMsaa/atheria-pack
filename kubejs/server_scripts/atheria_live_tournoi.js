@@ -234,6 +234,7 @@ function tnLancerJeu(ctx, s) {
     noms.forEach(n => { if (!tnCamp(m, n)) m.eq[m.eq.a.length <= m.eq.b.length ? 'a' : 'b'].push(n) })
   }
   d.eqPrevu = null
+  m.pts0 = {}; tnJoueurs(d).forEach(n => { m.pts0[n] = d.j[n].pts | 0 })   // pour le « + ce jeu » du classement
   d.m = m; d.phase = 'jeu'
   if (jeu.debut) jeu.debut(ctx, m, s, noms)
   if (!jeu.sansApparition) noms.forEach(n => tnApparaitre(ctx, m, n, s))
@@ -264,8 +265,14 @@ function tnFinJeu(ctx, s, raison) {
   tnEntracte(ctx, s, (raison ? raison + ' ' : '') + lignes.join(' '))
   try {
     var vus = tnPresents(ctx)
-    if (m.jeu == 'finale' && typeof tnsPodium === 'function') tnsPodium(ctx, vus, (d.podium || []).filter(n => vus.indexOf(n) >= 0))
-    else if (typeof tnsFinJeu === 'function') tnsFinJeu(ctx, m, vus, tnMvp(m, vus))
+    var lf = 0
+    if (m.jeu == 'finale' && typeof tnsPodium === 'function') lf = tnsPodium(ctx, vus, (d.podium || []).filter(n => vus.indexOf(n) >= 0))
+    else if (typeof tnsFinJeu === 'function') lf = tnsFinJeu(ctx, m, vus, tnMvp(m, vus))
+    if (typeof tnsResultats === 'function') tnsResultats(ctx, ((lf || 0) + 0.8) * 20, m.jeu == 'finale' ? 'Le tournoi d\'Angellow' : 'Classement du tournoi',
+      m.jeu == 'finale' ? 'Classement final' : 'Après ' + TN_JEUX[m.jeu].nom + ' · jeu ' + d.i + ' sur ' + d.prog.length, m.pts0,
+      m.jeu == 'finale' ? 'Les 3 premiers reçoivent bons CAF, points d\'honneur et leur titre à la sortie.' : '')
+    // après la finale, la soirée attend la fin du podium et du classement final avant de rendre chacun chez soi
+    if (m.jeu == 'finale') d.reprise = Math.max(d.reprise, s + Math.ceil(lf || 0) + 20)
     if (typeof tnsBouquet === 'function') { tnsBouquet(ctx, 4, [res.camp == 'a' ? TNS_ROUGE : res.camp == 'b' ? TNS_BLEU : TNS_OR, 16777215]); tnsAcclamer(ctx, 'joie', 1) }
   } catch (x) { console.error('[Atheria tournoi] film de fin : ' + x) }
 }
@@ -314,6 +321,7 @@ function tnTombeCtx(ctx, v, a) {
   var couteau = pa ? tnAuCouteau(pa) : false
   if (a) tnMedailles(ctx, m, a, v, s)
   if (pa && pv) m.fk = [pa.x, pa.y, pa.z, pv.x, pv.y, pv.z, a, v]   // pour le film du coup final
+  if (typeof tnsFrag === 'function') tnsFrag(ctx, m, a, v, pa)
   m.serie[v] = 0
   m.dernier[v] = a
   var jeu = TN_JEUX[m.jeu], delai = jeu.ko(ctx, m, v, a, s, couteau)
@@ -324,6 +332,7 @@ function tnTombeCtx(ctx, v, a) {
     d.j[v].etat = 'mort'
     if (pa) { try { pv.setCamera(pa) } catch (x) {} }
     ctx.action(pv, 'minecraft:skeleton_skull', (a ? a + ' t\'a eu. ' : 'KO. ') + (delai == null ? 'Tu regardes la suite.' : 'Retour dans ' + delai + ' s.'), 'rouge')
+    if (jeu.classes && delai >= 3 && typeof tnsChoixClasse === 'function') tnsChoixClasse(ctx, pv, delai)
   }
   m.r[v] = delai == null ? -1 : s + delai
   return true
@@ -349,7 +358,8 @@ function tnMedailles(ctx, m, a, v, s) {
   if (typeof tnsAcclamer === 'function') tnsAcclamer(ctx, 'joie', l.length ? 0.9 : 0.35)
   if (l.some(x => x[1] >= 3) && typeof tnsGeste === 'function') tnsGeste(ctx, 'rire', 2)
   if (pa && l.length) {
-    ctx.action(pa, 'minecraft:nether_star', l.map(x => x[0] + ' +' + x[1]).join(' · '), 'or')
+    if (typeof tnsMedailles === 'function') tnsMedailles(pa, l)
+    else ctx.action(pa, 'minecraft:nether_star', l.map(x => x[0] + ' +' + x[1]).join(' · '), 'or')
     ctx.server.runCommandSilent('execute as ' + a + ' at @s run playsound minecraft:entity.player.levelup master @s ~ ~ ~ 0.6 1.6')
   }
 }
@@ -393,6 +403,7 @@ var TN_JEUX = {
     nom: 'Le point chaud', duree: 420, respawn: true, equipes: true, min: 4,
     regle: 'Une zone active, qui change de place toutes les 60 s. Seul un camp dedans marque 1 point par seconde. Premier à 250. /tournoi classe pour changer d\'arme.',
     debut: (ctx, m) => { m.z = 0; m.zt = 0 },
+    classes: true,
     kit: (ctx, m, n) => tnKitClasse(ctx, n),
     effets: (ctx, m, n) => tnEffetsClasse(ctx, n),
     ko: () => 4,
@@ -475,6 +486,7 @@ var TN_JEUX = {
     nom: 'Les papiers', duree: 360, respawn: true, equipes: true, min: 4,
     regle: 'Un frag ne compte que si tu ramasses les papiers CAF de la victime. Ceux d\'un coéquipier annulent le frag. Les papiers disparaissent au bout de 30 s. Premier à 40.',
     debut: (ctx, m) => { m.pap = [] },
+    classes: true,
     kit: (ctx, m, n) => tnKitClasse(ctx, n),
     effets: (ctx, m, n) => tnEffetsClasse(ctx, n),
     ko: (ctx, m, v, a, s) => {
@@ -646,7 +658,8 @@ function tnKitClasse(ctx, n) {
 function tnEffetsClasse(ctx, n) { return (ctx.d.j[n].classe == 'eclaireur') ? ['minecraft:speed infinite 0'] : [] }
 
 function tnTableau(ctx, m, s, titre) {
-  if (s % 2) return
+  m.obj = titre   // affiché dans la barre de match (HUD 1.1.32)
+  if (s % 2 || typeof tnsBarre === 'function') return
   m.joue.forEach(n => { var p = ctx.trouver(n); if (p) ctx.action(p, 'minecraft:red_banner', titre + ' · Rouges ' + (m.sc.a | 0) + ' - ' + (m.sc.b | 0) + ' Bleus · tu es ' + (tnCamp(m, n) == 'a' ? 'rouge' : 'bleu'), tnCamp(m, n) == 'a' ? 'rouge' : 'bleu', (m.fin - s) / TN_JEUX[m.jeu].duree) })
 }
 
@@ -724,7 +737,7 @@ function tnSabManche(ctx, m, s) {
   m.porteur = att.length ? tnHasard(att) : null
   m.joue.length = 0
   noms.forEach(n => tnApparaitre(ctx, m, n, s))
-  noms.forEach(n => tnMenuAchat(ctx, n, m))
+  noms.forEach(n => { if (typeof tnsChoixAchat === 'function') tnsChoixAchat(ctx, m, n); else tnMenuAchat(ctx, n, m) })
   ctx.radio('Manche ' + m.manche + '. ' + (m.att == 'a' ? 'Les rouges' : 'Les bleus') + ' attaquent. ' + (m.porteur ? m.porteur + ' porte la charge.' : '') + ' 15 s d\'achat.', 'Angellow arbitre :')
 }
 
@@ -820,6 +833,7 @@ function tnFinaleMatch(ctx, m, s) {
   var titre = (m.enFinale ? 'Finale : ' : 'Demi-finale : ') + mt[0] + ' contre ' + mt[1]
   ctx.radio(titre + ', en ' + mt[2] + ' manches gagnantes. Pariez : /parier <joueur> <bons>, jusqu\'à 20 bons. Début dans 20 s.', 'Zaida :')
   ctx.banniere('evenement', 'Le tournoi d\'Angellow', titre, 'Les paris sont ouverts : /parier <joueur> <bons>.', tnPresents(ctx).map(n => ctx.trouver(n)).filter(p => p))
+  if (typeof tnsChoixPari === 'function') tnsChoixPari(ctx, m, s)
 }
 
 function tnFinaleManche(ctx, m, s, gagnant, raison) {
@@ -979,6 +993,8 @@ atheriaLiveDeclarer('tournoi', {
       if (d.j[n].etat != 'vivant' && (Math.abs(p.x - 160) > 150 || Math.abs(p.z - 160) > 150 || p.y > 135)) tnVue(ctx.server, p)
     })
     if (d.phase == 'inscription') {
+      // carte d'inscription à l'ouverture puis chaque minute (horloge murale : une seconde peut sauter, d'où la date suivante)
+      if (s >= (d.inviteA || 2) && s < TN.inscriptionSec - 20 && typeof tnsInvitation === 'function') { d.inviteA = s + 60; tnsInvitation(ctx) }
       if (s % 60 == 0 && s < TN.inscriptionSec) ctx.radio('Inscriptions au tournoi : /tournoi, encore ' + Math.round((TN.inscriptionSec - s) / 60) + ' min. ' + tnJoueurs(d).length + ' inscrits.', 'Zaida :')
       if (s < TN.inscriptionSec) return
       var n = tnPresents(ctx).length
@@ -1006,6 +1022,7 @@ atheriaLiveDeclarer('tournoi', {
     if (!m) return
     m.joue.forEach(n => { var j = d.j[n]; if (j && j.etat == 'mort' && m.r[n] >= 0 && s >= m.r[n]) { var p = ctx.trouver(n); if (p && tnDansArene(p)) tnApparaitre(ctx, m, n, s) } })
     TN_JEUX[m.jeu].seconde(ctx, m, s)
+    if (d.m && typeof tnsBarre === 'function') tnsBarre(ctx, d.m, s)
     if (d.m && d.phase == 'jeu' && s >= d.m.fin) tnFinJeu(ctx, s, 'Temps écoulé.')
     // jeu d'équipe sans adversaire : fini
     if (d.m && d.m.eq && d.m.jeu != 'sabotage' && (!d.m.eq.a.some(n => tnPresents(ctx).indexOf(n) >= 0) || !d.m.eq.b.some(n => tnPresents(ctx).indexOf(n) >= 0))) tnFinJeu(ctx, s, 'Un camp n\'a plus personne.')
@@ -1134,6 +1151,7 @@ function tnAcheter(ctx, p, k) {
   m.argent[n] -= o[1]
   tnEquiper(ctx, m, p)
   atheriaHudAction(p, 'minecraft:emerald', o[0] + ' acheté. Reste ' + m.argent[n] + ' jetons.', 'vert')
+  if (typeof tnsChoixAchat === 'function') tnsChoixAchat(ctx, m, n)
   return null
 }
 
