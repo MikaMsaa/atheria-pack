@@ -191,7 +191,13 @@ function ralChrono(sec) {
 // L'endroit où le joueur était quand il a rejoint le rallye : il y est ramené à la fin.
 function ralOrigine(p) {
   if (p.persistentData.contains('atheria_rallye_retour')) return
-  p.persistentData.putString('atheria_rallye_retour', p.x.toFixed(1) + ';' + p.y.toFixed(1) + ';' + p.z.toFixed(1))
+  // Monté à pied dans une voiture, il est noté assis, plus bas que la route : à la fin il revenait les pieds dans la
+  // chaussée, bloqué tant qu'il ne sautait pas, et son chien avec lui (vrai jeu, 24/12). La hauteur est remontée jusqu'à
+  // pouvoir s'y tenir debout. La position est gardée entière : arrondie au dixième, 67,9375 sur un chemin de terre
+  // devenait 67,9, dans le bloc.
+  var y = p.y
+  try { for (var i = 0; i < 12 && !p.level.noBlockCollision(null, p.getBoundingBox().move(0, y - p.y, 0)); i++) y = Math.floor(y * 4 + 1) / 4 } catch (e) { }
+  p.persistentData.putString('atheria_rallye_retour', p.x + ';' + y + ';' + p.z)
 }
 
 function ralRetour(p) {
@@ -200,11 +206,24 @@ function ralRetour(p) {
   p.persistentData.remove('atheria_rallye_retour')
   var m = brut.split(';'), x = +m[0], y = +m[1], z = +m[2]
   if (isNaN(x) || isNaN(y) || isNaN(z)) return false
+  // passé dans un autre monde entre-temps : ces coordonnées n'y veulent rien dire
+  if (('' + p.level.dimension) != 'minecraft:overworld') return false
   rmtsFaireDescendre(p)
   // un joueur qui vient de se connecter est encore tenu sur place par l'arrivée protégée : on déplace aussi son point
   if (typeof ARRIVEE !== 'undefined' && ARRIVEE.attente && ARRIVEE.attente[p.username]) { var a = ARRIVEE.attente[p.username]; a.x = x; a.y = y; a.z = z }
+  // un compagnon encore debout près de lui part avec lui (atheria_rallye_compagnons.js)
+  var suite = null
+  try { if (typeof rcompSuite === 'function') suite = rcompSuite(p) } catch (e) { console.warn('[Atheria rallye] compagnons de ' + p.username + ' : ' + e) }
   p.teleportTo(x, y, z)
+  try { if (suite) rcompArrive(p, suite, x, y, z) } catch (e) { console.warn('[Atheria rallye] compagnons de ' + p.username + ' : ' + e) }
   return true
+}
+
+// venu à pied : son point de retour est sur la zone du paddock
+function ralRetourSurPlace(p) {
+  var m = String(p.persistentData.getString('atheria_rallye_retour') || '').split(';'), c = ralPoint(RALLYE.grilleIdx + RALLYE.grillePas * 3, 0)
+  var dx = +m[0] - c.x, dz = +m[2] - c.z
+  return m.length == 3 && dx * dx + dz * dz < RALLYE.rayonPaddock * RALLYE.rayonPaddock
 }
 
 // Sortie complète d'un joueur : plus rien du rallye sur lui, retour à son point de départ.
@@ -488,6 +507,9 @@ function ralDescendu(ctx, q, nom) {
   var p = ralJoueur(ctx.server, nom)
   if (p == null) return
   try { if (typeof ralBonusNettoyer === 'function') ralBonusNettoyer(p) } catch (e) { }
+  // Venu à pied et redescendu sans monter ailleurs, il est libre : parti faire autre chose, il était ramené sur la grille
+  // à la fin de l'épreuve, jusqu'à 35 minutes plus tard. Celui que /rallye a conduit ici garde son retour.
+  if (ralRetourSurPlace(p) && !RAL.voitures.some(o => o !== q && !o.retiree && o.membres.indexOf(nom) >= 0)) p.persistentData.remove('atheria_rallye_retour')
 }
 
 function ralPaddock(ctx, s) {
@@ -571,6 +593,7 @@ function ralVersGrille(ctx, s) {
   })
   RAL.phase = 'grille'
   RAL.nbGrille = equipages.length
+  try { if (typeof rcompDegager === 'function') rcompDegager(server) } catch (e) { console.warn('[Atheria rallye] compagnons sur la grille : ' + e) }
   // le film de la grille dit quand la musique doit commencer (sur son titre) ; les feux et le départ suivent la musique
   var avant = RALLYE.introSansFilmMs
   try { if (typeof rspGrille === 'function') avant = rspGrille(ctx, equipages) || avant } catch (e) { console.error('[Atheria rallye] film de la grille : ' + e) }

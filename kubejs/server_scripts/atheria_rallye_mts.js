@@ -346,6 +346,12 @@ function rmtsEntretien(v, tick) {
   if (tick % 20) return
   rmtsPlein(v)
   try { if (v.damageVar.currentValue > 0) v.damageVar.setTo(0, true) } catch (e) { }
+  // chaque pièce a sa propre santé (le moteur : 100), que les coups reçus entament aussi. Moteur cassé, la voiture
+  // roulait encore sur sa lancée, puis ne repartait plus après un arrêt : remise sur la route toutes les 7 s jusqu'à
+  // la fin (banc, 24/12 : 1 voiture sur 12, puis reproduit en cassant le moteur à la main)
+  try {
+    for (var i = 0; i < v.allParts.size(); i++) { var piece = v.allParts.get(i); if (piece.damageVar.currentValue > 0) piece.damageVar.setTo(0, true) }
+  } catch (e) { }
   var m = rmtsMoteur(v)
   if (m == null) { rmtsMoteurPoser(v); return }
   try {
