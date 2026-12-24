@@ -37,10 +37,12 @@ function testDire(p, texte, couleur) {
 function testLune(ctx, id, nom) {
   var p = ctx.source.player, server = ctx.source.server
   if (!p) return 0
-  // EC2 ne change la lune que la nuit et par ciel clair
+  // EC2 ne change la lune que la nuit et par ciel clair. La pluie met 4 s à cesser après « weather clear » : demandée
+  // plus tôt, la lune était refusée sans rien dire au joueur (PC 24/12, lune restée blanche).
+  var pluie = p.level.isRaining() || p.level.isThundering()
   server.runCommandSilent('weather clear')
   server.runCommandSilent('time set 13250') // la lune se lève à 13300
-  server.scheduleInTicks(10, () => {
+  server.scheduleInTicks(pluie ? 100 : 10, () => {
     server.runCommand('ec setLunarEvent ' + (id || 'enhancedcelestials2core:default'))
     LUNES_CE_SOIR = id == 'enhancedcelestials2defaultlunarevents:super_blood_moon' ? 2 : id == 'enhancedcelestials2defaultlunarevents:blood_moon' ? 1 : 0
     testDire(p, nom, id ? 'rouge' : 'vert')
