@@ -180,6 +180,7 @@ function tnApparaitre(ctx, m, nom, s, point) {
   ctx.server.runCommandSilent('effect give ' + nom + ' minecraft:saturation infinite 0 true')
   if (jeu.effets) jeu.effets(ctx, m, nom).forEach(ef => ctx.server.runCommandSilent('effect give ' + nom + ' ' + ef + ' true'))
   d.j[nom].etat = 'vivant'
+  if (typeof tnsApparition === 'function') tnsApparition(ctx, nom)
   m.prot[nom] = s + 3
   if (m.joue.indexOf(nom) < 0) m.joue.push(nom)
 }
@@ -240,6 +241,7 @@ function tnLancerJeu(ctx, s) {
   ctx.radio(jeu.nom + ' : ' + jeu.regle + eqTxt, 'Angellow arbitre :')
   ctx.banniere('evenement', 'Le tournoi d\'Angellow', jeu.nom, jeu.regle, noms.map(n => ctx.trouver(n)).filter(p => p))
   tnCmd(ctx.server, 'playsound minecraft:block.bell.use master @a[distance=0..] 160 70 160 4 1')
+  if (typeof tnsBouquet === 'function') { tnsBouquet(ctx, 3, [TNS_ROUGE, TNS_BLEU, 16777215]); tnsAcclamer(ctx, 'joie', 1) }
 }
 
 // fin d'un jeu : classement (ordre de noms) ou camp gagnant, points du tournoi, entracte
@@ -264,6 +266,7 @@ function tnFinJeu(ctx, s, raison) {
     var vus = tnPresents(ctx)
     if (m.jeu == 'finale' && typeof tnsPodium === 'function') tnsPodium(ctx, vus, (d.podium || []).filter(n => vus.indexOf(n) >= 0))
     else if (typeof tnsFinJeu === 'function') tnsFinJeu(ctx, m, vus, tnMvp(m, vus))
+    if (typeof tnsBouquet === 'function') { tnsBouquet(ctx, 4, [res.camp == 'a' ? TNS_ROUGE : res.camp == 'b' ? TNS_BLEU : TNS_OR, 16777215]); tnsAcclamer(ctx, 'joie', 1) }
   } catch (x) { console.error('[Atheria tournoi] film de fin : ' + x) }
 }
 
@@ -343,6 +346,8 @@ function tnMedailles(ctx, m, a, v, s) {
   if (m.serie[a] == 5) l.push(['Série de 5', 5])
   if (m.dernier[a] == v) { l.push(['Vengeance', 1]); m.dernier[a] = null }
   l.forEach(x => tnBonus(m, a, x[1]))
+  if (typeof tnsAcclamer === 'function') tnsAcclamer(ctx, 'joie', l.length ? 0.9 : 0.35)
+  if (l.some(x => x[1] >= 3) && typeof tnsGeste === 'function') tnsGeste(ctx, 'rire', 2)
   if (pa && l.length) {
     ctx.action(pa, 'minecraft:nether_star', l.map(x => x[0] + ' +' + x[1]).join(' · '), 'or')
     ctx.server.runCommandSilent('execute as ' + a + ' at @s run playsound minecraft:entity.player.levelup master @s ~ ~ ~ 0.6 1.6')
@@ -396,11 +401,12 @@ var TN_JEUX = {
       if (k != m.z) { m.z = k; ctx.radio('La zone passe à ' + z[4] + '.', 'Angellow arbitre :') }
       if (ecoule % 60 == 50) ctx.radio('Dans 10 s, la zone passe à ' + zs[4] + '.', 'Angellow arbitre :')
       tnCmd(ctx.server, 'particle minecraft:end_rod ' + z[0] + ' ' + (z[1] + 6) + ' ' + z[2] + ' 0.2 6 0.2 0.01 30 force')
-      tnCercle(ctx.server, z[0], z[1] + 0.2, z[2], z[3], 'minecraft:happy_villager')
       if (ecoule % 60 >= 50) tnCmd(ctx.server, 'particle minecraft:end_rod ' + zs[0] + ' ' + (zs[1] + 6) + ' ' + zs[2] + ' 0.2 6 0.2 0.01 10 force')
       var dedans = { a: [], b: [] }
       tnVivants(ctx, m).forEach(n => { var p = ctx.trouver(n); if (p && tnDist(p, z[0], z[2]) <= z[3] && Math.abs(p.y - z[1]) < 4) dedans[tnCamp(m, n)].push(n) })
       var seul = dedans.a.length && !dedans.b.length ? 'a' : dedans.b.length && !dedans.a.length ? 'b' : ''
+      // le cercle prend la couleur du camp qui tient la zone (blanc si libre, orange si disputée)
+      tnCercle(ctx.server, z[0], z[1] + 0.2, z[2], z[3], 'minecraft:dust{color:' + (seul == 'a' ? '[0.9,0.15,0.15]' : seul == 'b' ? '[0.2,0.45,1.0]' : dedans.a.length ? '[1.0,0.6,0.1]' : '[1.0,1.0,1.0]') + ',scale:1.6}')
       if (seul) { m.sc[seul] += tnGain(m, s); if (s % 10 == 0) dedans[seul].forEach(n => tnBonus(m, n, 1)) }
       tnTableau(ctx, m, s, 'Zone : ' + z[4] + (dedans.a.length && dedans.b.length ? ' (disputée)' : ''))
       if (m.sc.a >= 250 || m.sc.b >= 250) tnFinJeu(ctx, s, '')
@@ -769,6 +775,7 @@ function tnSabSeconde(ctx, m, s) {
       if (m.ph == 'posee' && s >= m.pfin) {
         tnCmd(ctx.server, 'particle minecraft:explosion_emitter ' + m.pose[0] + ' ' + (m.pose[1] + 1) + ' ' + m.pose[2] + ' 1 1 1 0 3 force')
         tnCmd(ctx.server, 'playsound minecraft:entity.generic.explode master @a ' + m.pose[0] + ' ' + m.pose[1] + ' ' + m.pose[2] + ' 6 0.8')
+        if (typeof tnsExplosion === 'function') tnsExplosion(ctx, m.pose[0], m.pose[1], m.pose[2])
         tnSabFinManche(ctx, m, s, m.att, 'La charge a sauté.')
         return
       }
@@ -950,12 +957,13 @@ atheriaLiveDeclarer('tournoi', {
     var d = ctx.d
     d.phase = 'inscription'; d.j = {}; d.m = null; d.i = 0; d.prog = []; d.paris = {}
     // Angellow arbitre au pied du château d'eau, face à l'avenue
-    tnCmd(ctx.server, 'forceload add 144 144 175 175'); tnCmd(ctx.server, 'forceload add 96 144 111 159')   // place et magasins chargés toute la soirée (rendus à la fin)
+    tnCmd(ctx.server, 'forceload add 128 128 191 191'); tnCmd(ctx.server, 'forceload add 96 144 111 159')   // place et magasins chargés toute la soirée (rendus à la fin)
     tnCmd(ctx.server, 'summon easy_npc:humanoid 157.5 65 152.5 {EasyNPCVersion:3,PersistenceRequired:1b,NoGravity:1b,CustomName:\'{"text":"Angellow","color":"#E8C66A"}\',CustomNameVisible:1b,' +
       'Tags:["atheria_live","' + ctx.marque + '","atheria_arbitre"],' +
       'EntityAttribute:{IsAttackableByPlayers:0b,IsAttackableByMonsters:0b,IsAttackableByFactions:0b,IsInvulnerable:1b,IsKnockbackResistant:1b,IsExplosionResistant:1b,HealthRegeneration:0.0d},' +
       'VariantType:"STEVE",SkinData:{Type:"RESOURCE_LOCATION",Texture:"atheria:textures/entity/pnj/angellow.png"},' +
       'ObjectiveData:{ObjectiveDataSet:[{Type:"LOOK_AT_PLAYER",Prio:7}]}}')
+    if (typeof tnsDecor === 'function') tnsDecor(ctx)
     ctx.radio('L\'arène est ouverte. Tapez /tournoi dans les 5 minutes pour combattre. Angellow arbitre.', 'Zaida :')
   },
   seconde: (ctx, s) => {
@@ -1007,7 +1015,8 @@ atheriaLiveDeclarer('tournoi', {
     if (d.paris && Object.keys(d.paris).length) tnPayerParis(ctx, '')
     ctx.server.players.forEach(p => tnSortir(ctx.server, p))
     tnNettoyer(ctx.server, ctx.marque)
-    tnCmd(ctx.server, 'forceload remove 144 144 175 175'); tnCmd(ctx.server, 'forceload remove 96 144 111 159')
+    tnCmd(ctx.server, 'kill @e[tag=' + ctx.marque + ',type=!minecraft:player]')   // Angellow, public, Zaida, Eniy
+    tnCmd(ctx.server, 'forceload remove 128 128 191 191'); tnCmd(ctx.server, 'forceload remove 96 144 111 159')
     ctx.server.runCommandSilent('execute in ' + TN.dim + ' run function atheria_arene:remettre_a_neuf')   // l'arène repart neuve pour la prochaine fois
   }
 })

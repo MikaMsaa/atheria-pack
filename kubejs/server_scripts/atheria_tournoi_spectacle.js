@@ -230,3 +230,67 @@ function tnsPodium(ctx, noms, top) {
   f.noir()
   return tnsLancerTous(ctx, noms, f, 'podium')
 }
+
+// ---------------------------------------------------------------- l'arène vit : public sur les toits, Zaida et Eniy sur la scène, effets
+// 18 places relevées sur la carte de l'arène : toit plat, 2 blocs d'air, vue dégagée sur la place
+TNS.public = [[178, 74, 165], [179, 75, 152], [180, 75, 168], [176, 74, 154], [171, 82, 182], [170, 77, 182], [165, 82, 183], [166, 77, 182], [140, 75, 167],
+  [143, 74, 169], [136, 74, 165], [143, 74, 165], [139, 75, 151], [136, 74, 154], [141, 74, 147], [148, 82, 136], [147, 77, 137], [154, 82, 136]]
+TNS.peaux = ['habitant_02_ferrailleur', 'habitant_07_couturiere', 'habitant_10_ancien_docker', 'habitant_12_cantiniere', 'habitant_15_porteur', 'habitant_20_boulanger',
+  'habitant_23_charpentier', 'habitant_26_vendeur_eau', 'habitant_31_chiffonnier', 'habitant_33_apprenti', 'habitant_45_grainetiere', 'habitant_48_colporteur',
+  'survivant_09_kaweni_ferrailleur', 'survivant_10_kaweni_veilleuse', 'voyageur_01_colporteur', 'voyageur_02_marcheuse', 'habitant_58_charretier', 'habitant_67_vendeuse_legumes']
+var TNS_ACC = 0
+
+function tnsPnj(ctx, x, y, z, lacet, nom, texture, tags, visible) {
+  var aff = typeof atheriaPnjAffichage === 'function' ? atheriaPnjAffichage(visible ? 'ALWAYS' : 'MOUSE_OVER') + ',' : ''
+  tnCmd(ctx.server, 'summon easy_npc:humanoid ' + x + ' ' + y + ' ' + z + ' {EasyNPCVersion:3,PersistenceRequired:1b,NoGravity:1b,Rotation:[' + lacet.toFixed(1) + 'f,0f],' +
+    'CustomName:\'{"text":"' + nom + '","color":"' + (visible ? '#E8C66A' : '#D8D2C4') + '"}\',CustomNameVisible:' + (visible ? 1 : 0) + 'b,' + aff +
+    'Tags:["atheria_live","' + ctx.marque + '"' + tags.map(t => ',"' + t + '"').join('') + '],' +
+    'EntityAttribute:{IsAttackableByPlayers:0b,IsAttackableByMonsters:0b,IsAttackableByFactions:0b,IsInvulnerable:1b,IsKnockbackResistant:1b,IsExplosionResistant:1b,HealthRegeneration:0.0d},' +
+    'VariantType:"STEVE",SkinData:{Type:"RESOURCE_LOCATION",Texture:"atheria:textures/entity/' + texture + '.png"},' +
+    'attributes:[{id:"minecraft:generic.movement_speed",base:0.0d}],ObjectiveData:{ObjectiveDataSet:[{Type:"LOOK_AT_PLAYER",Prio:7}]}}')
+}
+
+// posé au début de la soirée (place chargée toute la soirée), retiré à la fin avec tout ce qui porte la marque
+function tnsDecor(ctx) {
+  TNS.public.forEach((q, k) => {
+    var x = q[0] + 0.5, z = q[2] + 0.5, lacet = Math.atan2(-(159.5 - x), 159.5 - z) * 180 / Math.PI
+    tnsPnj(ctx, x, q[1], z, lacet, 'Spectateur', 'habitants/' + TNS.peaux[k % TNS.peaux.length], ['tns_public', 'tns_v' + (k % 4)], false)
+  })
+  tnsPnj(ctx, 154.5, 65, 152.5, 0, 'Zaida', 'pnj/zaida', ['tns_scene'], true)
+  tnsPnj(ctx, 160.5, 65, 152.5, 0, 'Eniy', 'pnj/eniy', ['tns_scene'], true)
+}
+
+// le public réagit (4 groupes, gestes différents pour ne pas bouger d'un bloc) ; au plus une fois toutes les 4 s
+function tnsAcclamer(ctx, famille, part) {
+  var now = Date.now()
+  if (now - TNS_ACC < 4000 || typeof RSPEC === 'undefined' || !RSPEC.gestes[famille]) return
+  TNS_ACC = now
+  var l = RSPEC.gestes[famille], dec = Math.floor(Math.random() * l.length)
+  for (var v = 0; v < 4; v++) {
+    if (Math.random() > part) continue
+    var c = l[(v + dec) % l.length]
+    tnCmd(ctx.server, 'execute as @e[tag=tns_v' + v + ',tag=' + ctx.marque + '] run atheria_emote @s ' + c[0] + ' ' + (c[1] || 0))
+  }
+  if (famille == 'joie') tnCmd(ctx.server, 'execute as @e[tag=tns_scene,tag=' + ctx.marque + '] run atheria_emote @s sp_applaudir 60')
+}
+
+// fusées au-dessus de la place
+function tnsBouquet(ctx, n, couleurs) {
+  for (var b = 0; b < n; b++) ctx.server.scheduleInTicks(1 + b * 12, () => tnCmd(ctx.server, 'summon minecraft:firework_rocket ' + (148 + Math.random() * 24).toFixed(1) + ' 72 ' + (148 + Math.random() * 24).toFixed(1) +
+    ' {LifeTime:' + (22 + Math.floor(Math.random() * 12)) + ',FireworksItem:{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{flight_duration:2,explosions:[{shape:"large_ball",has_trail:1b,colors:[I;' + couleurs.join(',') + ']}]}}}}'))
+}
+var TNS_ROUGE = 14423100, TNS_BLEU = 3832575, TNS_OR = 15435844
+
+// réapparition : colonne de lumière et petit son, vus par tous
+function tnsApparition(ctx, nom) {
+  ctx.server.runCommandSilent('execute as ' + nom + ' at @s run particle minecraft:end_rod ~ ~1 ~ 0.2 1 0.2 0.02 25 force')
+  ctx.server.runCommandSilent('execute as ' + nom + ' at @s run particle minecraft:reverse_portal ~ ~0.2 ~ 0.4 0.1 0.4 0.4 40 force')
+  ctx.server.runCommandSilent('execute as ' + nom + ' at @s run playsound minecraft:block.respawn_anchor.charge master @a ~ ~ ~ 0.5 1.4')
+}
+
+// la charge saute : souffle, gravats, fumée qui reste
+function tnsExplosion(ctx, x, y, z) {
+  tnCmd(ctx.server, 'particle minecraft:block{block_state:"minecraft:stone_bricks"} ' + x + ' ' + (y + 1) + ' ' + z + ' 2 2 2 0.6 160 force')
+  tnCmd(ctx.server, 'particle minecraft:flame ' + x + ' ' + (y + 1) + ' ' + z + ' 1.5 1.5 1.5 0.2 80 force')
+  for (var k = 0; k < 4; k++) ctx.server.scheduleInTicks(1 + k * 20, () => tnCmd(ctx.server, 'particle minecraft:campfire_cosy_smoke ' + x + ' ' + (y + 1) + ' ' + z + ' 1.2 0.5 1.2 0.03 30 force'))
+}
