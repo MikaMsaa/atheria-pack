@@ -860,7 +860,7 @@ function siegeVagueFin(ctx, mobs, forcee) {
   var d = ctx.d, vague = SIEGE_VAGUES[d.v]
   mobs.forEach(m => { if (!m.tags.contains('siege_nid')) m.discard() })
   siegeMissionFin(ctx)
-  d.restants = 0; d.phase = 'pause'; d.tPhase = ctx.secondes; SIEGE_VIF.phase = 'pause'
+  d.restants = 0; d.phase = 'pause'; d.tPhase = ctx.secondes; SIEGE_VIF.phase = 'pause'; d.faits = {}
   siegeChampVider(ctx)
   if (d.porteVague == 0) {
     // défi commun : personne n'a touché la porte
@@ -870,7 +870,9 @@ function siegeVagueFin(ctx, mobs, forcee) {
   siegeGardesGeste(ctx, SIEGE_GESTES.repit, 0.6, 60)
   d.repare = 0; d.repareProg = 0
   siegeSon(ctx, 'minecraft:entity.player.levelup', 0.7, 0.8)
-  if (typeof atheriaLiveMusique === 'function') atheriaLiveMusique(ctx.server, ctx.etat, 'siege_repit', SIEGE.pauseSec - 6)   // 6 : la corne sonne à 6 s de la fin du répit (siegePauseTick)
+  if (typeof atheriaLiveMusique === 'function') atheriaLiveMusique(ctx.server, ctx.etat, 'siege_repit', SIEGE.pauseSec - 6)   // 6 : la corne sonne à 6 s de la fin du répit
+  // la corne part du tick du serveur, calée sur l'horloge comme la musique du joueur (la chute du morceau tombe dessus)
+  SIEGE_VIF.corne = Date.now() + (SIEGE.pauseSec - 6) * 1000
   console.info('[Atheria siège] vague ' + (d.v + 1) + ' finie' + (forcee ? ' (temps dépassé)' : '') + ', porte ' + d.integrite + ' %' + (SIEGE_VIF.deloges ? ', ' + SIEGE_VIF.deloges + ' infecté(s) reposé(s) sur leur route' : ''))
   SIEGE_VIF.deloges = 0
 }
@@ -880,7 +882,11 @@ function siegeVagueFin(ctx, mobs, forcee) {
 function siegePauseTick(ctx) {
   var d = ctx.d, t = ctx.secondes - d.tPhase, R = SIEGE.reparation, reste = SIEGE.pauseSec - t
   var joueurs = siegeJoueurs(ctx).filter(p => !siegeEnCine(p))
-  if (t == 6) {
+  // chaque étape du répit se joue une seule fois, dès que son heure est passée : le compteur de secondes suit l'horloge,
+  // il saute une valeur quand le serveur rame et donne 2 fois la même quand il rattrape son retard (banc, 24/12 : à-coups de 950 ms toutes les 3 s)
+  var faits = d.faits || (d.faits = {})
+  var etape = (cle, due) => due && !faits[cle] ? (faits[cle] = 1) : 0
+  if (etape('ravito', t >= 6)) {
     joueurs.forEach(p => {
       if (!ctx.inscrit(p)) return
       siegeMunitions(p, 2)
@@ -889,11 +895,11 @@ function siegePauseTick(ctx) {
     })
     siegeGardesGeste(ctx, [['sp_faire_signe', 0], ['sp_oui_de_la_tete', 0]], 0.4, 30)
   }
-  if (t == 14) {
+  if (etape('classement', t >= 14)) {
     var cl = siegeClassement(ctx)
     if (cl.length) siegeRadio(ctx, 'Classement : ' + cl.slice(0, 3).map((x, i) => (i + 1) + '. ' + x[0] + ' (' + x[1] + ')').join(', ') + '.')
   }
-  if (t == 22) {
+  if (etape('rang', t >= 22)) {
     var cl2 = siegeClassement(ctx)
     joueurs.forEach(p => {
       var rang = -1
@@ -902,7 +908,7 @@ function siegePauseTick(ctx) {
     })
   }
   // la porte se consolide : ceux qui restent à son pied aident les soudeurs de la PAF
-  if (t == 32) {
+  if (etape('porte', t >= 32)) {
     if (d.integrite < SIEGE.integrite) {
       ctx.banniere('fin', 'Répit', 'Consolider la porte', 'Les soudeurs de la PAF réparent la porte du district. Reste à son pied pour les aider : elle peut regagner ' + R.max + ' %.', joueurs)
       joueurs.forEach(p => { SIEGE_VIF.recent[p.username] = Date.now() + 9000 })
@@ -930,8 +936,12 @@ function siegePauseTick(ctx) {
   }
   // sur le mur, on souffle
   if (t % 7 == 3) siegeGardesGeste(ctx, SIEGE_GESTES.repit, 0.3, 60)
-  if (reste == 30) siegeRadio(ctx, '30 secondes. Reprenez vos positions devant la porte.')
-  if (reste == 6) { siegeSon(ctx, 'minecraft:event.raid.horn', 0.8, 0.7); siegeGardesGeste(ctx, SIEGE_GESTES.alerte, 0.8, 30) }
+  if (etape('trente', reste <= 30)) siegeRadio(ctx, '30 secondes. Reprenez vos positions devant la porte.')
+  if (etape('corne', reste <= 6)) {
+    // la corne est sonnée par le tick (plus bas) ; ici seulement si un /reload en plein répit a fait oublier son heure
+    if (SIEGE_VIF.corne == null) siegeSon(ctx, 'minecraft:event.raid.horn', 0.8, 0.7)
+    siegeGardesGeste(ctx, SIEGE_GESTES.alerte, 0.8, 30)
+  }
   if (t >= SIEGE.pauseSec) {
     if (d.v + 1 >= SIEGE_VAGUES.length) siegeFinDebut(ctx, true)
     else siegePresentation(ctx, d.v + 1)
@@ -1588,6 +1598,11 @@ ServerEvents.tick(event => {
       // hors attaque, une arme prêtée par la PAF n'existe pas
       if (server.tickCount % 200 == 11) siegeReprendrePrets(server)
     }
+  }
+  // la corne du répit, au tick près : 6 s avant la vague, à l'instant où tombe la chute du morceau chez les joueurs
+  if (SIEGE_VIF.corne && SIEGE_VIF.actif && SIEGE_VIF.phase == 'pause' && Date.now() >= SIEGE_VIF.corne) {
+    SIEGE_VIF.corne = 0
+    siegeSon({ server: server }, 'minecraft:event.raid.horn', 0.8, 0.7)
   }
   if (!SIEGE_VIF.actif || server.tickCount % 5 != 3) return
   // bonus au sol : ramassés en passant dessus
