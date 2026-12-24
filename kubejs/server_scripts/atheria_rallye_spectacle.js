@@ -474,9 +474,10 @@ function rspPodium(ctx, l) {
       rspCmd(server, 'tp ' + p.username + ' ' + rspN(c[0]) + ' ' + y + ' ' + rspN(c[2]) + ' ' + lacet.toFixed(1) + ' 0')
       surLigne.push([p.username, k])
     })
-    // colonne de lumière derrière chaque équipage : or, argent, bronze
-    rspPiece(server, ig, lats[k], 0, 6.5, blocs[k], [0.5, k == 0 ? 16 : k == 1 ? 12 : 9, 0.5], ['ral_colonne'])
-    rspPiece(server, ig, lats[k], 0, 6.5, 'minecraft:polished_blackstone', [1.4, 0.4, 1.4], ['ral_colonne'])
+    // colonne de lumière derrière chaque équipage : or, argent, bronze. À 11 blocs de la ligne, donc derrière la caméra
+    // d'un joueur en vue de dos (4 blocs derrière lui, lui-même à 5,3 blocs au plus) : à 6,5 elle lui bouchait l'écran
+    rspPiece(server, ig, lats[k], 0, 11, blocs[k], [0.7, k == 0 ? 16 : k == 1 ? 12 : 9, 0.7], ['ral_colonne'])
+    rspPiece(server, ig, lats[k], 0, 11, 'minecraft:polished_blackstone', [1.6, 0.4, 1.6], ['ral_colonne'])
   })
   // le film, pour tous ceux qui sont près de l'arrivée
   var chrono = ralChrono(finis[0].fini), noms = finis[0].membres.join(' et ')

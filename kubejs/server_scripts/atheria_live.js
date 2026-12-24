@@ -145,7 +145,21 @@ function atheriaLiveInsigne(def) {
   return 'atheria:insigne_soiree[minecraft:custom_name=\'{"text":"Insigne : ' + def.titre.replace(/'/g, '\\\'') + '","italic":false,"color":"gold"}\']'
 }
 
+// Les données des scripts ne rejoignent le disque qu'à la sauvegarde du monde (toutes les 5 minutes), alors qu'un bloc
+// changé y est écrit en quelques secondes. Le début et la fin d'une soirée sont donc sauvegardés tout de suite : un
+// serveur coupé net dans l'intervalle redémarrait sans la soirée et sans ce qu'elle gardait pour remettre la carte comme
+// avant (photo du champ de bataille, passages du rallye), ou annulait une soirée déjà finie et récompensée.
+function atheriaLiveSurDisque(server) {
+  try { server.saveEverything(true, false, true) } catch (x) { console.error('[Atheria live] sauvegarde : ' + x) }
+}
+
 function atheriaLiveTerminer(server, e, recompenser) {
+  try { atheriaLiveFinir(server, e, recompenser) }
+  // au tick suivant : les récompenses données par commande pendant une commande (/live fin) sont alors dans les sacs
+  finally { server.scheduleInTicks(1, () => atheriaLiveSurDisque(server)) }
+}
+
+function atheriaLiveFinir(server, e, recompenser) {
   var def = LIVE.defs[e.nom], ctx = atheriaLiveCtx(server, e)
   try { if (def.fin) def.fin(ctx) } catch (x) { console.error('[Atheria live] fin ' + e.nom + ' : ' + x) }
   atheriaLiveEcrire(server, null)
@@ -207,7 +221,8 @@ ServerEvents.tick(event => {
           atheriaHudRadioTous(server, def.radio || 'semaine', def.rappel || def.annonce, def.titre + ', dans ' + mn + ' min :')
         }
       })
-      if (reste <= 0) {
+      var partie = reste <= 0
+      if (partie) {
         e.phase = 'encours'
         e.t0 = Date.now()
         var c0 = atheriaLiveCtx(server, e)
@@ -216,6 +231,7 @@ ServerEvents.tick(event => {
         atheriaLiveMusique(server, e, LIVE_MUSIQUES[e.nom] || 'tension')
       }
       atheriaLiveEcrire(server, e)
+      if (partie) atheriaLiveSurDisque(server)
       return
     }
     var ctx = atheriaLiveCtx(server, e)
