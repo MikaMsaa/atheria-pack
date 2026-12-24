@@ -366,7 +366,7 @@ function tnsInvitation(ctx) {
   var d = ctx.d, reste = Math.max(0, TN.inscriptionSec - ctx.secondes)
   ctx.server.players.forEach(p => {
     var n = '' + p.username
-    if (d.j[n] || tnDansArene(p) || p.vehicle || p.isSleeping() || p.persistentData.contains('atheria_cine_jusqua')) return
+    if (d.j[n] || tnDansArene(p) || p.vehicle || p.isSleeping() || Number(p.persistentData.getLong('atheria_cine_jusqua')) > Date.now()) return
     if (typeof atheriaCombatDernierCoup === 'function') { var dc = atheriaCombatDernierCoup(n); if (dc && dc[0] && Date.now() - dc[0] < 20000) return }
     tnsHud(p, { q: 'choix', titre: 'Le tournoi d\'Angellow', sous: tnJoueurs(d).length + ' inscrits. Les inscriptions ferment dans ' + Math.ceil(reste / 60) + ' min.', duree: 20,
       o: [{ nom: 'Combattre', texte: 'Ton sac est mis de côté et te sera rendu à la fin. Rien n\'est perdu.', cmd: 'tournoi', c: 'or' },
