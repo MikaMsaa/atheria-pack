@@ -83,8 +83,10 @@ function atheriaLiveCtx(server, e) {
     secondes: Math.floor((Date.now() - e.t0) / 1000),
     joueurs: () => atheriaLiveJoueurs(server),
     trouver: nom => atheriaLiveTrouver(server, nom),
-    score: (p, n) => { var k = typeof p === 'string' ? p : p.username; e.scores[k] = (e.scores[k] || 0) + n },
-    fixerScore: (p, n) => { var k = typeof p === 'string' ? p : p.username; e.scores[k] = n },
+    // p : un joueur ou un nom. Un nom lu sur un joueur est une chaîne Java, pas une chaîne JavaScript : « typeof » le
+    // prenait pour un joueur, et les points du rallye allaient tous au nom « undefined » (banc, 24/12)
+    score: (p, n) => { var k = '' + (p.username || p); e.scores[k] = (e.scores[k] || 0) + n },
+    fixerScore: (p, n) => { var k = '' + (p.username || p); e.scores[k] = n },
     // à la première inscription, l'inventaire du joueur est copié dans le journal de dépannage (atheria_depannage.js)
     inscrire: p => {
       if (e.inscrits.indexOf(p.username) >= 0) return
