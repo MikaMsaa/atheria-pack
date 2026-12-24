@@ -76,7 +76,7 @@ ServerEvents.tick(event => {
     if (Date.now() >= fin) { atheriaTempeteFin(server); return }
     if (server.tickCount % TEMPETE.periodeAir != 0) return
     server.players.forEach(p => {
-      if (p.isSpectator() || p.isCreative() || !atheriaTempeteDehors(p)) return
+      if (p.isSpectator() || p.isCreative() || ('' + p.level.dimension) !== 'minecraft:overworld' || !atheriaTempeteDehors(p)) return
       server.runCommandSilent('execute at ' + p.username + ' run particle minecraft:white_ash ~ ~3 ~ 12 4 12 0.02 400 normal ' + p.username)
       server.runCommandSilent('execute at ' + p.username + ' run particle minecraft:ash ~ ~2 ~ 8 3 8 0.01 200 normal ' + p.username)
       if (airBiome(p)) return

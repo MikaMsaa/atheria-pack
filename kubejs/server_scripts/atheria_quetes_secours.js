@@ -229,7 +229,7 @@ function secoursNom(id) {
 
 function secoursTour(server) {
   server.players.forEach(p => {
-    if (p.isSpectator()) return
+    if (p.isSpectator() || p.persistentData.contains('atheria_tournoi_sac')) return
     var a = secoursCompter(p), vus = secoursLire(p), change = false
     Object.keys(a).forEach(id => {
       var besoin = SECOURS.toujours[id] || Math.max.apply(null, SECOURS.taches[id].map(t => t[1]))
@@ -254,6 +254,7 @@ function secoursTour(server) {
 }
 
 function secoursRendre(p) {
+  if (p.persistentData.contains('atheria_tournoi_sac')) return 0
   var d = p.persistentData, now = Date.now(), dernier = Number(d.getLong(SECOURS.delai))
   var vus = secoursLire(p), a = secoursCompter(p), rendus = []
   var manque = []

@@ -1,176 +1,121 @@
-// Atheria - soirée live « Le tournoi d'Angellow » (dimanche 24/1, 21 h Paris, date indicative décalée d'une semaine le 8/12 ; doc « Soirées live d'Atheria »).
-// Fête de fin de saison au Refuge de Coconi, façon goulag (Mika 27/11) : une arène, un duel à la fois, tout le monde
-// d'autre en mode spectateur, avec la caméra d'un combattant au choix (/suivre <joueur>).
-// Kit identique : casque, gilet, pantalon et bottes camouflage (Military Armors), Glock 17 et 2 chargeurs, couteau de
-// combat. Sans perte : l'inventaire de chaque combattant est mis de côté puis rendu ; le coup fatal le met KO.
-// Déroulé (/live tournoi start) :
-//  1. annonce radio 30 min avant ; à l'heure, 5 minutes d'inscription : qui est DANS l'arène à la fin combat,
-//     les autres (à moins de 48 blocs) regardent ; tous passent alors en spectateur pour tout le tournoi ;
-//  2. chaque duel est tiré au sort (tableau à élimination directe) ; un op peut imposer le suivant :
-//     /live tournoi duel <joueur1> <joueur2> ; 25 s de paris (/parier <joueur> <bons>), puis 2 min 30 de combat,
-//     dernier debout gagne ; au temps, 30 s de mort subite (les deux brillent), puis le plus en forme gagne ;
-//  3. le vainqueur du tableau est champion ; puis un 2 contre 2 (champion + dernier contre 2e + 3e) ;
-//  4. à la fin, chacun retrouve son mode de jeu et sa place d'avant.
-// Paris : la cagnotte du duel est partagée entre ceux qui ont parié sur le vainqueur, au prorata ;
-// si personne n'a parié sur lui, chacun est remboursé.
-// Score : 50 par KO, 40 par duel gagné, 100 au champion, 30 à chaque vainqueur du 2 contre 2, et le gain des paris.
-var TOURNOI = {
-  lieu: 'Refuge de Coconi',
-  // EN ATTENTE (Mika 28/11) : pas d'arène posée. L'arène du pré de Coconi ne sera pas construite ; l'arène mini-ville
-  // (dimension atheria_arene:arene, fil de la carte, /mnt/project-files/cloud-carte/arene-ville-20261128/) est gardée
-  // pour un futur mode de jeu. Tant que pret est faux, /live tournoi start refuse de lancer.
-  // Pour la reprendre : autoriser la dimension dans atheria_dimensions.js, tp « execute in » cette dimension,
-  // combattants en mode aventure ; intérieur x/z 96..223, pieds y65, départs ci-dessous.
-  pret: false,
-  arene: [96, 96, 223, 223],
-  departs: { a: [[104, 219], [100, 214]], b: [[215, 100], [219, 105]] },
-  solDefaut: 65,
-  rayonPublic: 48,
-  inscriptionSec: 300,
-  pariSec: 25, matchSec: 150, mortSubiteSec: 30,
-  pariMax: 20,
-  points: { ko: 50, victoire: 40, champion: 100, equipe: 30 },
-  kit: {
-    tete: 'fracturepoint:iz_helmet_ops', torse: 'fracturepoint:beta7_chestplate',
-    jambes: 'fracturepoint:beta7_leggings', pieds: 'fracturepoint:beta7_boots',
-    objets: ['tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:glock_17",GunCurrentAmmoCount:17,HasBulletInBarrel:1b}] 1',
-      'militaristic_armor:combat_knife 1', 'tacz:ammo[minecraft:custom_data={AmmoId:"tacz:9mm"}] 34']
+// Atheria - soirée live « Le tournoi d'Angellow », version 2 (Mika 24/12 : mini-jeux variés inspirés des grands FPS,
+// surtout du PvP, solo et en équipe ; format « 7 jeux + finale, 1 h 30 » choisi par Mika le 24/12).
+// Doc : « Le tournoi d'Angellow : les mini-jeux » (https://claude.ai/artifact/PepXvaVzAPaCYsnVdM3PwU).
+// Lieu : l'arène mini-ville (dimension atheria_arene:arene, datapack kubejs/data/atheria_arene, validée par Mika le 28/11).
+// Déroulé (/live tournoi start [min]) : 5 min d'inscription (/tournoi depuis n'importe où), puis 7 jeux à la suite,
+// 45 s d'entracte entre deux (classement, nouvelles équipes, règle du jeu suivant), puis la finale des 4 meilleurs.
+// Rien à perdre : à l'entrée, l'inventaire, la santé de chaque membre et la faim sont mis de côté (et copiés dans le
+// journal de dépannage), puis rendus à la sortie avec la place et le mode de jeu d'avant. Le coup fatal donne un KO.
+// Points du tournoi : jeu solo 100, 80, 65, 50, 40, 30, 20 puis 10 ; jeu d'équipe 60 au camp gagnant, 30 à l'autre ;
+// + 1 à 20 de bonus d'actions (frags, objectifs, médailles). Les frags du tournoi ne touchent ni la cote, ni la traque,
+// ni les primes, ni l'honneur de la semaine (atheria_combat_credit.js), et la protection PvP des débutants ne joue pas ici.
+// Ops : /live tournoi manche suivante (termine le jeu en cours) | /live tournoi manche rejouer (relance le jeu en cours).
+var TN = {
+  dim: 'atheria_arene:arene',
+  inscriptionSec: 300, entracteSec: 45,
+  points: [100, 80, 65, 50, 40, 30, 20], pointsAutres: 10, gagne: 60, perd: 30, bonusMax: 20,
+  // vue des spectateurs : au-dessus de la ville, tournée vers la place
+  vue: [160.5, 100, 118.5], centre: [160, 160],
+  dureeMin: 100,
+  armure: ['fracturepoint:iz_helmet_ops', 'fracturepoint:beta7_chestplate', 'fracturepoint:beta7_leggings', 'fracturepoint:beta7_boots'],
+  couteau: 'militaristic_armor:combat_knife',
+  // munition, chargeur, mode de tir (données du pack d'armes de TaCZ)
+  armes: {
+    glock_17: ['9mm', 17, 'SEMI'], deagle: ['50ae', 7, 'SEMI'], uzi: ['9mm', 20, 'AUTO'], hk_mp5a5: ['9mm', 30, 'AUTO'],
+    vector45: ['45acp', 20, 'AUTO'], m870: ['12g', 5, 'SEMI'], ak47: ['762x39', 30, 'AUTO'], m4a1: ['556x45', 30, 'AUTO'],
+    scar_h: ['308', 20, 'SEMI'], m249: ['556x45', 75, 'AUTO'], ai_awp: ['338', 5, 'SEMI'], kar98: ['792x57', 4, 'SEMI']
   },
-  dureeMin: 75
+  noms: { glock_17: 'Glock 17', deagle: 'Desert Eagle', uzi: 'Uzi', hk_mp5a5: 'MP5', vector45: 'Vector', m870: 'M870',
+    ak47: 'AK-47', m4a1: 'M4A1', scar_h: 'SCAR-H', m249: 'M249', ai_awp: 'AWP', kar98: 'Kar98' },
+  classes: { assaut: ['Assaut', 'm4a1', null], eclaireur: ['Éclaireur', 'hk_mp5a5', 'speed'], tireur: ['Tireur', 'kar98', null], choc: ['Choc', 'm870', null] },
+  // 5 zones du point chaud : x, y des pieds, z, rayon
+  zones: [[159.5, 65, 150.5, 5, 'la place du château d\'eau'], [147.5, 65, 101.5, 5, 'l\'entrepôt nord'], [188.5, 65, 207.5, 5, 'le chantier sud'],
+    [160.5, 60, 159.5, 4, 'la salle sous la place'], [191.5, 65, 101.5, 4, 'la cour nord']],
+  sites: { A: [140, 96, 154, 107, 'l\'entrepôt nord'], B: [165, 212, 179, 223, 'l\'entrepôt sud'] },
+  attaque: [[99.5, 158.5], [99.5, 161.5], [102.5, 157.5], [102.5, 162.5], [105.5, 159.5]],
+  defense: [[166.5, 156.5], [168.5, 160.5], [166.5, 164.5], [171.5, 158.5], [171.5, 162.5]],
+  duel: [[147.5, 160.5], [172.5, 159.5]],
+  goulag: [[21.5, 160.5], [33.5, 160.5]],
+  // magasin du sabotage : prix en jetons (sans rapport avec les bons CAF)
+  magasin: {
+    deagle: ['Desert Eagle', 700, 'arme'], mp5: ['MP5', 1500, 'arme'], m870: ['M870', 1800, 'arme'], ak47: ['AK-47', 2700, 'arme'],
+    m4a1: ['M4A1', 3100, 'arme'], awp: ['AWP', 4750, 'arme'], gilet: ['Gilet et casque', 1000, 'gilet'],
+    flash: ['Flash', 200, 'grenade'], fumee: ['Fumigène', 300, 'grenade'], molotov: ['Molotov', 400, 'grenade'], grenade: ['Grenade', 300, 'grenade']
+  }
 }
+var TN_POINTS = [[98,116],[98,158],[98,218],[101,104],[101,143],[101,200],[104,185],[107,116],[107,134],[107,152],[107,167],[107,176],[110,104],[110,212],[113,221],[116,116],[116,185],[119,104],[122,161],[122,200],[125,98],[125,113],[125,122],[125,134],[125,149],[125,185],[131,161],[134,104],[134,122],[143,110],[143,122],[143,134],[143,146],[146,155],[146,164],[146,176],[146,185],[146,194],[152,110],[152,122],[152,146],[155,101],[155,173],[158,188],[158,206],[161,107],[161,119],[161,134],[161,143],[161,152],[161,167],[161,197],[161,221],[167,176],[167,209],[170,152],[170,161],[170,197],[173,128],[173,137],[176,104],[176,119],[176,146],[176,167],[179,182],[179,197],[182,155],[182,164],[185,98],[185,113],[185,122],[185,206],[188,170],[188,179],[191,113],[191,152],[191,161],[194,122],[194,191],[194,206],[197,107],[197,134],[200,149],[200,158],[200,176],[203,116],[203,203],[206,95],[206,170],[209,104],[209,137],[212,152],[212,170],[215,161],[218,104]]
+// course aux armes : 12 marches, la dernière est le couteau en or
+var TN_ECHELLE = ['glock_17', 'deagle', 'uzi', 'hk_mp5a5', 'vector45', 'm870', 'ak47', 'm4a1', 'scar_h', 'm249', 'ai_awp', 'or']
+var TN_PROGRAMME = ['course', 'point', 'cholera', 'sabotage', 'papiers', 'puff', 'zone', 'finale']
 
-// inventaire mis de côté objet par objet, en SNBT (les ListTag/CompoundTag ne passent pas tels quels par KubeJS)
-var TOURNOI_IS = Java.loadClass('net.minecraft.world.item.ItemStack')
-var TOURNOI_OPS = Java.loadClass('net.minecraft.nbt.NbtOps')
-var TOURNOI_SNBT = Java.loadClass('net.minecraft.nbt.TagParser')
-var TOURNOI_FA = null
-try { TOURNOI_FA = Java.loadClass('ichttt.mods.firstaid.common.util.CommonUtils') } catch (x) { TOURNOI_FA = null }
+var TN_IS = Java.loadClass('net.minecraft.world.item.ItemStack')
+var TN_OPS = Java.loadClass('net.minecraft.nbt.NbtOps')
+var TN_SNBT = Java.loadClass('net.minecraft.nbt.TagParser')
+var TN_MODES = Java.loadClass('net.minecraft.world.level.GameType')
+var TN_FA = null
+try { TN_FA = Java.loadClass('ichttt.mods.firstaid.common.util.CommonUtils') } catch (x) { TN_FA = null }
 
-function tournoiCentre() { var a = TOURNOI.arene; return [(a[0] + a[2] + 1) / 2, (a[1] + a[3] + 1) / 2] }
-function tournoiDist(p) { var c = tournoiCentre(), dx = p.x - c[0], dz = p.z - c[1]; return Math.sqrt(dx * dx + dz * dz) }
-function tournoiDans(p, marge) {
-  var a = TOURNOI.arene, m = marge || 0
-  return p.x >= a[0] - m && p.x <= a[2] + 1 + m && p.z >= a[1] - m && p.z <= a[3] + 1 + m
+// ---------------------------------------------------------------- outils
+function tnDansArene(p) { return ('' + p.level.dimension) === TN.dim }
+function tnNiveau(server) { var r = null; server.getAllLevels().forEach(l => { if (('' + l.dimension) === TN.dim) r = l }); return r }
+function tnHasard(l) { return l[Math.floor(Math.random() * l.length)] }
+function tnMelanger(l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t } return l }
+function tnDist(a, x, z) { var dx = a.x - x, dz = a.z - z; return Math.sqrt(dx * dx + dz * dz) }
+function tnMode(p, nom) { try { p.setGameMode(TN_MODES.byName(nom, TN_MODES.SURVIVAL)) } catch (x) { console.error('[Atheria tournoi] mode : ' + x) } }
+function tnCmd(server, c) { server.runCommandSilent('execute in ' + TN.dim + ' run ' + c) }
+function tnFusil(id) {
+  var g = TN.armes[id]
+  return 'tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:' + id + '",GunCurrentAmmoCount:' + g[1] + ',HasBulletInBarrel:1b,GunFireMode:"' + g[2] + '"}] 1'
 }
-// hauteur du sol ; tronçon non chargé (hauteur au fond du monde) : sol de l'arène par défaut, jamais le vide
-function tournoiSol(level, x, z) {
-  var y = typeof atheriaHauteur === 'function' ? atheriaHauteur(level, Math.floor(x), Math.floor(z)) : TOURNOI.solDefaut
-  return y > level.getMinBuildHeight() + 2 ? y : TOURNOI.solDefaut
-}
-function tournoiNoms(camp) { return camp.join(' et ') }
-function tournoiCampDe(m, nom) { return !m ? '' : m.a.indexOf(nom) >= 0 ? 'a' : m.b.indexOf(nom) >= 0 ? 'b' : '' }
-function tournoiMelanger(l) {
-  for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t }
-  return l
-}
-function tournoiPresents(ctx) { return ctx.joueurs().filter(p => tournoiDist(p) <= TOURNOI.rayonPublic) }
-function tournoiPublic(ctx) { return tournoiPresents(ctx).filter(p => !atheriaLiveFaux(p)) }
+function tnMun(id, chargeurs) { var g = TN.armes[id]; return 'tacz:ammo[minecraft:custom_data={AmmoId:"tacz:' + g[0] + '"}] ' + Math.max(1, g[1] * chargeurs) }
+function tnLancer(id) { return 'lrtactical:throwable[minecraft:custom_data={ThrowableId:"lrtactical:' + id + '"}] 1' }
+var TN_OR = 'lrtactical:melee[minecraft:custom_data={MeleeWeaponId:"lrtactical:karambit"},minecraft:custom_name=\'{"text":"Couteau en or","color":"gold","italic":false}\',minecraft:enchantment_glint_override=true] 1'
+function tnAuCouteau(a) { var id = '' + a.mainHandItem.id; return id.indexOf('combat_knife') >= 0 || id.indexOf('lrtactical:melee') >= 0 || id.indexOf('machete') >= 0 }
 
-function tournoiTp(server, p, x, y, z, vers) {
+function tnTp(server, p, x, y, z, vers) {
   if (atheriaLiveFaux(p)) { p.setPos(x, y, z); return }
   if (typeof atheriaArriveeLiberer === 'function') atheriaArriveeLiberer(p, 'tournoi')
   if (p.isPassenger() && typeof rmtsFaireDescendre === 'function') rmtsFaireDescendre(p)   // descente propre d'un véhicule (atheria_rallye_mts.js)
-  server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + x.toFixed(2) + ' ' + y + ' ' + z.toFixed(2) +
-    (vers ? ' facing ' + vers[0] + ' ' + (y + 1) + ' ' + vers[1] : ''))
+  tnCmd(server, 'tp ' + p.username + ' ' + x.toFixed(2) + ' ' + y + ' ' + z.toFixed(2) + (vers ? ' facing ' + vers[0] + ' ' + (y + 1) + ' ' + vers[1] : ''))
 }
+// filet : plus de place d'origine connue, retour au point d'apparition du monde
+function tnVersSpawn(server, p) { var sp = server.overworld().getSharedSpawnPos(); server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + (sp.x + 0.5) + ' ' + sp.y + ' ' + (sp.z + 0.5)) }
+function tnVue(server, p) { tnTp(server, p, TN.vue[0], TN.vue[1], TN.vue[2], TN.centre) }
 
-// ---------- spectateurs ----------
-// « atheria_tournoi_origine » : mode et place d'avant le tournoi, gardés sur le joueur (survit à une déconnexion),
-// rendus à la fin ; « atheria_tournoi_spec » : il regarde en ce moment (un combattant le perd pendant son duel)
-var TOURNOI_MODES = Java.loadClass('net.minecraft.world.level.GameType')
-function tournoiMode(p, nom) { try { p.setGameMode(TOURNOI_MODES.byName(nom, TOURNOI_MODES.SURVIVAL)) } catch (x) { console.error('[Atheria tournoi] mode : ' + x) } }
+// ---------------------------------------------------------------- entrée et sortie
+function tnModele(p) { if (!TN_FA) return null; try { return TN_FA.getDamageModel(p) } catch (x) { return null } }
 
-function tournoiEnSpectateur(ctx, p) {
-  if (atheriaLiveFaux(p) || p.persistentData.contains('atheria_tournoi_spec')) return
+function tnMettreDeCote(p) {
+  var pd = p.persistentData
+  if (pd.contains('atheria_tournoi_sac')) return
   var mode = 'survival'
   try { mode = String(p.gameMode.getGameModeForPlayer().getName()) } catch (x) {}
-  if (mode == 'creative' || (mode == 'spectator' && !p.persistentData.contains('atheria_tournoi_origine'))) return
-  if (!p.persistentData.contains('atheria_tournoi_origine')) p.persistentData.putString('atheria_tournoi_origine', JSON.stringify({ x: p.x, y: p.y, z: p.z, mode: mode }))
-  p.persistentData.putBoolean('atheria_tournoi_spec', true)
-  tournoiMode(p, 'spectator')
-  tournoiVue(ctx.server, p)
-  ctx.action(p, 'minecraft:ender_eye', 'Tu regardes le tournoi. /suivre <joueur> pour voir avec ses yeux, /suivre pour revenir. /tournoi quitter pour partir.', 'ambre')
-}
-
-function tournoiVue(server, p) {
-  var c = tournoiCentre(), y = tournoiSol(server.overworld(), c[0], c[1]) + 14
-  try { p.setCamera(p) } catch (x) {}
-  tournoiTp(server, p, c[0], y, TOURNOI.arene[1] - 6, c)
-}
-
-function tournoiOrigine(p) {
-  try { return JSON.parse(String(p.persistentData.getString('atheria_tournoi_origine'))) } catch (x) { return {} }
-}
-
-// le spectateur appelé pour son duel : il reprend son mode de jeu, sa place d'avant reste gardée pour la fin
-function tournoiEnCombattant(server, p) {
-  if (atheriaLiveFaux(p) || !p.persistentData.contains('atheria_tournoi_spec')) return
-  p.persistentData.remove('atheria_tournoi_spec')
-  try { p.setCamera(p) } catch (x) {}
-  var mo = tournoiOrigine(p).mode
-  tournoiMode(p, mo && mo != 'spectator' ? mo : 'survival')
-}
-
-// fin du tournoi (ou /tournoi quitter) : mode de jeu et place d'avant
-function tournoiRetour(server, p) {
-  if (atheriaLiveFaux(p)) return
-  var pd = p.persistentData
-  if (!pd.contains('atheria_tournoi_spec') && !pd.contains('atheria_tournoi_origine')) return
-  var o = tournoiOrigine(p)
-  pd.remove('atheria_tournoi_spec'); pd.remove('atheria_tournoi_origine')
-  try { p.setCamera(p) } catch (x) {}
-  tournoiMode(p, o.mode || 'survival')
-  if (o.x != null) tournoiTp(server, p, o.x, Math.round(o.y * 100) / 100, o.z, null)
-}
-
-// ---------- combattants : inventaire et santé mis de côté, kit identique, rendu à la fin du duel ----------
-function tournoiModele(p) {
-  if (!TOURNOI_FA) return null
-  try { return TOURNOI_FA.getDamageModel(p) } catch (x) { return null }
-}
-
-function tournoiArmer(ctx, p) {
-  if (atheriaLiveFaux(p)) return
-  var pd = p.persistentData
-  if (!pd.contains('atheria_tournoi_sac')) {
-    var ops = p.registryAccess().createSerializationContext(TOURNOI_OPS.INSTANCE), inv = p.inventory, sac = []
-    for (var i = 0; i < inv.getContainerSize(); i++) {
-      var st = inv.getItem(i)
-      if (!st.isEmpty()) sac.push([i, String(TOURNOI_IS.CODEC.encodeStart(ops, st).getOrThrow())])
-    }
-    pd.putString('atheria_tournoi_sac', JSON.stringify(sac))
-    pd.putFloat('atheria_tournoi_vie', p.health)
-    pd.putInt('atheria_tournoi_faim', p.foodData.getFoodLevel())
-    var mo = tournoiModele(p), parts = []
-    if (mo) { mo.forEach(part => { parts.push(part.currentHealth) }); pd.putString('atheria_tournoi_fa', JSON.stringify(parts)) }
+  pd.putString('atheria_tournoi_origine', JSON.stringify({ dim: '' + p.level.dimension, x: p.x, y: p.y, z: p.z, mode: mode == 'spectator' ? 'survival' : mode }))
+  var ops = p.registryAccess().createSerializationContext(TN_OPS.INSTANCE), inv = p.inventory, sac = []
+  for (var i = 0; i < inv.getContainerSize(); i++) {
+    var st = inv.getItem(i)
+    if (!st.isEmpty()) sac.push([i, String(TN_IS.CODEC.encodeStart(ops, st).getOrThrow())])
   }
+  pd.putString('atheria_tournoi_sac', JSON.stringify(sac))
+  pd.putFloat('atheria_tournoi_vie', p.health)
+  pd.putInt('atheria_tournoi_faim', p.foodData.getFoodLevel())
+  var mo = tnModele(p), parts = []
+  if (mo) { mo.forEach(part => { parts.push(part.currentHealth) }); pd.putString('atheria_tournoi_fa', JSON.stringify(parts)) }
   p.inventory.clearContent()
-  var mo2 = tournoiModele(p)
-  if (mo2) { mo2.forEach(part => { part.currentHealth = part.getMaxHealth() }); mo2.scheduleResync() }
-  p.setHealth(p.maxHealth)
-  p.foodData.setFoodLevel(20)
-  var s = ctx.server, n = p.username, k = TOURNOI.kit
-  s.runCommandSilent('item replace entity ' + n + ' armor.head with ' + k.tete)
-  s.runCommandSilent('item replace entity ' + n + ' armor.chest with ' + k.torse)
-  s.runCommandSilent('item replace entity ' + n + ' armor.legs with ' + k.jambes)
-  s.runCommandSilent('item replace entity ' + n + ' armor.feet with ' + k.pieds)
-  k.objets.forEach(o => s.runCommandSilent('give ' + n + ' ' + o))
-  p.clearFire()
 }
 
-function tournoiRendre(server, p) {
-  if (atheriaLiveFaux(p)) return
+function tnRendre(server, p) {
   var pd = p.persistentData
   if (!pd.contains('atheria_tournoi_sac')) return
   var sac = []
   try { sac = JSON.parse(String(pd.getString('atheria_tournoi_sac'))) } catch (x) { console.error('[Atheria tournoi] sac illisible de ' + p.username + ' : ' + pd.getString('atheria_tournoi_sac')); return }
-  var ops = p.registryAccess().createSerializationContext(TOURNOI_OPS.INSTANCE)
+  var ops = p.registryAccess().createSerializationContext(TN_OPS.INSTANCE)
   p.inventory.clearContent()
   sac.forEach(o => {
-    try { p.inventory.setItem(o[0], TOURNOI_IS.CODEC.parse(ops, TOURNOI_SNBT.parseTag(o[1])).getOrThrow()) }
+    try { p.inventory.setItem(o[0], TN_IS.CODEC.parse(ops, TN_SNBT.parseTag(o[1])).getOrThrow()) }
     catch (x) { console.error('[Atheria tournoi] objet non rendu à ' + p.username + ' (case ' + o[0] + ') : ' + o[1] + ' : ' + x) }
   })
-  var mo = tournoiModele(p)
+  var mo = tnModele(p)
   if (mo && pd.contains('atheria_tournoi_fa')) {
     try {
       var parts = JSON.parse(String(pd.getString('atheria_tournoi_fa'))), k = 0
@@ -181,419 +126,984 @@ function tournoiRendre(server, p) {
   p.setHealth(Math.max(1, pd.getFloat('atheria_tournoi_vie')))
   p.foodData.setFoodLevel(pd.getInt('atheria_tournoi_faim'))
   ;['atheria_tournoi_sac', 'atheria_tournoi_fa', 'atheria_tournoi_vie', 'atheria_tournoi_faim'].forEach(k => pd.remove(k))
-  server.runCommandSilent('effect clear ' + p.username + ' minecraft:glowing')
-  p.clearFire()
+  if (typeof ADMIN_JOURNAL !== 'undefined' && ADMIN_JOURNAL.gains) delete ADMIN_JOURNAL.gains[p.username]   // pas d'alerte « duplication » au retour du sac
 }
 
-// objets du kit tombés dans l'arène (lâchés) : retirés, rien ne sort du tournoi
-function tournoiNettoyer(server) {
-  server.overworld().getEntities().forEach(m => { if (String(m.type) == 'minecraft:item' && tournoiDans(m, 3)) m.discard() })
+// sortie : sac, mode, place et dimension d'avant, 10 s sans dégâts
+function tnSortir(server, p) {
+  var pd = p.persistentData
+  if (!pd.contains('atheria_tournoi_origine') && !pd.contains('atheria_tournoi_sac')) return
+  var o = {}
+  try { o = JSON.parse(String(pd.getString('atheria_tournoi_origine'))) } catch (x) {}
+  try { p.setCamera(p) } catch (x) {}
+  server.runCommandSilent('effect clear ' + p.username)
+  tnRendre(server, p)
+  pd.remove('atheria_tournoi_origine'); pd.remove('atheria_tournoi_spec')
+  tnMode(p, o.mode || 'survival')
+  var dim = o.dim && o.dim != TN.dim ? o.dim : 'minecraft:overworld'
+  if (o.x != null) server.runCommandSilent('execute in ' + dim + ' run tp ' + p.username + ' ' + o.x.toFixed(2) + ' ' + (Math.round(o.y * 100) / 100) + ' ' + o.z.toFixed(2))
+  else if (tnDansArene(p)) tnVersSpawn(server, p)
+  server.runCommandSilent('effect give ' + p.username + ' minecraft:resistance 10 4 true')
 }
 
-// ---------- tableau ----------
-function tournoiLa(ctx, n) {
-  var p = ctx.trouver(n)
-  return p != null && tournoiDist(p) <= TOURNOI.rayonPublic && !ctx.d.sortis[n]
+// ---------------------------------------------------------------- état du tournoi
+function tnEtat(server) { var e = atheriaLiveEtat(server); return e && e.nom == 'tournoi' && e.phase == 'encours' ? e : null }
+function tnJoueurs(d) { return Object.keys(d.j) }
+function tnPresents(ctx) { return tnJoueurs(ctx.d).filter(n => { var p = ctx.trouver(n); return p && tnDansArene(p) }) }
+function tnGain(m, s) { return s >= m.fin - 60 ? 2 : 1 }   // points doublés la dernière minute
+function tnBonus(m, nom, n) { m.bonus[nom] = Math.min(TN.bonusMax, (m.bonus[nom] || 0) + n) }
+
+// spectateur dans l'arène (entre deux jeux, KO, éliminé)
+function tnSpectateur(ctx, p, rester) {
+  var j = ctx.d.j[p.username]
+  if (j) j.etat = 'spec'
+  p.persistentData.putBoolean('atheria_tournoi_spec', true)
+  p.inventory.clearContent()
+  tnMode(p, 'spectator')
+  if (!rester) tnVue(ctx.server, p)
 }
 
-function tournoiSuivant(ctx) {
-  var d = ctx.d
-  if (d.impose) {
-    var im = d.impose
-    d.impose = null
-    if (tournoiLa(ctx, im[0]) && tournoiLa(ctx, im[1])) {
-      // les deux quittent leur place du tableau pour ce duel imposé ; le gagnant y reprend la place
-      d.file = d.file.map(pa => pa.filter(n => im.indexOf(n) < 0)).filter(pa => {
-        if (pa.length == 1) { d.vainqueurs.push(pa[0]); return false }
-        return pa.length == 2
-      })
-      d.restants = d.restants.filter(n => im.indexOf(n) < 0)
-      d.vainqueurs = d.vainqueurs.filter(n => im.indexOf(n) < 0)
-      return { a: [im[0]], b: [im[1]], type: 'duel' }
-    }
+// apparition : point loin des ennemis vivants (et dans la moitié du camp en jeu d'équipe), kit du jeu, 3 s de protection
+function tnApparaitre(ctx, m, nom, s, point) {
+  var p = ctx.trouver(nom), d = ctx.d, jeu = TN_JEUX[m.jeu]
+  if (!p) return
+  var pt = point || tnPoint(ctx, m, nom)
+  p.persistentData.remove('atheria_tournoi_spec')
+  try { p.setCamera(p) } catch (x) {}
+  tnTp(ctx.server, p, pt[0], pt.length > 2 ? pt[2] : 65, pt[1], TN.centre)
+  tnMode(p, 'adventure')
+  tnEquiper(ctx, m, p)
+  var mo = tnModele(p)
+  if (mo) { mo.forEach(part => { part.currentHealth = part.getMaxHealth() }); mo.scheduleResync() }
+  p.setHealth(p.maxHealth); p.foodData.setFoodLevel(20); p.clearFire()
+  ctx.server.runCommandSilent('effect clear ' + nom)
+  ctx.server.runCommandSilent('effect give ' + nom + ' minecraft:saturation infinite 0 true')
+  if (jeu.effets) jeu.effets(ctx, m, nom).forEach(ef => ctx.server.runCommandSilent('effect give ' + nom + ' ' + ef + ' true'))
+  d.j[nom].etat = 'vivant'
+  m.prot[nom] = s + 3
+  if (m.joue.indexOf(nom) < 0) m.joue.push(nom)
+}
+
+function tnEquiper(ctx, m, p) {
+  var s = ctx.server, n = p.username, jeu = TN_JEUX[m.jeu]
+  p.inventory.clearContent()
+  var kit = jeu.kit(ctx, m, n)
+  if (kit.armure !== false) ['head', 'chest', 'legs', 'feet'].forEach((k, i) => s.runCommandSilent('item replace entity ' + n + ' armor.' + k + ' with ' + TN.armure[i]))
+  kit.objets.forEach(o => s.runCommandSilent('give ' + n + ' ' + o))
+}
+
+function tnCamp(m, nom) { return !m.eq ? '' : m.eq.a.indexOf(nom) >= 0 ? 'a' : m.eq.b.indexOf(nom) >= 0 ? 'b' : '' }
+function tnVivants(ctx, m, camp) {
+  return m.joue.filter(n => ctx.d.j[n] && ctx.d.j[n].etat == 'vivant' && (!camp || tnCamp(m, n) == camp))
+}
+
+function tnPoint(ctx, m, nom) {
+  var jeu = TN_JEUX[m.jeu], camp = tnCamp(m, nom)
+  var cand = jeu.points ? jeu.points(ctx, m, nom) : TN_POINTS
+  if (camp && !jeu.points) cand = cand.filter(q => camp == 'a' ? q[1] - q[0] > 12 : q[0] - q[1] > 12)
+  var ennemis = m.joue.filter(n => n != nom && ctx.d.j[n] && ctx.d.j[n].etat == 'vivant' && (!camp || tnCamp(m, n) != camp))
+    .map(n => ctx.trouver(n)).filter(q => q)
+  var notes = cand.map(q => [q, ennemis.reduce((mn, e) => Math.min(mn, tnDist(e, q[0] + 0.5, q[1] + 0.5)), 999)])
+  notes.sort((x, y) => y[1] - x[1])
+  var q = tnHasard(notes.slice(0, Math.min(5, notes.length)))[0]
+  return q.length > 2 ? q : [q[0] + 0.5, q[1] + 0.5]
+}
+
+// équipes équilibrées sur les points du tournoi (serpent), tirage au hasard à égalité
+function tnEquipes(d, noms) {
+  var l = tnMelanger(noms.slice()).sort((x, y) => (d.j[y].pts || 0) - (d.j[x].pts || 0)), eq = { a: [], b: [] }
+  l.forEach((n, i) => eq[(i % 4 == 0 || i % 4 == 3) ? 'a' : 'b'].push(n))
+  return eq
+}
+
+// ---------------------------------------------------------------- manches
+function tnProgramme(n) {
+  return TN_PROGRAMME.filter(id => (TN_JEUX[id].min || 2) <= n)
+}
+
+function tnLancerJeu(ctx, s) {
+  var d = ctx.d, id = d.prog[d.i], jeu = TN_JEUX[id]
+  var noms = tnPresents(ctx)
+  if (noms.length < (jeu.min || 2)) { d.i++; tnEntracte(ctx, s, 'Pas assez de joueurs pour ' + jeu.nom + '.'); return }
+  var m = { jeu: id, t0: s, fin: s + jeu.duree, joue: [], prot: {}, r: {}, bonus: {}, frags: {}, serie: {}, dernier: {}, sc: { a: 0, b: 0 }, ind: {} }
+  if (jeu.equipes) m.eq = tnEquipes(d, noms)
+  d.m = m; d.phase = 'jeu'
+  if (jeu.debut) jeu.debut(ctx, m, s, noms)
+  if (!jeu.sansApparition) noms.forEach(n => tnApparaitre(ctx, m, n, s))
+  var eqTxt = m.eq ? ' Rouges : ' + m.eq.a.join(', ') + '. Bleus : ' + m.eq.b.join(', ') + '.' : ''
+  ctx.radio(jeu.nom + ' : ' + jeu.regle + eqTxt, 'Angellow arbitre :')
+  ctx.banniere('evenement', 'Le tournoi d\'Angellow', jeu.nom, jeu.regle, noms.map(n => ctx.trouver(n)).filter(p => p))
+  tnCmd(ctx.server, 'playsound minecraft:block.bell.use master @a[distance=0..] 160 70 160 4 1')
+}
+
+// fin d'un jeu : classement (ordre de noms) ou camp gagnant, points du tournoi, entracte
+function tnFinJeu(ctx, s, raison) {
+  var d = ctx.d, m = d.m, jeu = TN_JEUX[m.jeu]
+  if (!m) return
+  var res = jeu.resultat(ctx, m), lignes = []
+  if (res.camp != null) {
+    ;['a', 'b'].forEach(k => m.eq[k].forEach(n => { if (d.j[n]) d.j[n].pts += res.camp == k ? TN.gagne : TN.perd }))
+    lignes.push(res.camp ? (res.camp == 'a' ? 'Les rouges' : 'Les bleus') + ' gagnent ' + (m.sc.a | 0) + ' à ' + (m.sc.b | 0) + ' (' + m.eq[res.camp].join(', ') + ').' : 'Égalité.')
+  } else {
+    res.ordre.forEach((n, i) => { if (d.j[n]) d.j[n].pts += i < TN.points.length ? TN.points[i] : TN.pointsAutres })
+    lignes.push('Podium du jeu : ' + res.ordre.slice(0, 3).map((n, i) => (i + 1) + '. ' + n).join(', ') + '.')
   }
-  while (true) {
-    if (d.file.length) {
-      var paire = d.file.shift()
-      if (paire.every(n => tournoiLa(ctx, n))) return { a: [paire[0]], b: [paire[1]], type: 'duel' }
-      paire.filter(n => tournoiLa(ctx, n)).forEach(n => d.vainqueurs.push(n))
-      continue
-    }
-    if (!d.champion && d.restants.length + d.vainqueurs.length <= 1) {
-      var ch = d.vainqueurs.concat(d.restants)[0] || ''
-      d.champion = ch || '-'
-      if (ch) {
-        ctx.score(ch, TOURNOI.points.champion)
-        ctx.radio('Champion du tournoi : ' + ch + '. Angellow lui serre la main et dit « six-seven ». Zaida dit que ça veut dire bravo.', 'Zaida :')
-        ctx.banniere('quete', 'Le tournoi d\'Angellow', ch + ', champion', 'Le Refuge acclame son champion de fin de saison.', tournoiPublic(ctx))
+  Object.keys(m.bonus).forEach(n => { if (d.j[n]) d.j[n].pts += m.bonus[n] })
+  tnJoueurs(d).forEach(n => ctx.fixerScore(n, d.j[n].pts))
+  if (jeu.finir) jeu.finir(ctx, m)
+  tnNettoyer(ctx.server, ctx.marque)
+  d.m = null; d.i++
+  tnEntracte(ctx, s, (raison ? raison + ' ' : '') + lignes.join(' '))
+}
+
+function tnClassement(d) { return tnJoueurs(d).sort((x, y) => d.j[y].pts - d.j[x].pts) }
+
+function tnEntracte(ctx, s, texte) {
+  var d = ctx.d
+  d.phase = 'entracte'; d.reprise = s + TN.entracteSec
+  tnPresents(ctx).forEach(n => tnSpectateur(ctx, ctx.trouver(n)))
+  var top = tnClassement(d).slice(0, 5).map((n, i) => (i + 1) + '. ' + n + ' ' + d.j[n].pts).join(', ')
+  var suite = d.i < d.prog.length ? TN_JEUX[d.prog[d.i]] : null
+  ctx.radio((texte ? texte + ' ' : '') + 'Classement : ' + top + '.' + (suite ? ' Prochain jeu dans ' + TN.entracteSec + ' s : ' + suite.nom + '. ' + suite.regle : ''), 'Zaida :')
+}
+
+// objets lâchés et repères posés par un jeu : retirés
+function tnNettoyer(server, marque) {
+  var l = tnNiveau(server)
+  if (!l) return
+  l.getEntities().forEach(e => { if (String(e.type) == 'minecraft:item' || e.tags.contains(marque + '_jeu')) e.discard() })
+}
+
+// un joueur en jeu tombe : KO, puis réapparition ou élimination selon le jeu
+function tnTombe(server, victime, auteur) {
+  var e = tnEtat(server)
+  if (!e) return false
+  var ctx = atheriaLiveCtx(server, e), r = tnTombeCtx(ctx, victime, auteur)
+  if (r) atheriaLiveEcrire(server, e)
+  return r
+}
+
+function tnTombeCtx(ctx, v, a) {
+  var d = ctx.d, m = d.m, s = ctx.secondes
+  v = String(v); a = a ? String(a) : null
+  if (!m || d.phase != 'jeu' || !d.j[v] || d.j[v].etat != 'vivant') return false
+  if (a == v || (a && (!d.j[a] || (m.eq && tnCamp(m, a) == tnCamp(m, v))))) a = null
+  var pv = ctx.trouver(v), pa = a ? ctx.trouver(a) : null
+  var couteau = pa ? tnAuCouteau(pa) : false
+  if (a) tnMedailles(ctx, m, a, v, s)
+  m.serie[v] = 0
+  m.dernier[v] = a
+  var jeu = TN_JEUX[m.jeu], delai = jeu.ko(ctx, m, v, a, s, couteau)
+  if (!d.m || d.phase != 'jeu') return true   // le jeu s'est fini sur ce KO
+  if (pv) {
+    tnCmd(ctx.server, 'playsound minecraft:entity.player.hurt_sweet_berry_bush player @a ' + pv.x + ' ' + pv.y + ' ' + pv.z + ' 1 0.6')
+    tnSpectateur(ctx, pv, true)
+    d.j[v].etat = 'mort'
+    if (pa) { try { pv.setCamera(pa) } catch (x) {} }
+    ctx.action(pv, 'minecraft:skeleton_skull', (a ? a + ' t\'a eu. ' : 'KO. ') + (delai == null ? 'Tu regardes la suite.' : 'Retour dans ' + delai + ' s.'), 'rouge')
+  }
+  m.r[v] = delai == null ? -1 : s + delai
+  return true
+}
+
+// médailles : premier sang, doublé, triplé, série de 5, vengeance (bonus de points, son, icône)
+function tnMedailles(ctx, m, a, v, s) {
+  var pa = ctx.trouver(a), l = []
+  m.frags[a] = (m.frags[a] || 0) + 1
+  m.serie[a] = (m.serie[a] || 0) + 1
+  tnBonus(m, a, 1)
+  if (!m.premierSang) { m.premierSang = a; l.push(['Premier sang', 2]) }
+  var t = m.tFrag && m.tFrag[a]
+  if (!m.tFrag) m.tFrag = {}
+  if (!m.multi) m.multi = {}
+  m.multi[a] = t != null && s - t <= 4 ? (m.multi[a] || 1) + 1 : 1
+  m.tFrag[a] = s
+  if (m.multi[a] == 2) l.push(['Doublé', 2])
+  if (m.multi[a] == 3) l.push(['Triplé', 3])
+  if (m.serie[a] == 5) l.push(['Série de 5', 5])
+  if (m.dernier[a] == v) { l.push(['Vengeance', 1]); m.dernier[a] = null }
+  l.forEach(x => tnBonus(m, a, x[1]))
+  if (pa && l.length) {
+    ctx.action(pa, 'minecraft:nether_star', l.map(x => x[0] + ' +' + x[1]).join(' · '), 'or')
+    ctx.server.runCommandSilent('execute as ' + a + ' at @s run playsound minecraft:entity.player.levelup master @s ~ ~ ~ 0.6 1.6')
+  }
+}
+
+// ---------------------------------------------------------------- les jeux
+var TN_JEUX = {
+  // 1. inspiré du Gun Game (CoD) et de la Course aux armements (CS2)
+  course: {
+    nom: 'La course aux armes', duree: 480, respawn: true,
+    regle: '12 armes à la suite, chaque frag fait passer à la suivante. Le premier qui fait un frag au couteau en or gagne. Un frag au couteau fait reculer la victime d\'une arme.',
+    debut: (ctx, m) => { m.niv = {} },
+    kit: (ctx, m, n) => {
+      if (m.niv[n] == null) { var l = Object.keys(m.niv).map(k => m.niv[k]); m.niv[n] = l.length ? Math.min.apply(null, l) : 0 }
+      var id = TN_ECHELLE[m.niv[n]]
+      return { objets: id == 'or' ? [TN_OR] : [tnFusil(id), tnMun(id, 3), TN.couteau + ' 1'] }
+    },
+    ko: (ctx, m, v, a, s, couteau) => {
+      if (couteau && m.niv[v] > 0) m.niv[v]--
+      if (a) {
+        if (m.niv[a] == TN_ECHELLE.length - 1) { m.gagnant = a; tnFinJeu(ctx, s, a + ' gagne au couteau en or.'); return null }
+        m.niv[a]++
+        var pa = ctx.trouver(a)
+        if (pa) {
+          tnEquiper(ctx, m, pa)
+          var id = TN_ECHELLE[m.niv[a]]
+          ctx.action(pa, 'tacz:modern_kinetic_gun', 'Arme ' + (m.niv[a] + 1) + ' sur 12 : ' + (id == 'or' ? 'le couteau en or' : TN.noms[id]) + '.', 'ambre')
+        }
       }
-      var dispo = d.combattants.filter(n => tournoiLa(ctx, n)).sort((x, y) => (d.victoires[y] || 0) - (d.victoires[x] || 0))
-      if (ch && dispo.indexOf(ch) > 0) { dispo.splice(dispo.indexOf(ch), 1); dispo.unshift(ch) }
-      if (dispo.length >= 4) return { a: [dispo[0], dispo[dispo.length - 1]], b: [dispo[1], dispo[2]], type: 'equipe' }
+      return 2
+    },
+    seconde: (ctx, m, s) => {
+      if (s % 3) return
+      var t = m.joue.slice().sort((x, y) => m.niv[y] - m.niv[x])[0]
+      m.joue.forEach(n => { var p = ctx.trouver(n); if (p && ctx.d.j[n].etat == 'vivant') ctx.action(p, 'tacz:modern_kinetic_gun', 'Arme ' + (m.niv[n] + 1) + '/12 · en tête : ' + t + ' (' + (m.niv[t] + 1) + '/12)', 'ambre', (m.fin - s) / 480) })
+    },
+    resultat: (ctx, m) => ({ ordre: m.joue.slice().sort((x, y) => (y == m.gagnant) - (x == m.gagnant) || m.niv[y] - m.niv[x] || (m.frags[y] || 0) - (m.frags[x] || 0)) })
+  },
+
+  // 2. inspiré du Hardpoint (CoD) et du roi de la colline (Battlefield)
+  point: {
+    nom: 'Le point chaud', duree: 420, respawn: true, equipes: true, min: 4,
+    regle: 'Une zone active, qui change de place toutes les 60 s. Seul un camp dedans marque 1 point par seconde. Premier à 250. /tournoi classe pour changer d\'arme.',
+    debut: (ctx, m) => { m.z = 0; m.zt = 0 },
+    kit: (ctx, m, n) => tnKitClasse(ctx, n),
+    effets: (ctx, m, n) => tnEffetsClasse(ctx, n),
+    ko: () => 4,
+    seconde: (ctx, m, s) => {
+      var ecoule = s - m.t0, k = Math.floor(ecoule / 60) % TN.zones.length, z = TN.zones[k], zs = TN.zones[(k + 1) % TN.zones.length]
+      if (k != m.z) { m.z = k; ctx.radio('La zone passe à ' + z[4] + '.', 'Angellow arbitre :') }
+      if (ecoule % 60 == 50) ctx.radio('Dans 10 s, la zone passe à ' + zs[4] + '.', 'Angellow arbitre :')
+      tnCmd(ctx.server, 'particle minecraft:end_rod ' + z[0] + ' ' + (z[1] + 6) + ' ' + z[2] + ' 0.2 6 0.2 0.01 30 force')
+      tnCercle(ctx.server, z[0], z[1] + 0.2, z[2], z[3], 'minecraft:happy_villager')
+      if (ecoule % 60 >= 50) tnCmd(ctx.server, 'particle minecraft:end_rod ' + zs[0] + ' ' + (zs[1] + 6) + ' ' + zs[2] + ' 0.2 6 0.2 0.01 10 force')
+      var dedans = { a: [], b: [] }
+      tnVivants(ctx, m).forEach(n => { var p = ctx.trouver(n); if (p && tnDist(p, z[0], z[2]) <= z[3] && Math.abs(p.y - z[1]) < 4) dedans[tnCamp(m, n)].push(n) })
+      var seul = dedans.a.length && !dedans.b.length ? 'a' : dedans.b.length && !dedans.a.length ? 'b' : ''
+      if (seul) { m.sc[seul] += tnGain(m, s); if (s % 10 == 0) dedans[seul].forEach(n => tnBonus(m, n, 1)) }
+      tnTableau(ctx, m, s, 'Zone : ' + z[4] + (dedans.a.length && dedans.b.length ? ' (disputée)' : ''))
+      if (m.sc.a >= 250 || m.sc.b >= 250) tnFinJeu(ctx, s, '')
+    },
+    resultat: (ctx, m) => ({ camp: m.sc.a == m.sc.b ? '' : m.sc.a > m.sc.b ? 'a' : 'b' })
+  },
+
+  // 3. inspiré du mode Infecté (CoD) et des Zombies
+  cholera: {
+    nom: 'Le Choléra', duree: 360, respawn: true, min: 3,
+    regle: '1 patient zéro à la machette contre tous. Chaque survivant tombé rejoint les infectés. 2 manches de 3 min, avec un autre patient zéro.',
+    sansApparition: true,
+    debut: (ctx, m, s, noms) => { m.tour = 0; m.pt = {}; m.deja = []; tnCholeraManche(ctx, m, s) },
+    kit: (ctx, m, n) => m.inf.indexOf(n) >= 0 ? { armure: false, objets: ['trydeas_meleez:machete 1'] } :
+      { objets: [tnFusil('m870'), tnMun('m870', m.dernier1 == n ? 6 : 2), tnFusil('glock_17'), tnMun('glock_17', 1)] },
+    effets: (ctx, m, n) => m.inf.indexOf(n) >= 0 ? ['minecraft:speed infinite 1', 'minecraft:jump_boost infinite 1', 'minecraft:resistance infinite 1'] : [],
+    ko: (ctx, m, v, a, s) => {
+      if (m.inf.indexOf(v) < 0) {
+        m.inf.push(v)
+        if (a) { m.pt[a] = (m.pt[a] || 0) + 15 }
+        ctx.radio(v + ' est infecté.', 'Angellow arbitre :')
+        var surv = m.joue.filter(n => m.inf.indexOf(n) < 0)
+        if (!surv.length) { tnCholeraFinManche(ctx, m, s); return null }
+        if (surv.length == 1 && !m.dernier1) {
+          m.dernier1 = surv[0]
+          ctx.radio(surv[0] + ' est le dernier survivant. Les infectés brillent.', 'Angellow arbitre :')
+          m.inf.forEach(n => ctx.server.runCommandSilent('effect give ' + n + ' minecraft:glowing infinite 0 true'))
+          var p1 = ctx.trouver(surv[0]); if (p1) ctx.server.runCommandSilent('give ' + p1.username + ' ' + tnMun('m870', 6))
+        }
+      }
+      return 3
+    },
+    seconde: (ctx, m, s) => {
+      m.joue.forEach(n => { if (m.inf.indexOf(n) < 0 && ctx.d.j[n].etat == 'vivant') m.pt[n] = (m.pt[n] || 0) + 1 })
+      if (s >= m.tfin) { tnCholeraFinManche(ctx, m, s); return }
+      if (s % 3 == 0) m.joue.forEach(n => { var p = ctx.trouver(n); if (p) ctx.action(p, m.inf.indexOf(n) >= 0 ? 'minecraft:rotten_flesh' : 'tacz:modern_kinetic_gun', (m.inf.indexOf(n) >= 0 ? 'Infecté' : 'Survivant') + ' · manche ' + m.tour + '/2 · ' + (m.tfin - s) + ' s · survivants : ' + m.joue.filter(x => m.inf.indexOf(x) < 0).length, m.inf.indexOf(n) >= 0 ? 'rouge' : 'vert', (m.tfin - s) / 180) })
+    },
+    resultat: (ctx, m) => ({ ordre: m.joue.slice().sort((x, y) => (m.pt[y] || 0) - (m.pt[x] || 0)) })
+  },
+
+  // 4. inspiré de Recherche et destruction (CoD), de la Démolition (CS2) et du Spike (Valorant)
+  sabotage: {
+    nom: 'Le sabotage', duree: 1080, equipes: true, min: 4, sansApparition: true,
+    regle: 'L\'attaque pose la charge sur l\'entrepôt nord (A) ou l\'entrepôt sud (B), la défense l\'en empêche. Une vie par manche. 15 s d\'achat au départ : /tournoi acheter. Premier à 4 manches, changement de côté après 3.',
+    debut: (ctx, m, s) => { m.att = 'a'; m.manche = 0; m.argent = {}; m.achats = {}; m.joue.length = 0; tnSabManche(ctx, m, s) },
+    points: (ctx, m, n) => tnCamp(m, n) == m.att ? TN.attaque : TN.defense,
+    kit: (ctx, m, n) => {
+      var l = [tnFusil('glock_17'), tnMun('glock_17', 2), TN.couteau + ' 1'], a = m.achats[n] || {}, armure = !!a.gilet
+      if (a.arme) { var w = { deagle: 'deagle', mp5: 'hk_mp5a5', m870: 'm870', ak47: 'ak47', m4a1: 'm4a1', awp: 'ai_awp' }[a.arme]; l.push(tnFusil(w), tnMun(w, 3)) }
+      ;(a.grenades || []).forEach(g => l.push(tnLancer({ flash: 'flash_grenade', fumee: 'smoke_grenade', molotov: 'molotov', grenade: 'm67' }[g])))
+      if (m.porteur == n) l.push('minecraft:tnt[minecraft:custom_name=\'{"text":"La charge","color":"red","italic":false}\'] 1')
+      return { armure: armure, objets: l }
+    },
+    ko: (ctx, m, v, a, s) => {
+      if (a) m.argent[a] = (m.argent[a] || 0) + 300
+      m.achats[v] = {}   // l'équipement est perdu en tombant
+      if (m.porteur == v) { var p = ctx.trouver(v); if (p) { m.charge = [p.x, p.y, p.z]; tnPoser(ctx, m, 'charge', p.x, p.y, p.z, 'minecraft:tnt') }; m.porteur = null; ctx.radio('La charge est tombée.', 'Angellow arbitre :') }
       return null
+    },
+    seconde: (ctx, m, s) => tnSabSeconde(ctx, m, s),
+    resultat: (ctx, m) => ({ camp: m.sc.a == m.sc.b ? '' : m.sc.a > m.sc.b ? 'a' : 'b' })
+  },
+
+  // 5. inspiré de Kill Confirmed (CoD)
+  papiers: {
+    nom: 'Les papiers', duree: 360, respawn: true, equipes: true, min: 4,
+    regle: 'Un frag ne compte que si tu ramasses les papiers CAF de la victime. Ceux d\'un coéquipier annulent le frag. Les papiers disparaissent au bout de 30 s. Premier à 40.',
+    debut: (ctx, m) => { m.pap = [] },
+    kit: (ctx, m, n) => tnKitClasse(ctx, n),
+    effets: (ctx, m, n) => tnEffetsClasse(ctx, n),
+    ko: (ctx, m, v, a, s) => {
+      var p = ctx.trouver(v)
+      if (p) { var id = 'p' + s + '_' + m.pap.length; m.pap.push({ id: id, x: p.x, y: p.y, z: p.z, camp: tnCamp(m, v), fin: s + 30 }); tnPoser(ctx, m, id, p.x, p.y, p.z, 'minecraft:paper') }
+      return 4
+    },
+    seconde: (ctx, m, s) => {
+      m.pap = m.pap.filter(pp => {
+        if (s >= pp.fin) { tnRetirer(ctx, pp.id); return false }
+        var qui = tnVivants(ctx, m).filter(n => { var q = ctx.trouver(n); return q && tnDist(q, pp.x, pp.z) < 1.6 && Math.abs(q.y - pp.y) < 2 })[0]
+        if (!qui) return true
+        tnRetirer(ctx, pp.id)
+        var c = tnCamp(m, qui), q = ctx.trouver(qui)
+        if (c != pp.camp) { m.sc[c] += tnGain(m, s); tnBonus(m, qui, 1); ctx.action(q, 'minecraft:paper', 'Frag confirmé.', 'vert') }
+        else ctx.action(q, 'minecraft:paper', 'Frag annulé.', 'ambre')
+        return false
+      })
+      tnTableau(ctx, m, s, 'Papiers')
+      if (m.sc.a >= 40 || m.sc.b >= 40) tnFinJeu(ctx, s, '')
+    },
+    resultat: (ctx, m) => ({ camp: m.sc.a == m.sc.b ? '' : m.sc.a > m.sc.b ? 'a' : 'b' })
+  },
+
+  // 6. inspiré de l'Oddball (Halo) et de la cible de grande valeur (CoD)
+  puff: {
+    nom: 'Le Puff d\'Eniy', duree: 300, respawn: true,
+    regle: 'Le Puff doré est sur la place. Qui le porte brille, n\'a qu\'un couteau et marque 1 point par seconde. Premier à 90.',
+    debut: (ctx, m) => { m.pt = {}; m.porteur = null; m.puff = [159.5, 65, 160.5]; tnPoser(ctx, m, 'puff', 159.5, 65, 160.5, 'minecraft:golden_apple') },
+    kit: (ctx, m, n) => m.porteur == n ? { objets: [TN.couteau + ' 1'] } : { objets: [tnFusil('hk_mp5a5'), tnMun('hk_mp5a5', 3), tnFusil('glock_17'), tnMun('glock_17', 2), TN.couteau + ' 1'] },
+    ko: (ctx, m, v, a, s) => {
+      if (m.porteur == v) {
+        var p = ctx.trouver(v)
+        m.porteur = null
+        if (p) { m.puff = [p.x, p.y, p.z]; tnPoser(ctx, m, 'puff', p.x, p.y, p.z, 'minecraft:golden_apple') }
+        if (a) tnBonus(m, a, 2)
+        ctx.radio((a ? a + ' fait tomber le Puff de ' + v : v + ' perd le Puff') + '. Eniy : « Pas abîmé, j\'espère. »', 'Eniy :')
+      }
+      return 3
+    },
+    seconde: (ctx, m, s) => {
+      if (m.porteur && (!ctx.trouver(m.porteur) || ctx.d.j[m.porteur].etat != 'vivant')) m.porteur = null
+      if (!m.porteur && m.puff) {
+        var qui = tnVivants(ctx, m).filter(n => { var q = ctx.trouver(n); return q && tnDist(q, m.puff[0], m.puff[2]) < 1.6 && Math.abs(q.y - m.puff[1]) < 2 })[0]
+        if (qui) {
+          m.porteur = qui; m.puff = null; tnRetirer(ctx, 'puff')
+          var q = ctx.trouver(qui)
+          tnEquiper(ctx, m, q)
+          ctx.server.runCommandSilent('effect give ' + qui + ' minecraft:glowing infinite 0 true')
+          ctx.radio(qui + ' a le Puff.', 'Eniy :')
+        }
+      }
+      if (m.porteur) m.pt[m.porteur] = (m.pt[m.porteur] || 0) + tnGain(m, s)
+      var tete = m.joue.slice().sort((x, y) => (m.pt[y] || 0) - (m.pt[x] || 0))[0]
+      if (s % 2 == 0) m.joue.forEach(n => { var p = ctx.trouver(n); if (p) ctx.action(p, 'minecraft:golden_apple', (m.porteur ? 'Porteur : ' + m.porteur : 'Le Puff est par terre') + ' · toi ' + (m.pt[n] || 0) + ' · en tête ' + tete + ' ' + (m.pt[tete] || 0) + '/90', 'or', (m.fin - s) / 300) })
+      if (m.porteur && m.pt[m.porteur] >= 90) tnFinJeu(ctx, s, m.porteur + ' garde le Puff 90 s.')
+    },
+    finir: (ctx, m) => m.joue.forEach(n => ctx.server.runCommandSilent('effect clear ' + n + ' minecraft:glowing')),
+    resultat: (ctx, m) => ({ ordre: m.joue.slice().sort((x, y) => (m.pt[y] || 0) - (m.pt[x] || 0) || (m.frags[y] || 0) - (m.frags[x] || 0)) })
+  },
+
+  // 7. inspiré du battle royale de Warzone (cercle, goulag) et d'Apex
+  zone: {
+    nom: 'La zone', duree: 540,
+    regle: 'Couteau et pistolet au départ, armes dans les caisses. Le nuage de spores se resserre en 4 temps. Ta première chute t\'envoie au goulag : gagne le duel au pistolet pour revenir. Dernier debout gagne.',
+    debut: (ctx, m, s) => {
+      m.out = []; m.goulag = []; m.revenu = {}; m.duel = null
+      var c = tnHasard(TN_POINTS.filter(q => tnDist({ x: q[0], z: q[1] }, 160, 160) < 35))
+      m.c = [c[0] + 0.5, c[1] + 0.5]; m.r0 = 120; m.rayon = 120
+      // 4 temps : [début du resserrement, fin, rayon visé]
+      m.etapes = [[60, 120, 75], [180, 240, 45], [300, 350, 20], [420, 460, 4]]
+      tnMelanger(TN_POINTS.slice()).slice(0, 16).forEach((q, i) => tnPoser(ctx, m, 'caisse' + i, q[0] + 0.5, 65, q[1] + 0.5, 'minecraft:chest'))
+      m.cs = []
+      tnGoulagPoser(ctx.server)
+    },
+    points: (ctx, m, n) => TN_POINTS.filter(q => tnDist({ x: q[0], z: q[1] }, m.c[0], m.c[1]) < m.rayon - 6),
+    kit: (ctx, m, n) => m.duel && m.duel.indexOf(n) >= 0 ? { objets: [tnFusil('glock_17'), tnMun('glock_17', 2)] } : { objets: [tnFusil('glock_17'), tnMun('glock_17', 2), TN.couteau + ' 1'] },
+    ko: (ctx, m, v, a, s) => {
+      if (m.duel && m.duel.indexOf(v) >= 0) {
+        var g = m.duel.filter(n => n != v)[0]
+        m.duel = null; m.out.push(v)
+        ctx.radio(g + ' gagne le duel du goulag et revient dans la zone. ' + v + ' est éliminé.', 'Angellow arbitre :')
+        m.revenu[g] = true
+        var pt = tnPoint(ctx, m, g)
+        ctx.server.scheduleInTicks(20, () => { var e2 = tnEtat(ctx.server); if (!e2) return; var c2 = atheriaLiveCtx(ctx.server, e2); if (c2.d.m && c2.d.m.jeu == 'zone') { tnApparaitre(c2, c2.d.m, g, c2.secondes, pt); atheriaLiveEcrire(ctx.server, e2) } })
+        return null
+      }
+      if (!m.revenu[v] && s < m.t0 + 360) { m.goulag.push(v); ctx.action(ctx.trouver(v), 'minecraft:iron_bars', 'Direction le goulag : attends ton adversaire.', 'ambre') }
+      else m.out.push(v)
+      tnZoneFin(ctx, m, s)
+      return null
+    },
+    seconde: (ctx, m, s) => {
+      var t = s - m.t0, r = m.rayon
+      m.etapes.forEach((e, i) => {
+        var r0 = i ? m.etapes[i - 1][2] : m.r0
+        if (t >= e[0] && t <= e[1]) r = r0 + (e[2] - r0) * (t - e[0]) / (e[1] - e[0])
+        if (t == e[0] - 15) ctx.radio('Le nuage de spores se resserre dans 15 s.', 'Angellow arbitre :')
+      })
+      m.rayon = r
+      tnCercle(ctx.server, m.c[0], 67, m.c[1], r, 'minecraft:crimson_spore', 48)
+      tnVivants(ctx, m).forEach(n => {
+        var p = ctx.trouver(n)
+        if (!p) return
+        if (m.duel && m.duel.indexOf(n) >= 0) return
+        if (tnDist(p, m.c[0], m.c[1]) > r) { ctx.server.runCommandSilent('damage ' + n + ' ' + (1 + Math.floor(t / 120)) + ' minecraft:magic'); if (s % 3 == 0) ctx.action(p, 'minecraft:crimson_fungus', 'Tu es dans le nuage de spores : rentre dans la zone.', 'rouge') }
+        for (var i = 0; i < 16; i++) {
+          if (m.cs.indexOf(i) >= 0) continue
+          var q = tnTrouverRepere(ctx, 'caisse' + i)
+          if (q && tnDist(p, q.x, q.z) < 1.6) { m.cs.push(i); q.discard(); tnCaisse(ctx, p) }
+        }
+      })
+      if (!m.duel && m.goulag.length >= 2) {
+        m.duel = [m.goulag.shift(), m.goulag.shift()]
+        m.duelFin = s + 40
+        m.duel.forEach((n, i) => tnApparaitre(ctx, m, n, s, [TN.goulag[i][0], TN.goulag[i][1], 64]))
+        ctx.radio('Goulag : ' + m.duel.join(' contre ') + '. Le gagnant revient.', 'Angellow arbitre :')
+      }
+      if (m.duel && s >= m.duelFin) {
+        var pl = m.duel.map(n => ctx.trouver(n)), perd = !pl[0] ? 0 : !pl[1] ? 1 : pl[0].health <= pl[1].health ? 0 : 1
+        tnTombeCtx(ctx, m.duel[perd], null)
+      }
+      if (t >= 360 && m.goulag.length) { m.goulag.forEach(n => m.out.push(n)); m.goulag = []; tnZoneFin(ctx, m, s) }
+      if (s % 2 == 0) tnVivants(ctx, m).forEach(n => { var p = ctx.trouver(n); if (p && !(m.duel && m.duel.indexOf(n) >= 0)) ctx.action(p, 'minecraft:compass', 'Encore en vie : ' + (tnVivants(ctx, m).length) + ' · zone ' + Math.round(r) + ' blocs · toi à ' + Math.round(tnDist(p, m.c[0], m.c[1])), 'ambre') })
+    },
+    resultat: (ctx, m) => ({ ordre: tnVivants(ctx, m).concat(m.goulag).concat(m.out.slice().reverse()).filter((n, i, l) => l.indexOf(n) == i) })
+  },
+
+  // finale : duels des 4 meilleurs, façon Gunfight (CoD) : manches de 40 s, même kit pour les deux, changé toutes les 2 manches
+  finale: {
+    nom: 'Le duel d\'Angellow', duree: 1200, min: 2, sansApparition: true,
+    regle: 'Les 4 meilleurs du tournoi. Demi-finales en 2 manches gagnantes, finale en 3. Manches de 40 s, même arme pour les deux. Au temps, le plus en forme gagne. Pariez avec /parier <joueur> <bons>.',
+    debut: (ctx, m, s, noms) => {
+      var top = tnClassement(ctx.d).filter(n => noms.indexOf(n) >= 0).slice(0, 4)
+      m.matchs = top.length >= 4 ? [[top[0], top[3], 2], [top[1], top[2], 2]] : [[top[0], top[1], 3]]
+      m.vainq = []; m.perdants = []; m.k = 0; m.x = null
+      tnFinaleMatch(ctx, m, s)
+    },
+    kit: (ctx, m, n) => ({ objets: [tnFusil(m.x.arme), tnMun(m.x.arme, 2), TN.couteau + ' 1'] }),
+    ko: (ctx, m, v, a, s) => { var x = m.x; if (x && x.phase == 'manche') tnFinaleManche(ctx, m, s, x.j.filter(n => n != v)[0]); return null },
+    seconde: (ctx, m, s) => {
+      var x = m.x
+      if (!x) return
+      if (x.phase == 'paris' && s >= x.debut) { x.phase = 'manche'; x.mfin = s + 40; x.j.forEach((n, i) => tnApparaitre(ctx, m, n, s, TN.duel[i])); ctx.radio('SIX… SEVEN… COMBAT !', 'Angellow :') }
+      else if (x.phase == 'pause' && s >= x.debut) { x.phase = 'manche'; x.mfin = s + 40; x.j.forEach((n, i) => tnApparaitre(ctx, m, n, s, TN.duel[(i + x.n) % 2])) }
+      else if (x.phase == 'manche') {
+        var pl = x.j.map(n => ctx.trouver(n))
+        if (!pl[0] || !pl[1]) { tnFinaleManche(ctx, m, s, pl[0] ? x.j[0] : x.j[1]); return }
+        if (s >= x.mfin) { tnFinaleManche(ctx, m, s, pl[0].health == pl[1].health ? tnHasard(x.j) : pl[0].health > pl[1].health ? x.j[0] : x.j[1]); return }
+        if (s % 2 == 0) x.j.forEach(n => ctx.action(ctx.trouver(n), 'tacz:modern_kinetic_gun', x.j[0] + ' ' + x.sc[0] + ' - ' + x.sc[1] + ' ' + x.j[1] + ' · ' + (x.mfin - s) + ' s', 'ambre', (x.mfin - s) / 40))
+      }
+    },
+    resultat: (ctx, m) => {
+      var champion = m.champion || m.vainq[0] || '', l = [champion].concat(m.finaliste ? [m.finaliste] : []).concat(m.perdants)
+      tnJoueurs(ctx.d).forEach(n => { if (l.indexOf(n) < 0) l.push(n) })
+      ctx.d.podium = l.filter(n => n).slice(0, 3)
+      return { ordre: l.filter(n => n) }
     }
-    if (d.champion) return null
-    if (d.restants.length == 0) {
-      d.restants = tournoiMelanger(d.vainqueurs.slice())
-      d.vainqueurs = []
-      d.tour++
-      if (d.restants.length <= 1) continue
-    }
-    var l = d.restants.filter(n => tournoiLa(ctx, n))
-    d.restants = []
-    if (l.length % 2 == 1) {
-      var ex = l.pop()
-      d.vainqueurs.push(ex)
-      var pe = ctx.trouver(ex)
-      if (pe) ctx.action(pe, 'tacz:modern_kinetic_gun', 'Nombre impair au tirage : tu passes directement au tour suivant.', 'vert')
-    }
-    for (var i = 0; i + 1 < l.length; i += 2) d.file.push([l[i], l[i + 1]])
   }
 }
 
-function tournoiAnnoncer(ctx, m, s) {
-  var d = ctx.d
-  d.n++
-  d.m = { a: m.a, b: m.b, type: m.type, ko: [], debut: s + TOURNOI.pariSec, fin: s + TOURNOI.pariSec + TOURNOI.matchSec, mort: false }
-  d.paris = {}
-  d.phase = 'paris'
-  var titre = (m.type == 'equipe' ? '2 contre 2 : ' : 'Duel ' + d.n + ' : ') + tournoiNoms(m.a) + ' contre ' + tournoiNoms(m.b)
-  ctx.radio(titre + '. Pariez : /parier <joueur> <bons>, jusqu\'à ' + TOURNOI.pariMax + ' bons. Début dans ' + TOURNOI.pariSec + ' s.', 'Zaida :')
-  ctx.banniere('evenement', 'Le tournoi d\'Angellow', titre, 'Les paris sont ouverts : /parier <joueur> <bons>.', tournoiPublic(ctx))
+// ---------------------------------------------------------------- détails des jeux
+function tnKitClasse(ctx, n) {
+  var c = TN.classes[ctx.d.j[n].classe || 'assaut'], id = c[1]
+  return { objets: [tnFusil(id), tnMun(id, 3), tnFusil('glock_17'), tnMun('glock_17', 2), TN.couteau + ' 1'] }
+}
+function tnEffetsClasse(ctx, n) { return (ctx.d.j[n].classe == 'eclaireur') ? ['minecraft:speed infinite 0'] : [] }
+
+function tnTableau(ctx, m, s, titre) {
+  if (s % 2) return
+  m.joue.forEach(n => { var p = ctx.trouver(n); if (p) ctx.action(p, 'minecraft:red_banner', titre + ' · Rouges ' + (m.sc.a | 0) + ' - ' + (m.sc.b | 0) + ' Bleus · tu es ' + (tnCamp(m, n) == 'a' ? 'rouge' : 'bleu'), tnCamp(m, n) == 'a' ? 'rouge' : 'bleu', (m.fin - s) / TN_JEUX[m.jeu].duree) })
 }
 
-function tournoiCommencer(ctx, s) {
-  var d = ctx.d, m = d.m
-  var absA = m.a.filter(n => !tournoiLa(ctx, n)), absB = m.b.filter(n => !tournoiLa(ctx, n))
-  if (absA.length || absB.length) {
-    if (absA.length && absB.length) { tournoiFinir(ctx, s, '', 'Personne ne s\'est présenté. Angellow hausse les épaules : « six-seven ».'); return }
-    tournoiFinir(ctx, s, absA.length ? 'b' : 'a', 'Forfait de ' + (absA.length ? absA : absB).join(' et ') + '.')
+function tnCercle(server, x, y, z, r, particule, n) {
+  n = n || 24
+  for (var i = 0; i < n; i++) { var a = i * 2 * Math.PI / n; tnCmd(server, 'particle ' + particule + ' ' + (x + r * Math.cos(a)).toFixed(1) + ' ' + y + ' ' + (z + r * Math.sin(a)).toFixed(1) + ' 0 0.3 0 0 2 force') }
+}
+
+// repère posé au sol (objet qui tourne et brille), retiré à la fin du jeu
+function tnPoser(ctx, m, id, x, y, z, objet) {
+  tnRetirer(ctx, id)
+  tnCmd(ctx.server, 'summon minecraft:item_display ' + x.toFixed(2) + ' ' + (y + 0.6).toFixed(2) + ' ' + z.toFixed(2) + ' {Tags:["atheria_live","' + ctx.marque + '_jeu","tn_' + id + '"],Glowing:1b,billboard:"vertical",item:{id:"' + objet + '",count:1}}')
+}
+function tnTrouverRepere(ctx, id) { var l = tnNiveau(ctx.server), r = null; if (l) l.getEntities().forEach(e => { if (!r && e.tags.contains('tn_' + id)) r = e }); return r }
+function tnRetirer(ctx, id) { var e = tnTrouverRepere(ctx, id); if (e) e.discard() }
+
+function tnCaisse(ctx, p) {
+  var id = tnHasard(['hk_mp5a5', 'vector45', 'm870', 'ak47', 'm4a1', 'scar_h', 'kar98', 'uzi', 'deagle'])
+  ctx.server.runCommandSilent('give ' + p.username + ' ' + tnFusil(id))
+  ctx.server.runCommandSilent('give ' + p.username + ' ' + tnMun(id, 2))
+  if (Math.random() < 0.4) ctx.server.runCommandSilent('give ' + p.username + ' ' + tnLancer(tnHasard(['m67', 'flash_grenade', 'smoke_grenade'])))
+  ctx.action(p, 'minecraft:chest', 'Caisse : ' + TN.noms[id] + '.', 'vert')
+}
+
+// goulag : une fosse fermée à l'ouest de la ville, posée une fois (elle disparaît à la remise à neuf de l'arène)
+function tnGoulagPoser(server) {
+  tnCmd(server, 'forceload add 16 144 40 176')
+  tnCmd(server, 'fill 17 63 155 37 63 165 minecraft:polished_andesite')
+  tnCmd(server, 'fill 17 64 155 37 70 165 minecraft:barrier hollow')
+  tnCmd(server, 'fill 18 64 156 36 69 164 minecraft:air')
+  tnCmd(server, 'fill 26 64 158 28 65 158 minecraft:stone_bricks')
+  tnCmd(server, 'fill 26 64 162 28 65 162 minecraft:stone_bricks')
+  tnCmd(server, 'fill 17 63 155 37 63 155 minecraft:red_concrete')
+  tnCmd(server, 'fill 17 63 165 37 63 165 minecraft:red_concrete')
+  tnCmd(server, 'forceload remove 16 144 40 176')
+}
+
+function tnZoneFin(ctx, m, s) {
+  var en = tnVivants(ctx, m).length + m.goulag.length + (m.duel ? 0 : 0)
+  if (en <= 1 && !m.duel) { var g = tnVivants(ctx, m)[0] || m.goulag[0]; tnFinJeu(ctx, s, g ? g + ' est le dernier debout.' : '') }
+}
+
+function tnCholeraManche(ctx, m, s) {
+  m.tour++
+  var noms = tnPresents(ctx), pas = noms.filter(n => m.deja.indexOf(n) < 0)
+  var nb = noms.length >= 10 ? 2 : 1
+  m.inf = tnMelanger(pas.length >= nb ? pas : noms.slice()).slice(0, nb)
+  m.inf.forEach(n => m.deja.push(n))
+  m.dernier1 = null
+  m.tfin = s + 180
+  noms.forEach(n => tnApparaitre(ctx, m, n, s))
+  ctx.radio('Manche ' + m.tour + ' sur 2. Patient zéro : ' + m.inf.join(' et ') + '.', 'Angellow arbitre :')
+}
+function tnCholeraFinManche(ctx, m, s) {
+  var surv = m.joue.filter(n => m.inf.indexOf(n) < 0)
+  surv.forEach(n => { m.pt[n] = (m.pt[n] || 0) + 30; tnBonus(m, n, 3) })
+  ctx.radio('Fin de la manche ' + m.tour + '. ' + (surv.length ? 'Survivants : ' + surv.join(', ') + '.' : 'Tout le monde est infecté.'), 'Angellow arbitre :')
+  m.joue.forEach(n => ctx.server.runCommandSilent('effect clear ' + n))
+  if (m.tour >= 2) { tnFinJeu(ctx, s, ''); return }
+  tnCholeraManche(ctx, m, s)
+}
+
+// sabotage : manche = achat 15 s, jeu 1 min 45, charge posée 40 s
+function tnSabManche(ctx, m, s) {
+  m.manche++
+  if (m.manche == 4) { m.att = m.att == 'a' ? 'b' : 'a'; ctx.radio('Changement de côté.', 'Angellow arbitre :'); Object.keys(m.argent).forEach(n => { m.argent[n] = 800; m.achats[n] = {} }) }
+  var noms = tnPresents(ctx)
+  noms.forEach(n => { if (!tnCamp(m, n)) m.eq[m.eq.a.length <= m.eq.b.length ? 'a' : 'b'].push(n); if (m.argent[n] == null) m.argent[n] = 800 })
+  m.ph = 'achat'; m.pfin = s + 15; m.pose = null; m.charge = null; m.prog = {}
+  tnRetirer(ctx, 'charge')
+  var att = noms.filter(n => tnCamp(m, n) == m.att)
+  m.porteur = att.length ? tnHasard(att) : null
+  m.joue.length = 0
+  noms.forEach(n => tnApparaitre(ctx, m, n, s))
+  noms.forEach(n => { ctx.server.runCommandSilent('effect give ' + n + ' minecraft:slowness 15 255 true'); ctx.server.runCommandSilent('effect give ' + n + ' minecraft:jump_boost 15 128 true'); tnMenuAchat(ctx, n, m) })
+  ctx.radio('Manche ' + m.manche + '. ' + (m.att == 'a' ? 'Les rouges' : 'Les bleus') + ' attaquent. ' + (m.porteur ? m.porteur + ' porte la charge.' : '') + ' 15 s d\'achat.', 'Angellow arbitre :')
+}
+
+function tnMenuAchat(ctx, n, m) {
+  var p = ctx.trouver(n)
+  if (!p || atheriaLiveFaux(p)) return
+  var l = [{ text: 'Achats (' + (m.argent[n] | 0) + ' jetons) : ', color: 'gold' }]
+  Object.keys(TN.magasin).forEach(k => { var o = TN.magasin[k]; l.push({ text: '[' + o[0] + ' ' + o[1] + '] ', color: (m.argent[n] | 0) >= o[1] ? 'green' : 'gray', clickEvent: { action: 'run_command', value: '/tournoi acheter ' + k } }) })
+  ctx.server.runCommandSilent('tellraw ' + n + ' ' + JSON.stringify(l))
+}
+
+function tnSabSeconde(ctx, m, s) {
+  var att = tnVivants(ctx, m, m.att), def = tnVivants(ctx, m, m.att == 'a' ? 'b' : 'a')
+  if (m.ph == 'achat') { if (s >= m.pfin) { m.ph = 'jeu'; m.pfin = s + 105; ctx.radio('Allez.', 'Angellow arbitre :') } }
+  else if (m.ph == 'jeu' || m.ph == 'posee') {
+    // ramasser la charge tombée
+    if (!m.porteur && m.charge && m.ph == 'jeu') att.forEach(n => { var p = ctx.trouver(n); if (!m.porteur && p && tnDist(p, m.charge[0], m.charge[2]) < 1.6) { m.porteur = n; m.charge = null; tnRetirer(ctx, 'charge'); ctx.server.runCommandSilent('give ' + n + ' minecraft:tnt[minecraft:custom_name=\'{"text":"La charge","color":"red","italic":false}\'] 1'); ctx.action(p, 'minecraft:tnt', 'Tu as la charge.', 'rouge') } })
+    if (m.ph == 'jeu' && m.porteur) {
+      var p = ctx.trouver(m.porteur), site = p ? Object.keys(TN.sites).filter(k => { var b = TN.sites[k]; return p.x >= b[0] && p.x <= b[2] + 1 && p.z >= b[1] && p.z <= b[3] + 1 })[0] : null
+      if (p && site && p.isCrouching()) {
+        m.prog[m.porteur] = (m.prog[m.porteur] || 0) + 1
+        ctx.action(p, 'minecraft:tnt', 'Pose de la charge : ' + m.prog[m.porteur] + '/4', 'rouge', m.prog[m.porteur] / 4)
+        if (m.prog[m.porteur] >= 4) {
+          m.ph = 'posee'; m.pfin = s + 40; m.pose = [p.x, p.y, p.z, site]
+          tnPoser(ctx, m, 'charge', p.x, p.y, p.z, 'minecraft:tnt')
+          ctx.server.runCommandSilent('clear ' + m.porteur + ' minecraft:tnt')
+          m.argent[m.porteur] = (m.argent[m.porteur] || 0) + 300; tnBonus(m, m.porteur, 2)
+          m.porteur = null
+          ctx.radio('Charge posée sur ' + TN.sites[site][4] + '. 40 s.', 'Angellow arbitre :')
+        }
+      } else if (p) m.prog[m.porteur] = 0
+    }
+    if (m.ph == 'posee') {
+      var bip = m.pfin - s
+      if (bip <= 10 || bip % 2 == 0) tnCmd(ctx.server, 'playsound minecraft:block.note_block.pling master @a ' + m.pose[0] + ' ' + m.pose[1] + ' ' + m.pose[2] + ' 2 ' + (bip <= 10 ? 2 : 1.4))
+      def.forEach(n => {
+        var q = ctx.trouver(n)
+        if (q && tnDist(q, m.pose[0], m.pose[2]) < 2.5 && q.isCrouching()) {
+          m.prog[n] = (m.prog[n] || 0) + 1
+          ctx.action(q, 'minecraft:shears', 'Désamorçage : ' + m.prog[n] + '/7', 'bleu', m.prog[n] / 7)
+          if (m.prog[n] >= 7) { tnBonus(m, n, 3); tnSabFinManche(ctx, m, s, m.att == 'a' ? 'b' : 'a', n + ' désamorce la charge.') }
+        } else m.prog[n] = 0
+      })
+      if (m.ph == 'posee' && s >= m.pfin) {
+        tnCmd(ctx.server, 'particle minecraft:explosion_emitter ' + m.pose[0] + ' ' + (m.pose[1] + 1) + ' ' + m.pose[2] + ' 1 1 1 0 3 force')
+        tnCmd(ctx.server, 'playsound minecraft:entity.generic.explode master @a ' + m.pose[0] + ' ' + m.pose[1] + ' ' + m.pose[2] + ' 6 0.8')
+        tnSabFinManche(ctx, m, s, m.att, 'La charge a sauté.')
+        return
+      }
+    }
+    if (m.ph == 'fin') return
+    if (!def.length) { tnSabFinManche(ctx, m, s, m.att, 'La défense est à terre.'); return }
+    if (!att.length && m.ph == 'jeu') { tnSabFinManche(ctx, m, s, m.att == 'a' ? 'b' : 'a', 'L\'attaque est à terre.'); return }
+    if (m.ph == 'jeu' && s >= m.pfin) { tnSabFinManche(ctx, m, s, m.att == 'a' ? 'b' : 'a', 'Temps écoulé.'); return }
+  } else if (m.ph == 'fin' && s >= m.pfin) {
+    if (m.sc.a >= 4 || m.sc.b >= 4 || m.manche >= 7) { tnFinJeu(ctx, s, ''); return }
+    tnSabManche(ctx, m, s)
     return
   }
-  d.phase = 'match'
-  m.debut = s; m.fin = s + TOURNOI.matchSec
-  var level = ctx.server.overworld(), c = tournoiCentre()
-  ;['a', 'b'].forEach(k => m[k].forEach((nom, i) => {
-    var p = ctx.trouver(nom), pt = TOURNOI.departs[k][i % TOURNOI.departs[k].length]
-    tournoiEnCombattant(ctx.server, p)
-    tournoiTp(ctx.server, p, pt[0] + 0.5, tournoiSol(level, pt[0], pt[1]), pt[1] + 0.5, c)
-    tournoiArmer(ctx, p)
-    ctx.action(p, 'tacz:modern_kinetic_gun', 'À toi ! Même kit pour tous, rien à perdre : ton sac t\'attend. Dernier debout gagne.', 'ambre')
-  }))
-  ctx.server.runCommandSilent('playsound minecraft:block.bell.use block @a ' + c[0] + ' ' + tournoiSol(level, c[0], c[1]) + ' ' + c[1] + ' 4 1')
-  ctx.radio('Combat ! ' + tournoiNoms(m.a) + ' contre ' + tournoiNoms(m.b) + '. Angellow lève le bras : « six… seven ! »', 'Zaida :')
+  if (s % 2 == 0) m.joue.forEach(n => { var p = ctx.trouver(n); if (p) ctx.action(p, 'minecraft:tnt', 'Manche ' + m.manche + ' · Rouges ' + m.sc.a + ' - ' + m.sc.b + ' Bleus · ' + (tnCamp(m, n) == m.att ? 'attaque' : 'défense') + ' · ' + Math.max(0, m.pfin - s) + ' s · ' + (m.argent[n] | 0) + ' jetons', tnCamp(m, n) == 'a' ? 'rouge' : 'bleu') })
 }
 
-// fin d'un duel : camp gagnant 'a' / 'b' (ou '' sans vainqueur)
-function tournoiFinir(ctx, s, camp, raison) {
-  var d = ctx.d, m = d.m
-  var gagnants = camp ? m[camp] : []
-  m.a.concat(m.b).forEach(n => {
-    var p = ctx.trouver(n)
-    if (!p) return
-    tournoiRendre(ctx.server, p)
-    if (tournoiDist(p) <= TOURNOI.rayonPublic) tournoiEnSpectateur(ctx, p)
-  })
-  tournoiNettoyer(ctx.server)
-  gagnants.forEach(n => {
-    d.victoires[n] = (d.victoires[n] || 0) + 1
-    ctx.score(n, m.type == 'equipe' ? TOURNOI.points.equipe : TOURNOI.points.victoire)
-  })
-  if (m.type == 'duel' && gagnants.length) d.vainqueurs.push(gagnants[0])
-  var titre = gagnants.length ? tournoiNoms(gagnants) + (gagnants.length > 1 ? ' gagnent' : ' gagne') : 'Pas de vainqueur'
-  ctx.radio(titre + '. ' + (raison || ''), 'Zaida :')
-  ctx.banniere('evenement', 'Le tournoi d\'Angellow', titre, raison || '', tournoiPublic(ctx))
-  tournoiPayerParis(ctx, camp)
-  d.historique.push([m.type, m.a, m.b, camp, raison || ''])
-  d.m = null
-  d.phase = 'attente'
-  d.reprise = s + 6
+function tnSabFinManche(ctx, m, s, camp, raison) {
+  if (m.ph == 'fin') return
+  m.sc[camp]++
+  m.ph = 'fin'; m.pfin = s + 5
+  tnRetirer(ctx, 'charge')
+  m.joue.forEach(n => { m.argent[n] = Math.min(9000, (m.argent[n] || 0) + (tnCamp(m, n) == camp ? 3000 : 1900)); if (ctx.d.j[n] && ctx.d.j[n].etat == 'vivant') { var p = ctx.trouver(n); if (p) { var a = m.achats[n] = m.achats[n] || {}; } } })
+  // qui finit la manche debout garde ce qu'il a acheté ; les tombés ont tout perdu (ko)
+  ctx.radio(raison + ' Manche pour ' + (camp == 'a' ? 'les rouges' : 'les bleus') + '. Rouges ' + m.sc.a + ' - ' + m.sc.b + ' Bleus.', 'Angellow arbitre :')
 }
 
-function tournoiPayerParis(ctx, camp) {
+// finale
+function tnFinaleMatch(ctx, m, s) {
+  var mt = m.matchs[m.k]
+  if (!mt) {
+    // les vainqueurs des demi-finales jouent la finale
+    if (m.vainq.length == 2 && !m.enFinale) { m.enFinale = true; m.matchs.push([m.vainq[0], m.vainq[1], 3]); m.vainq = []; return tnFinaleMatch(ctx, m, s) }
+    m.champion = m.vainq[0]
+    ctx.radio('Champion du tournoi : ' + m.champion + '. Angellow lui serre la main : « six-seven ».', 'Zaida :')
+    tnCmd(ctx.server, 'summon minecraft:firework_rocket 160 72 160 {LifeTime:30,FireworksItem:{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{flight_duration:2,explosions:[{shape:"large_ball",colors:[I;15435844,16777215]}]}}}}')
+    tnFinJeu(ctx, s, '')
+    return
+  }
+  var poolArmes = ['glock_17', 'deagle', 'm870', 'hk_mp5a5', 'ak47', 'kar98', 'vector45']
+  m.x = { j: [mt[0], mt[1]], sc: [0, 0], but: mt[2], n: 0, phase: 'paris', debut: s + 20, arme: tnHasard(poolArmes) }
+  ctx.d.paris = {}
+  var titre = (m.enFinale ? 'Finale : ' : 'Demi-finale : ') + mt[0] + ' contre ' + mt[1]
+  ctx.radio(titre + ', en ' + mt[2] + ' manches gagnantes. Pariez : /parier <joueur> <bons>, jusqu\'à 20 bons. Début dans 20 s.', 'Zaida :')
+  ctx.banniere('evenement', 'Le tournoi d\'Angellow', titre, 'Les paris sont ouverts : /parier <joueur> <bons>.', tnPresents(ctx).map(n => ctx.trouver(n)).filter(p => p))
+}
+
+function tnFinaleManche(ctx, m, s, gagnant, raison) {
+  var x = m.x
+  if (!x || x.phase != 'manche') return
+  var i = x.j.indexOf(gagnant)
+  if (i >= 0) x.sc[i]++
+  x.n++
+  x.j.forEach(n => { var p = ctx.trouver(n); if (p) tnSpectateur(ctx, p) })
+  if (x.sc[0] >= x.but || x.sc[1] >= x.but) {
+    var g = x.sc[0] > x.sc[1] ? 0 : 1, gn = x.j[g], pn = x.j[1 - g]
+    m.vainq.push(gn)
+    if (m.enFinale) m.finaliste = pn; else m.perdants.push(pn)
+    tnBonus(m, gn, 5)
+    ctx.radio(gn + ' bat ' + pn + ' ' + x.sc[g] + ' à ' + x.sc[1 - g] + '.', 'Zaida :')
+    tnPayerParis(ctx, gn)
+    m.x = null; m.k++
+    tnFinaleMatch(ctx, m, s + 5)
+    return
+  }
+  if (x.n % 2 == 0) x.arme = tnHasard(['glock_17', 'deagle', 'm870', 'hk_mp5a5', 'ak47', 'kar98', 'vector45'])
+  x.phase = 'pause'; x.debut = s + 5
+  ctx.radio(x.j[0] + ' ' + x.sc[0] + ' - ' + x.sc[1] + ' ' + x.j[1] + '. Manche suivante : ' + TN.noms[x.arme] + '.', 'Zaida :')
+}
+
+// paris : la cagnotte va à ceux qui ont misé sur le vainqueur, au prorata ; sinon chacun est remboursé
+function tnPayerParis(ctx, gagnant) {
   var d = ctx.d, noms = Object.keys(d.paris || {})
   if (!noms.length) return
-  var cagnotte = 0, surGagnant = 0
-  noms.forEach(n => { cagnotte += d.paris[n].bons; if (camp && d.paris[n].camp == camp) surGagnant += d.paris[n].bons })
-  var mem = atheriaLiveMemoire(ctx.server), rembourse = !camp || surGagnant == 0
+  var cagnotte = 0, surG = 0
+  noms.forEach(n => { cagnotte += d.paris[n].bons; if (d.paris[n].sur == gagnant) surG += d.paris[n].bons })
+  var mem = atheriaLiveMemoire(ctx.server), rembourse = !gagnant || surG == 0
   noms.forEach(n => {
-    var pa = d.paris[n], rendu = rembourse ? pa.bons : (pa.camp == camp ? Math.floor(cagnotte * pa.bons / surGagnant) : 0)
+    var pa = d.paris[n], rendu = rembourse ? pa.bons : (pa.sur == gagnant ? Math.floor(cagnotte * pa.bons / surG) : 0)
     var p = ctx.trouver(n)
     if (rendu <= 0) { if (p) ctx.action(p, 'atheria:bon_caf', 'Pari perdu (' + pa.bons + ' bons).', 'rouge'); return }
-    if (!rembourse && rendu > pa.bons) ctx.score(n, rendu - pa.bons)
-    if (p && !atheriaLiveFaux(p)) {
-      ctx.server.runCommandSilent('give ' + p.username + ' atheria:bon_caf ' + rendu)
-      ctx.action(p, 'atheria:bon_caf', rembourse ? 'Pari remboursé : ' + rendu + ' bons.' : 'Pari gagné : ' + rendu + ' bons (mise ' + pa.bons + ').', 'vert')
-    } else if (!p) atheriaLiveDonner(ctx.server, mem, n, rendu, [], [], 'Le tournoi d\'Angellow : ton pari')
+    // le sac est mis de côté pendant le tournoi : les bons gagnés attendent la sortie (récompense en attente)
+    atheriaLiveDonner(ctx.server, mem, n, rendu, [], [], 'Le tournoi d\'Angellow : ton pari')
+    if (p) ctx.action(p, 'atheria:bon_caf', rembourse ? 'Pari remboursé : ' + rendu + ' bons à la sortie.' : 'Pari gagné : ' + rendu + ' bons à la sortie.', 'vert')
   })
   atheriaLiveMemoireEcrire(ctx.server, mem)
   d.paris = {}
 }
 
-// un combattant tombe : KO au lieu de la mort (appelé par les dégâts, ou directement par l'essai)
-function tournoiKO(server, victime, auteur) {
-  var e = atheriaLiveEtat(server)
-  if (!e || e.nom != 'tournoi' || e.phase != 'encours') return false
-  var r = tournoiKOctx(atheriaLiveCtx(server, e), victime, auteur)
-  if (r) atheriaLiveEcrire(server, e)
-  return r
+// ---------------------------------------------------------------- KO au lieu de la mort
+function tnEnJeu(p) {
+  if (!p || !p.isPlayer() || !tnDansArene(p)) return null
+  var e = tnEtat(p.server)
+  return e && e.data.j && e.data.j[p.username] ? e : null
 }
 
-// même chose sur l'état déjà ouvert de la soirée (depuis la seconde de la soirée : pas de relecture)
-function tournoiKOctx(ctx, victime, auteur) {
-  var server = ctx.server, d = ctx.d, m = d.m
-  victime = String(victime); auteur = auteur ? String(auteur) : null
-  if (d.phase != 'match' || !m || !tournoiCampDe(m, victime) || m.ko.indexOf(victime) >= 0) return false
-  m.ko.push(victime)
-  var cv = tournoiCampDe(m, victime)
-  if (auteur && tournoiCampDe(m, auteur) && tournoiCampDe(m, auteur) != cv) ctx.score(auteur, TOURNOI.points.ko)
-  var pv = ctx.trouver(victime)
-  if (pv) {
-    server.runCommandSilent('playsound minecraft:entity.player.hurt_sweet_berry_bush player @a ' + pv.x + ' ' + pv.y + ' ' + pv.z + ' 1 0.6')
-    ctx.action(pv, 'minecraft:skeleton_skull', 'KO ! ' + (auteur ? auteur + ' t\'a eu. ' : '') + 'Tu retrouves ton sac, rien n\'est perdu.', 'rouge')
-  }
-  var restent = m[cv].filter(n => m.ko.indexOf(n) < 0)
-  if (!restent.length) tournoiFinir(ctx, ctx.secondes, cv == 'a' ? 'b' : 'a', (auteur ? auteur + ' met ' + victime + ' KO.' : victime + ' est KO.'))
-  else if (pv) {
-    // 2 contre 2 : le coéquipier continue seul, le KO regarde
-    tournoiRendre(server, pv)
-    tournoiEnSpectateur(ctx, pv)
-    ctx.radio(victime + ' est KO. ' + restent.join(' et ') + ' continue seul.', 'Zaida :')
-  }
-  return true
-}
-
-function tournoiCombattantEnMatch(server, p) {
-  if (!p || !p.isPlayer()) return null
-  var e = atheriaLiveEtat(server)
-  if (!e || e.nom != 'tournoi' || e.phase != 'encours' || e.data.phase != 'match' || !e.data.m) return null
-  var m = e.data.m
-  return tournoiCampDe(m, p.username) && m.ko.indexOf(p.username) < 0 ? m : null
-}
-
-// First Aid : la blessure qui tuerait est annulée et devient un KO
 NativeEvents.onEvent('ichttt.mods.firstaid.api.event.FirstAidLivingDamageEvent', event => {
   try {
     var p = event.getEntity()
-    if (p.level.isClientSide() || !tournoiCombattantEnMatch(p.server, p)) return
+    if (p.level.isClientSide() || !tnEnJeu(p)) return
     if (!event.getAfterDamage().isDead(p)) return
     event.setCanceled(true)
     var a = event.getSource().actual
-    tournoiKO(p.server, p.username, a && a.isPlayer() ? a.username : null)
-  } catch (x) {
-    console.error('[Atheria tournoi] First Aid : ' + x)
-  }
+    tnTombe(p.server, p.username, a && a.isPlayer() ? a.username : null)
+  } catch (x) { console.error('[Atheria tournoi] First Aid : ' + x) }
 })
 
-// filet : une mort en match (sans First Aid, chute, autre) est annulée elle aussi
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingDeathEvent', event => {
   try {
     var p = event.getEntity()
-    if (!p.isPlayer() || p.level.isClientSide() || !tournoiCombattantEnMatch(p.server, p)) return
+    if (!p.isPlayer() || p.level.isClientSide() || !tnEnJeu(p)) return
     event.setCanceled(true)
     p.setHealth(1)
     var a = event.getSource().actual
-    tournoiKO(p.server, p.username, a && a.isPlayer() ? a.username : null)
-  } catch (x) {
-    console.error('[Atheria tournoi] mort : ' + x)
-  }
+    tnTombe(p.server, p.username, a && a.isPlayer() ? a.username : null)
+  } catch (x) { console.error('[Atheria tournoi] mort : ' + x) }
 })
+
+// pas de tir allié, 3 s de protection à l'apparition, pas de dégâts hors jeu
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent', event => {
+  try {
+    var v = event.getEntity()
+    if (!v.isPlayer() || v.level.isClientSide() || !tnDansArene(v)) return
+    var e = tnEtat(v.server)
+    if (!e) return
+    var d = e.data, m = d.m, j = d.j[v.username]
+    var a = event.getSource().actual
+    var non = !m || d.phase != 'jeu' || !j || j.etat != 'vivant' || (m.prot[v.username] && Math.floor((Date.now() - e.t0) / 1000) < m.prot[v.username])
+    if (!non && a && a.isPlayer() && a != v) {
+      var ja = d.j[a.username]
+      non = !ja || ja.etat != 'vivant' || (m.eq && tnCamp(m, a.username) == tnCamp(m, v.username)) ||
+        (m.jeu == 'zone' && m.duel && (m.duel.indexOf(a.username) >= 0) != (m.duel.indexOf(v.username) >= 0)) ||
+        (m.jeu == 'cholera' && (m.inf.indexOf(a.username) >= 0) == (m.inf.indexOf(v.username) >= 0)) ||
+        (m.jeu == 'finale' && (!m.x || m.x.j.indexOf(a.username) < 0))
+    }
+    if (non) event.setCanceled(true)
+  } catch (x) { console.error('[Atheria tournoi] dégâts : ' + x) }
+})
+
+// ---------------------------------------------------------------- la soirée
+function tnRejoindre(ctx, p) {
+  var d = ctx.d, n = p.username
+  if (d.j[n] && tnDansArene(p)) return 'Tu es déjà dans le tournoi.'
+  if (p.isSleeping() || !p.isAlive()) return 'Pas maintenant.'
+  if (typeof atheriaATerre === 'function' && atheriaATerre(p)) return 'Pas quand tu es à terre.'
+  if (typeof atheriaCombatDernierCoup === 'function') { try { var dc = atheriaCombatDernierCoup(n); if (dc[0] && Date.now() - dc[0] < 20000) return 'Tu viens d\'être touché par un joueur : attends 20 s.' } catch (x) {} }
+  if (p.persistentData.contains('atheria_cine_jusqua') && Number(p.persistentData.getLong('atheria_cine_jusqua')) > Date.now()) return 'Attends la fin de la scène.'
+  ctx.inscrire(p)   // copie de l'inventaire dans le journal de dépannage, avant la mise de côté
+  tnMettreDeCote(p)
+  if (!d.j[n]) d.j[n] = { pts: 0, etat: 'spec', classe: 'assaut' }
+  ctx.fixerScore(n, d.j[n].pts)
+  ctx.server.runCommandSilent('team leave ' + n)
+  tnSpectateur(ctx, p)
+  // arrivée pendant un jeu à réapparition : on entre tout de suite
+  var m = d.m
+  if (m && d.phase == 'jeu' && TN_JEUX[m.jeu].respawn) {
+    if (m.eq && !tnCamp(m, n)) m.eq[m.eq.a.length <= m.eq.b.length ? 'a' : 'b'].push(n)
+    if (m.jeu != 'cholera') tnApparaitre(ctx, m, n, ctx.secondes)
+    else { m.inf.push(n); tnApparaitre(ctx, m, n, ctx.secondes) }
+  }
+  ctx.action(p, 'tacz:modern_kinetic_gun', 'Bienvenue au tournoi. Ton sac t\'attend, rien n\'est perdu. /tournoi quitter pour partir.', 'or')
+  return null
+}
 
 atheriaLiveDeclarer('tournoi', {
   titre: 'Le tournoi d\'Angellow',
   radio: 'semaine',
-  annonce: 'Fin de saison : le tournoi d\'Angellow, dans l\'arène du Refuge de Coconi. Duels au pistolet et au couteau, même kit pour tous, rien à perdre. Le public regarde et parie en bons CAF.',
-  rappel: 'Le tournoi d\'Angellow approche, au Refuge de Coconi. Pour combattre, entrez dans l\'arène à l\'heure dite.',
-  consigne: 'Inscription 5 minutes : entrez dans l\'arène du Refuge pour combattre, restez autour pour regarder et parier.',
-  dureeMin: TOURNOI.dureeMin,
+  annonce: 'Le tournoi d\'Angellow : 7 jeux de combat dans l\'arène, en solo et en équipe, puis la finale des 4 meilleurs. Même équipement pour tous, rien à perdre. Tapez /tournoi pour entrer.',
+  rappel: 'Le tournoi d\'Angellow approche. Tapez /tournoi pour entrer dans l\'arène, d\'où que vous soyez.',
+  consigne: 'Inscription 5 minutes : tapez /tournoi pour entrer dans l\'arène. Votre sac est mis de côté et rendu à la sortie.',
+  dureeMin: TN.dureeMin,
   objets: [['atheria:ration', 2]],
   titreGagnant: ['champion_angellow', 'Champion d\'Angellow'],
-  surPlace: (ctx, p) => tournoiDist(p) <= TOURNOI.rayonPublic,
+  surPlace: (ctx, p) => !!ctx.d.j && !!ctx.d.j[p.username] && tnDansArene(p),
+  podium: ctx => ctx.d.podium ? ctx.d.podium.map(n => [n]) : null,
+  // pose de l'arène dès l'annonce (environ 1 min, dimension vide la première fois)
+  preparer: ctx => { ctx.server.runCommandSilent('execute in ' + TN.dim + ' run function atheria_arene:' + (ctx.server.persistentData.getBoolean('atheria_arene_posee') ? 'remettre_a_neuf' : 'installer')); ctx.server.persistentData.putBoolean('atheria_arene_posee', true) },
   debut: ctx => {
     var d = ctx.d
-    d.phase = 'inscription'
-    d.combattants = []; d.restants = []; d.vainqueurs = []; d.file = []; d.victoires = {}; d.historique = []
-    d.n = 0; d.tour = 1; d.champion = ''; d.m = null; d.paris = {}; d.sortis = {}; d.impose = null
-    var level = ctx.server.overworld(), c = tournoiCentre(), x = c[0], z = TOURNOI.arene[1] - 2.5
-    ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + x + ' ' + tournoiSol(level, x, z) + ' ' + z + ' summon easy_npc:humanoid run data merge entity @s ' +
-      '{EasyNPCVersion:3,PersistenceRequired:1b,CustomName:\'{"text":"Angellow","color":"#E8C66A"}\',CustomNameVisible:1b,' +
-      'Tags:["atheria_live","' + ctx.marque + '","atheria_arbitre"],' +
-      'EntityAttribute:{IsAttackableByPlayers:0b,IsAttackableByMonsters:0b,IsAttackableByFactions:0b,IsInvulnerable:1b,IsKnockbackResistant:1b,IsExplosionResistant:1b,HealthRegeneration:0.0d},' +
-      'VariantType:"STEVE",SkinData:{Type:"RESOURCE_LOCATION",Texture:"atheria:textures/entity/pnj/angellow.png"},' +
-      'ObjectiveData:{ObjectiveDataSet:[{Type:"LOOK_AT_PLAYER",Prio:7}]}}')
-    ctx.radio('L\'arène du Refuge est ouverte. Entrez-y dans les 5 minutes pour combattre. Angellow arbitre. Il ne dira qu\'un seul mot.', 'Zaida :')
+    d.phase = 'inscription'; d.j = {}; d.m = null; d.i = 0; d.prog = []; d.paris = {}
+    ctx.radio('L\'arène est ouverte. Tapez /tournoi dans les 5 minutes pour combattre. Angellow arbitre.', 'Zaida :')
   },
   seconde: (ctx, s) => {
-    var d = ctx.d, level = ctx.server.overworld()
-    // le Refuge tient les infectés à l'écart
-    if (s % 3 == 0) level.getEntities().forEach(m => {
-      if (m.isPlayer() || m.tags.contains('atheria_live') || !atheriaEstMonstre(m)) return
-      if (tournoiDist(m) <= TOURNOI.rayonPublic + 16) m.discard()
-    })
-    var presents = tournoiPresents(ctx)
-    presents.forEach(p => ctx.inscrire(p))
-    if (d.phase == 'inscription') {
-      if (s % 30 == 0) presents.forEach(p => ctx.action(p, 'tacz:modern_kinetic_gun', tournoiDans(p) ?
-        'Tu es dans l\'arène : tu combats. Sors-en pour seulement regarder et parier (' + Math.max(0, TOURNOI.inscriptionSec - s) + ' s).' :
-        'Entre dans l\'arène pour combattre (fin des inscriptions dans ' + Math.max(0, TOURNOI.inscriptionSec - s) + ' s).', 'ambre'))
-      if (s < TOURNOI.inscriptionSec) return
-      d.combattants = presents.filter(p => tournoiDans(p)).map(p => p.username)
-      if (d.combattants.length < 2) {
-        ctx.radio('Pas assez de combattants dans l\'arène (' + d.combattants.length + '). Angellow range son couteau : « six-seven ». À la prochaine.', 'Zaida :')
-        ctx.terminer()
-        return
-      }
-      d.restants = tournoiMelanger(d.combattants.slice())
-      ctx.radio(d.combattants.length + ' combattants : ' + d.combattants.join(', ') + '. Le tirage est fait. Tout le monde passe en spectateur : /suivre <joueur> pour voir avec ses yeux.', 'Zaida :')
-      presents.forEach(p => tournoiEnSpectateur(ctx, p))
-      d.phase = 'attente'; d.reprise = s + 4
-      return
-    }
-    // tous les présents qui ne combattent pas regardent ; les spectateurs restent près de l'arène
-    var m = d.m, enJeu = m && d.phase == 'match' ? m.a.concat(m.b).filter(n => m.ko.indexOf(n) < 0) : []
-    presents.forEach(p => { if (enJeu.indexOf(p.username) < 0 && !d.sortis[p.username]) tournoiEnSpectateur(ctx, p) })
-    ctx.joueurs().forEach(p => {
-      if (atheriaLiveFaux(p) || !p.persistentData.contains('atheria_tournoi_spec') || !p.getCamera().equals(p)) return
-      if (tournoiDist(p) > TOURNOI.rayonPublic - 4) tournoiVue(ctx.server, p)
-    })
-    if (d.phase == 'attente') {
-      if (s < d.reprise) return
-      var suivant = tournoiSuivant(ctx)
-      if (!suivant) {
-        ctx.radio('Le tournoi est fini. Merci à tous. Angellow salue le public : « six-seven ».', 'Zaida :')
-        ctx.terminer()
-        return
-      }
-      tournoiAnnoncer(ctx, suivant, s)
-      return
-    }
-    if (d.phase == 'paris') {
-      if (s >= m.debut) tournoiCommencer(ctx, s)
-      return
-    }
-    if (d.phase != 'match') return
-    // forfait en cours de duel (déconnecté, sorti du tournoi)
-    var partis = enJeu.filter(n => { var p = ctx.trouver(n); return !p || d.sortis[n] })
-    if (partis.length) {
-      partis.forEach(n => { if (ctx.d.m) tournoiKOctx(ctx, n, null) })
-      return
-    }
-    // les combattants restent dans l'arène
-    enJeu.forEach(n => {
+    var d = ctx.d
+    // présents dans l'arène : hors arène (déconnexion, /tp) = sortis du jeu en cours
+    tnJoueurs(d).forEach(n => {
       var p = ctx.trouver(n)
-      if (!tournoiDans(p, 0.5)) {
-        var a = TOURNOI.arene, x = Math.min(Math.max(p.x, a[0] + 1.5), a[2] - 0.5), z = Math.min(Math.max(p.z, a[1] + 1.5), a[3] - 0.5)
-        tournoiTp(ctx.server, p, x, tournoiSol(level, x, z), z, tournoiCentre())
-      }
+      if (!p || !tnDansArene(p)) { if (d.m && d.j[n].etat == 'vivant') tnTombeCtx(ctx, n, null); return }
+      if (p.y < 40) { if (d.j[n].etat == 'vivant') tnTombeCtx(ctx, n, null); else tnVue(ctx.server, p) }
+      if (d.j[n].etat != 'vivant' && (Math.abs(p.x - 160) > 150 || Math.abs(p.z - 160) > 150 || p.y > 135)) tnVue(ctx.server, p)
     })
-    if (s >= m.fin) {
-      if (!m.mort) {
-        m.mort = true; m.fin = s + TOURNOI.mortSubiteSec
-        enJeu.forEach(n => ctx.server.runCommandSilent('effect give ' + n + ' minecraft:glowing ' + TOURNOI.mortSubiteSec + ' 0 true'))
-        ctx.radio('Le temps est écoulé : 30 s de mort subite. Ils brillent, plus moyen de se cacher.', 'Zaida :')
-      } else {
-        var forme = k => { var l = m[k].filter(n => m.ko.indexOf(n) < 0).map(n => ctx.trouver(n)).filter(p => p); return l.reduce((t, p) => t + p.health / p.maxHealth, 0) }
-        var fa = forme('a'), fb = forme('b')
-        tournoiFinir(ctx, s, fa == fb ? (Math.random() < 0.5 ? 'a' : 'b') : fa > fb ? 'a' : 'b', fa == fb ? 'Égalité parfaite : Angellow tranche à pile ou face, en disant « six-seven ».' : 'Au temps : le plus en forme l\'emporte.')
-        return
-      }
+    if (d.phase == 'inscription') {
+      if (s % 60 == 0 && s < TN.inscriptionSec) ctx.radio('Inscriptions au tournoi : /tournoi, encore ' + Math.round((TN.inscriptionSec - s) / 60) + ' min. ' + tnJoueurs(d).length + ' inscrits.', 'Zaida :')
+      if (s < TN.inscriptionSec) return
+      var n = tnPresents(ctx).length
+      if (n < 2) { ctx.radio('Pas assez de combattants (' + n + '). Angellow range son couteau : « six-seven ». À la prochaine.', 'Zaida :'); ctx.terminer(); return }
+      d.prog = tnProgramme(n)
+      ctx.radio(n + ' combattants. Programme : ' + d.prog.map(id => TN_JEUX[id].nom).join(', ') + '.', 'Zaida :')
+      tnEntracte(ctx, s, '')
+      d.reprise = s + 15
+      return
     }
-    if (s % 5 == 0) {
-      var reste = m.fin - s
-      enJeu.forEach(n => { var p = ctx.trouver(n); ctx.action(p, 'tacz:modern_kinetic_gun', (m.mort ? 'Mort subite : ' : 'Temps restant : ') + reste + ' s', m.mort ? 'rouge' : 'ambre', reste / (m.mort ? TOURNOI.mortSubiteSec : TOURNOI.matchSec)) })
+    if (d.phase == 'entracte') {
+      if (s < d.reprise) return
+      if (d.i >= d.prog.length) { ctx.radio('Le tournoi est fini. Merci à tous. Angellow salue le public : « six-seven ».', 'Zaida :'); ctx.terminer(); return }
+      tnLancerJeu(ctx, s)
+      return
     }
+    var m = d.m
+    if (!m) return
+    m.joue.forEach(n => { var j = d.j[n]; if (j && j.etat == 'mort' && m.r[n] >= 0 && s >= m.r[n]) { var p = ctx.trouver(n); if (p && tnDansArene(p)) tnApparaitre(ctx, m, n, s) } })
+    TN_JEUX[m.jeu].seconde(ctx, m, s)
+    if (d.m && d.phase == 'jeu' && s >= d.m.fin) tnFinJeu(ctx, s, 'Temps écoulé.')
+    // jeu d'équipe sans adversaire : fini
+    if (d.m && d.m.eq && d.m.jeu != 'sabotage' && (!d.m.eq.a.some(n => tnPresents(ctx).indexOf(n) >= 0) || !d.m.eq.b.some(n => tnPresents(ctx).indexOf(n) >= 0))) tnFinJeu(ctx, s, 'Un camp n\'a plus personne.')
   },
   fin: ctx => {
     var d = ctx.d
-    if (d.paris && Object.keys(d.paris).length) tournoiPayerParis(ctx, '')
-    ctx.server.players.forEach(p => { tournoiRendre(ctx.server, p); tournoiRetour(ctx.server, p) })
-    tournoiNettoyer(ctx.server)
-    ctx.server.getAllLevels().forEach(level => level.getEntities().forEach(m => { if (m.tags.contains('atheria_live')) m.discard() }))
+    if (d.paris && Object.keys(d.paris).length) tnPayerParis(ctx, '')
+    ctx.server.players.forEach(p => tnSortir(ctx.server, p))
+    tnNettoyer(ctx.server, ctx.marque)
+    ctx.server.runCommandSilent('execute in ' + TN.dim + ' run function atheria_arene:remettre_a_neuf')   // l'arène repart neuve pour la prochaine fois
   }
 })
 
-// /parier, /suivre, /tournoi quitter ; et pour les ops : /live tournoi duel <j1> <j2> (impose le prochain duel)
+// ---------------------------------------------------------------- commandes
 ServerEvents.commandRegistry(event => {
   var { commands: Commands, arguments: Arg } = event
-  var etat = src => {
-    var e = atheriaLiveEtat(src.server)
-    return e && e.nom == 'tournoi' && e.phase == 'encours' ? e : null
-  }
+  var avecCtx = (src, f) => { var e = tnEtat(src.server); if (!e) return null; var ctx = atheriaLiveCtx(src.server, e), r = f(ctx, e); atheriaLiveEcrire(src.server, e); return r }
+  var dire = (p, t, c) => { atheriaHudAction(p, 'tacz:modern_kinetic_gun', t, c || 'rouge'); return 0 }
   var parier = (cx, qui, bons) => {
     var p = cx.source.player
     if (!p) return 0
-    var non = t => { atheriaHudAction(p, 'atheria:bon_caf', t, 'rouge'); return 0 }
-    var e = etat(cx.source)
-    if (!e || !e.data.m || e.data.phase != 'paris') return non('Pas de paris ouverts en ce moment.')
-    var d = e.data, m = d.m, camp = ''
-    ;['a', 'b'].forEach(k => m[k].forEach(n => { if (n.toLowerCase() == String(qui).toLowerCase()) camp = k }))
-    if (!camp) return non('Sur ce duel : ' + tournoiNoms(m.a) + ' ou ' + tournoiNoms(m.b) + '.')
-    if (tournoiCampDe(m, p.username)) return non('Tu combats dans ce duel : pas de pari.')
-    var deja = d.paris[p.username]
-    if (deja && deja.camp != camp) return non('Tu as déjà parié sur l\'autre camp.')
-    var total = (deja ? deja.bons : 0) + bons
-    if (bons < 1 || total > TOURNOI.pariMax) return non('De 1 à ' + TOURNOI.pariMax + ' bons par duel (déjà misés : ' + (deja ? deja.bons : 0) + ').')
-    if (marcheCompter(p, ['atheria:bon_caf']) < bons) return non('Tu n\'as pas ' + bons + ' bons sur toi.')
-    marcheRetirer(p, ['atheria:bon_caf'], bons)
-    d.paris[p.username] = { camp: camp, bons: total }
-    atheriaLiveEcrire(p.server, e)
-    atheriaHudAction(p, 'atheria:bon_caf', 'Pari : ' + total + ' bons sur ' + tournoiNoms(m[camp]) + '.', 'vert')
-    return 1
+    var r = avecCtx(cx.source, ctx => {
+      var d = ctx.d, x = d.m && d.m.jeu == 'finale' ? d.m.x : null
+      if (!x || x.phase != 'paris') return 'Pas de paris ouverts en ce moment.'
+      var sur = x.j.filter(n => n.toLowerCase() == String(qui).toLowerCase())[0]
+      if (!sur) return 'Sur ce duel : ' + x.j.join(' ou ') + '.'
+      if (x.j.indexOf(p.username) >= 0) return 'Tu combats dans ce duel : pas de pari.'
+      var deja = d.paris[p.username]
+      if (deja && deja.sur != sur) return 'Tu as déjà parié sur l\'autre.'
+      var total = (deja ? deja.bons : 0) + bons
+      if (bons < 1 || total > 20) return 'De 1 à 20 bons par duel (déjà misés : ' + (deja ? deja.bons : 0) + ').'
+      // les bons du sac mis de côté ne sont pas sur le joueur : la mise est retirée du sac rendu à la sortie
+      var dispo = tnBonsSac(p)
+      if (dispo < total) return 'Tu n\'as pas ' + bons + ' bons dans ton sac.'
+      d.paris[p.username] = { sur: sur, bons: total }
+      tnRetirerBonsSac(p, bons)
+      atheriaHudAction(p, 'atheria:bon_caf', 'Pari : ' + total + ' bons sur ' + sur + '.', 'vert')
+      return null
+    })
+    if (r === undefined || r === null) return r === null ? 1 : dire(p, 'Pas de tournoi en cours.')
+    return dire(p, r)
   }
   var suivre = (cx, qui) => {
     var p = cx.source.player
     if (!p) return 0
-    if (!etat(cx.source) || !p.persistentData.contains('atheria_tournoi_spec')) { atheriaHudAction(p, 'minecraft:ender_eye', 'Seulement pour les spectateurs du tournoi.', 'rouge'); return 0 }
-    if (qui == null) { tournoiVue(p.server, p); return 1 }
+    if (!tnEtat(p.server) || !p.persistentData.contains('atheria_tournoi_spec')) return dire(p, 'Seulement pour les spectateurs du tournoi.')
+    if (qui == null) { try { p.setCamera(p) } catch (x) {} tnVue(p.server, p); return 1 }
     var c = null
     p.server.players.forEach(q => { if (q.username.toLowerCase() == String(qui).toLowerCase()) c = q })
-    if (!c || c.persistentData.contains('atheria_tournoi_spec')) { atheriaHudAction(p, 'minecraft:ender_eye', 'Ce joueur ne combat pas en ce moment.', 'rouge'); return 0 }
+    if (!c || c.persistentData.contains('atheria_tournoi_spec') || !tnDansArene(c)) return dire(p, 'Ce joueur ne combat pas en ce moment.')
     p.server.runCommandSilent('spectate ' + c.username + ' ' + p.username)
     atheriaHudAction(p, 'minecraft:ender_eye', 'Tu vois avec les yeux de ' + c.username + '. /suivre pour revenir.', 'vert')
     return 1
+  }
+  var rejoindre = cx => {
+    var p = cx.source.player
+    if (!p) return 0
+    var r = avecCtx(cx.source, ctx => ctx.d.phase ? tnRejoindre(ctx, p) : 'Le tournoi n\'a pas commencé.')
+    if (r === undefined) return dire(p, 'Pas de tournoi en cours.')
+    return r ? dire(p, r) : 1
+  }
+  var quitter = cx => {
+    var p = cx.source.player
+    if (!p) return 0
+    avecCtx(cx.source, ctx => { if (ctx.d.j && ctx.d.j[p.username] && ctx.d.j[p.username].etat == 'vivant') tnTombeCtx(ctx, p.username, null) })
+    tnSortir(p.server, p)
+    atheriaHudAction(p, 'minecraft:ender_eye', 'Tu as quitté le tournoi. Tes points restent si tu reviens.', 'ambre')
+    return 1
+  }
+  var classe = (cx, c) => {
+    var p = cx.source.player
+    if (!p) return 0
+    if (!TN.classes[c]) return dire(p, 'Classes : assaut (M4A1), eclaireur (MP5, plus rapide), tireur (Kar98), choc (M870).')
+    var r = avecCtx(cx.source, ctx => { var j = ctx.d.j[p.username]; if (!j) return 'Tu n\'es pas dans le tournoi.'; j.classe = c; return null })
+    if (r) return dire(p, r)
+    atheriaHudAction(p, 'tacz:modern_kinetic_gun', 'Classe ' + TN.classes[c][0] + ' : à ta prochaine apparition.', 'vert')
+    return 1
+  }
+  var acheter = (cx, k) => {
+    var p = cx.source.player
+    if (!p) return 0
+    var r = avecCtx(cx.source, ctx => {
+      var m = ctx.d.m, o = TN.magasin[k], n = p.username
+      if (!m || m.jeu != 'sabotage' || m.ph != 'achat') return 'Les achats se font pendant les 15 s du départ de manche.'
+      if (!o) return 'Inconnu.'
+      if ((m.argent[n] | 0) < o[1]) return 'Pas assez de jetons (' + (m.argent[n] | 0) + ').'
+      var a = m.achats[n] = m.achats[n] || {}
+      if (o[2] == 'arme') a.arme = k
+      else if (o[2] == 'gilet') { if (a.gilet) return 'Tu as déjà un gilet.'; a.gilet = true }
+      else { a.grenades = a.grenades || []; if (a.grenades.length >= 3) return '3 grenades au plus.'; a.grenades.push(k) }
+      m.argent[n] -= o[1]
+      tnEquiper(ctx, m, p)
+      atheriaHudAction(p, 'minecraft:emerald', o[0] + ' acheté. Reste ' + m.argent[n] + ' jetons.', 'vert')
+      return null
+    })
+    return r ? dire(p, r) : 1
   }
   event.register(Commands.literal('parier')
     .then(Commands.argument('joueur', Arg.WORD.create(event))
       .then(Commands.argument('bons', Arg.INTEGER.create(event)).executes(cx => parier(cx, Arg.WORD.getResult(cx, 'joueur'), Arg.INTEGER.getResult(cx, 'bons'))))))
   event.register(Commands.literal('suivre').executes(cx => suivre(cx, null))
     .then(Commands.argument('joueur', Arg.WORD.create(event)).executes(cx => suivre(cx, Arg.WORD.getResult(cx, 'joueur')))))
-  event.register(Commands.literal('tournoi').then(Commands.literal('quitter').executes(cx => {
-    var p = cx.source.player, e = etat(cx.source)
-    if (!p || !e) return 0
-    e.data.sortis[p.username] = true
-    atheriaLiveEcrire(p.server, e)
-    tournoiRetour(p.server, p)
-    atheriaHudAction(p, 'minecraft:ender_eye', 'Tu as quitté le tournoi. Bonne route.', 'ambre')
+  event.register(Commands.literal('tournoi').executes(rejoindre)
+    .then(Commands.literal('quitter').executes(quitter))
+    .then(Commands.literal('classe').then(Commands.argument('classe', Arg.WORD.create(event)).executes(cx => classe(cx, String(Arg.WORD.getResult(cx, 'classe'))))))
+    .then(Commands.literal('acheter').then(Commands.argument('objet', Arg.WORD.create(event)).executes(cx => acheter(cx, String(Arg.WORD.getResult(cx, 'objet')))))))
+  // « /live tournoi … » : le nœud littéral passe avant l'argument <nom> de /live
+  var lancer = (cx, mn) => { cx.source.sendSystemMessage(Text.of(atheriaLiveLancer(cx.source.server, 'tournoi', mn))); return 1 }
+  var manche = (cx, quoi) => {
+    var r = avecCtx(cx.source, ctx => {
+      if (!ctx.d.m) return 'Aucun jeu en cours.'
+      if (quoi == 'rejouer') { var id = ctx.d.m.jeu; tnNettoyer(ctx.server, ctx.marque); ctx.d.m = null; ctx.d.phase = 'entracte'; ctx.d.reprise = ctx.secondes + 5; ctx.d.prog[ctx.d.i] = id; return 'Le jeu repart dans 5 s.' }
+      tnFinJeu(ctx, ctx.secondes, 'Arrêté par l\'arbitre.'); return 'Jeu terminé.'
+    })
+    cx.source.sendSystemMessage(Text.of(r || 'Pas de tournoi en cours.'))
     return 1
-  })))
-  // « /live tournoi … » : le nœud littéral passe avant l'argument <nom> de /live, il reprend donc aussi « start »
-  var lancer = (cx, mn) => {
-    if (!TOURNOI.pret) { cx.source.sendSystemMessage(Text.of('Le tournoi d\'Angellow attend son arène : rien n\'est lancé.')); return 0 }
-    cx.source.sendSystemMessage(Text.of(atheriaLiveLancer(cx.source.server, 'tournoi', mn))); return 1
   }
   event.register(Commands.literal('live').requires(src => src.hasPermission(2))
     .then(Commands.literal('tournoi')
       .then(Commands.literal('start').executes(cx => lancer(cx, null))
         .then(Commands.argument('minutes', Arg.INTEGER.create(event)).executes(cx => lancer(cx, Arg.INTEGER.getResult(cx, 'minutes')))))
-      .then(Commands.literal('duel').then(Commands.argument('joueur1', Arg.WORD.create(event)).then(Commands.argument('joueur2', Arg.WORD.create(event)).executes(cx => {
-        var e = etat(cx.source)
-        var dire = t => { cx.source.sendSystemMessage(Text.of(t)); return 1 }
-        if (!e || !e.data.combattants || !e.data.combattants.length) return dire('Le tournoi n\'a pas encore ses combattants.')
-        var tr = n => e.data.combattants.filter(c => c.toLowerCase() == String(n).toLowerCase())[0]
-        var j1 = tr(Arg.WORD.getResult(cx, 'joueur1')), j2 = tr(Arg.WORD.getResult(cx, 'joueur2'))
-        if (!j1 || !j2 || j1 == j2) return dire('2 combattants inscrits différents : ' + e.data.combattants.join(', '))
-        e.data.impose = [j1, j2]
-        atheriaLiveEcrire(cx.source.server, e)
-        return dire('Prochain duel : ' + j1 + ' contre ' + j2 + '.')
-      }))))))
+      .then(Commands.literal('manche')
+        .then(Commands.literal('suivante').executes(cx => manche(cx, 'suivante')))
+        .then(Commands.literal('rejouer').executes(cx => manche(cx, 'rejouer'))))))
 })
 
-// reconnexion : qui était combattant ou spectateur retrouve son sac et sa place si son duel est fini
+// bons CAF dans le sac mis de côté (pour les paris de la finale)
+function tnBonsSac(p) {
+  var sac = []
+  try { sac = JSON.parse(String(p.persistentData.getString('atheria_tournoi_sac'))) } catch (x) { return 0 }
+  var t = 0
+  sac.forEach(o => { var m = /id:"atheria:bon_caf"/.exec(o[1]); if (m) { var c = /count:(\d+)/.exec(o[1]); t += c ? parseInt(c[1]) : 1 } })
+  return t
+}
+function tnRetirerBonsSac(p, n) {
+  var sac = JSON.parse(String(p.persistentData.getString('atheria_tournoi_sac')))
+  sac = sac.map(o => {
+    if (n <= 0 || !/id:"atheria:bon_caf"/.test(o[1])) return o
+    var c = /count:(\d+)/.exec(o[1]), k = c ? parseInt(c[1]) : 1, pris = Math.min(k, n)
+    n -= pris
+    if (pris == k) return null
+    return [o[0], o[1].replace(/count:\d+/, 'count:' + (k - pris))]
+  }).filter(o => o)
+  p.persistentData.putString('atheria_tournoi_sac', JSON.stringify(sac))
+}
+
+// reconnexion : hors tournoi, chacun retrouve son sac, son mode et sa place ; pendant, il revient en spectateur
 PlayerEvents.loggedIn(event => {
   var p = event.player, pd = p.persistentData
-  if (!pd.contains('atheria_tournoi_sac') && !pd.contains('atheria_tournoi_spec') && !pd.contains('atheria_tournoi_origine')) return
-  var e = atheriaLiveEtat(p.server)
-  var enCours = e && e.nom == 'tournoi' && e.phase == 'encours'
-  if (pd.contains('atheria_tournoi_sac') && !(enCours && e.data.m && tournoiCampDe(e.data.m, p.username))) tournoiRendre(p.server, p)
-  if (!enCours) tournoiRetour(p.server, p)
+  if (!pd.contains('atheria_tournoi_sac') && !pd.contains('atheria_tournoi_origine') && !tnDansArene(p)) return
+  var e = tnEtat(p.server)
+  if (!e || !e.data.j || !e.data.j[p.username]) { tnSortir(p.server, p); if (tnDansArene(p)) tnVersSpawn(p.server, p); return }
+  var ctx = atheriaLiveCtx(p.server, e)
+  tnSpectateur(ctx, p)
+  atheriaLiveEcrire(p.server, e)
 })

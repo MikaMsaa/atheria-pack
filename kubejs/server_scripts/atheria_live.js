@@ -60,7 +60,7 @@ function atheriaLiveMemoireEcrire(server, m) {
 function atheriaLiveJoueurs(server) {
   var l = []
   // les spectateurs ne comptent pas, sauf ceux que le tournoi d'Angellow a mis en spectateur
-  server.players.forEach(p => { if ((!p.isSpectator() || p.persistentData.contains('atheria_tournoi_spec')) && p.isAlive() && ('' + p.level.dimension) === 'minecraft:overworld') l.push(p) })
+  server.players.forEach(p => { if ((!p.isSpectator() || p.persistentData.contains('atheria_tournoi_spec')) && p.isAlive() && (('' + p.level.dimension) === 'minecraft:overworld' || ('' + p.level.dimension) === 'atheria_arene:arene')) l.push(p) })
   LIVE.faux.forEach(f => l.push(f))
   return l
 }
@@ -128,6 +128,7 @@ function atheriaLiveDonner(server, m, nom, bons, objets, tags, texte) {
 }
 
 function atheriaLivePayer(p, m) {
+  if (p.persistentData.contains('atheria_tournoi_sac')) return false   // pendant le tournoi : payé au retour du sac
   var d = m.dus[p.username]
   if (!d) return false
   // inventaire plein : ce qui ne rentre pas tombe aux pieds du joueur (lui seul peut le ramasser) et disparaît au bout de 5 minutes

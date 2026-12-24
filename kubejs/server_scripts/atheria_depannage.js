@@ -56,6 +56,7 @@ function depCopies(server, p) {
 // Copie l'inventaire du joueur. Renvoie le nombre de cases copiées, ou -1 si rien n'a changé depuis la dernière copie
 // (seulement pour la copie périodique).
 function atheriaDepannageCopier(p, raison) {
+  if (p.persistentData.contains('atheria_tournoi_sac')) return   // kit du tournoi : la vraie copie a été faite à l'entrée
   var c = depC(), server = p.server, inv = p.getInventory(), acces = p.level.registryAccess()
   var objets = new c.Liste(), total = 0
   for (var i = 0; i < inv.getContainerSize(); i++) {
