@@ -149,6 +149,18 @@ function ralDe(nom) {
   return null
 }
 
+// Pris par le rallye : équipier, joueur amené au paddock, ou présent autour du paddock et de la grille tant que les voitures
+// ne sont pas parties. Le paddock s'ouvre à 18 blocs du poste de Rayek : sur le PC (24/12), un joueur qui n'avait pas passé
+// son contrôle y recevait le plan de repérage du fil rouge (caméra prise 9 s) et pouvait être arrêté par Rayek. Les deux
+// (atheria_pnj_vie.js, atheria_fil_rouge.js) le laissent tranquille ; le clic sur Rayek marche toujours.
+function atheriaRallyePris(p) {
+  if (!RAL.on) return false
+  if (ralDe(p.username) || p.persistentData.contains('atheria_rallye_retour')) return true
+  if (RAL.phase != 'paddock' && RAL.phase != 'grille') return false
+  var c = ralPoint(RALLYE.grilleIdx + RALLYE.grillePas * 3, 0), dx = p.x - c.x, dz = p.z - c.z
+  return dx * dx + dz * dz < RALLYE.rayonPaddock * RALLYE.rayonPaddock
+}
+
 function ralSon(server, p, son, volume, hauteur) {
   server.runCommandSilent('execute at ' + p.username + ' run playsound ' + son + ' master ' + p.username + ' ~ ~ ~ ' + (volume || 1) + ' ' + (hauteur || 1))
 }
