@@ -30,6 +30,9 @@ var SIEGE = {
   rassemblement: { x1: 2482, x2: 2496, z: [-2950, -2947, -2944, -2941], y: 66 },
   champ: [2360, -2975, 2640, -2770],     // x1, z1, x2, z2 : le champ de bataille (hors des murs)
   yPerche: 69.5,                         // au-dessus : perché (la rue est à 65-67 partout)
+  // joueur hors d'atteinte juste au-dessus d'un infecté : à 1,6 bloc plus haut et à moins de 5 blocs, 3 passages de suite
+  // (6 s) sans l'avoir touché, l'infecté le lâche 300 ticks (15 s) et reprend la route de la porte
+  sousJoueur: { haut: 1.6, rayon: 5, appels: 3, ticks: 300 },
   plafond: { base: 26, parJoueur: 5, max: 70, grand: 3, grandMax: 130 },
   pauseSec: 120,                         // le répit entre deux vagues (Mika 12/12 : 2 minutes)
   // pendant le répit, ceux qui restent au pied de la porte aident à la consolider : 1 % toutes les 4 s, 10 % au plus par répit
@@ -511,7 +514,18 @@ function siegeGuider(m) {
       // porte ils visaient déjà un défenseur, coupaient tout droit vers lui et restaient contre une clôture ou dans un
       // fossé (banc 23/12 : 9 à 14 coincés par vague 4, et le garde-fou qui partait à chaque fois).
       var lache = SIEGE.rayonCible + 8
-      if (m.tags.contains('siege_boss') || m.distanceToSqr(cible) < lache * lache) return
+      if (m.tags.contains('siege_boss')) return
+      if (m.distanceToSqr(cible) < lache * lache) {
+        // Joueur hors d'atteinte juste au-dessus (toit d'épave, conteneur, muret : deux blocs suffisent, sous la hauteur
+        // « perché ») : les infectés restaient dessous sans rien faire, ni lui ni la porte ne risquaient plus rien et il
+        // tirait à l'abri. Au bout de 6 s l'infecté le lâche 15 s et reprend sa route : il faut descendre défendre la porte.
+        var S = SIEGE.sousJoueur, hx = cible.x - m.x, hz = cible.z - m.z, pd0 = m.persistentData, avant = pd0.getInt('siege_sous')
+        // « hors d'atteinte » se lit sur les coups : un grand infecté ou un Sauteur qui le touche quand même reste sur lui
+        var sous = cible.y - m.y >= S.haut && hx * hx + hz * hz <= S.rayon * S.rayon && m.tickCount - m.getLastHurtMobTimestamp() > S.appels * 40 ? avant + 1 : 0
+        if (sous < S.appels) { if (sous != avant) pd0.putInt('siege_sous', sous); return }
+        pd0.putInt('siege_sous', 0)
+        pd0.putLong('siege_lache', m.level.getTime() + S.ticks)
+      }
       m.setTarget(null)
     }
   } catch (e) { return }
@@ -1686,6 +1700,9 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingChangeTar
     // ... et un joueur seulement de près (SIEGE.rayonCible) : les infectés se passent leur cible de proche en proche, toute
     // la vague visait un défenseur à 100 blocs et quittait sa route. Le boss garde sa portée.
     if (!t.isPlayer() || (!m.tags.contains('siege_boss') && m.distanceToSqr(t) > SIEGE.rayonCible * SIEGE.rayonCible)) event.setCanceled(true)
+    // il vient de lâcher un joueur hors d'atteinte (siegeGuider) : jusqu'à la fin du délai il ne reprend personne en
+    // hauteur (deux joueurs sur le même toit se le renvoyaient), mais un joueur à sa portée, au sol, oui
+    else if (t.y - m.y >= SIEGE.sousJoueur.haut && m.persistentData.getLong('siege_lache') > m.level.getTime()) event.setCanceled(true)
   } catch (err) { }
 })
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent', event => {
