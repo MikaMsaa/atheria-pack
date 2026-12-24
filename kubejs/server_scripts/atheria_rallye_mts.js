@@ -104,7 +104,20 @@ function rmtsPoser(server, modele, sub, x, y, z, lacet, pack) {
   v.isCreative = true
   rmtsPlein(v)
   rmtsNoter(server, v)
+  rmtsEveil(v, true)
   return v
+}
+
+// Voiture de l'épreuve : jamais mise en sommeil par atheria_correctifs (à partir du 1.0.16), pour que l'épreuve la retrouve
+// toujours par son identifiant, comme avant ce sommeil. Endormie, sans équipage et hors de portée de tout joueur, elle se
+// décharge avec son tronçon (banc 23/12 : introuvable 20 s après la déconnexion de son pilote, retrouvée à son retour ;
+// éveillée, trouvée pendant toute l'absence). Rien n'est gardé au redémarrage (rmtsPurger retire alors les voitures restées).
+// Sans ce mod : sans effet.
+function rmtsEveil(v, oui) {
+  try {
+    var e = Java.loadClass('fr.atheria.correctifs.SommeilVehicules').EVEILLES
+    if (oui) e.add(v.uniqueUUID); else e.remove(v.uniqueUUID)
+  } catch (err) { }
 }
 
 // Le moteur de course : celui que le modèle porte d'origine (le V8 pour les voitures de la maison ; les sportives du
@@ -160,10 +173,12 @@ function rmtsPlacer(v, x, y, z, lacet) {
 // prochain chargement. L'entité porteuse est donc retirée ici, tout de suite.
 function rmtsDetruire(server, v) {
   var id = rmtsId(v), x = v.position.x, y = v.position.y, z = v.position.z
+  rmtsEveil(v, false)
   try { rmtsSieges(v).forEach(s => { if (s.rider != null) s.removeRider() }) } catch (e) { }
   try {
     var c = rmtsC()
     server.overworld().getEntitiesWithin(AABB.of(x - 8, y - 8, z - 8, x + 8, y + 8, z + 8)).forEach(e => {
+      rmtsOterMonture(e)   // siège d'un passager encore à bord à l'instant du retrait
       if (('' + e.getType()) != 'mts:builder_existing') return
       if (('' + e.saveWithoutId(new c.Nbt()).getString('uniqueUUID')) == id) e.discard()
     })
@@ -232,8 +247,17 @@ function rmtsEstPassager(s, p) {
 // Détache le joueur de sa monture sans toucher au siège qu'elle désigne (il peut être occupé par un autre), et vide
 // la mémoire du mod pour ce joueur : sans ça, la prochaine mise en place échoue sur une attache qui n'existe plus.
 function rmtsDetacher(p) {
-  try { var b = p.getVehicle(); if (b != null && ('' + b.getType()).indexOf('mts') >= 0) b.entity = null } catch (e) { }
+  var b = null
+  try { b = p.getVehicle(); if (b != null && ('' + b.getType()).indexOf('mts') >= 0) b.entity = null } catch (e) { }
   try { rmtsC().WP.getWrapperFor(p).setRiding(null) } catch (e) { try { p.stopRiding() } catch (e2) { } }
+  rmtsOterMonture(b)
+}
+
+// La monture quittée (l'entité « siège » du mod) se retire d'elle-même au tick suivant, sauf si son tronçon cesse de tourner
+// avant (joueur téléporté dans la foulée) ou si elle vient d'être détachée : elle restait alors dans le monde, et le mod
+// la signalait en erreur au rechargement du tronçon (« Found a seat not linked to an entity », 14 à 20 par course, banc 23/12).
+function rmtsOterMonture(b) {
+  try { if (b != null && ('' + b.getType()) == 'mts:builder_seat' && b.getPassengers().isEmpty()) b.discard() } catch (e) { }
 }
 
 function rmtsSiegeDe(p) {
@@ -277,9 +301,10 @@ function rmtsAsseoir(v, p, k) {
 }
 
 function rmtsFaireDescendre(p) {
-  var s = rmtsSiegeDe(p)
+  var b = p.getVehicle(), s = rmtsSiegeDe(p)
   if (s != null) { try { s.removeRider() } catch (e) { } }
   else rmtsDetacher(p)
+  rmtsOterMonture(b)
 }
 
 // ---------- état de marche ----------
