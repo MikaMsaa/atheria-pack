@@ -3,10 +3,10 @@
 // « encore plus visuel et parfaitement fonctionnel dans toutes les situations »).
 //
 // TROIS SORTES DE CAISSES, reconnaissables à la couleur de leur fumée et de leurs fusées :
-//  - VERTE (petit largage) : en journée, de 9 h à 23 h (heure de La Réunion), quand au moins 3 survivants sont connectés,
+//  - VERTE (petit largage) : en journée, de 9 h à 23 h (heure de Paris), quand au moins 3 survivants sont connectés,
 //    toutes les 2 h 30 à 5 h, 4 par jour au plus (un seul par jour quand ils ne sont qu'un ou deux). Annoncée 5 min avant,
 //    reste 25 min. Butin de ville (garage, hôpital, réfugiés).
-//  - ROUGE (grand largage) : le mercredi et le samedi à 20 h (et le dimanche des semaines « cargaison », atheria_semaine.js),
+//  - ROUGE (grand largage) : le mercredi et le samedi à 20 h, heure de Paris (et le dimanche des semaines « cargaison », atheria_semaine.js),
 //    s'il y a quelqu'un pour le voir. Annoncée 15 min avant, reste 45 min. Butin militaire en double.
 //  - NOIRE (rare) : un grand largage sur quatre, dès que la première vague d'armes lourdes est arrivée. Butin militaire
 //    + une arme lourde déjà sortie. Ce qui sort d'une caisse noire est MARQUÉ : tant que son porteur ne l'a pas ramené dans
@@ -34,7 +34,7 @@
 // Op : /largage lancer <vert|rouge|noir> [x z] · /largage etat · /largage retirer · /largage marquer (objet en main)
 
 var LARG = {
-  fuseau: 4,
+  fuseau: 1,                // secours si le fuseau de Paris est illisible : heure d'hiver
   grand: { jours: [3, 6], heure: 20, annonce: 15, duree: 45, chanceNoir: 0.25 },
   petit: { debut: 9, fin: 23, joueursMin: 3, ecartMin: 150, ecartMax: 300, maxJour: 4, maxJourPeu: 1, annonce: 5, duree: 25 },
   ouverture: 60,            // secondes
@@ -75,9 +75,12 @@ function atheriaContrebande(server, texte, accent) {
   atheriaHudRadioTous(server, 'contrebandiers', texte, accent)
 }
 
-// minutes depuis minuit et jour de la semaine, heure de La Réunion
+// minutes depuis minuit et jour de la semaine, heure de Paris comme les soirées et les chapitres (heure d'été comprise).
+// Jusqu'au 24/12 c'était l'heure de La Réunion : le grand largage de 20 h tombait à 17 h de Paris.
 function atheriaLargageHeure() {
-  var d = new Date(Date.now() + LARG.fuseau * 3600 * 1000)
+  var ms = Date.now(), dec = LARG.fuseau
+  try { dec = Java.loadClass('java.time.ZoneId').of('Europe/Paris').getRules().getOffset(Java.loadClass('java.time.Instant').ofEpochMilli(ms)).getTotalSeconds() / 3600 } catch (x) { }
+  var d = new Date(ms + dec * 3600 * 1000)
   return { jour: d.getUTCDay(), minutes: d.getUTCHours() * 60 + d.getUTCMinutes(), cle: d.toISOString().substring(0, 10) }
 }
 
@@ -114,10 +117,13 @@ function atheriaLargJoueurs(server) {
     !(typeof atheriaOuvertureRetient === 'function' && atheriaOuvertureRetient(p)))
 }
 
-// Aucun nouveau largage au calendrier pendant l'attente du jour d'ouverture (le grand largage du samedi 20 h tombait une
-// heure avant l'ouverture, annoncé à des joueurs enfermés dans les cases ; un opérateur en survie suffisait à le déclencher)
-// ni pendant une soirée (attaque, rallye) : l'annonce tomberait en plein événement. /largage à la main reste libre.
+// Aucun nouveau largage au calendrier le jour de l'ouverture avant l'heure d'ouverture (le grand largage du samedi 20 h
+// tomberait une heure avant, annoncé à des joueurs enfermés dans les cases ; un opérateur en survie suffit à le déclencher),
+// ni pendant l'attente dans les cases, ni pendant une soirée (attaque, rallye) : l'annonce tomberait en plein événement.
+// /largage à la main reste libre.
 function atheriaLargCalendrierSuspendu(server) {
+  var now = Date.now()
+  if (typeof global.atheriaSaisonDate === 'function' && now >= global.atheriaSaisonDate(0, -21) && now < global.atheriaSaisonDate(0, 0)) return true
   if (typeof ouvEtat === 'function' && ouvEtat(server).mode == 'attente') return true
   return typeof atheriaLiveEtat === 'function' && !!atheriaLiveEtat(server)
 }
