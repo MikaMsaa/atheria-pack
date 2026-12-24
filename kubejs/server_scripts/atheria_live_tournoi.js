@@ -155,7 +155,7 @@ function tnBonus(m, nom, n) { m.bonus[nom] = Math.min(TN.bonusMax, (m.bonus[nom]
 
 // spectateur dans l'arène (entre deux jeux, KO, éliminé)
 function tnSpectateur(ctx, p, rester) {
-  var j = ctx.d.j[p.username]
+  var j = ctx.d.j['' + p.username]
   if (j) j.etat = 'spec'
   p.persistentData.putBoolean('atheria_tournoi_spec', true)
   p.inventory.clearContent()
@@ -400,7 +400,7 @@ var TN_JEUX = {
     ko: (ctx, m, v, a, s) => {
       if (m.inf.indexOf(v) < 0) {
         m.inf.push(v)
-        if (a) { m.pt[a] = (m.pt[a] || 0) + 15 }
+        if (a && m.inf.indexOf(a) >= 0) m.pt[a] = (m.pt[a] || 0) + 15
         ctx.radio(v + ' est infecté.', 'Angellow arbitre :')
         var surv = m.joue.filter(n => m.inf.indexOf(n) < 0)
         if (!surv.length) { tnCholeraFinManche(ctx, m, s); return null }
@@ -571,7 +571,9 @@ var TN_JEUX = {
         var pl = m.duel.map(n => ctx.trouver(n)), perd = !pl[0] ? 0 : !pl[1] ? 1 : pl[0].health <= pl[1].health ? 0 : 1
         tnTombeCtx(ctx, m.duel[perd], null)
       }
-      if (t >= 360 && m.goulag.length) { m.goulag.forEach(n => m.out.push(n)); m.goulag = []; tnZoneFin(ctx, m, s) }
+      if (t >= 360 && m.goulag.length) { m.goulag.forEach(n => m.out.push(n)); m.goulag = [] }
+      tnZoneFin(ctx, m, s)
+      if (!ctx.d.m) return
       if (s % 2 == 0) tnVivants(ctx, m).forEach(n => { var p = ctx.trouver(n); if (p && !(m.duel && m.duel.indexOf(n) >= 0)) ctx.action(p, 'minecraft:compass', 'Encore en vie : ' + (tnVivants(ctx, m).length) + ' · zone ' + Math.round(r) + ' blocs · toi à ' + Math.round(tnDist(p, m.c[0], m.c[1])), 'ambre') })
     },
     resultat: (ctx, m) => ({ ordre: tnVivants(ctx, m).concat(m.goulag).concat(m.out.slice().reverse()).filter((n, i, l) => l.indexOf(n) == i) })
@@ -657,8 +659,11 @@ function tnGoulagPoser(server) {
 }
 
 function tnZoneFin(ctx, m, s) {
-  var en = tnVivants(ctx, m).length + m.goulag.length + (m.duel ? 0 : 0)
-  if (en <= 1 && !m.duel) { var g = tnVivants(ctx, m)[0] || m.goulag[0]; tnFinJeu(ctx, s, g ? g + ' est le dernier debout.' : '') }
+  // un seul debout dans la ville et personne en duel : le goulag ferme, la partie est finie
+  if (tnVivants(ctx, m).length > 1 || m.duel) return
+  m.goulag.forEach(n => m.out.push(n)); m.goulag = []
+  var g = tnVivants(ctx, m)[0]
+  tnFinJeu(ctx, s, g ? g + ' est le dernier debout.' : '')
 }
 
 function tnCholeraManche(ctx, m, s) {
@@ -880,7 +885,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
 
 // ---------------------------------------------------------------- la soirée
 function tnRejoindre(ctx, p) {
-  var d = ctx.d, n = p.username
+  var d = ctx.d, n = '' + p.username
   if (d.j[n] && tnDansArene(p)) return 'Tu es déjà dans le tournoi.'
   if (p.isSleeping() || !p.isAlive()) return 'Pas maintenant.'
   if (typeof atheriaATerre === 'function' && atheriaATerre(p)) return 'Pas quand tu es à terre.'
