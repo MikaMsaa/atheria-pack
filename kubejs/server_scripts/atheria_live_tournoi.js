@@ -424,8 +424,8 @@ var TN_JEUX = {
   // 4. inspiré de Recherche et destruction (CoD), de la Démolition (CS2) et du Spike (Valorant)
   sabotage: {
     nom: 'Le sabotage', duree: 1080, equipes: true, min: 4, sansApparition: true,
-    regle: 'L\'attaque pose la charge sur l\'entrepôt nord (A) ou l\'entrepôt sud (B), la défense l\'en empêche. Une vie par manche. 15 s d\'achat au départ : /tournoi acheter. Premier à 4 manches, changement de côté après 3.',
-    debut: (ctx, m, s) => { m.att = 'a'; m.manche = 0; m.argent = {}; m.achats = {}; m.joue.length = 0; tnSabManche(ctx, m, s) },
+    regle: 'L\'attaque pose la charge sur l\'entrepôt nord (A) ou l\'entrepôt sud (B), la défense l\'en empêche. Une vie par manche. 15 s d\'achat au départ : clic droit sur l\'arme voulue, devant ton camp. Premier à 4 manches, changement de côté après 3.',
+    debut: (ctx, m, s) => { try { tnMagasinPoser(ctx, m) } catch (x) { console.error('[Atheria tournoi] magasin : ' + x) } m.att = 'a'; m.manche = 0; m.argent = {}; m.achats = {}; m.joue.length = 0; tnSabManche(ctx, m, s) },
     points: (ctx, m, n) => tnCamp(m, n) == m.att ? TN.attaque : TN.defense,
     kit: (ctx, m, n) => {
       var l = [tnFusil('glock_17'), tnMun('glock_17', 2), TN.couteau + ' 1'], a = m.achats[n] || {}, armure = !!a.gilet
@@ -632,7 +632,7 @@ function tnCercle(server, x, y, z, r, particule, n) {
 // repère posé au sol (objet qui tourne et brille), retiré à la fin du jeu
 function tnPoser(ctx, m, id, x, y, z, objet) {
   tnRetirer(ctx, id)
-  tnCmd(ctx.server, 'summon minecraft:item_display ' + x.toFixed(2) + ' ' + (y + 0.6).toFixed(2) + ' ' + z.toFixed(2) + ' {Tags:["atheria_live","' + ctx.marque + '_jeu","tn_' + id + '"],Glowing:1b,billboard:"vertical",item:{id:"' + objet + '",count:1}}')
+  tnCmd(ctx.server, 'summon minecraft:item_display ' + x.toFixed(2) + ' ' + (y + 0.6).toFixed(2) + ' ' + z.toFixed(2) + ' {Tags:["atheria_live","' + ctx.marque + '","' + ctx.marque + '_jeu","tn_' + id + '"],Glowing:1b,billboard:"vertical",item:{id:"' + objet + '",count:1}}')
 }
 function tnTrouverRepere(ctx, id) { var l = tnNiveau(ctx.server), r = null; if (l) l.getEntities().forEach(e => { if (!r && e.tags.contains('tn_' + id)) r = e }); return r }
 function tnRetirer(ctx, id) { var e = tnTrouverRepere(ctx, id); if (e) e.discard() }
@@ -698,7 +698,7 @@ function tnSabManche(ctx, m, s) {
   m.porteur = att.length ? tnHasard(att) : null
   m.joue.length = 0
   noms.forEach(n => tnApparaitre(ctx, m, n, s))
-  noms.forEach(n => { ctx.server.runCommandSilent('effect give ' + n + ' minecraft:slowness 15 255 true'); ctx.server.runCommandSilent('effect give ' + n + ' minecraft:jump_boost 15 128 true'); tnMenuAchat(ctx, n, m) })
+  noms.forEach(n => tnMenuAchat(ctx, n, m))
   ctx.radio('Manche ' + m.manche + '. ' + (m.att == 'a' ? 'Les rouges' : 'Les bleus') + ' attaquent. ' + (m.porteur ? m.porteur + ' porte la charge.' : '') + ' 15 s d\'achat.', 'Angellow arbitre :')
 }
 
@@ -712,7 +712,11 @@ function tnMenuAchat(ctx, n, m) {
 
 function tnSabSeconde(ctx, m, s) {
   var att = tnVivants(ctx, m, m.att), def = tnVivants(ctx, m, m.att == 'a' ? 'b' : 'a')
-  if (m.ph == 'achat') { if (s >= m.pfin) { m.ph = 'jeu'; m.pfin = s + 105; ctx.radio('Allez.', 'Angellow arbitre :') } }
+  if (m.ph == 'achat') {
+    // pendant l'achat, chacun reste devant son camp (le magasin est là)
+    m.joue.forEach(n => { var p = ctx.trouver(n), b = tnCamp(m, n) == m.att ? TN.attaque[0] : TN.defense[0]; if (p && ctx.d.j[n].etat == 'vivant' && tnDist(p, b[0], b[1]) > 12) tnTp(ctx.server, p, b[0], 65, b[1], TN.centre) })
+    if (s >= m.pfin) { m.ph = 'jeu'; m.pfin = s + 105; ctx.radio('Allez.', 'Angellow arbitre :') }
+  }
   else if (m.ph == 'jeu' || m.ph == 'posee') {
     // ramasser la charge tombée
     if (!m.porteur && m.charge && m.ph == 'jeu') att.forEach(n => { var p = ctx.trouver(n); if (!m.porteur && p && tnDist(p, m.charge[0], m.charge[2]) < 1.6) { m.porteur = n; m.charge = null; tnRetirer(ctx, 'charge'); ctx.server.runCommandSilent('give ' + n + ' minecraft:tnt[minecraft:custom_name=\'{"text":"La charge","color":"red","italic":false}\'] 1'); ctx.action(p, 'minecraft:tnt', 'Tu as la charge.', 'rouge') } })
@@ -925,6 +929,13 @@ atheriaLiveDeclarer('tournoi', {
   debut: ctx => {
     var d = ctx.d
     d.phase = 'inscription'; d.j = {}; d.m = null; d.i = 0; d.prog = []; d.paris = {}
+    // Angellow arbitre au pied du château d'eau, face à l'avenue
+    tnCmd(ctx.server, 'forceload add 144 144 175 175'); tnCmd(ctx.server, 'forceload add 96 144 111 159')   // place et magasins chargés toute la soirée (rendus à la fin)
+    tnCmd(ctx.server, 'summon easy_npc:humanoid 157.5 65 152.5 {EasyNPCVersion:3,PersistenceRequired:1b,NoGravity:1b,CustomName:\'{"text":"Angellow","color":"#E8C66A"}\',CustomNameVisible:1b,' +
+      'Tags:["atheria_live","' + ctx.marque + '","atheria_arbitre"],' +
+      'EntityAttribute:{IsAttackableByPlayers:0b,IsAttackableByMonsters:0b,IsAttackableByFactions:0b,IsInvulnerable:1b,IsKnockbackResistant:1b,IsExplosionResistant:1b,HealthRegeneration:0.0d},' +
+      'VariantType:"STEVE",SkinData:{Type:"RESOURCE_LOCATION",Texture:"atheria:textures/entity/pnj/angellow.png"},' +
+      'ObjectiveData:{ObjectiveDataSet:[{Type:"LOOK_AT_PLAYER",Prio:7}]}}')
     ctx.radio('L\'arène est ouverte. Tapez /tournoi dans les 5 minutes pour combattre. Angellow arbitre.', 'Zaida :')
   },
   seconde: (ctx, s) => {
@@ -969,6 +980,7 @@ atheriaLiveDeclarer('tournoi', {
     if (d.paris && Object.keys(d.paris).length) tnPayerParis(ctx, '')
     ctx.server.players.forEach(p => tnSortir(ctx.server, p))
     tnNettoyer(ctx.server, ctx.marque)
+    tnCmd(ctx.server, 'forceload remove 144 144 175 175'); tnCmd(ctx.server, 'forceload remove 96 144 111 159')
     ctx.server.runCommandSilent('execute in ' + TN.dim + ' run function atheria_arene:remettre_a_neuf')   // l'arène repart neuve pour la prochaine fois
   }
 })
@@ -1041,20 +1053,7 @@ ServerEvents.commandRegistry(event => {
   var acheter = (cx, k) => {
     var p = cx.source.player
     if (!p) return 0
-    var r = avecCtx(cx.source, ctx => {
-      var m = ctx.d.m, o = TN.magasin[k], n = p.username
-      if (!m || m.jeu != 'sabotage' || m.ph != 'achat') return 'Les achats se font pendant les 15 s du départ de manche.'
-      if (!o) return 'Inconnu.'
-      if ((m.argent[n] | 0) < o[1]) return 'Pas assez de jetons (' + (m.argent[n] | 0) + ').'
-      var a = m.achats[n] = m.achats[n] || {}
-      if (o[2] == 'arme') a.arme = k
-      else if (o[2] == 'gilet') { if (a.gilet) return 'Tu as déjà un gilet.'; a.gilet = true }
-      else { a.grenades = a.grenades || []; if (a.grenades.length >= 3) return '3 grenades au plus.'; a.grenades.push(k) }
-      m.argent[n] -= o[1]
-      tnEquiper(ctx, m, p)
-      atheriaHudAction(p, 'minecraft:emerald', o[0] + ' acheté. Reste ' + m.argent[n] + ' jetons.', 'vert')
-      return null
-    })
+    var r = avecCtx(cx.source, ctx => tnAcheter(ctx, p, k))
     return r ? dire(p, r) : 1
   }
   event.register(Commands.literal('parier')
@@ -1084,6 +1083,47 @@ ServerEvents.commandRegistry(event => {
       .then(Commands.literal('manche')
         .then(Commands.literal('suivante').executes(cx => manche(cx, 'suivante')))
         .then(Commands.literal('rejouer').executes(cx => manche(cx, 'rejouer'))))))
+})
+
+// magasin du sabotage : un objet par article, à cliquer (clic droit), devant chaque camp
+function tnAcheter(ctx, p, k) {
+  var m = ctx.d.m, o = TN.magasin[k], n = '' + p.username
+  if (!m || m.jeu != 'sabotage' || m.ph != 'achat') return 'Les achats se font pendant les 15 s du départ de manche.'
+  if (!o) return 'Inconnu.'
+  if ((m.argent[n] | 0) < o[1]) return 'Pas assez de jetons (' + (m.argent[n] | 0) + ').'
+  var a = m.achats[n] = m.achats[n] || {}
+  if (o[2] == 'arme') a.arme = k
+  else if (o[2] == 'gilet') { if (a.gilet) return 'Tu as déjà un gilet.'; a.gilet = true }
+  else { a.grenades = a.grenades || []; if (a.grenades.length >= 3) return '3 grenades au plus.'; a.grenades.push(k) }
+  m.argent[n] -= o[1]
+  tnEquiper(ctx, m, p)
+  atheriaHudAction(p, 'minecraft:emerald', o[0] + ' acheté. Reste ' + m.argent[n] + ' jetons.', 'vert')
+  return null
+}
+
+function tnMagasinPoser(ctx, m) {
+  var cles = Object.keys(TN.magasin)
+  ;[[99.5, 154.2, 0], [163.5, 153.2, 0]].forEach(base => cles.forEach((k, i) => {
+    var x = base[0] + i, z = base[1], it = { deagle: tnFusil('deagle'), mp5: tnFusil('hk_mp5a5'), m870: tnFusil('m870'), ak47: tnFusil('ak47'), m4a1: tnFusil('m4a1'), awp: tnFusil('ai_awp'),
+      gilet: 'fracturepoint:beta7_chestplate 1', flash: tnLancer('flash_grenade'), fumee: tnLancer('smoke_grenade'), molotov: tnLancer('molotov'), grenade: tnLancer('m67') }[k]
+    var m1 = /^([a-z0-9_:]+)(\[.*\])? \d+$/.exec(it), comp = m1[2] ? m1[2].replace(/^\[minecraft:custom_data=/, '').replace(/\]$/, '') : null
+    tnCmd(ctx.server, 'summon minecraft:item_display ' + x + ' 66.4 ' + z + ' {Tags:["atheria_live","' + ctx.marque + '","' + ctx.marque + '_jeu"],item_display:"fixed",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]},item:{id:"' + m1[1] + '",count:1' + (comp ? ',components:{"minecraft:custom_data":' + comp + '}' : '') + '}}')
+    tnCmd(ctx.server, 'summon minecraft:interaction ' + x + ' 66 ' + z + ' {Tags:["atheria_live","' + ctx.marque + '","' + ctx.marque + '_jeu","tn_achat","tn_achat_' + k + '"],width:0.8f,height:0.8f}')
+  }))
+}
+
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$EntityInteract', event => {
+  try {
+    var t = event.getTarget(), p = event.getEntity()
+    if (p.level.isClientSide() || !t.tags.contains('tn_achat') || String(event.getHand()) != 'MAIN_HAND') return
+    var k = null
+    t.tags.forEach(g => { g = '' + g; if (g.indexOf('tn_achat_') == 0) k = g.substring(9) })
+    var e = tnEtat(p.server)
+    if (!e || !k) return
+    var ctx = atheriaLiveCtx(p.server, e), r = tnAcheter(ctx, p, k)
+    atheriaLiveEcrire(p.server, e)
+    if (r) atheriaHudAction(p, 'minecraft:emerald', r, 'rouge')
+  } catch (x) { console.error('[Atheria tournoi] magasin : ' + x) }
 })
 
 // bons CAF dans le sac mis de côté (pour les paris de la finale)
