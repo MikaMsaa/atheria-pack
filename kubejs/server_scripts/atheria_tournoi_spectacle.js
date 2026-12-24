@@ -339,7 +339,7 @@ function tnsMedailles(p, l) { l.forEach(x => tnsHud(p, { q: 'medaille', nom: x[0
 // écran de classe pendant l'attente de la réapparition (point chaud, papiers)
 function tnsChoixClasse(ctx, p, delai) {
   var txt = { assaut: 'M4A1 et Glock 17. Le kit de base, bon partout.', eclaireur: 'MP5 et Glock 17. Tu cours plus vite.', tireur: 'Kar98 et Glock 17. Pour tenir une rue de loin.', choc: 'M870 et Glock 17. Pour les couloirs et les portes.' }
-  var o = Object.keys(TN.classes).map(k => ({ nom: TN.classes[k][0], texte: txt[k] || '', cmd: 'tournoi classe ' + k, c: k == 'assaut' ? 'rouge' : k == 'eclaireur' ? 'bleu' : k == 'tireur' ? 'or' : 'gris' }))
+  var o = Object.keys(TN.classes).map(k => ({ nom: TN.classes[k][0], objet: tnFusil(TN.classes[k][1]).replace(/ \d+$/, ''), texte: txt[k] || '', cmd: 'tournoi classe ' + k, c: k == 'assaut' ? 'rouge' : k == 'eclaireur' ? 'bleu' : k == 'tireur' ? 'or' : 'gris' }))
   tnsHud(p, { q: 'choix', titre: 'Choisis ta classe', sous: 'Tu reviens dans ' + delai + ' s avec ce kit.', duree: Math.max(2, delai), o: o })
 }
 
@@ -348,7 +348,7 @@ function tnsChoixAchat(ctx, m, n) {
   var p = ctx.trouver(n)
   if (!p) return
   var argent = m.argent[n] | 0, reste = Math.max(1, (m.pfin - ctx.secondes) | 0)
-  var o = Object.keys(TN.magasin).map(k => { var it = TN.magasin[k]; return { nom: it[0], texte: it[2] == 'arme' ? 'Arme principale.' : it[2] == 'gilet' ? 'Torse et tête.' : '3 au plus.', prix: it[1] + ' j', cmd: 'tournoi acheter ' + k, c: it[2] == 'arme' ? 'rouge' : it[2] == 'gilet' ? 'bleu' : 'or', actif: argent >= it[1] } })
+  var o = Object.keys(TN.magasin).map(k => { var it = TN.magasin[k]; return { nom: it[0], objet: tnMagasinObjet(k).replace(/ \d+$/, ''), texte: it[2] == 'arme' ? 'Arme principale.' : it[2] == 'gilet' ? 'Torse et tête.' : '3 au plus.', prix: it[1] + ' j', cmd: 'tournoi acheter ' + k, c: it[2] == 'arme' ? 'rouge' : it[2] == 'gilet' ? 'bleu' : 'or', actif: argent >= it[1] } })
   tnsHud(p, { q: 'choix', titre: 'Achats · ' + argent + ' jetons', sous: (tnCamp(m, n) == m.att ? 'Tu attaques.' : 'Tu défends.') + ' Clique pour acheter. Tu peux aussi prendre les objets du présentoir.', duree: reste, rester: true, o: o })
 }
 

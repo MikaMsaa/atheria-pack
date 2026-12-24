@@ -1230,11 +1230,16 @@ function tnAcheter(ctx, p, k) {
   return null
 }
 
+// l'objet d'un article du magasin (présentoir et écran d'achat)
+function tnMagasinObjet(k) {
+  return { deagle: tnFusil('deagle'), mp5: tnFusil('hk_mp5a5'), m870: tnFusil('m870'), ak47: tnFusil('ak47'), m4a1: tnFusil('m4a1'), awp: tnFusil('ai_awp'),
+    gilet: 'fracturepoint:beta7_chestplate 1', flash: tnLancer('flash_grenade'), fumee: tnLancer('smoke_grenade'), molotov: tnLancer('molotov'), grenade: tnLancer('m67') }[k]
+}
+
 function tnMagasinPoser(ctx, m) {
   var cles = Object.keys(TN.magasin)
   ;[[99.5, 154.2, 0], [163.5, 153.2, 0]].forEach(base => cles.forEach((k, i) => {
-    var x = base[0] + i, z = base[1], it = { deagle: tnFusil('deagle'), mp5: tnFusil('hk_mp5a5'), m870: tnFusil('m870'), ak47: tnFusil('ak47'), m4a1: tnFusil('m4a1'), awp: tnFusil('ai_awp'),
-      gilet: 'fracturepoint:beta7_chestplate 1', flash: tnLancer('flash_grenade'), fumee: tnLancer('smoke_grenade'), molotov: tnLancer('molotov'), grenade: tnLancer('m67') }[k]
+    var x = base[0] + i, z = base[1], it = tnMagasinObjet(k)
     var m1 = /^([a-z0-9_:]+)(\[.*\])? \d+$/.exec(it), comp = m1[2] ? m1[2].replace(/^\[minecraft:custom_data=/, '').replace(/\]$/, '') : null
     tnCmd(ctx.server, 'summon minecraft:item_display ' + x + ' 66.4 ' + z + ' {Tags:["atheria_live","' + ctx.marque + '","' + ctx.marque + '_jeu"],item_display:"fixed",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]},item:{id:"' + m1[1] + '",count:1' + (comp ? ',components:{"minecraft:custom_data":' + comp + '}' : '') + '}}')
     tnCmd(ctx.server, 'summon minecraft:interaction ' + x + ' 66 ' + z + ' {Tags:["atheria_live","' + ctx.marque + '","' + ctx.marque + '_jeu","tn_achat","tn_achat_' + k + '"],width:0.8f,height:0.8f}')
