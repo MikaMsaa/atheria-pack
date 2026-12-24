@@ -245,6 +245,7 @@ function tnLancerJeu(ctx, s) {
     noms.forEach(n => { if (!tnCamp(m, n)) m.eq[m.eq.a.length <= m.eq.b.length ? 'a' : 'b'].push(n) })
   }
   d.eqPrevu = null
+  if (d.pj) d.pj.ouvert = false
   m.pts0 = {}; tnJoueurs(d).forEach(n => { m.pts0[n] = d.j[n].pts | 0 })   // pour le « + ce jeu » du classement
   m.idx = d.i
   d.m = m; d.phase = 'jeu'
@@ -271,6 +272,7 @@ function tnFinJeu(ctx, s, raison) {
   }
   Object.keys(m.bonus).forEach(n => { if (d.j[n]) d.j[n].pts += m.bonus[n] })
   if (typeof tnsDoubler === 'function') tnsDoubler(ctx, m, m.idx)
+  if (typeof tnsPayerParisJeu === 'function') tnsPayerParisJeu(ctx, m, res)
   tnJoueurs(d).forEach(n => ctx.fixerScore(n, d.j[n].pts))
   if (jeu.finir) jeu.finir(ctx, m)
   tnNettoyer(ctx.server, ctx.marque)
@@ -330,7 +332,7 @@ function tnTombeCtx(ctx, v, a) {
   var d = ctx.d, m = d.m, s = ctx.secondes
   v = String(v); a = a ? String(a) : null
   if (!m || d.phase != 'jeu' || !d.j[v] || d.j[v].etat != 'vivant') return false
-  if (a == v || (a && (!d.j[a] || (m.eq && tnCamp(m, a) == tnCamp(m, v))))) a = null
+  if (a == v || (a && (!d.j[a] || (m.eq && tnCamp(m, a) == tnCamp(m, v)) || (m.duo && m.duo[a] == v)))) a = null
   var pv = ctx.trouver(v), pa = a ? ctx.trouver(a) : null
   var couteau = pa ? tnAuCouteau(pa) : false
   if (a) tnMedailles(ctx, m, a, v, s)
@@ -567,9 +569,16 @@ var TN_JEUX = {
   // 7. inspiré du battle royale de Warzone (cercle, goulag) et d'Apex
   zone: {
     nom: 'La zone', duree: 540,
-    regle: 'Couteau et pistolet au départ, armes dans les caisses. Le nuage de spores se resserre en 4 temps. Ta première chute t\'envoie au goulag : gagne le duel au pistolet pour revenir. Dernier debout gagne.',
-    debut: (ctx, m, s) => {
+    regle: 'Couteau et pistolet au départ, armes dans les caisses. Le nuage de spores se resserre en 4 temps. Ta première chute t\'envoie au goulag : gagne le duel au pistolet pour revenir. Dernier debout gagne. Dès 10 joueurs, en duos.',
+    debut: (ctx, m, s, noms) => {
       m.out = []; m.goulag = []; m.revenu = {}; m.duel = null
+      // dès 10 joueurs : duos, le plus fort du tournoi avec le plus faible (un joueur seul si le compte est impair)
+      if (noms.length >= 10) {
+        var l = tnClassement(ctx.d).filter(n => noms.indexOf(n) >= 0)
+        m.duo = {}
+        for (var k = 0; k < Math.floor(l.length / 2); k++) { m.duo[l[k]] = l[l.length - 1 - k]; m.duo[l[l.length - 1 - k]] = l[k] }
+        ctx.radio('La zone se joue en duos : ' + l.slice(0, Math.floor(l.length / 2)).map(n => n + ' et ' + m.duo[n]).join(', ') + '.', 'Angellow arbitre :')
+      }
       var c = tnHasard(TN_POINTS.filter(q => tnDist({ x: q[0], z: q[1] }, 160, 160) < 35))
       m.c = [c[0] + 0.5, c[1] + 0.5]; m.r0 = 120; m.rayon = 120
       // 4 temps : [début du resserrement, fin, rayon visé]
@@ -578,7 +587,13 @@ var TN_JEUX = {
       m.cs = []
       tnGoulagPoser(ctx.server)
     },
-    points: (ctx, m, n) => TN_POINTS.filter(q => tnDist({ x: q[0], z: q[1] }, m.c[0], m.c[1]) < m.rayon - 6),
+    points: (ctx, m, n) => {
+      var l = TN_POINTS.filter(q => tnDist({ x: q[0], z: q[1] }, m.c[0], m.c[1]) < m.rayon - 6)
+      // en duo : à côté de son équipier s'il est debout dans la ville
+      var eq = m.duo && m.duo[n], pe = eq && m.joue.indexOf(eq) >= 0 && ctx.d.j[eq].etat == 'vivant' && !(m.duel && m.duel.indexOf(eq) >= 0) ? ctx.trouver(eq) : null
+      if (pe) l = l.slice().sort((x, y) => tnDist(pe, x[0], x[1]) - tnDist(pe, y[0], y[1])).slice(0, 2)
+      return l.length ? l : TN_POINTS
+    },
     kit: (ctx, m, n) => m.duel && m.duel.indexOf(n) >= 0 ? { objets: [tnFusil('glock_17'), tnMun('glock_17', 2)] } : { objets: [tnFusil('glock_17'), tnMun('glock_17', 2), TN.couteau + ' 1'] },
     ko: (ctx, m, v, a, s) => {
       if (m.duel && m.duel.indexOf(v) >= 0) {
@@ -615,8 +630,12 @@ var TN_JEUX = {
           if (q && tnDist(p, q.x, q.z) < 1.6) { m.cs.push(i); q.discard(); tnCaisse(ctx, p) }
         }
       })
-      if (!m.duel && m.goulag.length >= 2) {
-        m.duel = [m.goulag.shift(), m.goulag.shift()]
+      // deux équipiers ne se battent jamais au goulag : le premier affronte le premier qui n'est pas son équipier
+      var g2 = -1
+      for (var k = 1; k < m.goulag.length && g2 < 0; k++) if (!(m.duo && m.duo[m.goulag[0]] == m.goulag[k])) g2 = k
+      if (!m.duel && g2 > 0) {
+        m.duel = [m.goulag[0], m.goulag[g2]]
+        m.goulag = m.goulag.filter((n, k) => k != 0 && k != g2)
         m.duelFin = s + 40
         m.duel.forEach((n, i) => tnApparaitre(ctx, m, n, s, [TN.goulag[i][0], TN.goulag[i][1], 64]))
         ctx.radio('Goulag : ' + m.duel.join(' contre ') + '. Le gagnant revient.', 'Angellow arbitre :')
@@ -628,9 +647,18 @@ var TN_JEUX = {
       if (t >= 360 && m.goulag.length) { m.goulag.forEach(n => m.out.push(n)); m.goulag = [] }
       tnZoneFin(ctx, m, s)
       if (!ctx.d.m) return
-      if (s % 2 == 0) tnVivants(ctx, m).forEach(n => { var p = ctx.trouver(n); if (p && !(m.duel && m.duel.indexOf(n) >= 0)) ctx.action(p, 'minecraft:compass', 'Encore en vie : ' + (tnVivants(ctx, m).length) + ' · zone ' + Math.round(r) + ' blocs · toi à ' + Math.round(tnDist(p, m.c[0], m.c[1])), 'ambre') })
+      if (s % 2 == 0) tnVivants(ctx, m).forEach(n => { var p = ctx.trouver(n); if (p && !(m.duel && m.duel.indexOf(n) >= 0)) ctx.action(p, 'minecraft:compass', 'Encore en vie : ' + (tnVivants(ctx, m).length) + ' · zone ' + Math.round(r) + ' blocs · toi à ' + Math.round(tnDist(p, m.c[0], m.c[1])) + (m.duo && m.duo[n] ? ' · équipier ' + m.duo[n] : ''), 'ambre') })
     },
-    resultat: (ctx, m) => ({ ordre: tnVivants(ctx, m).concat(m.goulag).concat(m.out.slice().reverse()).filter((n, i, l) => l.indexOf(n) == i) })
+    resultat: (ctx, m) => {
+      var ordre = tnVivants(ctx, m).concat(m.goulag).concat(m.out.slice().reverse()).filter((n, i, l) => l.indexOf(n) == i)
+      if (!m.duo) return { ordre: ordre }
+      // en duo : les deux équipiers côte à côte, et le second reçoit les points de la meilleure place
+      var o2 = []
+      ordre.forEach(n => { if (o2.indexOf(n) < 0) { o2.push(n); var e = m.duo[n]; if (e && ordre.indexOf(e) >= 0 && o2.indexOf(e) < 0) o2.push(e) } })
+      var pts = i => i < TN.points.length ? TN.points[i] : TN.pointsAutres
+      for (var i = 0; i + 1 < o2.length; i++) if (m.duo[o2[i]] == o2[i + 1]) { m.bonus[o2[i + 1]] = (m.bonus[o2[i + 1]] || 0) + pts(i) - pts(i + 1); i++ }
+      return { ordre: o2 }
+    }
   },
 
   // finale : duels des 4 meilleurs, façon Gunfight (CoD) : manches de 40 s, même kit pour les deux, changé toutes les 2 manches
@@ -718,10 +746,11 @@ function tnGoulagPoser(server) {
 
 function tnZoneFin(ctx, m, s) {
   // un seul debout dans la ville et personne en duel : le goulag ferme, la partie est finie
-  if (tnVivants(ctx, m).length > 1 || m.duel) return
+  var vv = tnVivants(ctx, m), unDuo = vv.length == 2 && m.duo && m.duo[vv[0]] == vv[1]
+  if ((vv.length > 1 && !unDuo) || m.duel) return
   m.goulag.forEach(n => m.out.push(n)); m.goulag = []
-  var g = tnVivants(ctx, m)[0]
-  tnFinJeu(ctx, s, g ? g + ' est le dernier debout.' : '')
+  var g = vv[0]
+  tnFinJeu(ctx, s, unDuo ? vv.join(' et ') + ' sont les derniers debout.' : g ? g + ' est le dernier debout.' : '')
 }
 
 function tnCholeraManche(ctx, m, s) {
@@ -879,14 +908,15 @@ function tnFinaleManche(ctx, m, s, gagnant, raison) {
 }
 
 // paris : la cagnotte va à ceux qui ont misé sur le vainqueur, au prorata ; sinon chacun est remboursé
-function tnPayerParis(ctx, gagnant) {
-  var d = ctx.d, noms = Object.keys(d.paris || {})
+// gagnant : un nom, ou une liste (un duo) ; mises : les paris d'un jeu (d.pj.mises), sinon ceux de la finale (d.paris)
+function tnPayerParis(ctx, gagnant, mises) {
+  var d = ctx.d, tab = mises || d.paris || {}, noms = Object.keys(tab), g = [].concat(gagnant || []).filter(x => x)
   if (!noms.length) return
   var cagnotte = 0, surG = 0
-  noms.forEach(n => { cagnotte += d.paris[n].bons; if (d.paris[n].sur == gagnant) surG += d.paris[n].bons })
-  var mem = atheriaLiveMemoire(ctx.server), rembourse = !gagnant || surG == 0
+  noms.forEach(n => { cagnotte += tab[n].bons; if (g.indexOf(tab[n].sur) >= 0) surG += tab[n].bons })
+  var mem = atheriaLiveMemoire(ctx.server), rembourse = !g.length || surG == 0
   noms.forEach(n => {
-    var pa = d.paris[n], rendu = rembourse ? pa.bons : (pa.sur == gagnant ? Math.floor(cagnotte * pa.bons / surG) : 0)
+    var pa = tab[n], rendu = rembourse ? pa.bons : (g.indexOf(pa.sur) >= 0 ? Math.floor(cagnotte * pa.bons / surG) : 0)
     var p = ctx.trouver(n)
     if (rendu <= 0) { if (p) ctx.action(p, 'atheria:bon_caf', 'Pari perdu (' + pa.bons + ' bons).', 'rouge'); return }
     // le sac est mis de côté pendant le tournoi : les bons gagnés attendent la sortie (récompense en attente)
@@ -894,7 +924,8 @@ function tnPayerParis(ctx, gagnant) {
     if (p) ctx.action(p, 'atheria:bon_caf', rembourse ? 'Pari remboursé : ' + rendu + ' bons à la sortie.' : 'Pari gagné : ' + rendu + ' bons à la sortie.', 'vert')
   })
   atheriaLiveMemoireEcrire(ctx.server, mem)
-  d.paris = {}
+  if (mises) Object.keys(mises).forEach(k => { delete mises[k] })
+  else d.paris = {}
 }
 
 // ---------------------------------------------------------------- KO au lieu de la mort
@@ -940,6 +971,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
       var ja = d.j[a.username]
       non = !ja || ja.etat != 'vivant' || (m.eq && tnCamp(m, a.username) == tnCamp(m, v.username)) ||
         (m.jeu == 'zone' && m.duel && (m.duel.indexOf(a.username) >= 0) != (m.duel.indexOf(v.username) >= 0)) ||
+        (m.duo && m.duo['' + a.username] == '' + v.username) ||
         (m.jeu == 'cholera' && (m.inf.indexOf(a.username) >= 0) == (m.inf.indexOf(v.username) >= 0)) ||
         (m.jeu == 'finale' && (!m.x || m.x.j.indexOf(a.username) < 0))
     }
@@ -1034,7 +1066,7 @@ atheriaLiveDeclarer('tournoi', {
       if (d.i >= d.prog.length) { ctx.radio('Le tournoi est fini. Merci à tous. Angellow salue le public : « six-seven ».', 'Zaida :'); ctx.terminer(); return }
       // le film du jeu d'abord (lieu, règle, équipes alignées, compte à rebours d'Angellow), puis le jeu
       var id = d.prog[d.i], jeu = TN_JEUX[id], noms = tnPresents(ctx)
-      d.eqPrevu = jeu.equipes && noms.length >= (jeu.min || 2) ? tnEquipes(d, noms) : null
+      d.eqPrevu = jeu.equipes && noms.length >= (jeu.min || 2) ? (d.eqPrevu || tnEquipes(d, noms)) : null
       if (typeof tnsRoueTirer === 'function') tnsRoueTirer(ctx, id)
       var lp = typeof tnsPresenter === 'function' && noms.length >= (jeu.min || 2) ? tnsPresenter(ctx, id, d.i + 1, d.prog.filter(x => x != 'finale').length, noms, d.eqPrevu) : 0
       if (lp > 0) { d.phase = 'presentation'; d.lanceA = s + Math.ceil(lp); return }
@@ -1055,6 +1087,7 @@ atheriaLiveDeclarer('tournoi', {
   fin: ctx => {
     var d = ctx.d
     if (d.paris && Object.keys(d.paris).length) tnPayerParis(ctx, '')
+    if (d.pj) tnPayerParis(ctx, '', d.pj.mises)
     ctx.server.players.forEach(p => tnSortir(ctx.server, p))
     tnNettoyer(ctx.server, ctx.marque)
     tnCmd(ctx.server, 'kill @e[tag=' + ctx.marque + ',type=!minecraft:player]')   // Angellow, public, Zaida, Eniy
@@ -1073,6 +1106,20 @@ ServerEvents.commandRegistry(event => {
     if (!p) return 0
     var r = avecCtx(cx.source, ctx => {
       var d = ctx.d, x = d.m && d.m.jeu == 'finale' ? d.m.x : null
+      if ((!x || x.phase != 'paris') && d.pj && d.pj.ouvert) {
+        // paris du jeu suivant : sur un joueur du haut du classement, ou sur un camp
+        var surJ = d.pj.sur.filter(n => n.toLowerCase() == String(qui).toLowerCase())[0]
+        if (!surJ) return 'Paris ouverts sur : ' + d.pj.sur.join(', ') + '.'
+        var dj = d.pj.mises[p.username]
+        if (dj && dj.sur != surJ) return 'Tu as déjà parié sur ' + dj.sur + '.'
+        var tj = (dj ? dj.bons : 0) + bons
+        if (bons < 1 || tj > 10) return 'De 1 à 10 bons par jeu (déjà misés : ' + (dj ? dj.bons : 0) + ').'
+        if (tnBonsSac(p) < bons) return 'Tu n\'as pas ' + bons + ' bons dans ton sac.'
+        d.pj.mises[p.username] = { sur: surJ, bons: tj }
+        tnRetirerBonsSac(p, bons)
+        atheriaHudAction(p, 'atheria:bon_caf', 'Pari : ' + tj + ' bons sur ' + surJ + '.', 'vert')
+        return null
+      }
       if (!x || x.phase != 'paris') return 'Pas de paris ouverts en ce moment.'
       var sur = x.j.filter(n => n.toLowerCase() == String(qui).toLowerCase())[0]
       if (!sur) return 'Sur ce duel : ' + x.j.join(' ou ') + '.'

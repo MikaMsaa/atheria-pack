@@ -422,14 +422,36 @@ function tnsEffetsRoue(ctx, nom) {
 
 // joker : une fois dans la soirée, un joueur double ses points d'un jeu (choisi pendant l'entracte, par une carte)
 function tnsJokerCarte(ctx, apresTicks) {
-  var d = ctx.d, suite = d.i < d.prog.length ? TN_JEUX[d.prog[d.i]] : null
-  if (!suite || d.prog[d.i] == 'finale') return
-  var server = ctx.server, noms = tnPresents(ctx).filter(n => d.j[n] && d.j[n].joker == null)
-  server.scheduleInTicks(Math.max(1, apresTicks | 0), () => noms.forEach(n => {
+  var d = ctx.d, id = d.i < d.prog.length ? d.prog[d.i] : null, suite = id ? TN_JEUX[id] : null
+  if (!suite || id == 'finale') return
+  var server = ctx.server, presents = tnPresents(ctx)
+  // équipes du jeu suivant tirées dès maintenant (points du tournoi à jour), pour qu'on puisse parier sur un camp
+  if (suite.equipes && presents.length >= (suite.min || 2)) d.eqPrevu = tnEquipes(d, presents)
+  var cand = d.eqPrevu
+    ? [['rouges', 'Les rouges', d.eqPrevu.a.join(', '), 'rouge'], ['bleus', 'Les bleus', d.eqPrevu.b.join(', '), 'bleu']]
+    : tnClassement(d).filter(n => presents.indexOf(n) >= 0).slice(0, 3).map(n => [n, n, (d.j[n].pts | 0) + ' pts au tournoi', 'or'])
+  // paris du jeu suivant : ouverts jusqu'au début du jeu, 10 bons au plus
+  d.pj = { jeu: id, ouvert: true, mises: {}, sur: cand.map(c => c[0]) }
+  var joker = {}
+  presents.forEach(n => { joker[n] = d.j[n] && d.j[n].joker == null })
+  server.scheduleInTicks(Math.max(1, apresTicks | 0), () => presents.forEach(n => {
     var p = server.playerList.getPlayerByName(n)
-    if (p && tnDansArene(p)) tnsHud(p, { q: 'choix', titre: 'Ton joker', sous: 'Une seule fois dans la soirée : tes points du prochain jeu comptent double.', duree: 12,
-      o: [{ nom: 'Jouer le joker', texte: 'Sur ' + suite.nom + '.', cmd: 'tournoi joker', c: 'or' }, { nom: 'Le garder', texte: 'Pour un jeu où tu te sens plus fort.', cmd: '', c: 'gris' }] })
+    if (!p || !tnDansArene(p)) return
+    var o = []
+    if (joker[n]) o.push({ nom: 'Jouer le joker', texte: 'Une fois dans la soirée : tes points de ce jeu comptent double.', cmd: 'tournoi joker', c: 'or' })
+    cand.forEach(c => o.push({ nom: c[1], texte: 'Parier 5 bons CAF. ' + c[2] + '.', prix: '5 bons', cmd: 'parier ' + c[0] + ' 5', c: c[3] }))
+    tnsHud(p, { q: 'choix', titre: 'Avant ' + suite.nom, sous: 'Clique tes choix. Pari gagné : ta part de la cagnotte, à la sortie.', duree: 14, rester: true, o: o })
   }))
+  ctx.radio('Les paris sur ' + suite.nom + ' sont ouverts jusqu\'au début du jeu.', 'Zaida :')
+}
+// paris du jeu : appelé à la fin du jeu, avec le ou les gagnants (un camp, un joueur, un duo)
+function tnsPayerParisJeu(ctx, m, res) {
+  var d = ctx.d, pj = d.pj
+  if (!pj || pj.jeu != m.jeu) return
+  d.pj = null
+  var g = res.camp != null ? [res.camp == 'a' ? 'rouges' : res.camp == 'b' ? 'bleus' : ''] : res.ordre.slice(0, 1)
+  if (res.camp == null && g[0] && m.duo && m.duo[g[0]]) g.push(m.duo[g[0]])
+  tnPayerParis(ctx, g.filter(x => x), pj.mises)
 }
 function tnsJokerPrendre(ctx, n) {
   var d = ctx.d, j = d.j[n]
