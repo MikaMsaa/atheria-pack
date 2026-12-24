@@ -371,7 +371,16 @@ function siegeAmener(ctx, p, raison) {
   if (!f.kit) {
     f.kit = true
     if (SIEGE.pretArme && !siegeAUneArme(p)) {
-      ctx.server.runCommandSilent('give ' + p.username + ' tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:glock_17",GunCurrentAmmoCount:17,atheria_pret:1b}] 1')
+      // l'arme prêtée arrive dans la main : le soir de l'ouverture la barre du nouveau joueur est pleine (kit de départ) et
+      // le « give » rangeait le pistolet au fond du sac sans rien dire (vrai client, 24/12). Ce qu'il tenait retourne au sac.
+      // Sac plein : rien n'est déplacé, le pistolet tombe à ses pieds comme avant.
+      // Pas de commande pour la main : lancée depuis « /siege lancer », une commande ne s'exécute qu'après le retour de
+      // celle-ci, donc après le « give » de l'objet tenu, et elle l'écrasait (banc, 24/12 : un livre tenu était perdu).
+      var tenu = p.getMainHandItem().copy(), arme = 'tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:glock_17",GunCurrentAmmoCount:17,atheria_pret:1b}]'
+      if (tenu.isEmpty() || p.inventory.getFreeSlot() >= 0) {
+        p.setMainHandItem(Item.of(arme))
+        if (!tenu.isEmpty()) p.give(tenu)
+      } else ctx.server.runCommandSilent('give ' + p.username + ' ' + arme + ' 1')
       ctx.server.runCommandSilent('give ' + p.username + ' tacz:ammo[minecraft:custom_data={AmmoId:"tacz:9mm"}] 51')
       f.pret = true
     }
