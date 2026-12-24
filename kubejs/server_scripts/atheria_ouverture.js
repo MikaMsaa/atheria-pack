@@ -233,7 +233,9 @@ function ouvDansCabane(p, c) {
 
 function ouvRetenir(p) {
   p.addTag('atheria_ouverture_retenu')
-  p.server.runCommandSilent('gamemode adventure ' + p.username)
+  // changement direct, pas la commande « gamemode » : elle écrivait « Votre mode de jeu a été changé » dans le chat du
+  // joueur, à l'entrée dans la case puis au réveil (vrai client, 24/12)
+  p.setGameMode('adventure')
   ouvAttribuer(p)
   ouvPlacer(p)
   ouvPorte(p.server, ouvCabane(p).c, false)
@@ -276,7 +278,7 @@ function atheriaOuvertureLiberer(p, raison) {
   p.removeTag('atheria_ouverture_retenu')
   p.addTag('atheria_ouverture_libre')
   p.server.runCommandSilent('scoreboard players set ' + n + ' ' + OUV.video + ' 0')
-  p.server.runCommandSilent('gamemode survival ' + n)
+  p.setGameMode('survival')
   // l'arrivée normale ne rejouera ni la vidéo d'intro ni le zoom (atheria_intro_video.js)
   p.persistentData.putBoolean('atheria_intro_lancee', true)
   p.persistentData.putBoolean('atheria_intro_commencee', true)
@@ -297,7 +299,7 @@ PlayerEvents.loggedIn(event => {
   var p = event.player
   if (!atheriaOuvertureRetient(p)) {
     // libéré d'avance mais resté en aventure (arrêt du serveur au mauvais moment)
-    if (p.tags.contains('atheria_ouverture_retenu')) { p.removeTag('atheria_ouverture_retenu'); p.removeTag('atheria_muet'); p.server.runCommandSilent('gamemode survival ' + p.username) }
+    if (p.tags.contains('atheria_ouverture_retenu')) { p.removeTag('atheria_ouverture_retenu'); p.removeTag('atheria_muet'); p.setGameMode('survival') }
     return
   }
   ouvRetenir(p)
