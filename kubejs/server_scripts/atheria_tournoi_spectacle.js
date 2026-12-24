@@ -1,0 +1,232 @@
+// Atheria - le grand spectacle du tournoi d'Angellow (Mika 24/12 : « très animé, très visuel avec des cinématiques,
+// des interfaces et de l'innovation », puis « assez atypique sur Minecraft » et « le plus intuitif possible »).
+// Lot 1, les films (mod Récit, joués par le serveur, rien à télécharger) : ouverture de la soirée, présentation de
+// chaque jeu (avec les équipes alignées sur l'avenue), compte à rebours d'Angellow, coup final, joueur du match, podium.
+// Appelé par atheria_live_tournoi.js (gardes « typeof tns… ») : sans ce fichier, le tournoi se joue sans films.
+// Règles de Récit (rallye, attaque du district) : le point visé est en l'air, à moins de 48 blocs, sans bloc sur la
+// ligne de vue, sinon la caméra saute ; un plan qui traverse un bloc est remplacé par une variante libre (tnsTrajet).
+var TNS = {
+  scene: [157.5, 65, 152.5],          // Angellow au pied du château d'eau
+  podium: [[157.5, 152.5], [155.5, 152.5], [159.5, 152.5]],   // 1er au centre, 2e à gauche, 3e à droite (vus de face)
+  // plans de présentation par jeu : variantes [points de caméra], point regardé
+  plans: {
+    course: { v: [[[122, 86, 145], [134, 82, 150]], [[124.3, 87, 147], [129.9, 85, 149.1]]], r: [160, 67, 160], quoi: 'Toute la ville' },
+    point: { v: [[[146, 75, 139], [151, 72, 143]], [[146, 82, 136], [151, 78, 141]]], r: [159.5, 66, 150.5], quoi: 'Première zone : la place du château d\'eau' },
+    cholera: { v: [[[118, 70, 160], [134, 69.5, 160]], [[130, 71.5, 160], [136, 69.5, 160]]], r: [150, 66.5, 160], quoi: 'Le patient zéro peut être n\'importe qui' },
+    sabotage: { v: [[[147, 82, 119], [147, 80, 113]], [[147, 86, 119], [147, 84, 113]]], r: [147, 76, 101], quoi: 'Site A : l\'entrepôt nord. Site B : l\'entrepôt sud' },
+    papiers: { v: [[[176, 73, 171], [170, 70, 166]], [[178, 80, 174], [172, 76, 168]]], r: [160, 66, 160], quoi: 'Ramasse les papiers CAF de ta victime' },
+    puff: { v: [[[171, 71, 167], [164, 68, 163]], [[169, 70, 166], [163.8, 68, 163]]], r: [159.5, 66.5, 160.5], quoi: 'Le Puff doré attend sur la place' },
+    zone: { v: [[[160, 94, 124], [160, 92, 130]], [[151.8, 100, 137.4], [153.8, 98, 143.1]]], r: [160, 66, 160], quoi: 'Le nuage de spores se resserre en 4 temps' },
+    finale: { v: [[[160, 73, 176], [160, 70.5, 170]], [[160, 78, 178], [160, 74, 172]]], r: [160, 66, 160], quoi: 'Le duel d\'Angellow' }
+  },
+  // alignement des équipes sur l'avenue : les rouges au nord, les bleus au sud, face à face
+  // (rangées libres relevées sur les 16 morceaux de l'arène : z 156 et z 164, x 134 à 155)
+  rangs: { a: { x0: 134, z: 156.5, face: [0, 1] }, b: { x0: 134, z: 164.5, face: [0, -1] } },
+  ouverture: 26, jeu: 11, equipes: 4.5, final: 3.5, mvp: 6
+}
+
+function tnsR(v) { return Math.round(v * 100) / 100 }
+function tnsFilm() {
+  var f = { plans: [], ev: [], t: 0 }
+  f.coupe = () => { if (f.plans.length) { f.ev.push({ t: tnsR(f.t - 0.3), fondu: 'fermeture', duree: 0.3 }); f.ev.push({ t: tnsR(f.t), fondu: 'ouverture', duree: 0.4 }) } }
+  f.plan = (duree, pts, regard, extra) => {
+    f.coupe()
+    var pl = { duree: duree, doux: true, points: pts.map(q => ({ pos: [tnsR(q[0]), tnsR(q[1]), tnsR(q[2])] })) }
+    if (regard) pl.regard = [tnsR(regard[0]), tnsR(regard[1]), tnsR(regard[2])]
+    if (extra) Object.keys(extra).forEach(k => pl[k] = extra[k])
+    f.plans.push(pl); f.t += duree
+    return f
+  }
+  f.texte = (t, texte, duree) => { f.ev.push({ t: tnsR(t), texte: texte, duree: duree }); return f }
+  f.titre = (t, titre, sur, sous, duree) => { f.ev.push({ t: tnsR(t), titre: titre, sur_titre: sur || '', sous_titre: sous || '', style: 'choc', duree: duree }); return f }
+  f.son = (t, son, volume, hauteur) => { f.ev.push({ t: tnsR(t), son: son, volume: volume || 1, hauteur: hauteur || 1 }); return f }
+  // fin au noir : chacun se retrouve ensuite à sa place de jeu (ou à la vue des spectateurs)
+  f.noir = () => { f.ev.push({ t: tnsR(f.t - 0.5), fondu: 'fermeture', duree: 0.45 }); return f }
+  f.json = () => JSON.stringify({ _aide: 'Film du tournoi d\'Angellow, calculé par kubejs/server_scripts/atheria_tournoi_spectacle.js',
+    passable: 'jamais', origine: [0, 0, 0], attente: 0, entree: 1.0, bandes: true, debut_noir: false, eviter_sol: false,
+    montrer_joueur: true, plans: f.plans, evenements: f.ev })
+  return f
+}
+
+// un plan libre : la première variante qui ne traverse aucun bloc et voit sa cible, sinon la première
+function tnsTrajet(level, variantes, regard) {
+  if (typeof lcChemin !== 'function') return variantes[0]
+  for (var k = 0; k < variantes.length; k++) {
+    try { if (lcChemin(level, variantes[k]) && lcTrajet(level, variantes[k][variantes[k].length - 1], regard)) return variantes[k] } catch (e) { }
+  }
+  return variantes[0]
+}
+
+function tnsLancer(p, f, nom) {
+  try {
+    if (typeof LCINE !== 'object' || atheriaLiveFaux(p)) return false
+    var json = f.json(), cle = 'tournoi_' + nom + '_' + ('' + p.username).toLowerCase()
+    LCINE.Donnees.CINEMATIQUES.put(cle, new LCINE.Cine(json, f.t, 'jamais', LCINE.JsonParser.parseString(json).getAsJsonObject()))
+    if (!LCINE.Protection.lancerCinematique(p, cle)) return false
+    if (typeof atheriaCineProteger == 'function') atheriaCineProteger(p, 1)
+    return true
+  } catch (e) { console.error('[Atheria tournoi] film ' + nom + ' pour ' + p.username + ' : ' + e); return false }
+}
+function tnsLancerTous(ctx, noms, f, nom) {
+  var k = 0
+  noms.forEach(n => { var p = ctx.trouver(n); if (p && tnDansArene(p) && tnsLancer(p, f, nom)) k++ })
+  console.info('[Atheria tournoi] film « ' + nom + ' » (' + f.t.toFixed(1) + ' s) pour ' + k + ' joueur(s)')
+  return f.t
+}
+
+function tnsAngellow(ctx) { var l = tnNiveau(ctx.server), r = null; if (l) l.getEntities().forEach(e => { if (!r && e.tags.contains('atheria_arbitre')) r = e }); return r }
+// le geste d'Angellow, un peu plus tard (en ticks), pendant le film
+function tnsGeste(ctx, emote, apresTicks) {
+  ctx.server.scheduleInTicks(Math.max(1, apresTicks | 0), () => { var a = tnsAngellow(ctx); if (a && typeof atheriaEmoteJouer === 'function') atheriaEmoteJouer(a, emote, 0) })
+}
+
+// plan serré sur Angellow : « SIX… SEVEN… COMBAT ! »
+function tnsDecompte(ctx, f, level) {
+  var s = TNS.scene, devant = tnsTrajet(level, [[[s[0], 67.2, s[2] + 5], [s[0], 66.9, s[2] + 3.6]], [[s[0] + 2, 67.5, s[2] + 4.5], [s[0] + 1.2, 67, s[2] + 3.2]]], [s[0], 66.6, s[2]])
+  var t0 = f.t
+  f.plan(TNS.final, devant, [s[0], 66.6, s[2]])
+  f.titre(t0 + 0.2, 'SIX…', '', '', 0.9).son(t0 + 0.2, 'minecraft:block.note_block.basedrum', 1, 0.8)
+  f.titre(t0 + 1.2, 'SEVEN…', '', '', 0.9).son(t0 + 1.2, 'minecraft:block.note_block.basedrum', 1, 0.8)
+  f.titre(t0 + 2.2, 'COMBAT !', '', '', 1.2).son(t0 + 2.2, 'minecraft:entity.lightning_bolt.impact', 0.6, 0.7)
+  tnsGeste(ctx, 'six_seven', (t0 + 0.4) * 20)
+  return f
+}
+
+// ---------------------------------------------------------------- ouverture de la soirée
+function tnsOuverture(ctx, noms) {
+  var level = tnNiveau(ctx.server)
+  if (!level) return 0
+  var f = tnsFilm()
+  // 1. la grue arrive de l'ouest au-dessus de l'avenue
+  f.plan(7, tnsTrajet(level, [[[124, 86, 160], [134, 83, 160], [146, 80, 160]], [[142, 82, 160], [148, 80, 160]]], [160, 70, 160]), [160, 70, 160])
+  f.son(0.3, 'minecraft:event.raid.horn', 0.7, 1.1)
+  f.texte(0.8, 'Zaida : bienvenue dans l\'arène du Refuge. 7 jeux, puis la finale des 4 meilleurs.', 5)
+  // 2. la rue nord-sud, au ras des toits
+  f.plan(6, tnsTrajet(level, [[[160, 74, 108], [160, 72, 132]], [[160, 80, 110], [160, 77, 132]]], [160, 67, 150]), [160, 67, 150])
+  f.texte(7.4, 'Même équipement pour tous, rien à perdre : ton sac t\'attend à la sortie.', 4.5)
+  // 3. le château d'eau, puis Angellow
+  var s = TNS.scene
+  f.plan(6, tnsTrajet(level, [[[148, 88, 141], [171, 88, 141]], [[159.5, 86, 139.5], [159.5, 84, 145.5]]], [159.5, 81, 155.5]), [159.5, 81, 155.5])
+  f.plan(3.5, tnsTrajet(level, [[[s[0], 67.4, s[2] + 6], [s[0], 67, s[2] + 4]], [[s[0] + 2, 68, s[2] + 6], [s[0] + 1, 67.4, s[2] + 4]]], [s[0], 66.6, s[2]]), [s[0], 66.6, s[2]])
+  f.titre(f.t - 3.3, 'LE TOURNOI D\'ANGELLOW', '7 jeux · 1 finale · 1 champion', 'Arène du Refuge de Coconi', 3.2)
+  f.son(f.t - 3.2, 'minecraft:entity.lightning_bolt.impact', 0.5, 0.6)
+  tnsGeste(ctx, 'six_seven', (f.t - 3) * 20)
+  f.noir()
+  return tnsLancerTous(ctx, noms, f, 'ouverture')
+}
+
+// ---------------------------------------------------------------- présentation d'un jeu
+// équipes : chacun est posé sur l'avenue, face à l'autre camp, pendant le film (rendu à sa place de jeu ensuite)
+function tnsAligner(ctx, eq) {
+  ;['a', 'b'].forEach(k => {
+    var r = TNS.rangs[k]
+    eq[k].forEach((n, i) => {
+      var p = ctx.trouver(n)
+      if (!p) return
+      p.persistentData.remove('atheria_tournoi_spec')
+      try { p.setCamera(p) } catch (x) {}
+      tnMode(p, 'adventure')
+      p.inventory.clearContent()
+      var pas = Math.min(1.6, 20 / Math.max(1, eq[k].length)), x = r.x0 + i * pas + 0.5, z = r.z
+      tnTp(ctx.server, p, x, 65, z, [x, z + r.face[1] * 10])
+      ctx.server.runCommandSilent('effect give ' + n + ' minecraft:glowing ' + (TNS.jeu + 2) + ' 0 true')
+    })
+  })
+}
+
+function tnsPresenter(ctx, id, numero, total, noms, eq) {
+  var level = tnNiveau(ctx.server), jeu = TN_JEUX[id], pl = TNS.plans[id]
+  if (!level || !pl) return 0
+  var f = tnsFilm()
+  f.plan(5.5, tnsTrajet(level, pl.v, pl.r), pl.r)
+  f.titre(0.6, jeu.nom.toUpperCase(), id == 'finale' ? 'La finale' : 'Jeu ' + numero + ' sur ' + total, pl.quoi, 3.4)
+  f.son(0.7, 'minecraft:entity.lightning_bolt.impact', 0.4, 0.8)
+  f.texte(3.2, jeu.regle, 5.2)
+  if (eq) {
+    tnsAligner(ctx, eq)
+    f.plan(TNS.equipes, tnsTrajet(level, [[[131, 68.5, 160], [155, 68.5, 160]], [[131, 70, 160], [155, 70, 160]]], [162, 66.5, 160]), [162, 66.5, 160])
+    f.texte(f.t - TNS.equipes + 0.3, 'Rouges : ' + eq.a.join(', ') + '. Bleus : ' + eq.b.join(', ') + '.', TNS.equipes - 0.4)
+  }
+  tnsDecompte(ctx, f, level)
+  f.noir()
+  return tnsLancerTous(ctx, noms, f, 'jeu')
+}
+
+// ---------------------------------------------------------------- fin d'un jeu : le coup final, puis le joueur du match
+// fk = [ax, ay, az, vx, vy, vz, auteur, victime] (noté au dernier KO du jeu)
+function tnsFinJeu(ctx, m, noms, mvp) {
+  var level = tnNiveau(ctx.server)
+  if (!level) return 0
+  var f = tnsFilm(), fk = m.fk
+  if (fk && fk[6]) {
+    var dx = fk[3] - fk[0], dz = fk[5] - fk[2], l = Math.sqrt(dx * dx + dz * dz) || 1, ux = dx / l, uz = dz / l
+    var A = [fk[0] - ux * 2.6 + uz * 0.8, fk[1] + 2.1, fk[2] - uz * 2.6 - ux * 0.8], B = [fk[0] - ux * 1.6 + uz * 0.6, fk[1] + 1.9, fk[2] - uz * 1.6 - ux * 0.6]
+    var cible = [fk[3], fk[4] + 1.2, fk[5]]
+    f.plan(TNS.final, tnsTrajet(level, [[A, B], [[A[0], A[1] + 2, A[2]], [B[0], B[1] + 2, B[2]]]], cible), cible)
+    f.titre(0.3, 'LE COUP FINAL', '', fk[6] + ' sur ' + fk[7], 2.6)
+    f.son(0.3, 'minecraft:entity.player.attack.crit', 1, 0.6)
+  }
+  var pm = mvp ? ctx.trouver(mvp.nom) : null
+  if (pm) {
+    // le joueur du match monte sur la scène, à côté d'Angellow, le temps du plan
+    var s = TNS.scene, x = s[0] - 2, z = s[2] + 1
+    pm.persistentData.remove('atheria_tournoi_spec')
+    tnMode(pm, 'adventure')
+    tnTp(ctx.server, pm, x + 0.5, 65, z + 0.5, [x + 0.5, z + 8])
+    var t0 = f.t, pts = []
+    for (var i = 0; i <= 4; i++) { var a = Math.PI * (0.25 + i * 0.22); pts.push([x + 0.5 + Math.cos(a) * 4.5, 67.2, z + 0.5 + Math.sin(a) * 4.5]) }
+    f.plan(TNS.mvp, pts, [x + 0.5, 66.4, z + 0.5])
+    f.titre(t0 + 0.4, 'JOUEUR DU MATCH', '', mvp.nom + ' · ' + mvp.texte, 3.6)
+    f.son(t0 + 0.4, 'minecraft:ui.toast.challenge_complete', 0.8, 1)
+    ctx.server.scheduleInTicks(Math.round((t0 + 0.6) * 20), () => { if (typeof atheriaEmoteJouer === 'function') atheriaEmoteJouer(pm, 'sp_frimer', 0) })
+    tnsGeste(ctx, 'rire', (t0 + 1.5) * 20)
+    ctx.server.scheduleInTicks(Math.round(f.t * 20) + 10, () => {
+      var e = tnEtat(ctx.server)
+      if (!e) return
+      var c2 = atheriaLiveCtx(ctx.server, e), p2 = c2.trouver(mvp.nom)
+      if (p2 && c2.d.phase != 'jeu' && tnDansArene(p2)) tnSpectateur(c2, p2)
+      atheriaLiveEcrire(ctx.server, e)
+    })
+  }
+  if (!f.plans.length) return 0
+  f.noir()
+  return tnsLancerTous(ctx, noms, f, 'fin')
+}
+
+// ---------------------------------------------------------------- podium de la soirée
+function tnsPodium(ctx, noms, top) {
+  var level = tnNiveau(ctx.server)
+  if (!level || !top.length) return 0
+  var s = TNS.scene, hauts = [2, 1, 0], blocs = ['minecraft:gold_block', 'minecraft:iron_block', 'minecraft:copper_block']
+  // 3 marches posées sur la place (l'arène est remise à neuf à la fin de la soirée)
+  top.slice(0, 3).forEach((n, i) => {
+    var q = TNS.podium[i], x = Math.floor(q[0]), z = Math.floor(q[1]) + 3
+    if (hauts[i]) tnCmd(ctx.server, 'fill ' + x + ' 65 ' + z + ' ' + x + ' ' + (64 + hauts[i]) + ' ' + z + ' ' + blocs[i])
+    else tnCmd(ctx.server, 'setblock ' + x + ' 64 ' + z + ' ' + blocs[i])
+    var p = ctx.trouver(n)
+    if (!p) return
+    p.persistentData.remove('atheria_tournoi_spec')
+    tnMode(p, 'adventure')
+    tnTp(ctx.server, p, x + 0.5, 65 + hauts[i], z + 0.5, [x + 0.5, z + 10])
+  })
+  var cx = s[0], cz = s[2] + 3.5
+  tnCmd(ctx.server, 'summon minecraft:item_display ' + cx + ' 69.2 ' + cz + ' {Tags:["atheria_live","' + ctx.marque + '","' + ctx.marque + '_jeu"],billboard:"vertical",Glowing:1b,item:{id:"minecraft:totem_of_undying",count:1},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.4f,1.4f,1.4f]}}')
+  var f = tnsFilm(), rangs = ['3e', '2e', '1er']
+  ;[2, 1, 0].forEach(i => {
+    if (!top[i]) return
+    var q = TNS.podium[i], x = Math.floor(q[0]) + 0.5, z = Math.floor(q[1]) + 3.5, y = 66.6 + hauts[i]
+    f.plan(3, [[x - 1, y + 0.4, z + 5], [x, y + 0.2, z + 3.6]], [x, y, z])
+    f.titre(f.t - 2.8, top[i].toUpperCase(), '', rangs[2 - i] + ' du tournoi', 2.6)
+  })
+  var pts = []
+  for (var k = 0; k <= 6; k++) { var a = Math.PI * (0.5 + k / 3); pts.push([cx + Math.cos(a) * 7, 69, cz + Math.sin(a) * 7]) }
+  f.plan(7, pts, [cx, 67, cz])
+  f.titre(f.t - 6.6, 'CHAMPION D\'ANGELLOW', 'Le tournoi d\'Angellow', top[0], 4)
+  f.son(f.t - 6.6, 'minecraft:ui.toast.challenge_complete', 1, 1)
+  tnsGeste(ctx, 'six_seven', (f.t - 6) * 20)
+  // le bouquet final
+  for (var b = 0; b < 6; b++) ctx.server.scheduleInTicks(Math.round((f.t - 6 + b * 0.8) * 20), () => tnCmd(ctx.server, 'summon minecraft:firework_rocket ' + (cx - 6 + Math.random() * 12).toFixed(1) + ' 68 ' + (cz - 4 + Math.random() * 8).toFixed(1) +
+    ' {LifeTime:' + (20 + Math.floor(Math.random() * 14)) + ',FireworksItem:{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{flight_duration:2,explosions:[{shape:"large_ball",colors:[I;15435844,16777215,16766720]}]}}}}'))
+  f.noir()
+  return tnsLancerTous(ctx, noms, f, 'podium')
+}

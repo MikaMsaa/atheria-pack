@@ -226,7 +226,13 @@ function tnLancerJeu(ctx, s) {
   var noms = tnPresents(ctx)
   if (noms.length < (jeu.min || 2)) { d.i++; tnEntracte(ctx, s, 'Pas assez de joueurs pour ' + jeu.nom + '.'); return }
   var m = { jeu: id, t0: s, fin: s + jeu.duree, joue: [], prot: {}, r: {}, bonus: {}, frags: {}, serie: {}, dernier: {}, sc: { a: 0, b: 0 }, ind: {} }
-  if (jeu.equipes) m.eq = tnEquipes(d, noms)
+  if (jeu.equipes) {
+    // équipes tirées pour le film ; un joueur arrivé ou parti entre-temps est ajouté ou retiré
+    m.eq = d.eqPrevu || tnEquipes(d, noms)
+    ;['a', 'b'].forEach(k => { m.eq[k] = m.eq[k].filter(n => noms.indexOf(n) >= 0) })
+    noms.forEach(n => { if (!tnCamp(m, n)) m.eq[m.eq.a.length <= m.eq.b.length ? 'a' : 'b'].push(n) })
+  }
+  d.eqPrevu = null
   d.m = m; d.phase = 'jeu'
   if (jeu.debut) jeu.debut(ctx, m, s, noms)
   if (!jeu.sansApparition) noms.forEach(n => tnApparaitre(ctx, m, n, s))
@@ -254,6 +260,19 @@ function tnFinJeu(ctx, s, raison) {
   tnNettoyer(ctx.server, ctx.marque)
   d.m = null; d.i++
   tnEntracte(ctx, s, (raison ? raison + ' ' : '') + lignes.join(' '))
+  try {
+    var vus = tnPresents(ctx)
+    if (m.jeu == 'finale' && typeof tnsPodium === 'function') tnsPodium(ctx, vus, (d.podium || []).filter(n => vus.indexOf(n) >= 0))
+    else if (typeof tnsFinJeu === 'function') tnsFinJeu(ctx, m, vus, tnMvp(m, vus))
+  } catch (x) { console.error('[Atheria tournoi] film de fin : ' + x) }
+}
+
+// joueur du match : frags + points d'action
+function tnMvp(m, vus) {
+  var l = m.joue.filter(n => vus.indexOf(n) >= 0).map(n => [n, (m.frags[n] || 0) * 2 + (m.bonus[n] || 0)]).sort((x, y) => y[1] - x[1])
+  if (!l.length || l[0][1] <= 0) return null
+  var n = l[0][0], fr = m.frags[n] || 0
+  return { nom: n, texte: fr + (fr > 1 ? ' frags' : ' frag') + ' · ' + (m.bonus[n] || 0) + ' points d\'action' }
 }
 
 function tnClassement(d) { return tnJoueurs(d).sort((x, y) => d.j[y].pts - d.j[x].pts) }
@@ -291,6 +310,7 @@ function tnTombeCtx(ctx, v, a) {
   var pv = ctx.trouver(v), pa = a ? ctx.trouver(a) : null
   var couteau = pa ? tnAuCouteau(pa) : false
   if (a) tnMedailles(ctx, m, a, v, s)
+  if (pa && pv) m.fk = [pa.x, pa.y, pa.z, pv.x, pv.y, pv.z, a, v]   // pour le film du coup final
   m.serie[v] = 0
   m.dernier[v] = a
   var jeu = TN_JEUX[m.jeu], delai = jeu.ko(ctx, m, v, a, s, couteau)
@@ -958,15 +978,22 @@ atheriaLiveDeclarer('tournoi', {
       d.prog = tnProgramme(n)
       ctx.radio(n + ' combattants. Programme : ' + d.prog.map(id => TN_JEUX[id].nom).join(', ') + '.', 'Zaida :')
       tnEntracte(ctx, s, '')
-      d.reprise = s + 15
+      var lo = typeof tnsOuverture === 'function' ? tnsOuverture(ctx, tnPresents(ctx)) : 0
+      d.reprise = s + Math.ceil(lo) + 8
       return
     }
     if (d.phase == 'entracte') {
       if (s < d.reprise) return
       if (d.i >= d.prog.length) { ctx.radio('Le tournoi est fini. Merci à tous. Angellow salue le public : « six-seven ».', 'Zaida :'); ctx.terminer(); return }
+      // le film du jeu d'abord (lieu, règle, équipes alignées, compte à rebours d'Angellow), puis le jeu
+      var id = d.prog[d.i], jeu = TN_JEUX[id], noms = tnPresents(ctx)
+      d.eqPrevu = jeu.equipes && noms.length >= (jeu.min || 2) ? tnEquipes(d, noms) : null
+      var lp = typeof tnsPresenter === 'function' && noms.length >= (jeu.min || 2) ? tnsPresenter(ctx, id, d.i + 1, d.prog.filter(x => x != 'finale').length, noms, d.eqPrevu) : 0
+      if (lp > 0) { d.phase = 'presentation'; d.lanceA = s + Math.ceil(lp); return }
       tnLancerJeu(ctx, s)
       return
     }
+    if (d.phase == 'presentation') { if (s >= d.lanceA) tnLancerJeu(ctx, s); return }
     var m = d.m
     if (!m) return
     m.joue.forEach(n => { var j = d.j[n]; if (j && j.etat == 'mort' && m.r[n] >= 0 && s >= m.r[n]) { var p = ctx.trouver(n); if (p && tnDansArene(p)) tnApparaitre(ctx, m, n, s) } })
