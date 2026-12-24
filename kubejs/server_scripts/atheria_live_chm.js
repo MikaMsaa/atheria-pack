@@ -119,7 +119,8 @@ function chmBrecheOuvrir(ctx) {
     garde.push([x, y, z, chmEtatTexte(st)])
   }
   ctx.d.breche = garde
-  atheriaLiveEcrire(ctx.server, ctx.etat)   // gardé AVANT de casser : un arrêt brutal laisse de quoi remettre
+  atheriaLiveEcrire(ctx.server, ctx.etat)
+  atheriaLiveSurDisque(ctx.server)   // gardé et écrit sur le disque AVANT de casser : un arrêt brutal laisse de quoi remettre
   garde.forEach(g => {
     level.setBlock(new BP(g[0], g[1], g[2]), CHM_AIR, 3)
     if (Math.random() < 0.4) ctx.server.runCommandSilent('particle minecraft:block{block_state:"' + g[3].replace(/\[.*$/, '') + '"} ' + g[0] + ' ' + g[1] + ' ' + g[2] + ' 0.4 0.4 0.4 0 12 force')

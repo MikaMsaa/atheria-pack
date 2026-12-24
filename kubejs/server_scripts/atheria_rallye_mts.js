@@ -224,8 +224,11 @@ function rmtsEtranger(server, x, y, z, lx, lz, garder) {
 // Après l'épreuve (ou au démarrage du serveur) : retire toute voiture encore notée, puis toute voiture marquée. Une voiture introuvable est
 // cherchée trois fois, son chunk chargé de force entre-temps, puis oubliée. À appeler toutes les 2 secondes tant que
 // la liste n'est pas vide. Renvoie le nombre de voitures encore attendues.
+// Un essai ne compte que s'il pouvait réussir : un joueur en ligne et le chunk actif. Sans personne en ligne, le serveur
+// ne relit pas les entités d'un chunk chargé de force : après une coupure, la purge du redémarrage abandonnait en
+// 6 secondes et les voitures du paddock restaient garées sur la carte (banc, 24/12).
 function rmtsPurger(server, garder) {
-  var l = rmtsListe(server), reste = []
+  var l = rmtsListe(server), reste = [], level = server.overworld(), quelquUn = server.players.size() > 0
   l.forEach(ligne => {
     var m = ligne.split(':'), id = m[0], x = +m[1], z = +m[2], essais = +(m[3] || 0)
     if (garder && garder[id]) { reste.push(ligne); return }
@@ -238,7 +241,7 @@ function rmtsPurger(server, garder) {
     }
     if (essais >= 3) { server.runCommandSilent('forceload remove ' + (cx * 16) + ' ' + (cz * 16)); return }
     server.runCommandSilent('forceload add ' + (cx * 16) + ' ' + (cz * 16))
-    reste.push(id + ':' + x + ':' + z + ':' + (essais + 1))
+    reste.push(id + ':' + x + ':' + z + ':' + (essais + (quelquUn && level.isPositionEntityTicking(new ATHERIA_BP(x, 64, z)) ? 1 : 0)))
   })
   rmtsListeEcrire(server, reste)
   rmtsBalayer(server, garder)
@@ -421,3 +424,8 @@ function rmtsReglages(indestructibles) {
 }
 
 ServerEvents.loaded(event => { rmtsReglages(false) })
+
+// Arrêt du serveur : chacun descend de son véhicule avant que les chunks se déchargent. Un passager encore assis à ce
+// moment-là faisait échouer l'arrêt (« Exception stopping the server : Entity is already tracked! »), donc la sauvegarde
+// finale du monde (banc, 24/12 : arrêt propre en pleine course, trois faux joueurs à bord).
+ServerEvents.unloaded(event => { event.server.players.forEach(p => { try { rmtsFaireDescendre(p) } catch (e) { } }) })

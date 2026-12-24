@@ -290,6 +290,9 @@ function atheriaLargPoser(server) {
   e.caisses.push(c)
   e.chute = null
   atheriaLargSauver(server)
+  // la caisse posée et la liste qui permet de la retirer rejoignent le disque ensemble (voir atheriaLiveSurDisque) :
+  // sans cela, un serveur coupé net juste après laissait la caisse, le foin et le feu sur la carte pour toujours
+  if (typeof atheriaLiveSurDisque === 'function') server.scheduleInTicks(1, () => atheriaLiveSurDisque(server))
   server.runCommandSilent('forceload remove ' + x + ' ' + z)
   server.runCommandSilent('playsound minecraft:block.anvil.land block @a[x=' + x + ',y=' + y + ',z=' + z + ',distance=..64] ' + x + ' ' + y + ' ' + z + ' 2 0.6')
   server.runCommandSilent('particle minecraft:campfire_signal_smoke ' + x + ' ' + (y + 1) + ' ' + z + ' 1.2 0.4 1.2 0.02 30 force')

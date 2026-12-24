@@ -38,6 +38,7 @@ var RALLYE = {
   apresPremierSec: 180,   // la course s'arrête 3 min après le premier arrivé
   courseMaxSec: 1800,
   podiumSec: 25,
+  avantPodiumSec: 7,      // le dernier arrivé garde son arrivée (fusées, klaxon, descente de voiture à 6 s) avant le film du podium
   rayonPaddock: 70,
   voituresMax: 12,
   equipageMax: 4,
@@ -308,9 +309,12 @@ function ralCharger(server, o, garder) {
 
 // Chaque passage est d'abord recopié tel quel (blocs et contenu des caisses) dans les données du serveur, puis vidé.
 // La copie ne quitte les données du serveur qu'une fois le passage remis en place : après une coupure, le démarrage
-// suivant le referme.
+// suivant le referme. Les copies sont écrites sur le disque AVANT qu'un seul bloc soit retiré : un bloc retiré rejoint
+// le disque en quelques secondes, les données du serveur seulement à la sauvegarde suivante (toutes les 5 minutes).
+// Sans cette sauvegarde, un serveur coupé net entre les deux gardait les 17 passages ouverts, sans plus rien pour les
+// refermer (banc, 23 et 24/12).
 function ralOuvrir(server) {
-  var level = server.overworld(), c = ralClasses(), air = c.Blocs.AIR.defaultBlockState()
+  var level = server.overworld(), c = ralClasses(), air = c.Blocs.AIR.defaultBlockState(), aVider = []
   RALLYE.ouvertures.forEach((o, k) => {
     var cle = 'atheria_rallye_ouv_' + k
     try {
@@ -319,16 +323,28 @@ function ralOuvrir(server) {
       var g = new c.Gabarit()
       g.fillFromWorld(level, new ATHERIA_BP(o[0], o[1], o[2]), new ATHERIA_BP(o[3] - o[0] + 1, o[4] - o[1] + 1, o[5] - o[2] + 1), false, null)
       server.persistentData.put(cle, g.save(new c.Nbt()))
-      var n = 0
+      aVider.push(k)
+    } catch (e) { console.error('[Atheria rallye] copie du passage ' + k + ' : ' + e) }
+  })
+  // appel direct, et non la commande « save-all » : lancée depuis une autre commande, celle-ci attendrait la fin de la
+  // première, donc après le retrait des blocs
+  if (aVider.length) atheriaLiveSurDisque(server)
+  aVider.forEach(k => {
+    var o = RALLYE.ouvertures[k], n = 0
+    try {
       for (var x = o[0]; x <= o[3]; x++) for (var y = o[1]; y <= o[4]; y++) for (var z = o[2]; z <= o[5]; z++) {
         var pos = new ATHERIA_BP(x, y, z)
         if (level.getBlockState(pos).isAir()) continue
         var be = level.getBlockEntity(pos)
         if (be != null) c.Vidable.tryClear(be)   // une caisse vidée avant d'être retirée ne laisse rien tomber
-        level.setBlock(pos, air, 18)
+        // 82 = 2 + 16 + 64 : sans prévenir les voisins, et retiré « comme par un piston ». Sans le 64, une tôle (pilier
+        // relié de Create) recalculait sa voisine de colonne en partant : la tôle au-dessus de la porte de la guérite du
+        // poste de contrôle, hors du passage, gardait pour de bon un raccord vers le vide (banc, 24/12, second rallye).
+        level.setBlock(pos, air, 82)
         n++
       }
-      console.info('[Atheria rallye] passage ' + k + ' ouvert : ' + n + ' blocs mis de côté')
+      if (n) console.info('[Atheria rallye] passage ' + k + ' ouvert : ' + n + ' blocs mis de côté')
+      else console.error('[Atheria rallye] passage ' + k + ' déjà vide sur la carte : rien à mettre de côté')
     } catch (e) { console.error('[Atheria rallye] ouverture du passage ' + k + ' : ' + e) }
   })
   RALLYE.ouvertures.forEach(o => server.runCommandSilent('execute in minecraft:overworld run kill @e[type=minecraft:item,x=' + o[0] + ',y=' + o[1] + ',z=' + o[2] + ',dx=' + (o[3] - o[0] + 1) + ',dy=' + (o[4] - o[1] + 1) + ',dz=' + (o[5] - o[2] + 1) + ']'))
@@ -933,7 +949,8 @@ function ralCourse(ctx, s) {
     RAL.dits.fin = palier
     RAL.voitures.forEach(q => { if (!q.fini && !q.abandon && !q.retiree) ralBanniere(server, q, 'Plus que ' + palier + ' s', 'La course s\'arrête ' + Math.round(RALLYE.apresPremierSec / 60) + ' minutes après le premier arrivé.', 'info') })
   }
-  if (!enCourse || reste <= 0 || temps >= RALLYE.courseMaxSec) ralFinCourse(ctx, s)
+  var dernier = RAL.voitures.reduce((m, q) => q.tFini ? Math.max(m, q.tFini) : m, 0)
+  if ((!enCourse && s - dernier >= RALLYE.avantPodiumSec) || reste <= 0 || temps >= RALLYE.courseMaxSec) ralFinCourse(ctx, s)
 }
 
 function ralFinCourse(ctx, s) {
@@ -1046,9 +1063,13 @@ atheriaLiveDeclarer('rallye', {
 ServerEvents.tick(event => {
   var server = event.server, tick = server.tickCount
   if (!RAL.on) {
-    // des voitures du rallye restées sur la carte après une coupure : cherchées et retirées
-    // (liste vide : un tour toutes les 20 s suffit, pour les voitures marquées qui n'y sont plus)
-    if (tick % 40 == 0 && (rmtsListe(server).length || tick % 400 == 0) && !atheriaLiveEtat(server)) rmtsPurger(server)
+    // des voitures du rallye restées sur la carte après une coupure : cherchées et retirées. Toutes les 2 s, liste vide
+    // ou non, autre soirée en cours ou non : une voiture marquée qui se charge près d'un joueur disparaît avant qu'il
+    // l'atteigne (à 20 s, il avait le temps d'y monter). Sauf rallye en cours de reprise : ce sont ses voitures.
+    if (tick % 40 == 0) {
+      var ev = atheriaLiveEtat(server)
+      if (!(ev && ev.nom == 'rallye')) rmtsPurger(server)
+    }
     return
   }
   // protection renouvelée à chaque tick, et non chaque seconde de jeu : serveur ralenti, 20 ticks duraient plus que ses 3 s
