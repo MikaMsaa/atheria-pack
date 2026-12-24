@@ -1634,6 +1634,12 @@ function atheriaSiegeLancer(server) {
   atheriaLiveEcrire(server, e)
   atheriaLiveMusique(server, e, 'siege_debut')
   atheriaLiveEcrire(server, e)
+  // lancée sans passer par l'annonce du moteur des soirées, donc sans sa sauvegarde de début : un serveur coupé net dans
+  // les 5 minutes redémarrait sans l'attaque ni la photo du champ de bataille (banc, 24/12 : « Rien en cours. »).
+  // Un tick plus tard, pas ici : les commandes lancées depuis « /siege lancer » (téléportation à la porte, matériel,
+  // règle keepInventory) ne s'exécutent qu'après son retour, et la sauvegarde partait sans elles (banc, 24/12 : au
+  // redémarrage l'attaque reprenait avec keepInventory false).
+  server.scheduleInTicks(1, () => atheriaLiveSurDisque(server))
   return 'L\'attaque de Longoni est lancée : tout le monde est amené à la porte du district.'
 }
 
