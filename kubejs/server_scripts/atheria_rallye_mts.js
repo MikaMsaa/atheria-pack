@@ -16,7 +16,8 @@ var RMTS = {
   K: 7,
   pack: 'atheriavh',
   moteur: 'enginefordfe428',
-  cle: 'atheria_rallye_vehicules'   // liste des voitures posées par le rallye (pour ne jamais en laisser sur la carte)
+  cle: 'atheria_rallye_vehicules',  // liste des voitures posées par le rallye (pour ne jamais en laisser sur la carte)
+  marque: 'atheria_epreuve'         // variable à 1 sur chaque voiture posée, gardée avec elle sur le disque
 }
 
 function rmtsC() {
@@ -101,6 +102,7 @@ function rmtsPoser(server, modele, sub, x, y, z, lacet, pack) {
   v.addPartsPostAddition(null, null)
   rmtsMoteurPoser(v)
   rmtsVar(v, 'p_brake').setTo(1, true)
+  rmtsVar(v, RMTS.marque).setTo(1, false)
   v.isCreative = true
   rmtsPlein(v)
   rmtsNoter(server, v)
@@ -193,7 +195,33 @@ function rmtsRetirer(server, v) {
   rmtsOublier(server, id)
 }
 
-// Après l'épreuve (ou au démarrage du serveur) : retire toute voiture encore notée. Une voiture introuvable est
+// La liste du serveur ne suffit pas : après une coupure, ou pour une voiture restée introuvable 3 fois, elle n'y est
+// plus, et la voiture restait sur la carte pour toujours (PC 24/12 : une berline d'un ancien essai sur la première case
+// de la grille, la n° 1 posée dessus, perchée à 37 degrés jusqu'au feu vert). La marque, elle, suit la voiture.
+function rmtsMarquee(v) { return v.containsVariable(RMTS.marque) && rmtsVar(v, RMTS.marque).currentValue > 0 }
+
+// Retire toute voiture d'épreuve chargée que l'épreuve en cours ne connaît pas (garder : identifiants à laisser).
+function rmtsBalayer(server, garder) {
+  var l = []
+  rmtsMonde(server).getEntitiesExtendingType(rmtsC().Phys).forEach(v => { if (v.isValid && rmtsMarquee(v) && !(garder && garder[rmtsId(v)])) l.push(v) })
+  l.forEach(v => rmtsDetruire(server, v))
+  return l.length
+}
+
+// Premier véhicule à l'arrêt, hors de garder, dont l'emprise au sol touche le rectangle de demi-côtés lx, lz autour de
+// ce point (une voiture de joueur garée là, même en travers ou à cheval sur la case) ; null s'il n'y en a pas.
+// Un véhicule qui roule ne fait que passer : il ne compte pas.
+function rmtsEtranger(server, x, y, z, lx, lz, garder) {
+  var trouve = null
+  rmtsMonde(server).getEntitiesExtendingType(rmtsC().Phys).forEach(v => {
+    if (trouve != null || !v.isValid || v.velocity > 0.05 || (garder && garder[rmtsId(v)])) return
+    var b = v.encompassingBox   // demi-côtés à 0 tant que le véhicule n'a pas vécu un tick : il compte alors par son centre
+    if (Math.abs(v.position.x - x) < lx + b.widthRadius && Math.abs(v.position.z - z) < lz + b.depthRadius && Math.abs(v.position.y - y) < 4) trouve = v
+  })
+  return trouve
+}
+
+// Après l'épreuve (ou au démarrage du serveur) : retire toute voiture encore notée, puis toute voiture marquée. Une voiture introuvable est
 // cherchée trois fois, son chunk chargé de force entre-temps, puis oubliée. À appeler toutes les 2 secondes tant que
 // la liste n'est pas vide. Renvoie le nombre de voitures encore attendues.
 function rmtsPurger(server, garder) {
@@ -213,6 +241,7 @@ function rmtsPurger(server, garder) {
     reste.push(id + ':' + x + ':' + z + ':' + (essais + 1))
   })
   rmtsListeEcrire(server, reste)
+  rmtsBalayer(server, garder)
   return reste.length
 }
 
