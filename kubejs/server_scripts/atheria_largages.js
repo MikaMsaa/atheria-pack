@@ -107,9 +107,19 @@ function atheriaLargDir(dx, dz) {
 
 function atheriaLargArrondi(v, pas) { return Math.round(v / pas) * pas }
 
-// les survivants qui comptent : vivants, dans l'Overworld, ni créatif ni spectateur
+// les survivants qui comptent : vivants, dans l'Overworld, ni créatif ni spectateur, ni retenus dans les cases le jour de
+// l'ouverture (attente ou vidéo : ils ne peuvent pas aller à une caisse)
 function atheriaLargJoueurs(server) {
-  return server.players.filter(p => p.isAlive() && !p.isSpectator() && !p.isCreative() && String(p.level.dimension) == 'minecraft:overworld')
+  return server.players.filter(p => p.isAlive() && !p.isSpectator() && !p.isCreative() && String(p.level.dimension) == 'minecraft:overworld' &&
+    !(typeof atheriaOuvertureRetient === 'function' && atheriaOuvertureRetient(p)))
+}
+
+// Aucun nouveau largage au calendrier pendant l'attente du jour d'ouverture (le grand largage du samedi 20 h tombait une
+// heure avant l'ouverture, annoncé à des joueurs enfermés dans les cases ; un opérateur en survie suffisait à le déclencher)
+// ni pendant une soirée (attaque, rallye) : l'annonce tomberait en plein événement. /largage à la main reste libre.
+function atheriaLargCalendrierSuspendu(server) {
+  if (typeof ouvEtat === 'function' && ouvEtat(server).mode == 'attente') return true
+  return typeof atheriaLiveEtat === 'function' && !!atheriaLiveEtat(server)
 }
 
 function atheriaLargAlliance(p) {
@@ -677,7 +687,7 @@ ServerEvents.tick(event => {
   }
 
   // calendrier (une fois toutes les 20 s suffit)
-  if (server.tickCount % 400 == 7 && !e.attente && !e.recherche && !e.chute) {
+  if (server.tickCount % 400 == 7 && !e.attente && !e.recherche && !e.chute && !atheriaLargCalendrierSuspendu(server)) {
     var h = atheriaLargageHeure()
     // grand largage du soir : seulement s'il y a quelqu'un pour le voir (sinon on attend, jusqu'à 20 h 20)
     var semaineCargaison = h.jour == 0 && typeof atheriaSemaine === 'function' && atheriaSemaine() == 'cargaison'
