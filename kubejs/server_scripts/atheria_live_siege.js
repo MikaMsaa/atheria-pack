@@ -1438,10 +1438,23 @@ function siegeSeconde(ctx, s) {
   siegeHorloge(ctx)
   siegeJoueursTick(ctx)
   // les gardes du mur ont disparu (redémarrage du serveur, nettoyage d'un autre script) : on les remet à leur poste
-  if (s % 15 == 7 && d.phase != 'final' && siegeEntites(ctx, 'atheria_siege_garde').length < (d.gardes || 0)) {
-    ctx.server.runCommandSilent('kill @e[tag=' + ctx.marque + ',tag=atheria_siege_garde]')
-    d.gardes = siegeGardes(ctx)
-    console.info('[Atheria siège] gardes remis à leur poste : ' + d.gardes)
+  if (s % 15 == 7 && d.phase != 'final') {
+    var gardes = siegeEntites(ctx, 'atheria_siege_garde')
+    if (gardes.length < (d.gardes || 0)) {
+      ctx.server.runCommandSilent('kill @e[tag=' + ctx.marque + ',tag=atheria_siege_garde]')
+      d.gardes = siegeGardes(ctx)
+      console.info('[Atheria siège] gardes remis à leur poste : ' + d.gardes)
+    } else if (gardes.length > (d.gardes || 0)) {
+      // après un redémarrage en pleine attaque, les gardes sauvegardés reviennent avec leur morceau de carte, en plus de
+      // ceux qu'on vient de remettre (banc 24/12 : 22 gardes pour 11 postes jusqu'à la fin) : un seul par poste
+      var postes = {}, enTrop = 0
+      gardes.forEach(g => {
+        var poste = ''
+        g.tags.forEach(t => { if (String(t).indexOf('siege_garde_') == 0) poste = String(t) })
+        if (postes[poste]) { g.discard(); enTrop++ } else postes[poste] = true
+      })
+      console.info('[Atheria siège] gardes en double retirés : ' + enTrop)
+    }
   }
   siegeBarreSuivre(ctx)
   if (d.phase == 'intro') {
