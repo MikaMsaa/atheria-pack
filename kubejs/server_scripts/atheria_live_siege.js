@@ -153,9 +153,24 @@ function atheriaSiegeCompte(server, minutes, differe) {
   return 'Compte à rebours lancé : ' + siegeDuree(mn) + '. Rappels automatiques. Tu lances l\'attaque avec /siege lancer.'
 }
 
+// Découverte progressive (atheria_progressif.js, mod atheria_hud) : le HUD d'un débutant (moins de 1 h de jeu) écarte les
+// annonces radio à tout le serveur tant que sa radio n'est pas ouverte, puis n'en garde qu'une toutes les 3 min. Le soir
+// d'ouverture, c'est tout le monde 90 s après la sortie des cases : le cor sonnait sans un mot (vrai client, 24/12).
+// Le compte à rebours part donc joueur par joueur : bannière pour le débutant (elle attend la fin d'un dialogue ouvert),
+// radio de la PAF pour les autres. Jamais les deux.
+function siegeCompteDire(server, radio, titre, court) {
+  server.players.forEach(p => {
+    var e = typeof atheriaProgEtat === 'function' ? atheriaProgEtat(p) : null
+    if (e && (!e.radio || e.debutant)) atheriaHudBanniere(p, 'danger', 'La PAF annonce', titre, court)
+    else atheriaHudRadio(p, 'paf', radio)
+  })
+  if (typeof atheriaDiscord === 'function') atheriaDiscord(D => D.radio('paf', '', radio))
+}
+
 function siegeCompteAnnoncer(server, mn) {
   server.runCommandSilent('execute as @a at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.5 0.8')
-  atheriaHudRadioTous(server, 'paf', 'Une horde marche sur le district de Longoni. Elle sera à la porte du district dans ' + siegeDuree(mn) + '. Trouve une arme, des soins et des munitions. Dehors, les abords du district ne sont plus sûrs.')
+  siegeCompteDire(server, 'Une horde marche sur le district de Longoni. Elle sera à la porte du district dans ' + siegeDuree(mn) + '. Trouve une arme, des soins et des munitions. Dehors, les abords du district ne sont plus sûrs.',
+    'Une horde marche sur Longoni', 'Elle sera à la porte du district dans ' + siegeDuree(mn) + '. Trouve une arme, des soins et des munitions.')
   if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:bell', 'La PAF annonce une horde en marche vers le district de Longoni.', 'rouge')
   // les joueurs pas encore connectés l'apprennent sur le Discord (hors plafond d'annonces : atheria_discord 1.1.5)
   if (typeof atheriaDiscord === 'function') atheriaDiscord(D => D.majeur('danger', 'Une horde marche sur Longoni', 'Elle sera à la porte du district dans ' + siegeDuree(mn) + '. Connecte-toi pour défendre le district.'))
@@ -189,7 +204,8 @@ function siegeCompteTick(server) {
       if (reste <= mn * 60000 && reste > (mn - 1) * 60000 && !m.dits['r' + mn]) {
         m.dits['r' + mn] = true
         siegeMetaEcrire(server, m)
-        atheriaHudRadioTous(server, 'paf', 'La horde sera à la porte du district de Longoni dans ' + siegeDuree(mn) + '. Au signal, tout le monde sera amené à la porte.')
+        siegeCompteDire(server, 'La horde sera à la porte du district de Longoni dans ' + siegeDuree(mn) + '. Au signal, tout le monde sera amené à la porte.',
+          'La horde arrive dans ' + siegeDuree(mn), 'Au signal, tout le monde sera amené à la porte du district de Longoni.')
         if (mn <= 5) server.runCommandSilent('execute as @a at @s run playsound minecraft:block.bell.use hostile @s ~ ~ ~ 0.7 0.6')
       }
     })
@@ -198,7 +214,8 @@ function siegeCompteTick(server) {
   if (!m.pret) {
     m.pret = true; m.depuis = Date.now()
     siegeMetaEcrire(server, m)
-    atheriaHudRadioTous(server, 'paf', 'La horde est en vue. Tenez-vous prêts : l\'appel à la porte du district peut tomber d\'une seconde à l\'autre.')
+    siegeCompteDire(server, 'La horde est en vue. Tenez-vous prêts : l\'appel à la porte du district peut tomber d\'une seconde à l\'autre.',
+      'La horde est en vue', 'L\'appel à la porte du district peut tomber d\'une seconde à l\'autre.')
     siegeOperateurs(server, 'compte à rebours terminé. Lance l\'attaque quand tu veux : /siege lancer')
   } else if (Date.now() - m.depuis > 300000) {
     // toutes les 5 minutes tant que l'attaque n'est pas lancée : rappel à Mika seulement
