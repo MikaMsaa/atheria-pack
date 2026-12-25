@@ -71,7 +71,7 @@ function chmSol(level, x, z) {
 }
 function chmTp(server, p, x, y, z, tangage) {
   if (p.isPassenger() && typeof rmtsFaireDescendre === 'function') rmtsFaireDescendre(p)   // descente propre d'un véhicule (atheria_rallye_mts.js)
-  server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + x + ' ' + y + ' ' + z + ' ' + p.getYaw().toFixed(1) + ' ' + tangage)
+  server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + x + ' ' + y + ' ' + z + ' ' + (typeof lcRegard === 'function' ? lcRegard(p)[0] : p.getYaw()).toFixed(1) + ' ' + tangage)   // lcRegard : en monde solo « getYaw » n'existe pas
 }
 function chmJoueurs(ctx) { return ctx.joueurs().filter(p => !atheriaLiveFaux(p) && chmDans(p.x, p.z, CHM.zone)) }
 

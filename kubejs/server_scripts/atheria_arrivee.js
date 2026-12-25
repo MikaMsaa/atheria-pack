@@ -144,6 +144,19 @@ ServerEvents.tick(event => {
       atheriaArriveeLiberer(p, 'journal refermé au bout de ' + Math.round(ARRIVEE.journalMaxMs / 1000) + ' s')
       return
     }
+    // Connecté mort (il avait quitté le jeu ou perdu la connexion sur l'écran de mort) : son jeu ne confirme le terrain
+    // qu'une fois revenu. Tenu à l'endroit de sa connexion, il était ramené là où il était mort, son sac à ses pieds, au
+    // lieu du hameau, de son lit ou de la porte pendant l'attaque (vrai jeu, 24/12). Mort, il n'y a rien à tenir ;
+    // revenu, on le tient là où il réapparaît.
+    if (!p.isAlive()) { a.mort = 0; return }
+    if (a.mort !== undefined) {
+      // 5 ticks : le temps que les scripts qui replacent un joueur à sa réapparition l'aient fait (hameau 1, attaque 2, CHM 3)
+      if (++a.mort < 5) return
+      delete a.mort
+      a.x = p.x; a.y = p.y; a.z = p.z; a.depuis = maintenant
+      p.setNoGravity(true)
+      p.setInvulnerable(true)
+    }
     // tenu en place : pas de chute, pas de glissade
     var dx = p.x - a.x, dy = p.y - a.y, dz = p.z - a.z
     if (dx * dx + dy * dy + dz * dz > 0.04) p.teleportTo(a.x, a.y, a.z)

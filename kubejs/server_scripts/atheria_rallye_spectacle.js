@@ -12,10 +12,29 @@
 //  - les barres du haut de l'écran (mod atheria_hud 1.1.18) : compte à rebours du paddock, puis une barre par équipage
 //    avec la place, la prochaine porte et l'avancée sur le parcours ;
 //  - le passage des portes (éclairs, fusées pour le premier), l'étincelle dorée du leader, le son d'un dépassement ;
-//  - l'arrivée : salves de fusées, puis le film du podium avec les vainqueurs sur la ligne, colonnes de lumière.
+//  - l'arrivée : salves de fusées, ligne à damier, puis le podium de Coconi sur la pelouse après la ligne : trois marches
+//    (or, fer, cuivre), les voitures des 3 premiers garées en éventail, un trophée qui tourne, le public. Les équipages
+//    arrivés y attendent les autres avec leur place et le classement à l'écran (mod atheria_hud 1.1.32), puis le film
+//    appelle le 3e, le 2e et le vainqueur, et l'écran des résultats se ferme sur le retour de chacun.
 var RSPEC = {
   titreFilm: 10.0,       // seconde du film de la grille où tombe le titre : la musique du rallye commence là
-  filmPodiumRayon: 130,  // qui voit le film du podium : les joueurs à moins de 130 blocs de l'arrivée
+  filmPodiumRayon: 130,  // qui voit le film du podium : les joueurs à moins de 130 blocs du podium
+  // Le podium de Coconi (voir rspPod pour le repère). Choix de Claude, à valider par Mika : l'emplacement, les hauteurs.
+  podium: {
+    // [est, hauteur, bloc, verre du faisceau, hauteur du faisceau] : le 1er au milieu, le 2e à l'est (à gauche de
+    // l'image, comme sur un vrai podium), le 3e à l'ouest
+    marches: [[0, 3, 'minecraft:gold_block', 'minecraft:yellow_stained_glass', 18], [3, 2, 'minecraft:iron_block', 'minecraft:white_stained_glass', 13], [-3, 1, 'minecraft:waxed_copper_block', 'minecraft:orange_stained_glass', 9]],
+    garage: [[0, -8.5, 180], [6.2, -7.3, 155], [-6.2, -7.3, -155]],   // les voitures des 3 premiers : [est, sud, lacet], nez vers le public
+    tableau: 12,       // secondes d'écran des résultats après le film
+    tropheeHaut: 6.2,  // hauteur du pied du trophée au-dessus du sol (les vainqueurs ont la tête à 4,8)
+    // les pièces du trophée : [est, haut, sud, largeur, hauteur, profondeur, bloc], autour de son axe
+    trophee: [[0, 0, 0, 1.3, 0.25, 1.3, 'minecraft:polished_blackstone'], [0, 0.25, 0, 0.9, 0.2, 0.9, 'minecraft:gold_block'], [0, 0.45, 0, 0.32, 0.75, 0.32, 'minecraft:gold_block'],
+      [0, 0.72, 0, 0.55, 0.18, 0.55, 'minecraft:gold_block'], [0, 1.2, 0, 0.85, 0.3, 0.85, 'minecraft:gold_block'], [0, 1.5, 0, 1.25, 0.85, 1.25, 'minecraft:gold_block'],
+      [0, 2.35, 0, 1.5, 0.2, 1.5, 'minecraft:gold_block'], [0, 2.5, 0, 1.1, 0.08, 1.1, 'minecraft:glowstone'],
+      [-0.95, 1.55, 0, 0.2, 0.78, 0.3, 'minecraft:gold_block'], [0.95, 1.55, 0, 0.2, 0.78, 0.3, 'minecraft:gold_block'],
+      [-0.8, 2.15, 0, 0.36, 0.16, 0.26, 'minecraft:gold_block'], [0.8, 2.15, 0, 0.36, 0.16, 0.26, 'minecraft:gold_block'],
+      [-0.8, 1.57, 0, 0.36, 0.16, 0.26, 'minecraft:gold_block'], [0.8, 1.57, 0, 0.36, 0.16, 0.26, 'minecraft:gold_block']]
+  },
   // [famille de gestes, peaux]. Les noms ne s'affichent que sous le réticule.
   groupes: {
     0: { nom: 'Habitant de Longoni', gestes: 'joie', peaux: ['habitant_02_ferrailleur', 'habitant_07_couturiere', 'habitant_10_ancien_docker', 'habitant_12_cantiniere', 'habitant_15_porteur', 'habitant_20_boulanger',
@@ -169,6 +188,8 @@ function rspPublic(server, g, ig) {
   // un commissaire de course juste avant la porte (pas au péage : les Coupeurs n'en veulent pas)
   if (g != 2) rspSpectateur(server, ig - 5, g % 2 ? 1 : -1, RSPEC.commissaires[g % RSPEC.commissaires.length], 'Commissaire de course', ['ral_commissaire', 'ral_g' + g, 'ral_v0'], -1)
   console.info('[Atheria rallye] public de la porte ' + g + ' : ' + nb + ' spectateurs')
+  // l'arrivée : le podium est posé en même temps (un premier équipage approche)
+  if (ig == ralTrace().arrivee) try { rspPodiumDecor(server) } catch (e) { console.error('[Atheria rallye] décor du podium : ' + e) }
 }
 
 // Le départ : public le long de la grille, deux commissaires au portique, deux mécanos derrière les dernières voitures.
@@ -428,6 +449,8 @@ function rspCourse(ctx, s, rangs) {
     var v = ralV(server, tete)
     if (v != null) rspCmd(server, 'particle minecraft:wax_on ' + rspN(v.position.x) + ' ' + rspN(v.position.y + 3.2) + ' ' + rspN(v.position.z) + ' 0.35 0.2 0.35 0 4 force')
   }
+  rspPodiumAnimer(server, s)
+  rspAttente(server, s, rangs)
 }
 
 function rspPorte(server, q) {
@@ -452,68 +475,357 @@ function rspArrivee(server, q) {
   rspBarreRetirer(server, q)
 }
 
-// La course est finie : les trois premiers équipages arrivés montent sur la ligne, le film du podium part.
-function rspPodium(ctx, l) {
-  var server = ctx.server, t = ralTrace(), level = server.overworld(), ig = t.arrivee, demi = rspDemi(ig)
-  RAL.voitures.forEach(q => rspBarreRetirer(server, q))
-  var finis = l.filter(q => q.fini && !q.abandon).slice(0, 3)
-  if (!finis.length) return 0
-  var D = (av, lat, h) => rspPos(ig, lat, h, av)
-  var vers = D(-12, 0, 0)
-  // chacun à sa place : les vainqueurs au milieu, les deuxièmes à gauche de l'image, les troisièmes à droite
-  var lats = [0, 3.4, -3.4], blocs = ['minecraft:gold_block', 'minecraft:iron_block', 'minecraft:copper_block'], surLigne = []
-  finis.forEach((q, k) => {
-    // un équipage arrivé depuis moins de six secondes est encore à bord : il descend, sa voiture est rangée
-    if (!q.rangee) { q.rangee = true; ralEnLigne(server, q).forEach(p => { rmtsFaireDescendre(p); try { if (typeof ralBonusNettoyer === 'function') ralBonusNettoyer(p) } catch (e) { } }); ralRetirerVoiture(server, q) }
-    var joueurs = ralEnLigne(server, q)
-    joueurs.forEach((p, j) => {
-      var c = D(3 + (k ? 1.2 : 0) + (j > 1 ? 1.1 : 0), lats[k] + (j % 2 ? 0.9 : -0.9) * (joueurs.length > 1 ? 1 : 0), 0)
-      var y = rspSol(level, c[0], c[2], c[1])
-      if (y == null) return
-      var lacet = Math.atan2(-(vers[0] - c[0]), vers[2] - c[2]) * 180 / Math.PI
-      rspCmd(server, 'tp ' + p.username + ' ' + rspN(c[0]) + ' ' + y + ' ' + rspN(c[2]) + ' ' + lacet.toFixed(1) + ' 0')
-      surLigne.push([p.username, k])
+// ---------- le podium de Coconi ----------
+// Repère du monde (le site ne suit pas la route) : le podium regarde le nord, vers l'arche d'arrivée. rspPod(est, haut,
+// sud) part du milieu de la marche d'or, au sol ; les voitures, le public et la route sont au nord (sud négatif).
+function rspPod(est, haut, sud) {
+  var b = RALLYE.podiumBoite
+  return [b[0] + 10.5 + (est || 0), b[1] + (haut || 0), b[5] - 4 + (sud || 0)]
+}
+// interfaces du mod atheria_hud 1.1.32 (les mêmes que le tournoi d'Angellow) ; un jeu plus ancien ignore ces paquets
+function rspHud(p, o) {
+  if (!p || typeof atheriaHud !== 'function' || (typeof atheriaLiveFaux === 'function' && atheriaLiveFaux(p))) return
+  o.t = 'epreuve'
+  atheriaHud(p, o)
+}
+function rspTemps(sec) { var s = Math.floor(sec % 60); return Math.floor(sec / 60) + ':' + (s < 10 ? '0' : '') + s }
+function rspNomCourt(q, max) {
+  var n = q.membres.join(', ')
+  return n.length <= max ? n : q.membres[0] + ' +' + (q.membres.length - 1)
+}
+// Une couleur par équipage, la même partout (traînée, barre, classement) : [nom, 0xRRGGBB]. L'or reste à la tête de course.
+var RSP_COULEURS = [['rouge', 0xE5383B], ['bleu', 0x2F80ED], ['vert', 0x27AE60], ['orange', 0xF2994A], ['violet', 0x9B51E0], ['cyan', 0x00C2D1],
+  ['rose', 0xFF6FB5], ['citron', 0xC6E02F], ['blanc', 0xF2F2F2], ['turquoise', 0x1ABC9C], ['magenta', 0xD81B60], ['bleu nuit', 0x3D5AFE]]
+function rspCouleurEquipage(q) { return RSP_COULEURS[(q.n - 1) % RSP_COULEURS.length] }
+function rspHexa(c) { return '#' + ('00000' + c.toString(16)).slice(-6).toUpperCase() }
+function rspCouleurPlace(k) { return k == 0 ? 'or' : k == 1 ? '#C9CED6' : k == 2 ? '#C98A4B' : 'gris' }
+function rspRang(n) { return n + (n == 1 ? 'er' : 'e') }
+// place du n-ième spectateur : trois rangs face au podium, à l'écart de la route
+function rspPlacePublic(n) { return rspPod(-0.5 + (n % 11) * 1.4, 0, -12.6 - (Math.floor(n / 11) % 3) * 1.4) }
+// pièce de décor droite dans le repère du monde : c = son coin bas, dec = décalage (pour tourner autour de c)
+function rspBloc(server, c, bloc, ech, tags, plus, dec) {
+  dec = dec || [0, 0, 0]
+  rspCmd(server, 'summon minecraft:block_display ' + rspN(c[0]) + ' ' + rspN(c[1]) + ' ' + rspN(c[2]) + ' {block_state:{Name:"' + bloc + '"},' + (plus || '') +
+    'transformation:{scale:[' + ech[0] + 'f,' + ech[1] + 'f,' + ech[2] + 'f],translation:[' + rspN(dec[0]) + 'f,' + rspN(dec[1]) + 'f,' + rspN(dec[2]) + 'f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},' +
+    'brightness:{sky:15,block:15},view_range:3f,Tags:["atheria_live","' + RAL.marque + '"' + (tags || []).map(x => ',"' + x + '"').join('') + ']}')
+}
+function rspSelTrophee() { var c = rspPod(); return '@e[type=minecraft:block_display,tag=ral_trophee,tag=' + RAL.marque + ',x=' + Math.floor(c[0]) + ',y=' + (c[1] + 12) + ',z=' + Math.floor(c[2]) + ',distance=..24]' }
+
+// Le décor du podium, posé une fois, quand le premier équipage approche de l'arrivée. Tout est en entités d'affichage
+// (retirées avec la soirée), sauf les appuis invisibles des marches et les lumières : de vrais blocs, posés dans la
+// boîte que la course a mise de côté au début et qu'elle rendra à la fin, ou au démarrage suivant après une coupure.
+function rspPodiumDecor(server) {
+  if (RAL.pod) return
+  var level = server.overworld(), b = RALLYE.podiumBoite, M = RSPEC.podium.marches, noir = 'minecraft:black_concrete', blanc = 'minecraft:white_concrete', nb = 0
+  var ok = server.persistentData.contains('atheria_rallye_ouv_' + RALLYE.ouvertures.indexOf(b))
+  // sol plein et place libre sous chaque marche, sinon la cérémonie se tient au sol (mêmes places, sans marches)
+  if (ok) M.forEach(m => { for (var a = -1; a <= 1; a++) for (var c = -1; c <= 0; c++) { var p = rspPod(m[0] + a, 0, c + 0.5); if (!rspPlein(level, p[0], p[1] - 1, p[2]) || rspPlein(level, p[0], p[1], p[2])) ok = false } })
+  RAL.pod = { ok: ok ? 1 : 0, public: 0, pause: 0 }
+  if (ok) {
+    // appuis des marches : des blocs invisibles et incassables (de l'or posé là serait miné et emporté)
+    M.forEach(m => { var p = rspPod(m[0] - 1.5, 0, -1); rspCmd(server, 'fill ' + p[0] + ' ' + p[1] + ' ' + p[2] + ' ' + (p[0] + 2) + ' ' + (p[1] + m[1] - 1) + ' ' + (p[2] + 1) + ' minecraft:barrier') })
+    // de la lumière sur toute la pelouse : on y voit de nuit, et aucun infecté n'y apparaît
+    for (var x = b[0] + 1; x <= b[3]; x += 3) for (var z = b[2] + 1; z <= b[5]; z += 3) rspCmd(server, 'setblock ' + x + ' ' + b[4] + ' ' + z + ' minecraft:light[level=15] keep')
+    M.forEach((m, k) => {
+      var p = rspPod(m[0] - 1.5, 0, -1)
+      for (var a = 0; a < 3; a++) for (var h = 0; h < m[1]; h++) for (var c = 0; c < 2; c++) rspBloc(server, [p[0] + a, p[1] + h, p[2] + c], m[2], [1, 1, 1], ['ral_podium'])
+      rspBloc(server, [p[0] - 0.04, p[1] + m[1], p[2] - 0.04], 'minecraft:smooth_quartz', [3.08, 0.06, 2.08], ['ral_podium'])
+      // le rang se lit sans texte : 1, 2 ou 3 points sur la face avant
+      for (var r = 0; r <= k; r++) rspBloc(server, [p[0] + 1.33 + (r - k / 2) * 0.6, p[1] + 0.33, p[2] - 0.05], noir, [0.34, 0.34, 0.06], ['ral_podium'])
     })
-    // colonne de lumière derrière chaque équipage : or, argent, bronze. À 11 blocs de la ligne, donc derrière la caméra
-    // d'un joueur en vue de dos (4 blocs derrière lui, lui-même à 5,3 blocs au plus) : à 6,5 elle lui bouchait l'écran
-    rspPiece(server, ig, lats[k], 0, 11, blocs[k], [0.7, k == 0 ? 16 : k == 1 ? 12 : 9, 0.7], ['ral_colonne'])
-    rspPiece(server, ig, lats[k], 0, 11, 'minecraft:polished_blackstone', [1.6, 0.4, 1.6], ['ral_colonne'])
+  }
+  // la scène : plancher sombre, liseré à damier, tapis rouge vers les voitures
+  var s0 = rspPod(-6, 0, -2.5)
+  rspBloc(server, s0, noir, [12, 0.05, 4.4], ['ral_podium'])
+  for (var k = 0; k < 12; k++) rspBloc(server, [s0[0] + k, s0[1], s0[2] - 0.5], k % 2 ? blanc : noir, [1, 0.07, 0.5], ['ral_podium'])
+  rspBloc(server, rspPod(-1, 0, -6.2), 'minecraft:red_wool', [2, 0.04, 3.2], ['ral_podium'])
+  // le fond : un mur sombre coiffé d'un bandeau à damier, deux piliers à lanterne
+  var w0 = rspPod(-6, 0, 1.6)
+  rspBloc(server, w0, noir, [12, 5.6, 0.3], ['ral_podium'])
+  for (var r = 0; r < 2; r++) for (var k = 0; k < 12; k++) rspBloc(server, [w0[0] + k, w0[1] + 5.6 + r * 0.6, w0[2] - 0.02], (k + r) % 2 ? noir : blanc, [1, 0.6, 0.34], ['ral_podium'])
+  ;[-6.45, 6].forEach(x => {
+    rspBloc(server, rspPod(x, 0, 1.5), 'minecraft:polished_blackstone', [0.45, 7.2, 0.5], ['ral_podium'])
+    rspBloc(server, rspPod(x - 0.22, 7.2, 1.3), 'minecraft:sea_lantern', [0.9, 0.45, 0.9], ['ral_podium'])
   })
-  // le film, pour tous ceux qui sont près de l'arrivée
-  var chrono = ralChrono(finis[0].fini), noms = finis[0].membres.join(' et ')
-  var titre = noms.length <= 26 ? noms.toUpperCase() : 'ÉQUIPAGE N° ' + finis[0].n
-  var lignes = finis.map((q, k) => (k + 1) + '. ' + q.membres.join(' et ') + ' : ' + ralChrono(q.fini))
-  // deux plans, près des vainqueurs : la caméra avance sous l'arche vers eux, puis tourne autour. Le point visé est
-  // en l'air juste devant eux (jamais sur un joueur : la caméra sauterait)
-  var p1 = rspTrajet(level, [0, 1].map(e => ({ pts: [D(-11, 0, 1.5 + e), D(-6.5, 0, 1.8 + e), D(-3, 0, 2.0 + e)], regard: D(1.6, 0, 1.7) })))
-  var p2 = rspTrajet(level, [0, 1].map(e => ({ pts: [D(-2.5, -4.2, 1.9 + e), D(-4.5, 0, 2.3 + e), D(-2.5, 4.2, 2.7 + e)], regard: D(1.6, 0, 1.6) })))
-  var duree = 0, a = D(0, 0, 0), r2 = RSPEC.filmPodiumRayon * RSPEC.filmPodiumRayon
-  server.players.forEach(p => {
-    if (!ralValide(p) || (p.x - a[0]) * (p.x - a[0]) + (p.z - a[2]) * (p.z - a[2]) > r2) return
+  // un faisceau derrière chaque marche, couché tant que sa place n'est pas appelée (rspFaisceau le dresse)
+  M.forEach((m, k) => {
+    rspBloc(server, rspPod(m[0] - 0.6, 0, 1.02), 'minecraft:polished_blackstone', [1.2, 0.3, 0.56], ['ral_podium'])
+    rspBloc(server, rspPod(m[0] - 0.25, 0.3, 1.05), m[2], [0.5, 0.02, 0.5], ['ral_fc' + k])
+    rspBloc(server, rspPod(m[0] - 0.45, 0.3, 1.02), m[3], [0.9, 0.02, 0.56], ['ral_fv' + k])
+  })
+  // le trophée : toutes ses pièces sont posées sur le même axe et tournent ensemble (rspPodiumAnimer)
+  var axe = rspPod(0, RSPEC.podium.tropheeHaut, 0)
+  RSPEC.podium.trophee.forEach(t => rspBloc(server, axe, t[6], [t[3], t[4], t[5]], ['ral_trophee'], 'teleport_duration:22,', [t[0] - t[3] / 2, t[1], t[2] - t[5] / 2]))
+  // la ligne d'arrivée, à damier, sous l'arche
+  try {
+    var ig = ralTrace().arrivee, demi = rspDemi(ig)
+    for (var r = 0; r < 2; r++) for (var k = -demi; k < demi; k++) rspPiece(server, ig, k + 0.5, 0.01, r - 0.5, (k + r + 100) % 2 ? noir : blanc, [1, 0.04, 1], ['ral_ligne'])
+  } catch (e) { console.error('[Atheria rallye] ligne d\'arrivée : ' + e) }
+  // le public du podium : habitants de Coconi de part et d'autre, deux commissaires, une photographe
+  var gr = RSPEC.groupes[4], vise = rspPod(0, 0, -2)
+  ;[-9.3, 9.3].forEach((est, cote) => {
+    for (var k = 0; k < 5; k++) {
+      var c = rspPod(est, 0, -7 + k * 1.8), y = rspSol(level, c[0], c[2], c[1])
+      if (y == null) continue
+      rspPnj(server, [Math.floor(c[0]) + 0.5, y, Math.floor(c[2]) + 0.5], Math.atan2(-(vise[0] - c[0]), vise[2] - c[2]) * 180 / Math.PI, gr.peaux[(k + cote * 5) % gr.peaux.length], gr.nom, ['ral_public', 'ral_g4', 'ral_v' + ((k + cote) % 4)])
+      nb++
+    }
+  })
+  // les commissaires au pied des piliers, la photographe devant le public de l'ouest : hors des places où les équipages
+  // attendent et hors des lignes de vue du film (rspPlansPodium)
+  ;[-7, 7].forEach((est, k) => rspPnj(server, rspPod(est, 0, -0.6), 180, RSPEC.commissaires[2 + k], 'Commissaire de course', ['ral_commissaire', 'ral_g4', 'ral_v' + k]))
+  var ph = rspPod(-7.8, 0, -2.6)
+  rspPnj(server, ph, Math.atan2(-(vise[0] - ph[0]), vise[2] - ph[2]) * 180 / Math.PI, 'voyageur_02_marcheuse', 'Photographe', ['ral_photographe'])
+  console.info('[Atheria rallye] podium posé' + (ok ? '' : ' SANS marches (boîte non mise de côté, ou sol occupé)') + ', ' + nb + ' spectateurs')
+}
+
+function rspFaisceau(server, k, haut) {
+  ;[['ral_fc' + k, 0.5, 0.5], ['ral_fv' + k, 0.9, 0.56]].forEach(x => rspCmd(server, 'execute as @e[type=minecraft:block_display,tag=' + x[0] + ',tag=' + RAL.marque + '] run data merge entity @s {start_interpolation:0,interpolation_duration:30,transformation:{scale:[' + x[1] + 'f,' + haut + 'f,' + x[2] + 'f]}}'))
+}
+
+// Jets d'étincelles de scène au bord avant du plancher, pendant `sec` secondes : des particules lancées droit vers le
+// haut (5 à 7 blocs), aucune entité. `ests` = les places des jets le long du bord.
+function rspJets(server, ests, sec) {
+  for (var i = 0; i < sec * 10; i++) server.scheduleInTicks(i * 2, () => {
+    if (!RAL.on || !RAL.pod) return
+    ests.forEach(est => {
+      var c = rspPod(est, 0.2, -2.8)
+      for (var j = 0; j < 3; j++) rspCmd(server, 'particle minecraft:firework ' + rspN(c[0]) + ' ' + rspN(c[1]) + ' ' + rspN(c[2]) + ' ' + rspN((Math.random() - 0.5) * 0.14) + ' 1 ' + rspN((Math.random() - 0.5) * 0.14) + ' ' + rspN(0.5 + Math.random() * 0.25) + ' 0 force')
+    })
+  })
+}
+
+// Infectés venus d'eux-mêmes près du podium : retirés sans bruit (les équipages attendent là, puis regardent le film).
+// Tout ce qui porte une étiquette (soirée, quête, boss) est laissé.
+function rspBalayer(server) {
+  var c = rspPod(), n = 0
+  server.overworld().getEntities().forEach(e => {
+    try { if (e.isMonster() && e.isAlive() && e.tags.isEmpty() && (e.x - c[0]) * (e.x - c[0]) + (e.z - c[2]) * (e.z - c[2]) < 1600) { e.discard(); n++ } } catch (x) { }
+  })
+  return n
+}
+
+// Chaque seconde, de la pose du décor à la fin de la soirée.
+function rspPodiumAnimer(server, s) {
+  var d = RAL.pod
+  if (!d) return
+  // le trophée tourne d'un quinzième de tour par seconde ; le jeu de chaque joueur lisse le mouvement
+  if (s >= (d.pause || 0)) rspCmd(server, 'execute as ' + rspSelTrophee() + ' at @s run tp @s ~ ~ ~ ~24 ~')
+  if (s % 6 == 2) rspCmd(server, 'execute as @e[tag=ral_photographe,tag=' + RAL.marque + '] run atheria_emote @s sp_prendre_photo 60')
+  if (s % 4 == 0 && RAL.arrivees > 0) rspBalayer(server)
+}
+
+// Six secondes après son arrivée, un équipage descend : un film court l'amène devant le podium, sa voiture aussi s'il
+// est dans les 3 premiers. Rend vrai si la voiture est gardée (la course ne la retire pas). Sans équipage (appel de la
+// cérémonie), seule la voiture est garée.
+function rspGarer(server, q, v, enLigne) {
+  var d = RAL.pod
+  if (!d) return false
+  var level = server.overworld(), g = RSPEC.podium.garage[q.place - 1], garee = false
+  if (g && v != null) {
+    var c = rspPod(g[0], 0.6, g[1])
+    rmtsPlacer(v, c[0], c[1], c[2], g[2])
+    try { rmtsPhares(v, true); rmtsPortes(v, true); rmtsCouper(v) } catch (e) { }
+    rspCmd(server, 'particle minecraft:poof ' + rspN(c[0]) + ' ' + rspN(c[1] + 0.4) + ' ' + rspN(c[2]) + ' 1.2 0.4 1.6 0.02 30 force')
+    garee = true
+  }
+  if (!enLigne.length) return garee
+  // la caméra part de l'est, loin de l'arche : les fusées de l'équipage suivant éclataient devant l'objectif
+  var plan = rspTrajet(level, [0, 1.5].map(e => ({ pts: [rspPod(4.5, 3.6 + e, -19), rspPod(2.6, 4.4 + e, -14.5), rspPod(0.9, 5.2 + e, -11)], regard: rspPod(0, 4.2, -2) })))
+  var texte = 'Arrivée : ' + rspRang(q.place) + ' en ' + ralChrono(q.fini) + '. Le podium commence quand tous les équipages sont là.'
+  var pas = enLigne.length > 1 ? Math.min(1.1, 2.2 / (enLigne.length - 1)) : 0, arche = rspPod(-4, 0, -23.5)
+  enLigne.forEach((p, j) => {
+    // les 3 premiers attendent devant leur marche, les autres dans les rangs du public ; tous tournés vers l'arche, pour
+    // voir arriver les suivants (le film vient de leur montrer le podium, et la cérémonie les retournera vers lui)
+    var c = g ? rspPod(RSPEC.podium.marches[q.place - 1][0] + (j - (enLigne.length - 1) / 2) * pas, 0, -5) : rspPlacePublic(d.public++)
+    rspCmd(server, 'tp ' + p.username + ' ' + rspN(c[0]) + ' ' + c[1] + ' ' + rspN(c[2]) + ' ' + rspN(Math.atan2(-(arche[0] - c[0]), arche[2] - c[2]) * 180 / Math.PI) + ' -4')
     var f = rspFilm()
-    f.plan(4.4, p1.pts, p1.regard)
-    f.ev.push({ t: 0.5, titre: titre, sur_titre: finis[0].membres.length > 1 ? 'Vainqueurs du rallye de la RN1' : 'Vainqueur du rallye de la RN1', sous_titre: 'Longoni · Coconi en ' + chrono, style: 'choc', duree: 3.6 })
-    f.ev.push({ t: 0.65, son: 'minecraft:ui.toast.challenge_complete', volume: 0.9, hauteur: 0.9 })
-    f.plan(6.2, p2.pts, p2.regard)
-    f.ev.push({ t: 4.9, carte: { titre: 'Le podium du rallye', lignes: lignes, icone: 'minecraft:gold_ingot' }, duree: 5.2 })
+    f.plan(3.6, plan.pts, plan.regard)
+    f.ev.push({ t: 0.4, texte: texte, duree: 3.0 })
     f.retour(p)
-    if (rspLancer(p, f) && f.t > duree) duree = f.t
+    rspLancer(p, f)
   })
-  // pendant le film : gestes des vainqueurs et des suivants, public, fusées
-  var gestes = () => surLigne.forEach(x => {
-    var p = ralJoueur(server, x[0])
-    if (p && typeof atheriaEmoteJouer === 'function') try { atheriaEmoteJouer(p, x[1] == 0 ? (Math.random() < 0.5 ? 'victoire' : 'victoire_2') : 'sp_applaudir', 110, 0) } catch (e) { }
+  return garee
+}
+
+// En attendant le podium, les équipages arrivés lisent en haut leur place et le temps qui reste aux autres, et à droite
+// le classement des arrivées, tenu à jour.
+function rspAttente(server, s, rangs) {
+  var arrives = rangs.filter(q => q.fini)
+  if (!arrives.length) return
+  var enCourse = rangs.length - arrives.length
+  arrives.forEach((q, k) => {
+    if (!q.rangee) return   // encore à bord : c'est la bannière d'arrivée qui est à l'écran
+    var l = arrives.map((x, i) => ({ r: '' + x.place, c: rspCouleurPlace(x.place - 1), n: rspNomCourt(x, 20), d: rspTemps(x.fini), moi: i == k }))
+    var barre = { q: 'barre', jeu: 'Rallye de la RN1', rang: rspRang(q.place), total: RALLYE.apresPremierSec, derriere: 'Ton temps : ' + rspTemps(q.fini),
+      devant: enCourse ? enCourse + ' en course' : 'Tous arrivés', obj: enCourse ? 'Podium quand tous sont là, ou à 0:00' : 'Le podium commence' }
+    if (enCourse) barre.reste = Math.max(0, RALLYE.apresPremierSec - (s - RAL.premierFini))
+    ralEnLigne(server, q).forEach(p => {
+      rspHud(p, barre)
+      rspHud(p, { q: 'classement', titre: 'Arrivées', mode: 'complet', l: l })
+    })
   })
-  server.scheduleInTicks(30, gestes)
-  server.scheduleInTicks(150, gestes)
-  for (var k = 0; k < 12; k++) (kk => server.scheduleInTicks(20 + kk * 14, () => {
-    try {
-      if (!RAL.on) return
-      rspFusee(server, D(5 + kk % 3 * 3, (kk % 2 ? 1 : -1) * (demi + 2 + kk % 3), 1), kk % 3 == 0 ? [16766720, 16777215] : kk % 3 == 1 ? [16711680, 16766720] : [65535, 16777215], kk % 2 ? 'star' : 'large_ball', 18 + kk % 4 * 3)
-      if (kk % 4 == 0 && RAL.public && RAL.public[4]) rspGesteGroupe(server, 4, 'joie', 1)
-    } catch (e) { }
+}
+
+// Les plans du film de la cérémonie, les mêmes pour tous. Mêmes règles que le film de la grille : point visé en l'air,
+// à moins de 48 blocs, sans bloc ni personnage sur la ligne de vue.
+function rspPlansPodium(level) {
+  var M = RSPEC.podium.marches
+  // la grue : de l'arche d'arrivée, par-dessus les voitures, vers le podium
+  var grue = rspTrajet(level, [0, 2, 4].map(e => ({ pts: [rspPod(-3, 16 + e, -29), rspPod(-2, 11.5 + e, -23), rspPod(-1, 8 + e, -17.5)], regard: rspPod(0, 4.5, -4) })))
+  var marche = M.map((m, k) => {
+    // les vainqueurs : de face, d'en bas, le trophée qui descend au-dessus d'eux
+    if (k == 0) return rspTrajet(level, [0, 0.8].map(e => ({ pts: [rspPod(0, 1.2 + e, -5.6), rspPod(0, 1.9 + e, -3.9)], regard: rspPod(0, 4.4, -1.6) })))
+    // les suivants : de trois quarts face, la caméra avance vers leur marche, le mur sombre du fond derrière eux
+    var c = m[0] > 0 ? 1 : -1
+    return rspTrajet(level, [0, 0.8].map(e => ({ pts: [rspPod(m[0] + c * 4.2, m[1] + 1.6 + e, -8.2), rspPod(m[0] + c * 2, m[1] + 1.5 + e, -5.6)], regard: rspPod(m[0], m[1] + 1.1, -1.4) })))
+  })
+  // l'affiche des vainqueurs : le titre du film couvre l'image de 19 % à 68 % de sa hauteur, alors la caméra vise haut
+  // et les vainqueurs tiennent entre 72 % et 89 %, sous le titre ; le mur et le ciel sont derrière lui
+  var affiche = rspTrajet(level, [0, 1].map(e => ({ pts: [rspPod(0, 3 + e, -12.2), rspPod(0, 2.7 + e, -10.4)], regard: rspPod(0, 8 + e, -1.6) })))
+  // le tour d'honneur : un arc devant le podium, les voitures et le public dans l'image
+  var tour = rspTrajet(level, [0, 2].map(e => ({ pts: [rspPod(11, 5.5 + e, -15), rspPod(0, 7 + e, -17.5), rspPod(-11, 5.5 + e, -15)], regard: rspPod(0, 3.5, -3) })))
+  return { grue: grue, marche: marche, affiche: affiche, tour: tour }
+}
+
+// L'écran des résultats (plein cadre, il se ferme seul) : une ligne par équipage classé, la sienne surlignée.
+function rspTableau(ctx, l, p, duree) {
+  var t = ralTrace(), km = ('' + Math.round(t.s[t.arrivee] / 100) / 10).replace('.', ','), nbFinis = l.filter(q => q.fini).length, premier = l.length && l[0].fini ? l[0].fini : 0
+  var lignes = l.slice(0, 16).map((q, k) => ({
+    r: '' + (k + 1), c: rspCouleurPlace(q.fini ? k : 9), n: rspNomCourt(q, 26), moi: q.membres.indexOf('' + p.username) >= 0,
+    v: q.fini ? rspTemps(q.fini) : ('' + Math.round(t.s[Math.max(0, Math.min(t.n - 1, q.idx))] / 100) / 10).replace('.', ',') + ' km',
+    e: q.fini ? (k && premier ? '+' + rspTemps(q.fini - premier) : '') : 'non arrivé'
+  }))
+  var rang = -1
+  ;(ctx.d.podium || []).forEach((g, i) => { if (g.indexOf('' + p.username) >= 0) rang = i })
+  var mien = l.filter(q => q.membres.indexOf('' + p.username) >= 0).length > 0
+  var recompense = rang >= 0 ? rspRang(rang + 1) + ' : ' + LIVE.points[rang] + ' points d\'honneur et ' + LIVE.bonsPresence + ' bons CAF' : mien ? LIVE.bonsPresence + ' bons CAF pour ta participation' : ''
+  rspHud(p, { q: 'resultats', titre: 'Rallye de la RN1', sous: 'Longoni · Coconi · ' + km + ' km · ' + nbFinis + ' sur ' + RAL.voitures.filter(q => q.membres.length).length + ' à l\'arrivée',
+    colonnes: ['Rang', 'Équipage', 'Temps', 'Écart'], l: lignes, recompense: recompense, duree: duree })
+}
+
+// La course est finie. Tous les équipages classés sont réunis au podium : les 3 premiers arrivés sur leur marche, les
+// autres face à eux. Le film appelle le 3e, le 2e puis le vainqueur ; l'écran des résultats le suit. Rend la durée du tout.
+function rspPodium(ctx, l) {
+  var server = ctx.server, level = server.overworld(), M = RSPEC.podium.marches, tableau = RSPEC.podium.tableau
+  RAL.voitures.forEach(q => rspBarreRetirer(server, q))
+  var finis = l.filter(q => q.fini && !q.abandon).slice(0, 3), tous = l.filter(q => !q.abandon)
+  var envoyerTableau = (p, apres) => [0, 30].forEach(plus => server.scheduleInTicks(apres + plus, () => {
+    // envoyé deux fois : si le film de ce joueur finit en retard, le premier envoi est refusé par son écran de film
+    try { if (RAL.on && RAL.phase == 'podium' && ralValide(p)) rspTableau(ctx, l, p, Math.max(4, Math.round(tableau - plus / 20))) } catch (e) { console.error('[Atheria rallye] résultats de ' + p.username + ' : ' + e) }
+  }))
+  // personne à l'arrivée : pas de cérémonie, chacun lit le classement là où il s'est arrêté
+  if (!finis.length) {
+    tous.forEach(q => ralEnLigne(server, q).forEach(p => envoyerTableau(p, 20)))
+    return tableau + 1
+  }
+  if (!RAL.pod) rspPodiumDecor(server)   // personne n'était passé assez près de l'arrivée pour le faire poser
+  var d = RAL.pod, n = finis.length, rangPublic = 0
+  // tout le monde descend ; les voitures restées sur la route sont retirées (celles du podium restent garées)
+  tous.forEach(q => {
+    var enLigne = ralEnLigne(server, q), k = finis.indexOf(q)
+    enLigne.forEach(p => { rmtsFaireDescendre(p); try { if (typeof ralBonusNettoyer === 'function') ralBonusNettoyer(p) } catch (e) { } })
+    if (!q.rangee) {
+      q.rangee = true
+      var garee = false
+      try { if (q.fini) garee = rspGarer(server, q, ralV(server, q), []) } catch (e) { console.error('[Atheria rallye] voiture au podium : ' + e) }
+      if (!garee) ralRetirerVoiture(server, q)
+    }
+    q.cer = 1   // la course protège ces joueurs jusqu'à la fin, même sans voiture
+    enLigne.forEach((p, j) => {
+      var c = k < 0 ? rspPlacePublic(rangPublic++) : rspPod(M[k][0] + (enLigne.length > 1 ? (j % 2 ? 0.7 : -0.7) : 0), d.ok ? M[k][1] : 0, enLigne.length > 2 ? (j < 2 ? -0.55 : 0.45) : -0.1)
+      rspCmd(server, 'tp ' + p.username + ' ' + rspN(c[0]) + ' ' + c[1] + ' ' + rspN(c[2]) + ' ' + (k < 0 ? 0 : 180) + ' 0')
+    })
+  })
+  // le film : les mêmes plans et les mêmes temps pour tous ; seul le retour dans les yeux change
+  var plans = rspPlansPodium(level), T = [], t = 4.6
+  for (var k = n - 1; k >= 1; k--) { T[k] = t; t += 4.4 }
+  T[0] = t
+  var tAffiche = t + 3, tTour = t + 7.6, noms = finis[0].membres.join(' et '), nbFinis = l.filter(q => q.fini).length
+  var titre = noms.length <= 26 ? noms.toUpperCase() : 'ÉQUIPAGE N° ' + finis[0].n
+  var duree = 0, c0 = rspPod(), r2 = RSPEC.filmPodiumRayon * RSPEC.filmPodiumRayon
+  server.players.forEach(p => {
+    if (!ralValide(p) || (p.x - c0[0]) * (p.x - c0[0]) + (p.z - c0[2]) * (p.z - c0[2]) > r2) return
+    var f = rspFilm()
+    f.debutNoir = true   // les joueurs viennent d'être déplacés : l'image s'ouvre sur le podium
+    f.plan(4.6, plans.grue.pts, plans.grue.regard)
+    f.ev.push({ t: 0.25, son: 'minecraft:event.raid.horn', volume: 0.6, hauteur: 1.1 })   // 0,6 au plus : l'intro de la musique démarre
+    f.ev.push({ t: 0.7, titre: 'LE PODIUM', sur_titre: 'Rallye de la RN1 · carrefour de Coconi', sous_titre: nbFinis + (nbFinis > 1 ? ' équipages à l\'arrivée' : ' équipage à l\'arrivée'), style: 'choc', duree: 3.4 })
+    for (var k = n - 1; k >= 1; k--) {
+      f.plan(4.4, plans.marche[k].pts, plans.marche[k].regard)
+      f.ev.push({ t: T[k] + 0.45, son: 'minecraft:block.beacon.activate', volume: 0.8, hauteur: 1.3 })
+      f.ev.push({ t: T[k] + 0.5, texte: 'PAF, haut-parleur : ' + rspRang(k + 1) + ' place, l\'équipage n° ' + finis[k].n + '. ' + finis[k].membres.join(' et ') + ', en ' + ralChrono(finis[k].fini) + '.', duree: 3.6 })
+    }
+    // les vainqueurs en 2 plans : d'en bas pendant que le trophée descend, puis l'affiche, où le titre ne cache personne
+    // (le film rétrécit le sous-titre à la largeur du titre : sous un nom court, il est raccourci pour rester lisible)
+    f.plan(3, plans.marche[0].pts, plans.marche[0].regard)
+    f.ev.push({ t: T[0] + 0.4, texte: 'PAF, haut-parleur : et les vainqueurs du rallye de la RN1, l\'équipage n° ' + finis[0].n + '.', duree: 2.3 })
+    f.plan(4.6, plans.affiche.pts, plans.affiche.regard)
+    f.ev.push({ t: tAffiche + 0.3, titre: titre, sur_titre: finis[0].membres.length > 1 ? 'Vainqueurs du rallye de la RN1' : 'Vainqueur du rallye de la RN1', sous_titre: (titre.length >= 10 ? 'Longoni · Coconi en ' : 'en ') + ralChrono(finis[0].fini), style: 'choc', duree: 4 })
+    f.ev.push({ t: tAffiche + 0.45, son: 'minecraft:ui.toast.challenge_complete', volume: 0.9, hauteur: 0.9 })
+    f.plan(6.4, plans.tour.pts, plans.tour.regard)
+    f.ev.push({ t: tTour + 0.6, texte: 'PAF, haut-parleur : merci à tous les équipages. La RN1 est rendue à la circulation.', duree: 4.8 })
+    // sur une marche, le retour en douceur vers les yeux traverserait le mur du fond (du décor sans matière) : l'image
+    // se ferme et s'ouvre sur la vue du joueur ; dans le public, le retour en douceur est gardé
+    if (finis.some(q => q.membres.indexOf('' + p.username) >= 0)) f.noir(); else f.retour(p)
+    var vu = rspLancer(p, f)
+    if (vu && f.t > duree) duree = f.t
+    envoyerTableau(p, vu ? Math.round((1.2 + f.t) * 20) + 8 : 40)
+    // Musique du podium (client_scripts/atheria_sons.js) : l'intro repart pour que sa chute tombe sur les vainqueurs,
+    // r secondes après cet envoi ; le dernier coup du morceau part à la fin du film.
+    ralMusique(p, 'rallye_podium', 1.2 + T[0])
+    server.scheduleInTicks(Math.round((1.2 + f.t) * 20), () => { if (RAL.on && RAL.phase == 'podium' && ralValide(p)) ralMusique(p, 'rallye_podium_fin') })
+  })
+  // pendant le film, sur le terrain : chaque action tombe sur son plan (le film commence 1,2 s après son envoi)
+  var a = (sec, fn) => server.scheduleInTicks(Math.round((1.2 + sec) * 20), () => { try { if (RAL.on && RAL.phase == 'podium') fn() } catch (e) { console.error('[Atheria rallye] cérémonie : ' + e) } })
+  var geste = (k, emotes) => ralEnLigne(server, finis[k]).forEach(p => { try { if (typeof atheriaEmoteJouer === 'function') atheriaEmoteJouer(p, emotes[Math.floor(Math.random() * emotes.length)], 110, 0) } catch (e) { } })
+  var couleurs = [[16766720, 16777215], [12632256, 16777215], [13467442, 16766720]]
+  // le trophée attend là-haut, hors de l'image, et descend pour les vainqueurs
+  d.pause = RAL.s + Math.ceil(1.2 + T[0]) + 4
+  rspCmd(server, 'execute as ' + rspSelTrophee() + ' at @s run tp @s ~ ~14 ~')
+  for (var k = n - 1; k >= 1; k--) (kk => a(T[kk] + 0.5, () => {
+    rspFaisceau(server, kk, M[kk][4])
+    geste(kk, ['sp_applaudir', 'sp_grand_salut', 'sp_faire_signe'])
+    rspGesteGroupe(server, 4, 'joie', 1)
+    ;[-1.2, 1.2].forEach(x => rspFusee(server, rspPod(M[kk][0] + x, 1, 3.4), couleurs[kk], 'burst', 14))
+    rspJets(server, M[kk][0] > 0 ? [1.6, 5.6] : [-5.6, -1.6], 2)
   }))(k)
-  return duree
+  a(T[0] + 0.3, () => {
+    var c = rspPod(0, RSPEC.podium.tropheeHaut + 1.4, 0)
+    rspFaisceau(server, 0, M[0][4])
+    rspCmd(server, 'execute as ' + rspSelTrophee() + ' run data merge entity @s {teleport_duration:50}')
+    rspCmd(server, 'execute as ' + rspSelTrophee() + ' at @s run tp @s ~ ~-14 ~ ~120 ~')
+    rspCmd(server, 'particle minecraft:flash ' + rspN(c[0]) + ' ' + rspN(c[1]) + ' ' + rspN(c[2]) + ' 0 0 0 0 1 force')
+    rspSon(server, c, 'minecraft:item.goat_horn.sound.1', 120, 1.4, 1)
+    geste(0, ['victoire', 'victoire_2'])
+    rspGesteGroupe(server, 4, 'joie', 1)
+    rspJets(server, [-5.6, -1.6, 1.6, 5.6], 2.6)
+  })
+  var trophee = (duree, dy) => {
+    rspCmd(server, 'execute as ' + rspSelTrophee() + ' run data merge entity @s {teleport_duration:' + duree + '}')
+    if (dy) rspCmd(server, 'execute as ' + rspSelTrophee() + ' at @s run tp @s ~ ~' + dy + ' ~')
+  }
+  a(tAffiche, () => trophee(8, 6))
+  a(tAffiche + 0.6, () => { trophee(22, 0); geste(0, ['victoire', 'victoire_2']); rspJets(server, [-5.6, -1.6, 1.6, 5.6], 3.4) })
+  a(tTour - 0.1, () => trophee(8, -6))
+  a(tTour + 0.5, () => trophee(22, 0))
+  // confettis sur les vainqueurs, puis le bouquet pendant le tour d'honneur
+  var papiers = ['yellow', 'red', 'white', 'light_blue', 'lime']
+  for (var k = 0; k < 10; k++) (kk => a(T[0] + 0.9 + kk * 0.6, () => {
+    var c = rspPod(0, 8.5, -0.8)
+    rspCmd(server, 'particle minecraft:falling_dust{block_state:{Name:"minecraft:' + papiers[kk % papiers.length] + '_concrete_powder"}} ' + rspN(c[0]) + ' ' + rspN(c[1]) + ' ' + rspN(c[2]) + ' 3.2 0.3 1.4 0 45 force')
+  }))(k)
+  for (var k = 0; k < 14; k++) (kk => a(tTour + 0.3 + kk * 0.4, () => {
+    rspFusee(server, rspPod((kk * 5 % 7 - 3) * 2, 1, 3.6 + kk % 2 * 1.6), kk % 3 == 0 ? [16766720, 16777215] : kk % 3 == 1 ? [16711680, 16766720] : [65535, 16777215], kk % 2 ? 'star' : 'large_ball', 18 + kk % 4 * 3)
+    if (kk % 5 == 0) { rspGesteGroupe(server, 4, 'joie', 1); for (var j = 0; j < n; j++) geste(j, j ? ['sp_applaudir', 'sp_faire_signe'] : ['victoire', 'victoire_2']) }
+  }))(k)
+  return (duree ? 1.2 + duree : 2) + 0.4 + tableau
+}
+
+// Chaque seconde de la cérémonie.
+function rspPodiumSeconde(ctx, s) {
+  rspPodiumAnimer(ctx.server, s)
+  if (s % 5 == 1) rspGesteGroupe(ctx.server, 4, 'joie', 0.8)
 }
 
 function rspFin(server) {
@@ -521,6 +833,8 @@ function rspFin(server) {
     server.runCommandSilent('bossbar remove atheria:ral_depart')
     ;(RAL.voitures || []).forEach(q => { server.runCommandSilent('bossbar remove atheria:ral_q' + q.n); server.runCommandSilent('tag @a[tag=ral_q' + q.n + '] remove ral_q' + q.n) })
   } catch (e) { console.error('[Atheria rallye] retrait des barres : ' + e) }
+  // barre d'attente, classement, écran des résultats encore ouvert : tout est retiré
+  try { server.players.forEach(p => rspHud(p, { q: 'fin' })) } catch (e) { console.error('[Atheria rallye] retrait des interfaces : ' + e) }
 }
 
 // Connexion : une étiquette de barre restée d'une course précédente est retirée (le joueur s'était déconnecté en course).
