@@ -1295,6 +1295,28 @@ function siegePorteFermer(server) {
     console.info('[Atheria siège] porte du district : ouverte au lancement, refermée')
   } catch (e) { console.error('[Atheria siège] porte du district, fermeture : ' + e) }
 }
+// Ses 2 battants tiennent chacun par une colle Create de 6 x 4 blocs. Banc C du 25/12 : colles d'un seul bloc de haut,
+// la porte « fermée » ne bougeait que sa rangée du bas (la pose du jour 1, dans atheria_ouverture.js, ne passe qu'une fois).
+// 8 s après le lancement, porte arrêtée et entités chargées : sans 2 colles entières, la fonction de pose du datapack la
+// remet (ouverte, puis son mécanisme la ferme en 6 s, pendant le film d'entrée). Banc C : 0 entière, 2 abîmées, reposée,
+// fermée en entier 5 s plus tard, intacte après la victoire et la remise de la carte, puis ouverte et refermée au bouton.
+function siegePorteColles(server, reste) {
+  try {
+    if (!SIEGE_VIF.actif || !server.functions.get('atheria_porte:poser').isPresent()) return
+    var level = server.overworld(), CP = Java.loadClass('net.minecraft.world.level.ChunkPos')
+    var charge = [154, 155, 156].every(cx => level.areEntitiesLoaded(CP.asLong(cx, -186)) && level.areEntitiesLoaded(CP.asLong(cx, -185)))
+    var entieres = 0, abimees = 0, bouge = 0
+    if (charge) level.getEntitiesWithin(AABB.of(2464, 62, -2962, 2509, 75, -2951)).forEach(e => {
+      var t = '' + e.type, b = e.boundingBox
+      if (t == 'create:super_glue') { if (b.maxY - b.minY >= 4 && b.maxX - b.minX >= 6) entieres++; else abimees++ }
+      else if (t.indexOf('contraption') >= 0) bouge++
+    })
+    if (!charge || bouge) { if (reste > 1) server.scheduleInTicks(60, () => siegePorteColles(server, reste - 1)); return }
+    if (entieres == 2 && !abimees) return
+    server.runCommandSilent('function atheria_porte:poser')
+    console.warn('[Atheria siège] porte du district : ' + entieres + ' colle(s) entière(s), ' + abimees + ' abîmée(s) : reposée par sa fonction')
+  } catch (e) { console.error('[Atheria siège] porte du district, colles : ' + e) }
+}
 // renvoie le nombre de blocs remis (-1 si la photo n'a pas pu être lue)
 function siegeCarteRemettre(server, cle, yHaut) {
   var pd = server.persistentData
@@ -1365,6 +1387,7 @@ function siegeDebut(ctx) {
   siegeMetaEcrire(server, m)
   siegeForcer(server, true)
   siegePorteFermer(server)
+  server.scheduleInTicks(160, () => siegePorteColles(server, 4))
   siegeCartePhoto(server)
   d.gardes = siegeGardes(ctx)
   d.barreVue = null; d.bbPorte = null; d.bbBoss = null
