@@ -237,7 +237,7 @@ ServerEvents.tick(event => {
   for (var i = 0; i < pl.size(); i++) {
     if (i % QAUTO.periode != t) continue
     var p = pl.get(i)
-    if (p.isSpectator()) continue
+    if (p.isSpectator() || p.persistentData.contains('atheria_tournoi_sac')) continue   // sac du tournoi mis de côté : on attend qu'il soit rendu
     try { qautoJoueur(p) } catch (e) { console.error('[Atheria quêtes auto] ' + p.username + ' : ' + e) }
     try { qautoJalons(p) } catch (e) { console.error('[Atheria quêtes auto] jalons ' + p.username + ' : ' + e) }
     if (server.tickCount % 600 == t) try { qautoReclamer(p) } catch (e) { console.error('[Atheria quêtes auto] récompenses ' + p.username + ' : ' + e) }

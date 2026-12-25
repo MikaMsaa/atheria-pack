@@ -498,6 +498,7 @@ function atheriaTraqueMeurtre(victime, src) {
 PlayerEvents.loggedOut(event => {
   var p = event.player, server = p.server, nom = p.username
   try { if (!server.isRunning()) return } catch (x) {}
+  if (('' + p.level.dimension) === 'atheria_arene:arene') return   // tournoi : pas de fuite
   var now = Date.now(), e = atheriaTraqueEtat(server)
   delete TRAQUE.hud[nom]
   if (now - (TRAQUE.abandons[nom] || 0) < 5000) return           // déjà compté comme une élimination
