@@ -24,7 +24,12 @@ var PNJVIE = {
         [2412.5, 67, -2765.5, 90, 'sp_fouiller_dans_un_tas', 90], // le tonneau près de la case
         [2413.5, 67, -2762.5, 45, 'balayer', 120]                 // sa place, devant la case 0
       ],
-      accueil: { rayon: 12, sauf: 'bakoutoubo_rencontre', dialogue: 'bakoutoubo', signe: 'sp_faire_signe' },
+      // 25/12 (Mika : « je n'aime pas que Bakoutoubo vienne devant la porte du joueur, il y en aura plusieurs qui voudront
+      // interagir avec lui ») : il ne va plus vers personne. Il vit au milieu de l'allée du hameau, là où le chien mène
+      // (atheria_accueil, « bakoutoubo » = 2412.5 67 -2761.5) ; chaque nouveau qui sort de sa case et s'approche à 4,5 blocs (sa routine va du feu au tonneau)
+      // reçoit son propre dialogue, même si d'autres lui parlent déjà (une session Récit par joueur).
+      // 4,5 blocs et pas 8 : accueilli de loin (6 blocs, essai PC du 25/12), il n'était qu'une petite silhouette derrière le dos du joueur.
+      accueil: { rayon: 4.5, reste: true, sauf: 'bakoutoubo_rencontre', dialogue: 'bakoutoubo', signe: 'sp_faire_signe' },
       adieu: { distance: 9, geste: 'sp_au_revoir' }
     },
     // Porte RN1 de Longoni : il fait les cent pas devant la guérite, arrête les nouveaux venus, se méfie des armes
@@ -255,6 +260,27 @@ ItemEvents.entityInteracted(event => {
   } catch (x) {}
 })
 
+// le joueur est-il encore dans une cabane du hameau (atheria_ouverture.js) ?
+function vieDansCase(p) {
+  try { return typeof OUV == 'object' && OUV.cabanes.some(c => ouvDansCabane(p, c)) } catch (x) { return false }
+}
+
+// accueil sans approche : le plus proche des nouveaux à portée, vu, sorti de sa case et libre, reçoit son dialogue
+function vieAccueilSurPlace(server, f, st, e, proches) {
+  var nouveau = null, nd = 1e9
+  proches.forEach(p => {
+    if (p.tags.contains(f.accueil.sauf) || st.salues[p.username] || !vieDisponible(p) || vieEnDialogue(p) || vieDansCase(p)) return
+    var d = p.distanceToSqr(e)
+    if (d < f.accueil.rayon * f.accueil.rayon && d < nd && vieVoit(e, p)) { nd = d; nouveau = p }
+  })
+  if (!nouveau) return
+  st.salues[nouveau.username] = true
+  vieArreter(e); vieRegarderVers(e, nouveau); vieGeste(e, f.accueil.signe, 40)
+  console.info('[PNJVIE] ' + f.accueil.dialogue + ' accueille sur place ' + nouveau.username)
+  server.runCommandSilent('execute as ' + nouveau.username + ' at @s anchored eyes run tp @s ~ ~ ~ facing entity ' + vieUuid(e) + ' eyes')
+  server.runCommandSilent('recit dialogue ' + f.accueil.dialogue + ' ' + nouveau.username + ' ' + vieUuid(e))
+}
+
 function vieTour(server) {
   var level = server.overworld(), joueurs = []
   server.players.forEach(p => { if (String(p.level.dimension) == 'minecraft:overworld') joueurs.push(p) })
@@ -270,6 +296,9 @@ function vieTour(server) {
     if (!e) return
     if (!f.routine) vieAutoRoutine(level, f)
 
+    // accueil sur place (fiche « reste ») : il ne bouge pas vers le joueur ; un nouveau par passage (toutes les 0,5 s)
+    if (f.accueil && f.accueil.reste) vieAccueilSurPlace(server, f, st, e, proches)
+
     // 19/12 (Mika : « bug de caméra quand on interagit avec Bakoutoubo depuis une case ») : un joueur lui parle, dialogue
     // ouvert au clic pendant sa routine. Il repartait vers son point suivant au milieu de la conversation et la caméra
     // du dialogue le suivait à travers les murs. Tant qu'un joueur tout proche est en dialogue, il reste et le regarde.
@@ -280,7 +309,7 @@ function vieTour(server) {
     }
 
     // accueil : le joueur le plus proche qui ne l'a jamais rencontré
-    if (f.accueil && (st.mode == 'routine' || st.mode == 'retour')) {
+    if (f.accueil && !f.accueil.reste && (st.mode == 'routine' || st.mode == 'retour')) {
       var nouveau = null, nd = 1e9
       proches.forEach(p => {
         if (p.tags.contains(f.accueil.sauf) || st.salues[p.username] || !vieDisponible(p)) return
