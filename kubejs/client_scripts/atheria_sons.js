@@ -446,9 +446,13 @@ ClientEvents.tick(event => {
     return
   }
   var t = ++s.tick
-  if (s.monde !== mc.level) {
-    if (s.monde) s.mondeChange = t
-    s.monde = mc.level
+  // un nouveau monde = un nouvel objet (changement de dimension) ; son numéro d'objet se compare sans dépendre de la
+  // façon dont KubeJS compare deux objets Java
+  var monde = 0
+  try { monde = mc.level.hashCode() } catch (e) { }
+  if (s.monde !== monde) {
+    if (s.monde != null) s.mondeChange = t
+    s.monde = monde
     // la vie de l'île (chiens, roussettes, gouttes du toit) ne s'entend que sur l'île, pas dans l'arène du tournoi
     try { var dim = '' + mc.level.dimension; if (!/^[a-z0-9_.-]+:[a-z0-9_.\/-]+$/.test(dim)) dim = '' + mc.level.dimension().location(); s.horsIle = dim != 'minecraft:overworld' } catch (e) { s.horsIle = false }
   }
