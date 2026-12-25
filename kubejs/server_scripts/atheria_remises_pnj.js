@@ -237,6 +237,26 @@ function remisesQuetesManuelles() {
   return m
 }
 
+// Contrats répétables livrés à un PNJ : le bouton « Valider » du carnet les prenait de n'importe où (banc 25/12 : un colis
+// gratuit d'Eniy validé devant son étal, 15 bons sans le trajet) et gardait un 2e lot sans le payer. « task_screen_only »
+// ferme ce bouton ; la livraison au PNJ, elle, remplit la tâche comme avant. Posé au démarrage, juste après la lecture des
+// quêtes (ServerEvents.loaded passe avant) : le carnet des joueurs reçoit ce réglage à leur connexion.
+NativeEvents.onEvent(Java.loadClass('net.neoforged.bus.api.EventPriority').LOWEST, 'net.neoforged.neoforge.event.server.ServerStartedEvent', event => {
+  try {
+    var m = remisesQuetesManuelles(), acces = event.server.registryAccess(), n = 0
+    var Tag = Java.loadClass('net.minecraft.nbt.CompoundTag')
+    remisesJ().F.INSTANCE.collect(qautoJ().ItemTask).forEach(t => {
+      if (!t.consumesResources() || !t.getQuest().canBeRepeated() || !m[String(t.getQuest().getCodeString())]) return
+      var nbt = new Tag()
+      t.writeData(nbt, acces)
+      nbt.putBoolean('task_screen_only', true)
+      t.readData(nbt, acces)
+      n++
+    })
+    console.info('[Atheria remise] ' + n + ' tâches de contrats remises seulement aux PNJ')
+  } catch (e) { console.error('[Atheria remise] contrats remis seulement aux PNJ : ' + e) }
+})
+
 // ce que la quête attend encore, si le joueur porte TOUT ce qui manque (sinon null) ; les tâches sans objet doivent être faites
 function remiseLivraisonReste(p, td, q, sources) {
   if (td.isCompleted(q) || !td.canStartTasks(q)) return null
