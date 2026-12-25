@@ -41,7 +41,7 @@ var CHM = {
   phases: [0, 40, 70, 110],                  // minutes (format en cours, posé par chmFormat)
   // /chm format : « long » = le récit (2 h), « court » = la même nuit resserrée. pirogue : minute où elle accoste
   formats: { long: { phases: [0, 40, 70, 110], pirogue: 95 }, court: { phases: [0, 20, 40, 75], pirogue: 62 } },
-  format: 'long',
+  format: 'court',   // 75 min (arbitrage du 25/12) ; /chm format long remet 110 min pour la nuit suivante
   // prolongation : à l'aube, une prise de Hajar en cours se joue jusqu'au bout (au plus prolongeSec)
   prolongeSec: 60,
   // camps : couleur d'équipe, poussière, point de retour (y pris au sol). Chaque retour est au sol, à 35-45 blocs d'une

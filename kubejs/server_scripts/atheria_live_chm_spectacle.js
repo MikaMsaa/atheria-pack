@@ -210,6 +210,28 @@ function chmsDecor(ctx) {
   var h = chmPremier(ctx, 'chm_hajar')
   if (h && !h.isGlowing()) { h.setGlowing(true); chmsHajarCouleur(ctx, ctx.d.tient) }
 }
+// ---------- le moniteur de Hajar : l'identité propre à cette nuit (hôpital et contagion, demande de Mika du 25/12) ----------
+// Son pouls se lit sur le tableau de l'épreuve et au-dessus d'elle (son nom, visible à travers les murs), et s'entend
+// pendant une prise. (Un panneau « moniteur » flottant a été essayé au banc : caché par les lustres de la salle.)
+function chmsPouls(d, sec) {
+  var base = d.prise ? 98 + Math.round(58 * Math.min(1, d.prise.s / CHM.tenirSec)) : d.tient ? 76 : 68
+  return base + (sec * 7) % 5 - 2
+}
+// chaque seconde de la phase de Hajar : son pouls à jour au-dessus d'elle, et son cœur qui s'entend près d'elle pendant
+// une prise (2 battements par seconde passé la moitié)
+function chmsMoniteurSec(ctx, sec, joueurs) {
+  var d = ctx.d, s = ctx.server
+  var h = chmPremier(ctx, 'chm_hajar')
+  if (!h) return
+  try { h.setCustomName(Text.white('Hajar · ' + chmsPouls(d, sec) + ' bpm')) } catch (e) { }
+  if (!d.prise) return
+  var vite = d.prise.s * 2 >= CHM.tenirSec
+  joueurs.forEach(p => {
+    if (p.distanceToSqr(h) > 196) return
+    chmsSon(s, p, 'minecraft:entity.warden.heartbeat', 1, vite ? 1.15 : 1)
+    if (vite) s.scheduleInTicks(10, () => chmsSon(s, p, 'minecraft:entity.warden.heartbeat', 1, 1.15))
+  })
+}
 function chmsHajarCouleur(ctx, camp) {
   ctx.server.runCommandSilent(camp ? 'team join chm_' + camp + ' @e[type=easy_npc:humanoid,tag=chm_hajar,tag=' + ctx.marque + ']' : 'team leave @e[type=easy_npc:humanoid,tag=chm_hajar,tag=' + ctx.marque + ']')
 }
@@ -224,10 +246,23 @@ function chmsHeli(ctx, camp) {
     s.runCommandSilent(pre + sel('chms_r_heli_h') + ' {start_interpolation:0,interpolation_duration:30,' + chmsForme(2.2, 96) + '}')
   })
 }
-function chmsFusee(server, x, y, z, couleur) {
+// les feux des honneurs, au-dessus du toit (plan « tourSud ») : 1 fusée de cuivre pour la 3e place, 2 étoiles d'argent pour
+// la 2e, un bouquet de 6 boules d'or et la pulsation du faisceau pour la 1re
+function chmsHonneursFeux(ctx) {
+  var s = ctx.server, T = CHMS.honneursT, H = CHMS.heliport, g = ctx.d.gagnant
+  if (!T) return
+  var a = (quand, f) => s.scheduleInTicks(Math.max(1, Math.round(quand * 20)), () => { try { if (chmsNuit(s)) f() } catch (e) { console.warn('[Atheria CHM] feux des honneurs : ' + e) } })
+  if (T.t3 != null) a(T.t3 + 0.2, () => chmsFusee(s, H[0], H[1] + 6, H[2] + 6, 13467442, 'small_ball'))
+  if (T.t2 != null) [-6, 6].forEach((dx, i) => a(T.t2 + 0.2 + i * 0.3, () => chmsFusee(s, H[0] + dx, H[1] + 7, H[2] + 6, 12632256, 'star')))
+  if (T.t1 != null) {
+    ;[-10, -6, -2, 2, 6, 10].forEach((dx, i) => a(T.t1 + 0.2 + i * 0.25, () => chmsFusee(s, H[0] + dx, H[1] + 8 + (i % 2) * 2, H[2] + 5, 16766720, 'large_ball')))
+    a(T.t1 + 0.2, () => chmsHeli(ctx, g))
+  }
+}
+function chmsFusee(server, x, y, z, couleur, forme) {
   server.runCommandSilent('execute in minecraft:overworld run summon minecraft:firework_rocket ' + x.toFixed(1) + ' ' + y.toFixed(1) + ' ' + z.toFixed(1) +
     ' {LifeTime:' + (14 + Math.floor(Math.random() * 10)) + ',FireworksItem:{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{flight_duration:1,explosions:[{shape:"' +
-    (Math.random() < 0.5 ? 'large_ball' : 'star') + '",has_twinkle:1b,has_trail:1b,colors:[I;' + couleur + '],fade_colors:[I;16777215]}]}}}}')
+    (forme || (Math.random() < 0.5 ? 'large_ball' : 'star')) + '",has_twinkle:1b,has_trail:1b,colors:[I;' + couleur + '],fade_colors:[I;16777215]}]}}}}')
 }
 // tronçons des points de rassemblement gardés chargés pendant la nuit (le décor ne se dédouble pas au rechargement)
 function chmsCharges(s, op) {
@@ -414,7 +449,6 @@ function chmsHonneurs(ctx) {
   Object.keys(d.morts || {}).forEach(k => { if (d.morts[k] > mx) { mx = d.morts[k]; flop = k } })
   if (flop) l.push('FlopMan : ' + flop + ', ' + mx + (mx > 1 ? ' morts.' : ' mort.'))
   var top = Object.keys(sc).filter(k => sc[k] > 0).sort((a, b) => sc[b] - sc[a])
-  if (top.length) l.push('Meilleur combattant : ' + top[0] + ', ' + sc[top[0]] + ' points.')
   return { lignes: l, top: top }
 }
 // l'aube : le jour se lève depuis le toit, le camp gagnant et son épilogue, les honneurs
@@ -431,9 +465,32 @@ function chmsFilmAube(ctx, p, honneurs) {
   f.ev.push({ t: t + 0.55, son: 'minecraft:ui.toast.challenge_complete', volume: 0.9, hauteur: 0.8 })
   var quand = t + 4.8
   ph.forEach((x, i) => { f.ev.push({ t: lcR(quand), texte: x, duree: lcR(durees[i]) }); quand += durees[i] + 0.2 })
-  if (honneurs.lignes.length) {
-    t = chmsTemps(f, p, 7, chmsPlan(p, CHMS.plans.tourSud))
-    f.ev.push({ t: t + 0.2, carte: { titre: 'Les honneurs de la nuit', lignes: honneurs.lignes, icone: 'minecraft:totem_of_undying' }, duree: 6.6 })
+  // les meilleurs combattants : une mise en scène par place (Mika 25/12 : pas trois fois la même animation).
+  // 3e : carte de cuivre et cloche grave ; 2e : carte de fer et carillon ; 1er : son nom en grand titre. Les fusées de
+  // chaque place partent dans le monde au même instant du film (chmsHonneursFeux)
+  var top = honneurs.top, sc = ctx.etat.scores || {}, n3 = top.length >= 3, n2 = top.length >= 2
+  var dH = (n3 ? 3.4 : 0) + (n2 ? 3.4 : 0) + (top.length ? 5.2 : 0) + (honneurs.lignes.length ? 6 : 0)
+  if (dH) {
+    t = chmsTemps(f, p, dH + 0.6, chmsPlan(p, CHMS.plans.tourSud))
+    var q = t + 0.3
+    CHMS.honneursT = { t3: n3 ? q : null, t2: n2 ? q + (n3 ? 3.4 : 0) : null, t1: top.length ? q + (n3 ? 3.4 : 0) + (n2 ? 3.4 : 0) : null }
+    if (n3) {
+      f.ev.push({ t: lcR(q), carte: { titre: '3e place : ' + top[2], lignes: [sc[top[2]] + ' points'], icone: 'minecraft:copper_ingot' }, duree: 3 })
+      f.ev.push({ t: lcR(q + 0.1), son: 'minecraft:block.bell.use', volume: 0.7, hauteur: 0.6 })
+      q += 3.4
+    }
+    if (n2) {
+      f.ev.push({ t: lcR(q), carte: { titre: '2e place : ' + top[1], lignes: [sc[top[1]] + ' points'], icone: 'minecraft:iron_ingot' }, duree: 3 })
+      f.ev.push({ t: lcR(q + 0.1), son: 'minecraft:block.note_block.chime', volume: 0.9, hauteur: 0.9 })
+      f.ev.push({ t: lcR(q + 0.35), son: 'minecraft:block.note_block.chime', volume: 0.9, hauteur: 1.2 })
+      q += 3.4
+    }
+    if (top.length) {
+      f.ev.push({ t: lcR(q), titre: top[0], sur_titre: 'Meilleur combattant de la nuit', sous_titre: sc[top[0]] + ' points', duree: 4.6 })
+      f.ev.push({ t: lcR(q + 0.15), son: 'minecraft:ui.toast.challenge_complete', volume: 1, hauteur: 1 })
+      q += 5.2
+    }
+    if (honneurs.lignes.length) f.ev.push({ t: lcR(q), carte: { titre: 'Les honneurs de la nuit', lignes: honneurs.lignes, icone: 'minecraft:totem_of_undying' }, duree: 5.6 })
   }
   return chmsLancer(p, f)
 }
@@ -490,7 +547,7 @@ function chmsInterfaces(ctx, sec) {
     chmsHud(p, { q: 'barre', jeu: jeu, reste: reste, total: total, rang: r >= 0 ? (r + 1) + '/' + rangs.length : '', devant: devant,
       derriere: d.phase == 1 ? (c ? 'Ton camp : ' + chmsCombien(effectifs[c]) : '') : c == 'mer' && d.phase == 3 ? derriereMer : derriere,
       obj: chmsObjectif(ctx, p, c, sec), reperes: reperes, points: points })
-    chmsHud(p, { q: 'classement', titre: d.phase >= 3 ? 'Hajar' : 'Camps', mode: 'complet',
+    chmsHud(p, { q: 'classement', titre: d.phase >= 3 ? 'Hajar · ' + chmsPouls(d, sec) + ' bpm' : 'Camps', mode: 'complet',
       l: camps.map((x, i) => ({ r: '' + (i + 1), c: CHMS.hex[x.c], n: CHM.camps[x.c].court, moi: x.c == c,
         d: d.phase >= 3 ? (x.c == d.tient ? 'tient · ' : '') + chmsMmss(x.tenue) : x.pts + ' pts' })) })
   })
@@ -547,6 +604,7 @@ function chmsPhase(ctx, n) {
   if (n == 3) chmJoueurs(ctx).forEach(p => { if (p.isAlive()) chmsFilmHajar(ctx, p) })
   if (n == 4) {
     var honneurs = chmsHonneurs(ctx)
+    CHMS.honneursT = null
     chmsDecor(ctx)
     chmsHeli(ctx, d.gagnant)
     chmsHajarCouleur(ctx, d.gagnant)
@@ -556,6 +614,7 @@ function chmsPhase(ctx, n) {
       var t = chmsFilmAube(ctx, p, honneurs)
       if (t > duree) duree = t
     })
+    chmsHonneursFeux(ctx)
     duree = Math.ceil(Math.max(duree, 14)) + 1
   }
   return duree
@@ -568,7 +627,8 @@ function chmsSeconde(ctx, sec, joueurs) {
   // l'aube : feux d'artifice au-dessus de l'héliport (et de la pirogue si la Mer l'emporte), à la couleur du camp gagnant
   if (d.aube != null) {
     var k = sec - d.aube, H = CHMS.heliport, g = d.gagnant
-    if (g && k >= 8 && k % 2 == 0) {
+    var T = CHMS.honneursT, avant = !T || k < Math.floor(T.t3 != null ? T.t3 : T.t2 != null ? T.t2 : T.t1 != null ? T.t1 : 999) - 1
+    if (g && k >= 8 && k % 2 == 0 && avant) {
       chmsFusee(s, H[0] + (Math.random() - 0.5) * 14, H[1] + 2, H[2] + (Math.random() - 0.5) * 10, chmsEntier(g))
       if (g == 'mer' && d.pirogue) chmsFusee(s, d.pirogue[0] + 0.5 + (Math.random() - 0.5) * 6, d.pirogue[1] + 2, d.pirogue[2] + 0.5 + (Math.random() - 0.5) * 6, chmsEntier(g))
     }
@@ -599,6 +659,7 @@ function chmsSeconde(ctx, sec, joueurs) {
   // les dernières secondes d'une phase s'entendent
   var reste = d.phase >= 1 && d.phase <= 3 ? CHM.phases[d.phase] * 60 - sec : -1
   if (reste >= 1 && (d.phase == 3 ? reste <= 10 && reste % 2 == 0 : reste <= 5)) chmsSurPlace(s).forEach(p => chmsSon(s, p, d.phase == 3 ? 'minecraft:block.bell.use' : 'minecraft:block.note_block.hat', 0.7, d.phase == 3 ? 0.6 : 1.2))
+  if (d.phase == 3) chmsMoniteurSec(ctx, sec, joueurs)
   chmsInterfaces(ctx, sec)
 }
 
