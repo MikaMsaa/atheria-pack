@@ -304,6 +304,7 @@ function ralBonusUtiliser(p) {
   else if (type == 'fumigene') rbPiege(server, q, v, 'fumee')
   q.stock.shift()
   q.tLance = server.tickCount
+  ralLots('bonus', server, q, { type: type, joueur: p })   // lot « décor » : la signature visuelle et sonore du bonus lancé
   ralEnLigne(server, q).forEach(o => { atheriaHudAction(o, b.objet, dit, ''); ralSon(server, o, type == 'nitro' || type == 'cable' ? 'minecraft:entity.blaze.shoot' : 'minecraft:item.crossbow.shoot', 0.8, 1) })
   rbMainsEquipage(server, q)
   return true
