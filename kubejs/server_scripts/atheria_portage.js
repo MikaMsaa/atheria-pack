@@ -18,6 +18,7 @@ var PORTAGE = {
   rayonAstuce: 6,
   lenteur: 1,                 // lenteur II
   saut: -0.12,                // force de saut retirée (0,42 au départ) : on ne grimpe plus un bloc entier d'un bond
+  seulRayon: 16,              // à terre : on ne se relève seul que sans monstre à moins de 16 blocs (0 = jamais seul, toujours un secours)
   liens: {}                   // porteur (uuid) -> porté (uuid)
 }
 
@@ -35,6 +36,28 @@ function atheriaATerre(p) {
     return false
   }
 }
+
+// 25/12 (banc, Normal, vrai client) : un joueur à terre bien nourri et désaltéré (tout nouvel arrivant) était « stabilisé »
+// par la régénération naturelle en 0,5 à 4 s (elle soigne d'abord la tête ou le torse à 0), se relevait 6 s plus tard
+// avec 0,1 à 0,5 point, retombait au premier coup, et ainsi de suite : 10 mises à terre en 2 minutes face à 1 seul
+// zombie, sans mourir et sans pouvoir abandonner (l'abandon est fermé pendant la stabilisation). Tant qu'un monstre est
+// à moins de PORTAGE.seulRayon blocs, plus aucun soin naturel ou de potion ne relève : il faut un secours (bandage 8 s,
+// défibrillateur 3 s, adrénaline ; ils écrivent les points sans passer par cet événement), abandonner, ou ramper à
+// l'écart. Sans monstre autour, rien ne change : nourri et désaltéré, on se relève seul comme avant.
+// KubeJS écoute en priorité normale, avant First Aid (basse), qui ignore un événement déjà annulé.
+// shortcut: chaque soin refusé coûte quand même de la faim (jeu de base) : après 8 à 16 s avec un monstre à côté, la
+// faim passe sous 18 et le joueur ne se relève plus seul, même à l'abri. À reprendre si Mika veut une vraie « seconde
+// chance » en solo (compte à rebours affiché, sans condition de faim).
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingHealEvent', event => {
+  try {
+    var e = event.getEntity()
+    if (!e.isPlayer() || !atheriaATerre(e)) return
+    if (!PORTAGE_FA.cu.getExistingDamageModel(e).isCriticalDowned()) return
+    var r = PORTAGE.seulRayon
+    if (r > 0 && !e.level.getEntitiesWithin(AABB.of(e.x - r, e.y - r, e.z - r, e.x + r, e.y + r, e.z + r)).some(m => m.isAlive() && m.isMonster())) return
+    event.setCanceled(true)
+  } catch (x) { }
+})
 
 function atheriaPortageDe(p) {
   var k = PORTAGE.liens[String(p.uuid)]

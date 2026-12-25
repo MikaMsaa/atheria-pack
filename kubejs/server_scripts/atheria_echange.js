@@ -209,6 +209,26 @@ function atheriaEchEnvoyer(p, onglet, message, ok) {
   return 1
 }
 
+// 25/12 : rend un objet complet (avec ses composants). Ce qui ne rentre pas dans le sac tombe aux pieds du joueur et LUI
+// SEUL peut le ramasser, comme avec /give. Avant (p.give), sac plein, l'achat ou l'offre reprise tombait au sol sans un
+// mot et n'importe qui pouvait le prendre au bout de 2 s, à l'endroit le plus fréquenté de l'île.
+function atheriaEchDonner(p, objet) {
+  if (p.getInventory().add(objet) && objet.isEmpty()) return true
+  var e = p.drop(objet, false)
+  if (!e) return true
+  e.setNoPickUpDelay(); e.setTarget(p.getGameProfile().getId())
+  // posé à ses pieds, sans élan (drop le lançait 3 blocs devant lui)
+  e.setPos(p.x, p.y, p.z); e.setMotion(0, 0, 0)
+  // redit toutes les 15 s tant que l'objet est au sol : le premier message part sous l'écran du tableau, encore ouvert
+  var redire = () => {
+    if (!e.isAlive() || p.hasDisconnected()) return
+    atheriaHudAction(p, 'minecraft:chest', 'Sac plein : ton objet est à tes pieds, toi seul peux le ramasser. Fais de la place avant 5 minutes.', 'ambre')
+    p.server.scheduleInTicks(300, redire)
+  }
+  redire()
+  return false
+}
+
 function atheriaEchOuvrir(p, onglet) {
   atheriaEchExpirer(p.server)
   p.persistentData.putLong('atheria_echange_ecran', Date.now())
@@ -220,9 +240,12 @@ function atheriaEchOuvrir(p, onglet) {
 // les boutons de l'écran : peu après l'avoir ouvert ; vendre, fournir et encaisser seulement près du tableau
 function atheriaEchAutorise(p, deLoin) {
   var t = p.persistentData.getLong('atheria_echange_ecran')
-  if (t && Date.now() - t <= ECHANGE.ecran && (deLoin || atheriaEchPresDuTableau(p))) return true
+  // 25/12 : chaque action acceptée relance les 10 minutes (elles ne partaient que de l'ouverture : après 10 minutes passées
+  // à lire les offres, le clic suivant fermait l'écran sans un mot)
+  if (t && Date.now() - t <= ECHANGE.ecran && (deLoin || atheriaEchPresDuTableau(p))) { p.persistentData.putLong('atheria_echange_ecran', Date.now()); return true }
   if (t && Date.now() - t <= ECHANGE.ecran) { atheriaEchEnvoyer(p, null, 'Ça, ça se fait sur place, au tableau de Longoni.', false); return false }
   atheriaHud(p, { t: 'ecran', genre: 'fermer' })
+  atheriaHudAction(p, 'minecraft:oak_sign', 'Le tableau s\'est refermé après 10 minutes sans action. Rouvre-le.', 'ambre')
   return false
 }
 
@@ -349,7 +372,7 @@ function atheriaEchAcheter(p, id) {
   var objet = EchItemStack.parseOptional(server.registryAccess(), o.getCompound('o')), nom = String(o.getString('nom'))
   var loin = !atheriaEchPresDuTableau(p)
   if (loin) { atheriaEchCrediter(d, atheriaUuid(p), 0, o.getCompound('o')); atheriaEchSauver(server, d) }
-  else p.give(objet)
+  else atheriaEchDonner(p, objet)
   if (typeof atheriaCoursNoter == 'function') atheriaCoursNoter(server, { cle: atheriaCleObjet(objet), prix: prix, objet: objet, source: 'tableau', vendeur: String(o.getString('n')), acheteur: p.username })
   console.info('[Atheria échange] ' + p.username + ' achète l\'offre ' + id + ' (' + nom + ') à ' + String(o.getString('n')) + ' pour ' + prix + ' bons')
   atheriaEchAvis(server, d, vendeur, p.username + ' a acheté ton offre (' + atheriaEchNomRadio(server, o.getCompound('o')) + ') à ' + prix + ' bons. ' + (prix - atheriaEchFrais(prix)) + ' bons t\'attendent dans ta caisse, à Longoni.')
@@ -398,7 +421,7 @@ function atheriaEchFournir(p, id) {
   // les vraies piles du vendeur partent dans la caisse de l'acheteur
   var piles = atheriaEchPrendre(p, cle, n), pris = 0
   piles.forEach(st => { pris += st.getCount() })
-  if (pris < n) { piles.forEach(st => p.give(st)); return atheriaEchEnvoyer(p, 'demandes', 'Il te faut ' + n + ' exemplaires en bon état sur toi.', false) }
+  if (pris < n) { piles.forEach(st => atheriaEchDonner(p, st)); return atheriaEchEnvoyer(p, 'demandes', 'Il te faut ' + n + ' exemplaires en bon état sur toi.', false) }
   ld.remove(k)
   d.put('demandes', ld)
   piles.forEach(st => atheriaEchCrediter(d, acheteur, 0, st.save(server.registryAccess())))
@@ -430,7 +453,7 @@ function atheriaEchRetirer(p, id) {
   l.remove(t[0])
   d.put('offres', l)
   atheriaEchSauver(server, d)
-  p.give(EchItemStack.parseOptional(server.registryAccess(), t[1].getCompound('o')))
+  atheriaEchDonner(p, EchItemStack.parseOptional(server.registryAccess(), t[1].getCompound('o')))
   return atheriaEchEnvoyer(p, 'miennes', 'Tu reprends ton offre.', true)
 }
 
@@ -447,7 +470,7 @@ function atheriaEchEncaisser(p) {
     if (ventes > 0) atheriaEcoNoter(p, 'echange_vente', ventes)
     if (rendus > 0) atheriaEcoNoter(p, 'echange_remboursement', rendus)
   }
-  for (var i = 0; i < l.size(); i++) p.give(EchItemStack.parseOptional(server.registryAccess(), l.getCompound(i)))
+  for (var i = 0; i < l.size(); i++) atheriaEchDonner(p, EchItemStack.parseOptional(server.registryAccess(), l.getCompound(i)))
   var texte = 'Tu encaisses ' + (bons > 0 ? bons + ' bons' : '') + (bons > 0 && l.size() ? ' et ' : '') + (l.size() ? l.size() + ' objet' + (l.size() > 1 ? 's' : '') : '') + '.'
   p.server.scheduleInTicks(2, () => atheriaEchEnvoyer(p, 'miennes', texte, true))
   return 1

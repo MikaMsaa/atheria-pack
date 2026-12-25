@@ -414,7 +414,9 @@ ServerEvents.tick(event => {
       atheriaApBarre(server, l, s, 'ton alliance en tient déjà ' + AP.maxParAlliance, 'white', 0)
       return
     }
-    if (s.tenu && !atheriaApConnecte(server, s.tenu) && !atheriaApLiveEnCours(server)) {
+    // 25/12 : une prise déjà commencée va au bout même si les défenseurs, prévenus, se déconnectent tous (ils gelaient
+    // la prise en quittant le jeu). Aucune prise ne commence contre une alliance absente : ça ne change pas.
+    if (s.tenu && !(s.prise == a.id && s.avance > 0) && !atheriaApConnecte(server, s.tenu) && !atheriaApLiveEnCours(server)) {
       atheriaApBarre(server, l, s, 'personne de ' + s.nom + ' n\'est connecté pour le défendre', 'white', 0)
       return
     }
@@ -502,6 +504,8 @@ BlockEvents.placed(event => {
   var e = atheriaApEtat(event.server)
   if (!atheriaApSurSocle(e, b.x, b.y, b.z) && !atheriaApAuDessus(e, b.x, b.y, b.z)) return
   if (p) atheriaHudAction(p, 'minecraft:beacon', 'Rien ne se pose sur le faisceau d\'un avant-poste.', 'rouge')
+  // le bloc refusé reste dans le sac, mais le jeu du joueur l'avait déjà retiré de sa main (Mika 6/12, atheria_protection.js)
+  if (p && typeof atheriaProtectionResync === 'function') atheriaProtectionResync(p)
   event.cancel()
 })
 

@@ -298,7 +298,7 @@ function atheriaLargPoser(server) {
   server.runCommandSilent('particle minecraft:campfire_signal_smoke ' + x + ' ' + (y + 1) + ' ' + z + ' 1.2 0.4 1.2 0.02 30 force')
   atheriaLargFusee(server, c)
   atheriaLargAnnoncer(server, '« ' + (type == 'vert' ? 'Le colis est posé' : type == 'noir' ? 'La caisse noire est posée' : 'La cargaison est posée') + ' vers ' + lieu[0] + ', X ' + atheriaLargArrondi(x, 100) + ', Z ' + atheriaLargArrondi(z, 100) +
-    '. C\'est scellé : il faut une minute pour l\'ouvrir, et ça fait du bruit. »', 'Caisse ' + T.radio)
+    '. C\'est scellé : il faut 1 minute pour l\'ouvrir, et ça fait du bruit. »', 'Caisse ' + T.radio)
   server.players.forEach(q => { if (typeof atheriaApAvantage === 'function' && atheriaApAvantage(q, 'radio')) atheriaHudRadio(q, 'avantpostes', 'Notre radio de Chirongui : la caisse est exactement en X ' + x + ', Z ' + z + '.', 'Caisse ' + T.radio) })
 }
 
@@ -663,7 +663,9 @@ ServerEvents.tick(event => {
   if (server.tickCount % 100 == 7) atheriaLargSuivrePorteurs(server, now)
 
   // un largage annoncé arrive : on charge le secteur pour y chercher un vrai sol
-  if (e.attente && now >= e.attente.quand) {
+  // 25/12 : un largage commandé pendant qu'un autre cherche son sol ou tombe attend son tour (il écrasait le premier,
+  // dont le secteur restait chargé de force)
+  if (e.attente && now >= e.attente.quand && !e.recherche && !e.chute) {
     e.recherche = { type: e.attente.type, lieu: e.attente.lieu, t: now, rayon: 40, sx: e.attente.sx, sz: e.attente.sz, dit: e.attente.dit }
     e.attente = null
     change = true
@@ -813,6 +815,8 @@ BlockEvents.placed(event => {
   if (p && p.isCreative()) return
   if (!atheriaLargChantier(server, b.x, b.y, b.z)) return
   if (p) atheriaHudAction(p, 'minecraft:barrel', 'Pas de travaux au pied d\'une caisse scellée.', 'rouge')
+  // le bloc refusé reste dans le sac, mais le jeu du joueur l'avait déjà retiré de sa main (Mika 6/12, atheria_protection.js)
+  if (p && typeof atheriaProtectionResync === 'function') atheriaProtectionResync(p)
   event.cancel()
 })
 

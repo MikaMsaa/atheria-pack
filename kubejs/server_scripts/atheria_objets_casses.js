@@ -6,8 +6,9 @@
 var OBJETS_CASSES = ['mts:mtsofficialpack.ocpbutter']
 
 OBJETS_CASSES.forEach(id => ItemEvents.rightClicked(id, event => {
-  event.cancel()
+  // le message d'abord : event.cancel() quitte le gestionnaire, la ligne d'après ne s'exécutait jamais
   event.player.setStatusMessage(Text.gray('Ce beurre est immangeable.'))
+  event.cancel()
 }))
 
 ServerEvents.recipes(event => {

@@ -86,7 +86,8 @@ function atheriaHordePayer(p) {
     if (typeof atheriaAoAvancer === 'function') atheriaAoAvancer(p, 'horde', 1)
   }
   var verse = d.getInt('atheria_horde_verse'), du = bons - verse
-  if (du <= 0) return 0
+  // 25/12 : 0 ou 1 infecté abattu = rien à payer, mais la fin se dit quand même (seule la musique s'arrêtait)
+  if (du <= 0) { if (verse <= 0) atheriaHudAction(p, 'minecraft:zombie_head', 'La horde est passée.', 'ambre'); return 0 }
   d.putInt('atheria_horde_verse', bons)
   atheriaEcoDonner(p, du, 'horde')
   // munitions : seulement pour les infectés pas encore comptés (nuit coupée puis reprise le même jour)
@@ -192,6 +193,8 @@ function atheriaHordeRefus(p) {
   // 22/12 : la sirène et la lune de sang du récit ont déjà leur horde (atheria_campagne.js) : pas de horde au hasard par-dessus
   if (typeof atheriaEvtEnCours === 'function' && atheriaEvtEnCours(p.server)) return 'soirée du récit en cours'
   if (typeof atheriaCineProtege === 'function' && atheriaCineProtege(p)) return 'cinématique'
+  // 25/12 : pas de horde au hasard par-dessus un raid de base (le raid, lui, refusait déjà de partir pendant une horde)
+  if (typeof atheriaRaidIci === 'function' && atheriaRaidIci({ x: p.x, z: p.z })) return 'raid de base en cours'
   return ''
 }
 
@@ -206,7 +209,8 @@ function atheriaHordeLancer(server, p) {
     if (o.distanceToSqr(p) > 48 * 48) return
     atheriaHordeFiche(o, id).putBoolean('atheria_horde_paye', false)
     atheriaHudBanniere(o, 'danger', 'Horde', String(o.username) == h.cible ? 'Ils viennent pour toi' : 'Une horde approche',
-      'Le bruit les a attirés. Ils seront là dans ' + HORDE.alerteSec + ' secondes : trouve un endroit à défendre. Chaque infecté abattu se paye.')
+      // 25/12 : « Le bruit les a attirés » retiré : la horde est un tirage au hasard, la phrase accusait à tort un joueur silencieux
+      'Ils seront là dans ' + HORDE.alerteSec + ' secondes : trouve un endroit à défendre. Chaque infecté abattu se paye.')
     server.runCommandSilent('execute as ' + o.username + ' at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.9 0.8')
   })
   console.info('[Atheria horde] horde ' + id + ' sur ' + h.cible)
@@ -304,14 +308,22 @@ EntityEvents.spawned(event => {
   if (!e.tags.contains('atheria_horde_nuit')) return
   var garde = false
   Object.keys(HORDE.hordes).forEach(k => { if (e.tags.contains('atheria_horde_' + k)) garde = true })
-  if (!garde) e.removeTag('atheria_horde_nuit')
+  // 25/12 : retiré pour de bon, comme le dit la ligne du dessus (atheria_campagne.js et atheria_live.js font de même).
+  // Seule l'étiquette partait : ces infectés marqués « ne disparaît jamais » restaient autour des bases après un
+  // redémarrage, un /reload en pleine horde ou le retour d'un joueur dans un secteur quitté, semaine après semaine.
+  if (!garde) event.cancel()
 })
 
 EntityEvents.death(event => {
   var e = event.entity
   if (e.isPlayer()) {
     var id = e.persistentData.getInt('atheria_horde_jour')
-    if (HORDE.hordes[id]) e.persistentData.putBoolean('atheria_horde_mort', true)
+    if (HORDE.hordes[id]) {
+      e.persistentData.putBoolean('atheria_horde_mort', true)
+      // 25/12 : la cible est morte : plus de nouvelle vague. Les suivantes naissaient autour d'elle dès sa réapparition,
+      // donc autour de son lit, sans équipement (son sac est resté sur place) et sans nouvelle alerte.
+      if (HORDE.hordes[id].cible == String(e.username)) HORDE.hordes[id].vague = HORDE.vagues.length
+    }
     return
   }
   if (!e.tags.contains('atheria_horde_nuit')) return

@@ -56,6 +56,8 @@ function atheriaDecouvrir(p, l) {
   routeXp(p, DECOUVERTES.xp)
   var n = vus.length, total = DECOUVERTES.lieux.length, nom = p.username
   console.info('[Atheria découvertes] ' + nom + ' : ' + l[0] + ' (' + n + '/' + total + ')')
+  // 25/12 : les bons du palier sont versés tout de suite (6 s plus tard, ils étaient perdus si le joueur s'était déconnecté)
+  if (DECOUVERTES.paliers[n]) p.server.runCommandSilent('give ' + nom + ' atheria:bon_caf ' + DECOUVERTES.paliers[n])
   p.server.scheduleInTicks(20, () => { try { p.sendData('atheria_signal', { s: 'decouverte' }) } catch (e) { } })   // court accord, avec le titre d'entrée
   p.server.scheduleInTicks(120, () => {
     var q = p.server.getPlayerList().getPlayerByName(nom)   // pas server.getPlayer(nom) : il cherche d'abord un UUID et écrit une erreur de 25 lignes au journal à chaque fois
@@ -63,7 +65,6 @@ function atheriaDecouvrir(p, l) {
     atheriaHudAction(q, 'minecraft:filled_map', 'Lieu découvert : ' + l[1] + ' (' + n + '/' + total + ')', 'vert', n / total)
     var bons = DECOUVERTES.paliers[n]
     if (bons) {
-      q.server.runCommandSilent('give ' + nom + ' atheria:bon_caf ' + bons)
       atheriaHudRadio(q, 'eniy', bons + ' bons CAF pour tes repérages. ' + n + ' lieux sur ' + total + ', continue.', 'Eniy :')
     }
   })

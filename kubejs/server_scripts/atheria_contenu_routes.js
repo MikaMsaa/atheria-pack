@@ -233,12 +233,15 @@ ItemEvents.rightClicked('atheria:carte_routiere', event => {
   var joueur = event.player
   var item = event.item
   if (joueur.level.dimension != 'minecraft:overworld') { atheriaHudAction(joueur, 'atheria:carte_routiere', 'Cette carte ne montre rien d\'ici.', ''); return }
-  if (joueur.persistentData.getBoolean('atheria_carte_lecture')) return
-  joueur.persistentData.putBoolean('atheria_carte_lecture', true)
+  // 25/12 : une heure de début au lieu d'un oui/non. Si la recherche ne rendait jamais la main (déconnexion pendant la
+  // lecture), le oui restait écrit et plus aucune carte ne se dépliait, pour toujours.
+  var lecture = joueur.persistentData.getLong('atheria_carte_lecture_t')
+  if (lecture && Date.now() - lecture < 60000) return
+  joueur.persistentData.putLong('atheria_carte_lecture_t', Date.now())
   atheriaHudAction(joueur, 'atheria:carte_routiere', 'Tu déplies la carte...', '')
   atheriaEmoteJouer(joueur, 'lire_carte', 80)
   routeChercherVille(joueur, ville => {
-    joueur.persistentData.putBoolean('atheria_carte_lecture', false)
+    joueur.persistentData.remove('atheria_carte_lecture_t')
     if (ville == null) { atheriaHudAction(joueur, 'atheria:carte_routiere', 'Rien que tu connais pas déjà sur cette carte.', ''); return }
     item.shrink(1)
     routeAnnoncer(joueur, ville, Text.gold('[Carte] '))

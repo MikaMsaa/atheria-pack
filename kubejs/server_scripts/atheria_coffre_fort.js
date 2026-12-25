@@ -33,6 +33,9 @@ BlockEvents.placed(COFFRE_FORT, event => {
   var p = event.player
   if (!p || !p.isPlayer()) { event.cancel(); return }
   if (atheriaCoffreAdmin(p)) return
+  // 25/12 : pose refusée par la protection des lieux (Longoni, où Eniy le vend) : rien n'est posé, donc rien n'est noté.
+  // Le coffre restait noté « posé » à un endroit vide, et toute pose suivante répondait « Tu as déjà un coffre-fort posé ».
+  try { if (typeof atheriaProtectionRefuse === 'function' && atheriaProtectionRefuse(p, event.block)) return } catch (e) { }
   var server = event.server, c = atheriaCoffresLire(server), moi = String(p.uuid)
   var deja = Object.keys(c).filter(k => c[k] == moi)
   if (deja.length) {
@@ -44,6 +47,14 @@ BlockEvents.placed(COFFRE_FORT, event => {
   c[atheriaCoffreCle(event.block)] = moi
   atheriaCoffresEcrire(server, c)
   atheriaHudAction(p, COFFRE_FORT, 'Coffre-fort posé : toi seul peux l\'ouvrir.', 'vert')
+  // et pour tout autre refus venu après celui-ci (caisse de largage scellée, avant-poste...) : 1 tick plus tard, un
+  // coffre qui n'est pas là n'est plus noté
+  var bloc = event.block, cle = atheriaCoffreCle(bloc)
+  server.scheduleInTicks(1, () => {
+    if (String(bloc.id) == COFFRE_FORT) return
+    var c2 = atheriaCoffresLire(server)
+    if (c2[cle] == moi) { delete c2[cle]; atheriaCoffresEcrire(server, c2) }
+  })
 })
 
 BlockEvents.rightClicked(COFFRE_FORT, event => {

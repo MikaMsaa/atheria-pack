@@ -516,7 +516,8 @@ function atheriaFilZoom(p, e) {
   // la consigne, comme pour le chien : même police, même bandeau, même place (atheria_indice.js côté client) ;
   // elle reste un peu après le zoom, le temps de la lire en reprenant la main
   // comme le chien : la ligne arrive quand le joueur retrouve sa vue (fin du zoom), 6,5 s
-  p.sendData('atheria_indice', { texte: l[5] || l[2], delai: r.duree + 0.6, duree: 6.5 })
+  // 25/12 : les consignes longues (plus de 80 caractères) restent plus longtemps : 6,5 s ne laissaient pas le temps de lire les 124 de la caisse de médicaments
+  p.sendData('atheria_indice', { texte: l[5] || l[2], delai: r.duree + 0.6, duree: Math.max(6.5, 2 + String(l[5] || l[2]).length / 18) })
   // puis la piste lumineuse au sol, du joueur vers le lieu, dès que la cinématique a rendu la main
   var nomJ = String(p.username), hex = e.hex, server = p.server
   var essai = n => server.scheduleInTicks(n == 0 ? Math.ceil(r.duree * 20) + 14 : 10, () => {

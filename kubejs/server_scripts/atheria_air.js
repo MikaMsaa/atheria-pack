@@ -123,6 +123,14 @@ ServerEvents.tick(event => {
         joueur.persistentData.putBoolean('atheria_air_dans', false)
         atheriaHud(joueur, { t: 'air', fin: true })
       }
+      // 25/12 : à l'air libre, le souffle revient au rythme où il part (8 s dehors pour 8 s de souffle). Le compteur
+      // n'était jamais remis à zéro : les 8 s de répit et le message d'entrée ne servaient qu'une fois par joueur, et à
+      // chaque zone ou tempête suivante le poison tombait dès la première vérification, sans un mot. Pas de retour à
+      // zéro d'un coup : entrer et sortir à la limite ne donne pas un souffle sans fin. Pendant qu'une tempête le fait
+      // respirer dehors (atheria_tempetes.js), rien ne revient.
+      var souffle = joueur.persistentData.getInt('atheria_air_expo')
+      // (la note de tempête d'un joueur déconnecté en pleine tempête reste posée : elle ne compte que si une tempête souffle)
+      if (souffle > 0 && !(joueur.persistentData.getBoolean('atheria_air_tempete') && serveur.persistentData.getLong('atheria_tempete_fin') > 0)) joueur.persistentData.putInt('atheria_air_expo', Math.max(0, souffle - AIR.periode / 20))
       return
     }
     joueur.persistentData.putBoolean('atheria_air_dans', true)
