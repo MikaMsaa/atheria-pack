@@ -126,7 +126,7 @@ function missionsAvancer(p, type, test, combien) {
       if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'missions', MISSIONS.bons)
       routeXp(p, MISSIONS.xp)
       atheriaHudRadio(p, 'contrats', d[1] + '. ' + MISSIONS.bons + ' bons CAF.', 'Mission de la semaine :')
-      p.server.runCommandSilent('playsound minecraft:ui.toast.challenge_complete master ' + p.username + ' ~ ~ ~ 0.6 1')
+      p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:ui.toast.challenge_complete master @s ~ ~ ~ 0.6 1')
     } else if (d[4] > 1 && (d[4] <= 10 || m.fait % 5 == 0 || type == 'rouler')) {
       if (type != 'rouler' || Math.floor((m.fait - combien) / 500) != Math.floor(m.fait / 500))
         atheriaHudAction(p, MISSIONS.icones[type], 'Semaine : ' + d[1] + ' (' + m.fait + '/' + d[4] + ')', '', m.fait / d[4])

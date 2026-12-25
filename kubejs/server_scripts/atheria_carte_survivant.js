@@ -64,7 +64,7 @@ function atheriaSurvService(p, cle) {
   s.donner.forEach(g => p.server.runCommandSilent('give ' + p.username + ' ' + g))
   if (cle === 'allocation' && typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'allocation_caf', 8)
   atheriaHudBanniere(p, 'quete', 'Carte de survivant', s.pnj + ' · ' + s.mention, s.texte)
-  p.server.runCommandSilent('playsound minecraft:item.book.page_turn player ' + p.username + ' ~ ~ ~ 0.8 1')
+  p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:item.book.page_turn player @s ~ ~ ~ 0.8 1')
   return 1
 }
 

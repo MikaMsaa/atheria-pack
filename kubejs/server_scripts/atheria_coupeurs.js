@@ -120,7 +120,7 @@ function atheriaCoupeursSortir(p, groupe, renfort) {
   groupe.forEach(q => {
     q.persistentData.putLong('atheria_coupeurs_fin', Date.now() + COUPEURS.vieMin * 60 * 1000)
     atheriaHudBanniere(q, 'danger', 'Coupeurs', 'Mauvaise réponse', 'Des silhouettes sortent des fourrés.')
-    q.server.runCommandSilent('playsound minecraft:entity.pillager.celebrate hostile ' + q.username + ' ~ ~ ~ 1 0.8')
+    q.server.runCommandSilent('execute as ' + q.username + ' at @s run playsound minecraft:entity.pillager.celebrate hostile @s ~ ~ ~ 1 0.8')
   })
 }
 
@@ -177,7 +177,7 @@ function atheriaCoupeursDemander(p, chef, prix, nb) {
   d.putInt('atheria_peage_prix', prix)
   d.putString('atheria_peage_chef', chef)
   d.putLong('atheria_coupeurs_dernier', Date.now())
-  p.server.runCommandSilent('playsound minecraft:block.note_block.bell hostile ' + p.username + ' ~ ~ ~ 0.6 0.6')
+  p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:block.note_block.bell hostile @s ~ ~ ~ 0.6 0.6')
   if (nb > 1) atheriaHudAction(p, 'atheria:bon_caf', 'Un prix pour vous ' + nb + ' : le premier qui répond décide pour tout le groupe.', '')
   if (typeof atheriaHud === 'function') {
     // le péage à l'écran (mod atheria_hud) : la voix, le prix, deux boutons et le temps qui reste

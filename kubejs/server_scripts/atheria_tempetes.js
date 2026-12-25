@@ -40,7 +40,7 @@ function atheriaTempeteDebut(server) {
   server.runCommandSilent('weather rain ' + (TEMPETE.dureeMin * 60) + 's')
   server.players.forEach(p => {
     atheriaHud(p, { t: 'tempete', actif: true })
-    server.runCommandSilent('playsound minecraft:item.elytra.flying ambient ' + p.username + ' ~ ~ ~ 0.6 0.5')
+    server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:item.elytra.flying ambient @s ~ ~ ~ 0.6 0.5')
   })
 }
 

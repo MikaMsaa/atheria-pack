@@ -51,7 +51,7 @@ function atheriaTombePose(p, b) {
 // la pose a compté : une ligne sobre, pas de blague (règle du script : jamais de punchline autour de Rayade)
 function atheriaTombeFaite(p) {
   try {
-    p.server.runCommandSilent('playsound minecraft:block.wood.place master ' + p.username + ' ~ ~ ~ 0.8 0.7')
+    p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:block.wood.place master @s ~ ~ ~ 0.8 0.7')
     if (typeof atheriaHudAction === 'function') atheriaHudAction(p, 'minecraft:oak_sign', 'La tombe de Rayade est marquée.', 'ambre')
   } catch (e) { console.warn('[Atheria tombe] retour : ' + e) }
 }

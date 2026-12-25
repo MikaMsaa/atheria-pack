@@ -87,7 +87,7 @@ ServerEvents.tick(event => {
     BUNKER.actif = true; BUNKER.vide = 0; BUNKER.dernier = Date.now(); BUNKER.vivants = n
     dedans.forEach(p => {
       atheriaHudBanniere(p, 'danger', 'Bunker du relais', 'Agents de la PAF', 'Le bunker est tenu. Ils tirent à vue.')
-      server.runCommandSilent('playsound minecraft:block.iron_door.close hostile ' + p.username + ' ~ ~ ~ 1 0.6')
+      server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:block.iron_door.close hostile @s ~ ~ ~ 1 0.6')
     })
     console.info('[Atheria bunker] garnison de ' + n + ' pour ' + chef.username + ' (stade ' + stade + ', ' + dedans.length + ' joueur(s))')
   } catch (e) { console.error('[Atheria bunker] ' + e) }
