@@ -46,7 +46,10 @@ function atheriaArriveeLiberer(p, raison) {
   if (a.abri && !a.expose) {
     ARRIVEE.grace[nom] = Date.now() + ARRIVEE.graceMs
     if (typeof atheriaCineProteger == 'function') atheriaCineProteger(p, ARRIVEE.graceMs / 1000)
-    atheriaHudAction(p, 'minecraft:shield', 'À l\'abri quelques secondes, tant que tu n\'attaques pas', 'vert')
+    // au hameau et dans Longoni le joueur ne risque déjà rien : la ligne n'apprenait rien, et chez le nouveau venu elle
+    // se dessinait par-dessus le texte de la carte de chapitre (vu par le fil des menus le 25/12)
+    if (!(typeof atheriaZoneInvulnerable === 'function' && atheriaZoneInvulnerable(p.level, p.x, p.z)))
+      atheriaHudAction(p, 'minecraft:shield', 'À l\'abri quelques secondes, tant que tu n\'attaques pas', 'vert')
   }
   // une cinématique en cours garde son invulnérabilité (atheria_cinematiques_protection.js)
   p.setInvulnerable(a.invulnerable || (typeof atheriaCineProtege == 'function' && atheriaCineProtege(p)))

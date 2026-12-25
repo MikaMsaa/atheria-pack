@@ -1,8 +1,9 @@
-1.1.47-beta
-Coupure du serveur : si le serveur redémarre ou passe en maintenance pendant que tu joues, un écran te dit pourquoi et te reconnecte tout seul dès qu'il est prêt, au lieu de te renvoyer au menu sans message.
-L'attaque de Longoni dure environ 30 minutes et le nombre d'infectés suit le nombre de joueurs présents. Chaque vague arrive en plusieurs poussées, avec 2 minutes de répit sans aucun infecté entre deux vagues. Un infecté ne reste plus sous un joueur hors d'atteinte : il reprend la route de la porte du district.
-Musique : l'attaque de Longoni et le rallye de la RN1 ont chacun leur musique, calée sur l'action. Nouvelle musique d'attente en rejoignant le serveur, et la musique de fond attend la fin du chargement.
-PvP : la protection des nouveaux arrivants dure 3 heures, comptées dès le compte à rebours de l'attaque. Aucun largage ne tombe pendant une soirée d'évènement.
-Véhicules : correction d'un plantage du serveur quand le jeu déplaçait un joueur assis dans une voiture, et les voitures garées pèsent moins sur le serveur. Le rallye de la RN1 a été revu en entier avant sa soirée.
-Confort : l'orage n'allume plus de feu sur la carte, le chien guide ne se blesse plus sur un feu de camp ni sur les défenses du district, le bouton « Annuler » de la connexion s'anime comme les autres, et l'étiquette « Odeur » ne s'affiche plus.
-Installation : la fenêtre qui attend ton clic reste devant les autres, et elle explique ce qui se passe si personne ne répond pendant 10 minutes.
+1.1.49-beta
+Lancement : le jeu pouvait rester figé pendant le chargement, environ 1 fois sur 6. C'est corrigé.
+Attaque de Longoni : la porte du district reste fermée pendant l'attaque et s'ouvre normalement ensuite. Les balles et les flèches traversent le nuage d'« Odeur » des infectés au lieu de s'y arrêter. Se laisser tuer devant la porte ne compte plus comme une présence.
+Arrivée : Bakoutoubo t'accueille là où il se trouve au hameau, sans venir devant ta case. Pendant les dialogues, la caméra évite la fumée des feux de camp et ton personnage reste visible près d'un mur. L'histoire du chien du hameau et ta carte de survivant ne se perdent plus quand tu meurs.
+Quêtes : 5 contrats quotidiens se prouvent maintenant en jouant, « Une communauté » devient faisable, et les contrats du jour comme la promotion d'Eniy changent vraiment d'un jour à l'autre.
+Interface : carnet de quêtes plus lisible, équipement militaire entièrement en français, roue d'émotes (F7) déjà remplie pour les nouvelles installations.
+Sons : les sons du serveur s'entendent là où tu te trouves, et non plus seulement près du hameau.
+Équité : plusieurs abus fermés (primes entre amis, contrats d'alliance, objets prêtés).
+Soirées : le rallye de la RN1 reçoit ses animations de départ, de course et de podium, et les voitures les moins rapides partent devant sur la grille.

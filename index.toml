@@ -1222,7 +1222,8 @@ hash = "10cdcdf1eb43e25962a604116d444e6e22a5fac1d29f6bd429e66fe316eb7889"
 
 [[files]]
 file = "config/emotecraft.json"
-hash = "8cfb42df2afa3b8aed623ab5ad0310181693831f55f092ebcef87b299ccc03e6"
+hash = "8e4ba24d5ef766ba5b5e74b8adb7f8052aadd36c5576ae6e20a69f6d059847a3"
+preserve = true
 
 [[files]]
 file = "config/emotecraft_emote_map.json"
@@ -1350,11 +1351,11 @@ hash = "b835b1c551b0d663c8ad42cb2dfed48ee24b5c2641f1f16894e4731d88fb7110"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/contrats.snbt"
-hash = "16228318b1c284f0584c1dc1f6e50ad4ef7ce8c3edb6814339287e0aa6219481"
+hash = "2f866249ff316c8c2a4ca6a086ef290b33d735c736ff0098454cc070a1b3a7e0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/eniy.snbt"
-hash = "f58b3037169d363d8d8be78e49ce955bd34925af3a48af6ce9835deac51a5e6d"
+hash = "a55be6039bf6e4b4454ae96b11d9e8229a8a7fb4f7399d22f8f8e65c5b999c4c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/exploration.snbt"
@@ -1386,11 +1387,11 @@ hash = "4660c0139f0c8986993092197917f2100304d3b37edb601cb569b15a3e09e9fd"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "a784f2c92ff04606f3cf2439d90de3ab3b65ef2b58e157cdfddb579c01915c19"
+hash = "800584727928b646616165147f5a0ffae6846c8085c2143267a9d66673ae75a0"
 
 [[files]]
 file = "config/ftbquests/quests/lang/fr_fr.snbt"
-hash = "a784f2c92ff04606f3cf2439d90de3ab3b65ef2b58e157cdfddb579c01915c19"
+hash = "800584727928b646616165147f5a0ffae6846c8085c2143267a9d66673ae75a0"
 
 [[files]]
 file = "config/ftbteams-server.snbt"
@@ -3566,7 +3567,7 @@ hash = "b31c6da2e5aee8f8151d45feca6b7bdaa292d6f092e2f7d8033178dd973b777f"
 
 [[files]]
 file = "kubejs/assets/atheria/sounds.json"
-hash = "0096a76d6135f42e52687e0865bc0ed472bd87e0e241998b3c769d5d1174dad0"
+hash = "a9f73541cc828979068bb168751f2c94d2342f05d123a81f8173f9cb2990b3e9"
 
 [[files]]
 file = "kubejs/assets/atheria/sounds/ambiance/danger_1.ogg"
@@ -5879,7 +5880,7 @@ hash = "9c8671839063171e549e6330f692b24962e43eb9ebed14de399c7527177275b0"
 
 [[files]]
 file = "kubejs/assets/firstaid/lang/fr_fr.json"
-hash = "237eccee0e9458ab742c5fff14455b3199ed4d7a32f2d84e38e10561ab0f6949"
+hash = "32966893732d63ab7c6b4eaa0576629ac5e862c484e17f0e3b3d143911bec28b"
 
 [[files]]
 file = "kubejs/assets/firstperson/lang/fr_fr.json"
@@ -5891,7 +5892,7 @@ hash = "0ec3088bb3434ac4d9903386a7e636198b4de11893af1e49a16a4fb7dfc9a47e"
 
 [[files]]
 file = "kubejs/assets/fracturepoint/lang/fr_fr.json"
-hash = "49f94a1ddd122e3a0d080b58fea83b92867c26c2085b64ba567e0e757283a6a0"
+hash = "a4d2b28deb20f7de964fb71fa0b3f6ee84f1ac594ded97229455b6b1048a977e"
 
 [[files]]
 file = "kubejs/assets/fracturepoint/textures/item/armor/iz_desert_cam.png"
@@ -5919,7 +5920,7 @@ hash = "f4115bf52757ca92a2775e9c7f2d09e4f2cc99631d124b57f81c345a2606b00e"
 
 [[files]]
 file = "kubejs/assets/ftbquests/ftb_quests_theme.txt"
-hash = "3e117baddb8ed77cc91f98a5115fff6679fa960ee3875337d7fbca06461c4dbf"
+hash = "87760ef6f18248abb185a99ccec4c11e92d9aa3d231981787c4541811ccfa69a"
 
 [[files]]
 file = "kubejs/assets/ftbquests/lang/fr_fr.json"
@@ -5975,7 +5976,7 @@ hash = "bdbbf7400771a8c80815e7e2496b7083b2ed6de642bfb36962e8576262f2df36"
 
 [[files]]
 file = "kubejs/assets/ftbteams/lang/fr_fr.json"
-hash = "a8fbf02a9083cd5e7ddacee00e11876f9283ae30bb66891f23a594e818a8d5de"
+hash = "53fea97b7fee2d1b801331a986addb668f01f77eaef8c028738c24c1d9532dcc"
 
 [[files]]
 file = "kubejs/assets/fzzy_config/lang/fr_fr.json"
@@ -6566,6 +6567,10 @@ file = "kubejs/assets/yungscavebiomes/lang/fr_fr.json"
 hash = "08586b8a91f56f44ec78d101a83d15dcf10d7e03e519dbd9560150f877a40211"
 
 [[files]]
+file = "kubejs/assets/zombieawareness/lang/fr_fr.json"
+hash = "fc50ea8b7293465b358ea0c89db8617eeffe71835f95d5dfa440e9e664a56e16"
+
+[[files]]
 file = "kubejs/client_scripts/atheria_armes_lourdes.js"
 hash = "9a72f6dc5a0413d0407339b603741bd07acf78c28fa552fbf669e4779ff475cc"
 
@@ -6651,7 +6656,7 @@ hash = "35244559f63aee8a65e7aaea29393ab9f4fb9f916ddd1cbf7d7b205cf84df8c1"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_sons.js"
-hash = "3c8e945007303ab3ec41d7ec6d8dd8a98ac180cb2f12db33abece4c3be5c5429"
+hash = "af4a3199c7c441121ca0221a50c7f2fdb6c82e376e81232041d63159bea34c1e"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_stimpack.js"
@@ -17235,7 +17240,7 @@ hash = "2f07cc500ca381bfe5f51c9d532f1e67a7c5b127a96ff7ed4b90b266b382cf3c"
 
 [[files]]
 file = "kubejs/data/minecraft/tags/function/tick.json"
-hash = "5242a233eb04891d088a119a8ebedbfd3b0fb435c5d45007b4dfc08ceb8b4d4b"
+hash = "5d44e6287135d270042364969f846857a62ef68c57510a1b26678833890282a4"
 
 [[files]]
 file = "kubejs/data/minecraft/tags/worldgen/biome/has_structure/mineshaft.json"
@@ -17491,7 +17496,7 @@ hash = "393d88d81fb876ccfd519e41a4893b55dff176d0e1f115114a8ae1f10a992f3d"
 
 [[files]]
 file = "mods/atheria_hud-1.1.32.jar"
-hash = "1b082d053029cbb5770992e43702bc4fa79edb1c4855fa96a358f0873bf26135"
+hash = "5790f4f141807f48f3ccac4998f9ff09abb0c1fbaeb6873af86a38e14cdbdbab"
 
 [[files]]
 file = "mods/atheria_icone-1.0.0.jar"

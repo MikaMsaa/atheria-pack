@@ -21,7 +21,7 @@ var PNJVIE = {
       // [x, y, z, regard, geste, durée du geste en ticks]
       routine: [
         [2412.5, 67, -2756.5, -90, 'se_chauffer', 120],          // devant le feu de camp du hameau
-        [2412.5, 67, -2765.5, 90, 'sp_fouiller_dans_un_tas', 90], // le tonneau près de la case
+        [2412.5, 66, -2765.5, 90, 'sp_fouiller_dans_un_tas', 90], // le tonneau près de la case
         [2413.5, 67, -2762.5, 45, 'balayer', 120]                 // sa place, devant la case 0
       ],
       // 25/12 (Mika : « je n'aime pas que Bakoutoubo vienne devant la porte du joueur, il y en aura plusieurs qui voudront
