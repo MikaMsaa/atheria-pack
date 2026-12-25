@@ -94,6 +94,13 @@ function vieEnDialogue(p) {
   } catch (x) { return false }
 }
 
+// PNJ caché pour ce joueur (atheria_pnj_masques.js). Essai du chapitre 1 sur la 1.1.49 (25/12) : Kamel, caché dans sa
+// cellule du QG jusqu'au chapitre 2, accueillait quand même le joueur venu voir Kayssi et lui ouvrait son dialogue « … »,
+// ce qui fermait celui de Kayssi 3 s après son ouverture.
+function vieCachePour(p, e) {
+  try { var c = MASQUES.caches[String(p.username)]; return !!(c && c[String(e.getUuid())]) } catch (x) { return false }
+}
+
 function vieArreter(e) { try { e.getNavigation().stop() } catch (x) {} }
 
 function vieRegarder(e, yaw) {
@@ -312,7 +319,7 @@ function vieTour(server) {
     if (f.accueil && !f.accueil.reste && (st.mode == 'routine' || st.mode == 'retour')) {
       var nouveau = null, nd = 1e9
       proches.forEach(p => {
-        if (p.tags.contains(f.accueil.sauf) || st.salues[p.username] || !vieDisponible(p)) return
+        if (p.tags.contains(f.accueil.sauf) || st.salues[p.username] || !vieDisponible(p) || vieEnDialogue(p) || vieCachePour(p, e)) return
         var d = p.distanceToSqr(e)
         if (d < f.accueil.rayon * f.accueil.rayon && d < nd && vieVoit(e, p)) { nd = d; nouveau = p }
       })
@@ -380,6 +387,9 @@ function vieTour(server) {
         return
       }
       st.cache = 0
+      // entre-temps, un autre PNJ lui a ouvert son dialogue (ou celui-ci vient de passer caché pour lui) : on ne le coupe
+      // pas, et on pourra l'accueillir plus tard, une fois libre
+      if (vieEnDialogue(p) || vieCachePour(p, e)) { delete st.salues[p.username]; st.mode = 'retour'; st.i = 0; return }
       st.mode = 'parle'; st.jusqua = t + 20 * 60 * 3
       console.info('[PNJVIE] ' + tag + ' parle à ' + p.username)
       // le joueur se tourne vers lui (la caméra du dialogue part de la vue du joueur), puis le dialogue s'ouvre
