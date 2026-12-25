@@ -247,11 +247,13 @@ function tnsPodium(ctx, noms, top) {
   // chacun sa marche et sa propre mise en scène, de plus en plus forte (Mika 25/12 : « une de chaque pour mettre en valeur le positionnement »)
   // 3e : travelling latéral, éclats cuivre ; 2e : contre-plongée qui monte, étincelles et coup de métal ; 1er : le grand plan du champion plus bas
   var effet = (t, cmds) => ctx.server.scheduleInTicks(Math.max(1, Math.round(t * 20)), () => cmds.forEach(c => tnCmd(ctx.server, c)))
+  // signature sonore de chaque place (fil des sons : cloche grave, cloche claire, cor), sans couper la musique du champion
+  var signal = (t, sig) => ctx.server.scheduleInTicks(Math.max(1, Math.round(t * 20)), () => noms.forEach(n => { var q = ctx.trouver(n); if (q && tnDansArene(q)) try { q.sendData('atheria_signal', { s: sig }) } catch (e) { } }))
   if (top[2]) {
     var x3 = cx + dx[2], y3 = 65 + hauts[2] + 1.6, r3 = [x3, y3 - 0.1, zf + 0.9]
     f.plan(2.6, tnsTrajet(level, [[[x3 + 3.2, y3 + 0.2, zf + 4.2], [x3 + 1.2, y3, zf + 3.8], [x3 - 0.6, y3, zf + 3.6]], [[x3 + 2, y3 + 0.6, zf + 5], [x3, y3 + 0.3, zf + 4]]], r3), r3)
     f.titre(f.t - 2.4, top[2].toUpperCase(), '', rangs[2] + ' du tournoi', 2.2)
-    f.son(f.t - 2.0, 'minecraft:block.copper_bulb.turn_on', 1, 0.8)
+    signal(f.t - 2.0, 'podium_tournoi_3')
     effet(f.t - 2.0, ['particle minecraft:dust{color:[0.85,0.45,0.2],scale:1.6} ' + x3 + ' ' + (y3 - 0.6) + ' ' + zf + ' 0.7 0.5 0.4 0 40 force',
       'particle minecraft:wax_off ' + x3 + ' ' + (y3 - 1) + ' ' + zf + ' 0.8 0.3 0.4 0.4 25 force'])
   }
@@ -259,7 +261,7 @@ function tnsPodium(ctx, noms, top) {
     var x2 = cx + dx[1], y2 = 65 + hauts[1] + 1.6, r2 = [x2, y2 + 0.1, zf + 0.9]
     f.plan(3.2, tnsTrajet(level, [[[x2, y2 - 1.3, zf + 3.4], [x2 - 0.3, y2 - 0.6, zf + 3.4], [x2, y2 + 0.2, zf + 3.6]], [[x2, y2 - 0.8, zf + 4.5], [x2, y2 + 0.4, zf + 4.2]]], r2), r2)
     f.titre(f.t - 2.4, top[1].toUpperCase(), '', rangs[1] + ' du tournoi', 2.2)
-    f.son(f.t - 1.8, 'minecraft:block.anvil.land', 0.5, 1.5)
+    signal(f.t - 1.8, 'podium_tournoi_2')
     effet(f.t - 1.8, ['particle minecraft:electric_spark ' + x2 + ' ' + (y2 - 0.4) + ' ' + zf + ' 0.8 0.8 0.4 0.6 60 force',
       'particle minecraft:firework ' + x2 + ' ' + (y2 + 0.6) + ' ' + zf + ' 0.3 0.2 0.3 0.12 30 force'])
   }
@@ -268,7 +270,7 @@ function tnsPodium(ctx, noms, top) {
   f.plan(3.6, tnsTrajet(level, [[[cx, 70.5, zf + 14], [cx, 69.8, zf + 9], [cx, 69.4, zf + 6]], [[cx, 72, zf + 14], [cx, 70.5, zf + 7]]], rc), rc)
   f.titre(f.t - 3.4, 'CHAMPION D\'ANGELLOW', 'Le tournoi d\'Angellow', top[0], 3.6)
   f.son(f.t - 3.4, 'minecraft:ui.toast.challenge_complete', 1, 1)
-  f.son(f.t - 1.2, 'minecraft:item.totem.use', 0.8, 1)
+  signal(f.t - 1.2, 'podium_tournoi_1')
   effet(f.t - 1.2, ['particle minecraft:totem_of_undying ' + cx + ' ' + (yh - 0.4) + ' ' + zf + ' 0.6 0.8 0.5 0.7 160 force',
     'particle minecraft:flash ' + cx + ' ' + (yh + 1.5) + ' ' + (zf - 0.5) + ' 0 0 0 0 1 force'])
   var arc = (r, y) => { var l = []; for (var k = 0; k <= 4; k++) { var a = Math.PI * (0.22 + k * 0.14); l.push([cx + Math.cos(a) * r, y, zf + Math.sin(a) * r]) } return l }
