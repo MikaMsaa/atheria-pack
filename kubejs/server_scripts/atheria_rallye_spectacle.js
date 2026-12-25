@@ -273,7 +273,8 @@ function rspBarre(server, q, nb, porte, dist, alerte) {
   }
   var cle = nom + couleur
   if (q.bbCle != cle) {
-    server.runCommandSilent('bossbar set ' + id + ' name ' + JSON.stringify({ text: nom }))
+    // le carré devant le texte est à la couleur de l'équipage, la même que sa traînée (lot 2 « course »)
+    server.runCommandSilent('bossbar set ' + id + ' name ' + JSON.stringify([{ text: '■ ', color: rspHexa(rspCouleurEquipage(q)[1]) }, { text: nom, color: 'white' }]))
     server.runCommandSilent('bossbar set ' + id + ' color ' + couleur)
     q.bbCle = cle
   }
@@ -819,6 +820,11 @@ function rspPodium(ctx, l) {
   var a = (sec, fn) => server.scheduleInTicks(Math.round((1.2 + sec) * 20), () => { try { if (RAL.on && RAL.phase == 'podium') fn() } catch (e) { console.error('[Atheria rallye] cérémonie : ' + e) } })
   var geste = (k, emotes) => ralEnLigne(server, finis[k]).forEach(p => { try { if (typeof atheriaEmoteJouer === 'function') atheriaEmoteJouer(p, emotes[Math.floor(Math.random() * emotes.length)], 110, 0) } catch (e) { } })
   var couleurs = [[16766720, 16777215], [12632256, 16777215], [13467442, 16766720]]
+  // la couleur de l'équipage (celle de sa traînée et de sa barre) : une nappe de poudre à ses pieds quand il est appelé, et ses fusées
+  var teinte = k => {
+    var c = rspCouleurEquipage(finis[k])[1], p = rspPod(M[k][0], (d.ok ? M[k][1] : 0) + 0.3, -0.1)
+    rspCmd(server, 'particle minecraft:dust{color:[' + rspN((c >> 16 & 255) / 255) + ',' + rspN((c >> 8 & 255) / 255) + ',' + rspN((c & 255) / 255) + '],scale:2.5} ' + rspN(p[0]) + ' ' + rspN(p[1]) + ' ' + rspN(p[2]) + ' 1.1 0.15 0.5 0 60 force')
+  }
   // le trophée attend là-haut, hors de l'image, et descend pour les vainqueurs
   d.pause = RAL.s + Math.ceil(1.2 + T[0]) + 4
   rspCmd(server, 'execute as ' + rspSelTrophee() + ' at @s run tp @s ~ ~14 ~')
@@ -826,12 +832,14 @@ function rspPodium(ctx, l) {
     rspFaisceau(server, kk, M[kk][4])
     geste(kk, ['sp_applaudir', 'sp_grand_salut', 'sp_faire_signe'])
     rspGesteGroupe(server, 4, 'joie', 1)
-    ;[-1.2, 1.2].forEach(x => rspFusee(server, rspPod(M[kk][0] + x, 1, 3.4), couleurs[kk], 'burst', 14))
+    teinte(kk)
+    ;[-1.2, 1.2].forEach(x => rspFusee(server, rspPod(M[kk][0] + x, 1, 3.4), [rspCouleurEquipage(finis[kk])[1], couleurs[kk][0]], 'burst', 14))
     rspJets(server, M[kk][0] > 0 ? [1.6, 5.6] : [-5.6, -1.6], 2)
   }))(k)
   a(T[0] + 0.3, () => {
     var c = rspPod(0, RSPEC.podium.tropheeHaut + 1.4, 0)
     rspFaisceau(server, 0, M[0][4])
+    teinte(0)
     rspCmd(server, 'execute as ' + rspSelTrophee() + ' run data merge entity @s {teleport_duration:50}')
     rspCmd(server, 'execute as ' + rspSelTrophee() + ' at @s run tp @s ~ ~-14 ~ ~120 ~')
     rspCmd(server, 'particle minecraft:flash ' + rspN(c[0]) + ' ' + rspN(c[1]) + ' ' + rspN(c[2]) + ' 0 0 0 0 1 force')
@@ -855,7 +863,7 @@ function rspPodium(ctx, l) {
     rspCmd(server, 'particle minecraft:falling_dust{block_state:{Name:"minecraft:' + papiers[kk % papiers.length] + '_concrete_powder"}} ' + rspN(c[0]) + ' ' + rspN(c[1]) + ' ' + rspN(c[2]) + ' 3.2 0.3 1.4 0 45 force')
   }))(k)
   for (var k = 0; k < 14; k++) (kk => a(tTour + 0.3 + kk * 0.4, () => {
-    rspFusee(server, rspPod((kk * 5 % 7 - 3) * 2, 1, 3.6 + kk % 2 * 1.6), kk % 3 == 0 ? [16766720, 16777215] : kk % 3 == 1 ? [16711680, 16766720] : [65535, 16777215], kk % 2 ? 'star' : 'large_ball', 18 + kk % 4 * 3)
+    rspFusee(server, rspPod((kk * 5 % 7 - 3) * 2, 1, 3.6 + kk % 2 * 1.6), kk % 3 == 0 ? [16766720, 16777215] : kk % 3 == 1 ? [rspCouleurEquipage(finis[0])[1], 16766720] : [65535, 16777215], kk % 2 ? 'star' : 'large_ball', 18 + kk % 4 * 3)
     if (kk % 5 == 0) { rspGesteGroupe(server, 4, 'joie', 1); for (var j = 0; j < n; j++) geste(j, j ? ['sp_applaudir', 'sp_faire_signe'] : ['victoire', 'victoire_2']) }
   }))(k)
   return (duree ? 1.2 + duree : 2) + 0.4 + tableau
