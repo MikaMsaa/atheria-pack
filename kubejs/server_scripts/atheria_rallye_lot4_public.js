@@ -101,6 +101,9 @@ function rlpTete(server, s, rangs, st) {
   if (!cur || cur == st.annonce || RAL.arrivees || s - st.dernier < RLP.ecart) return
   var q = rangs.find(x => x.n == cur && !x.fini)
   if (!q) return
+  // la tête sera à la prochaine porte avant la fin du délai (21 points du tracé par seconde à pleine vitesse) : la course
+  // y nommera elle-même l'équipage en tête, le lot se tait plutôt que de le dire quelques secondes avant elle
+  if (q.porte < 3 && ralTrace().portes[q.porte + 1] - q.idx < RLP.ecart * 21) return
   var qui = 'l\'équipage n° ' + q.n + ' (' + rlpNoms(q) + ')', lieu = RLP.avant[Math.max(1, Math.min(4, q.porte + 1))], texte
   var depasse = st.teteS == s && st.avant && st.avant == st.annonce && rangs.find(x => x.n == st.avant && !x.fini)
   if (!st.annonce) texte = 'L\'équipage n° ' + q.n + ' (' + rlpNoms(q) + ') mène la course ' + lieu + '.'
