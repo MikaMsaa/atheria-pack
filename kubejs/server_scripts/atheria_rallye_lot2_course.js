@@ -13,6 +13,9 @@
 // voiture (mts:builder_existing) : le jeu les déplace avec elle, chez chaque joueur, et c'est le jeu du joueur qui
 // fabrique les particules de la traînée. Un envoi de particules à un joueur coûte un paquet par joueur : il n'en reste
 // que pour l'arche de lumière (7 paquets par joueur, toutes les 1,5 s, à moins de 180 blocs de sa porte).
+// shortcut: jamais vu sur un vrai jeu (banc sans écran) ; à vérifier à l'image : la balise et la traînée suivent bien la
+// voiture chez le joueur. Lot coupé à la main (/rallye lot course non) : le socle n'appelle plus le lot, la balise reste
+// sur la voiture qui la portait jusqu'à la fin de l'épreuve ; les nuages de traînée s'éteignent seuls en 2 minutes.
 
 var RLC = {
   baliseHaut: 3.4,     // bas de la couronne au-dessus du point de la voiture : au-dessus du toit, hors de la vue du pilote
