@@ -88,7 +88,8 @@ function atheriaPrimeMeurtre(tueur, victime) {
   if (nbVictimes < PRIME_SEUIL) return
 
   var avant = atheriaPrimeLue(tueur)
-  var nouvelle = Math.min(PRIME_MAX, (avant > 0 ? avant : (PRIME_SEUIL - 1) * PRIME_PAR_MEURTRE) + PRIME_PAR_MEURTRE)
+  // la prime suit le nombre de joueurs DIFFÉRENTS abattus : retuer le même ami ne la fait plus monter (relecture 25/12)
+  var nouvelle = Math.min(PRIME_MAX, Math.max(avant, nbVictimes * PRIME_PAR_MEURTRE))
   d.putInt('atheria_prime', nouvelle)
   d.putLong('atheria_prime_fin', maintenant + PRIME_DUREE)
   tueur.addTag('atheria_recherche')
