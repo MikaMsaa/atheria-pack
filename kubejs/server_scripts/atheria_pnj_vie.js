@@ -497,7 +497,7 @@ function vieScanner(server, nom, attente) {
           var x = p.x + ux * 0.27 - uz * i * 0.11, z = p.z + uz * 0.27 + ux * i * 0.11
           server.runCommandSilent('particle minecraft:dust{color:[0.35,1.0,0.5],scale:0.35} ' + x.toFixed(2) + ' ' + (p.y + h).toFixed(2) + ' ' + z.toFixed(2) + ' 0 0 0 0 1 force')
         }
-        if (g % 8 < 2) son(p, 'minecraft:block.note_block.bit', 0.3, (1.5 + 0.3 * h).toFixed(2))
+        if (g % 8 < 2) son(p, 'minecraft:block.note_block.bit', 0.3, Math.min(2, 1.5 + 0.3 * h).toFixed(2))
       }
       if (g >= 104 && g < 106) son(p, 'minecraft:block.note_block.chime', 0.55, 1.5)   // résultat à l'écran
       if (g >= VIE_SCAN.geste + 4 && g < VIE_SCAN.geste + 6 && e) vieGeste(e, 'sp_oui_de_la_tete', 0)   // c'est bon, il passe
