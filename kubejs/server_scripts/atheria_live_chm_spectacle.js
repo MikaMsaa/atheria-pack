@@ -253,6 +253,9 @@ function chmsHonneursFeux(ctx) {
   var s = ctx.server, T = CHMS.honneursT, H = CHMS.heliport, g = ctx.d.gagnant
   if (!T) return
   var a = (quand, f) => s.scheduleInTicks(Math.max(1, Math.round(quand * 20)), () => { try { if (chmsNuit(s)) f() } catch (e) { console.warn('[Atheria CHM] feux des honneurs : ' + e) } })
+  // signature sonore de la place, jouée par le client (lot du fil des sons : signal.podium_chm_3 balise, _2 conduit, _1 portail ;
+  // catégorie Ambiance, la musique continue). Elle remplace les sons que le film jouait à chaque place.
+  ;[3, 2, 1].forEach(n => { if (T['t' + n] != null) a(T['t' + n] + 0.1, () => chmsSurPlace(s).forEach(p => { try { if (!atheriaLiveFaux(p)) p.sendData('atheria_signal', { s: 'podium_chm_' + n }) } catch (e) { } })) })
   if (T.t3 != null) a(T.t3 + 0.2, () => chmsFusee(s, H[0], H[1] + 6, H[2] + 6, 13467442, 'small_ball'))
   if (T.t2 != null) [-6, 6].forEach((dx, i) => a(T.t2 + 0.2 + i * 0.3, () => chmsFusee(s, H[0] + dx, H[1] + 7, H[2] + 6, 12632256, 'star')))
   if (T.t1 != null) {
@@ -467,8 +470,8 @@ function chmsFilmAube(ctx, p, honneurs) {
   var quand = t + 4.8
   ph.forEach((x, i) => { f.ev.push({ t: lcR(quand), texte: x, duree: lcR(durees[i]) }); quand += durees[i] + 0.2 })
   // les meilleurs combattants : une mise en scène par place (Mika 25/12 : pas trois fois la même animation).
-  // 3e : carte de cuivre et cloche grave ; 2e : carte de fer et carillon ; 1er : son nom en grand titre. Les fusées de
-  // chaque place partent dans le monde au même instant du film (chmsHonneursFeux)
+  // 3e : carte de cuivre ; 2e : carte de fer ; 1er : son nom en grand titre. Les fusées et la signature sonore de
+  // chaque place partent au même instant du film (chmsHonneursFeux)
   var top = honneurs.top, sc = ctx.etat.scores || {}, n3 = top.length >= 3, n2 = top.length >= 2
   var dH = (n3 ? 3.4 : 0) + (n2 ? 3.4 : 0) + (top.length ? 5.2 : 0) + (honneurs.lignes.length ? 6 : 0)
   if (dH) {
@@ -477,18 +480,14 @@ function chmsFilmAube(ctx, p, honneurs) {
     CHMS.honneursT = { t3: n3 ? q : null, t2: n2 ? q + (n3 ? 3.4 : 0) : null, t1: top.length ? q + (n3 ? 3.4 : 0) + (n2 ? 3.4 : 0) : null }
     if (n3) {
       f.ev.push({ t: lcR(q), carte: { titre: '3e place : ' + top[2], lignes: [sc[top[2]] + ' points'], icone: 'minecraft:copper_ingot' }, duree: 3 })
-      f.ev.push({ t: lcR(q + 0.1), son: 'minecraft:block.bell.use', volume: 0.7, hauteur: 0.6 })
       q += 3.4
     }
     if (n2) {
       f.ev.push({ t: lcR(q), carte: { titre: '2e place : ' + top[1], lignes: [sc[top[1]] + ' points'], icone: 'minecraft:iron_ingot' }, duree: 3 })
-      f.ev.push({ t: lcR(q + 0.1), son: 'minecraft:block.note_block.chime', volume: 0.9, hauteur: 0.9 })
-      f.ev.push({ t: lcR(q + 0.35), son: 'minecraft:block.note_block.chime', volume: 0.9, hauteur: 1.2 })
       q += 3.4
     }
     if (top.length) {
       f.ev.push({ t: lcR(q), titre: top[0], sur_titre: 'Meilleur combattant de la nuit', sous_titre: sc[top[0]] + ' points', duree: 4.6 })
-      f.ev.push({ t: lcR(q + 0.15), son: 'minecraft:ui.toast.challenge_complete', volume: 1, hauteur: 1 })
       q += 5.2
     }
     if (honneurs.lignes.length) f.ev.push({ t: lcR(q), carte: { titre: 'Les honneurs de la nuit', lignes: honneurs.lignes, icone: 'minecraft:totem_of_undying' }, duree: 5.6 })
