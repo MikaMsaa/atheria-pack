@@ -635,6 +635,18 @@ function rspJets(server, ests, sec) {
   })
 }
 
+// Gerbe de scène en un point c : pendant `sec` secondes, `n` particules toutes les 2 ticks, lancées vers le haut dans un
+// éventail de demi-angle `ouv` (radians, dans le plan est-haut), à la vitesse `vit` (à 25 % près). Aucune entité.
+function rspGerbe(server, c, particule, sec, n, ouv, vit) {
+  for (var i = 0; i < sec * 10; i++) server.scheduleInTicks(i * 2, () => {
+    if (!RAL.on || !RAL.pod) return
+    for (var j = 0; j < n; j++) {
+      var a = (Math.random() * 2 - 1) * ouv
+      rspCmd(server, 'particle ' + particule + ' ' + rspN(c[0]) + ' ' + rspN(c[1]) + ' ' + rspN(c[2]) + ' ' + rspN(Math.sin(a)) + ' ' + rspN(Math.cos(a)) + ' ' + rspN((Math.random() - 0.5) * 0.2) + ' ' + rspN(vit * (0.75 + Math.random() * 0.5)) + ' 0 force')
+    }
+  })
+}
+
 // Infectés venus d'eux-mêmes près du podium : retirés sans bruit (les équipages attendent là, puis regardent le film).
 // Tout ce qui porte une étiquette (soirée, quête, boss) est laissé.
 function rspBalayer(server) {
@@ -783,9 +795,10 @@ function rspPodium(ctx, l) {
   T[0] = t
   var tAffiche = t + 3, tTour = t + 7.6, noms = finis[0].membres.join(' et '), nbFinis = l.filter(q => q.fini).length
   var titre = noms.length <= 26 ? noms.toUpperCase() : 'ÉQUIPAGE N° ' + finis[0].n
-  var duree = 0, c0 = rspPod(), r2 = RSPEC.filmPodiumRayon * RSPEC.filmPodiumRayon
+  var duree = 0, c0 = rspPod(), r2 = RSPEC.filmPodiumRayon * RSPEC.filmPodiumRayon, vus = []
   server.players.forEach(p => {
     if (!ralValide(p) || (p.x - c0[0]) * (p.x - c0[0]) + (p.z - c0[2]) * (p.z - c0[2]) > r2) return
+    vus.push(p)
     var f = rspFilm()
     f.debutNoir = true   // les joueurs viennent d'être déplacés : l'image s'ouvre sur le podium
     f.plan(4.6, plans.grue.pts, plans.grue.regard)
@@ -819,7 +832,12 @@ function rspPodium(ctx, l) {
   // pendant le film, sur le terrain : chaque action tombe sur son plan (le film commence 1,2 s après son envoi)
   var a = (sec, fn) => server.scheduleInTicks(Math.round((1.2 + sec) * 20), () => { try { if (RAL.on && RAL.phase == 'podium') fn() } catch (e) { console.error('[Atheria rallye] cérémonie : ' + e) } })
   var geste = (k, emotes) => ralEnLigne(server, finis[k]).forEach(p => { try { if (typeof atheriaEmoteJouer === 'function') atheriaEmoteJouer(p, emotes[Math.floor(Math.random() * emotes.length)], 110, 0) } catch (e) { } })
-  var couleurs = [[16766720, 16777215], [12632256, 16777215], [13467442, 16766720]]
+  // la signature sonore de la place (fil des sons, catégorie Ambiance : la musique continue), chez chaque spectateur du film
+  var signal = k => {
+    var s = 'podium_rallye_' + (k + 1), nb = 0
+    vus.forEach(p => { try { if (ralValide(p)) { p.sendData('atheria_signal', { s: s }); nb++ } } catch (e) { } })
+    console.info('[Atheria rallye] podium : ' + s + ' envoyé à ' + nb + ' joueur(s)')
+  }
   // la couleur de l'équipage (celle de sa traînée et de sa barre) : une nappe de poudre à ses pieds quand il est appelé, et ses fusées
   var teinte = k => {
     var c = rspCouleurEquipage(finis[k])[1], p = rspPod(M[k][0], (d.ok ? M[k][1] : 0) + 0.3, -0.1)
@@ -828,18 +846,36 @@ function rspPodium(ctx, l) {
   // le trophée attend là-haut, hors de l'image, et descend pour les vainqueurs
   d.pause = RAL.s + Math.ceil(1.2 + T[0]) + 4
   rspCmd(server, 'execute as ' + rspSelTrophee() + ' at @s run tp @s ~ ~14 ~')
-  for (var k = n - 1; k >= 1; k--) (kk => a(T[kk] + 0.5, () => {
-    rspFaisceau(server, kk, M[kk][4])
-    geste(kk, ['sp_applaudir', 'sp_grand_salut', 'sp_faire_signe'])
-    rspGesteGroupe(server, 4, 'joie', 1)
-    teinte(kk)
-    ;[-1.2, 1.2].forEach(x => rspFusee(server, rspPod(M[kk][0] + x, 1, 3.4), [rspCouleurEquipage(finis[kk])[1], couleurs[kk][0]], 'burst', 14))
-    rspJets(server, M[kk][0] > 0 ? [1.6, 5.6] : [-5.6, -1.6], 2)
-  }))(k)
+  // Une mise en scène par place, de plus en plus forte (Mika 25/12 : « une de chaque pour mettre en valeur le
+  // positionnement »), dans le style de la course : le 3e a une gerbe de flammes cuivrées en éventail derrière sa marche,
+  // le 2e deux fontaines d'étincelles argentées qui encadrent la sienne, le 1er le trophée, le drapeau à damier en fusées
+  // noir et blanc, une pluie de confettis dorés, puis au tour d'honneur les appels de phares et les klaxons des voitures.
+  // Chaque place a aussi son geste, sa part du public qui exulte et sa signature sonore.
+  var appel = (k, gestes, foule) => { rspFaisceau(server, k, M[k][4]); geste(k, gestes); rspGesteGroupe(server, 4, 'joie', foule); teinte(k); signal(k) }
+  var hautMarche = k => d.ok ? M[k][1] : 0
+  if (n >= 3) a(T[2] + 0.5, () => {
+    appel(2, ['sp_faire_signe'], 0.5)
+    var c = rspPod(M[2][0], hautMarche(2) + 0.2, 1.3)
+    rspGerbe(server, c, 'minecraft:flame', 1.6, 4, 1.1, 0.3)
+    rspCmd(server, 'particle minecraft:lava ' + rspN(c[0]) + ' ' + rspN(c[1] + 0.4) + ' ' + rspN(c[2]) + ' 0.6 0.2 0.2 0 10 force')
+    rspFusee(server, rspPod(M[2][0], 1, 3.4), [13467442, rspCouleurEquipage(finis[2])[1]], 'burst', 16)
+  })
+  if (n >= 2) a(T[1] + 0.5, () => {
+    appel(1, ['sp_bras_tendus'], 0.8)
+    ;[-1.75, 1.75].forEach(x => {
+      var c = rspPod(M[1][0] + x, 0.1, -0.85)
+      rspGerbe(server, c, 'minecraft:firework', 3, 3, 0.08, 0.72)
+      rspGerbe(server, c, 'minecraft:end_rod', 3, 1, 0.15, 0.25)
+    })
+    ;[-1.2, 1.2].forEach(x => rspFusee(server, rspPod(M[1][0] + x, 1, 3.4), [12632256, rspCouleurEquipage(finis[1])[1]], 'star', 18))
+  })
   a(T[0] + 0.3, () => {
     var c = rspPod(0, RSPEC.podium.tropheeHaut + 1.4, 0)
     rspFaisceau(server, 0, M[0][4])
     teinte(0)
+    signal(0)
+    // le drapeau à damier : une salve de 4 fusées noir et blanc derrière le mur
+    ;[-4.5, -1.5, 1.5, 4.5].forEach((x, j) => server.scheduleInTicks(j * 3, () => rspFusee(server, rspPod(x, 1, 3.4), [1973019, 15790320], 'large_ball', 20 + j * 2)))
     rspCmd(server, 'execute as ' + rspSelTrophee() + ' run data merge entity @s {teleport_duration:50}')
     rspCmd(server, 'execute as ' + rspSelTrophee() + ' at @s run tp @s ~ ~-14 ~ ~120 ~')
     rspCmd(server, 'particle minecraft:flash ' + rspN(c[0]) + ' ' + rspN(c[1]) + ' ' + rspN(c[2]) + ' 0 0 0 0 1 force')
@@ -856,16 +892,20 @@ function rspPodium(ctx, l) {
   a(tAffiche + 0.6, () => { trophee(22, 0); geste(0, ['victoire', 'victoire_2']); rspJets(server, [-5.6, -1.6, 1.6, 5.6], 3.4) })
   a(tTour - 0.1, () => trophee(8, -6))
   a(tTour + 0.5, () => trophee(22, 0))
-  // confettis sur les vainqueurs, puis le bouquet pendant le tour d'honneur
-  var papiers = ['yellow', 'red', 'white', 'light_blue', 'lime']
+  // la pluie de confettis dorés sur les vainqueurs, puis le bouquet pendant le tour d'honneur (or, leur couleur, damier)
+  var papiers = ['gold_block', 'yellow_concrete_powder', 'gold_block', 'white_concrete_powder']
   for (var k = 0; k < 10; k++) (kk => a(T[0] + 0.9 + kk * 0.6, () => {
     var c = rspPod(0, 8.5, -0.8)
-    rspCmd(server, 'particle minecraft:falling_dust{block_state:{Name:"minecraft:' + papiers[kk % papiers.length] + '_concrete_powder"}} ' + rspN(c[0]) + ' ' + rspN(c[1]) + ' ' + rspN(c[2]) + ' 3.2 0.3 1.4 0 45 force')
+    rspCmd(server, 'particle minecraft:falling_dust{block_state:{Name:"minecraft:' + papiers[kk % papiers.length] + '"}} ' + rspN(c[0]) + ' ' + rspN(c[1]) + ' ' + rspN(c[2]) + ' 3.2 0.3 1.4 0 55 force')
   }))(k)
   for (var k = 0; k < 14; k++) (kk => a(tTour + 0.3 + kk * 0.4, () => {
-    rspFusee(server, rspPod((kk * 5 % 7 - 3) * 2, 1, 3.6 + kk % 2 * 1.6), kk % 3 == 0 ? [16766720, 16777215] : kk % 3 == 1 ? [rspCouleurEquipage(finis[0])[1], 16766720] : [65535, 16777215], kk % 2 ? 'star' : 'large_ball', 18 + kk % 4 * 3)
+    rspFusee(server, rspPod((kk * 5 % 7 - 3) * 2, 1, 3.6 + kk % 2 * 1.6), kk % 3 == 0 ? [16766720, 16777215] : kk % 3 == 1 ? [rspCouleurEquipage(finis[0])[1], 16766720] : [1973019, 15790320], kk % 2 ? 'star' : 'large_ball', 18 + kk % 4 * 3)
     if (kk % 5 == 0) { rspGesteGroupe(server, 4, 'joie', 1); for (var j = 0; j < n; j++) geste(j, j ? ['sp_applaudir', 'sp_faire_signe'] : ['victoire', 'victoire_2']) }
   }))(k)
+  // le tour d'honneur passe devant les voitures du podium, nez vers la caméra : 3 appels de phares et 3 coups de klaxon
+  // shortcut: seules l'Evija et la Citadel ont un klaxon dans le pack de voitures ; les autres saluent des phares seulement
+  var saluer = eteints => finis.forEach(q => { try { var v = ralV(server, q); if (v != null) { rmtsPhares(v, !eteints); rmtsVar(v, 'horn').setTo(eteints ? 1 : 0, true) } } catch (e) { } })
+  for (var k = 0; k < 6; k++) (kk => a(tTour + 0.8 + kk * 0.3, () => saluer(kk % 2 == 0)))(k)
   return (duree ? 1.2 + duree : 2) + 0.4 + tableau
 }
 
