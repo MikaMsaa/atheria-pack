@@ -411,6 +411,7 @@ function lcLancer(p, idLune) {
   var nom = 'lune_' + ('' + p.username).toLowerCase()
   var def = LCINE.JsonParser.parseString(json).getAsJsonObject()
   LCINE.Donnees.CINEMATIQUES.put(nom, new LCINE.Cine(json, r.duree, 'toujours', def))
+  atheriaCineEcranLibre(p)
   if (!LCINE.Protection.lancerCinematique(p, nom)) return false
   if (typeof atheriaCineProteger == 'function') atheriaCineProteger(p, 1) // invulnérable dès ce tick, Récit prend le relais
   lcRenforts(p.server, p.level, r.renfort)

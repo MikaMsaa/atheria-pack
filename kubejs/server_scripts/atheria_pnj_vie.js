@@ -143,6 +143,9 @@ function vieDisponible(p) {
   if (p.isSpectator() || p.isCreative()) return false
   if (!p.tags.contains('atheria_intro_vue')) return false
   try { if (atheriaCineProtege(p)) return false } catch (x) {}
+  // ni un coffre, un sac ou une boutique ouverts : le dialogue passait par-dessus sans les fermer côté serveur, et
+  // l'inventaire ne répondait plus à l'ouverture suivante. Le PNJ attend que le joueur ait fini.
+  try { if (p.containerMenu != p.inventoryMenu) return false } catch (x) {}
   // pas en pleine attaque de Longoni, sur le champ de bataille : Rayek arrêtait un défenseur qui n'avait pas encore passé son
   // contrôle et lui ouvrait son dialogue au milieu d'une vague (banc 23/12). Le clic sur lui marche toujours.
   // ni pendant les 45 s qui suivent : son « Papiers. » s'ouvrait par-dessus la récompense et la fiche de fin (PC 25/12)

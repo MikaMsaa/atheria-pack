@@ -327,6 +327,7 @@ function rspLancer(p, film) {
     if (typeof LCINE !== 'object') return false
     var json = JSON.stringify(film.scenario()), nom = 'rallye_' + ('' + p.username).toLowerCase()
     LCINE.Donnees.CINEMATIQUES.put(nom, new LCINE.Cine(json, film.t, 'jamais', LCINE.JsonParser.parseString(json).getAsJsonObject()))
+    atheriaCineEcranLibre(p)
     if (!LCINE.Protection.lancerCinematique(p, nom)) return false
     if (typeof atheriaCineProteger == 'function') atheriaCineProteger(p, 1)
     return true

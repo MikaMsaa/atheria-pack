@@ -16,6 +16,7 @@ function siegeCineLancer(p, scenario, duree) {
     var json = JSON.stringify(scenario)
     var nom = 'siege_' + ('' + p.username).toLowerCase()
     LCINE.Donnees.CINEMATIQUES.put(nom, new LCINE.Cine(json, duree, 'jamais', LCINE.JsonParser.parseString(json).getAsJsonObject()))
+    atheriaCineEcranLibre(p)
     if (!LCINE.Protection.lancerCinematique(p, nom)) return false
     if (typeof atheriaCineProteger == 'function') atheriaCineProteger(p, 1)
     return true
