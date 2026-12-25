@@ -230,7 +230,9 @@ function atheriaSonsMusique(t) {
   if (s.piste) {
     // piste finie : pause avant la suivante ; un moment qui ne boucle pas, ou la fin demandée : retour à la musique de fond
     s.piste = null
-    s.coupee = [t, s.humeur, s.fin]   // pour le changement de monde, vu un tick plus tard (voir ClientEvents.tick)
+    // coupée par un changement de monde : Minecraft affiche l'écran de chargement du monde, coupe les sons et joue un
+    // dernier tick dans l'ancien monde (voir ClientEvents.tick). Une piste finie d'elle-même ne repart pas.
+    s.coupee = /ReceivingLevelScreen/.test('' + mc.screen) ? [t, s.humeur, s.fin] : null
     // coupée par un changement de monde (Minecraft coupe alors tous les sons ; tournoi : entrée dans l'arène, retour
     // chez soi à la fin) : elle repart 2 s après ; si la fin était demandée, c'est la musique de fin de soirée
     if (s.mondeChange != null && t - s.mondeChange < 100) {
@@ -461,7 +463,7 @@ ClientEvents.tick(event => {
       // Minecraft coupe tous les sons un tick AVANT de donner le nouveau monde : la piste vient d'être vue « finie »
       // (essai PC : 10 à 20 s de silence au lieu de 2, musique de fin de soirée perdue). Elle repart 2 s après.
       var c = s.coupee
-      if (c && t - c[0] < 100 && c[1] && !s.piste && !s.siege && (s.humeur == '' || s.humeur == c[1])) { s.humeur = c[2] ? 'fin_soiree' : c[1]; s.fin = false; s.prochainePiste = t + 40 }
+      if (c && t - c[0] < 100 && c[1] && !s.piste && !s.siege && (s.humeur == '' || s.humeur == c[1])) { s.humeur = c[2] ? 'fin_soiree' : c[1]; s.fin = false; s.prochainePiste = t + 40; console.info('[Atheria sons] changement de monde : ' + s.humeur + ' repart dans 2 s') }
     }
     s.monde = monde
     // la vie de l'île (chiens, roussettes, gouttes du toit) ne s'entend que sur l'île, pas dans l'arène du tournoi
