@@ -1108,6 +1108,11 @@ atheriaLiveDeclarer('tournoi', {
       // carte d'inscription à l'ouverture puis chaque minute (horloge murale : une seconde peut sauter, d'où la date suivante)
       if (s >= (d.inviteA || 2) && s < TN.inscriptionSec - 20 && typeof tnsInvitation === 'function') { d.inviteA = s + 60; tnsInvitation(ctx) }
       if (s % 60 == 0 && s < TN.inscriptionSec) ctx.radio('Inscriptions au tournoi, sur la carte « Combattre » : encore ' + Math.round((TN.inscriptionSec - s) / 60) + ' min. ' + tnJoueurs(d).length + ' inscrits.', 'Zaida :')
+      // inscrits dans l'arène : le temps d'attente et le nombre d'inscrits à l'écran (le PC montrait 5 min de ciel sans rien)
+      if (s < TN.inscriptionSec && typeof tnsHud === 'function') {
+        var ni = tnPresents(ctx).length, bi = { q: 'barre', jeu: 'Inscriptions', reste: TN.inscriptionSec - s, total: TN.inscriptionSec, obj: ni + (ni > 1 ? ' inscrits' : ' inscrit') + ' · vole librement dans l\'arène en attendant' }
+        tnPresents(ctx).forEach(nm => tnsHud(ctx.trouver(nm), tnsCopie(bi)))
+      }
       if (s < TN.inscriptionSec) return
       var n = tnPresents(ctx).length
       if (n < 2) { ctx.radio('Pas assez de combattants (' + n + '). Angellow range son couteau : « six-seven ». À la prochaine.', 'Zaida :'); ctx.terminer(); return }
