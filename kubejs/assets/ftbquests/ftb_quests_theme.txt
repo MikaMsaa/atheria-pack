@@ -2,6 +2,15 @@
 
 [*]
 background: #FF0E1213
+// 25/12 (à la main, pas par habillage.py) : panneaux sombres. Avec le fond uni ci-dessus, FTB reteintait la liste des
+// chapitres, la fiche de quête et les menus en gris clair #B4B4B4 : texte blanc, jaune et orange illisible.
+// Va avec le HUD (ChapitreFermeMixin : voile et gris des chapitres fermés, titres des annexes).
+// Ne pas mettre full_screen_quest : la fiche sort de l'écran avec la liste épinglée.
+widget_border: #FF2E3A3D
+chapter_panel_background: hollow_rectangle:{{widget_border}}; round_edges + #F5141A1C; padding=1
+context_menu: hollow_rectangle:{{widget_border}}; round_edges + #F5141A1C; padding=1
+quest_view_title: #FFE8A33D
+tasks_text_color: #FF7FD3CA
 
 [74D81718B49D6FD1]
 quest_completed_color: #FFE8A33D

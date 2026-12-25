@@ -176,7 +176,7 @@ function atheriaAoPayer(server, e, eq) {
 function atheriaAoMontrer(p) {
   var eq = atheriaAllianceEquipe(p)
   if (!eq || eq.membres.length < 2) {
-    atheriaHudNoteDemandee(p, 'Contrats d\'alliance', 'Rejoins ou crée une alliance d\'au moins 2 joueurs (touche des équipes, ou /ftbteams) : chaque semaine, elle reçoit 3 contrats à remplir ensemble.', '')
+    atheriaHudNoteDemandee(p, 'Contrats d\'alliance', 'Rejoins ou crée une alliance d\'au moins 2 joueurs (inventaire, bouton Mon alliance) : chaque semaine, elle reçoit 3 contrats à remplir ensemble.', '')
     return 1
   }
   var e = atheriaAoLire(p.server), f = atheriaAoFiche(e, eq)

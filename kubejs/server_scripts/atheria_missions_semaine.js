@@ -19,7 +19,7 @@ var MISSIONS = {
     1: [
       ['c1_abords', 'Nettoyer les abords de Longoni : 30 infectés', 'tuer', ['spore:'], 30, [2500, -3000, 350]],
       ['c1_phare', 'Monter voir le phare de Longoni', 'lieu', [2920, -2929], 1],
-      ['c1_kaweni', 'Pousser jusqu\'à Kaweni', 'lieu', [1503, -2369], 1],
+      ['c1_kaweni', 'Pousser jusqu\'à Kawéni', 'lieu', [1503, -2369], 1],
       ['c1_filtres', 'Fabriquer 2 filtres', 'fabriquer', 'atheria:filtre', 2]
     ],
     2: [
