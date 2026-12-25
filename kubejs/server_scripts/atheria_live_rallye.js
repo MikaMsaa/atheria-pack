@@ -209,7 +209,7 @@ function ralBanniere(server, q, titre, texte, genre) {
   ralEnLigne(server, q).forEach(p => atheriaHudBanniere(p, genre || 'evenement', 'Rallye de la RN1', titre, texte))
 }
 
-function ralRadio(server, texte) { atheriaHudRadioTous(server, 'semaine', texte, 'Rallye :') }
+function ralRadio(server, texte) { if (typeof rlpRadioBase === 'function' && rlpRadioBase(server, texte)) return; atheriaHudRadioTous(server, 'semaine', texte, 'Rallye :') }   // lot 4 : rien pour un joueur en cinématique ou retenu
 
 function ralNom(q) {
   var m = RALLYE.modeles[q.modele]
