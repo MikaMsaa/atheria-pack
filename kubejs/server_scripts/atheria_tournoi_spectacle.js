@@ -387,11 +387,14 @@ function tnsChoixAchat(ctx, m, n) {
 }
 
 // écran de pari pour les spectateurs d'un duel de la finale
+// tête du joueur en 3D sur sa carte (le client prend son vrai skin)
+function tnsTete(n) { return 'minecraft:player_head[minecraft:profile={name:"' + n + '"}]' }
+
 function tnsChoixPari(ctx, m, s) {
   var x = m.x
   if (!x) return
   var o = []
-  x.j.forEach((n, i) => [5, 10].forEach(b => o.push({ nom: n, texte: 'Miser ' + b + ' bons CAF sur ' + n + '. Gagné : la mise doublée à la sortie.', prix: b + ' bons', cmd: 'parier ' + n + ' ' + b, c: i == 0 ? 'rouge' : 'bleu' })))
+  x.j.forEach((n, i) => [5, 10].forEach(b => o.push({ nom: n, texte: 'Miser ' + b + ' bons CAF sur ' + n + '. Gagné : la mise doublée à la sortie.', prix: b + ' bons', cmd: 'parier ' + n + ' ' + b, c: i == 0 ? 'rouge' : 'bleu', objet: tnsTete(n) })))
   tnPresents(ctx).filter(n => x.j.indexOf(n) < 0).forEach(n => tnsHud(ctx.trouver(n), { q: 'choix', titre: 'Les paris sont ouverts', sous: x.j[0] + ' contre ' + x.j[1] + '. 20 bons au plus par duel.', duree: Math.max(2, (x.debut - s) | 0), o: o }))
 }
 
@@ -403,7 +406,7 @@ function tnsInvitation(ctx) {
     if (d.j[n] || tnDansArene(p) || p.vehicle || p.isSleeping() || Number(p.persistentData.getLong('atheria_cine_jusqua')) > Date.now()) return
     if (typeof atheriaCombatDernierCoup === 'function') { var dc = atheriaCombatDernierCoup(n); if (dc && dc[0] && Date.now() - dc[0] < 20000) return }
     tnsHud(p, { q: 'choix', titre: 'Le tournoi d\'Angellow', sous: tnJoueurs(d).length + ' inscrits. Les inscriptions ferment dans ' + Math.ceil(reste / 60) + ' min.', duree: 20,
-      o: [{ nom: 'Combattre', texte: 'Ton sac est mis de côté et te sera rendu à la fin. Rien n\'est perdu.', cmd: 'tournoi', c: 'or' },
+      o: [{ nom: 'Combattre', texte: 'Ton sac est mis de côté et te sera rendu à la fin. Rien n\'est perdu.', cmd: 'tournoi', c: 'or', objet: tnFusil('m4a1').replace(/ \d+$/, '') },
         { nom: 'Plus tard', texte: 'Fermer. La carte revient à chaque annonce, jusqu\'à la fin des inscriptions.', cmd: '', c: 'gris' }] })
   })
 }
@@ -476,8 +479,8 @@ function tnsJokerCarte(ctx, apresTicks) {
   // équipes du jeu suivant tirées dès maintenant (points du tournoi à jour), pour qu'on puisse parier sur un camp
   if (suite.equipes && presents.length >= (suite.min || 2)) d.eqPrevu = tnEquipes(d, presents)
   var cand = d.eqPrevu
-    ? [['rouges', 'Les rouges', d.eqPrevu.a.join(', '), 'rouge'], ['bleus', 'Les bleus', d.eqPrevu.b.join(', '), 'bleu']]
-    : tnClassement(d).filter(n => presents.indexOf(n) >= 0).slice(0, 3).map(n => [n, n, (d.j[n].pts | 0) + ' pts au tournoi', 'or'])
+    ? [['rouges', 'Les rouges', d.eqPrevu.a.join(', '), 'rouge', 'minecraft:red_banner'], ['bleus', 'Les bleus', d.eqPrevu.b.join(', '), 'bleu', 'minecraft:blue_banner']]
+    : tnClassement(d).filter(n => presents.indexOf(n) >= 0).slice(0, 3).map(n => [n, n, (d.j[n].pts | 0) + ' pts au tournoi', 'or', tnsTete(n)])
   // paris du jeu suivant : ouverts jusqu'au début du jeu, 10 bons au plus
   d.pj = { jeu: id, ouvert: true, mises: {}, sur: cand.map(c => c[0]) }
   var joker = {}
@@ -486,8 +489,8 @@ function tnsJokerCarte(ctx, apresTicks) {
     var p = server.playerList.getPlayerByName(n)
     if (!p || !tnDansArene(p)) return
     var o = []
-    if (joker[n]) o.push({ nom: 'Jouer le joker', texte: 'Une fois dans la soirée : tes points de ce jeu comptent double.', cmd: 'tournoi joker', c: 'or' })
-    cand.forEach(c => o.push({ nom: c[1], texte: 'Parier 5 bons CAF. ' + c[2] + '.', prix: '5 bons', cmd: 'parier ' + c[0] + ' 5', c: c[3] }))
+    if (joker[n]) o.push({ nom: 'Jouer le joker', texte: 'Une fois dans la soirée : tes points de ce jeu comptent double.', cmd: 'tournoi joker', c: 'or', objet: 'minecraft:nether_star' })
+    cand.forEach(c => o.push({ nom: c[1], texte: 'Parier 5 bons CAF. ' + c[2] + '.', prix: '5 bons', cmd: 'parier ' + c[0] + ' 5', c: c[3], objet: c[4] }))
     tnsHud(p, { q: 'choix', titre: 'Avant ' + suite.nom, sous: 'Clique tes choix. Pari gagné : ta part de la cagnotte, à la sortie.', duree: 14, rester: true, o: o })
   }))
   ctx.radio('Les paris sur ' + suite.nom + ' sont ouverts jusqu\'au début du jeu.', 'Zaida :')
