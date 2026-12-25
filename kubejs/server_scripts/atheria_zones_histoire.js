@@ -78,6 +78,15 @@ function atheriaZoneArrivee(p) {
   return atheriaZoneMarque(p, 'q_ch1_checkpoint') || (typeof atheriaProgAncien === 'function' && atheriaProgAncien(p))
 }
 
+// nage en mer seulement : un seau d'eau versé sous ses pieds sur la terre ferme ne donnait pas le droit d'entrer (banc 25/12).
+// Il faut au moins 2 blocs d'eau (sous les pieds ou à la tête : plongeur au fond compris) et rester au niveau de la mer
+// (lacs perchés exclus).
+function atheriaZoneNage(p) {
+  if (!p.isInWater() || p.y >= 64) return false
+  var x = Math.floor(p.x), y = Math.floor(p.y), z = Math.floor(p.z)
+  return String(p.level.getBlock(x, y - 1, z).id) == 'minecraft:water' || String(p.level.getBlock(x, y + 1, z).id) == 'minecraft:water'
+}
+
 function atheriaZoneRefus(z, p) {
   return typeof z.refus === 'function' ? z.refus(p) : z.refus
 }
@@ -138,7 +147,7 @@ ServerEvents.tick(event => {
     var pd = p.persistentData, fermee = null
     for (var i = 0; i < ZONES_HISTOIRE.length; i++) {
       var z = ZONES_HISTOIRE[i]
-      if (z.boites.length == 0 || (z.eau && p.isInWater()) || !atheriaZoneDedans(z, p) || atheriaZoneOuverte(z, p)) continue
+      if (z.boites.length == 0 || (z.eau && atheriaZoneNage(p)) || !atheriaZoneDedans(z, p) || atheriaZoneOuverte(z, p)) continue
       if (z.eau && typeof leonArrive === 'function' && leonArrive(p)) continue
       if (z.passe && atheriaRetirer(p, 'atheria:passe_eniy', 1) == 1) {
         p.addTag('atheria_ouvert_' + z.cle)
