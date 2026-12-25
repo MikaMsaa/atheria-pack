@@ -230,9 +230,6 @@ function atheriaSonsMusique(t) {
   if (s.piste) {
     // piste finie : pause avant la suivante ; un moment qui ne boucle pas, ou la fin demandée : retour à la musique de fond
     s.piste = null
-    // coupée par un changement de monde : Minecraft affiche l'écran de chargement du monde, coupe les sons et joue un
-    // dernier tick dans l'ancien monde (voir ClientEvents.tick). Une piste finie d'elle-même ne repart pas.
-    s.coupee = /ReceivingLevelScreen/.test('' + mc.screen) ? [t, s.humeur, s.fin] : null
     // coupée par un changement de monde (Minecraft coupe alors tous les sons ; tournoi : entrée dans l'arène, retour
     // chez soi à la fin) : elle repart 2 s après ; si la fin était demandée, c'est la musique de fin de soirée
     if (s.mondeChange != null && t - s.mondeChange < 100) {
@@ -458,13 +455,7 @@ ClientEvents.tick(event => {
   try { monde = '' + mc.level.dimension; if (!/^[a-z0-9_.-]+:[a-z0-9_.\/-]+$/.test(monde)) monde = '' + mc.level.dimension().location() } catch (e) { monde = '' }
   if (!monde) s.horsIle = false   // dimension illisible : on garde les sons de l'île
   else if (s.monde !== monde) {
-    if (s.monde != null) {
-      s.mondeChange = t
-      // Minecraft coupe tous les sons un tick AVANT de donner le nouveau monde : la piste vient d'être vue « finie »
-      // (essai PC : 10 à 20 s de silence au lieu de 2, musique de fin de soirée perdue). Elle repart 2 s après.
-      var c = s.coupee
-      if (c && t - c[0] < 100 && c[1] && !s.piste && !s.siege && (s.humeur == '' || s.humeur == c[1])) { s.humeur = c[2] ? 'fin_soiree' : c[1]; s.fin = false; s.prochainePiste = t + 40; console.info('[Atheria sons] changement de monde : ' + s.humeur + ' repart dans 2 s') }
-    }
+    if (s.monde != null) s.mondeChange = t   // la piste coupée par ce changement repart 2 s après (atheriaSonsMusique)
     s.monde = monde
     // la vie de l'île (chiens, roussettes, gouttes du toit) ne s'entend que sur l'île, pas dans l'arène du tournoi
     s.horsIle = monde != 'minecraft:overworld'
@@ -565,6 +556,6 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.sound.PlaySoundEvent',
 // à la reconnexion, même la soirée finie. Le serveur renvoie de lui-même la zone et la musique en cours.
 ClientEvents.loggedIn(event => {
   var s = ATHERIA_SONS
-  s.siege = null; ATHERIA_SIEGE.dispo = null; ATHERIA_RALLYE.dispo = null; s.monde = null; s.mondeChange = null; s.coupee = null; s.videoVue = null; s.horsIle = false
+  s.siege = null; ATHERIA_SIEGE.dispo = null; ATHERIA_RALLYE.dispo = null; s.monde = null; s.mondeChange = null; s.videoVue = null; s.horsIle = false
   s.zone = ''; s.humeur = ''; s.piste = null; s.fin = false; s.fond = null; s.prochainFond = s.tick + ATHERIA_SONS_BASE.fondPremier; s.prochainIle = s.tick + 600
 })
