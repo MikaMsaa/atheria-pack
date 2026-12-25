@@ -21,7 +21,7 @@ var CONTRATS_POOL = [
   ['tuer', 'koro', 'Éliminer 2 Koro', ['spore:brute', 'spore:gargoyle', 'spore:ogre'], 2, 4],
   ['lieu', 'coconi', 'Faire un relevé à Coconi', [-1041, -849], 1, 1],
   ['lieu', 'total', 'Passer à la station Total de la RN1', [2791, -553], 1, 1],
-  ['lieu', 'kaweni', 'Explorer Kaweni', [1503, -2369], 1, 1],
+  ['lieu', 'kaweni', 'Explorer Kawéni', [1503, -2369], 1, 1],
   ['lieu', 'majicavo', 'Fouiller Majicavo', [2559, -2001], 1, 1],
   ['lieu', 'mamoudzou', 'Atteindre le CHM de Mamoudzou', [2887, -1209], 1, 1],
   ['lieu', 'dembeni', 'Explorer Dembeni', [2047, 255], 1, 2],
