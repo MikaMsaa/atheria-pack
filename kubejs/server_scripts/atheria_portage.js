@@ -64,12 +64,16 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingHealEvent
 // des 3 premières heures (atheria_pvp_debutant.js) ni le tir allié (interdit par défaut, réglé par le chef d'alliance)
 // ne s'en mêlaient : un allié achevait son ami, n'importe qui achevait un nouvel arrivant. Le mod n'offre aucun
 // évènement à annuler, et son client peut demander l'exécution d'un coup : le serveur exige seulement que l'exécuteur
-// soit accroupi. Donc, à la fin de chaque tick, celui qui s'apprête à achever un joueur qu'il n'a pas le droit de
-// blesser est remis debout côté serveur : le mod ne compte plus rien et refuse la demande.
-// shortcut: sous un plafond de 1,5 bloc le jeu force la posture accroupie et le maintien de 5 s passe encore ; l'écran de
-// l'exécuteur montre sa jauge, seul le message dit non ; près d'un allié à terre, arme en main, on ne peut plus
-// s'accroupir (au bord d'un vide aussi). À remplacer par un contrôle dans le mod (fil des mods).
-var EXEC = { soins: { 'firstaid:bandage': 1, 'firstaid:plaster': 1, 'firstaid:defibrillator': 1, 'firstaid:adrenaline_injector': 1 }, pdm: undefined, debout: null }
+// soit accroupi. Donc celui qui s'apprête à achever un joueur qu'il n'a pas le droit de blesser n'est plus accroupi
+// côté serveur, juste avant le contrôle du mod à chaque tick (le maintien de 5 s ne compte plus rien) et à la fin du
+// tick (la demande du client est refusée).
+// Banc anti-triche 25/12 : sous un plafond de 1,5 bloc, le jeu remettait la posture accroupie avant le contrôle du mod,
+// et un nouvel arrivant à terre était achevé en 4,4 s sans toucher une touche ; remis debout, l'exécuteur avait la tête
+// dans le plafond (étouffement compté à chaque tick, marche bloquée au bord des blocs). Là où debout ne tient pas, il
+// est mis à plat ventre : les autres le voient ramper tant qu'il garde l'arme en main près du joueur à terre.
+// shortcut: l'écran de l'exécuteur montre encore sa jauge, seul le message dit non ; près d'un allié à terre, arme en
+// main, on ne peut plus s'accroupir (au bord d'un vide aussi). À remplacer par un contrôle dans le mod (fil des mods).
+var EXEC = { soins: { 'firstaid:bandage': 1, 'firstaid:plaster': 1, 'firstaid:defibrillator': 1, 'firstaid:adrenaline_injector': 1 }, pdm: undefined, debout: null, ramper: null }
 
 // la cible que First Aid retiendrait pour une exécution : même ordre des mains, même rayon, le plus proche ; sinon null
 function atheriaExecCible(server, p) {
@@ -109,6 +113,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.tick.ServerTickEvent$Post', e
     if (EXEC.pdm === undefined) {
       EXEC.pdm = null
       EXEC.debout = Java.loadClass('net.minecraft.world.entity.Pose').STANDING
+      EXEC.ramper = Java.loadClass('net.minecraft.world.entity.Pose').SWIMMING
       EXEC.pdm = Java.loadClass('ichttt.mods.firstaid.common.damagesystem.PlayerDamageModel')
     }
     if (!EXEC.pdm) return
@@ -119,11 +124,29 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.tick.ServerTickEvent$Post', e
       var raison = atheriaExecRefus(server, p, cible)
       if (!raison) return
       p.setShiftKeyDown(false)
-      p.setPose(EXEC.debout)
-      if (typeof atheriaPvpRappel === 'function') atheriaPvpRappel(p, raison)
-      // l'astuce « le porter » (toutes les 2,5 s, même bandeau) effaçait ce refus en 1 s (banc 25/12) : elle attend 4 s
-      p.persistentData.putLong('atheria_portage_astuce', Date.now() + 1500)
+      atheriaExecRefuser(p, raison)
     })
+  } catch (x) { }
+})
+
+// pas accroupi, dans une posture qui tient à cet endroit : debout, ou à plat ventre sous un plafond bas
+function atheriaExecRefuser(p, raison) {
+  var debout = p.getDimensions(EXEC.debout).makeBoundingBox(p.position()).deflate(1.0E-7)
+  p.setPose(p.level.noCollision(p, debout) ? EXEC.debout : EXEC.ramper)
+  if (typeof atheriaPvpRappel === 'function') atheriaPvpRappel(p, raison)
+  // l'astuce « le porter » (toutes les 2,5 s, même bandeau) effaçait ce refus en 1 s (banc 25/12) : elle attend 4 s
+  p.persistentData.putLong('atheria_portage_astuce', Date.now() + 1500)
+}
+
+// le même contrôle juste avant celui de First Aid (priorité haute, dans le tick du joueur, après le calcul de sa posture)
+NativeEvents.onEvent(Java.loadClass('net.neoforged.bus.api.EventPriority').HIGH, 'net.neoforged.neoforge.event.tick.PlayerTickEvent$Post', event => {
+  if (!PORTAGE.execGarde || !EXEC.pdm) return
+  try {
+    var p = event.getEntity()
+    if (p.level.isClientSide() || !p.isCrouching()) return
+    var cible = atheriaExecCible(p.server, p)
+    var raison = cible ? atheriaExecRefus(p.server, p, cible) : ''
+    if (raison) atheriaExecRefuser(p, raison)
   } catch (x) { }
 })
 
