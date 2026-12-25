@@ -2387,7 +2387,14 @@ function siegeBossTick(ctx, mobs) {
     siegeRadio(ctx, 'Tous les mortiers sur l\'Obusier. Écartez-vous.')
     boss.removeTag('siege_bouclier')
     ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + b.x + ' ' + b.y + ' ' + b.z + ' run particle minecraft:explosion_emitter ~ ~3 ~ 3 3 3 0 8 force')
+    // Sa mort est notée ici, dans l'état de cette seconde. Tué au milieu de la seconde, il passait par le gestionnaire de
+    // mort, qui relit l'état enregistré, y note la mort et l'écrit ; puis cette seconde réécrivait le sien par-dessus et
+    // la mort était oubliée : l'Obusier revenait toutes les 9 s, était achevé de nouveau, et l'attaque ne finissait plus.
+    // Sans l'étiquette, le gestionnaire de mort ne le compte pas une 2e fois.
+    boss.removeTag('atheria_siege_mob')
     boss.kill()
+    if (boss.isAlive()) boss.discard()
+    siegeBossMort(ctx, null)
   }
 }
 
