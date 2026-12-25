@@ -625,9 +625,10 @@ function ralCielClair(server) {
 
 // ---------- musique ----------
 // Chaque joueur a la sienne (client_scripts/atheria_sons.js) : « rallye_intro » pendant le film de la grille, l'action
-// au feu vert (« rallye_action », sans effet si l'introduction y arrive déjà), « rallye_arrivee » quand sa course finit.
-function ralMusique(p, moment) {
-  try { p.sendData('atheria_musique', { m: moment }) } catch (e) { }
+// au feu vert (« rallye_action », sans effet si l'introduction y arrive déjà), « rallye_arrivee » quand sa course finit,
+// « rallye_podium » au début de la cérémonie (r = secondes jusqu'aux vainqueurs) puis « rallye_podium_fin ».
+function ralMusique(p, moment, r) {
+  try { p.sendData('atheria_musique', r === undefined ? { m: moment } : { m: moment, r: r }) } catch (e) { }
 }
 function ralMusiqueEquipage(server, q, moment) {
   q.membres.forEach(nom => { var p = ralJoueur(server, nom); if (p != null) ralMusique(p, moment) })

@@ -493,6 +493,11 @@ function rspNomCourt(q, max) {
   var n = q.membres.join(', ')
   return n.length <= max ? n : q.membres[0] + ' +' + (q.membres.length - 1)
 }
+// Une couleur par équipage, la même partout (traînée, barre, classement) : [nom, 0xRRGGBB]. L'or reste à la tête de course.
+var RSP_COULEURS = [['rouge', 0xE5383B], ['bleu', 0x2F80ED], ['vert', 0x27AE60], ['orange', 0xF2994A], ['violet', 0x9B51E0], ['cyan', 0x00C2D1],
+  ['rose', 0xFF6FB5], ['citron', 0xC6E02F], ['blanc', 0xF2F2F2], ['turquoise', 0x1ABC9C], ['magenta', 0xD81B60], ['bleu nuit', 0x3D5AFE]]
+function rspCouleurEquipage(q) { return RSP_COULEURS[(q.n - 1) % RSP_COULEURS.length] }
+function rspHexa(c) { return '#' + ('00000' + c.toString(16)).slice(-6).toUpperCase() }
 function rspCouleurPlace(k) { return k == 0 ? 'or' : k == 1 ? '#C9CED6' : k == 2 ? '#C98A4B' : 'gris' }
 function rspRang(n) { return n + (n == 1 ? 'er' : 'e') }
 // place du n-ième spectateur : trois rangs face au podium, à l'écart de la route
@@ -744,7 +749,7 @@ function rspPodium(ctx, l) {
     var f = rspFilm()
     f.debutNoir = true   // les joueurs viennent d'être déplacés : l'image s'ouvre sur le podium
     f.plan(4.6, plans.grue.pts, plans.grue.regard)
-    f.ev.push({ t: 0.25, son: 'minecraft:event.raid.horn', volume: 0.7, hauteur: 1.1 })
+    f.ev.push({ t: 0.25, son: 'minecraft:event.raid.horn', volume: 0.6, hauteur: 1.1 })   // 0,6 au plus : l'intro de la musique démarre
     f.ev.push({ t: 0.7, titre: 'LE PODIUM', sur_titre: 'Rallye de la RN1 · carrefour de Coconi', sous_titre: nbFinis + (nbFinis > 1 ? ' équipages à l\'arrivée' : ' équipage à l\'arrivée'), style: 'choc', duree: 3.4 })
     for (var k = n - 1; k >= 1; k--) {
       f.plan(4.4, plans.marche[k].pts, plans.marche[k].regard)
@@ -766,6 +771,10 @@ function rspPodium(ctx, l) {
     var vu = rspLancer(p, f)
     if (vu && f.t > duree) duree = f.t
     envoyerTableau(p, vu ? Math.round((1.2 + f.t) * 20) + 8 : 40)
+    // Musique du podium (client_scripts/atheria_sons.js) : l'intro repart pour que sa chute tombe sur les vainqueurs,
+    // r secondes après cet envoi ; le dernier coup du morceau part à la fin du film.
+    ralMusique(p, 'rallye_podium', 1.2 + T[0])
+    server.scheduleInTicks(Math.round((1.2 + f.t) * 20), () => { if (RAL.on && RAL.phase == 'podium' && ralValide(p)) ralMusique(p, 'rallye_podium_fin') })
   })
   // pendant le film, sur le terrain : chaque action tombe sur son plan (le film commence 1,2 s après son envoi)
   var a = (sec, fn) => server.scheduleInTicks(Math.round((1.2 + sec) * 20), () => { try { if (RAL.on && RAL.phase == 'podium') fn() } catch (e) { console.error('[Atheria rallye] cérémonie : ' + e) } })
