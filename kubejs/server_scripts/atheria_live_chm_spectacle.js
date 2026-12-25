@@ -125,6 +125,7 @@ function chmsEffectifs(server) {
 function chmsHud(p, o) {
   if (!p || typeof atheriaHud !== 'function' || atheriaLiveFaux(p)) return
   o.t = 'epreuve'
+  o.da = 'hopital'   // habillage propre à la nuit du CHM dans le HUD 1.1.32 (accent vert, liseré à croix)
   atheriaHud(p, o)
 }
 function chmsDire(p, texte, couleur) {
