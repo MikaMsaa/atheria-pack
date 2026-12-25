@@ -50,7 +50,8 @@ var RALLYE = {
   antiDerive: 3,          // gain de vitesse permis en virage (blocs par seconde, chaque seconde)
   portes: ['Porte du district de Longoni', 'Station Total', 'Péage de Bacar', 'Camp de la RN1', 'Carrefour de Coconi'],
   // Du modèle le moins rapide au plus rapide sur l'ensemble du parcours (course à 12 voitures du banc, même pilotage
-  // pour toutes, 25/12 : Range Rover 425 s, 037 419, Evija 412, Citadel 407, Pantera 406, Valkyrie 404). C'est l'ordre du
+  // pour toutes, 25/12, avant le renfort des aides : Range Rover 425 s, 037 419, Evija 412, Citadel 407, Pantera 406,
+  // Valkyrie 404 ; l'ordre reste le même après). C'est l'ordre du
   // paddock et celui de la grille : les moins rapides partent devant (Mika, 25/12 : les plus rapides devant et les plus
   // lentes derrière, « ce n'est pas équilibré »).
   ordre: ['rangerover', '037stradale', 'evija', 'citadel', 'pantera', 'valkyrie'],
@@ -58,6 +59,10 @@ var RALLYE = {
   // sur le banc). Chacune garde son moteur d'origine. plafond : vitesse de pointe (blocs par seconde) ; aide : coup de
   // pouce au-delà de la vitesse « aideDes » ; stock : bonus en réserve ; duree : part de la durée des pièges subis ; don : un bonus offert
   // toutes les « don » secondes ; pack : le paquet de véhicules du modèle. Peintures unies seulement.
+  // Allure (banc, 25/12, départs à 6 voitures suivis jusqu'à la porte 1) : volant tourné, l'aide est coupée et le moteur
+  // seul du Range Rover et de la 037 ne relance pas (0 bloc/s² mesuré, contre 2 à 4 pour les 4 autres). Leur aide en
+  // ligne droite compense : 10 -> 14 pour le Range Rover, 10 -> 15 pour la 037 (- 2,7 s à la porte 1, mesuré). Repères
+  // du Range Rover à la porte 1 : aide 10 = 120,0 s, 13 = 118,4 s, 16 = 115,7 s (trop : il ne serait plus le plus lent).
   modeles: {
     valkyrie: { nom: 'Valkyrie', pack: 'svmp', places: 2, plafond: 27.4, aide: 3, aideDes: 15, stock: 1, duree: 1, don: 0, subs: ['hred', 'iblue', 'plime', 'corange', 'qblue', 'sgreen'],
       plus: 'la plus rapide en pointe', moins: '1 seul bonus en réserve, part derrière' },
@@ -65,11 +70,11 @@ var RALLYE = {
       plus: 'électrique, la relance la plus vive', moins: 'la moins rapide en pointe' },
     pantera: { nom: 'Pantera', pack: 'svmp', places: 2, plafond: 27.0, aide: 5.2, aideDes: 12, stock: 3, duree: 1, don: 0, subs: ['fyellow', 'fred', 'lblue', 'agray', 'lgold', 'brick'],
       plus: '3 bonus en réserve', moins: 'un peu moins rapide en pointe' },
-    '037stradale': { nom: '037 Stradale', pack: 'svmp', places: 2, plafond: 27.0, aide: 10, aideDes: 3, stock: 2, duree: 0.5, don: 0, subs: ['white', 'red', 'blue', 'yellow', 'green', 'silver'],
+    '037stradale': { nom: '037 Stradale', pack: 'svmp', places: 2, plafond: 27.0, aide: 15, aideDes: 3, stock: 2, duree: 0.5, don: 0, subs: ['white', 'red', 'blue', 'yellow', 'green', 'silver'],
       plus: 'pièges et attaques durent moitié moins', moins: 'un peu plus lente sur l\'ensemble du parcours' },
     citadel: { nom: 'Citadel', pack: 'svmp', places: 2, plafond: 26.8, aide: 1.5, aideDes: 16, stock: 2, duree: 1, don: 45, subs: ['vbull', 'rred', 'rblue', 'mcyan', 'bsun', 'bromberry'],
       plus: 'un bonus offert toutes les 45 secondes', moins: 'un peu moins rapide en pointe' },
-    rangerover: { nom: 'Range Rover', pack: 'svmp', places: 4, plafond: 27.0, aide: 10, aideDes: 3, stock: 2, duree: 1, don: 0, subs: ['ogreen', 'dblue', 'pred', 'asilver', 'black', 'orange'],
+    rangerover: { nom: 'Range Rover', pack: 'svmp', places: 4, plafond: 27.0, aide: 14, aideDes: 3, stock: 2, duree: 1, don: 0, subs: ['ogreen', 'dblue', 'pred', 'asilver', 'black', 'orange'],
       plus: '4 places, le seul pour un équipage complet, part devant', moins: 'le plus lent, et large pour les voies du péage de Bacar' }
   },
   // passages ouverts le temps de l'épreuve : x1, y1, z1, x2, y2, z2
@@ -209,7 +214,7 @@ function ralBanniere(server, q, titre, texte, genre) {
   ralEnLigne(server, q).forEach(p => atheriaHudBanniere(p, genre || 'evenement', 'Rallye de la RN1', titre, texte))
 }
 
-function ralRadio(server, texte) { atheriaHudRadioTous(server, 'semaine', texte, 'Rallye :') }
+function ralRadio(server, texte) { if (typeof rlpRadioBase === 'function' && rlpRadioBase(server, texte)) return; atheriaHudRadioTous(server, 'semaine', texte, 'Rallye :') }   // lot 4 : rien pour un joueur en cinématique ou retenu
 
 function ralNom(q) {
   var m = RALLYE.modeles[q.modele]
@@ -710,11 +715,20 @@ function ralGrilleTick(server) {
 function ralDepart(server) {
   RAL.phase = 'course'
   RAL.tickDepart = server.tickCount
+  // La consigne de départ, en ligne du bas : la bannière « Partez ! » attendait son tour dans la file des bannières et
+  // s'affichait 22 s trop tard. Le mot « Partez » est donné par les feux à l'écran (rspFeuxHud). Le nom de la porte
+  // vient de la liste des portes du tracé. Le lot « grille » tient la ligne 5 s (la ligne du chrono la remplace sinon).
+  RAL.consigneDepart = 'Première porte : ' + RALLYE.portes[Math.min(ralTrace().portes.length - 1, 1)] + '. Clic droit pour lancer un bonus.'
   RAL.voitures.forEach(q => {
     if (q.retiree || q.abandon) return
     q.gel = 0
     ralMusiqueEquipage(server, q, 'rallye_action')
-    ralEnLigne(server, q).forEach(p => { ralSoigner(p); atheriaHudBanniere(p, 'evenement', 'Rallye de la RN1', 'Partez !', 'Première porte : la station Total. Clic droit pour lancer un bonus.'); ralSon(server, p, 'minecraft:block.note_block.pling', 1, 1.6) })
+    ralEnLigne(server, q).forEach(p => {
+      ralSoigner(p)
+      if (typeof rspDepart === 'function') atheriaHudAction(p, ralObjet(q), RAL.consigneDepart, 'vert')
+      else atheriaHudBanniere(p, 'evenement', 'Rallye de la RN1', 'Partez !', RAL.consigneDepart)
+      ralSon(server, p, 'minecraft:block.note_block.pling', 1, 1.6)
+    })
   })
   try { if (typeof rspDepart === 'function') rspDepart(server) } catch (e) { console.error('[Atheria rallye] départ : ' + e) }
   ralLots('depart', server)
