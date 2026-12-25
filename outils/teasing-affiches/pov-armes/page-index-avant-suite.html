@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Armes en POV : plan test</title>
+<meta name="claude:search" content="Vidéo finale de 30 secondes en horizontal et en vertical, puis les essais : deuxième test de 8 secondes avec trois fins au choix, et premier plan test de 5,7 secondes en vue à la première personne : recharge d'une AK-47 dans un couloir sombre pendant qu'une horde de zombies approche. La page contient la vidéo et le découpage proposé pour la vidéo de 30 secondes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#100d0b;--ink:#efe6da;--doux:#b3a596;--feu:#ff7a2e;--mur:#2a211b}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif;overflow-x:clip}
+video{display:block;width:100%;max-height:78vh;background:#000;margin-top:14px}
+main{max-width:1100px;margin:auto;padding:28px 16px 60px}h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 12px}h2{font-size:26px;line-height:1.1;margin:44px 0 6px}p{max-width:68ch;margin:0 0 12px}.d{color:var(--doux)}
+ol{list-style:none;margin:20px 0 0;padding:0}li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1px solid #3a2f27}
+li b{font-size:18px}.t{color:var(--feu);font-weight:600;font-variant-numeric:tabular-nums}.b{grid-column:1/-1;height:8px;background:var(--mur);margin-top:6px}.b i{display:block;height:100%;background:var(--feu)}li p{margin:2px 0 0}
+@media(max-width:600px){li{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<main><h1>Armes en POV : 30 secondes</h1>
+<p>Une seule fuite, de l'hôpital à la rue sous la pluie. Chaque arme sort quand la précédente est vide, et la dernière cartouche de M870 part à bout portant. À regarder avec le son.</p>
+<p><b>Version 3.</b> Dans la rue, la M249 est épaulée : on vise un zombie, on le touche jusqu'à ce qu'il tombe, puis on passe au suivant. Il n'y a plus de musique, seulement les bruitages.</p>
+<video controls playsinline preload="metadata" poster="affiche30-16x9.jpg" src="pov30-16x9.mp4"></video>
+<h2>Version verticale</h2><p>Pour les stories, tirée des mêmes prises et recadrée sur l'arme et les zombies.</p>
+<video controls playsinline preload="metadata" poster="affiche30-9x16.jpg" src="pov30-9x16.mp4"></video>
+<h2>Fichiers pour Vegas</h2><p>Ils sont sur ton PC, dans « trailer\A REGARDER », en pleine qualité. Les noms commencent par « POV armes 30 s V3 » : les deux vidéos avec bruitages, les deux vidéos sans aucun son, et les sons en WAV (48 kHz, 24 bits). Tout a la même durée et se cale au début de la piste.</p>
+<p>Bruitages seuls : armes, zombies, souffle, pluie, orage.</p><audio controls preload="none" style="width:100%" src="pov30-bruitages.wav"></audio>
+<p>En option, sur une piste à part : battements de cœur et sirène.</p><audio controls preload="none" style="width:100%" src="pov30-coeur-sirene.wav"></audio>
+<h2>Le déroulé</h2><ol id="l"></ol>
+<p class="d" style="margin-top:20px">Les armes, les recharges, les zombies, la pluie et les décors sont filmés dans le jeu. Le faisceau de la torche, le rouge de secours, la lueur des tirs sur les murs, les éclairs et le voile rouge des coups sont ajoutés au montage. La mort des zombies est déclenchée au moment du tir. Le souffle, l'alarme et le grondement sont fabriqués, les autres sons viennent du jeu.</p>
+<h2>Les essais : test 2, trois fins</h2>
+<section><h2>Fin A : il t'attrape</h2><p>Il percute le joueur et frappe trois fois. L'écran vire au rouge, la caméra bascule vers le sol, puis noir.</p><video controls playsinline preload="metadata" poster="affiche2-a.jpg" src="test2-a.mp4"></video></section><section><h2>Fin B : balle dans la tête au Glock</h2><p>Le joueur passe sur le pistolet et tire au moment où le visage remplit l'écran. Le corps tombe, les autres arrivent.</p><video controls playsinline preload="metadata" poster="affiche2-g.jpg" src="test2-g.mp4"></video></section><section><h2>Fin C : cartouche au M870</h2><p>Même saut, une seule cartouche à bout portant, puis le coup de pompe.</p><video controls playsinline preload="metadata" poster="affiche2-m.jpg" src="test2-m.mp4"></video></section>
+<h2>Test 1, pour comparer</h2>
+<video controls playsinline preload="metadata" poster="affiche.jpg" src="test-ak.mp4"></video>
+</main>
+<script>{const P=[
+[0,2.6,"Le couloir","On avance dans l'hôpital, l'AK-47 en main. Des silhouettes au fond."],
+[2.6,8.6,"AK-47","On fuit, on se retourne, rafale en reculant, puis recharge pendant que la horde approche."],
+[8.6,11.1,"Glock 17","L'AK est vide. On sort le pistolet et on tire en marchant à reculons."],
+[11.1,14.5,"Il t'attrape","Deux coups, l'écran rougit, on tombe. Un tir depuis le sol, on se relève et on repart."],
+[14.5,16.9,"Le noir","La lampe lâche. On ne voit le zombie que dans l'éclair des trois tirs."],
+[16.9,20.4,"M870, cartouche par cartouche","Une cuisine de Mamoudzou. Un zombie tourne l'angle avant la fin de la recharge."],
+[20.4,26.5,"M249 dans la rue","Nuit, pluie, orage. L'arme épaulée, neuf zombies tombent l'un après l'autre pendant que la horde charge."],
+[26.5,29.3,"Dernière cartouche","La M249 est vide. Saut sur la caméra, M870 à bout portant, coup de pompe, noir."]];
+const s=x=>"0:"+String(Math.floor(x)).padStart(2,"0")+(x%1?","+Math.round(x%1*10):"");
+document.getElementById("l").innerHTML=P.map(([a,b,t,d])=>`<li><span class="t">${s(a)} à ${s(b)}</span><div><b>${t}</b><p>${d}</p></div><div class="b"><i style="margin-left:${a/30*100}%;width:${(b-a)/30*100}%"></i></div></li>`).join("")}</script></body></html>

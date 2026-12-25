@@ -1,0 +1,6024 @@
+{
+  "motorized": {
+    "hasAutopilot": true,
+    "hasHeadlights": true,
+    "hasTurnSignals": true,
+    "hasAirConditioning": true,
+    "emptyMass": 2020,
+    "fuelCapacity": 8000,
+    "steeringForceFactor": 0.4,
+    "overSteer": 0.6,
+    "axleRatio": 3.25,
+    "brakingFactor": 1.0,
+    "dragCoefficient": 0.3,
+    "crashSpeedMin": 10,
+    "crashSpeedMax": 65,
+    "crashSpeedDestroyed": 80,
+    "litVariable": "headlight",
+    "panel": "mts:default_car"
+  },
+  "parts": [
+  	//wheels 1-4
+    {
+      "pos": [-1.125,0.0625,-0.1875],
+      "partScale": [0.96,0.96,0.96],
+      "rot": [0.0,180.0,0.0],
+      "isMirrored": true,
+      "minValue": 0.4,
+      "maxValue": 1.0,
+      "types": [
+        "ground_wheel"
+      ]
+    },
+    {
+      "pos": [1.125,0.0625,-0.1875],
+      "partScale": [0.96,0.96,0.96],
+      "minValue": 0.4,
+      "maxValue": 1.0,
+      "types": [
+        "ground_wheel"
+      ]
+    },
+    {
+      "pos": [-1.125,0.0625,3.5],
+      "partScale": [0.96,0.96,0.96],
+      "rot": [0.0,180.0,0.0],
+      "turnsWithSteer": true,
+      "isMirrored": true,
+      "minValue": 0.4,
+      "maxValue": 1.0,
+      "types": [
+        "ground_wheel"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [-1.125,0.0625,3.5],
+          "axis": [0.0,-1.0,0.0]
+        }
+      ]
+    },
+    {
+      "pos": [1.125,0.0625,3.5],
+      "partScale": [0.96,0.96,0.96],
+      "turnsWithSteer": true,
+      "minValue": 0.4,
+      "maxValue": 1.0,
+      "types": [
+        "ground_wheel"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [1.125,0.0625,3.5],
+          "axis": [0.0,-1.0,0.0]
+        }
+      ]
+    },
+    //seat 5-6
+    {
+      "pos": [-0.5635,0.37,1.25],
+      "partScale": [1,0.9,1],
+      "types": [
+        "seat"
+      ],
+      "interactableVariables": [
+        [
+          "door_r"
+        ]
+      ],
+      "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "body_roll",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [0.0,0.0,-0.5],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "rotation",
+            "variable": "body_pitch",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [3.0,0.0,0.0],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+    },
+    {
+      "pos": [0.5635,0.37,1.25],
+      "partScale": [1,0.9,1],
+      "isController": true,
+      "types": [
+        "seat"
+      ],
+      "interactableVariables": [
+        [
+          "door_l"
+        ]
+      ],
+      "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "body_roll",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [0.0,0.0,-0.5],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "rotation",
+            "variable": "body_pitch",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [3.0,0.0,0.0],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+    },
+    //engine 7
+    {
+      "pos": [0.0,0.178125,2.69],
+      "partScale": [0.85,0.85,0.85],
+      "applyAfter": "body",
+      "defaultPart": "mtsofficialpack:enginefordfe428",
+      "maxValue": 1.5,
+      "types": [
+        "engine_car"
+      ],
+      "linkedParts": [1,2,6]
+    },
+    //salesign 8 
+    {
+      "pos": [-0.6,0.891,2.28125],
+      "rot": [-35,0,0],
+      "applyAfter": "body",
+      "types": [
+        "generic_sign_window"
+      ]
+    },
+    //glovebox 9 
+    {
+      "pos": [-0.7,0.525,2.3],
+      "rot": [0,0,0],
+      "applyAfter": "body",
+      "minValue": 0.4,
+      "maxValue": 1.0,
+      "defaultPart": "mtsofficialpack:gloveboxscout",
+      "isPermanent": true,
+      "types": [
+        "interactable_crate"
+      ],
+      "customTypes": [
+        "gloveboxscout"
+      ]
+    },
+    //ornament mirror 10
+    {
+      "pos": [0.0,1.4,1.84375],
+      "applyAfter": "body",
+      "partScale": [1.0,1.0,1.0],
+      "slotHeight": 0.3,
+      "slotWidth": 0.1,
+      "rot": [0.0,0.0,0],
+      "defaultPart": "mtsofficialpack:mirrorornament",
+      "types": [
+        "generic_ornament_mirror"
+      ]
+    },
+    //ornament grille 11
+    {
+      "pos": [0.0,0.53125,4.40625],
+      "applyAfter": "body",
+      "partScale": [1.0,1.0,1.0],
+      "rot": [0.0,0.0,0],
+      "types": [
+        "generic_ornament_grille"
+      ]
+    },
+    //ornament steer 12
+    {
+      "pos": [0.640625,0.7144875,1.9375],
+      "applyAfter": "body",
+      "partScale": [1.0,1.0,1.0],
+      "rot": [40,0.0,0.0],
+      "types": [
+        "generic_steeringwheel"
+      ],
+      "animations": [
+      {
+            "animationType": "rotation",
+            "variable": "rudder",
+            "centerPoint": [0.640625,0.7144875,1.9375],
+            "axis": [0.0,-2.22,2.5]
+          }
+          ]
+    },
+    //ornament dash 13
+    {
+      "pos": [0.0,0.875,2.1875],
+      "applyAfter": "body",
+      "partScale": [1.0,1.0,1.0],
+      "rot": [0.0,0.0,0.0],
+      "types": [
+        "generic_dashornament"
+      ],
+      "animations": []
+    }
+  ],
+  "variableModifiers":[
+    //mudAcc system
+    {
+      "variable": "mudAcc",
+      "minValue": 0,
+      "maxValue": 100,
+      "animations": [
+      	//mud addition logic gate
+        {
+          "animationType": "inhibitor",
+          "variable": "speed",
+          "clampMin": 0,
+          "clampMax": 5
+        },
+        //rain + speed addition
+        {
+          "animationType": "translation",
+          "variable": "rain_strength",
+          "axis": [0.0,0.02,0.0]
+        },
+        //mud-adding blocks
+        {
+          "animationType": "translation",
+          "variable": "terrain_blockmaterial_grass",
+          "axis": [0.0,0.005,0.0]
+        },
+        {
+          "animationType": "translation",
+          "variable": "terrain_blockmaterial_dirt",
+          "axis": [0.0,0.01,0.0]
+        },
+        {
+          "animationType": "translation",
+          "variable": "terrain_blockmaterial_clay",
+          "axis": [0.0,0.025,0.0]
+        },
+        //water + speed cleaning
+        {
+          "animationType": "translation",
+          "variable": "blockmaterial_water",
+          "axis": [0.0,-0.8,0.0]
+        },
+        //mud reduction logic gate
+        {
+          "animationType": "inhibitor",
+          "variable": "speed",
+          "clampMin": 5,
+          "clampMax": 100
+        },
+        {
+          "animationType": "activator",
+          "variable": "speed",
+          "clampMin": 0,
+          "clampMax": 5
+        },
+        //rain cleaning
+        {
+          "animationType": "translation",
+          "variable": "rain_strength",
+          "axis": [0.0,-0.005,0.0]
+        },
+        //water cleaning
+        {
+          "animationType": "translation",
+          "variable": "blockmaterial_water",
+          "axis": [0.0,-0.5,0.0]
+        },
+        //sub 50% passive inhibitor gate
+        {
+          "animationType": "inhibitor",
+          "variable": "mudAcc",
+          "clampMin": 0,
+          "clampMax": 50
+        },
+        //passive reduction
+        {
+          "animationType": "translation",
+          "variable": "!piss",
+          "axis": [0.0,-0.000925,0.0]
+        }
+      ]
+    },
+    
+    //frostAcc system
+    {
+      "variable": "frostAcc",
+      "minValue": 0,
+      "maxValue": 100,
+      "animations": [
+        //no engine inhibitor
+      	{
+          "animationType": "inhibitor",
+          "variable": "part_present_5",
+          "clampMin": 0,
+          "clampMax": 0
+        },  
+        //defrosting inhibitor (if engine is off)
+        {
+          "animationType": "inhibitor",
+          "variable": "engines_running",
+          "clampMin": 0,
+          "clampMax": 0
+        },
+        //defrosting (engine running)
+        {
+          "animationType": "translation",
+          "variable": "engine_temp_1",
+          "axis": [0.0,-0.001,0.0]
+        },
+        //activator 
+        {
+          "animationType": "activator",
+          "variable": "part_present_5",
+          "clampMin": 1,
+          "clampMax": 1
+        },
+        //freeze logic inhibitor
+        {
+          "animationType": "inhibitor",
+          "variable": "engines_running",
+          "clampMin": 1,
+          "clampMax": 1
+        },
+        //freeze logic
+        {
+          "animationType": "translation",
+          "variable": "engine_temp_ambient_1",
+          "axis": [0.0,-0.0035,0.0],
+          "offset": 0.021,
+          "clampMin": -0.0555
+        }
+      ]
+    },
+  
+    //soundPass
+    {
+      "variable": "hasOpenTop",
+      "maxValue": 1,
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "door_r",
+          "reverseDelay": 10,
+          "axis": [0.0,0.0,1]
+        },
+        {
+          "animationType": "translation",
+          "variable": "door_l",
+          "reverseDelay": 10,
+          "axis": [0.0,1.0,0.0]
+        }
+      ]
+    },
+    
+    //stoneboost
+    {
+      "variable": "dragCoefficient",
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "blockmaterial_water",
+          "axis": [0.0,2.5,0.0]
+        },
+        {
+          "animationType": "translation",
+          "variable": "terrain_blockmaterial_stone",
+          "axis": [0.0,-0.1,0.0]
+        },
+        {
+          "animationType": "translation",
+          "variable": "terrain_blockmaterial_metal",
+          "axis": [0.0,-0.05,0.0]
+        },
+        {
+          "animationType": "translation",
+          "variable": "terrain_blockname_minecraft:cobblestone",
+          "axis": [0.0,0.075,0.0]
+        }
+      ]
+    },
+    
+    //totaled texture
+    {
+      "variable": "textureIndex",
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "damage_totaled",
+          "axis": [0.0,0.0,1.0]
+        }
+      ]
+    },
+
+    
+    //odometer
+    {
+    "variable": "odometer",
+    "minValue": 0.0,
+    "animations": [
+      {
+        "animationType": "translation",
+        "variable": "speed",
+        "axis": [0.0, 0.00005, 0.0]
+      }
+    ]
+  },
+        
+    //bodyroll system
+    {
+      "variable": "acceleration_modified",
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "acceleration",
+          "axis": [0.0,0.75,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "acceleration_modified",
+          "axis": [0.0,-0.75,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    },//accel mod
+    {
+      "variable": "acceleration_math",
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "acceleration_modified",
+          "axis": [0.0,0.0,1.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "engine_reversed_1",
+          "axis": [-2.0,0.0,0.0],
+          "offset": 1.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    },//accel math
+    {
+      "variable": "sideways_movement_math",
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "slip_degreesnt",
+          "axis": [0.0,0.0,0.011],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "lateral_acceleration",
+          "axis": [0.0,-0.5,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "turn_indicator",
+          "axis": [0.0,0.005,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    },//side mov math
+    {
+      "variable": "body_roll",
+      "minValue": -12,
+      "maxValue": 12,
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "body_roll",
+          "axis": [0.0,-0.25,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "sideways_movement_math",
+          "axis": [0.0,-0.25,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        },
+        {
+            "animationType": "visibility",
+            "variable": "connection_1_1_connected",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+        },
+        {
+            "animationType": "visibility",
+            "variable": "connection_1_2_connected",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+        }
+      ]
+    },//core roll
+    {
+      "variable": "body_pitch",
+      "minValue": -12,
+      "maxValue": 12,
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "body_pitch",
+          "axis": [0.0,-0.25,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "acceleration_math",
+          "axis": [0.0,-2,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        },
+        {
+            "animationType": "visibility",
+            "variable": "connection_1_1_connected",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+        },
+        {
+            "animationType": "visibility",
+            "variable": "connection_1_2_connected",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+        }
+      ]
+    } //core pitch
+  ],
+  "collisionGroups": [
+  //doors
+    {
+      "isInterior": true,
+      "applyAfter": "$door_l",
+      "collisions": [
+        {
+          "pos": [1.125,0.5,2.0625],
+          "width": 0.25,
+          "height": 1.0,
+          "variableName": "door_l",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [1.125,0.5,1.8125],
+          "width": 0.25,
+          "height": 1.0,
+          "variableName": "door_l",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [1.125,0.5,1.5625],
+          "width": 0.25,
+          "height": 1.0,
+          "variableName": "door_l",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [1.125,0.5,1.3125],
+          "width": 0.25,
+          "height": 1.0,
+          "variableName": "door_l",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [1.125,0.5,1.0625],
+          "width": 0.25,
+          "height": 1.0,
+          "variableName": "door_l",
+          "variableType": "toggle"
+        }
+      ],
+      "animations": []
+    },   
+    {
+      "isInterior": true,
+      "applyAfter": "$door_r",
+      "collisions": [
+        {
+          "pos": [-1.125,0.5,2.0625],
+          "width": 0.25,
+          "height": 1.0,
+          "variableName": "door_r",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [-1.125,0.5,1.8125],
+          "width": 0.25,
+          "height": 1.0,
+          "variableName": "door_r",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [-1.125,0.5,1.5625],
+          "width": 0.25,
+          "height": 1.0,
+          "variableName": "door_r",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [-1.125,0.5,1.3125],
+          "width": 0.25,
+          "height": 1.0,
+          "variableName": "door_r",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [-1.125,0.5,1.0025],
+          "width": 0.25,
+          "height": 1.0,
+          "variableName": "door_r",
+          "variableType": "toggle"
+        }
+      ],
+      "animations": []
+    },
+    //hood
+    {
+      "isInterior": true,
+      "applyAfter": "$hood",
+      "collisions": [
+        {
+          "pos": [-0.75,0.75,2.6875],
+          "width": 0.75,
+          "height": 0.25,
+          "variableName": "door_hood",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [-0.75,0.75,3.4375],
+          "width": 0.75,
+          "height": 0.25,
+          "variableName": "door_hood",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [-0.75,0.75,4.1875],
+          "width": 0.75,
+          "height": 0.25,
+          "variableName": "door_hood",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [0,0.75,2.6875],
+          "width": 0.75,
+          "height": 0.25,
+          "variableName": "door_hood",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [0,0.75,3.4375],
+          "width": 0.75,
+          "height": 0.25,
+          "variableName": "door_hood",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [0,0.75,4.1875],
+          "width": 0.75,
+          "height": 0.25,
+          "variableName": "door_hood",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [0.75,0.75,2.6875],
+          "width": 0.75,
+          "height": 0.25,
+          "variableName": "door_hood",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [0.75,0.75,3.4375],
+          "width": 0.75,
+          "height": 0.25,
+          "variableName": "door_hood",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [0.75,0.75,4.1875],
+          "width": 0.75,
+          "height": 0.25,
+          "variableName": "door_hood",
+          "variableType": "toggle"
+        }
+      ],
+      "animations": []
+    },
+    
+    //main
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [-0.875,0.3125,4.0625],
+          "width": 0.75,
+          "height": 0.75
+        },
+        {
+          "pos": [0.875,0.3125,4.0625],
+          "width": 0.75,
+          "height": 0.75
+        },
+        {
+          "pos": [-0.875,0.4,3.3125],
+          "width": 0.75,
+          "height": 0.75
+        },
+        {
+          "pos": [0.875,0.4,3.3125],
+          "width": 0.75,
+          "height": 0.75
+        },
+         {
+          "pos": [-0.875,0.5,-0.3125],
+          "width": 0.75,
+          "height": 0.75
+        },
+        {
+          "pos": [0.875,0.5,-0.3125],
+          "width": 0.75,
+          "height": 0.75
+        },
+        {
+          "pos": [-0.875,0.4,0.4375],
+          "width": 0.75,
+          "height": 0.75
+        },
+        {
+          "pos": [0.875,0.4,0.4375],
+          "width": 0.75,
+          "height": 0.75
+        },
+        
+        //inner blocks
+        {
+          "pos": [0.0,0.4,4.0625],
+          "width": 1.0,
+          "height": 0.75
+        },
+        
+        {
+          "pos": [0.0,0.4,0.0625],
+          "width": 1.0,
+          "height": 0.75
+        },
+        {
+          "pos": [0.0,0.6,-0.9375],
+          "width": 1.0,
+          "height": 0.75
+        },
+        
+        {
+          "pos": [-0.875,0.4,2.5625],
+          "width": 0.75,
+          "height": 0.75
+        },    
+        {
+          "pos": [0.875,0.4,2.5625],
+          "width": 0.75,
+          "height": 0.75
+        }
+      ]
+    },
+    {
+      "collisions": [
+        {
+          "pos": [-0.875,0.6,-1.0625],
+          "width": 0.75,
+          "height": 0.75
+        },
+        {
+          "pos": [0.875,0.6,-1.0625],
+          "width": 0.75,
+          "height": 0.75
+        },
+        //roofbox
+        {
+          "pos": [0.5,1.465,0.6875],
+          "width": 1.0,
+          "height": 0.15
+        },
+        {
+          "pos": [0.5,1.465,1.6875],
+          "width": 1.0,
+          "height": 0.15
+        },
+        {
+          "pos": [-0.5,1.465,0.6875],
+          "width": 1.0,
+          "height": 0.15
+        },
+        {
+          "pos": [-0.5,1.465,1.6875],
+          "width": 1.0,
+          "height": 0.15
+        }
+      ]
+    },
+    
+    //key
+    {
+      "isInterior": true,
+      "collisionTypes": [
+        "attack",
+        "click"
+      ],
+      "collisions": [
+        {
+          "pos": [0.21875, 0.53125, 2.125],
+          "width": 0.08,
+          "height": 0.08,
+          "action": {
+            "action": "toggle",
+            "variable": "engine_magneto_1"
+          }
+        }
+      ],
+      "animations": [
+      {
+          "animationType": "visibility",
+          "variable": "engine_starter_1",
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        },
+      {
+          "animationType": "inhibitor",
+          "variable": "engine_running_1",
+          "clampMin": 1.0,
+          "clampMax": 1.0,
+          "forwardsDelay":100
+        },
+        {
+          "animationType": "visibility",
+          "variable": "engine_magneto_1",
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    },
+    {
+      "isInterior": true,
+      "collisionTypes": [
+        "attack",
+        "click"
+      ],
+      "collisions": [
+        {
+          "pos": [0.21875, 0.53125, 2.125],
+          "width": 0.08,
+          "height": 0.08,
+          "action": {
+            "action": "button",
+            "variable": "engine_starter_1",
+            "value": 1.0
+          }
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "engine_magneto_1",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        },
+        {
+          "animationType": "inhibitor",
+          "variable": "engine_starter_1",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        },
+        {
+          "animationType": "visibility",
+          "variable": "engine_running_1",
+          "clampMin": 0.0,
+          "clampMax": 0.0,
+          "forwardsDelay":100
+        }
+      ]
+    },
+    //light
+    {
+      "isInterior": true,
+      "applyAfter": "switch_light",
+      "collisionTypes": [
+        "attack",
+        "click"
+      ],
+      "collisions": [
+        {
+          "pos": [0.96875, 0.46875, 2.15625],
+          "width": 0.08,
+          "height": 0.08,
+          "action": {
+            "action": "toggle",
+            "variable": "headlight"
+          }
+        }
+      ],
+      "animations": []
+    },
+    //siren 
+    {
+      "isInterior": true,
+      "collisionTypes": [
+        "attack",
+        "click"
+      ],
+      "collisions": [
+        {
+          "pos": [0.0, 0.75, 2.046875],
+          "width": 0.1,
+          "height": 0.1,
+          "action": {
+            "action": "toggle",
+            "variable": "Siren"
+          }
+        }
+      ],
+      "animations": [
+      {
+          "animationType": "visibility",
+          "variable": "is_police",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        }
+      ]
+    },
+    
+    //pbrake
+    {
+      "applyAfter": "$handbrake",
+      "isInterior": true,
+      "collisionTypes": [
+        "attack",
+        "click"
+      ],
+      "collisions": [
+        {
+          "pos": [1,0.185625,2.2],
+          "width": 0.25,
+          "height": 0.25,
+          "action": {
+            "action": "toggle",
+            "variable": "p_brake"
+          }
+        }
+      ]
+    },
+    //shifter
+    {
+      "isInterior": true,
+      "applyAfter": "$gearshift",
+      "collisionTypes": [
+        "attack",
+        "click"
+      ],
+      "collisions": [
+        {
+          "pos": [0.0, 0.5, 1.79],
+          "width": 0.13,
+          "height": 0.13,
+          "action": {
+            "action": "button",
+            "variable": "engine_shift_up_1",
+            "value": 1.0
+          }
+        },
+        {
+          "pos": [0.0, 0.3, 1.79],
+          "width": 0.2,
+          "height": 0.2,
+          "action": {
+            "action": "increment",
+            "variable": "engine_shift_down_1",
+            "value": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    
+    //detroit
+    {
+      "collisions": [
+        {
+          "pos": [1.0625,-0.3,3.4375],
+          "width": 0.2,
+          "height": 0.2
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "part_present_4",
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    },
+    {
+      "collisions": [
+        {
+          "pos": [-1.0625,-0.3,3.4375],
+          "width": 0.2,
+          "height": 0.2
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "part_present_3",
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    },
+    {
+      "collisions": [
+        {
+          "pos": [1.0625,-0.3,-0.1875],
+          "width": 0.2,
+          "height": 0.2
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "part_present_2",
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    },
+    {
+      "collisions": [
+        {
+          "pos": [-1.0625,-0.3,-0.1875],
+          "width": 0.2,
+          "height": 0.2
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "part_present_1",
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    }
+  ],
+  "connectionGroups": [
+  {
+      "groupName": "HOOKUP",
+      "isHookup": true,
+      "connections": [
+        {
+          "type": "tow_bumper",
+          "pos": [0.0,0.02601,3.5],
+          "distance": 2.0
+        },
+        {
+          "type": "tow_wheel",
+          "pos": [0.0,-0.4,3.5],
+          "distance": 2.0
+        },
+        {
+          "type": "tow_flatbed",
+          "mounted": true,
+          "pos": [0.0,-0.5,4.625],
+          "distance": 2.0
+        }
+      ]
+    }
+    ],
+  "instruments": [
+    {
+      "pos": [0.90625,0.75,2.121875],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.0234375,
+      "hudX": 104,
+      "hudY": 40,
+      "hudScale": 0.5,
+      "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "body_roll",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [0.0,0.0,-0.375],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "rotation",
+            "variable": "body_pitch",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [7.0,0.0,0.0],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+    },
+    {
+      "pos": [0.71875,0.75,2.121875],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.0234375,
+      "hudX": 169,
+      "hudY": 40,
+      "hudScale": 0.5,
+      "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "body_roll",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [0.0,0.0,-0.375],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "rotation",
+            "variable": "body_pitch",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [7.0,0.0,0.0],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+    },
+    {
+      "pos": [0.53125,0.75,2.121875],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.0234375,
+      "hudX": 234,
+      "hudY": 40,
+      "hudScale": 0.5,
+      "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "body_roll",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [0.0,0.0,-0.375],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "rotation",
+            "variable": "body_pitch",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [7.0,0.0,0.0],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+    },
+    {
+      "pos": [0.34375,0.75,2.121875],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.0234375,
+      "hudX": 299,
+      "hudY": 40,
+      "hudScale": 0.5,
+      "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "body_roll",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [0.0,0.0,-0.375],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "rotation",
+            "variable": "body_pitch",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [7.0,0.0,0.0],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+    },
+    {
+      "pos": [-0.65625,0.75,2.121875],
+      "defaultInstrument": "mtsofficialpack:instrument_car_clock",
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.0234375,
+      "hudX": 299,
+      "hudY": 100,
+      "hudScale": 0.4,
+      "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "body_roll",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [0.0,0.0,-0.375],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "rotation",
+            "variable": "body_pitch",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [7.0,0.0,0.0],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+    }
+  ],
+  "definitions": [
+    {
+      "subName": "_red",
+      "name": "Red Ford Mustang",
+      "textureNames": [
+      "fordmustang69_red",
+      "fordmustang69_burnt"
+      ],
+      "extraMaterialLists": [
+        [
+          "tags:dyes/red:2",
+          "tags:dyes/black:1"
+        ]
+      ]
+    },
+    {
+      "subName": "_yellow",
+      "name": "Yellow Ford Mustang",
+      "textureNames": [
+      "fordmustang69_yellow",
+      "fordmustang69_burnt"
+      ],
+      "extraMaterialLists": [
+        [
+          "tags:dyes/yellow:2",
+          "tags:dyes/black:1"
+        ]
+      ]
+    },
+    {
+      "subName": "_black",
+      "name": "Black Ford Mustang",
+      "textureNames": [
+      "fordmustang69_black",
+      "fordmustang69_burnt"
+      ],
+      "extraMaterialLists": [
+        [
+          "tags:dyes/black:3"
+        ]
+      ]
+    },
+    {
+      "subName": "_silver",
+      "name": "Silver Ford Mustang",
+      "textureNames": [
+      "fordmustang69_silver",
+      "fordmustang69_burnt"
+      ],
+      "extraMaterialLists": [
+        [
+        "tags:dyes/black:1"
+        ]
+      ]
+    },
+    {
+      "subName": "_extravagant",
+      "name": "Extravagant Ford Mustang",
+      "textureNames": [
+      "fordmustang69_extravagant",
+      "fordmustang69_burnt"
+      ],
+      "extraMaterialLists": [
+        [
+          "tags:ingots/gold:10",
+          "tags:dyes/white:1",
+          "tags:dyes/pink:2"
+        ]
+      ]
+    },
+    {
+      "subName": "_orange",
+      "name": "Orange Ford Mustang",
+      "textureNames": [
+      "fordmustang69_orange",
+      "fordmustang69_burnt"
+      ],
+      "extraMaterialLists": [
+        [
+          "tags:dyes/orange:2",
+          "tags:dyes/black:1"
+        ]
+      ]
+    },
+    {
+      "subName": "_white",
+      "name": "White Ford Mustang",
+      "textureNames": [
+      "fordmustang69_white",
+      "fordmustang69_burnt"
+      ],
+      "extraMaterialLists": [
+        [
+          "tags:dyes/white:3",
+          "tags:dyes/black:1"
+        ]
+      ]
+    },
+    {
+      "subName": "_seagreen",
+      "name": "Sea-Green Ford Mustang",
+      "textureNames": [
+      "fordmustang69_seagreen",
+      "fordmustang69_burnt"
+      ],
+      "extraMaterialLists": [
+        [
+          "tags:dyes/white:1",
+          "tags:dyes/black:1",
+          "tags:dyes/cyan:2"
+        ]
+      ]
+    },
+    {
+      "subName": "_bluestripe",
+      "name": "Blue-Striped Ford Mustang",
+      "textureNames": [
+      "fordmustang69_bluestripe",
+      "fordmustang69_burnt"
+      ],
+      "extraMaterialLists": [
+        [
+          "tags:dyes/blue:2"
+        ]
+      ]
+    },
+    {
+      "subName": "_redstripe",
+      "name": "Red-Striped Ford Mustang",
+      "textureNames": [
+      "fordmustang69_redstripe",
+      "fordmustang69_burnt"
+      ],
+      "extraMaterialLists": [
+        [
+          "tags:dyes/red:2"
+        ]
+      ]
+    },
+    {
+      "subName": "_whitestripe",
+      "name": "Blue White-Striped Ford Mustang",
+      "textureNames": [
+      "fordmustang69_whitestripe",
+      "fordmustang69_burnt"
+      ],
+      "extraMaterialLists": [
+        [
+          "tags:dyes/blue:3",
+          "tags:dyes/white:1"
+        ]
+      ]
+    },
+    {
+      "subName": "_lime",
+      "name": "Lime Ford Mustang",
+      "textureNames": [
+      "fordmustang69_lime",
+      "fordmustang69_burnt"
+      ],
+      "extraMaterialLists": [
+        [
+          "tags:dyes/lime:3",
+          "tags:dyes/black:1"
+        ]
+      ]
+    },
+    {
+      "subName": "_police",
+      "name": "Police Ford Mustang",
+      "constants": ["is_police"],
+      "textureNames": [
+      "fordmustang69_police",
+      "fordmustang69_burnt"
+      ],
+      "extraMaterialLists": [
+        [
+          "tags:dyes/white:1",
+          "tags:dyes/black:3"
+        ]
+      ]
+    }
+  ],
+  "initialVariables": [
+    "door_l",
+    "door_l",
+    "door_l",
+    "door_l",
+    "door_l",
+    "door_r",
+    "door_r",
+    "door_r",
+    "door_r",
+    "door_r",
+    "door_hood",
+    "door_hood",
+    "door_hood",
+    "door_hood",
+    "door_hood",
+    "door_hood",
+    "door_hood",
+    "door_hood",
+    "door_hood"
+  ],
+  "rendering": {
+    "textObjects": [
+    {
+        "pos": [0.4,2.6325,7.640625],
+        "rot": [-30.0,180.0,0.0],
+        "scale": 0,
+        "variableName": "speed",
+        "variableFactor": "1",
+        "variableFormat": "(%f)",
+        "defaultText": "(%f)",
+        "color": "CCCCCC"
+      },
+      {
+        "pos": [0,0.191875,4.43125],
+        "rot": [0.0,0,0.0],
+        "scale": 0.23,
+        "attachedTo": "body",
+        "fieldName": "License Plate",
+        "defaultText": "M06U5",
+        "maxLength": 7,
+        "color": "000000"
+      },
+      {
+        "pos": [0,0.254375,-1.646875],
+        "rot": [0.0,180,0.0],
+        "scale": 0.23,
+        "attachedTo": "body",
+        "fieldName": "License Plate",
+        "defaultText": "M06U5",
+        "maxLength": 7,
+        "color": "000000"
+      }
+    ],
+    "animatedObjects": [
+    {
+        "objectName": "body",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "body_roll",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [0.0,0.0,-0.375],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "rotation",
+            "variable": "body_pitch",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [7.0,0.0,0.0],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+      },//body + lean
+    
+     //wiper
+    {
+        "objectName": "wiper_l",
+        "applyAfter": "body",
+        "animations": [
+        {
+            "animationType": "rotation",
+            "variable": "!piss",
+            "centerPoint": [0.65625,0.875,2.375],
+            "axis": [-37.5,0.0,-7.5]
+          },
+        {
+            "animationType": "inhibitor",
+            "variable": "engines_running",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+        {
+            "animationType": "inhibitor",
+            "variable": "rain_strength",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+        {
+            "animationType": "rotation",
+            "variable": "60_13_0_cycle",
+            "duration": 11,
+            "centerPoint": [0.65625,0.875,2.375],
+            "axis": [0.0,0.0,-100.0]
+          }
+        ]
+      },
+    {
+        "objectName": "wiper_r",
+        "applyAfter": "body",
+        "animations": [
+        
+          {
+            "animationType": "rotation",
+            "variable": "!piss",
+            "centerPoint": [-0.34375,0.875,2.375],
+            "axis": [-37.5,0.0,-7.5]
+          },
+        {
+            "animationType": "inhibitor",
+            "variable": "engines_running",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+        {
+            "animationType": "inhibitor",
+            "variable": "rain_strength",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+        {
+            "animationType": "rotation",
+            "variable": "60_13_0_cycle",
+            "duration": 11,
+            "centerPoint": [-0.34375,0.875,2.375],
+            "axis": [0.0,0.0,-100.0]
+          }
+        ]
+      },
+      //mudacc
+    {
+        "objectName": "#translucent_mudAcc_main",
+        "applyAfter": "body",
+        "blendedAnimations": true,
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "mudAcc",
+            "clampMin": 0,
+            "clampMax": 100
+          }
+        ]
+      },
+      {
+        "objectName": "#$translucent_mudAcc_exh_l",
+        "applyAfter": "body",
+        "blendedAnimations": true,
+        "animations": [
+        {
+            "animationType": "visibility",
+            "variable": "mudAcc",
+            "clampMin": 0,
+            "clampMax": 100
+          },
+        {
+            "animationType": "rotation",
+            "variable": "engine_sin_1",
+            "centerPoint": [0,0,0.75],
+            "axis": [0.2,0.2,0.1]
+          }
+        
+        ]
+      },
+      {
+        "objectName": "#$translucent_mudAcc_exh_r",
+        "applyAfter": "body",
+        "blendedAnimations": true,
+        "animations": [
+        {
+            "animationType": "visibility",
+            "variable": "mudAcc",
+            "clampMin": 0,
+            "clampMax": 100
+          },
+        {
+            "animationType": "rotation",
+            "variable": "engine_sin_1",
+            "centerPoint": [0,0,0.75],
+            "axis": [0.2,0.2,0.1]
+          }
+        
+        ]
+      },
+      {
+        "objectName": "#$translucent_mudAcc_door_l",
+        "applyAfter": "body",
+        "blendedAnimations": true,
+        "animations": [
+        {
+            "animationType": "visibility",
+            "variable": "mudAcc",
+            "clampMin": 0,
+            "clampMax": 100
+          },
+          {
+            "animationType": "rotation",
+            "variable": "door_l",
+            "centerPoint": [1.1875,0.0,2.3125],
+            "axis": [0.0,-60.0,0.0],
+            "duration": 10,
+            "reverseEasing": "easeinback"
+          }
+        ]
+      },
+      {
+        "objectName": "#$translucent_mudAcc_door_r",
+        "applyAfter": "body",
+        "blendedAnimations": true,
+        "animations": [
+        {
+            "animationType": "visibility",
+            "variable": "mudAcc",
+            "clampMin": 0,
+            "clampMax": 100
+          },
+          {
+            "animationType": "rotation",
+            "variable": "door_r",
+            "centerPoint": [-1.1875,0.0,2.3125],
+            "axis": [0.0,60.0,0.0],
+            "duration": 10,
+            "reverseEasing": "easeinback"
+          }
+        ]
+      },
+      {
+        "objectName": "#$translucent_mudAcc_hood",
+        "applyAfter": "body",
+        "blendedAnimations": true,
+        "animations": [
+        {
+            "animationType": "visibility",
+            "variable": "mudAcc",
+            "clampMin": 0,
+            "clampMax": 100
+          },
+          {
+            "animationType": "rotation",
+            "variable": "door_hood",
+            "centerPoint": [0.0,0.875,2.375],
+            "axis": [-60.0,0.0,0.0],
+            "duration": 10,
+            "reverseEasing": "easeinback",
+            "forwardsEasing": "easeincirc"
+          }
+        ]
+      },
+      //frostAcc
+      {
+        "objectName": "#translucent_frostAcc_main",
+        "applyAfter": "body",
+        "blendedAnimations": true,
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "frostAcc",
+            "clampMin": 0,
+            "clampMax": 100
+          }
+        ]
+      },
+      {
+        "objectName": "#translucent_frostAcc_door_l",
+        "applyAfter": "$door_l",
+        "blendedAnimations": true,
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "frostAcc",
+            "clampMin": 0,
+            "clampMax": 100
+          }
+        ]
+      },
+      {
+        "objectName": "#translucent_frostAcc_door_r",
+        "applyAfter": "$door_r",
+        "blendedAnimations": true,
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "frostAcc",
+            "clampMin": 0,
+            "clampMax": 100
+          }
+        ]
+      },
+      {
+        "objectName": "#translucent_frostAcc_hood",
+        "applyAfter": "$hood",
+        "blendedAnimations": true,
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "frostAcc",
+            "clampMin": 0,
+            "clampMax": 100
+          }
+        ]
+      },
+      //exhaust
+    {
+        "objectName": "exhaust_al",
+        "applyAfter": "body",
+        "animations": [
+        {
+            "animationType": "rotation",
+            "variable": "engine_sin_1",
+            "centerPoint": [0,0,0.75],
+            "axis": [0.2,0.2,0.1]
+          }
+        
+        ]
+      },
+      {
+        "objectName": "exhaust_ar",
+        "applyAfter": "body",
+        "animations": [
+        {
+            "animationType": "rotation",
+            "variable": "engine_sin_1",
+            "centerPoint": [0,0,0.75],
+            "axis": [0.2,0.2,0.1]
+          }
+        
+        ]
+      },
+      //key
+      {
+        "objectName": "key",
+        "applyAfter": "body",
+        "animations": [
+        {
+            "animationType": "visibility",
+            "variable": "engine_magneto_1",
+            "clampMin": 1,
+            "clampMax": 1
+          },
+          {
+            "animationType": "rotation",
+            "variable": "engine_starter_1",
+            "centerPoint": [0.21875, 0.53125, 2.125],
+            "axis": [0.0,0.0,45],
+            "clampMax":45,
+            "clampMin":0,
+            "duration": 5
+          },
+          {
+            "animationType": "rotation",
+            "variable": "engine_running_1",
+            "centerPoint": [0.21875, 0.53125, 2.125],
+            "axis": [0.0,0.0,90.0],
+            "clampMax":90,
+            "clampMin":0,
+            "duration": 5
+          }
+        ]
+      },
+      //light switch
+      {
+        "objectName": "switch_light",
+        "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "translation",
+            "variable": "headlight",
+            "centerPoint": [0.0, 0.0, 0.0],
+            "axis": [0.0,0.0,-0.05],
+            "duration": 2
+          }
+        ]
+      },
+      //siren switch
+      {
+        "objectName": "&button_siren",
+        "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "translation",
+            "variable": "Siren",
+            "centerPoint": [0, 0, 0],
+            "axis": [0.0,0.0,0.025],
+            "duration": 2
+          }
+        ]
+      },
+      //glovebox
+      {
+        "objectName": "gloveboxdoor",
+        "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "player_interacting_9",
+            "centerPoint": [0.0,0.421875,2.328125],
+          	"axis": [-45.0,0.0,0.0],
+            "reverseDelay": 10,
+            "duration": 6,
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+      },
+      {
+        "objectName": "$pedalgas",
+        "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "throttle",
+            "centerPoint": [0.0,0.46875,2.34375],
+            "axis": [-20.0,0.0,0.0],
+            "duration": 2
+          }
+        ]
+      },
+      {
+        "objectName": "$pedalbrake",
+        "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "brake",
+            "centerPoint": [0.0,0.46875,2.34375],
+            "axis": [-20.0,0.0,0.0],
+            "duration": 2
+          }
+        ]
+      },
+      {
+        "objectName": "$handbrake",
+        "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "p_brake",
+            "centerPoint": [0.0,0.46875,2.34375],
+            "axis": [-20.0,0.0,0.0],
+            "duration": 5
+          }
+        ]
+      },
+      {
+        "objectName": "$gearshift",
+        "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "engine_gearshift_1",
+            "centerPoint": [0.0,0,1.9375],
+            "axis": [1.7,0.0,0.0]
+          }
+        ]
+      },
+      //doors
+      {
+        "objectName": "$door_l",
+        "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "door_l",
+            "centerPoint": [1.1875,0.0,2.3125],
+            "axis": [0.0,-60.0,0.0],
+            "duration": 10,
+            "reverseEasing": "easeinback",
+            "forwardsStartSound": "mtsofficialpack:doorcaropen2",
+            "reverseEndSound": "mtsofficialpack:doorcarclose2alt"
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 0,
+            "clampMax": 0
+          }
+        ]
+      },
+      {
+        "objectName": "$door_r",
+        "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "door_r",
+            "centerPoint": [-1.1875,0.0,2.3125],
+            "axis": [0.0,60.0,0.0],
+            "duration": 10,
+            "reverseEasing": "easeinback",
+            "forwardsStartSound": "mtsofficialpack:doorcaropen2",
+            "reverseEndSound": "mtsofficialpack:doorcarclose2alt"
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 0,
+            "clampMax": 0
+          }
+        ]
+      },
+      //windows
+      {
+        "objectName": "windshield_interior",
+        "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "config_innerwindows",
+            "clampMin": 1,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 0,
+            "clampMax": 0
+          }
+        ]
+      },
+      {
+        "objectName": "$door_l_wlndow",
+        "applyAfter": "$door_l",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "config_innerwindows",
+            "clampMin": 1,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "$door_r_wlndow",
+        "applyAfter": "$door_r",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "config_innerwindows",
+            "clampMin": 1,
+            "clampMax": 1
+          }
+        ]
+      },
+      //hood
+      {
+        "objectName": "$hood",
+        "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "door_hood",
+            "centerPoint": [0.0,0.875,2.375],
+            "axis": [-60.0,0.0,0.0],
+            "duration": 20,
+            "reverseEasing": "easeinback",
+            "forwardsEasing": "easeoutback",
+            "forwardsStartSound": "mtsofficialpack:hoodcaropen1",
+            "reverseEndSound": "mtsofficialpack:hoodcarclose2"
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 0,
+            "clampMax": 0
+          }
+        ]
+      },
+      {
+        "objectName": "$steering_wheel",
+        "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "rudder",
+            "centerPoint": [0.640625,0.433,2.2125],
+            "axis": [0.0,-2.5,2.5]
+          },
+          {
+            "animationType": "visibility",
+            "variable": "part_present_12",
+            "clampMin": 0,
+            "clampMax": 0
+          }
+        ]
+      },
+      
+      //axle discs
+      {
+        "objectName": "disc_l",
+        "animations": [
+        {
+            "animationType": "visibility",
+            "variable": "part_present_4",
+            "clampMin": 0,
+            "clampMax": 0
+          }
+        ]
+      },
+      {
+        "objectName": "disc_r",
+        "animations": [
+        {
+            "animationType": "visibility",
+            "variable": "part_present_3",
+            "clampMin": 0,
+            "clampMax": 0
+          }
+        ]
+      },
+      
+      //detroit cubes
+      {
+        "objectName": "cube_fr",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "part_present_3",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": 0.0,
+            "clampMax": 0.5
+          },
+          {
+            "animationType": "visibility",
+            "variable": "speed",
+            "clampMin": 0.0,
+            "clampMax": 0.1
+          }
+        ]
+      },
+      {
+        "objectName": "cube_fl",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "part_present_4",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": 0.0,
+            "clampMax": 0.5
+          },
+          {
+            "animationType": "visibility",
+            "variable": "speed",
+            "clampMin": 0.0,
+            "clampMax": 0.1
+          }
+        ]
+      },
+      {
+        "objectName": "cube_rr",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "part_present_1",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": 0.0,
+            "clampMax": 0.5
+          },
+          {
+            "animationType": "visibility",
+            "variable": "speed",
+            "clampMin": 0.0,
+            "clampMax": 0.1
+          }
+        ]
+      },
+      {
+        "objectName": "cube_rl",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "part_present_2",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": 0.0,
+            "clampMax": 0.5
+          },
+          {
+            "animationType": "visibility",
+            "variable": "speed",
+            "clampMin": 0.0,
+            "clampMax": 0.1
+          }
+        ]
+      },
+      
+      //light objects 
+      {
+        "objectName": "&headlights",
+        "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 0,
+            "clampMax": 0
+          }
+          ]
+      },
+      {
+        "objectName": "&headlights_short",
+        "applyAfter": "body",
+        "animations": []
+      },
+      {
+        "objectName": "&blinkerfront_l",
+        "applyAfter": "body",
+        "animations": []
+      },
+      {
+        "objectName": "&blinkerfront_r",
+        "applyAfter": "body",
+        "animations": []
+      },
+      {
+        "objectName": "&backuplights",
+        "applyAfter": "body",
+        "animations": []
+      },
+      {
+        "objectName": "&brakelights",
+        "applyAfter": "body",
+        "animations": [
+        {
+            "animationType": "visibility",
+            "variable": "brake",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "&taillights",
+        "applyAfter": "body",
+        "animations": []
+      },
+      {
+        "objectName": "&taillight_l",
+        "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "10_5_5_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "&taillight_ll",
+        "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "5_5_10_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "&taillight_lll",
+        "applyAfter": "body",
+        "animations": [
+        {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "0_5_15_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "&taillight_r",
+        "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "0_5_15_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "&taillight_rr",
+        "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "5_5_10_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "&taillight_rrr",
+        "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "10_5_5_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      }
+    ],
+    "lightObjects": [
+     {
+        "objectName": "gloveboxdoor",
+        "emissive": true,
+        "color": "FFFFFF",
+        "brightnessAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "!player_cursor_hovered_9",
+            "axis": [0.0,-1.0,0.0],
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0,
+            "duration": 10
+          },
+          {
+            "animationType": "translation",
+            "variable": "0_10_10_cycle",
+            "axis": [0.0,0.125,0.0],
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0,
+            "duration": 10
+          },
+          {
+            "animationType": "translation",
+            "variable": "player_interacting_9",
+            "axis": [0.0,-1.0,0.0],
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0,
+            "duration": 10
+          }
+        ],
+        "blendableComponents": []
+      }, //glovebox 
+    {
+        "objectName": "&blinkerfront_r",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF8C00",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "10_10_0_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [-0.953125,0.25,4.265625],
+            "axis": [0.0,0.0,1.0],
+            "flareHeight": 0.3,
+            "flareWidth": 1.515625
+          }
+        ]
+      },
+      {
+        "objectName": "&blinkerfront_l",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF8C00",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "10_10_0_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [0.953125,0.25,4.265625],
+            "axis": [0.0,0.0,1.0],
+            "flareHeight": 0.3,
+            "flareWidth": 1.515625
+          }
+        ]
+      },
+      
+      {
+        "objectName": "&taillight_r",
+        "emissive": true,
+        "covered": false,
+        "isElectric": true,
+        "color": "f43535",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "0_5_15_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [-0.71875,0.6,-1.43125],
+            "axis": [0.0,0.05,-1.0],
+            "flareHeight": 1,
+            "flareWidth": 0.515625
+          }
+        ]
+      },
+      {
+        "objectName": "&taillight_rr",
+        "emissive": true,
+        "covered": false,
+        "isElectric": true,
+        "color": "f43535",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "5_5_10_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [-0.875,0.6,-1.415625],
+            "axis": [0.0,0.05,-1.0],
+            "flareHeight": 1,
+            "flareWidth": 0.515625
+          }
+        ]
+      },
+      {
+        "objectName": "&taillight_rrr",
+        "emissive": true,
+        "covered": false,
+        "isElectric": true,
+        "color": "f43535",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "10_5_5_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [-1.03125,0.6,-1.4],
+            "axis": [0.0,0.05,-1.0],
+            "flareHeight": 1,
+            "flareWidth": 0.515625
+          }
+        ]
+      },
+      
+      {
+        "objectName": "&taillight_l",
+        "emissive": true,
+        "isElectric": true,
+        "color": "f43535",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "10_5_5_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [1.03125,0.6,-1.4],
+            "axis": [0.0,0.05,-1.0],
+            "flareHeight": 1,
+            "flareWidth": 0.515625
+          }
+        ]
+      },
+      {
+        "objectName": "&taillight_ll",
+        "emissive": true,
+        "isElectric": true,
+        "color": "f43535",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "5_5_10_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [0.875,0.6,-1.415625],
+            "axis": [0.0,0.05,-1.0],
+            "flareHeight": 1,
+            "flareWidth": 0.515625
+          }
+        ]
+      },
+      {
+        "objectName": "&taillight_lll",
+        "emissive": true,
+        "isElectric": true,
+        "color": "f43535",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "0_5_15_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "blendableComponents": [
+        {
+            "pos": [0.71875,0.6,-1.43125],
+            "axis": [0.0,0.05,-1.0],
+            "flareHeight": 1,
+            "flareWidth": 0.515625
+          }
+        ]
+      },
+      //headlights
+      {
+        "objectName": "&headlights",
+        "isElectric": true,
+        "color": "FFFFFF",
+        "brightnessAnimations": [   
+          {
+            "animationType": "translation",
+            "variable": "headlight",
+            "axis": [0.0,0.8,0.0],
+            "duration": 13,
+            "forwardsEasing": "easeoutelastic",
+            "reverseEasing": "easeoutexpo"
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [1.03125,0.53125,4.3],
+            "axis": [0.0,0.0,1.0],
+            "beamDiameter": 4.0,
+            "beamLength": 1.0
+          },
+          {
+            "pos": [-1.03125,0.53125,4.3],
+            "axis": [0.0,0.0,1.0],
+            "beamDiameter": 4.0,
+            "beamLength": 1.0
+          },
+          {
+            "pos": [1.03125,0.53125,4.15625],
+            "axis": [0.0,0.0,1.0],
+            "beamDiameter": 3.5,
+            "beamLength": 4.0
+          },
+          {
+            "pos": [-1.03125,0.53125,4.15625],
+            "axis": [0.0,0.0,1.0],
+            "beamDiameter": 3.5,
+            "beamLength": 4.0
+          },
+          {
+            "pos": [0.9,0.53125,4.42625],
+            "axis": [0.0,0.0,1.0],
+            "flareHeight": 1.65,
+            "flareWidth": 2
+          },
+          {
+            "pos": [-0.9,0.53125,4.42625],
+            "axis": [0.0,0.0,1.0],
+            "flareHeight": 1.65,
+            "flareWidth": 2
+          }
+        ]
+      },
+      {
+        "objectName": "&headlights_short",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FFFFFF",
+        "brightnessAnimations": [   
+          {
+            "animationType": "translation",
+            "variable": "headlight",
+            "axis": [0.0,0.1,0.0],
+            "duration": 13,
+            "forwardsEasing": "easeoutelastic",
+            "reverseEasing": "easeoutexpo"
+          }
+        ],
+        "blendableComponents": [
+        {
+            "pos": [1.03125,0.53125,4.15625],
+            "axis": [0.0,0.0,1.0],
+            "beamDiameter": 30.0,
+            "beamLength": 42.0
+          },
+          {
+            "pos": [-1.03125,0.53125,4.15625],
+            "axis": [0.0,0.0,1.0],
+            "beamDiameter": 30.0,
+            "beamLength": 42.0
+          }
+          ]
+      },
+      //policelight
+      {
+        "objectName": "&lightbar",
+        "applyAfter": "body",
+        "emissive": true,
+        "isElectric": true,
+        "color": "ff7582",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "Siren",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "is_police",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "translation",
+            "variable": "3_3_0_cycle",
+            "axis": [0.0,1.0,0.0],
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0,
+            "duration": 2
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [0.0, 1.75, 1.5],
+            "axis": [0.0,0.0,1.0],
+            "flareHeight": 0.5,
+            "flareWidth": 0.75
+          },
+          {
+            "pos": [0.0, 1.75, 1.5],
+            "axis": [0.0,0.0,-1.0],
+            "flareHeight": 0.5,
+            "flareWidth": 0.75
+          },
+          {
+            "pos": [0.0, 1.69, 1.5],
+            "axis": [0.0,1.0,0.0],
+            "flareHeight": 0.75,
+            "flareWidth": 0.75
+          }
+        ]
+      },
+      //police button
+      {
+        "objectName": "&button_siren",
+        "isElectric": true,
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "Siren",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "is_police",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "blendableComponents": []
+      },
+      //backup & tail
+      {
+        "objectName": "&backuplights",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FFFFFF",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_reversed_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [0.9375,0.125,-1.50625],
+            "axis": [0.0,0.0,-1.0],
+            "flareHeight": 0.5,
+            "flareWidth": 0.5
+          },
+          {
+            "pos": [-0.9375,0.125,-1.50625],
+            "axis": [0.0,0.0,-1.0],
+            "flareHeight": 0.5,
+            "flareWidth": 0.5
+          }
+        ]
+      },
+      {
+        "objectName": "&taillights",
+        "isElectric": true,
+        "color": "d21010",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_magneto_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "translation",
+            "variable": "engine_magneto_1",
+            "axis": [0.0,0.75,0.0]
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [-1.03125,0.6,-1.42],
+            "axis": [-0.1,0.25,-1.0],
+            "flareHeight": 0.65,
+            "flareWidth": 0.4
+          },
+          {
+            "pos": [-0.875,0.6,-1.43],
+            "axis": [-0.1,0.25,-1.0],
+            "flareHeight": 0.65,
+            "flareWidth": 0.4
+          },
+          {
+            "pos": [-0.71875,0.6,-1.45],
+            "axis": [-0.1,0.25,-1.0],
+            "flareHeight": 0.65,
+            "flareWidth": 0.4
+          },
+          {
+            "pos": [1.03125,0.6,-1.42],
+            "axis": [0.1,0.25,-1.0],
+            "flareHeight": 0.65,
+            "flareWidth": 0.4
+          },
+          {
+            "pos": [0.875,0.6,-1.43],
+            "axis": [0.1,0.25,-1.0],
+            "flareHeight": 0.65,
+            "flareWidth": 0.4
+          },
+          {
+            "pos": [0.71875,0.6,-1.45],
+            "axis": [0.1,0.25,-1.0],
+            "flareHeight": 0.65,
+            "flareWidth": 0.4
+          }
+        ]
+      },
+      {
+        "objectName": "&brakelights",
+         "emissive": true,
+        "isElectric": true,
+        "color": "d21010",
+        "brightnessAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engine_magneto_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "brake",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [-0.875,0.6,-1.43],
+            "axis": [-0.1,0.25,-1.0],
+            "flareHeight": 0.8,
+            "flareWidth": 1.4
+          },
+          {
+            "pos": [0.875,0.6,-1.43],
+            "axis": [0.1,0.25,-1.0],
+            "flareHeight": 0.8,
+            "flareWidth": 1.4
+          }
+        ]
+      }
+    ],
+    "sounds": [
+    //watersplash
+    {
+        "name": "mtsofficialpack:debrissettle_water1",
+        "soundVariations": [
+          "mtsofficialpack:waterimpact0",
+          "mtsofficialpack:waterimpact1",
+          "mtsofficialpack:waterimpact2"
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "vertical_speed",
+            "clampMin": -1000.5,
+            "clampMax": -5.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": -1,
+            "clampMax": 5
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 40.0,
+        "middleDistanceVolume": 0.3,
+        "maxDistance": 100.0,
+        "maxDistanceVolume": 0.0
+      },//base
+    {
+        "name": "mtsofficialpack:waterimpact_add",
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "vertical_speed",
+            "clampMin": -1000.5,
+            "clampMax": -10.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": -1,
+            "clampMax": 5
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 40.0,
+        "middleDistanceVolume": 0.3,
+        "maxDistance": 100.0,
+        "maxDistanceVolume": 0.0
+      },//add
+    {
+        "name": "mtsofficialpack:debrissettle_water1",
+        "soundVariations": [
+          "mtsofficialpack:debrissettle_water0",
+          "mtsofficialpack:debrissettle_water1"
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "vertical_speed",
+            "clampMin": -1000.5,
+            "clampMax": -5.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": -1,
+            "clampMax": 5
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 40.0,
+        "middleDistanceVolume": 0.3,
+        "maxDistance": 100.0,
+        "maxDistanceVolume": 0.0
+      },//settle
+
+    //doorwind
+      {
+        "name": "mtsofficialpack:dooropenwind",
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "speed",
+           "clampMin": 5,
+            "clampMax": 100
+          },
+          {
+            "animationType": "visibility",
+            "variable": "hasOpenTop",
+            "clampMin": 1,
+            "clampMax": 1
+          }
+          
+        ],
+        "volumeAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "speed",
+            "axis": [0.0,0.09,0.0],
+            "offset": -0.4
+          }
+        ],
+        "looping": true,
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.1,
+        "middleDistance": 10,
+        "middleDistanceVolume": 0.1,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+    //fuelalert
+    {
+        "name": "mtsofficialpack:fuelalertcar2",
+        "pos": [0,0.0,2.5],
+        "activeAnimations": [
+         {
+            "animationType": "visibility",
+            "variable": "electric_power",
+            "clampMin": 1.1,
+            "clampMax": 20
+          },
+        {
+            "animationType": "visibility",
+            "variable": "engines_running",
+            "clampMin": 1,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "fuel",
+            "clampMin": 0.01,
+            "clampMax": 0.15
+          }
+        ],
+        "looping": false,
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.1,
+        "middleDistance": 10,
+        "middleDistanceVolume": 0.1,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+      //radiointeract
+    {
+        "name": "mtsofficialpack:interact_radioopen0",
+        "pos": [0.0,0.46875,2.34375],
+        "soundVariations": [
+          "mtsofficialpack:interact_radioopen3",
+          "mtsofficialpack:interact_radioopen2",
+          "mtsofficialpack:interact_radioopen1",
+          "mtsofficialpack:interact_radioopen0"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "player_interacting",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "maxDistance": 15.0,
+        "maxDistanceVolume": 0.0
+      },
+    //pedals
+    {
+        "name": "mtsofficialpack:pedalgaspush0",
+        "pos": [0.0,0.46875,2.34375],
+        "soundVariations": [
+        	"mtsofficialpack:pedalgaspush0",
+        	"mtsofficialpack:pedalgaspush1",
+        	"mtsofficialpack:pedalgaspush2"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "throttle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.1,
+        "middleDistance": 10,
+        "middleDistanceVolume": 0.1,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+    {
+        "name": "mtsofficialpack:pedalgasrelease0",
+        "pos": [0.0,0.46875,2.34375],
+         "soundVariations": [
+        	"mtsofficialpack:pedalgasrelease0",
+        	"mtsofficialpack:pedalgasrelease1"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "throttle",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.1,
+        "middleDistance": 10,
+        "middleDistanceVolume": 0.1,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+    {
+        "name": "mtsofficialpack:pedalgaspush0",
+        "pos": [0.0,0.46875,2.34375],
+        "soundVariations": [
+        	"mtsofficialpack:pedalgaspush0",
+        	"mtsofficialpack:pedalgaspush1",
+        	"mtsofficialpack:pedalgaspush2"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "brake",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.1,
+        "middleDistance": 10,
+        "middleDistanceVolume": 0.1,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+    {
+        "name": "mtsofficialpack:pedalgasrelease0",
+        "pos": [0.0,0.46875,2.34375],
+         "soundVariations": [
+        	"mtsofficialpack:pedalgasrelease0",
+        	"mtsofficialpack:pedalgasrelease1"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "brake",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.1,
+        "middleDistance": 10,
+        "middleDistanceVolume": 0.1,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+    
+    //handbrake
+    {
+        "name": "mtsofficialpack:carhandbrakeup",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "p_brake",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.1,
+        "middleDistance": 10,
+        "middleDistanceVolume": 0.1,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "mtsofficialpack:carhandbrakedown",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "p_brake",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.1,
+        "middleDistance": 10,
+        "middleDistanceVolume": 0.1,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+      //key
+    {
+        "name": "mtsofficialpack:interactable/key_in0",
+        "pos": [0.21875, 0.53125, 2.125],
+        "soundVariations": [
+        	"mtsofficialpack:interactable/key_in0",
+        	"mtsofficialpack:interactable/key_in1",
+        	"mtsofficialpack:interactable/key_in2",
+        	"mtsofficialpack:interactable/key_in3",
+        	"mtsofficialpack:interactable/key_in4"
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engine_magneto_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "maxDistance": 8.0,
+        "maxDistanceVolume": 0.0
+      },
+    {
+        "name": "mtsofficialpack:interactable/key_out0",
+        "pos": [0.21875, 0.53125, 2.125],
+        "soundVariations": [
+        	"mtsofficialpack:interactable/key_out0",
+        	"mtsofficialpack:interactable/key_out1"
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engine_magneto_1",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "maxDistance": 8.0,
+        "maxDistanceVolume": 0.0
+      },
+      //wipers
+    {
+        "name": "mtsofficialpack:wiper_wiping",
+        "pos": [0, 1, 3.2],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engine_running_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "rain_strength",
+            "clampMin": 1.0,
+            "clampMax": 2.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "60_13_0_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 5.0,
+        "middleDistanceVolume": 0.2,
+        "maxDistance": 10.0,
+        "maxDistanceVolume": 0.0
+      },
+      //light switch
+      {
+        "name": "mtsofficialpack:interactable/switch2_on",
+        "pos": [1.0,0.75,2.5],
+        "pitchAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "random",
+            "axis": [0.0,0.3,0.0],
+            "offset": 1.0
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "headlight",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.1,
+        "middleDistance": 10,
+        "middleDistanceVolume": 0.1,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "mtsofficialpack:interactable/switch2_off",
+        "pos": [1.0,0.75,2.5],
+        "pitchAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "random",
+            "axis": [0.0,0.3,0.0],
+            "offset": 1.0
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "headlight",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.1,
+        "middleDistance": 10,
+        "middleDistanceVolume": 0.1,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+      
+    //blinkerstuffs
+      {
+        "name": "mtsofficialpack:blinker",
+        "pos": [0.5,0.5,2.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "isInterior": true,
+        "looping": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 2.0,
+        "middleDistanceVolume": 0.2,
+        "maxDistance": 12.0,
+        "maxDistanceVolume": 0.0      },
+      {
+        "name": "mtsofficialpack:blinker",
+        "pos": [0.5,0.5,2.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "isInterior": true,
+        "looping": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 2.0,
+        "middleDistanceVolume": 0.2,
+        "maxDistance": 12.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "mtsofficialpack:blinkerleverup",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.1,
+        "middleDistance": 10,
+        "middleDistanceVolume": 0.1,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "mtsofficialpack:blinkerleverdown",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.1,
+        "middleDistance": 10,
+        "middleDistanceVolume": 0.1,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "mtsofficialpack:blinkerleverup",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.1,
+        "middleDistance": 10,
+        "middleDistanceVolume": 0.1,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "mtsofficialpack:blinkerleverdown",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.1,
+        "middleDistance": 10,
+        "middleDistanceVolume": 0.1,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+     
+      //horn
+      {
+        "name": "mtsofficialpack:horn_car",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "horn",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "looping": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 0.0,
+        "maxDistanceVolume": 0.0
+      },
+      //police siren
+      {
+        "name": "mtsofficialpack:siren_police",
+        "pos": [0.0,2.0,0.5],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "is_police",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "Siren",
+            "clampMin": 1.0,
+            "clampMax": 1
+          }
+        ],
+        "volumeAnimations": [],
+        "looping": true,
+        "isExterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 24.0,
+        "middleDistanceVolume": 0.2,
+        "maxDistance": 100.0,
+        "maxDistanceVolume": 0.0
+      },//OUT
+      {
+        "name": "mtsofficialpack:siren_police_inside",
+        "pos": [0.0,2.0,0.5],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "is_police",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "Siren",
+            "clampMin": 1.0,
+            "clampMax": 1
+          }
+        ],
+        "volumeAnimations": [],
+        "looping": true,
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "maxDistance": 8,
+        "maxDistanceVolume": 0.0
+      },//IN
+      //backfire
+      {
+        "name": "mtsofficialpack:rocketboom3",
+         "soundVariations": [
+          "mtsofficialpack:rocketboom0",
+          "mtsofficialpack:rocketboom1",
+          "mtsofficialpack:rocketboom2",
+          "mtsofficialpack:rocketboom3"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_revlimit_backfire_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "canPlayOnPartialTicks": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 0.0,
+        "maxDistanceVolume": 0.0
+      },
+      
+      //totaled explosion inisde
+      {
+        "name": "mtsofficialpack:plane_totaled_inside",
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1,
+            "clampMax": 1
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 9.0,
+        "middleDistanceVolume": 1.00,
+        "maxDistance": 25.0,
+        "maxDistanceVolume": 1.0
+      },
+    //totaled explosion outside
+      {
+        "name": "mtsofficialpack:plane_totaled0",
+        "soundVariations": [
+          "mtsofficialpack:plane_totaled0",
+          "mtsofficialpack:plane_totaled1",
+          "mtsofficialpack:plane_totaled2"
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1,
+            "clampMax": 1
+          }
+        ],
+        "isExterior":true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 60.0,
+        "middleDistanceVolume": 0.6,
+        "maxDistance": 150.0,
+        "maxDistanceVolume": 0.0
+      },
+       //totaled fire ground
+     {
+        "name": "mtsofficialpack:crashfire",
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "blockmaterial_water",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "forwardsDelay": 1400
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": -1,
+            "clampMax": 3
+          }
+        ],
+        "volumeAnimations": [],
+        "looping": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 24.0,
+        "middleDistanceVolume": 0.2,
+        "maxDistance": 64.0,
+        "maxDistanceVolume": 0.0
+      },
+      //windstuff
+      {
+        "name": "mtsofficialpack:wind_on_outside",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "speed",
+            "clampMin": 1.0,
+            "clampMax": 300.0
+          }
+        ],
+        "volumeAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "speed",
+            "axis": [0.0,0.09,0.0],
+            "offset": -0.8
+          }
+        ],
+        "looping": true,
+        "isExterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 20.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "mtsofficialpack:carwind_inside",
+        "soundVariations": [
+          "mtsofficialpack:carwind_inside",
+          "mtsofficialpack:carwind_inside_90"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "speed",
+            "clampMin": 1.0,
+            "clampMax": 300.0
+          }
+        ],
+        "volumeAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "speed",
+            "axis": [0.0,0.09,0.0],
+            "offset": -0.8
+          }
+        ],
+        "looping": true,
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.1,
+        "middleDistance": 10,
+        "middleDistanceVolume": 0.1,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+      
+      //rain
+      {
+        "name": "mtsofficialpack:rain_inside",
+        "pos": [0.0,2.0,1.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "rain_strength",
+            "clampMin": 1.0,
+            "clampMax": 2.0
+          }
+        ],
+        "looping": true,
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.1,
+        "middleDistance": 10,
+        "middleDistanceVolume": 0.1,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "mtsofficialpack:rain_outside",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "rain_strength",
+            "clampMin": 1.0,
+            "clampMax": 2.0
+          }
+        ],
+        "looping": true,
+        "isExterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 4.0,
+        "middleDistanceVolume": 0.4,
+        "maxDistance": 12.0,
+        "maxDistanceVolume": 0.0
+      }
+    ],
+    "particles": [
+    //fancy brake lights
+    	{
+        "type": "generic",
+        "spawnEveryTick": true,
+        "isBright": true,
+        "isBlended": true,
+        "color": "FFFFFF",
+        "daytimeReductionFactor": 1.0,
+        "spawningOrientation": "attached",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 2,
+        "transparency": 1.0,
+        "toTransparency": 0.0,
+        "scale": 15.0,
+        "toScale": 15,
+        "texture": "mtsofficialpack:textures/bullets/flash64_translucent.png",
+        "pos": [0.875, 0.6, -1.45],
+        "initialVelocity": [0.0,0.0,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engine_magneto_1",
+            "clampMin": 1,
+            "clampMax": 1
+          },
+        {
+            "animationType": "visibility",
+            "variable": "light_total",
+            "clampMin": 0,
+            "clampMax": 7
+          },
+          {
+            "animationType": "visibility",
+            "variable": "brake",
+            "clampMin": 1,
+            "clampMax": 1
+          }
+        ]
+      },
+      	{
+        "type": "generic",
+        "spawnEveryTick": true,
+        "isBright": true,
+        "color": "FF0000",
+        "daytimeReductionFactor": 1.0,
+        "spawningOrientation": "attached",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 2,
+        "transparency": 0.5,
+        "toTransparency": 0.5,
+        "scale": 15.0,
+        "toScale": 15,
+        "texture": "mtsofficialpack:textures/bullets/flash64_translucent.png",
+        "pos": [0.875, 0.6, -1.45],
+        "initialVelocity": [0.0,0.0,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engine_magneto_1",
+            "clampMin": 1,
+            "clampMax": 1
+          },
+        {
+            "animationType": "visibility",
+            "variable": "light_total",
+            "clampMin": 0,
+            "clampMax": 7
+          },
+          {
+            "animationType": "visibility",
+            "variable": "brake",
+            "clampMin": 1,
+            "clampMax": 1
+          }
+        ]
+      },
+      	{
+        "type": "generic",
+        "spawnEveryTick": true,
+        "isBright": true,
+        "isBlended": true,
+        "color": "FFFFFF",
+        "daytimeReductionFactor": 1.0,
+        "spawningOrientation": "attached",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 2,
+        "transparency": 1.0,
+        "toTransparency": 0.0,
+        "scale": 15.0,
+        "toScale": 15,
+        "texture": "mtsofficialpack:textures/bullets/flash64_translucent.png",
+        "pos": [-0.875, 0.6, -1.45],
+        "initialVelocity": [0.0,0.0,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engine_magneto_1",
+            "clampMin": 1,
+            "clampMax": 1
+          },
+        {
+            "animationType": "visibility",
+            "variable": "light_total",
+            "clampMin": 0,
+            "clampMax": 7
+          },
+          {
+            "animationType": "visibility",
+            "variable": "brake",
+            "clampMin": 1,
+            "clampMax": 1
+          }
+        ]
+      },
+      	{
+        "type": "generic",
+        "spawnEveryTick": true,
+        "isBright": true,
+        "color": "FF0000",
+        "daytimeReductionFactor": 1.0,
+        "spawningOrientation": "attached",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 2,
+        "transparency": 0.5,
+        "toTransparency": 0.5,
+        "scale": 15.0,
+        "toScale": 15,
+        "texture": "mtsofficialpack:textures/bullets/flash64_translucent.png",
+        "pos": [-0.875, 0.6, -1.45],
+        "initialVelocity": [0.0,0.0,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engine_magneto_1",
+            "clampMin": 1,
+            "clampMax": 1
+          },
+        {
+            "animationType": "visibility",
+            "variable": "light_total",
+            "clampMin": 0,
+            "clampMax": 7
+          },
+          {
+            "animationType": "visibility",
+            "variable": "brake",
+            "clampMin": 1,
+            "clampMax": 1
+          }
+        ]
+      },
+       
+      //siren light effects
+    	{
+        "type": "generic",
+        "spawnEveryTick": true,
+        "isBright": true,
+        "isBlended": true,
+        "color": "FFFFFF",
+        "daytimeReductionFactor": 0.5,
+        "spawningOrientation": "attached",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 2,
+        "transparency": 1.0,
+        "toTransparency": 0.0,
+        "scale": 25,
+        "toScale": 25,
+        "texture": "mtsofficialpack:textures/bullets/flash64_translucent.png",
+        "pos": [0.0, 1.75, 1.5],
+        "initialVelocity": [0.0,0.0,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+         "spawningAnimations": [],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "Siren",
+            "clampMin": 1,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "is_police",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "3_3_0_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      	{
+        "type": "generic",
+        "spawnEveryTick": true,
+        "isBright": true,
+        "color": "FF0000",
+        "daytimeReductionFactor": 0.5,
+        "spawningOrientation": "attached",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 2,
+        "transparency": 0.5,
+        "toTransparency": 0.5,
+        "scale": 25.0,
+        "toScale": 25,
+        "texture": "mtsofficialpack:textures/bullets/flash64_translucent.png",
+        "pos": [0.0, 1.75, 1.5],
+        "initialVelocity": [0.0,0.0,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+        "spawningAnimations": [],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "Siren",
+            "clampMin": 1,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "is_police",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "3_3_0_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      
+      	{
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "attached",
+        "renderingOrientation": "fixed",
+        "quantity": 1,
+        "duration": 10,
+        "transparency": 1.0,
+        "toTransparency": 0.001,
+        "scale": 1.0,
+        "toScale": 1.0,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield0.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield1.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield2.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield3.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield4.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield5.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield6.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield7.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield8.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield9.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield10.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield11.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield12.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield13.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield14.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield15.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield16.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield17.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield18.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield19.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield20.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield21.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield22.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield23.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield24.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield25.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield26.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield27.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield28.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield29.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield30.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield31.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield32.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield33.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield34.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield35.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield36.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield37.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield38.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield39.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield40.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield41.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield42.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield43.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield44.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield45.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield46.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield47.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield48.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield49.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield50.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield51.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield52.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield53.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield54.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield55.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield56.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield57.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield58.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield59.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield60.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield61.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield62.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield63.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield64.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield65.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield66.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield67.png"
+        ],
+        "randomTexture": true,
+        "color": "8a9fb0",
+        "pos": [0.5,1.1875,2.1875],
+        "rot": [39,180.0,0.0],
+        "rotationVelocity": [0.0,0.0,0.0],
+        "initialVelocity": [0.00001,0.00001,0.00001],
+        "movementVelocity": [0.0,0.0,0.0],
+        "terminalVelocity": [00,0,0],
+        "relativeInheritedVelocityFactor": [1.0,1.0,1.0],
+        "spawningAnimations": [
+          {
+            "animationType": "rotation",
+            "variable": "body_roll",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [0.0,0.0,-0.375]
+          },
+          {
+            "animationType": "rotation",
+            "variable": "body_pitch",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [7.0,0.0,0.0]
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "rain_strength",
+            "clampMin": 1.0,
+            "clampMax": 2
+          },
+          {
+            "animationType": "inhibitor",
+            "variable": "speed",
+            "clampMin": 14,
+            "clampMax": 100
+          },
+          {
+            "animationType": "visibility",
+            "variable": "random",
+            "clampMin": 0.0,
+            "clampMax": 0.1
+          }
+        ]
+      },//windshield drop l 
+      	{
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "attached",
+        "renderingOrientation": "fixed",
+        "quantity": 1,
+        "duration": 10,
+        "transparency": 1.0,
+        "toTransparency": 0.001,
+        "scale": 1.0,
+        "toScale": 1.0,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield0.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield1.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield2.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield3.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield4.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield5.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield6.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield7.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield8.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield9.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield10.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield11.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield12.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield13.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield14.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield15.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield16.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield17.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield18.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield19.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield20.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield21.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield22.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield23.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield24.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield25.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield26.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield27.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield28.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield29.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield30.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield31.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield32.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield33.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield34.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield35.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield36.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield37.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield38.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield39.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield40.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield41.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield42.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield43.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield44.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield45.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield46.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield47.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield48.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield49.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield50.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield51.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield52.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield53.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield54.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield55.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield56.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield57.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield58.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield59.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield60.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield61.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield62.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield63.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield64.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield65.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield66.png",
+          "mtsofficialpack:textures/bullets/raindrops/rain_windshield67.png"
+        ],
+        "randomTexture": true,
+        "color": "8a9fb0",
+        "pos": [-0.5,1.1875,2.1875],
+        "rot": [39,180.0,0.0],
+        "rotationVelocity": [0.0,0.0,0.0],
+        "initialVelocity": [0.00001,0.00001,0.00001],
+        "movementVelocity": [0.0,0.0,0.0],
+        "terminalVelocity": [00,0,0],
+        "relativeInheritedVelocityFactor": [1.0,1.0,1.0],
+        "spawningAnimations": [
+          {
+            "animationType": "rotation",
+            "variable": "body_roll",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [0.0,0.0,-0.375]
+          },
+          {
+            "animationType": "rotation",
+            "variable": "body_pitch",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [7.0,0.0,0.0]
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "rain_strength",
+            "clampMin": 1.0,
+            "clampMax": 2
+          },
+          {
+            "animationType": "inhibitor",
+            "variable": "speed",
+            "clampMin": 14,
+            "clampMax": 100
+          },
+          {
+            "animationType": "visibility",
+            "variable": "random",
+            "clampMin": 0.0,
+            "clampMax": 0.1
+          }
+        ]
+      },//windshield drop r 
+        {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 5,
+        "transparency": 1.0,
+        "scale": 0.34,
+        "toScale": 0.34,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/singlesplash_0.png",
+          "mtsofficialpack:textures/bullets/singlesplash_1.png",
+          "mtsofficialpack:textures/bullets/singlesplash_2.png",
+          "mtsofficialpack:textures/bullets/singlesplash_3.png"
+        ],
+        "randomTexture": true,
+        "color": "3956b2",
+        "pos": [-1.125,0.9,2.4375],
+        "spreadRandomness": [0.5,0.5,0.5],
+        "rotationRandomness": [0.0,0,50.0],
+        "rotationVelocity": [0.0,0.0,0.0],
+        "initialVelocity": [0.0,1.5,0.0],
+        "movementVelocity": [0.0,-0.05,0.0],
+        "terminalVelocity": [100.0,100.0,100.0],
+        "relativeInheritedVelocityFactor": [1.0,1.0,1.0],
+        "spawningAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "random",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [2.375,0.0,0.0],
+            "offset": 0.0
+          },
+          {
+            "animationType": "translation",
+            "variable": "random",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,0.0,1.75],
+            "offset": 0.0
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "rain_strength",
+            "clampMin": 1.0,
+            "clampMax": 2
+          }
+        ]
+      },//surface raindrop splash
+        {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 5,
+        "transparency": 1.0,
+        "scale": 0.34,
+        "toScale": 0.34,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/singlesplash_0.png",
+          "mtsofficialpack:textures/bullets/singlesplash_1.png",
+          "mtsofficialpack:textures/bullets/singlesplash_2.png",
+          "mtsofficialpack:textures/bullets/singlesplash_3.png"
+        ],
+        "randomTexture": true,
+        "color": "3956b2",
+        "pos": [-0.9375,1.7,0.375],
+        "spreadRandomness": [0.5,0.5,0.5],
+        "rotationRandomness": [0.0,0,50.0],
+        "rotationVelocity": [0.0,0.0,0.0],
+        "initialVelocity": [0.0,1.5,0.0],
+        "movementVelocity": [0.0,-0.05,0.0],
+        "terminalVelocity": [100.0,100.0,100.0],
+        "relativeInheritedVelocityFactor": [1.0,1.0,1.0],
+        "spawningAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "random",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [1.875,0.0,0.0],
+            "offset": 0.0
+          },
+          {
+            "animationType": "translation",
+            "variable": "random",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,0.0,1.5],
+            "offset": 0.0
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "rain_strength",
+            "clampMin": 1.0,
+            "clampMax": 2
+          }
+        ]
+      },
+      
+      //watercrash (small)
+    	{
+        "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "player",
+        "quantity": 6,
+        "duration": 30,
+        "movementDuration": 25,
+        "transparency": 1.0,
+        "toTransparency": 0.0,
+        "fadeOutTransparencyTime": 15,
+        "scale": 5.8,
+        "toScale": 10.5,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/watermist0_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/watermist1_translucent.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.0,1.1,0.0],
+        "spreadRandomness": [2.4,8.0,2.4],
+        "initialVelocity": [0.0,8.5,0.0],
+        "movementVelocity": [0.0,-0.025,0.0],
+        "terminalVelocity": [5700.0,6000.0,6200.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "vertical_speed",
+            "clampMin": -32767.0,
+            "clampMax": -7.5
+          },
+          
+          {
+            "animationType": "visibility",
+            "variable": "blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },//throwup
+      	{
+        "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "player",
+        "quantity": 5,
+        "duration": 50,
+        "movementDuration": 35,
+        "transparency": 1.0,
+        "toTransparency": 0.0,
+        "fadeOutTransparencyTime": 25,
+        "scale": 4.8,
+        "toScale": 10.5,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/watermist0_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/watermist1_translucent.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.0,1.1,0.0],
+        "spreadRandomness": [1.8,11.0,1.8],
+        "initialVelocity": [0.0,11.5,0.0],
+        "movementVelocity": [0.0,-0.025,0.0],
+        "terminalVelocity": [5700.0,6000.0,6200.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "vertical_speed",
+            "clampMin": -32767.0,
+            "clampMax": -14.5
+          },
+          {
+            "animationType": "visibility",
+            "variable": "blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },//throwup high
+      	{
+        "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "player",
+        "quantity": 7,
+        "duration": 50,
+        "movementDuration": 10,
+        "transparency": 0.5,
+        "toTransparency": 0.001,
+        "scale": 5.0,
+        "toScale": 10.0,
+        "hitboxSize": 0.2,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png"
+        ],
+        "randomTexture": true,
+        "color": "ffffff",
+        "pos": [0.0,2.1,0.0],
+        "spreadRandomness": [10.0,0.5,10.0],
+        "initialVelocity": [0.0,0.5,0.0],
+        "movementVelocity": [0.0,0.0001,0.0],
+        "terminalVelocity": [100.0,0.005,100.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "vertical_speed",
+            "clampMin": -32767.0,
+            "clampMax": -7.5
+          }
+        ]
+      },//mist
+      	{
+        "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "player",
+        "quantity": 10,
+        "duration": 80,
+        "movementDuration": 15,
+        "transparency": 0.15,
+        "toTransparency": 0.001,
+        "scale": 9.0,
+        "toScale": 15.0,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png"
+        ],
+        "randomTexture": true,
+        "randomColor": true,
+        "color": "ffffff",
+        "pos": [0.0,3.0,0.0],
+        "spreadRandomness": [12.0,0.5,12.0],
+        "initialVelocity": [0.0,0.5,0.0],
+        "movementVelocity": [0.0,0.0001,0.0],
+        "terminalVelocity": [100.0,0.005,100.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+        {
+            "animationType": "visibility",
+            "variable": "vertical_speed",
+            "clampMin": -32767.0,
+            "clampMax": -14.5
+          }
+        ]
+      },//mist high
+        {
+        "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "fixed",
+        "quantity": 2,
+        "duration": 100,
+        "transparency": 0.8,
+        "toTransparency": 0.001,
+        "scale": 12.2,
+        "toScale": 30,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/waterfoam0_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/waterfoam1_translucent.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.0,0.0,0.0],
+        "rot": [-90.0,0.0,0.0],
+        "rotationRandomness": [0.0,0,50.0],
+        "rotationVelocity": [0.0,0.0,0.0],
+        "initialVelocity": [0.0,0.0,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+        "terminalVelocity": [0.0,0.0,0.0],
+        "spawningAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "terrain_distance",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,-0.99,0.0]
+          }
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "vertical_speed",
+            "clampMin": -999.0,
+            "clampMax": -2.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": 0.0,
+            "clampMax": 1.0
+          }
+        ]
+      },//foam
+    	{
+        "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "fixed",
+        "quantity": 1,
+        "duration": 80,
+        "transparency": 0.6,
+        "toTransparency": 0.001,
+        "scale": 5.2,
+        "toScale": 40,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/ripple0_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/ripple1_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/ripple2_translucent.png",
+          "mtsofficialpack:textures/bullets/shockwave_translucent.png"
+        ],
+        "randomTexture": true,
+         "pos": [0.0,-0.05,0.0],
+        "rot": [-90.0,0.0,0.0],
+        "rotationRandomness": [0.0,0.0,50.0],
+        "rotationVelocity": [0.0,0.0,0.0],
+        "initialVelocity": [0.0,0.0,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+        "terminalVelocity": [0.0,0.0,0.0],
+        "spawningAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "terrain_distance",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,-0.99,0.0]
+          }
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "vertical_speed",
+            "clampMin": -999.0,
+            "clampMax": -2.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": 0.0,
+            "clampMax": 1.0
+          }
+        ]
+      },//ripple
+      
+      	{
+        "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "fixed",
+        "quantity": 1,
+        "duration": 50,
+        "transparency": 1.0,
+        "toTransparency": 0.001,
+        "scale": 5.2,
+        "toScale": 20,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/waterfoam0_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/waterfoam1_translucent.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.0,-0.02,0.0],
+        "rot": [-90.0,0.0,0.0],
+        "rotationRandomness": [0.0,0,50.0],
+        "rotationVelocity": [0.0,0.0,0.0],
+        "initialVelocity": [0.0,0.0,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+        "terminalVelocity": [0.0,0.0,0.0],
+        "spawningAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "terrain_distance",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,-0.99,0.0]
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": 0.0,
+            "clampMax": 1.0
+          }
+        ]
+      },//foam small
+    	{
+        "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "fixed",
+        "quantity": 1,
+        "duration": 50,
+        "transparency": 0.8,
+        "toTransparency": 0.001,
+        "scale": 2.2,
+        "toScale": 20,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/ripple0_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/ripple1_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/ripple2_translucent.png",
+          "mtsofficialpack:textures/bullets/shockwave_translucent.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.0,-0.02,0.0],
+        "rot": [-90.0,0.0,0.0],
+        "rotationRandomness": [0.0,0.0,50.0],
+        "rotationVelocity": [0.0,0.0,0.0],
+        "initialVelocity": [0.0,0.0,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+        "terminalVelocity": [0.0,0.0,0.0],
+        "spawningAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "terrain_distance",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,-0.99,0.0]
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": 0.0,
+            "clampMax": 1.0
+          }
+        ]
+      },//ripple small
+      
+      //watertrail
+      	{
+        "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "fixed",
+        "distance": 2,
+        "quantity": 1,
+        "duration": 100,
+        "transparency": 0.5,
+        "fadeOutTransparencyTime": 50,
+        "scale": 3.2,
+        "toScale": 15,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/waterfoam0_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/waterfoam1_translucent.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.0,0.01,0.0],
+        "rot": [-90.0,0.0,0.0],
+        "rotationRandomness": [0.0,0,50.0],
+        "rotationVelocity": [0.0,0.0,0.0],
+        "initialVelocity": [0.0,0.0001,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+        "terminalVelocity": [1.0,0.0,1.0],
+        "spawningAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "terrain_distance",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,-1,0.0]
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "speed",
+            "clampMin": 0.25,
+            "clampMax": 999
+          }
+        ]
+      },
+      	{
+        "type": "generic",
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "spawnEveryTick": true,
+        "quantity": 1,
+        "duration": 10,
+        "transparency": 1.0,
+        "toTransparency": 0.001,
+        "scale": 2.0,
+        "toScale": 4.0,
+        "hitboxSize": 0.2,
+        "relativeInheritedVelocityFactor": [0.4,0.4,0.4],
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/watermist0_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/watermist1_translucent.png"
+        ],
+        "randomTexture": true,
+        "color": "ffffff",
+        "pos": [0.3,0.0,4.5],
+        "spreadRandomness": [1.0,1.5,1.0],
+        "initialVelocity": [2.0,2.5,0.0],
+        "movementVelocity": [0.0,-0.08,0.0],
+        "terminalVelocity": [100.0,10,100.0],
+        "spawningAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "terrain_distance",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,-0.99,0.0]
+          }
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "speed",
+            "clampMin": 4,
+            "clampMax": 100.5
+          }
+        ]
+      },
+      	{
+        "type": "generic",
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "spawnEveryTick": true,
+        "quantity": 1,
+        "duration": 10,
+        "transparency": 1.0,
+        "toTransparency": 0.001,
+        "scale": 2.0,
+        "toScale": 4.0,
+        "hitboxSize": 0.2,
+        "relativeInheritedVelocityFactor": [0.4,0.4,0.4],
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/watermist0_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/watermist1_translucent.png"
+        ],
+        "randomTexture": true,
+        "color": "ffffff",
+        "pos": [-0.3,0.0,4.5],
+        "spreadRandomness": [1.0,1.5,1.0],
+        "initialVelocity": [-2.0,2.5,0.0],
+        "movementVelocity": [0.0,-0.08,0.0],
+        "terminalVelocity": [100.0,10,100.0],
+        "spawningAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "terrain_distance",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,-0.99,0.0]
+          }
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "speed",
+            "clampMin": 4,
+            "clampMax": 100.5
+          }
+        ]
+      },
+      
+      //sandtrail-autochromatic (carsmall)
+        {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "world",
+        "renderingOrientation": "player",
+        "quantity": 2,
+        "distance": 10,
+        "duration": 250,
+        "movementDuration": 205,
+        "transparency": 0.05,
+        "toTransparency": 0.3,
+        "fadeOutTransparencyTime": 200,
+        "scale": 20.0,
+        "toScale": 55.0,
+        "hitboxSize": 0.2,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "randomTexture": true,
+        "textureDelays": [20,20,20,20,20,20,20,20,20,20,20,20],
+        "colorList": [
+          "eddeaf",
+          "efd6b8",
+          "ddcab3",
+          "e4d2b8"
+        ],
+        "randomColor": true,
+        "getBlockPropertiesFromGround": true,
+        "useBlockColor": true,
+        "pos": [0.0,1.0,0.0],
+        "spreadRandomness": [1.0,0.04,0.7],
+        "initialVelocity": [0.0,0.05,-0.8],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_sand",
+            "clampMin": 1.0,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockname_minecraft:sand",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "speed",
+            "clampMin": 7.5,
+            "clampMax": 999
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": 0.0,
+            "clampMax": 5.0
+          }
+        ]
+      },
+      //sandtrail (carsmall)
+        {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "world",
+        "renderingOrientation": "player",
+        "quantity": 2,
+        "distance": 10,
+        "duration": 250,
+        "movementDuration": 205,
+        "transparency": 0.05,
+        "toTransparency": 0.3,
+        "fadeOutTransparencyTime": 200,
+        "scale": 20.0,
+        "toScale": 55.0,
+        "hitboxSize": 0.2,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "randomTexture": true,
+        "textureDelays": [20,20,20,20,20,20,20,20,20,20,20,20],
+        "colorList": [
+          "eddeaf",
+          "efd6b8",
+          "ddcab3",
+          "e4d2b8"
+        ],
+        "randomColor": true,
+        "pos": [0.0,1.0,0.0],
+        "spreadRandomness": [1.0,0.04,0.7],
+        "initialVelocity": [0.0,0.05,-0.8],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "terrain_blockname_minecraft:sand",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "speed",
+            "clampMin": 7.5,
+            "clampMax": 999
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": 0.0,
+            "clampMax": 5.0
+          }
+        ]
+      },
+      
+    //smoke plume
+    	{
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "world",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 555,
+        "transparency": 0.08,
+        "toTransparency": 1.0E-4,
+        "scale": 7.0,
+        "toScale": 100.0,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "textureDelays": [13,14,15,12,14,13,16,11,13,15,19,13],
+        "randomTexture": true,
+        "color": "332E2B",
+        "pos": [-0.0625,-0.1875,0.25],
+        "initialVelocity": [0.0,2.0,-0.5],
+        "spreadRandomness": [0.43,0.43,0.43],
+        "movementVelocity": [0.0,-0.0001,-0.0005],
+        "terminalVelocity": [0.0,5.0,4],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "forwardsDelay": 1400
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": -1,
+            "clampMax": 3
+          },
+          {
+            "animationType": "visibility",
+            "variable": "0_6_14_cycle",
+            "clampMin": 1,
+            "clampMax": 1
+          }
+        ]
+      }, //main
+      	{
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "world",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 555,
+        "transparency": 0.08,
+        "toTransparency": 1.0E-4,
+        "scale": 8.0,
+        "toScale": 70.0,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "textureDelays": [13,14,15,12,14,13,16,11,13,15,19,13],
+        "randomTexture": true,
+        "color": "332E2B",
+        "pos": [-0.0625,-0.1875,0.25],
+        "initialVelocity": [0.0,0.0,-0.0],
+        "spreadRandomness": [0.43,0.43,0.43],
+        "movementVelocity": [0.0,0.0001,-0.0001],
+        "terminalVelocity": [0.0,5.0,4],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "forwardsDelay": 1400
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": -1,
+            "clampMax": 3
+          },
+          {
+            "animationType": "visibility",
+            "variable": "0_3_30_cycle",
+            "clampMin": 1,
+            "clampMax": 1
+          }
+        ]
+      }, //local
+      	{
+        "type": "generic",
+        "spawnEveryTick": true,
+        "isBright": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 2,
+        "duration": 44,
+        "transparency": 1.0,
+        "scale": 5.0,
+        "toScale": 0.01,
+        "hitboxSize": 0.8,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/fire0.png",
+          "mtsofficialpack:textures/bullets/fire1.png",
+          "mtsofficialpack:textures/bullets/fire2.png",
+          "mtsofficialpack:textures/bullets/fire3.png",
+          "mtsofficialpack:textures/bullets/fire4.png",
+          "mtsofficialpack:textures/bullets/fire5.png",
+          "mtsofficialpack:textures/bullets/fire6.png"
+        ],
+        "textureDelays": [3,3,3,3,3,3,3],
+        "randomTexture": true,
+        "pos": [0,0,2.5],
+        "spreadRandomness": [0.7,1.0,0.7],
+        "initialVelocity": [0.0,2.0,0.0],
+        "terminalVelocity": [20.0,20,20.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "forwardsDelay": 1400
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": -1,
+            "clampMax": 3
+          },
+          {
+            "animationType": "visibility",
+            "variable": "0_2_8_cycle",
+            "clampMin": 1,
+            "clampMax": 1
+          }
+        ]
+      }, //fire
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "isBright": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 75,
+        "transparency": 1.0,
+        "scale": 0.5,
+        "toScale": 0.01,
+        "hitboxSize": 0.1,
+        "ignoreCollision": true,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/bang0.png",
+          "mtsofficialpack:textures/bullets/bang0d.png",
+          "mtsofficialpack:textures/bullets/bang0b.png",
+          "mtsofficialpack:textures/bullets/bang0a.png",
+          "mtsofficialpack:textures/bullets/bang0c.png"
+        ],
+        "randomTexture": true,
+        "pos": [-1,0.2,2.5],
+        "spreadRandomness": [0.4,0.2,0.4],
+        "initialVelocity": [0.0,0.5,0.0],
+        "movementVelocity": [0.0,0.001,-0.001],
+        "relativeMovementVelocity": [0.0035,0.0001,0.0035],
+        "terminalVelocity": [20.0,20,20.0],
+        "spawningAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "random",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [2.0,0.0,0.0],
+            "offset": 0.0
+          },
+          {
+            "animationType": "translation",
+            "variable": "random",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,0.0,1.5],
+            "offset": 0.0
+          }
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "forwardsDelay": 1400
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": -1,
+            "clampMax": 4
+          }
+        ]
+      }, //embers
+      
+    //damagesmoke
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 80,
+        "transparency": 0.25,
+        "toTransparency": 0.001,
+        "scale": 2.0,
+        "toScale": 10.0,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "textureDelays": [13,14,15,12,14,13,16,11,13,15,19,13],
+        "randomTexture": true,
+        "color": "857D76",
+        "pos": [0.0,0.0,4],
+        "relativeInheritedVelocityFactor": [0.7,0.7,0.7],
+        "initialVelocity": [0.0,2.0,-0.5],
+        "spreadRandomness": [0.43,0.43,0.43],
+        "movementVelocity": [0.0,-0.0001,-0.0005],
+        "terminalVelocity": [0.0,5.0,4],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engines_running",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_percent",
+            "clampMin": 0.3,
+            "clampMax": 0.5
+          },
+          {
+            "animationType": "visibility",
+            "variable": "0_2_2_cycle",
+            "clampMin": 1,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 100,
+        "transparency": 0.35,
+        "toTransparency": 0.001,
+        "scale": 3.0,
+        "toScale": 14.0,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "textureDelays": [13,14,15,12,14,13,16,11,13,15,19,13],
+        "randomTexture": true,
+        "color": "57514B",
+        "pos": [0.0,0.0,4],
+        "relativeInheritedVelocityFactor": [0.7,0.7,0.7],
+        "initialVelocity": [0.0,2.0,-0.5],
+        "spreadRandomness": [0.43,0.43,0.43],
+        "movementVelocity": [0.0,-0.0001,-0.0005],
+        "terminalVelocity": [0.0,5.0,4],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engines_running",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_percent",
+            "clampMin": 0.5,
+            "clampMax": 0.8
+          },
+          {
+            "animationType": "visibility",
+            "variable": "0_2_1_cycle",
+            "clampMin": 1,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 120,
+        "transparency": 0.45,
+        "toTransparency": 0.001,
+        "scale": 4.0,
+        "toScale": 18.0,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "textureDelays": [13,14,15,12,14,13,16,11,13,15,19,13],
+        "randomTexture": true,
+        "color": "332E2B",
+        "pos": [0.0,0.0,4],
+        "relativeInheritedVelocityFactor": [0.7,0.7,0.7],
+        "initialVelocity": [0.0,2.0,-0.5],
+        "spreadRandomness": [0.43,0.43,0.43],
+        "movementVelocity": [0.0,-0.0001,-0.0005],
+        "terminalVelocity": [0.0,5.0,4],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engines_running",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "engines_running",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_percent",
+            "clampMin": 0.8,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "0_2_1_cycle",
+            "clampMin": 1,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "type": "smoke",
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 5,
+        "scale": 0.5,
+        "hitboxSize": 0.2,
+        "color": "000000",
+        "pos": [1.1262,0.09754,-0.74476],
+        "initialVelocity": [1.0,0.0,0.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_backfired_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      //idlesmoke
+       {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 7,
+        "transparency": 0.3,
+        "toTransparency": 0.000001,
+        "movementDuration": 6,
+        "scale": 0.1,
+        "toScale": 2.0,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "randomTexture": true,
+        "color": "dad1ca",
+        "pos": [0.671875,0.0640625,-1.4375],
+         "spreadRandomness": [0.8,0.8,2.0],
+        "initialVelocity": [0.0,0.0,-2.5],
+        "movementVelocity": [0.0,0.0001,-0.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engine_running_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "engine_piston_1_1_cam_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "throttle",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 7,
+        "transparency": 0.3,
+        "toTransparency": 0.000001,
+        "movementDuration": 6,
+        "scale": 0.1,
+        "toScale": 2.0,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "randomTexture": true,
+        "color": "dad1ca",
+        "pos": [-0.671875,0.0640625,-1.4375],
+         "spreadRandomness": [0.8,0.8,2.0],
+        "initialVelocity": [0.0,0.0,-2.5],
+        "movementVelocity": [0.0,0.0001,-0.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engine_running_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "engine_piston_1_1_cam_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "throttle",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+      },
+      //throttlesmoke_l
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 5,
+        "transparency": 0.5,
+        "toTransparency": 0.000001,
+        "movementDuration": 6,
+        "scale": 0.1,
+        "toScale": 3.0,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "randomTexture": true,
+        "color": "aeafb9",
+        "pos": [0.671875,0.0640625,-1.4375],
+        "relativeInheritedVelocityFactor": [0.4,0.4,0.4],
+         "spreadRandomness": [0.8,0.8,2.0],
+        "initialVelocity": [0.0,0.0,-8.5],
+        "movementVelocity": [0.0,0.0001,-0.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engine_running_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "throttle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "engine_rpm_1",
+            "clampMin": 0.0,
+            "clampMax": 4000.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 5,
+        "transparency": 0.5,
+        "toTransparency": 0.000001,
+        "movementDuration": 6,
+        "scale": 0.1,
+        "toScale": 3.0,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "randomTexture": true,
+        "color": "2a2d31",
+        "pos": [0.671875,0.0640625,-1.4375],
+        "relativeInheritedVelocityFactor": [0.4,0.4,0.4],
+         "spreadRandomness": [0.8,0.8,2.0],
+        "initialVelocity": [0.0,0.0,-8.5],
+        "movementVelocity": [0.0,0.0001,-0.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engine_running_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "throttle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "engine_rpm_1",
+            "clampMin": 4000.0,
+            "clampMax": 10000.0
+          }
+        ]
+      },
+      //throttlesmoe_r
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 5,
+        "transparency": 0.5,
+        "toTransparency": 0.000001,
+        "movementDuration": 6,
+        "scale": 0.1,
+        "toScale": 3.0,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "randomTexture": true,
+        "color": "aeafb9",
+        "pos": [-0.671875,0.0640625,-1.4375],
+        "relativeInheritedVelocityFactor": [0.4,0.4,0.4],
+         "spreadRandomness": [0.8,0.8,2.0],
+        "initialVelocity": [0.0,0.0,-8.5],
+        "movementVelocity": [0.0,0.0001,-0.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engine_running_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "throttle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "engine_rpm_1",
+            "clampMin": 0.0,
+            "clampMax": 4000.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 5,
+        "transparency": 0.5,
+        "toTransparency": 0.000001,
+        "movementDuration": 6,
+        "scale": 0.1,
+        "toScale": 3.0,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "randomTexture": true,
+        "color": "2a2d31",
+        "pos": [-0.671875,0.0640625,-1.4375],
+        "relativeInheritedVelocityFactor": [0.4,0.4,0.4],
+         "spreadRandomness": [0.8,0.8,2.0],
+        "initialVelocity": [0.0,0.0,-8.5],
+        "movementVelocity": [0.0,0.0001,-0.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engine_running_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "throttle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "engine_rpm_1",
+            "clampMin": 4000.0,
+            "clampMax": 10000.0
+          }
+        ]
+      },
+      //ignitionsmoke_l
+      {
+        "type": "generic",
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 3,
+        "duration": 8,
+        "transparency": 0.4,
+        "toTransparency": 0.000001,
+        "movementDuration": 4,
+        "scale": 0.2,
+        "toScale": 3.0,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "randomTexture": true,
+        "color": "3f3b39",
+        "pos": [0.671875,0.0640625,-1.4375],
+         "spreadRandomness": [0.8,0.8,2.0],
+        "initialVelocity": [0.0,0.0,-7.5],
+        "movementVelocity": [0.0,0.0001,-0.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engine_running_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 3,
+        "duration": 8,
+        "transparency": 0.4,
+        "toTransparency": 0.000001,
+        "movementDuration": 4,
+        "scale": 0.2,
+        "toScale": 3.0,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "randomTexture": true,
+        "color": "3f3b39",
+        "pos": [-0.671875,0.0640625,-1.4375],
+         "spreadRandomness": [0.8,0.8,2.0],
+        "initialVelocity": [0.0,0.0,-7.5],
+        "movementVelocity": [0.0,0.0001,-0.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "engine_running_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      //backfire particles
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "isBright": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 2,
+        "duration": 5,
+        "transparency": 1.0,
+        "movementDuration": 6,
+        "scale": 0.6,
+        "toScale": 0.001,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+           "mtsofficialpack:textures/bullets/bang0.png",
+          "mtsofficialpack:textures/bullets/bang0d.png",
+          "mtsofficialpack:textures/bullets/bang0b.png",
+          "mtsofficialpack:textures/bullets/bang0a.png",
+          "mtsofficialpack:textures/bullets/bang0c.png"
+        ],
+        "randomTexture": true,
+        "pos": [-0.671875,0.0640625,-1.4375],
+         "spreadRandomness": [3.2,3.2,2.0],
+        "initialVelocity": [0.0,0.0,-10.5],
+        "movementVelocity": [0.0,0.0001,-0.0],
+        "activeAnimations": [
+         {
+            "animationType": "visibility",
+            "variable": "engine_revlimit_backfire_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "random",
+            "clampMin": 0.0,
+            "clampMax": 0.3
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "isBright": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 2,
+        "transparency": 1.0,
+        "movementDuration": 6,
+        "scale": 1.6,
+        "toScale": 0.001,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+           "mtsofficialpack:textures/bullets/bang1.png"
+        ],
+        "randomTexture": true,
+        "pos": [-0.671875,0.0640625,-1.4375],
+        "movementVelocity": [0.0,0.0001,-0.0],
+        "activeAnimations": [
+         {
+            "animationType": "visibility",
+            "variable": "engine_revlimit_backfire_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "random",
+            "clampMin": 0.0,
+            "clampMax": 0.3
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "isBright": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 2,
+        "duration": 5,
+        "transparency": 1.0,
+        "movementDuration": 6,
+        "scale": 0.6,
+        "toScale": 0.001,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+           "mtsofficialpack:textures/bullets/bang0.png",
+          "mtsofficialpack:textures/bullets/bang0d.png",
+          "mtsofficialpack:textures/bullets/bang0b.png",
+          "mtsofficialpack:textures/bullets/bang0a.png",
+          "mtsofficialpack:textures/bullets/bang0c.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.671875,0.0640625,-1.4375],
+         "spreadRandomness": [3.2,3.2,2.0],
+        "initialVelocity": [0.0,0.0,-10.5],
+        "movementVelocity": [0.0,0.0001,-0.0],
+        "activeAnimations": [
+         {
+            "animationType": "visibility",
+            "variable": "engine_revlimit_backfire_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "random",
+            "clampMin": 0.0,
+            "clampMax": 0.3
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "isBright": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 2,
+        "transparency": 1.0,
+        "movementDuration": 6,
+        "scale": 1.6,
+        "toScale": 0.001,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+           "mtsofficialpack:textures/bullets/bang1.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.671875,0.0640625,-1.4375],
+        "movementVelocity": [0.0,0.0001,-0.0],
+        "activeAnimations": [
+         {
+            "animationType": "visibility",
+            "variable": "engine_revlimit_backfire_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "random",
+            "clampMin": 0.0,
+            "clampMax": 0.3
+          }
+        ]
+      }
+      
+    ],
+    "modelType": "obj"
+  },
+  "general": {
+    "description": "The Ford Mustang Mach 1 1969 is a true classic. Not only is it known for its raw power and speed, but also for its prestiege. While this vehicle might not be superb from a utility perspective, its perfect for showing off your net worth and getting from A to B quickly, given that you have proper roads.",
+    "health": 150,
+    "materialLists": [
+      [
+        "mts:mtsofficialpack.plating:36",
+        "mts:mtsofficialpack.screws:48",
+        "mts:mtsofficialpack.spring:4",
+        "tags:ingots/gold:16",
+        "tags:ingots/iron:18",
+        "minecraft:diamond:1",
+        "minecraft:lever:1",
+        "minecraft:glass_pane:8",
+        "minecraft:tripwire_hook:3",
+        "mts:mtsofficialpack.copperwire:12",
+        "mts:mtsofficialpack.headlight:4",
+        "mts:mtsofficialpack.enginefordfe428:1"
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

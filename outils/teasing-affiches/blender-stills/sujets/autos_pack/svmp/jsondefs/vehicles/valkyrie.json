@@ -1,0 +1,1298 @@
+{
+  "motorized": {
+    "hasRunningLights": true,
+    "hasHeadlights": true,
+    "hasTurnSignals": true,
+    "emptyMass": 1270,
+    "fuelCapacity": 11250,
+    "steeringForceFactor": 0.35,
+    "overSteer": 4.0,
+    "axleRatio": 3.3,
+    "brakingFactor": 1.4,
+    "dragCoefficient": 0.43,
+    "litVariable": "running_light",
+    "panel": "mts:default_car",
+    "hudTexture": "svmp:textures/guis/hud.png",
+    "panelTexture": "svmp:textures/guis/panel.png"
+  },
+  "parts": [
+    {
+      "pos": [0.787,0.0,0.0],
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "partScale": [2.0,1.0,1.0],
+      "defaultPart": "svmp:valkyriewheelaerogray",
+      "types": [
+        "ground_wheel"
+      ],
+      "animations": []
+    },
+    {
+      "pos": [-0.787,0.0,0.0],
+      "rot": [0.0,180.0,0.0],
+      "isMirrored": true,
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "partScale": [2.0,1.0,1.0],
+      "defaultPart": "svmp:valkyriewheelaerogray",
+      "types": [
+        "ground_wheel"
+      ],
+      "animations": []
+    },
+    {
+      "pos": [0.834,0.0,2.78379],
+      "turnsWithSteer": true,
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "partScale": [1.5,1.0,1.0],
+      "defaultPart": "svmp:valkyriewheelaerogray",
+      "types": [
+        "ground_wheel"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [0.834,0.0,2.78379],
+          "axis": [0.0,-1.0,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    },
+    {
+      "pos": [-0.834,0.0,2.78379],
+      "rot": [0.0,180.0,0.0],
+      "turnsWithSteer": true,
+      "isMirrored": true,
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "partScale": [1.5,1.0,1.0],
+      "defaultPart": "svmp:valkyriewheelaerogray",
+      "types": [
+        "ground_wheel"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [-0.834,0.0,2.78379],
+          "axis": [0.0,-1.0,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    },
+    {
+      "pos": [0.25668,-0.473492,1.44702],
+      "isController": true,
+      "defaultPart": "svmp:valkyrieseat",
+	  "dismountPos": [1.5,0.5,1.5],
+      "types": [
+        "seat"
+      ],
+      "customTypes": [
+        "valkyrieseat"
+      ]
+    },
+    {
+      "pos": [-0.25668,-0.473492,1.44702],
+      "defaultPart": "svmp:valkyrieseat",
+	  "dismountPos": [-1.5,0.5,1.5],
+      "types": [
+        "seat"
+      ],
+      "customTypes": [
+        "valkyrieseat"
+      ]
+    },
+    {
+      "pos": [0.0,0.23,-0.49],
+      "rot": [0.0,0.0,0.0],
+      "maxValue": 2.0,
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "craftspeedeuroplate",
+        "craftspeedusplate"
+      ]
+    },
+    {
+      "pos": [0.0,-0.05,3.575],
+      "rot": [0.0,180.0,0.0],
+      "maxValue": 2.0,
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "craftspeedeuroplate",
+        "craftspeedusplate"
+      ]
+    },
+    {
+      "pos": [0.25668,0.2782,2.04012],
+      "rot": [0.0,0.0,0.0],
+      "defaultPart": "svmp:valkyriesteeringwheel",
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "steeringwheel"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [0.25668,0.2782,2.04012],
+          "axis": [0.0,0.0,2.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    },
+    {
+      "pos": [0.0,0.240698,0.333145],
+      "rot": [0.0,0.0,0.0],
+      "minValue": 1.0E-5,
+      "maxValue": 10.0,
+      "defaultPart": "svmp:valkyrieengine",
+      "types": [
+        "engine_car"
+      ],
+      "linkedParts": [1,2,3,4,5,6,7,8,9,10]
+    }
+  ],
+  "collisionGroups": [
+    {
+      "collisionTypes": [
+        "entity",
+        "attack",
+        "click"
+      ],
+      "collisions": [
+        {
+          "pos": [0.682382,0.305966,1.26475],
+          "width": 0.2,
+          "height": 0.2,
+          "action": {
+            "action": "toggle",
+            "variable": "doorhood",
+            "value": 0.0
+          }
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "doorhood",
+          "axis": [-0.682382,0.85,-1.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    },
+    {
+      "collisionTypes": [
+        "entity",
+        "attack",
+        "click"
+      ],
+      "collisions": [
+        {
+          "pos": [0.682382,0.305966,1.26474],
+          "width": 0.25,
+          "height": 0.25,
+          "action": {
+            "action": "toggle",
+            "variable": "doorleft",
+            "value": 0.0
+          }
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "doorleft",
+          "axis": [-0.25,0.9,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    },
+    {
+      "collisionTypes": [
+        "entity",
+        "attack",
+        "click"
+      ],
+      "collisions": [
+        {
+          "pos": [0.370638,0.248666,2.1026],
+          "width": 0.125,
+          "height": 0.125,
+          "action": {
+            "action": "toggle",
+            "variable": "doorleft",
+            "value": 0.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "collisionTypes": [
+        "entity",
+        "attack",
+        "click"
+      ],
+      "collisions": [
+        {
+          "pos": [-0.682382,0.305966,1.26474],
+          "width": 0.25,
+          "height": 0.25,
+          "action": {
+            "action": "toggle",
+            "variable": "doorright",
+            "value": 0.0
+          }
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "doorright",
+          "axis": [0.25,0.9,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    },
+    {
+      "collisionTypes": [
+        "entity",
+        "attack",
+        "click"
+      ],
+      "collisions": [
+        {
+          "pos": [-0.370638,0.248666,2.1026],
+          "width": 0.125,
+          "height": 0.125,
+          "action": {
+            "action": "toggle",
+            "variable": "doorright",
+            "value": 0.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "collisionTypes": [
+        "entity",
+        "attack",
+        "click"
+      ],
+      "collisions": [
+        {
+          "pos": [0.0,0.1,3.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.35,0.1,3.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.35,0.1,3.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.9,0.25,3.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.6,0.15,3.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.3,0.15,3.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.15,3.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.3,0.15,3.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.6,0.15,3.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.9,0.25,3.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.9,0.35,2.9],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.6,0.35,2.9],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.3,0.25,2.9],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.25,2.9],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.3,0.25,2.9],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.6,0.35,2.9],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.9,0.35,2.9],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.9,0.35,2.55],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.6,0.35,2.55],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.3,0.3,2.55],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.3,2.55],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.3,0.3,2.55],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.6,0.35,2.55],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.9,0.35,2.55],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.9,0.3,2.2],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.6,0.3,2.2],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.3,0.3,2.2],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.3,2.2],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.3,0.3,2.2],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.6,0.3,2.2],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.9,0.3,2.2],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.75,0.3,1.85],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.75,0.3,1.85],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.75,0.3,1.5],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.75,0.3,1.5],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.75,0.3,1.15],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.75,0.3,1.15],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.9,0.3,0.8],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.6,0.3,0.8],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.6,0.3,0.8],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.9,0.3,0.8],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.9,0.35,0.45],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.6,0.35,0.45],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.6,0.35,0.45],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.9,0.35,0.45],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.9,0.45,0.1],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.6,0.45,0.1],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.15,0.45,0.1],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.15,0.45,0.1],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.6,0.45,0.1],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.9,0.45,0.1],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.9,0.45,-0.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.6,0.45,-0.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.3,0.45,-0.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.45,-0.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.3,0.45,-0.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.6,0.45,-0.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.9,0.45,-0.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.9,0.45,-0.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.6,0.45,-0.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.3,0.45,-0.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.45,-0.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.3,0.45,-0.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.6,0.45,-0.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.9,0.45,-0.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.3,0.6,2.0],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.65,2.0],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.3,0.6,2.0],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.3,0.6,1.65],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.65,1.65],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.3,0.6,1.65],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.3,0.6,1.3],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.65,1.3],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.3,0.6,1.3],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.3,0.6,0.95],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.65,0.95],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.3,0.6,0.95],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.0,0.125],
+          "width": 0.75,
+          "height": 0.25
+        }
+      ]
+    }
+  ],
+  "connectionGroups": [
+    {
+      "groupName": "Trailer Bed",
+      "isHookup": true,
+      "connections": [
+        {
+          "type": "tow_wheel",
+          "pos": [0.0,-0.34375,2.78379],
+          "distance": 1.0
+        }
+      ]
+    }
+  ],
+  "instruments": [
+    {
+      "pos": [0.0,0.1,0.5],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.02,
+      "hudX": 395,
+      "hudY": 25,
+      "hudScale": 0.7
+    }
+  ],
+  "definitions": [
+    {
+      "subName": "corange",
+      "name": "Aston Martin Valkyrie [Cosmos Orange]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "cyellow",
+      "name": "Aston Martin Valkyrie [Comsopolitan Yellow]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "cyellow2",
+      "name": "Aston Martin Valkyrie [Cosmopolitan Yellow with Silver and Red Details]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "hred",
+      "name": "Aston Martin Valkyrie [Hyper Red]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "hred2",
+      "name": "Aston Martin Valkyrie [Hyper Red with Red Details]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "iblue",
+      "name": "Aston Martin Valkyrie [Ion Blue]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "iblue2",
+      "name": "Aston Martin Valkyrie [Ion Blue with White Details]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "plime",
+      "name": "Aston Martin Valkyrie [Photon Lime]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "qblue",
+      "name": "Aston Martin Valkyrie [Quasar Blue]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "qblue2",
+      "name": "Aston Martin Valkyrie [Quasar Blue with White Details]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "sgreen",
+      "name": "Aston Martin Valkyrie [Sodium Green]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "sgreen2",
+      "name": "Aston Martin Valkyrie [Sodium Green with Lime Details]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "spurple",
+      "name": "Aston Martin Valkyrie [Storm Purple]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "spurple2",
+      "name": "Aston Martin Valkyrie [Storm Purple with White Details]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "ssilver",
+      "name": "Aston Martin Valkyrie [Spirit Silver]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "ssilver2",
+      "name": "Aston Martin Valkyrie [Spirit Silver with Orange Details]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "xgrey",
+      "name": "Aston Martin Valkyrie [Xenon Grey]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "xgrey2",
+      "name": "Aston Martin Valkyrie [Xenon Grey with Red Details]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "zwhite",
+      "name": "Aston Martin Valkyrie [Zenith White]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "zwhite2",
+      "name": "Aston Martin Valkyrie [Zenith White with Lime Details]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "apxgpsh",
+      "name": "Aston Martin Valkyrie [APXGP S.Hayes No.7]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "apxgpjp",
+      "name": "Aston Martin Valkyrie [APXGP J.Pearce No.9]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "apxgpjh",
+      "name": "Aston Martin Valkyrie [APXGP J.Herman No.5]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "celebration",
+      "name": "Aston Martin Valkyrie [SVMP 100000 Livery]",
+	  "description": "Thank you so much for 100000 downloads! <3",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    }
+  ],
+  "constantValues": {
+    "wingActive": 0.0,
+    "wingLower": 0.0,
+    "wingRaise": 1.0
+  },
+  "initialVariables": [],
+  "variableModifiers": [
+    {
+      "variable": "wingActive",
+      "animations": [
+        {
+          "animationType": "inhibitor",
+          "variable": "brake",
+          "offset": 0.0,
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "wingLower",
+          "axis": [0.0,0.0,1.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    },
+    {
+      "variable": "wingActive",
+      "animations": [
+        {
+          "animationType": "inhibitor",
+          "variable": "brake",
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "wingRaise",
+          "axis": [0.0,0.0,1.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    }
+  ],
+  "rendering": {
+    "textObjects": [],
+    "animatedObjects": [
+      {
+        "objectName": "translucent_doorleft",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorleft",
+            "centerPoint": [0.248602,0.700795,1.5],
+            "axis": [0.0,0.0,110.0],
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0,
+            "duration": 10
+          }
+        ]
+      },
+      {
+        "objectName": "translucent_doorright",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorright",
+            "centerPoint": [-0.248602,0.700795,1.5],
+            "axis": [0.0,0.0,-110.0],
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0,
+            "duration": 10
+          }
+        ]
+      },
+      {
+        "objectName": "doorleft",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorleft",
+            "centerPoint": [0.248602,0.700795,1.5],
+            "axis": [0.0,0.0,110.0],
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0,
+            "duration": 10,
+            "forwardsStartSound": "svmp:dooropen_new",
+            "reverseEndSound": "svmp:doorclose_new"
+          }
+        ]
+      },
+      {
+        "objectName": "doorright",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorright",
+            "centerPoint": [-0.248602,0.700795,1.5],
+            "axis": [0.0,0.0,-110.0],
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0,
+            "duration": 10,
+            "forwardsStartSound": "svmp:dooropen_new",
+            "reverseEndSound": "svmp:doorclose_new"
+          }
+        ]
+      },
+      {
+        "objectName": "bonnet",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorhood",
+            "centerPoint": [0.0,0.671652,1.13123],
+            "axis": [40.0,0.0,0.0],
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0,
+            "duration": 10,
+            "forwardsStartSound": "svmp:dooropen_new",
+            "reverseEndSound": "svmp:doorclose_new"
+          }
+        ]
+      },
+      {
+        "objectName": "brakelight_bonnet",
+        "applyAfter": "bonnet",
+        "animations": []
+      },
+      {
+        "objectName": "brakedisc_left",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "rudder",
+            "centerPoint": [0.834,0.0,2.78379],
+            "axis": [0.0,-1.0,0.0],
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+      },
+      {
+        "objectName": "brakedisc_right",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "rudder",
+            "centerPoint": [-0.834,0.0,2.78379],
+            "axis": [0.0,-1.0,0.0],
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+      },
+      {
+        "objectName": "taillight",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "running_light",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "taillight_off",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "running_light",
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+      },
+      {
+        "objectName": "spoiler",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "wingActive",
+            "centerPoint": [0.0,0.426596,-0.618452],
+            "axis": [30.0,0.0,0.0],
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0,
+            "duration": 2
+          }
+        ]
+      }
+    ],
+    "lightObjects": [
+      {
+        "objectName": "headlight",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FFFFFF",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "running_light",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "hibeam",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FFFFFF",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "headlight",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "blinkerleft",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "10_10_0_cycle",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "blinkerright",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "10_10_0_cycle",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "taillight",
+        "isElectric": true,
+        "color": "D60000",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "running_light",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "brakelight",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF0000",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "brake",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "brakelight_bonnet",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF0000",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "brake",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "reverselight",
+        "isElectric": true,
+        "color": "FFFFFF",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_reversed_1",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      }
+    ],
+    "sounds": [],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "description": "The most savage road car ever to be built.",
+    "health": 100,
+    "materialLists": [
+      [
+        "minecraft:iron_block:0:18",
+        "minecraft:redstone:0:10",
+        "minecraft:leather:0:5",
+        "minecraft:dye:0:2",
+        "minecraft:glass_pane:0:5"
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

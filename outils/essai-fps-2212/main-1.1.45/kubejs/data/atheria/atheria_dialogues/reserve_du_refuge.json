@@ -1,0 +1,75 @@
+{
+ "pnj": {
+  "nom": "Réserve du Refuge"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "debut": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "vol_refuge"
+      ]
+     },
+     "aller": "vide"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_prix_soins"
+      ]
+     },
+     "aller": "ouverte"
+    },
+    {
+     "aller": "fermee"
+    }
+   ]
+  },
+  "fermee": {
+   "texte": "La réserve du Refuge. Chaque dose est comptée. Tu n'as rien à prendre ici."
+  },
+  "ouverte": {
+   "lignes": [
+    {
+     "texte": "La réserve du Refuge. Le cadenas ne tient plus."
+    },
+    {
+     "texte": "Il y a de la morphine. Zaida compte chaque dose."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Prendre 2 morphines. (C'est un vol : le Refuge s'en souviendra.)",
+     "actions": [
+      {
+       "commande": "give {joueur} firstaid:morphine 2"
+      },
+      {
+       "commande": "tag {joueur} add vol_refuge"
+      },
+      {
+       "commande": "scoreboard players remove {joueur} aura_coconi 2"
+      },
+      {
+       "commande": "playsound minecraft:block.chest.close master {joueur} ~ ~ ~ 0.6 0.8"
+      },
+      {
+       "message": "Tu as volé le Refuge. Aura Coconi : -2."
+      }
+     ],
+     "fin": true
+    },
+    {
+     "texte": "Refermer.",
+     "style": "refuser",
+     "fin": true
+    }
+   ]
+  },
+  "vide": {
+   "texte": "Il manque 2 doses dans la réserve. Tu sais pourquoi."
+  }
+ }
+}

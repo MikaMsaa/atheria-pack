@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Pusher, attaque de Longoni</title>
+<meta name="claude:search" content="Résultat d'un test en jeu de la musique d'une attaque de ville dans un modpack Minecraft : un lecteur audio avec l'enregistrement, des boutons pour sauter à chaque changement de morceau et un tableau de contrôles OK/KO. Page sombre et sobre, façon fiche de test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e9ecf5);--zone:light-dark(#eef2ff,#141a2e);--bleu:#1240e0;--ok:light-dark(#0a7a3d,#4cd38a);--ko:light-dark(#c4161c,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--bleu);color:#fff;padding:28px 16px 24px}
+.w{max-width:1000px;margin:0 auto;padding:0 16px}
+h1{font:600 clamp(30px,5vw,46px)/1.05 "Space Grotesk",sans-serif;margin:0 0 10px}
+h2{font:600 22px/1.2 "Space Grotesk",sans-serif;margin:32px 0 12px}
+header p{margin:0;max-width:65ch;opacity:.92}
+.lect{background:var(--zone);padding:20px 16px;margin-top:0}
+audio{width:100%;height:48px}
+.sauts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:2px solid var(--bleu);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+button small{display:block;font-weight:400;opacity:.75}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:9px 8px;border-bottom:1px solid light-dark(#d6dcf0,#27304d);text-align:left;vertical-align:top}
+th{font-weight:600}
+.ok{color:var(--ok);font-weight:600}.ko{color:var(--ko);font-weight:600}
+ul{padding-left:20px}li{margin:6px 0}
+footer{margin:36px 0 40px;font-size:14px;opacity:.8}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="w">
+<h1>Pusher en morceaux : raccords propres, chute à 113,4 s</h1>
+<p>Test du 23/12 sur la copie Atheria-Test-Sons, en solo à Longoni. Aucune erreur KubeJS, une seule musique d'attaque à la fois, pas de trou ni de doublé aux raccords. La musique de Spore est refusée avec le correctif.</p>
+</div></header>
+<section class="lect"><div class="w">
+<audio id="a" controls preload="metadata" src="test-pusher-2312.mp3"></audio>
+<div class="sauts" id="sauts"></div>
+<p style="font-size:14px;margin:12px 0 0">Enregistrement du son du PC (on entend aussi les ambiances d'Atheria). Chaque bouton saute 3 s avant le changement.</p>
+</div></section>
+<main class="w">
+<h2>Contrôles</h2>
+<table class="stack"><thead><tr><th>Contrôle</th><th>Résultat</th><th>Détail</th></tr></thead><tbody id="ctl"></tbody></table>
+<h2>Ce qui reste à savoir</h2>
+<ul>
+<li>La corne et les vagues du vrai siège n'ont pas été jouées, seulement les commandes /atheria_musique. Le calage sur la corne est vérifié par le calcul (114 s).</li>
+<li>Le monstre Spore invoqué n'est pas apparu (sans doute refusé à Longoni). Mais une musique Spore a démarré d'elle-même et a bien été refusée.</li>
+<li>Testé en solo seulement, pas sur le serveur.</li>
+<li>La musique « fantôme » de l'écran de chargement reste comptée à volume négatif (défaut connu, inaudible).</li>
+</ul>
+<footer>Fichiers sur le PC : outils\test-beta\A REGARDER\sons-2312\pusher\ (mp3, WAV, RAPPORT.md) et journaux dans outils\sons\inventaire\test-pusher-2312\. Copie remise comme avant le test.</footer>
+</main>
+<script>
+{
+const D=185.78;
+const sauts=[['Début',0,'siege_debut'],['Répit',134.0,'arrêt net puis calme'],['Chute',243.4,'113,4 s après le répit'],['Victoire',326.0,'fin du morceau'],['Action',350.0,'nouvelle vague'],['Défaite',390.8,'arrêt net']];
+const a=document.getElementById('a');
+document.getElementById('sauts').innerHTML=sauts.map((s,i)=>`<button data-i="${i}">${s[0]}<small>${s[2]}</small></button>`).join('');
+document.getElementById('sauts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;a.currentTime=Math.max(0,D+sauts[b.dataset.i][1]-3);a.play().catch(()=>{})});
+const ctl=[['Téléchargement des 5 musiques (Drive)','ok','sha256 identiques'],['Erreurs KubeJS','ok','0 au démarrage, client et serveur'],['Ordre des morceaux','ok','debut, repit, victoire, action, defaite'],['Une seule musique d\u2019attaque à la fois','ok','jamais 2 pistes en même temps'],['Musique de fond pendant l\u2019attaque','ok','coupée au lancement, ne revient pas'],['Musique Spore par-dessus','ok','1er passage : 3 s en trop ; avec le correctif : refusée'],['Répit : arrêt net puis calme','ok','coups jusqu\u2019à 134,7 s puis calme'],['Chute de la montée','ok','243,4 s, soit 113,4 s après la commande (attendu 114)'],['Victoire = fin du morceau','ok','jouée jusqu\u2019au bout'],['Trou ou doublé aux raccords','ok','aucun creux ni bosse à ±1 s']];
+document.getElementById('ctl').innerHTML=ctl.map(c=>`<tr><td>${c[0]}</td><td class="${c[1]}">${c[1]=='ok'?'OK':'KO'}</td><td>${c[2]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

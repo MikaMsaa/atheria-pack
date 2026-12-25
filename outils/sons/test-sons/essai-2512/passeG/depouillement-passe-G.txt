@@ -1,0 +1,184 @@
+DEPOUILLEMENT de C:/Users/El-Afdal/Desktop/Atheria Zombie Edition/outils/test-beta/essais-2312/passes/essai-20261225-093036 (heures du PC ; ms = Date.now() du jeu ; lignes lues dans latest.log, ecrit a la milliseconde)
+
+=== CHANGEMENTS DE MONDE (commande du serveur -> 1re ligne d'etat du nouveau monde -> 1re musique repartie)
+
+--- 09:34:24.206  commande « execute in minecraft:the_nether run tp @a 0 128 0 »
+    etat juste avant : piste:tournoi | ecran= | monde=minecraft:overworld
+    1re ligne d'etat du nouveau monde : 3895 ms apres la commande : etat rien | ecran=ReceivingLevelScreen | monde=minecraft:the_nether (hors île)
+      09:34:28.101 1798176868101 (+0 ms)  sonde    etat rien | ecran=ReceivingLevelScreen | monde=minecraft:the_nether (hors île)
+      09:34:28.747 1798176868747 (+646 ms)  sonde    etat rien | ecran= | monde=minecraft:the_nether (hors île)
+      09:34:30.168 1798176870168 (+2067 ms)  sonde    joue music atheria:musique.evt.tournoi
+      09:34:30.169 1798176870169 (+2068 ms)  sonde    etat piste:tournoi | ecran= | monde=minecraft:the_nether (hors île)
+      09:34:31.927 1798176871927 (+3826 ms)  serveur  etat MikaMsaa vie 20 faim 20 monde minecraft:the_nether pos 0.5 128.0 0.5 (id 8)
+    => musique repartie 2067 ms apres la 1re ligne d'etat du nouveau monde : atheria:musique.evt.tournoi
+    lignes « [Atheria sons] changement de monde » autour : 0
+
+--- 09:34:48.371  commande « execute in minecraft:overworld run tp @a 2459.5 69 -2897.5 »
+    etat juste avant : piste:tournoi | ecran= | monde=minecraft:the_nether (hors île)
+    1re ligne d'etat du nouveau monde : 1100 ms apres la commande : etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+      09:34:49.471 1798176889471 (+0 ms)  sonde    etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+      09:34:49.781 1798176889781 (+310 ms)  sonde    etat rien | ecran= | monde=minecraft:overworld
+      09:34:51.145 1798176891145 (+1674 ms)  sonde    joue music atheria:musique.evt.tournoi
+      09:34:51.156 1798176891156 (+1685 ms)  sonde    etat piste:tournoi | ecran= | monde=minecraft:overworld
+    => musique repartie 1674 ms apres la 1re ligne d'etat du nouveau monde : atheria:musique.evt.tournoi
+    lignes « [Atheria sons] changement de monde » autour : 0
+
+--- 09:35:03.878  commande « execute in minecraft:the_nether run tp @a 0 128 0 »
+    etat juste avant : piste:tournoi | ecran= | monde=minecraft:overworld
+    1re ligne d'etat du nouveau monde : 544 ms apres la commande : etat rien | ecran= | monde=minecraft:the_nether (hors île)
+      09:35:04.422 1798176904422 (+0 ms)  sonde    etat rien | ecran= | monde=minecraft:the_nether (hors île)
+      09:35:05.939 1798176905939 (+1517 ms)  sonde    joue music atheria:musique.evt.tournoi
+      09:35:05.941 1798176905941 (+1519 ms)  sonde    etat piste:tournoi | ecran= | monde=minecraft:the_nether (hors île)
+    => musique repartie 1517 ms apres la 1re ligne d'etat du nouveau monde : atheria:musique.evt.tournoi
+    lignes « [Atheria sons] changement de monde » autour : 0
+
+--- 09:35:23.367  commande « execute in minecraft:overworld run tp @a 2459.5 69 -2897.5 »
+    etat juste avant : piste:tournoi_champion | ecran= | monde=minecraft:the_nether (hors île)
+    1re ligne d'etat du nouveau monde : 799 ms apres la commande : etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+      09:35:24.166 1798176924166 (+0 ms)  sonde    etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+      09:35:24.378 1798176924378 (+212 ms)  sonde    etat rien | ecran= | monde=minecraft:overworld
+      09:35:26.751 1798176926751 (+2585 ms)  sonde    joue music atheria:musique.evt.fin_soiree
+      09:35:26.752 1798176926752 (+2586 ms)  sonde    etat piste:fin_soiree | ecran= | monde=minecraft:overworld
+    => musique repartie 2585 ms apres la 1re ligne d'etat du nouveau monde : atheria:musique.evt.fin_soiree
+    lignes « [Atheria sons] changement de monde » autour : 0
+
+--- 09:35:54.374  commande « execute in minecraft:the_nether run tp @a 0 128 0 »
+    etat juste avant : piste:fin_soiree | ecran= | monde=minecraft:overworld
+    1re ligne d'etat du nouveau monde : 519 ms apres la commande : etat rien | ecran= | monde=minecraft:the_nether (hors île)
+      09:35:54.893 1798176954893 (+0 ms)  sonde    etat rien | ecran= | monde=minecraft:the_nether (hors île)
+      09:35:56.117 1798176956117 (+1224 ms)  serveur  envoi tournoi (id 17)
+      09:35:56.125 1798176956125 (+1232 ms)  sons     [Atheria sons] musique du moment : tournoi
+      09:35:56.212 1798176956212 (+1319 ms)  sonde    joue music atheria:musique.evt.tournoi
+      09:35:56.213 1798176956213 (+1320 ms)  sonde    etat piste:tournoi | ecran= | monde=minecraft:the_nether (hors île)
+    => musique repartie 1319 ms apres la 1re ligne d'etat du nouveau monde : atheria:musique.evt.tournoi  (ATTENTION : un ordre de musique est arrive entre-temps, 1224 ms apres l'arrivee : envoi tournoi (id 17))
+    lignes « [Atheria sons] changement de monde » autour : 0
+
+--- 09:36:13.122  commande « execute in minecraft:overworld run tp @a 2459.5 69 -2897.5 »
+    etat juste avant : piste:tournoi_champion | ecran= | monde=minecraft:the_nether (hors île)
+    1re ligne d'etat du nouveau monde : 680 ms apres la commande : etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+      09:36:13.802 1798176973802 (+0 ms)  sonde    etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+      09:36:14.005 1798176974005 (+203 ms)  sonde    etat rien | ecran= | monde=minecraft:overworld
+      09:36:15.280 1798176975280 (+1478 ms)  sonde    joue music atheria:musique.evt.tournoi_champion
+      09:36:15.286 1798176975286 (+1484 ms)  sonde    etat piste:tournoi_champion | ecran= | monde=minecraft:overworld
+      09:36:16.866 1798176976866 (+3064 ms)  serveur  envoi fin (id 21)
+      09:36:16.895 1798176976895 (+3093 ms)  sons     [Atheria sons] musique du moment : fin_soiree
+    => musique repartie 1478 ms apres la 1re ligne d'etat du nouveau monde : atheria:musique.evt.tournoi_champion
+    lignes « [Atheria sons] changement de monde » autour : 0
+
+TABLEAU des relances apres changement de monde :
+   09:34:24.206 vers minecraft:the_nether   piste avant : piste:tournoi              arrivee  3895 ms apres la commande ; relance  2067 ms apres l'arrivee : atheria:musique.evt.tournoi
+   09:34:48.371 vers minecraft:overworld    piste avant : piste:tournoi              arrivee  1100 ms apres la commande ; relance  1674 ms apres l'arrivee : atheria:musique.evt.tournoi
+   09:35:03.878 vers minecraft:the_nether   piste avant : piste:tournoi              arrivee   544 ms apres la commande ; relance  1517 ms apres l'arrivee : atheria:musique.evt.tournoi
+   09:35:23.367 vers minecraft:overworld    piste avant : piste:tournoi_champion     arrivee   799 ms apres la commande ; relance  2585 ms apres l'arrivee : atheria:musique.evt.fin_soiree
+   09:35:54.374 vers minecraft:the_nether   piste avant : piste:fin_soiree           arrivee   519 ms apres la commande ; relance  1319 ms apres l'arrivee : atheria:musique.evt.tournoi (ordre entre-temps)
+   09:36:13.122 vers minecraft:overworld    piste avant : piste:tournoi_champion     arrivee   680 ms apres la commande ; relance  1478 ms apres l'arrivee : atheria:musique.evt.tournoi_champion
+   relances sans ordre entre-temps : 5 ; mini 1478 ms, maxi 2585 ms, moyenne 1864 ms ; dans 1800-2600 ms : 2 sur 5
+
+=== « (hors île) » : lignes d'etat du Nether : 11, dont SANS la mention : 0 ; lignes d'etat du monde normal : 27, dont AVEC la mention : 0
+
+=== ORDRES (envoi du serveur -> son demande au moteur)
+   09:34:13.866 moment tournoi            -> « joue music atheria:musique.evt.tournoi » 1066 ms apres
+   09:35:10.860 moment tournoi_champion   -> « joue music atheria:musique.evt.tournoi_champion » 97 ms apres
+   09:35:21.120 moment fin                -> « joue music atheria:musique.evt.fin_soiree » 5631 ms apres
+   09:35:56.117 moment tournoi            -> « joue music atheria:musique.evt.tournoi » 95 ms apres
+   09:36:02.866 moment tournoi_champion   -> « joue music atheria:musique.evt.tournoi_champion » 90 ms apres
+   09:36:16.866 moment fin                -> pas de « joue music atheria:musique.evt.fin_soiree » dans les 60 s
+   09:36:52.862 moment tournoi            -> « joue music atheria:musique.evt.tournoi » 44 ms apres
+   09:36:59.862 signal podium_tournoi_3   -> « joue ambient atheria:signal.podium_tournoi_3 » 13 ms apres ; etat a ce moment : piste:tournoi
+   09:37:04.113 signal podium_tournoi_2   -> « joue ambient atheria:signal.podium_tournoi_2 » 25 ms apres ; etat a ce moment : piste:tournoi
+   09:37:08.391 signal podium_tournoi_1   -> « joue ambient atheria:signal.podium_tournoi_1 » 10 ms apres ; etat a ce moment : piste:tournoi
+   09:37:12.625 signal podium_rallye_3    -> « joue ambient atheria:signal.podium_rallye_3 » 8 ms apres ; etat a ce moment : piste:tournoi
+   09:37:16.872 signal podium_rallye_2    -> « joue ambient atheria:signal.podium_rallye_2 » 16 ms apres ; etat a ce moment : piste:tournoi
+   09:37:21.111 signal podium_rallye_1    -> « joue ambient atheria:signal.podium_rallye_1 » 18 ms apres ; etat a ce moment : piste:tournoi
+   09:37:25.360 signal podium_chm_3       -> « joue ambient atheria:signal.podium_chm_3 » 28 ms apres ; etat a ce moment : piste:tournoi
+   09:37:29.614 signal podium_chm_2       -> « joue ambient atheria:signal.podium_chm_2 » 17 ms apres ; etat a ce moment : piste:tournoi
+   09:37:33.868 signal podium_chm_1       -> « joue ambient atheria:signal.podium_chm_1 » 21 ms apres ; etat a ce moment : piste:tournoi
+   09:37:40.877 moment tournoi_duel       -> « joue music atheria:musique.evt.tournoi_duel » 84 ms apres
+
+=== TOUTES LES LIGNES « joue music » / « refuse » DE LA PASSE
+   09:33:16.513 1798176796513  sonde    joue music atheria_accueil:chargement_musique
+   09:33:36.651 1798176816651  sonde    joue music spore:once_here
+   09:34:07.674 1798176847674  sonde    joue music atheria:musique.fond.wending
+   09:34:14.932 1798176854932  sonde    joue music atheria:musique.evt.tournoi
+   09:34:30.168 1798176870168  sonde    joue music atheria:musique.evt.tournoi
+   09:34:51.145 1798176891145  sonde    joue music atheria:musique.evt.tournoi
+   09:35:05.939 1798176905939  sonde    joue music atheria:musique.evt.tournoi
+   09:35:10.957 1798176910957  sonde    joue music atheria:musique.evt.tournoi_champion
+   09:35:26.751 1798176926751  sonde    joue music atheria:musique.evt.fin_soiree
+   09:35:56.212 1798176956212  sonde    joue music atheria:musique.evt.tournoi
+   09:36:02.956 1798176962956  sonde    joue music atheria:musique.evt.tournoi_champion
+   09:36:15.280 1798176975280  sonde    joue music atheria:musique.evt.tournoi_champion
+   09:36:52.906 1798177012906  sonde    joue music atheria:musique.evt.tournoi
+   09:37:40.961 1798177060961  sonde    joue music atheria:musique.evt.tournoi_duel
+   09:38:00.569 1798177080569  sonde    joue music spore:once_here
+   09:38:30.738 1798177110738  sonde    joue music atheria_accueil:chargement_musique
+   09:38:41.162 1798177121162  sonde    joue music spore:once_here
+   09:39:09.821 1798177149821  sonde    joue music atheria:musique.live.echo_in_the_wind
+
+=== LIGNES « [Atheria sons] » DU CLIENT : 21
+   09:34:07.673  [Atheria sons] musique de fond (jour) : atheria:musique.fond.wending
+   09:34:13.891  [Atheria sons] musique du moment : tournoi
+   09:35:10.863  [Atheria sons] signal : tournoi_cor
+   09:35:10.864  [Atheria sons] musique du moment : tournoi_champion
+   09:35:21.129  [Atheria sons] musique du moment : fin_soiree
+   09:35:56.125  [Atheria sons] musique du moment : tournoi
+   09:36:02.872  [Atheria sons] signal : tournoi_cor
+   09:36:02.873  [Atheria sons] musique du moment : tournoi_champion
+   09:36:16.895  [Atheria sons] musique du moment : fin_soiree
+   09:36:52.864  [Atheria sons] musique du moment : tournoi
+   09:36:59.875  [Atheria sons] signal : podium_tournoi_3
+   09:37:04.138  [Atheria sons] signal : podium_tournoi_2
+   09:37:08.401  [Atheria sons] signal : podium_tournoi_1
+   09:37:12.633  [Atheria sons] signal : podium_rallye_3
+   09:37:16.887  [Atheria sons] signal : podium_rallye_2
+   09:37:21.129  [Atheria sons] signal : podium_rallye_1
+   09:37:25.388  [Atheria sons] signal : podium_chm_3
+   09:37:29.630  [Atheria sons] signal : podium_chm_2
+   09:37:33.888  [Atheria sons] signal : podium_chm_1
+   09:37:40.882  [Atheria sons] musique du moment : tournoi_duel
+   09:39:09.820  [Atheria sons] musique de fond (jour) : atheria:musique.live.echo_in_the_wind
+   dont « changement de monde » : 0
+
+=== « Unable to play » dans latest.log : 0
+
+=== LIGNES DU SCRIPT D'ESSAI G (vie du joueur, quitter / revenir)
+   09:32:04.047 1798176724047  essai G  hors du monde | ecran GenericMessageScreen
+   09:33:34.084 1798176814084  essai G  dans le monde minecraft:overworld | ecran ReceivingLevelScreen
+   09:33:34.085 1798176814085  essai G  vie ? -> 1.12 | minecraft:overworld | 2459.5 69.0 -2897.5
+   09:34:02.008 1798176842008  essai G  vie 1.12 -> 20.00 | minecraft:overworld | 2459.5 69.0 -2897.5
+   09:37:49.169 1798177069169  essai G  quitter : sortie du monde vers l'écran titre
+   09:38:00.542 1798177080542  essai G  quitter : fait, ecran TitleScreen
+   09:38:00.571 1798177080571  essai G  hors du monde | ecran TitleScreen
+   09:38:12.059 1798177092059  essai G  revenir : ouverture du monde essai-2312 depuis TitleScreen
+   09:38:30.732 1798177110732  essai G  revenir : demande passée, ecran LevelLoadingScreen
+   09:38:40.622 1798177120622  essai G  dans le monde minecraft:overworld | ecran ReceivingLevelScreen
+   09:38:40.622 1798177120622  essai G  vie ? -> 20.00 | minecraft:overworld | 2459.5 69.0 -2897.5
+
+=== LIGNES DU SERVEUR D'ESSAI (etat, soin, blessures)
+   09:33:59.864 1798176839864  serveur  etat MikaMsaa vie 1.1193046569824219 faim 17 monde minecraft:overworld pos 2459.5 69.0 -2897.5 (id 1)
+   09:34:01.895 1798176841895  serveur  soin de MikaMsaa : vie 1.1193046569824219 -> 20 (id 2)
+   09:34:12.863 1798176852863  serveur  etat MikaMsaa vie 20 faim 20 monde minecraft:overworld pos 2459.5 69.0 -2897.5 (id 5)
+   09:34:31.927 1798176871927  serveur  etat MikaMsaa vie 20 faim 20 monde minecraft:the_nether pos 0.5 128.0 0.5 (id 8)
+   09:34:44.361 1798176884361  serveur  etat MikaMsaa vie 20 faim 20 monde minecraft:the_nether pos 0.5 128.0 0.5 (id 9)
+   09:35:17.109 1798176917109  serveur  etat MikaMsaa vie 20 faim 20 monde minecraft:the_nether pos 0.5 128.0 0.5 (id 13)
+   09:36:09.119 1798176969119  serveur  etat MikaMsaa vie 20 faim 20 monde minecraft:the_nether pos 0.5 128.0 0.5 (id 19)
+   09:36:49.869 1798177009869  serveur  etat MikaMsaa vie 20 faim 20 monde minecraft:overworld pos 2459.5 69.0 -2897.5 (id 22)
+   09:37:38.111 1798177058111  serveur  etat MikaMsaa vie 20 faim 20 monde minecraft:overworld pos 2459.5 69.0 -2897.5 (id 33)
+   09:39:28.920 1798177168920  serveur  etat MikaMsaa vie 20 faim 20 monde minecraft:overworld pos 2459.5 69.0 -2897.5 (id 35)
+
+=== G6 : JOURNAUX DE KUBEJS
+   client.log : 281 lignes ; ERROR : 0 ; WARN : 0
+   server.log : 376 lignes ; ERROR : 0 ; WARN : 6
+      WARN   [09:38:24] [WARN] RecipeComponentValue.java#102: Failed to parse recipe 'createfood:minecraft/crafting/ube_cake_batter_bucket_from_crafting[minecraft:crafting_shapeless]' @ [ingredients][5]! Falling back to vanilla: Invalid component ingredients: ingredient[] 
+      WARN   [09:38:24] [WARN] RecipeComponentValue.java#102: Failed to parse recipe 'createfood:minecraft/crafting/compat/farmersdelight/melon_juice_bottle_from_crafting[minecraft:crafting_shapeless]' @ [ingredients][0]! Falling back to vanilla: Invalid component ingredie
+      WARN   [09:38:24] [WARN] KubeRecipe.java#90: Failed to parse recipe 'createdeco:placard[minecraft:crafting_shapeless]'! Falling back to vanilla: Failed to read required component 'ingredients: ingredient[]' - java.lang.IllegalStateException: Failed to parse either. F
+      WARN   [09:38:24] [WARN] RecipeComponentValue.java#102: Failed to parse recipe 'createfood:minecraft/crafting/compat/farmersdelight/apple_cider_bottle_from_crafting[minecraft:crafting_shapeless]' @ [ingredients][0]! Falling back to vanilla: Invalid component ingredie
+      WARN   [09:38:24] [WARN] KubeRecipe.java#90: Failed to parse recipe 'jurassicreborn:bug_crate[minecraft:crafting_shaped]'! Falling back to vanilla: Failed to read required component 'result: item_stack' - java.lang.IllegalStateException: Unknown registry key in Resou
+      WARN   [09:38:24] [WARN] RecipeComponentValue.java#102: Failed to parse recipe 'createfood:minecraft/crafting/compat/farmersdelight/hot_cocoa_bottle_from_crafting[minecraft:crafting_shapeless]' @ [ingredients][0]! Falling back to vanilla: Invalid component ingredient
+   startup.log : 23 lignes ; ERROR : 0 ; WARN : 0
+   latest.log : lignes ERROR/FATAL qui nomment KubeJS ou un script d'essai : 4
+      [25Dec2026 09:33:05.366] [Render thread/ERROR] [KubeJS/]: Couldn't load tag jurassicreborn:blueprint_variants as it is missing following references: 
+      [25Dec2026 09:33:05.366] [Render thread/ERROR] [KubeJS/]: Couldn't load tag minecraft:placeable as it is missing following references: 
+      [25Dec2026 09:38:23.837] [Render thread/ERROR] [KubeJS/]: Couldn't load tag jurassicreborn:blueprint_variants as it is missing following references: 
+      [25Dec2026 09:38:23.837] [Render thread/ERROR] [KubeJS/]: Couldn't load tag minecraft:placeable as it is missing following references: 
+   latest.log : lignes ERROR/FATAL en tout (bruit habituel du pack : tables de butin, MTS, recettes) : 562

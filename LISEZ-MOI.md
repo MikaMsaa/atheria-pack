@@ -9,7 +9,9 @@
 | `outils\atheria-*-mod\` | Sources des mods maison. |
 | `outils\contenu\` | Générateurs des villes, biomes, compétences (`synchro-contenu.ps1` copie vers instance + serveur). |
 | `outils\ffmpeg\` | ffmpeg pour le trailer. |
-| `outils\ancien-telechargement\` | Ancienne méthode d'installation des mods (avant packwiz), gardée au cas où. |
+| `outils\archives\ancien-telechargement\` | Ancienne méthode d'installation des mods (avant packwiz), gardée au cas où. |
+| `outils\` (le reste) | Voir `outils\LISEZ-MOI.txt` : publication, tests, file du PC, teasers, archives (rangé le 21/12/2026). |
+| `trailer\` | Voir `trailer\LISEZ-MOI.txt` : dossiers numérotés 1 à 6 (vidéos finales, projets Vegas, teasers, aperçus, ressources, archives), puis la chaîne de fabrication. |
 | `client\` | Ancien dossier client (touches par défaut, réglages shaders). |
 | `docs\` | Journal (`journal-stabilisation.md`), butin, guides ; `captures\`, `vitrine-batiments\` (versions finales), `archives\`. |
 | `Atheria-Zombie-Edition-1.0.8.mrpack` | Dernière version installable d'un coup (nouvelles installations). |

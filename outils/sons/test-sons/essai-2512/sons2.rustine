@@ -1,0 +1,26 @@
+@@ 162 162 12dd7c83 c509d94e
+  if (z == 'rouge' || z == 'gaz' || p.y < 50 || s.horsIle) return
+@@ 213 212 d41d8cd9 6e769768
+    s.videoVue = t
+@@ 215 214 d41d8cd9 99c9e1f0
+  // fin d'une vidéo (ouverture du jour 1, intro) : la musique de fond revient 15 s après, quand le réveil est passé (le
+  // chien gratte à la porte). Le lecteur avait coupé tous les sons : elle revenait sur la dernière image de la vidéo, ou
+  // seulement 2 à 5 minutes après, au hasard de ce qui jouait avant.
+  if (s.videoVue != null) { s.videoVue = null; if (s.fond && !sm.isActive(s.fond)) s.fond = null; s.prochainFond = t + 300 }
+@@ 359 358 d41d8cd9 40cc02ad
+  // un seul équipage arrivé (r = 5,8 s) : l'intro de 10,2 s ne tient pas, l'action part seule sur les vainqueurs ;
+@@ 361 361 a4ff104d 73c591bd
+    if (r == null) r = 14600
+    var attente = r - (A.cartes.course[0][0] * 1000 + A.chute * A.T)
+@@ 363 363 c1ed16bf 6ff51e14
+    q.inst = null; q.nom = ''; q.coupe = attente > -300 ? { t: now + Math.max(0, attente), vers: 'course' } : { t: now + r, vers: 'boucle' }
+@@ 437 437 3a66e844 bf3c3528
+    s.siege = null; ATHERIA_SIEGE.dispo = null; ATHERIA_RALLYE.dispo = null; s.monde = null; s.mondeChange = null; s.videoVue = null; s.horsIle = false
+@@ 442 442 1b622455 53e000e5
+  if (s.monde !== mc.level) {
+    if (s.monde) s.mondeChange = t
+    s.monde = mc.level
+    // la vie de l'île (chiens, roussettes, gouttes du toit) ne s'entend que sur l'île, pas dans l'arène du tournoi
+    try { var dim = '' + mc.level.dimension; if (!/^[a-z0-9_.-]+:[a-z0-9_.\/-]+$/.test(dim)) dim = '' + mc.level.dimension().location(); s.horsIle = dim != 'minecraft:overworld' } catch (e) { s.horsIle = false }
+  }
+@@ FIN

@@ -1,0 +1,68 @@
+Essai atheria-maj 1.1.8 sous Windows — 24/12/2026, 08:09-08:24 (heure du PC)
+Copie gelée instances\Atheria-fps-2312-apres, lancée par la file PC, Mika inactif depuis plus de 2 h 30, 6,3 à 7 Go libres.
+
+JAR VÉRIFIÉ AVANT TOUT
+- outils\essai-maj-118-2412\atheria-maj-1.1.8.jar : SHA-256 9514a0e5e9a47880d27c495201c77c532a1cbb4474987e569506de4468b99f53 (conforme),
+  Implementation-Version 1.1.8 (mod et installateur.jar), veilleMs présent dans fr/atheria/maj/ui/Fenetre.class.
+- outils\essai-maj-118-2412\atheria-maj.jar (l'ancien) laissé en place, pas touché.
+
+POSE (les deux fois, puis tout remis)
+- mods\atheria-maj.jar = 1.1.8 (l'original 1.1.7, SHA fe6141a2..., rangé puis remis) ; atheria-maj.desactive rangé puis remis ;
+  version_accueil=0 (copie gardée) ; instance.cfg : OverrideEnv=true, Env={"JAVA_TOOL_OPTIONS":"-Datheria.maj.veilleMs=60000"} (copie gardée).
+
+DEUX LANCEMENTS, ET POURQUOI
+- Lancement 1 (08:10:56) : la fenêtre atheria-maj s'est ouverte, l'écran de veille est passé et le menu est arrivé à 213 s. Mais mon lanceur
+  est resté figé pendant toute la durée de la fenêtre (08:11:08 -> 08:13:00) : un appel de mon outil vers la fenêtre du jeu, qui attend
+  l'installateur, a bloqué. Les relevés (a) et (b) ont donc été perdus. C'est un défaut de MON outil, pas du jeu.
+- Correction : un guetteur séparé (garde-maj118-2412.ps1) regarde la fenêtre (EnumWindows, style, captures du bureau) et le lanceur ne touche
+  plus la fenêtre du jeu tant que l'installateur tourne. Un seul relancement a été fait (règle de Mika : corriger, puis relancer une seule fois).
+- Lancement 2 (08:19:16) : tous les relevés ci-dessous viennent de ce lancement-là.
+
+(a) FENÊTRE AU-DESSUS DU CHARGEMENT : OK
+- Ouverture à 08:19:31 (19 s après le départ), « Atheria · mise à jour », SunAwtFrame 960x620 en 800,386.
+- À l'ouverture : WS_EX_TOPMOST = OUI (ex-style 0x00000008), rang 0 de la pile (au-dessus de la barre des tâches et de tout).
+- Après 30 s : identique, topmost OUI, rang 0. À 58 s, 63 s, 70 s et 80 s : toujours topmost OUI, rang 0 ou 1 (passée sous l'overlay NVIDIA,
+  qui est lui aussi « toujours devant » et transparent).
+- La fenêtre de chargement du jeu (GLFW30 « Minecraft: NeoForge Loading... », 845,449-1715,968) est rang 4-5, non topmost, entièrement
+  recouverte par la fenêtre atheria-maj. Les captures du bureau entier le montrent (guetteur\captures\bureau-*.png, recadrés dans guetteur\recadres).
+- Le premier plan clavier est resté sur l'application Claude : la fenêtre passe devant sans prendre le clavier.
+- Remarque : pendant que la fenêtre est ouverte, le jeu ne charge pas (journal du jeu muet de 08:19:28 à 08:21:04).
+
+(b) « PAS DE RÉPONSE DEPUIS 1 MIN » PUIS LE COMPTE À REBOURS : OK
+- À 0-58 s : écran « Ce que le pack fait sur ton PC » (choix cochés, bouton « Enregistrer mes choix »), aucun clic.
+- À 63 s : « Pas de réponse depuis 1 min », tampon EN ATTENTE, texte « La mise à jour n'a pas été lancée et tes choix n'ont pas changé... »,
+  bouton « Jouer (27) ». À 70 s : « Jouer (20) », à 80 s : « Jouer (10) ». Fenêtre fermée seule à 90 s (08:21:02).
+  Donc veilleMs=60000 a bien été pris en compte (60 s, puis un compte à rebours de 30 s).
+- Petit défaut trouvé : la ligne écrite dans atheria-maj.log dit « Pas de reponse du joueur depuis 10 min » alors qu'il s'est passé 1 min 30 et
+  que l'écran dit bien « 1 min ». Le texte du journal ne suit pas veilleMs (à corriger dans la prochaine version, sans gravité pour le joueur).
+
+(c) ARRIVÉE AU MENU ET LIGNES DE atheria-maj.log : OK
+- Menu (« Sound engine started ») à 212 s, écran titre Atheria normal (capture l1-menu.png), jeu fermé proprement à 254 s.
+- atheria-maj.log, lancement 2 :
+    2026-12-24T08:19:27.761233600 Atheria, mise a jour 1.1.8
+    Fenetre Atheria : maj=false accueil=true premiere=false refus=false
+    Pas de reponse du joueur depuis 10 min : rien n'est installe, le jeu demarre avec les fichiers actuels.
+  (lancement 1 : les mêmes lignes à 08:11:10 et 08:13:00, menu à 213 s.)
+- config\atheria-confiance.properties après l'essai : version_accueil=0, inchangé, ce qui colle avec « cet écran reviendra au prochain lancement ».
+- Aucune erreur liée à atheria-maj dans latest.log (erreurs-1.txt : celles habituelles de MTS et des access transformers).
+
+REMISE EN ÉTAT : instance IDENTIQUE
+- Empreintes MD5 de toute l'instance (13 512 fichiers ; saves : taille + date) avant et après chaque lancement : INSTANCE_REMISE identique=True,
+  les deux fois. L'état d'avant le lancement 1 et l'état final sont identiques (0 différence).
+- 23 fichiers que le jeu avait changés (journaux, options.txt, quelques configs, atheria_maj\installateur.jar extrait en 1.1.8...) ont été
+  remis depuis la copie faite avant. Le nouveau logs\2026-12-24-2.log.gz a été rangé, pas supprimé.
+- Pendant l'essai, rien n'a été supprimé : les copies d'avant (2 x 2,1 Go) étaient dans outils\essai-fps-2212\passes\retires\maj-118-20261224-080921
+  et maj-118-20261224-081844.
+- 24/12 vers 10 h 45, sur l'accord de Mika (« tu peux supprimer les copies de test », 10 h 40) : ces 2 dossiers ont été supprimés définitivement
+  (2 135 Mo chacun ; C: est passé de 150,02 à 154,21 Go libres). Gardé avant suppression, dans lancement-1\traces-de-retires et lancement-2\traces-de-retires :
+  les 22 fichiers changés par le jeu, le journal nouveau, et les versions avant/après de atheria-confiance.properties et instance.cfg (11 Mo par lancement).
+  Supprimé avec les dossiers : la copie de l'instance (sans saves ni vidéos) et la copie posée du jar 1.1.8 (identique à outils\essai-maj-118-2412\atheria-maj-1.1.8.jar).
+
+PREUVES
+- lancement-2\guetteur\ : journal-guetteur.txt, fenetres-*.txt (EnumWindows complet à 0, 30, 58, 63, 70 et 80 s), captures\bureau-*.png, recadres\
+- lancement-2\passe-maj-118-lancement-2-*\ : journal du lanceur, atheria-maj.log, latest-1.log, captures du chargement et du menu
+- lancement-2\ et lancement-1\ : journal-essai.txt, empreintes-avant / apres-essai / fin, differences-*.txt
+- lancement-1\manuel\ : relevé pris à la main à 08:13:05, juste après la fermeture (lancement 1)
+- Les captures de la fenêtre seule (gfxcapture) échouent sur cette fenêtre Java : seules les captures du bureau entier existent, et le film
+  prévu n'a pas pu être fait.
+Outils : outils\essai-fps-2212\maj-118-2412.ps1 (enveloppe), lancer-maj118-2412.ps1 (lanceur), garde-maj118-2412.ps1 (guetteur).

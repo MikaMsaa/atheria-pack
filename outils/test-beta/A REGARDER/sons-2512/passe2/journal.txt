@@ -1,0 +1,56 @@
+﻿07:43:32 fichier de test pose : kubejs\client_scripts\atheria_reglages_imposes.js
+07:43:32 fichier de test pose : kubejs\client_scripts\atheria_sons.js
+07:43:32 fichier de test pose : kubejs\client_scripts\zz_sonde_sons_2512.js (nouveau)
+07:43:32 fichier de test pose : kubejs\assets\atheria\sounds.json
+07:43:32 fichier de test pose : kubejs\client_scripts\zz_sonde_cloche_2512.js (nouveau)
+07:43:32 options Java de l'essai : -Datheria.intro.solo=true -Datheria.relance=true
+07:43:32 lancement partie sur Atheria-test-beta (Prism PID 24028), RAM libre 8358 Mo
+07:43:43 jeu PID 21960 a 10 s
+07:44:53 T+81s ecran  -> net.minecraft.client.gui.screens.GenericMessageScreen (?)
+07:45:21 JALON moteur son (menu) a 109 s
+07:45:58 JALON chargement du monde a 146 s
+07:46:03 T+151s ecran net.minecraft.client.gui.screens.GenericMessageScreen -> net.minecraft.client.gui.screens.LevelLoadingScreen (?)
+07:46:18 T+166s ecran net.minecraft.client.gui.screens.LevelLoadingScreen -> net.minecraft.client.gui.screens.ReceivingLevelScreen (2465.5 66.0 -2763.5)
+07:46:18 T+166s coeur 2465.5 66.0 -2763.5 ecran net.minecraft.client.gui.screens.ReceivingLevelScreen i/s 0 ordre -1 reste 0
+07:46:18 T+166s ordre 1 recu, 3 actions
+07:46:19 T+166s PASSE SONS-2512 : essai des corrections du son (fil des sons), ordres par kubejs/essai_sons_cmd.json
+07:46:20 TAS utilise 4055 Mo ; processus 6669 Mo ; RAM libre 670 Mo
+07:46:20 T+168s ecran net.minecraft.client.gui.screens.ReceivingLevelScreen -> net.minecraft.client.gui.screens.TitleScreen (2465.5 66.0 -2763.5)
+07:46:21 T+169s ETAT 2465.5 66.0 -2763.5 vue 160 0 vie 20.0 main 1 atheria:carnet_survivant ecran net.minecraft.client.gui.screens.TitleScreen i/s 1 monture - vise MISS infectes 0
+07:46:25 T+173s ecran net.minecraft.client.gui.screens.TitleScreen -> fr.atheria.recit.client.EcranCinematique (2465.5 66.0 -2763.5)
+07:46:28 T+176s coeur 2465.5 66.0 -2763.5 ecran fr.atheria.recit.client.EcranCinematique i/s 1 ordre 1 reste 0
+07:46:30 T+178s ecran fr.atheria.recit.client.EcranCinematique -> - (2465.5 66.0 -2763.5)
+07:46:38 T+186s coeur 2465.5 66.0 -2763.5 ecran - i/s 19 ordre 1 reste 0
+07:46:48 T+196s coeur 2465.5 66.0 -2763.5 ecran - i/s 43 ordre 1 reste 0
+07:46:58 T+206s coeur 2465.5 66.0 -2763.5 ecran - i/s 32 ordre 1 reste 0
+07:47:08 T+216s coeur 2465.5 66.0 -2763.5 ecran - i/s 62 ordre 1 reste 0
+07:47:18 T+226s coeur 2465.5 66.0 -2763.5 ecran - i/s 75 ordre 1 reste 0
+07:47:20 TAS utilise 3964 Mo ; processus 6383 Mo ; RAM libre 1715 Mo
+07:47:43 T+250s ecran - -> net.minecraft.client.gui.screens.ReceivingLevelScreen (0.5 120.0 0.5)
+07:47:43 T+250s coeur 0.5 120.0 0.5 ecran net.minecraft.client.gui.screens.ReceivingLevelScreen i/s 0 ordre 1 reste 0
+07:47:43 T+250s ecran net.minecraft.client.gui.screens.ReceivingLevelScreen -> - (0.5 120.0 0.5)
+07:47:52 T+260s coeur 0.5 120.0 0.5 ecran - i/s 71 ordre 1 reste 0
+07:47:56 T+264s ecran - -> net.minecraft.client.gui.screens.ReceivingLevelScreen (2459.5 69.0 -2897.5)
+07:47:56 T+264s ecran net.minecraft.client.gui.screens.ReceivingLevelScreen -> - (2459.5 69.0 -2897.5)
+07:48:03 T+270s coeur 2459.5 69.0 -2897.5 ecran - i/s 3 ordre 1 reste 0
+07:48:05 T+273s ecran - -> net.minecraft.client.gui.screens.ReceivingLevelScreen (0.5 120.0 0.5)
+07:48:06 T+274s ecran net.minecraft.client.gui.screens.ReceivingLevelScreen -> - (0.5 120.0 0.5)
+07:48:12 T+280s coeur 0.5 120.0 0.5 ecran - i/s 81 ordre 1 reste 0
+07:48:20 TAS utilise 4422 Mo ; processus 6325 Mo ; RAM libre 1764 Mo
+07:48:22 T+290s coeur 0.5 120.0 0.5 ecran - i/s 100 ordre 1 reste 0
+07:48:29 T+297s ecran - -> net.minecraft.client.gui.screens.ReceivingLevelScreen (2459.5 69.0 -2897.5)
+07:48:29 T+297s ecran net.minecraft.client.gui.screens.ReceivingLevelScreen -> - (2459.5 69.0 -2897.5)
+07:48:32 T+300s coeur 2459.5 69.0 -2897.5 ecran - i/s 13 ordre 1 reste 0
+07:48:42 T+310s coeur 2459.5 69.0 -2897.5 ecran - i/s 46 ordre 1 reste 0
+07:48:53 T+321s coeur 2459.5 69.0 -2897.5 ecran - i/s 45 ordre 1 reste 0
+07:49:02 T+329s ordre 1798170540 recu, 2 actions
+07:49:02 T+329s fin de l essai du son
+07:49:02 T+329s FIN
+07:49:14 jeu quitte proprement
+07:49:16 fichier d'origine remis : kubejs\client_scripts\atheria_reglages_imposes.js
+07:49:16 fichier d'origine remis : kubejs\client_scripts\atheria_sons.js
+07:49:16 fichier de test retire (range dans la passe) : kubejs\client_scripts\zz_sonde_sons_2512.js
+07:49:16 fichier d'origine remis : kubejs\assets\atheria\sounds.json
+07:49:16 fichier de test retire (range dans la passe) : kubejs\client_scripts\zz_sonde_cloche_2512.js
+07:49:16 RESULTAT fini ; jalons moteur son (menu)=109s, chargement du monde=146s
+07:49:16 FIN_PILOTE

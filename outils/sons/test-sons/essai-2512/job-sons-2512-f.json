@@ -1,0 +1,27 @@
+{
+ "fil": "sons",
+ "type": "script",
+ "verrou": "file",
+ "client": true,
+ "ram_mo": 6000,
+ "priorite": 6,
+ "attente_max_min": 300,
+ "nom": "sons-2512-f",
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\sons\\test-sons\\essai-2512\\jeu-sons-2512.ps1",
+ "arguments": [
+  "-Ordres",
+  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\sons\\test-sons\\essai-2512\\ordres-sons-2512.json",
+  "-MaxMin",
+  "20",
+  "-Phase",
+  "autoF",
+  "-Connexion",
+  "siege_debut",
+  "-Ticks",
+  "60",
+  "-Nether"
+ ],
+ "duree_max_min": 30,
+ "note": "2e lancement de l'essai du son du 25/12 : connexion pendant le debut de l'attaque (60 ticks), puis changement de monde Nether/Overworld (copie d'essai de atheria_dimensions.js qui accepte le Nether). Son a 1 %.",
+ "apres": "sons-2512"
+}

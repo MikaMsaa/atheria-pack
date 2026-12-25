@@ -1,0 +1,101 @@
+EXPORT ancien_copie.veg longueur 3040,999998 pistes 4
+1 Piste de bus non valide.
+2.0 La méthode spécifiée n'est pas prise en charge.
+2.1 La méthode spécifiée n'est pas prise en charge.
+2.2 Impossible d'ajouter une piste de bus à la collection.
+M ScriptPortal.Vegas.IProjectCOM get_COM()
+M ScriptPortal.Vegas.Project get_ActiveProject()
+M Void Dispose()
+M ScriptPortal.Vegas.Tracks get_Tracks()
+M ScriptPortal.Vegas.VideoTrack AddVideoTrack()
+M ScriptPortal.Vegas.AudioTrack AddAudioTrack()
+M ScriptPortal.Vegas.BusTracks get_BusTracks()
+M ScriptPortal.Vegas.VideoBusTrack get_VideoBus()
+M ScriptPortal.Vegas.AudioBusTrack get_MasterBus()
+M ScriptPortal.Vegas.AudioBusTrack AddAudioBusTrack()
+M ScriptPortal.Vegas.AudioFXBusTrack AddAudioFXBusTrack(ScriptPortal.Vegas.PlugInNode)
+M ScriptPortal.Vegas.MediaPool get_MediaPool()
+M ScriptPortal.Vegas.MarkerList get_Markers()
+M ScriptPortal.Vegas.RegionList get_Regions()
+M ScriptPortal.Vegas.CDMarkerList get_CDIndices()
+M ScriptPortal.Vegas.CDRegionList get_CDTracks()
+M ScriptPortal.Vegas.CommandMarkerList get_CommandMarkers()
+M ScriptPortal.Vegas.TrackGroups get_TrackGroups()
+M ScriptPortal.Vegas.TrackGroup GroupSelectedTracks()
+M Void UngroupSelectedTracks()
+M ScriptPortal.Vegas.TrackGroup GetTrackGroupOfTrack(Int32)
+M ScriptPortal.Vegas.TrackEventGroups get_TrackEventGroups()
+M ScriptPortal.Vegas.TrackEventGroups get_Groups()
+M ScriptPortal.Vegas.ProjectVideoProperties get_Video()
+M ScriptPortal.Vegas.PreviewVideoProperties get_Preview()
+M ScriptPortal.Vegas.ProjectAudioProperties get_Audio()
+M ScriptPortal.Vegas.RulerProperties get_Ruler()
+M ScriptPortal.Vegas.SummaryProperties get_Summary()
+M ScriptPortal.Vegas.AudioCDProperties get_AudioCD()
+M ScriptPortal.Vegas.Timecode get_Length()
+M Boolean get_IsModified()
+M Boolean get_IsUntitled()
+M System.String get_FilePath()
+M Void InsertTime()
+M Void InsertTime(ScriptPortal.Vegas.Timecode, ScriptPortal.Vegas.Timecode)
+M Void InsertTime(ScriptPortal.Vegas.Timecode, ScriptPortal.Vegas.Timecode, Boolean)
+M ScriptPortal.Vegas.CustomDataContainer get_CustomData()
+M Boolean BeginWrite(System.String, ScriptPortal.Vegas.ProjectSaveType)
+M Boolean SaveProject(System.String)
+M System.Windows.Forms.DialogResult ShowMultichannelMappingDialog()
+M System.Windows.Forms.DialogResult ShowMultichannelMappingDialog(System.Windows.Forms.IWin32Window)
+M Int32 GetNumberOfMappedAudioChannels()
+M ScriptPortal.Vegas.RenderStatus Render(ScriptPortal.Vegas.RenderArgs)
+M ScriptPortal.Vegas.RenderStatus Render(System.String, ScriptPortal.Vegas.RenderTemplate, ScriptPortal.Vegas.Timecode, ScriptPortal.Vegas.Timecode)
+M ScriptPortal.Vegas.RenderStatus Render(System.String, ScriptPortal.Vegas.RenderTemplate)
+M System.String get_DefaultRenderPath()
+M System.String get_RenderPath()
+M Void set_RenderPath(System.String)
+M System.String get_DefaultCapturePath()
+M System.String get_CapturePath()
+M Void set_CapturePath(System.String)
+M Boolean ArchiveProject(System.String)
+M Boolean ArchiveProject(System.String, ScriptPortal.Vegas.ArchiveProjectFlags)
+M ScriptPortal.Vegas.Project CloneProject(System.String)
+M ScriptPortal.Vegas.Project CloneProject(System.String, ScriptPortal.Vegas.IProgressCallback)
+M Boolean MatchProjectSettingsWithMedia(ScriptPortal.Vegas.Media)
+M ScriptPortal.Vegas.BackgroundProjectActiveState CreateBackgroundProjectActiveState()
+M Boolean Equals(System.Object)
+M Int32 GetHashCode()
+M System.Type GetType()
+M System.String ToString()
+P ScriptPortal.Vegas.IProjectCOM COM
+P ScriptPortal.Vegas.Project ActiveProject
+P ScriptPortal.Vegas.Tracks Tracks
+P ScriptPortal.Vegas.BusTracks BusTracks
+P ScriptPortal.Vegas.VideoBusTrack VideoBus
+P ScriptPortal.Vegas.AudioBusTrack MasterBus
+P ScriptPortal.Vegas.MediaPool MediaPool
+P ScriptPortal.Vegas.MarkerList Markers
+P ScriptPortal.Vegas.RegionList Regions
+P ScriptPortal.Vegas.CDMarkerList CDIndices
+P ScriptPortal.Vegas.CDRegionList CDTracks
+P ScriptPortal.Vegas.CommandMarkerList CommandMarkers
+P ScriptPortal.Vegas.TrackGroups TrackGroups
+P ScriptPortal.Vegas.TrackEventGroups TrackEventGroups
+P ScriptPortal.Vegas.TrackEventGroups Groups
+P ScriptPortal.Vegas.ProjectVideoProperties Video
+P ScriptPortal.Vegas.PreviewVideoProperties Preview
+P ScriptPortal.Vegas.ProjectAudioProperties Audio
+P ScriptPortal.Vegas.RulerProperties Ruler
+P ScriptPortal.Vegas.SummaryProperties Summary
+P ScriptPortal.Vegas.AudioCDProperties AudioCD
+P ScriptPortal.Vegas.Timecode Length
+P Boolean IsModified
+P Boolean IsUntitled
+P System.String FilePath
+P ScriptPortal.Vegas.CustomDataContainer CustomData
+P System.String DefaultRenderPath
+P System.String RenderPath
+P System.String DefaultCapturePath
+P System.String CapturePath
+ERREUR System.Reflection.AmbiguousMatchException: Correspondance ambiguë trouvée.
+   à System.RuntimeType.GetMethodImpl(String name, BindingFlags bindingAttr, Binder binder, CallingConventions callConv, Type[] types, ParameterModifier[] modifiers)
+   à System.Type.GetMethod(String name)
+   à EntryPoint.FromVegas(Vegas vegas)
+FIN

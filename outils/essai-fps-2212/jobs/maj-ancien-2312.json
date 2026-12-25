@@ -1,0 +1,24 @@
+﻿{
+    "fil":  "essais",
+    "type":  "script",
+    "verrou":  "file",
+    "client":  true,
+    "ram_mo":  4500,
+    "nom":  "maj-ancien-2312",
+    "priorite":  3,
+    "attente_max_min":  600,
+    "duree_max_min":  60,
+    "script":  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\essai-fps-2212\\lancer-fps-2312.ps1",
+    "arguments":  [
+                      "-Instance",
+                      "Atheria-test-ancien-2212",
+                      "-Nom",
+                      "maj-ancien",
+                      "-Lancements",
+                      "menu;menu",
+                      "-MaxMin",
+                      "50"
+                  ],
+    "note":  "Travail 3 du 23/12 : copie de l ancien profil 1.1.36 mise a jour en 1.1.45 par atheria-maj, puis jeu relance jusqu au menu (captures du chargement et du menu)",
+    "apres":  "fps-apres-film-2312"
+}

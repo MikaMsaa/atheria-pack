@@ -1,0 +1,7 @@
+﻿Installation neuve 1.1.45-beta (main 0f13510) sur Atheria-test-neuf-2212, minecraft\ vide, 23/12 13:23-14:12.
+Verifie :
+- telechargement packwiz depuis zero : 345 s, 5954 fichiers, 2114 Mo, 224 mods, "Finished successfully!" (neuf-2312-packwiz-sortie.txt). 1er passage marque erreur a tort : code de sortie non lu par mon script (corrige, .Handle) ; 2e passage packwiz : tout deja present, 3 s, code 0.
+- 1er lancement : menu atteint a 144 s, sortie propre (passe\captures\l1-menu.png).
+- 2e lancement : monde solo "ZZ Villes 38" entre a 13:37:01 (latest-2-bloque.log : "logged in with entity id 741", 2 min 30 s apres le lancement). Le robot n'a pas reconnu l'arrivee dans le monde (jalon jamais vu) : il a attendu jusqu'a mon arret a 14:12. Pendant ce temps le joueur immobile est mort : capture l2-monde-solo-mort-1412.png = ecran de mort "Jour 1 sur l'ile".
+- choix de l'ecran d'accueil poses avant (atheria-confiance.properties de Mika, version_accueil=1) pour ne pas bloquer sur le clic.
+Non verifie : erreurs du journal triees (294 lignes ERROR, surtout MTS deja connues, non relues une a une) ; capture du monde vivant ; pas de film.

@@ -1,0 +1,92 @@
+JOURNAL 
+sauve True
+ROUVERT longueur 3041 1920x1080 60 48000 version Version 15.0 (Build 177)
+medias 218 hors ligne 0 marqueurs 12 groupes de pistes 10
+groupe TIRS 19 pistes
+groupe MECANISMES 4 pistes
+groupe ZOMBIES 2 pistes
+groupe SOUFFLE 2 pistes
+groupe PAS 3 pistes
+groupe PARKOUR 3 pistes
+groupe IMPACTS 2 pistes
+groupe VOITURE 7 pistes
+groupe AMBIANCE 3 pistes
+groupe COEUR ET SIRENE 3 pistes
+bus Video Video effets 0
+bus Matrice  effets 0
+bus TIRS  effets 1
+bus MECANISMES  effets 1
+bus ZOMBIES  effets 1
+bus SOUFFLE  effets 0
+bus PAS  effets 1
+bus PARKOUR  effets 1
+bus IMPACTS  effets 1
+bus VOITURE  effets 0
+bus AMBIANCE  effets 0
+bus COEUR ET SIRENE  effets 0
+bus MUSIQUE  effets 0
+piste 1 PLANS evenements 12 chevauchements 0 bus Video
+   0 +134 offset 16 media 176 Hôpital 1 - il entre fi 24 fo 0
+   134 +108 offset 10 media 132 Hôpital 2 - rafale AK fi 0 fo 0
+   242 +128 offset 22 media 196 Hôpital 3 - recharge AK fi 0 fo 0
+   370 +150 offset 2 media 176 Hôpital 4 - Glock fi 0 fo 0
+   520 +202 offset 20 media 226 Hôpital 5 - chute fi 0 fo 0
+   722 +726 offset 38 media 820 Parkour fi 0 fo 18
+   1448 +141 offset 8 media 150 M249 1 fi 0 fo 0
+   1589 +222 offset 4 media 232 M249 2 fi 0 fo 0
+   1811 +793 offset 120 media 977 Voiture 1 - conducteur fi 0 fo 0
+   2604 +152 offset 120 media 392 Voiture 2 - vue de la rue fi 0 fo 0
+   2756 +45 offset 0 media 165 Noir fi 0 fo 0
+   2801 +240 offset 0 media 360 Logo et date fi 0 fo 0
+piste 2 TIRS AK-47 1 evenements 5 chevauchements 0 bus TIRS
+piste 3 TIRS AK-47 2 evenements 4 chevauchements 0 bus TIRS
+piste 4 TIRS AK-47 3 evenements 3 chevauchements 0 bus TIRS
+piste 5 TIRS AK-47 4 evenements 3 chevauchements 0 bus TIRS
+piste 6 TIRS AK-47 5 evenements 3 chevauchements 0 bus TIRS
+piste 7 TIRS AK-47 6 evenements 3 chevauchements 0 bus TIRS
+piste 8 TIRS AK-47 7 evenements 3 chevauchements 0 bus TIRS
+piste 9 TIRS GLOCK 1 evenements 2 chevauchements 0 bus TIRS
+piste 10 TIRS GLOCK 2 evenements 1 chevauchements 0 bus TIRS
+piste 11 TIRS GLOCK 3 evenements 1 chevauchements 0 bus TIRS
+piste 12 TIRS GLOCK 4 evenements 1 chevauchements 0 bus TIRS
+piste 13 TIRS GLOCK 5 evenements 1 chevauchements 0 bus TIRS
+piste 14 TIRS GLOCK 6 evenements 1 chevauchements 0 bus TIRS
+piste 15 TIRS M249 1 evenements 8 chevauchements 0 bus TIRS
+piste 16 TIRS M249 2 evenements 7 chevauchements 0 bus TIRS
+piste 17 TIRS M249 3 evenements 7 chevauchements 0 bus TIRS
+piste 18 TIRS M249 4 evenements 7 chevauchements 0 bus TIRS
+piste 19 TIRS M249 5 evenements 5 chevauchements 0 bus TIRS
+piste 20 TIRS M249 6 evenements 2 chevauchements 0 bus TIRS
+piste 21 DOUILLES evenements 2 chevauchements 0 bus MECANISMES
+piste 22 RECHARGES ET MECANISMES 1 evenements 6 chevauchements 0 bus MECANISMES
+piste 23 RECHARGES ET MECANISMES 2 evenements 5 chevauchements 0 bus MECANISMES
+piste 24 RECHARGES ET MECANISMES 3 evenements 2 chevauchements 0 bus MECANISMES
+piste 25 ZOMBIES VOIX 1 evenements 19 chevauchements 0 bus ZOMBIES
+piste 26 ZOMBIES VOIX 2 evenements 7 chevauchements 0 bus ZOMBIES
+piste 27 JOUEUR SOUFFLE 1 evenements 18 chevauchements 0 bus SOUFFLE
+piste 28 JOUEUR SOUFFLE 2 evenements 3 chevauchements 0 bus SOUFFLE
+piste 29 JOUEUR PAS 1 evenements 40 chevauchements 0 bus PAS
+piste 30 JOUEUR PAS 2 evenements 8 chevauchements 0 bus PAS
+piste 31 JOUEUR PAS DANS L'EAU evenements 7 chevauchements 0 bus PAS
+piste 32 JOUEUR PARKOUR 1 evenements 11 chevauchements 0 bus PARKOUR
+piste 33 JOUEUR PARKOUR 2 evenements 5 chevauchements 0 bus PARKOUR
+piste 34 JOUEUR PARKOUR 3 evenements 1 chevauchements 0 bus PARKOUR
+piste 35 IMPACTS ET CORPS 1 evenements 6 chevauchements 0 bus IMPACTS
+piste 36 IMPACTS ET CORPS 2 evenements 3 chevauchements 0 bus IMPACTS
+piste 37 VOITURE MOTEUR 1 evenements 2 chevauchements 0 bus VOITURE
+piste 38 VOITURE MOTEUR 2 evenements 2 chevauchements 0 bus VOITURE
+piste 39 VOITURE BRUITS 1 evenements 5 chevauchements 0 bus VOITURE
+piste 40 VOITURE BRUITS 2 evenements 2 chevauchements 0 bus VOITURE
+piste 41 VOITURE CHOCS ET VITRES 1 evenements 17 chevauchements 0 bus VOITURE
+piste 42 VOITURE CHOCS ET VITRES 2 evenements 13 chevauchements 0 bus VOITURE
+piste 43 VOITURE CHOCS ET VITRES 3 evenements 1 chevauchements 0 bus VOITURE
+piste 44 PLUIE 1 evenements 2 chevauchements 0 bus AMBIANCE
+piste 45 PLUIE 2 evenements 2 chevauchements 0 bus AMBIANCE
+piste 46 TONNERRE evenements 2 chevauchements 0 bus AMBIANCE
+piste 47 COEUR 1 [muette] evenements 54 chevauchements 0 bus COEUR ET SIRENE
+piste 48 COEUR 2 [muette] evenements 54 chevauchements 0 bus COEUR ET SIRENE
+piste 49 SIRENE [muette] evenements 1 chevauchements 0 bus COEUR ET SIRENE
+piste 50 MUSIQUE evenements 0 chevauchements 0 bus MUSIQUE
+TOTAL evenements 379 pistes 50
+Wave (Microsoft) | 48 000 Hz; 24 Bit; Stéréo, PCM -> Complete 1,8300209 s
+FIN

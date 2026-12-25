@@ -1,0 +1,21 @@
+{
+    "nom": "tournee-kit-samedi-v4",
+    "fil": "carte",
+    "type": "script",
+    "verrou": "file",
+    "client": true,
+    "ram_mo": 6500,
+    "attente_max_min": 240,
+    "duree_max_min": 60,
+    "priorite": 5,
+    "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\remise-jour1-20261226\\captures-outils\\pilote-remise-v4.ps1",
+    "arguments": [
+        "-Instance",
+        "Atheria-test-beta",
+        "-Serie",
+        "v4",
+        "-Prefixe",
+        "rj4"
+    ],
+    "note": "25/12 v4, un seul lancement : derniere tournee a hauteur de joueur du kit de samedi (hameau, route, porte, district, de jour et de nuit), environ 30 min. Monde solo monde-test, instance Atheria-test-beta remise a l identique (MD5), son coupe, fenetre hors ecran sans focus."
+}

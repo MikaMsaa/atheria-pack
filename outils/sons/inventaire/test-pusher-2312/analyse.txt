@@ -1,0 +1,110 @@
+enregistrement : 684.2 s, 96000 Hz, 2 canaux, debut epoch 1798027827.037
+
+== commandes (t relatif a siege_debut) ==
+  t=   0.00 s  (wav 185.78 s)  /atheria_musique siege_debut
+  t= 129.99 s  (wav 315.77 s)  /atheria_musique siege_repit
+  t= 249.99 s  (wav 435.77 s)  /atheria_musique siege_vagues
+  t= 324.99 s  (wav 510.77 s)  /atheria_musique siege_victoire
+  t= 349.99 s  (wav 535.77 s)  /atheria_musique siege_vagues
+  t= 389.99 s  (wav 575.77 s)  /atheria_musique siege_defaite
+
+== lignes [Atheria sons] attaque de Longoni / musique du moment ==
+  t=    -0  [16:13:32] [INFO] [Atheria sons] attaque de Longoni : Pusher en morceaux
+  t=    -0  [16:13:32] [INFO] [Atheria sons] musique du moment : siege_debut
+  t=    -0  [16:13:32] [INFO] [Atheria sons] attaque de Longoni : debut
+  t=   130  [16:15:42] [INFO] [Atheria sons] musique du moment : siege_repit
+  t=   134  [16:15:46] [INFO] [Atheria sons] attaque de Longoni : repit
+  t=   250  [16:17:42] [INFO] [Atheria sons] musique du moment : siege_vagues
+  t=   325  [16:18:57] [INFO] [Atheria sons] musique du moment : siege_victoire
+  t=   326  [16:18:58] [INFO] [Atheria sons] attaque de Longoni : victoire
+  t=   350  [16:19:22] [INFO] [Atheria sons] musique du moment : siege_vagues
+  t=   350  [16:19:22] [INFO] [Atheria sons] attaque de Longoni : action
+  t=   390  [16:20:02] [INFO] [Atheria sons] musique du moment : siege_defaite
+  t=   391  [16:20:03] [INFO] [Atheria sons] attaque de Longoni : defaite
+
+== raccords : enveloppe RMS 10 ms, fenetre +-1 s autour du changement ==
+  debut     change vers t=-1.32 s : avant -45.0 dB, apres -50.1 dB, max -39.1 dB, silence (<-60 dB) 0 ms
+            creux non, double non
+            env. (dB, pas 50 ms) : -45 -44 -43 -44 -45 -46 -46 -47 -47 -47 -42 -42 -43 -47 -47 -42 -44 -45 -51 -48 -42 -45 -47 -50 -49 -48 -48 -48 -49 -49 -50 -51 -52 -52 -52 -50 -53 -52 -55 -54
+  repit     change vers t=134.55 s : avant -49.2 dB, apres -53.2 dB, max -39.6 dB, silence (<-60 dB) 0 ms
+            creux non, double non
+            env. (dB, pas 50 ms) : -40 -44 -48 -50 -52 -52 -53 -51 -52 -54 -42 -46 -45 -42 -45 -53 -52 -54 -51 -52 -54 -40 -41 -51 -55 -54 -51 -53 -54 -56 -55 -57 -57 -56 -54 -55 -57 -57 -55 -56
+  victoire  change vers t=325.52 s : avant -46.3 dB, apres -45.6 dB, max -37.2 dB, silence (<-60 dB) 0 ms
+            creux non, double non
+            env. (dB, pas 50 ms) : -48 -54 -43 -46 -47 -48 -53 -46 -45 -44 -37 -39 -42 -49 -48 -43 -47 -46 -48 -51 -51 -46 -52 -51 -51 -53 -43 -42 -43 -41 -44 -39 -39 -43 -48 -44 -47 -46 -46 -42
+  action    change vers t=349.99 s : avant -54.1 dB, apres -49.7 dB, max -38.5 dB, silence (<-60 dB) 0 ms
+            creux non, double non
+            env. (dB, pas 50 ms) : -54 -53 -55 -55 -52 -54 -53 -54 -52 -55 -54 -54 -55 -53 -53 -54 -56 -55 -56 -51 -52 -48 -51 -46 -52 -58 -49 -52 -53 -53 -52 -42 -50 -54 -51 -52 -52 -53 -54 -41
+  defaite   change vers t=390.79 s : avant -44.8 dB, apres -50.2 dB, max -37.9 dB, silence (<-60 dB) 10 ms
+            creux non, double non
+            env. (dB, pas 50 ms) : -38 -41 -41 -46 -46 -47 -41 -43 -45 -47 -49 -38 -39 -43 -46 -42 -43 -49 -56 -40 -43 -43 -43 -43 -43 -45 -53 -53 -54 -52 -53 -57 -41 -41 -54 -56 -55 -54 -54 -56
+
+== chute de la montee : plus forte hausse sur 0,5 s a t=251.61 s, soit 121.62 s apres /siege_repit (attendu 114 s, t=243.99) ==
+
+== niveau moyen par 5 s (t relatif) ==
+  t= 165 s : -51.8 dB
+  t= 170 s : -49.4 dB
+  t= 175 s : -48.5 dB
+  t= 180 s : -49.3 dB
+  t= 185 s : -48.0 dB
+  t= 190 s : -48.1 dB
+  t= 195 s : -48.1 dB
+  t= 200 s : -49.1 dB
+  t= 205 s : -52.3 dB
+  t= 210 s : -54.4 dB
+  t= 215 s : -53.2 dB
+  t= 220 s : -52.2 dB
+  t= 225 s : -48.7 dB
+  t= 230 s : -48.7 dB
+  t= 235 s : -48.2 dB
+  t= 240 s : -51.5 dB
+  t= 245 s : -44.0 dB
+  t= 250 s : -47.0 dB
+  t= 255 s : -44.3 dB
+  t= 260 s : -43.6 dB
+  t= 265 s : -44.1 dB
+  t= 270 s : -46.8 dB
+  t= 275 s : -46.3 dB
+  t= 280 s : -44.0 dB
+  t= 285 s : -44.6 dB
+  t= 290 s : -44.2 dB
+  t= 295 s : -44.9 dB
+  t= 300 s : -45.0 dB
+  t= 305 s : -46.5 dB
+  t= 310 s : -46.6 dB
+  t= 315 s : -47.5 dB
+  t= 320 s : -46.7 dB
+  t= 325 s : -48.3 dB
+  t= 330 s : -52.5 dB
+  t= 335 s : -55.5 dB
+  t= 340 s : -56.1 dB
+  t= 345 s : -54.8 dB
+  t= 350 s : -45.2 dB
+  t= 355 s : -44.0 dB
+  t= 360 s : -47.1 dB
+  t= 365 s : -43.8 dB
+  t= 370 s : -44.2 dB
+  t= 375 s : -45.8 dB
+  t= 380 s : -47.0 dB
+  t= 385 s : -44.1 dB
+  t= 390 s : -53.5 dB
+  t= 395 s : -54.2 dB
+  t= 400 s : -54.5 dB
+  t= 405 s : -53.4 dB
+  t= 410 s : -54.2 dB
+  t= 415 s : -55.9 dB
+  t= 420 s : -55.8 dB
+  t= 425 s : -56.3 dB
+  t= 430 s : -58.5 dB
+  t= 435 s : -90.4 dB
+  t= 440 s : -99.6 dB
+  t= 445 s : -99.6 dB
+  t= 450 s : -99.7 dB
+  t= 455 s : -99.7 dB
+  t= 460 s : -99.7 dB
+  t= 465 s : -99.6 dB
+  t= 470 s : -99.6 dB
+  t= 475 s : -99.6 dB
+  t= 480 s : -99.6 dB
+  t= 485 s : -99.6 dB
+  t= 490 s : -99.7 dB

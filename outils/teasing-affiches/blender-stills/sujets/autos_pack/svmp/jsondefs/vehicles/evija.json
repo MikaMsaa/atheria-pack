@@ -1,0 +1,996 @@
+{
+  "motorized": {
+    "hasRunningLights": true,
+    "hasHeadlights": true,
+    "hasTurnSignals": true,
+    "emptyMass": 1887,
+    "fuelCapacity": 11250,
+    "downForce": 0.3,
+    "overSteer": 4.0,
+    "axleRatio": 4.5,
+    "brakingFactor": 1.2,
+    "dragCoefficient": 0.24,
+    "litVariable": "running_light",
+    "panel": "mts:default_car",
+    "hudTexture": "svmp:textures/guis/hud.png",
+    "panelTexture": "svmp:textures/guis/panel.png"
+  },
+  "parts": [
+    {
+      "pos": [0.889272,0.0,0.0],
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "defaultPart": "svmp:evijawheelsilver",
+      "types": [
+        "ground_wheel"
+      ]
+    },
+    {
+      "pos": [-0.889272,0.0,0.0],
+      "rot": [0.0,180.0,0.0],
+      "isMirrored": true,
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "defaultPart": "svmp:evijawheelsilver",
+      "types": [
+        "ground_wheel"
+      ]
+    },
+    {
+      "pos": [0.889272,0.0,2.60718],
+      "turnsWithSteer": true,
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "defaultPart": "svmp:evijawheelsilver",
+      "types": [
+        "ground_wheel"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [0.889272,0.0,2.60718],
+          "axis": [0.0,-1.0,0.0]
+        }
+      ]
+    },
+    {
+      "pos": [-0.889272,0.0,2.60718],
+      "rot": [0.0,180.0,0.0],
+      "turnsWithSteer": true,
+      "isMirrored": true,
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "defaultPart": "svmp:evijawheelsilver",
+      "types": [
+        "ground_wheel"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [-0.889272,0.0,2.60718],
+          "axis": [0.0,-1.0,0.0]
+        }
+      ]
+    },
+    {
+      "pos": [0.325084,-0.344465,1.23766],
+      "dismountPos": [1.5,0.0,1.1],
+      "isController": true,
+      "defaultPart": "svmp:evijaseat",
+      "types": [
+        "seat"
+      ]
+    },
+    {
+      "pos": [-0.325084,-0.344465,1.23766],
+      "dismountPos": [-1.5,0.0,1.1],
+      "defaultPart": "svmp:evijaseat",
+      "types": [
+        "seat"
+      ]
+    },
+    {
+      "pos": [0.0,0.0,3.61],
+      "rot": [-10.0,180.0,0.0],
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "craftspeedusplate",
+        "craftspeedeuroplate"
+      ]
+    },
+    {
+      "pos": [0.0,0.02,-0.82],
+      "rot": [0.0,0.0,0.0],
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "craftspeedusplate",
+        "craftspeedeuroplate"
+      ]
+    },
+    {
+      "pos": [0.325084,0.25219,1.94904],
+      "rot": [15.0,0.0,0.0],
+      "defaultPart": "svmp:evijasteeringwheel",
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "steeringwheel"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [0.325084,0.25219,1.94904],
+          "axis": [0.0,0.0,0.5]
+        }
+      ]
+    },
+    {
+      "pos": [0.0,0.165173,0.0],
+      "minValue": 1.0E-5,
+      "maxValue": 10.0,
+      "defaultPart": "svmp:evijaengine",
+      "types": [
+        "engine_car"
+      ],
+      "linkedParts": [1,2,3,4]
+    },
+    {
+      "pos": [0.840804,-0.285,1.30359],
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "underglow"
+      ]
+    }
+  ],
+  "collisionGroups": [
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [0.791911,0.386678,1.02212],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "doorleft",
+          "variableType": "toggle"
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "doorleft",
+          "axis": [0.3,1.0,0.6]
+        }
+      ]
+    },
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [-0.791911,0.386678,1.02212],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "doorright",
+          "variableType": "toggle"
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "doorright",
+          "axis": [-0.3,1.0,0.6]
+        }
+      ]
+    },
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [0.0,0.75,1.8],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.4,0.75,1.8],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.4,0.75,1.8],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.75,1.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.4,0.75,1.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.4,0.75,1.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.75,1.0],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.4,0.75,1.0],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.4,0.75,1.0],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.2,0.7,0.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.2,0.7,0.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.2,0.65,0.2],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.2,0.65,0.2],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.175,0.1,3.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.175,0.1,3.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.1,3.5],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.1,3.5],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.875,0.1,3.3],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.875,0.1,3.3],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.275,0.2,3.3],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.275,0.2,3.3],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.175,0.3,2.95],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.175,0.3,2.95],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.3,2.95],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.3,2.95],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.875,0.3,2.95],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.875,0.3,2.95],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.175,0.35,2.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.175,0.35,2.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.35,2.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.35,2.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.875,0.35,2.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.875,0.35,2.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.175,0.35,2.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.175,0.35,2.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.35,2.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.35,2.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.875,0.35,2.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.875,0.35,2.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.175,0.45,-0.8],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.175,0.45,-0.8],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.45,-0.7],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.45,-0.7],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.875,0.45,-0.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.875,0.45,-0.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.5,-0.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.5,-0.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.875,0.5,-0.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.875,0.5,-0.25],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.5,0.1],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.5,0.1],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.875,0.5,0.1],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.875,0.5,0.1],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.5,0.45],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.5,0.45],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.875,0.5,0.45],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.875,0.5,0.45],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.375,0.0],
+          "width": 0.75,
+          "height": 0.25
+        }
+      ]
+    }
+  ],
+  "connectionGroups": [
+    {
+      "groupName": "Trailer Bed",
+      "isHookup": true,
+      "connections": [
+        {
+          "type": "tow_wheel",
+          "pos": [0.0,-0.34375,2.60718],
+          "distance": 1.0
+        }
+      ]
+    }
+  ],
+  "instruments": [
+    {
+      "pos": [0.395084,0.348585,2.24956],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.014,
+      "hudX": 150,
+      "hudY": 90,
+      "hudScale": 0.6,
+      "placeOnPanel": true
+    },
+    {
+      "pos": [0.255084,0.348585,2.24956],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.014,
+      "hudX": 250,
+      "hudY": 90,
+      "hudScale": 0.6,
+      "placeOnPanel": true
+    },
+    {
+      "pos": [0.0,0.3,0.0],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.02,
+      "hudX": 395,
+      "hudY": 25,
+      "hudScale": 0.7
+    }
+  ],
+  "definitions": [
+    {
+      "subName": "agreen",
+      "name": "Lotus Evija [Ardent Green]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "agreen2",
+      "name": "Lotus Evija [Ardent Green with Yellow Venturi Tunnels]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "agreen3",
+      "name": "Lotus Evija [Ardent Green with Yellow Stripe]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "ared",
+      "name": "Lotus Evija [Atomic Red]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "awhite",
+      "name": "Lotus Evija [Arctic White]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "cblack",
+      "name": "Lotus Evija [Carbon Black]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "damethyst",
+      "name": "Lotus Evija [Dark Amethyst]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "dforce",
+      "name": "Lotus Evija [Dark Force]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "lblue",
+      "name": "Lotus Evija [Lapis Blue]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "pokerspec",
+      "name": "Lotus Evija [Poker Spec]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "lgold",
+      "name": "Lotus Evija [Liquid Gold]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "sflare",
+      "name": "Lotus Evija [Solar Flare]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "svmp10k",
+      "name": "Lotus Evija [SVMP 10.000 Downloads Celebration Livery]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "syellow",
+      "name": "Lotus Evija [Solaris Yellow]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "syellow2",
+      "name": "Lotus Evija [Solaris Yellow with Black Venturi Tunnels]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "vgray",
+      "name": "Lotus Evija [Vanadium Gray]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "vgreen",
+      "name": "Lotus Evija [Venom Green]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    }
+  ],
+  "constantValues": {
+    "wheelbaseOffset": 1.30359,
+    "frontOffset": 2.2,
+    "rearOffset": -2.0,
+	"wingActive": 0.0,
+    "wingLower": 0.0,
+    "wingRaise": 1.0
+  },
+  "initialVariables": [],
+  "variableModifiers": [
+    {
+      "variable": "wingActive",
+      "animations": [
+        {
+          "animationType": "inhibitor",
+          "variable": "speed",
+          "clampMin": 11.0,
+          "clampMax": 100.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "wingLower",
+          "axis": [0.0,0.0,1.0]
+        }
+      ]
+    },
+    {
+      "variable": "wingActive",
+      "animations": [
+        {
+          "animationType": "inhibitor",
+          "variable": "speed",
+          "clampMax": 11.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "wingRaise",
+          "axis": [0.0,0.0,1.0]
+        }
+      ]
+    }
+  ],
+  "rendering": {
+    "textObjects": [],
+    "animatedObjects": [
+      {
+        "objectName": "wing_struts",
+        "animations": [
+          {
+            "animationType": "translation",
+            "variable": "wingActive",
+            "axis": [0.0,0.203588,-0.030173],
+            "duration": 10
+          }
+        ]
+      },
+      {
+        "objectName": "wing",
+        "applyAfter": "wing_struts",
+        "animations": []
+      },
+      {
+        "objectName": "doorleft",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorleft",
+            "centerPoint": [0.635518,0.556393,2.01029],
+            "axis": [40.0,-50.0,60.0],
+            "duration": 15,
+            "forwardsStartSound": "svmp:dooropen_new",
+            "reverseEndSound": "svmp:doorclose_new"
+          }
+        ]
+      },
+      {
+        "objectName": "translucent_doorleft",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorleft",
+            "centerPoint": [0.635518,0.556393,2.01029],
+            "axis": [40.0,-50.0,60.0],
+            "duration": 15
+          }
+        ]
+      },
+      {
+        "objectName": "doorright",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorright",
+            "centerPoint": [-0.635518,0.556393,2.01029],
+            "axis": [40.0,50.0,-60.0],
+            "duration": 10,
+            "forwardsStartSound": "svmp:dooropen_new",
+            "reverseEndSound": "svmp:doorclose_new"
+          }
+        ]
+      },
+      {
+        "objectName": "translucent_doorright",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorright",
+            "centerPoint": [-0.635518,0.556393,2.01029],
+            "axis": [40.0,50.0,-60.0],
+            "duration": 10
+          }
+        ]
+      }
+    ],
+    "lightObjects": [
+      {
+        "objectName": "headlight",
+        "isElectric": true,
+        "color": "FFFFFF",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "running_light",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "text",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FFFFFF",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "running_light",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "taillight",
+        "isElectric": true,
+        "color": "E00000",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "running_light",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "brakelight",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF0000",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "brake",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      }
+    ],
+    "cameraObjects": [
+      {
+        "pos": [0.0,1.0,-4.0],
+        "rot": [5.0,0.0,0.0],
+        "fovOverride": 50.0,
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "turn_indicator",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,-0.005,0.0]
+          },
+          {
+            "animationType": "rotation",
+            "variable": "slip",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,-0.25,0.0]
+          },
+          {
+            "animationType": "translation",
+            "variable": "speed",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,0.0,-0.05]
+          }
+        ]
+      },
+      {
+        "pos": [0.0,1.75,-4.0],
+        "rot": [15.0,0.0,0.0],
+        "fovOverride": 50.0,
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "turn_indicator",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,-0.005,0.0]
+          },
+          {
+            "animationType": "rotation",
+            "variable": "slip",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,-0.25,0.0]
+          },
+          {
+            "animationType": "translation",
+            "variable": "speed",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,0.0,-0.05]
+          }
+        ]
+      },
+      {
+        "pos": [0.0,1.0,-4.0],
+        "rot": [5.0,0.0,0.0],
+        "fovOverride": 50.0,
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "turn_indicator",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,-0.01,-0.005]
+          },
+          {
+            "animationType": "rotation",
+            "variable": "slip",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,-0.25,0.0]
+          },
+          {
+            "animationType": "translation",
+            "variable": "speed",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,0.0,-0.05]
+          }
+        ]
+      },
+      {
+        "pos": [0.0,1.75,-4.0],
+        "rot": [15.0,0.0,0.0],
+        "fovOverride": 50.0,
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "turn_indicator",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,-0.01,-0.005]
+          },
+          {
+            "animationType": "rotation",
+            "variable": "slip",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,-0.25,0.0]
+          },
+          {
+            "animationType": "translation",
+            "variable": "speed",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,0.0,-0.05]
+          }
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "svmp:horn",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "horn",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "looping": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 0.0,
+        "maxDistanceVolume": 0.0
+      }
+    ],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "description": "The first British fully electric hypercar.",
+    "health": 100,
+    "materialLists": [
+      [
+        "minecraft:iron_ingot:0:132",
+        "minecraft:redstone:0:8",
+        "minecraft:leather:0:10",
+        "minecraft:dye:0:5",
+        "minecraft:glass_pane:0:4"
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

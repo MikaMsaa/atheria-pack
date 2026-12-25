@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Armes en POV : plan test</title>
+<meta name="claude:search" content="Plan test de 5,7 secondes en vue à la première personne : recharge d'une AK-47 dans un couloir sombre pendant qu'une horde de zombies approche. La page contient la vidéo et le découpage proposé pour la vidéo de 30 secondes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#100d0b;--ink:#efe6da;--doux:#b3a596;--feu:#ff7a2e;--mur:#2a211b}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif;overflow-x:clip}
+video{display:block;width:100%;max-height:78vh;background:#000}
+main{max-width:1100px;margin:auto;padding:28px 16px 60px}h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 12px}h2{font-size:26px;line-height:1.1;margin:44px 0 6px}p{max-width:68ch;margin:0 0 12px}.d{color:var(--doux)}
+ol{list-style:none;margin:20px 0 0;padding:0}li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1px solid #3a2f27}
+li b{font-size:18px}.t{color:var(--feu);font-weight:600;font-variant-numeric:tabular-nums}.b{grid-column:1/-1;height:8px;background:var(--mur);margin-top:6px}.b i{display:block;height:100%;background:var(--feu)}li p{margin:2px 0 0}
+@media(max-width:600px){li{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<video controls playsinline loop preload="metadata" poster="affiche.jpg" src="test-ak.mp4"></video>
+<main><h1>Recharger pendant qu'ils arrivent</h1>
+<p>Plan test de 5,7 secondes, filmé dans le jeu à vitesse réelle. La recharge est celle de TaCZ, sans retouche. La lampe grésille et chaque éclair montre la horde plus près. À regarder avec le son.</p>
+<p class="d">Pour que l'on voie les zombies, j'ai réduit la fumée des tirs pendant le tournage. Les sons viennent du jeu, sauf le souffle, le grondement et le grésillement de la lampe, que j'ai fabriqués.</p>
+<h2>La vidéo de 30 secondes</h2><p>Plus aucun carton noir ni texte. Une seule fuite, sans pause : chaque arme sert parce que la précédente est vide.</p><ol id="l"></ol></main>
+<script>{const P=[
+[0,3,"Le couloir","Hôpital, lampes en panne. On avance, on n'entend que le souffle. Un éclair montre des silhouettes au fond."],
+[3,8.5,"AK-47 : la recharge sous pression","Le plan test ci-dessus. Trois tirs, chargeur vide, la horde avance pendant toute la recharge."],
+[8.5,12,"Glock 17 : on recule","L'AK est vide, on sort le pistolet en marchant à reculons. Les visages ne sont éclairés que par les tirs."],
+[12,17,"M870 : cartouche par cartouche","Appartement de Mamoudzou, la nuit. Les cartouches entrent une à une, un zombie tourne l'angle avant la dernière."],
+[17,20,"Le noir","La lampe meurt. Souffle et cœur seulement. Au retour de la lumière, un visage est à un mètre."],
+[20,26,"M249 : la rue","Dehors, nuit, pluie et brouillard. Une longue rafale éclaire la horde par à-coups, il y en a toujours derrière."],
+[26,30,"Vide","Clic. Plus de balles, plus le temps de recharger. Ils arrivent de tous les côtés, coupe nette sur le contact."]];
+const s=x=>"0:"+String(Math.floor(x)).padStart(2,"0")+(x%1?",5":"");
+document.getElementById("l").innerHTML=P.map(([a,b,t,d])=>`<li><span class="t">${s(a)} à ${s(b)}</span><div><b>${t}</b><p>${d}</p></div><div class="b"><i style="margin-left:${a/30*100}%;width:${(b-a)/30*100}%"></i></div></li>`).join("")}</script></body></html>

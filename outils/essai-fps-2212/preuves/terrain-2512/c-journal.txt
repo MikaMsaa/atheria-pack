@@ -1,0 +1,291 @@
+﻿07:12:36 fichier de test pose : kubejs\client_scripts\atheria_reglages_imposes.js
+07:12:36 fichier de test pose : kubejs\client_scripts\zz_son_2412.js (nouveau)
+07:12:36 options Java de l'essai : -Datheria.intro.solo=true -Datheria.relance=true -Datheria.recit.debug=true
+07:12:36 lancement partie sur Atheria-test-beta (Prism PID 23680), RAM libre 8342 Mo
+07:12:47 jeu PID 6108 a 11 s
+07:14:03 T+87s ecran  -> net.minecraft.client.gui.screens.GenericMessageScreen (?)
+07:14:30 JALON moteur son (menu) a 114 s
+07:15:07 JALON chargement du monde a 151 s
+07:15:11 T+155s SON demande 1798168511290 atheria_accueil:chargement_musique
+07:15:11 T+155s ecran net.minecraft.client.gui.screens.GenericMessageScreen -> net.minecraft.client.gui.screens.LevelLoadingScreen (?)
+07:15:11 T+155s SON joue 1798168511297 atheria_accueil:chargement_musique (+7 ms)
+07:15:24 T+168s ecran net.minecraft.client.gui.screens.LevelLoadingScreen -> net.minecraft.client.gui.screens.ReceivingLevelScreen (2408.5 66.0 -2759.5)
+07:15:24 T+168s coeur 2408.5 66.0 -2759.5 ecran net.minecraft.client.gui.screens.ReceivingLevelScreen i/s 37 ordre -1 reste 0
+07:15:25 TAS utilise 3556 Mo ; processus 7974 Mo ; RAM libre 139 Mo
+07:15:25 T+170s ordre 0 recu, 302 actions
+07:15:25 T+170s PASSE ARRIVEE-2512-C : joueur neuf (arrivee normale), Bakoutoubo sur place, camera des dialogues (debug Recit), Rayek, mort, Longoni
+07:15:25 T+170s js -> canal serveur pret : true
+07:15:26 T+170s SON fini 1798168526637 atheria_accueil:chargement_musique apres 15.3 s
+07:15:27 T+171s ecran net.minecraft.client.gui.screens.ReceivingLevelScreen -> - (2408.5 66.0 -2759.5)
+07:15:34 T+178s coeur 2408.5 66.0 -2759.5 ecran - i/s 11 ordre 0 reste 299
+07:15:37 T+181s js -> tags client  mode SURVIVAL
+07:15:37 T+181s ETAT 2408.5 66.0 -2759.5 vue 62 0 vie 20.0 main 1 atheria:carnet_survivant ecran - i/s 4 monture - vise BLOCK infectes 0
+07:15:37 T+181s IMAGE C-00-arrivee-00
+07:15:44 T+188s coeur 2408.5 66.0 -2759.5 ecran - i/s 21 ordre 0 reste 295
+07:15:54 T+198s coeur 2408.5 66.0 -2759.5 ecran - i/s 24 ordre 0 reste 295
+07:16:01 T+206s ETAT 2408.5 66.0 -2759.5 vue 62 0 vie 20.0 main 1 atheria:carnet_survivant ecran - i/s 39 monture - vise BLOCK infectes 0
+07:16:01 T+206s IMAGE C-00-arrivee-01
+07:16:04 T+208s coeur 2408.5 66.0 -2759.5 ecran - i/s 54 ordre 0 reste 292
+07:16:14 T+218s coeur 2408.5 66.0 -2759.5 ecran - i/s 68 ordre 0 reste 292
+07:16:17 T+221s ecran - -> org.mateof24.conditionalvideos.video.VideoPlaybackScreen (2408.5 66.0 -2759.5)
+07:16:24 T+228s coeur 2408.5 66.0 -2759.5 ecran org.mateof24.conditionalvideos.video.VideoPlaybackScreen i/s 65 ordre 0 reste 292
+07:16:26 TAS utilise 3436 Mo ; processus 6772 Mo ; RAM libre 1259 Mo
+07:16:27 T+231s ETAT 2408.5 66.0 -2759.5 vue 62 0 vie 20.0 main 1 atheria:carnet_survivant ecran org.mateof24.conditionalvideos.video.VideoPlaybackScreen i/s 58 monture - vise BLOCK infectes 0
+07:16:27 T+231s IMAGE C-00-arrivee-02
+07:16:34 T+238s coeur 2408.5 66.0 -2759.5 ecran org.mateof24.conditionalvideos.video.VideoPlaybackScreen i/s 61 ordre 0 reste 289
+07:16:44 T+248s coeur 2408.5 66.0 -2759.5 ecran org.mateof24.conditionalvideos.video.VideoPlaybackScreen i/s 64 ordre 0 reste 289
+07:16:52 T+256s ETAT 2408.5 66.0 -2759.5 vue 62 0 vie 20.0 main 1 atheria:carnet_survivant ecran org.mateof24.conditionalvideos.video.VideoPlaybackScreen i/s 69 monture - vise BLOCK infectes 0
+07:16:52 T+256s IMAGE C-00-arrivee-03
+07:16:54 T+258s coeur 2408.5 66.0 -2759.5 ecran org.mateof24.conditionalvideos.video.VideoPlaybackScreen i/s 60 ordre 0 reste 286
+07:17:04 T+268s coeur 2408.5 66.0 -2759.5 ecran org.mateof24.conditionalvideos.video.VideoPlaybackScreen i/s 72 ordre 0 reste 286
+07:17:14 T+278s coeur 2408.5 66.0 -2759.5 ecran org.mateof24.conditionalvideos.video.VideoPlaybackScreen i/s 76 ordre 0 reste 286
+07:17:16 T+280s ETAT 2408.5 66.0 -2759.5 vue 62 0 vie 20.0 main 1 atheria:carnet_survivant ecran org.mateof24.conditionalvideos.video.VideoPlaybackScreen i/s 77 monture - vise BLOCK infectes 0
+07:17:16 T+280s IMAGE C-00-arrivee-04
+07:17:24 T+288s coeur 2408.5 66.0 -2759.5 ecran org.mateof24.conditionalvideos.video.VideoPlaybackScreen i/s 83 ordre 0 reste 283
+07:17:27 TAS utilise 3811 Mo ; processus 6093 Mo ; RAM libre 1872 Mo
+07:17:34 T+298s coeur 2408.5 66.0 -2759.5 ecran org.mateof24.conditionalvideos.video.VideoPlaybackScreen i/s 75 ordre 0 reste 283
+07:17:41 T+305s ecran org.mateof24.conditionalvideos.video.VideoPlaybackScreen -> - (2408.5 66.0 -2759.5)
+07:17:41 T+305s SON demande 1798168660653 atheria:musique.fond.one_more_day
+07:17:41 T+305s SON joue 1798168660690 atheria:musique.fond.one_more_day (+37 ms)
+07:17:41 T+306s ETAT 2408.5 66.0 -2759.5 vue 70 0 vie 20.0 main 1 atheria:carnet_survivant ecran - i/s 40 monture - vise BLOCK infectes 0
+07:17:41 T+306s IMAGE C-00-arrivee-05
+07:17:44 T+308s coeur 2408.5 66.0 -2759.5 ecran - i/s 74 ordre 0 reste 280
+07:17:54 T+318s coeur 2408.5 66.0 -2759.5 ecran - i/s 31 ordre 0 reste 280
+07:18:04 T+328s coeur 2408.5 66.0 -2759.5 ecran - i/s 69 ordre 0 reste 280
+07:18:07 T+331s js -> tags client  mode SURVIVAL
+07:18:07 T+331s ETAT 2408.5 66.0 -2759.5 vue -90 21 vie 20.0 main 1 atheria:carnet_survivant ecran - i/s 65 monture - vise BLOCK infectes 0
+07:18:07 T+331s IMAGE C-01-avant-sortie
+07:18:09 T+333s ecran - -> fr.atheria.recit.client.EcranDialogue (2410.9 66.0 -2759.5)
+07:18:11 T+335s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 54 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:11 T+335s IMAGE C-02-sortie-case
+07:18:13 T+337s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 83 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:13 T+337s IMAGE C-03-sortie-3s
+07:18:14 T+339s ENTITES {"minecraft:player":1.0,"easy_npc:humanoid«Bakoutoubo»":1.0,"mts:builder_existing":1.0,"mts:builder_rendering":1.0,"atheria_accueil:chien_guide":1.0}
+07:18:14 T+339s touche ecran true
+07:18:15 T+339s coeur 2411.1 66.0 -2759.5 ecran fr.atheria.recit.client.EcranDialogue i/s 83 ordre 0 reste 264
+07:18:16 T+340s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 87 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:16 T+340s IMAGE C-10-bakou-00
+07:18:17 T+341s touche ecran true
+07:18:18 T+342s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 57 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:18 T+342s touche ecran true
+07:18:21 T+345s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 73 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:21 T+345s IMAGE C-10-bakou-02
+07:18:22 T+347s touche ecran true
+07:18:23 T+347s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 69 monture - vise BLOCK infectes 0
+07:18:23 T+347s touche ecran true
+07:18:25 T+349s coeur 2411.1 66.0 -2759.5 ecran fr.atheria.recit.client.EcranDialogue i/s 78 ordre 0 reste 250
+07:18:26 T+350s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 72 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:26 T+350s IMAGE C-10-bakou-04
+07:18:28 T+352s touche ecran true
+07:18:29 TAS utilise 3450 Mo ; processus 6024 Mo ; RAM libre 1734 Mo
+07:18:29 T+353s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 76 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:29 T+353s touche ecran true
+07:18:31 T+355s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 86 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:31 T+355s IMAGE C-10-bakou-06
+07:18:32 T+356s touche ecran true
+07:18:34 T+358s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 81 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:34 T+358s touche ecran true
+07:18:34 T+358s coeur 2411.1 66.0 -2759.5 ecran fr.atheria.recit.client.EcranDialogue i/s 83 ordre 0 reste 236
+07:18:37 T+361s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 93 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:37 T+361s IMAGE C-10-bakou-08
+07:18:38 T+362s touche ecran true
+07:18:39 T+363s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 80 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:39 T+363s touche ecran true
+07:18:41 T+365s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 90 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:41 T+366s IMAGE C-10-bakou-10
+07:18:43 T+367s touche ecran true
+07:18:44 T+368s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 91 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:44 T+368s touche ecran true
+07:18:45 T+369s coeur 2411.1 66.0 -2759.5 ecran fr.atheria.recit.client.EcranDialogue i/s 92 ordre 0 reste 222
+07:18:46 T+370s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 92 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:46 T+370s IMAGE C-10-bakou-12
+07:18:48 T+372s touche ecran true
+07:18:49 T+373s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 62 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:49 T+373s touche ecran true
+07:18:51 T+375s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 83 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:51 T+375s IMAGE C-10-bakou-14
+07:18:53 T+377s touche ecran true
+07:18:54 T+378s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 87 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:54 T+378s touche ecran true
+07:18:55 T+379s coeur 2411.1 66.0 -2759.5 ecran fr.atheria.recit.client.EcranDialogue i/s 92 ordre 0 reste 208
+07:18:57 T+381s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 92 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:57 T+381s IMAGE C-10-bakou-16
+07:18:58 T+382s touche ecran true
+07:18:59 T+383s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 82 monture - vise ENTITY Bakoutoubo infectes 0
+07:18:59 T+383s touche ecran true
+07:18:59 T+383s ecran fr.atheria.recit.client.EcranDialogue -> - (2411.1 66.0 -2759.5)
+07:19:04 T+388s ETAT 2411.1 66.0 -2759.5 vue -29 -18 vie 20.0 main 1 atheria:carnet_survivant ecran - i/s 88 monture - vise MISS infectes 0
+07:19:04 T+388s IMAGE C-11-apres-bakou
+07:19:06 T+390s js -> tags client  mode SURVIVAL
+07:19:06 T+390s js -> serveur : tp @p 2459.5 69 -2897.5 160 0
+07:19:06 T+390s srv tp @p 2459.5 69 -2897.5 160 0
+07:19:07 T+391s coeur 2459.5 69.0 -2897.5 ecran - i/s 88 ordre 0 reste 196
+07:19:11 T+395s js -> iris recharge
+07:19:15 T+399s coeur 2459.5 69.0 -2897.5 ecran - i/s 33 ordre 0 reste 194
+07:19:19 T+403s ecran - -> fr.atheria.recit.client.EcranCinematique (2459.5 69.0 -2897.5)
+07:19:21 T+405s ETAT 2459.5 69.0 -2897.5 vue 160 0 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranCinematique i/s 31 monture - vise MISS infectes 0
+07:19:21 T+405s IMAGE C-20-route-rayek
+07:19:23 T+408s ETAT 2459.5 69.0 -2897.5 vue 160 0 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranCinematique i/s 34 monture - vise MISS infectes 0
+07:19:23 T+408s IMAGE C-21-appel-00
+07:19:26 T+410s coeur 2459.5 69.0 -2897.5 ecran fr.atheria.recit.client.EcranCinematique i/s 41 ordre 0 reste 188
+07:19:26 T+410s ETAT 2459.5 69.0 -2897.5 vue 160 0 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranCinematique i/s 52 monture - vise MISS infectes 0
+07:19:26 T+410s IMAGE C-21-appel-01
+07:19:28 T+412s ecran fr.atheria.recit.client.EcranCinematique -> - (2459.5 69.0 -2897.5)
+07:19:29 TAS utilise 3964 Mo ; processus 5835 Mo ; RAM libre 1844 Mo
+07:19:30 T+414s ETAT 2459.5 69.0 -2897.5 vue 160 0 vie 20.0 main 1 atheria:carnet_survivant ecran - i/s 40 monture - vise MISS infectes 0
+07:19:30 T+414s IMAGE C-21-appel-02
+07:19:33 T+417s ETAT 2459.5 69.0 -2897.5 vue 160 0 vie 20.0 main 1 atheria:carnet_survivant ecran - i/s 34 monture - vise MISS infectes 0
+07:19:33 T+417s IMAGE C-21-appel-03
+07:19:35 T+419s coeur 2459.5 69.0 -2897.5 ecran - i/s 29 ordre 0 reste 179
+07:19:36 T+420s ETAT 2459.5 69.0 -2897.5 vue 160 0 vie 20.0 main 1 atheria:carnet_survivant ecran - i/s 36 monture - vise MISS infectes 0
+07:19:36 T+420s IMAGE C-21-appel-04
+07:19:38 T+422s js -> serveur : tp @p 2479.5 66 -2946.5 180 8
+07:19:38 T+422s srv tp @p 2479.5 66 -2946.5 180 8
+07:19:40 T+424s js -> iris recharge
+07:19:40 T+424s ecran - -> fr.atheria.recit.client.EcranDialogue (2479.5 66.0 -2946.5)
+07:19:44 T+428s ETAT 2479.5 66.0 -2946.5 vue -145 -1 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 17 monture - vise MISS infectes 0
+07:19:44 T+428s IMAGE C-22-devant-rayek
+07:19:46 T+430s touche ecran true
+07:19:46 T+430s coeur 2479.5 66.0 -2946.5 ecran fr.atheria.recit.client.EcranDialogue i/s 17 ordre 0 reste 169
+07:19:47 T+431s touche ecran false
+07:19:48 T+432s ETAT 2479.5 66.0 -2946.5 vue -145 -1 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 41 monture - vise MISS infectes 0
+07:19:48 T+432s IMAGE C-23-rayek-00
+07:19:50 T+434s touche ecran true
+07:19:51 T+435s touche ecran false
+07:19:51 T+435s ETAT 2479.5 66.0 -2946.5 vue -145 -1 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranDialogue i/s 11 monture - vise MISS infectes 0
+07:19:51 T+435s touche ecran true
+07:19:54 T+438s touche ecran false
+07:19:54 T+439s ecran fr.atheria.recit.client.EcranDialogue -> fr.atheria.recit.client.EcranCinematique (2485.5 66.0 -2952.5)
+07:19:54 T+439s coeur 2485.5 66.0 -2952.5 ecran fr.atheria.recit.client.EcranCinematique i/s 37 ordre 0 reste 156
+07:19:55 T+439s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranCinematique i/s 37 monture - vise ENTITY Brigadier Rayek infectes 0
+07:19:55 T+439s IMAGE C-23-rayek-02
+07:19:57 T+441s touche ecran true
+07:19:57 T+441s touche ecran true
+07:19:59 T+443s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranCinematique i/s 30 monture - vise MISS infectes 0
+07:19:59 T+443s touche ecran true
+07:20:01 T+445s touche ecran true
+07:20:02 T+446s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranCinematique i/s 36 monture - vise MISS infectes 0
+07:20:02 T+446s IMAGE C-23-rayek-04
+07:20:04 T+448s touche ecran true
+07:20:04 T+449s touche ecran true
+07:20:04 T+449s coeur 2485.5 66.0 -2952.5 ecran fr.atheria.recit.client.EcranCinematique i/s 38 ordre 0 reste 139
+07:20:06 T+450s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranCinematique i/s 41 monture - vise MISS infectes 0
+07:20:06 T+450s touche ecran true
+07:20:08 T+452s touche ecran true
+07:20:10 T+454s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranCinematique i/s 45 monture - vise MISS infectes 0
+07:20:10 T+454s IMAGE C-23-rayek-06
+07:20:11 T+455s touche ecran true
+07:20:12 T+456s touche ecran true
+07:20:13 T+457s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranCinematique i/s 45 monture - vise MISS infectes 0
+07:20:13 T+457s touche ecran true
+07:20:15 T+459s coeur 2485.5 66.0 -2952.5 ecran fr.atheria.recit.client.EcranCinematique i/s 43 ordre 0 reste 125
+07:20:15 T+459s touche ecran true
+07:20:17 T+461s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranCinematique i/s 50 monture - vise MISS infectes 0
+07:20:17 T+461s IMAGE C-23-rayek-08
+07:20:18 T+462s touche ecran true
+07:20:19 T+463s SON demande 1798168818441 minecraft:ui.toast.challenge_complete
+07:20:19 T+463s ecran fr.atheria.recit.client.EcranCinematique -> - (2485.5 66.0 -2952.5)
+07:20:19 T+463s SON joue 1798168818443 minecraft:ui.toast.challenge_complete (+2 ms)
+07:20:20 T+465s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran - i/s 33 monture - vise MISS infectes 0
+07:20:24 T+468s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran - i/s 24 monture - vise MISS infectes 0
+07:20:24 T+468s IMAGE C-23-rayek-10
+07:20:26 T+471s coeur 2485.5 66.0 -2952.5 ecran - i/s 36 ordre 0 reste 108
+07:20:26 T+471s SON fini 1798168825304 minecraft:ui.toast.challenge_complete apres 6.9 s
+07:20:26 T+471s ecran - -> fr.atheria.accueil.client.PhotoEcran (2485.5 66.0 -2952.5)
+07:20:27 T+471s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.accueil.client.PhotoEcran i/s 25 monture - vise MISS infectes 0
+07:20:27 T+471s touche ecran false
+07:20:29 TAS utilise 4038 Mo ; processus 6119 Mo ; RAM libre 1734 Mo
+07:20:30 T+474s touche ecran false
+07:20:31 T+475s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.accueil.client.PhotoEcran i/s 33 monture - vise MISS infectes 0
+07:20:31 T+475s IMAGE C-23-rayek-12
+07:20:32 T+476s touche ecran false
+07:20:33 T+477s ecran fr.atheria.accueil.client.PhotoEcran -> fr.atheria.accueil.client.CarteEcran (2485.5 66.0 -2952.5)
+07:20:33 T+477s touche ecran false
+07:20:35 T+479s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.accueil.client.CarteEcran i/s 37 monture - vise MISS infectes 0
+07:20:35 T+479s touche ecran false
+07:20:35 T+479s coeur 2485.5 66.0 -2952.5 ecran fr.atheria.accueil.client.CarteEcran i/s 37 ordre 0 reste 92
+07:20:37 T+481s touche ecran false
+07:20:38 T+482s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.accueil.client.CarteEcran i/s 29 monture - vise MISS infectes 0
+07:20:38 T+482s IMAGE C-23-rayek-14
+07:20:39 T+483s touche ecran false
+07:20:41 T+485s touche ecran false
+07:20:42 T+486s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.accueil.client.CarteEcran i/s 35 monture - vise MISS infectes 0
+07:20:42 T+486s touche ecran false
+07:20:44 T+488s touche ecran false
+07:20:45 T+489s coeur 2485.5 66.0 -2952.5 ecran fr.atheria.accueil.client.CarteEcran i/s 39 ordre 0 reste 79
+07:20:46 T+490s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.accueil.client.CarteEcran i/s 38 monture - vise MISS infectes 0
+07:20:46 T+490s IMAGE C-23-rayek-16
+07:20:46 T+491s touche ecran false
+07:20:47 T+491s touche ecran false
+07:20:49 T+493s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.accueil.client.CarteEcran i/s 32 monture - vise MISS infectes 0
+07:20:49 T+493s touche ecran false
+07:20:51 T+495s touche ecran false
+07:20:53 T+497s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.accueil.client.CarteEcran i/s 36 monture - vise MISS infectes 0
+07:20:53 T+497s IMAGE C-23-rayek-18
+07:20:54 T+498s touche ecran false
+07:20:55 T+499s touche ecran false
+07:20:55 T+499s coeur 2485.5 66.0 -2952.5 ecran fr.atheria.accueil.client.CarteEcran i/s 23 ordre 0 reste 62
+07:20:56 T+500s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.accueil.client.CarteEcran i/s 33 monture - vise MISS infectes 0
+07:21:01 T+505s IMAGE C-24-apres-rayek
+07:21:03 T+507s ecran fr.atheria.accueil.client.CarteEcran -> - (2485.5 66.0 -2952.5)
+07:21:04 T+508s js -> tags client  mode SURVIVAL
+07:21:04 T+508s ETAT 2485.5 66.0 -2952.5 vue 99 -15 vie 20.0 main 1 atheria:carnet_survivant ecran - i/s 36 monture - vise MISS infectes 0
+07:21:04 T+508s js -> serveur : kill @p
+07:21:04 T+508s srv kill @p
+07:21:05 T+509s ecran - -> fr.atheria.hud.Mort (2485.5 66.0 -2952.5)
+07:21:05 T+509s coeur 2485.5 66.0 -2952.5 ecran fr.atheria.hud.Mort i/s 14 ordre 0 reste 53
+07:21:07 T+511s IMAGE C-30-mort
+07:21:10 T+514s ecran fr.atheria.hud.Mort -> net.minecraft.client.gui.screens.ReceivingLevelScreen (2411.5 66.0 -2759.5)
+07:21:10 T+514s ecran net.minecraft.client.gui.screens.ReceivingLevelScreen -> - (2411.5 66.0 -2759.5)
+07:21:15 T+519s coeur 2411.5 66.0 -2759.5 ecran - i/s 36 ordre 0 reste 49
+07:21:20 T+524s ETAT 2411.5 66.0 -2759.5 vue -90 0 vie 20.0 main 1 ftbquests:book ecran - i/s 57 monture - vise MISS infectes 0
+07:21:20 T+524s IMAGE C-31-apres-mort
+07:21:21 T+525s ENTITES {"minecraft:player":1.0,"atheria_accueil:chien_guide":1.0,"easy_npc:humanoid«Bakoutoubo»":1.0,"mts:builder_existing":1.0,"mts:builder_rendering":1.0}
+07:21:25 T+529s coeur 2411.5 66.0 -2759.5 ecran - i/s 66 ordre 0 reste 45
+07:21:30 TAS utilise 4295 Mo ; processus 6097 Mo ; RAM libre 1807 Mo
+07:21:30 T+534s IMAGE C-32-apres-mort-10s
+07:21:31 T+535s js -> serveur : tp @p 2367.5 68 -3081.5 180 5
+07:21:31 T+535s srv tp @p 2367.5 68 -3081.5 180 5
+07:21:33 T+537s ecran - -> fr.atheria.recit.client.EcranDialogue (2367.5 68.0 -3081.5)
+07:21:35 T+539s js -> iris recharge
+07:21:35 T+539s coeur 2367.5 68.0 -3081.5 ecran fr.atheria.recit.client.EcranDialogue i/s 0 ordre 0 reste 40
+07:21:46 T+550s coeur 2367.5 68.0 -3081.5 ecran fr.atheria.recit.client.EcranDialogue i/s 53 ordre 0 reste 40
+07:21:50 T+554s ETAT 2367.5 68.0 -3081.5 vue -180 -1 vie 20.0 main 1 ftbquests:book ecran fr.atheria.recit.client.EcranDialogue i/s 52 monture - vise MISS infectes 0
+07:21:50 T+554s IMAGE C-40-longoni-mze
+07:21:56 T+560s coeur 2367.5 68.0 -3081.5 ecran fr.atheria.recit.client.EcranDialogue i/s 57 ordre 0 reste 37
+07:22:00 T+564s IMAGE C-41-longoni-10s
+07:22:01 T+565s clic droit sur MISS : -
+07:22:03 T+567s ETAT 2367.5 68.0 -3081.5 vue -180 -1 vie 20.0 main 1 ftbquests:book ecran fr.atheria.recit.client.EcranDialogue i/s 51 monture - vise MISS infectes 0
+07:22:03 T+567s IMAGE C-42-mze-clic
+07:22:04 T+569s touche ecran true
+07:22:05 T+569s coeur 2367.5 68.0 -3081.5 ecran fr.atheria.recit.client.EcranDialogue i/s 54 ordre 0 reste 30
+07:22:05 T+569s ETAT 2367.5 68.0 -3081.5 vue -180 -1 vie 20.0 main 1 ftbquests:book ecran fr.atheria.recit.client.EcranDialogue i/s 54 monture - vise MISS infectes 0
+07:22:05 T+569s IMAGE C-43-mze-00
+07:22:06 T+571s touche ecran true
+07:22:08 T+572s ETAT 2367.5 68.0 -3081.5 vue -180 -1 vie 20.0 main 1 ftbquests:book ecran fr.atheria.recit.client.EcranDialogue i/s 55 monture - vise MISS infectes 0
+07:22:08 T+572s touche ecran true
+07:22:11 T+575s ETAT 2367.5 68.0 -3081.5 vue -180 -1 vie 20.0 main 1 ftbquests:book ecran fr.atheria.recit.client.EcranDialogue i/s 40 monture - vise MISS infectes 0
+07:22:11 T+575s IMAGE C-43-mze-02
+07:22:12 T+576s touche ecran true
+07:22:13 T+577s ETAT 2367.5 68.0 -3081.5 vue -180 -1 vie 20.0 main 1 ftbquests:book ecran fr.atheria.recit.client.EcranDialogue i/s 52 monture - vise MISS infectes 0
+07:22:13 T+577s touche ecran true
+07:22:16 T+580s coeur 2367.5 68.0 -3081.5 ecran fr.atheria.recit.client.EcranDialogue i/s 54 ordre 0 reste 16
+07:22:16 T+580s ETAT 2367.5 68.0 -3081.5 vue -180 -1 vie 20.0 main 1 ftbquests:book ecran fr.atheria.recit.client.EcranDialogue i/s 54 monture - vise MISS infectes 0
+07:22:16 T+580s IMAGE C-43-mze-04
+07:22:17 T+581s touche ecran true
+07:22:18 T+582s ETAT 2367.5 68.0 -3081.5 vue -180 -1 vie 20.0 main 1 ftbquests:book ecran fr.atheria.recit.client.EcranDialogue i/s 59 monture - vise MISS infectes 0
+07:22:18 T+582s touche ecran true
+07:22:19 T+583s SON fini 1798168939302 atheria:musique.fond.one_more_day apres 278.6 s
+07:22:21 T+585s ETAT 2367.5 68.0 -3081.5 vue -180 -1 vie 20.0 main 1 ftbquests:book ecran fr.atheria.recit.client.EcranDialogue i/s 57 monture - vise MISS infectes 0
+07:22:21 T+585s IMAGE C-43-mze-06
+07:22:22 T+586s touche ecran true
+07:22:23 T+587s ETAT 2367.5 68.0 -3081.5 vue -180 -1 vie 20.0 main 1 ftbquests:book ecran fr.atheria.recit.client.EcranDialogue i/s 50 monture - vise MISS infectes 0
+07:22:23 T+587s touche ecran true
+07:22:23 T+587s js -> tags client atheria_intro_vue,bakoutoubo_rencontre,q_ch1_checkpoint mode SURVIVAL
+07:22:23 T+587s PASSE C fin
+07:22:23 T+587s FIN
+07:22:31 jeu quitte proprement
+07:22:33 fichier d'origine remis : kubejs\client_scripts\atheria_reglages_imposes.js
+07:22:33 fichier de test retire (range dans la passe) : kubejs\client_scripts\zz_son_2412.js
+07:22:33 RESULTAT fini ; jalons moteur son (menu)=114s, chargement du monde=151s
+07:22:33 FIN_PILOTE

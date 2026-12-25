@@ -1,0 +1,68 @@
+ * [15:00:51] [INFO] [TEST SONS] creation du monde test-sons
+   [15:01:10] [INFO] [TEST SONS] SON atheria_accueil:chargement_musique MUSIC | 0 0 0
+ * [15:01:23] [INFO] [Atheria sons] ambiance : aucune -> refuge
+ * [15:01:24] [INFO] [TEST SONS] monde rejoint en 33.2 s
+   [15:01:24] [INFO] [TEST SONS] SON atheria:ile.chien AMBIENT | 2440 69 -2773
+ * [15:01:24] [INFO] [Atheria sons] musique de fond (refuge) : atheria:musique.fond.one_more_day
+   [15:01:24] [INFO] [TEST SONS] SON atheria:musique.fond.one_more_day MUSIC | 0 0 0
+ * [15:01:24] [INFO] [TEST SONS] MUSIQUE DEBUT fond atheria:musique.fond.one_more_day fichier minecraft:music/game/one_more_day
+   [15:01:25] [INFO] [TEST SONS] SON atheria:ile.chien AMBIENT | 2440 69 -2773
+
+## [15:01:34] [INFO] [TEST SONS] etape 1 : PREP cycle coupe -> /gamerule doDaylightCycle false | pos 2418 66 -2758 heure 406
+
+## [15:01:35] [INFO] [TEST SONS] etape 2 : PREP meteo coupee -> /gamerule doWeatherCycle false | pos 2418 66 -2758 heure 420
+
+## [15:01:36] [INFO] [TEST SONS] etape 3 : PREP pas d apparition naturelle -> /gamerule doMobSpawning false | pos 2418 66 -2758 heure 434
+
+## [15:01:37] [INFO] [TEST SONS] etape 4 : PREP temps clair -> /weather clear | pos 2418 66 -2758 heure 447
+
+## [15:01:38] [INFO] [TEST SONS] etape 5 : PREP jour -> /time set 3000 | pos 2418 66 -2758 heure 460
+
+## [15:01:39] [INFO] [TEST SONS] etape 6 : PREP controle de Rayek passe -> /tag @s add q_ch1_checkpoint | pos 2418 66 -2758 heure 3007
+
+## [15:01:40] [INFO] [TEST SONS] etape 7 : ETAPE 6 survie -> /gamemode survival | pos 2418 66 -2758 heure 3020
+
+## [15:01:41] [INFO] [TEST SONS] etape 8 : ETAPE 6 Majicavo -> /tp @s 2450 70 -1950 | pos 2418 66 -2758 heure 3033
+ * [15:01:44] [INFO] [Atheria sons] ambiance : refuge -> ruines
+ * [15:01:44] [INFO] [Atheria sons] signal : decouverte
+   [15:01:44] [INFO] [TEST SONS] SON atheria:signal.decouverte MUSIC | 0 0 0
+
+## [15:01:56] [INFO] [TEST SONS] etape 9 : COUPURES creatif -> /gamemode creative | pos 2451 66 -1950 heure 3233
+
+## [15:01:57] [INFO] [TEST SONS] etape 10 : COUPURES Longoni -> /tp @s 2470 67 -3010 | pos 2451 66 -1950 heure 3247
+ * [15:01:59] [INFO] [Atheria sons] ambiance : ruines -> refuge
+
+## [15:02:03] [INFO] [TEST SONS] etape 11 : COUPURES musique laissee seule 150 s -> /stopsound @s music | pos 2471 66 -3010 heure 3327
+ * [15:02:03] [INFO] [TEST SONS] MUSIQUE FIN fond atheria:musique.fond.one_more_day apres 38.9 s
+ * [15:02:11] [INFO] [Atheria sons] musique de fond (refuge) : atheria:musique.fond.a_familiar_room
+   [15:02:11] [INFO] [TEST SONS] SON atheria:musique.fond.a_familiar_room MUSIC | 0 0 0
+ * [15:02:12] [INFO] [TEST SONS] MUSIQUE DEBUT fond atheria:musique.fond.a_familiar_room fichier minecraft:music/game/a_familiar_room
+ * [15:04:33] [INFO] [TEST SONS] fin du test, sortie
+
+===== COMPTES PAR ETAPE
+- (avant) {'spore:once_here': 1, 'atheria_accueil:chargement_musique': 1, 'atheria:ambiance.refuge': 2, 'atheria:ile.chien': 2, 'atheria:musique.fond.one_more_day': 1}
+- PREP cycle coupe {'atheria:ui.radio': 1}
+- PREP meteo coupee {'atheria:ui.radio': 1}
+- PREP pas d apparition naturelle {'atheria:ui.radio': 1}
+- PREP temps clair {'atheria:ui.radio': 1}
+- PREP jour {}
+- PREP controle de Rayek passe {'atheria:ui.radio': 1}
+- ETAPE 6 survie {'atheria:ui.radio': 1}
+- ETAPE 6 Majicavo {'atheria:ui.radio': 1, 'atheria:ambiance.refuge': 1, 'atheria:ambiance.ruines': 2, 'atheria:signal.decouverte': 1}
+- COUPURES creatif {'atheria:ui.radio': 1}
+- COUPURES Longoni {'atheria:ui.radio': 1, 'atheria:ambiance.refuge': 1, 'atheria:vie.radio': 1}
+- COUPURES musique laissee seule 150 s {'atheria:ui.radio': 1, 'atheria:ambiance.refuge': 16, 'atheria:vie.garde': 2, 'atheria:musique.fond.a_familiar_room': 1, 'atheria:vie.bois': 25, 'atheria:vie.radio': 3, 'atheria:vie.parle': 1}
+
+===== startup : 0 avertissements/erreurs nouveaux
+
+===== client : 0 avertissements/erreurs nouveaux
+
+===== server : 8 avertissements/erreurs nouveaux
+x1 [15:01:43] [WARN] [Atheria habitants] majicavo : fouille_11 ÉCARTÉ (aucune place libre à 6 blocs de 2487 71 -2044)
+x4 [15:01:43] [WARN] [Atheria habitants] majicavo : magasin_01 déplacé de 2424 68 -1994 vers 2423 66 -1995
+x4 [15:01:59] [WARN] [Atheria habitants] longoni : abri_04 déplacé de 2420 68 -3065 vers 2419 66 -3066
+x8 [15:01:59] [WARN] [Atheria habitants] longoni : caserne_01 déplacé de 2426 68 -3065 vers 2425 66 -3066
+x4 [15:01:59] [WARN] [Atheria habitants] longoni : eau_02 déplacé de 2428 66 -2925 vers 2428 68 -2926
+x2 [15:01:59] [WARN] [Atheria habitants] longoni : r_allee_d_03 déplacé de 2422 67 -2995 vers 2421 66 -2996
+x4 [15:01:59] [WARN] [Atheria habitants] longoni : r_garnison_05 déplacé de 2422 67 -3037 vers 2421 66 -3038
+x2 [15:01:59] [WARN] [Atheria habitants] longoni : sas_01 déplacé de 2419 67 -2958 vers 2418 66 -2959

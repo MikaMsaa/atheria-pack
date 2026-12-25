@@ -1,0 +1,26 @@
+{
+ "fil": "sons",
+ "type": "script",
+ "verrou": "file",
+ "client": true,
+ "ram_mo": 6000,
+ "priorite": 6,
+ "attente_max_min": 300,
+ "nom": "sons-2512-g3",
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\sons\\test-sons\\essai-2512\\jeu-sons-2512.ps1",
+ "arguments": [
+  "-Ordres",
+  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\sons\\test-sons\\essai-2512\\ordres-sons-2512.json",
+  "-MaxMin",
+  "16",
+  "-Phase",
+  "autoG3",
+  "-Connexion",
+  "aucun",
+  "-Ticks",
+  "60",
+  "-Nether"
+ ],
+ "duree_max_min": 24,
+ "note": "Essai du son, passe G bis (fil des sons) : le cas G3 refait a la milliseconde (3 fois), memes fichiers que la passe G. Jeu en arriere-plan, son a 1 %, fenetre jamais active."
+}

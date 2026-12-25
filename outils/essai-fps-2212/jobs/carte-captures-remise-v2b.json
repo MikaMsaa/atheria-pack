@@ -1,0 +1,17 @@
+{
+    "nom":  "captures-remise-jour1-v2b",
+    "fil":  "carte",
+    "type":  "script",
+    "verrou":  "file",
+    "client":  true,
+    "ram_mo":  6500,
+    "attente_max_min":  720,
+    "duree_max_min":  90,
+    "priorite":  7,
+    "script":  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\remise-jour1-20261226\\captures-outils\\pilote-remise-v2.ps1",
+    "arguments":  [
+                      "-Instance",
+                      "Atheria-fps-2312-apres"
+                  ],
+    "note":  "23/12 v2, un seul lancement avec shaders : cour de la citerne apres les 4 lampes (meme cadrage que la v1), phare et vues Distant Horizons refaits (camera sous terre en v1), 2 rues eclairees ; monde-test, Atheria-fps-2312-apres (1.1.45, reglages de Mika), fenetre SansFocus hors ecran, instance remise a l identique (md5)"
+}

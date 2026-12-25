@@ -1,0 +1,4 @@
+using System; using System.IO; using ScriptPortal.Vegas;
+public class EntryPoint { public void FromVegas(Vegas vegas) { string H=@"C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\outils\teasing-affiches\pov-armes\vegas_detaille\"; StreamWriter w=new StreamWriter(H+"snap_log.txt"); w.AutoFlush=true; try {
+ vegas.OpenProject(@"C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\trailer\A REGARDER\POV armes V2\Vegas\POV longue V2 DETAILLE.veg"); int v=0; foreach(Media m in vegas.Project.MediaPool) if(m.FilePath.IndexOf("plans_marges")<0&&m.FilePath.IndexOf("sons_detail")<0) { v++; w.WriteLine("ANCIEN MEDIA "+m.FilePath); } w.WriteLine("anciens medias utilises "+v);
+ foreach(int k in new int[]{6,12,20,60,133,134,300,450,600,1000,1440,1446,1447,1448,1700,2000,2600,2604,2700,2780,2900,3040}) vegas.SaveSnapshot(H+"snap_"+k+".png",ImageFileFormat.PNG,Timecode.FromFrames(k)); } catch(Exception x) { w.WriteLine("ERREUR "+x); } w.WriteLine("FIN"); w.Close(); } }

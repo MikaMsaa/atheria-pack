@@ -1,0 +1,68 @@
+# ST_PRE v2 (19/12) : groupes de scene_groupe.py dans le decor C37, en memoire seulement. G2_GROUPE=paf|dock|marche
+import sys
+_ici=r'C:/Users/El-Afdal/Desktop/Atheria Zombie Edition/outils/teasing-affiches/blender-stills/factions'
+sys.path.insert(0,_ici)
+exec(compile(open(_ici+'/portrait.py',encoding='utf8').read(),'portrait.py','exec'))
+_choisir=choisir
+def prepare(sc):
+    for pre in [x for x in os.environ.get('FAC_CACHER','').split(',') if x]:
+        for o in sc.objects:
+            if o.name.startswith(pre): o.hide_render=True
+def apres_frame(sc,p):
+    sc.frame_set(p['f']); c=p['places']['coupeur_chef']
+    if 'R' not in ETAT:
+        bpy.context.preferences.view.use_translate_new_dataname=False
+        ETAT['O']=[]; degager2(sc); bpy.context.view_layer.update()
+        # vehicules du decor (et tout ce qui leur est attache : hayon, roues...) retires de la scene en memoire
+        rac=[o for o in sc.objects if o.name.lower().startswith(('pickup','hayon','tailgate','berline','taxi','camion'))]
+        fam=set(rac)|{k for o in rac for k in o.children_recursive}
+        for o in list(fam):
+            for q in list(o.users_collection): q.objects.unlink(o)
+        print('G2 vehicules retires',len(fam),sorted(o.name for o in fam)[:20],flush=True)
+        dd=bpy.context.evaluated_depsgraph_get(); zs=[]
+        for dx in (-2.5,-1,0,1,2.5):
+            for dy in (-1.2,0,1.5):
+                ori=Vector((c[0]+dx,c[1]+dy,1.2))
+                for _ in range(30):
+                    ok,lo,nn,i_,ob,m_=sc.ray_cast(dd,ori,Vector((0,0,-1)),distance=4)
+                    if not ok: break
+                    if not ob.hide_render and nn.z>.7 and max(ob.dimensions.x,ob.dimensions.y)>1.5: zs.append(round(lo.z,3)); break
+                    ori=lo-Vector((0,0,.002))
+        z=sorted(zs)[len(zs)//2]; print('G2 sol',zs,'->',z,flush=True)
+        av=set(bpy.data.objects); import persos as ps, scene_groupe as sg
+        C=sg.config(os.environ['G2_GROUPE']); L={}
+        for f in C['figs']: L.setdefault(f['don'],[]).append(f['fig'])
+        R={d:ps.charger(sc,d,q) for d,q in L.items()}; out=sg.monter(sc,C,R,z=z,ox=c[0],oy=c[1],lac=c[3])
+        neufs=[o for o in bpy.data.objects if o not in av]; ETAT['R']=out; ETAT['O']=neufs
+        class _G:          # compatible avec choisir() : objets a ne pas compter comme obstacles
+            children_recursive=neufs
+        ETAT['G']={'tous':(_G,Vector())}
+        ETAT['PTS']={n:[r.location.x,r.location.y,z,0] for n,r in out.items()}
+        bb=[o for o in neufs if o.type=='MESH' and not o.hide_render]; print('G2 objets',len(neufs),'mailles',len(bb),flush=True)
+        # traversees du decor : objets du decor dont la boite entre dans le volume du groupe
+        ev=bpy.context.evaluated_depsgraph_get(); nn_={o.name for o in neufs}; touche=set()
+        for n,r in out.items():
+            for k in range(12):
+                a=math.radians(30*k); o_=r.location+Vector((0,0,1.0)); ok,lo,nv,i_,ob,m_=sc.ray_cast(ev,o_,Vector((math.cos(a),math.sin(a),0)),distance=.45)
+                if ok and ob.name not in nn_ and not ob.hide_render: touche.add((n,ob.name))
+        print('G2 decor a moins de 45 cm',sorted(touche),flush=True)
+        ETAT['nn']=nn_
+    sc.frame_set(p['f'])
+    if p.get('tele'): _choisir(sc,p,dict(ETAT['PTS'],coupeur_chef=[c[0],c[1],ETAT['PTS'][next(iter(ETAT['PTS']))][2],0]))
+    ev=bpy.context.evaluated_depsgraph_get(); ori=Vector(p['loc']); gene={}
+    for n,r in ETAT['R'].items():          # objet du decor entre la camera et un personnage : retire s'il est petit
+        for h in (.4,1.0,1.6):
+            for _ in range(6):
+                v=r.location+Vector((0,0,h))-ori; ok,lo,nv,i_,ob,m_=sc.ray_cast(ev,ori,v.normalized(),distance=v.length-.4)
+                if not ok or ob.name in ETAT['nn'] : break
+                o=bpy.data.objects.get(ob.name); gene[ob.name]=gene.get(ob.name,0)+1
+                if o is None or max(ob.dimensions)>7 or not o.users_collection: break
+                for q in list(o.users_collection): q.objects.unlink(o)
+                bpy.context.view_layer.update(); ev=bpy.context.evaluated_depsgraph_get()
+    print('G2 devant la camera',p['id'],gene,flush=True)
+    for o in ETAT.pop('LUM',[]): bpy.data.objects.remove(o)
+    ETAT['LUM']=[]; ch=Vector(c[:3])
+    for k,(dx,dy,h,w,col,ta) in enumerate(p.get('lum',[])):
+        l=bpy.data.lights.new('FAC_lum%d'%k,'AREA'); l.energy=w; l.color=col; l.size=ta
+        o=bpy.data.objects.new('FAC_lum%d'%k,l); sc.collection.objects.link(o); o.location=ch+Vector((dx,dy,h)); o.rotation_euler=(ch+Vector((-.3,.5,1.3))-o.location).to_track_quat('-Z','Y').to_euler(); ETAT['LUM'].append(o)
+    bpy.context.view_layer.update()

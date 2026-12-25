@@ -1,0 +1,23 @@
+﻿{
+    "fil":  "essais",
+    "type":  "script",
+    "verrou":  "file",
+    "client":  true,
+    "ram_mo":  4500,
+    "priorite":  5,
+    "attente_max_min":  180,
+    "nom":  "maj-118-windows-2412-l2",
+    "script":  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\essai-fps-2212\\maj-118-2412.ps1",
+    "arguments":  [
+                      "-InactifMin",
+                      "10",
+                      "-RamMin",
+                      "4500",
+                      "-AttenteMax",
+                      "60",
+                      "-Lot",
+                      "lancement-2"
+                  ],
+    "duree_max_min":  50,
+    "note":  "Relancement unique apres correction de mon outil (lancement 1 : lanceur fige pendant la fenetre atheria-maj, releves a et b perdus). Meme essai, guetteur separe."
+}

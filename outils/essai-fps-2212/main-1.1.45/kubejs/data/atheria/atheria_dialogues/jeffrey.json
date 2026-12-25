@@ -1,0 +1,196 @@
+{
+ "pnj": {
+  "nom": "Ichame"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "repos": {
+   "texte": "Tu veux un de mes kwassa ?",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
+    }
+   ]
+  },
+  "debut": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "r_pirogue_ichame"
+      ]
+     },
+     "aller": "pirogue"
+    },
+    {
+     "si": {
+      "tag": [
+       "l_ichame"
+      ]
+     },
+     "aller": "livraison"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_pirogue_ouverte"
+      ]
+     },
+     "aller": "pirogue_prix"
+    },
+    {
+     "aller": "suite_normale"
+    }
+   ]
+  },
+  "suite_normale": {
+   "aiguillage": [
+    {
+     "aller": "repos"
+    }
+   ]
+  },
+  "livraison": {
+   "lignes": [
+    {
+     "texte": "T'as quelque chose pour les Pêcheurs ? Pose ça sur le ponton."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_en_bas"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Livrer ce que j'ai pour les Pêcheurs.",
+     "style": "accepter",
+     "aller": "livraison_ok",
+     "actions": [
+      {
+       "commande": "atheria_remise livrer_ichame {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "aller": "suite_normale",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ]
+  },
+  "livraison_ok": {
+   "texte": "Bien. La mer rend toujours ce qu'on lui donne. Nous aussi.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
+    }
+   ]
+  },
+  "pirogue_prix": {
+   "lignes": [
+    {
+     "texte": "Une pirogue pour Petite-Terre ? 16 poissons séchés et 2 filets. La mer, elle donne rien. Elle prête."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
+    }
+   ],
+   "suite": "suite_normale"
+  },
+  "pirogue": {
+   "lignes": [
+    {
+     "texte": "T'as le poisson et les filets. La mer, elle donne rien. Elle prête. Moi pareil."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_en_bas"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Donner les 16 poissons séchés et les 2 filets.",
+     "style": "accepter",
+     "aller": "pirogue_suite",
+     "actions": [
+      {
+       "commande": "atheria_remise r_pirogue_ichame {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "aller": "pirogue_non",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ]
+  },
+  "pirogue_suite": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "remise_refusee"
+      ]
+     },
+     "aller": "pirogue_trop_tard"
+    },
+    {
+     "aller": "pirogue_ok"
+    }
+   ]
+  },
+  "pirogue_ok": {
+   "texte": "Prends celle du bout du ponton. Petite-Terre, c'est tout au nord, en longeant la côte est. Et ramène-la.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
+    }
+   ]
+  },
+  "pirogue_trop_tard": {
+   "texte": "Les tiens ont déjà trouvé un autre bateau. Garde ton poisson."
+  },
+  "pirogue_non": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "l_ichame"
+      ]
+     },
+     "aller": "livraison"
+    },
+    {
+     "aller": "suite_normale"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "pnj": {
+  "nom": "Angellow"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "angellow": {
+   "lignes": [
+    {
+     "texte": "Six... seven !"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Lui faire le « 67 » avant lui",
+     "actions": [
+      {
+       "commande": "tag {joueur} add angellow_respect"
+      },
+      {
+       "commande": "atheria_emote {joueur} six_seven 60"
+      }
+     ],
+     "aller": "angellow_respect",
+     "style": "accepter"
+    },
+    {
+     "texte": "Soupirer",
+     "actions": [
+      {
+       "commande": "tag {joueur} add angellow_vu"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_se_prendre_la_tete"
+      }
+     ],
+     "fin": true,
+     "style": "refuser"
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} six_seven"
+    }
+   ]
+  },
+  "angellow_respect": {
+   "lignes": [
+    {
+     "texte": "...Mdrrr t'es bon."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} rire"
+    },
+    {
+     "commande": "atheria_emote {pnj} s_incliner 0 0 80"
+    }
+   ]
+  },
+  "angellow_fait": {
+   "lignes": [
+    {
+     "texte": "…"
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_frimer 120"
+    }
+   ]
+  },
+  "repos": {
+   "texte": "Six... seven.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} hocher_rythme 120"
+    }
+   ]
+  },
+  "debut": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "angellow_respect"
+      ]
+     },
+     "aller": "angellow_fait"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_ch2_zaid"
+      ]
+     },
+     "aller": "angellow"
+    },
+    {
+     "aller": "repos"
+    }
+   ]
+  }
+ }
+}

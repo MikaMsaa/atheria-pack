@@ -1,0 +1,17 @@
+# Atheria : tes choix (écran d'accueil). Tu peux les changer ici à tout moment, le jeu les relit tout seul.
+# Page de confiance : https://github.com/MikaMsaa/atheria-pack/blob/main/CONFIANCE.md
+
+# Réglage automatique des graphismes (mesure les images par seconde, la mémoire, le processeur et la carte graphique ; rien ne sort du PC) : oui ou non
+optimisation_auto=oui
+
+# Mémoire du jeu : toujours réglée toute seule. Si ton lanceur en donne trop peu, le jeu se relance aussitôt avec la bonne valeur ; une valeur suffisante n'est jamais touchée
+relance_memoire=auto
+
+# Captures pour /bug : le jeu garde ses 5 dernières images (jamais le bureau ni d'autres fenêtres), voyant REC à l'écran ; elles partent au serveur Atheria seulement avec /bug. oui ou non (non = coupées, ton choix est gardé)
+captures_bug=oui
+captures_defaut=oui
+
+# Chat vocal de proximité : micro ouvert à la première arrivée (détection de la voix) : oui ou non (non = appuyer pour parler)
+micro_ouvert=oui
+
+version_accueil=1

@@ -1,0 +1,23 @@
+﻿{
+    "fil":  "essais",
+    "type":  "script",
+    "verrou":  "file",
+    "client":  true,
+    "ram_mo":  4500,
+    "nom":  "fps-maj-2312",
+    "priorite":  3,
+    "attente_max_min":  300,
+    "duree_max_min":  45,
+    "script":  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\essai-fps-2212\\lancer-fps-2312.ps1",
+    "arguments":  [
+                      "-Instance",
+                      "Atheria-fps-2312",
+                      "-Nom",
+                      "maj",
+                      "-Lancements",
+                      "menu;menu",
+                      "-MaxMin",
+                      "40"
+                  ],
+    "note":  "Essai FPS 23/12 : copie Atheria-fps-2312 (profil Modrinth de Mika 1.1.43) mise en 1.1.44 par atheria-maj, deux lancements jusqu au menu"
+}

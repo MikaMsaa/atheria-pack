@@ -1,0 +1,8 @@
+option batch abort
+option confirm off
+open Minestrator
+cd /maj-carte-20261126
+put -transfer=binary "C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\outils\serveur-maj\maj-carte-20261126\atheria_maj_beta.zip" /maj-carte-20261126/
+put -transfer=binary "C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\outils\serveur-maj\maj-carte-20261126\atheria_majb2.zip" /maj-carte-20261126/
+ls /maj-carte-20261126
+exit

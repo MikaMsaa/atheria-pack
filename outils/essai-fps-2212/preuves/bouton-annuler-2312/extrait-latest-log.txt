@@ -1,0 +1,43 @@
+﻿Extrait de latest.log, essai du 24/12 00:43-00:46, instance Atheria-fps-2312-apres, atheria_accueil 1.0.15
+
+[24Dec2026 00:43:44.402] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "atheria_accueil-1.0.15.jar" [locator: {mods folder locator at C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\instances\Atheria-fps-2312-apres\minecraft\mods}, reader: mod manifest]
+		Atheria Accueil 1.0.15 (atheria_accueil)
+[24Dec2026 00:45:40.697] [Render thread/INFO] [net.minecraft.client.gui.screens.ConnectScreen/]: Connecting to 127.0.0.1, 1
+[24Dec2026 00:45:42.811] [Server Connector #1/ERROR] [net.minecraft.client.gui.screens.ConnectScreen/]: Couldn't connect to server
+[24Dec2026 00:45:54.011] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+
+Recherche dans tout le journal (3199 lignes) : VerifyError/NoSuchMethodError/NoSuchFieldError = 0 ; lignes atheria_accueil en ERROR/WARN/Exception = 0
+Lignes ERROR du journal :
+[24Dec2026 00:43:46.315] [main/ERROR] [net.neoforged.fml.loading.moddiscovery.ModFile/LOADING]: Access transformer file META-INF/accesstransformer.cfg provided by mod thirstcanteen does not exist!
+[24Dec2026 00:43:46.361] [main/ERROR] [net.neoforged.fml.loading.moddiscovery.ModFile/LOADING]: Access transformer file META-INF/accesstransformer.cfg provided by mod pride does not exist!
+[24Dec2026 00:44:14.911] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Welcome to MTS VERSION: 24.0.0
+[24Dec2026 00:44:16.856] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Cannot read field "useVehicleTexture" because "definition.generic" is null
+[24Dec2026 00:44:17.905] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Could not parse: svmp:valkyrieengineauto.json
+[24Dec2026 00:44:17.905] [modloading-worker-0/ERROR] [mts/]: MTSERROR: java.lang.IllegalStateException: Expected BEGIN_ARRAY but was NUMBER at line 25 column 22 path $.engine.downShiftRPM
+[24Dec2026 00:44:18.863] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Object doorrright.001 found with no faces defined at line: 9110 in: /assets/svmp/objmodels/vehicles/swiftsedan.obj
+[24Dec2026 00:44:19.991] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Could not do model-based legacy compats on mtsofficialpack:engineamci4.  Lights and treads will likely not be present on this model.
+[24Dec2026 00:44:19.991] [modloading-worker-0/ERROR] [mts/]: MTSERROR: For input string: "roller2"
+[24Dec2026 00:44:22.107] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Was told to parse part oamp:exterior_luggage with part type luggage_rack, but that's not a valid type for creating a part.
+[24Dec2026 00:44:22.109] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Could not do model-based legacy compats on oamp:enginevwbus.  Lights and treads will likely not be present on this model.
+[24Dec2026 00:44:22.109] [modloading-worker-0/ERROR] [mts/]: MTSERROR: For input string: "roller2"
+[24Dec2026 00:44:22.134] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Could not do model-based legacy compats on oamp:engineecoline.  Lights and treads will likely not be present on this model.
+[24Dec2026 00:44:22.135] [modloading-worker-0/ERROR] [mts/]: MTSERROR: For input string: "roller2"
+[24Dec2026 00:44:22.146] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Could not do model-based legacy compats on oamp:engineikarus.  Lights and treads will likely not be present on this model.
+[24Dec2026 00:44:22.146] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Attempted to parse the OBJ model at: /assets/oamp/objmodels/parts/engineikarus.obj but could not find it.  Check the path and try again.
+[24Dec2026 00:44:22.202] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Object body_selection found with no faces defined at line: 9505 in: /assets/oamp/objmodels/vehicles/escargot.obj
+[24Dec2026 00:44:22.573] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Could not do model-based legacy compats on panzerkrieg:sparewheel.  Lights and treads will likely not be present on this model.
+[24Dec2026 00:44:22.573] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Cannot invoke "java.util.List.iterator()" because "definition.parts" is null
+[24Dec2026 00:44:41.702] [Worker-ResourceReload-5/ERROR] [net.minecraft.Util/]: Invalid path in pack: oamp:sounds/ikarus/cjz932_verylow old.ogg, ignoring
+[24Dec2026 00:44:41.717] [Worker-ResourceReload-5/ERROR] [net.minecraft.Util/]: Invalid path in pack: mtsofficialpack:sounds/230ce/idle rear.ogg, ignoring
+[24Dec2026 00:44:41.718] [Worker-ResourceReload-5/ERROR] [net.minecraft.Util/]: Invalid path in pack: mtsofficialpack:sounds/230ce/idle front.ogg, ignoring
+[24Dec2026 00:44:42.286] [Worker-ResourceReload-9/ERROR] [GeckoLib/]: Unable to parse animation: animation.tactical_shovel.idle
+[24Dec2026 00:44:42.288] [Worker-ResourceReload-13/ERROR] [GeckoLib/]: Unable to parse animation: melee_3
+[24Dec2026 00:44:42.288] [Worker-ResourceReload-12/ERROR] [GeckoLib/]: Unable to parse animation: sit
+[24Dec2026 00:44:50.460] [Render thread/ERROR] [xaero.map.WorldMap/]: io exception while checking versions: Online mod data expired! Date: Sun Dec 20 13:35:27 MUT 2026
+[24Dec2026 00:44:52.199] [Render thread/ERROR] [gg.essential.sps.LocalResourcePackIndex/]: Error while indexing resource packs
+[24Dec2026 00:45:14.318] [Worker-ResourceReload-0/ERROR] [ModernFix/]: Couldn't load model mts:models/item/oamp.luggage_suitcase.json, substituting missing
+[24Dec2026 00:45:14.935] [Worker-ResourceReload-0/ERROR] [ModernFix/]: Couldn't load model oamp:models/item/parts/wheelvintage_lightblue.json, substituting missing
+[24Dec2026 00:45:14.938] [Worker-ResourceReload-0/ERROR] [ModernFix/]: Couldn't load model oamp:models/item/parts/wheelvintage_mint.json, substituting missing
+[24Dec2026 00:45:14.939] [Worker-ResourceReload-0/ERROR] [ModernFix/]: Couldn't load model oamp:models/item/parts/wheelvintage_police.json, substituting missing
+[24Dec2026 00:45:14.941] [Worker-ResourceReload-0/ERROR] [ModernFix/]: Couldn't load model oamp:models/item/parts/wheelvintage_sinty.json, substituting missing
+[24Dec2026 00:45:42.811] [Server Connector #1/ERROR] [net.minecraft.client.gui.screens.ConnectScreen/]: Couldn't connect to server

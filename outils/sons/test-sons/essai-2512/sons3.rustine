@@ -1,0 +1,9 @@
+@@ 449 451 fb4b94e4 a7b5bd24
+  // un nouveau monde = un nouvel objet (changement de dimension) ; son numéro d'objet se compare sans dépendre de la
+  // façon dont KubeJS compare deux objets Java
+  var monde = 0
+  try { monde = mc.level.hashCode() } catch (e) { }
+  if (s.monde !== monde) {
+    if (s.monde != null) s.mondeChange = t
+    s.monde = monde
+@@ FIN

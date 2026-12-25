@@ -1,0 +1,2 @@
+$R='C:\Users\El-Afdal\Desktop\Atheria Zombie Edition'; $D="$R\outils\teasing-affiches\blender-stills\factions"; $B='C:\Program Files\Blender Foundation\Blender 5.2\blender.exe'
+foreach($x in @('C40_final:30,70','C37_final:1,90,140,180')){ $s,$f=$x.Split(':'); & $B -b "$R\trailer\rendu_final\scenes\$s.blend" --python "$D\inspecter_f.py" -- "$D\insp_$s.json" $f *> "$D\insp_$s.log"; "$s code $LASTEXITCODE" }

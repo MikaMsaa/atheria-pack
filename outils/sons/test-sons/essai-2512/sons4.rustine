@@ -1,0 +1,43 @@
+@@ 144 143 d41d8cd9 952ef2ef
+  try { if (Client.options.getSoundSourceVolume(atheriaSonsClasse('net.minecraft.sounds.SoundSource').MUSIC) <= 0) return 'video' } catch (x) { }
+@@ 206 206 e9983cd9 a7309777
+    if (sit && mm.isPlayingMusic(sit)) sm.stop(sit.getEvent().value().getLocation(), atheriaSonsClasse('net.minecraft.sounds.SoundSource').MUSIC)
+@@ 232 231 d41d8cd9 1ac1fb7a
+    s.coupee = [t, s.humeur, s.fin]   // pour le changement de monde, vu un tick plus tard (voir ClientEvents.tick)
+@@ 304 304 abce5f98 8f04fbc1
+  if (!q.inst) { s.siege = null; return }   // musique des soirées à 0 : rien
+  q.muet = !Client.getSoundManager().isActive(q.inst)   // refusée par le moteur (son à 0, fenêtre réduite) : le fichier n'y est pour rien
+@@ 399 398 d41d8cd9 401171d0
+    if (q.muet) { s.siege = null; return }   // anciennes pistes pour ce moment seulement : le moment suivant du serveur réessaie
+@@ 449 454 fb314c7e 822dbf0e
+  // changement de monde = changement de dimension (essai PC du 25/12 : le numéro d'objet du monde, essayé avant, ne
+  // voyait rien sur le vrai client ; la dimension, lue comme la sonde de l'essai la lit, y est juste)
+  var monde = ''
+  try { monde = '' + mc.level.dimension; if (!/^[a-z0-9_.-]+:[a-z0-9_.\/-]+$/.test(monde)) monde = '' + mc.level.dimension().location() } catch (e) { monde = '' }
+  if (!monde) s.horsIle = false   // dimension illisible : on garde les sons de l'île
+  else if (s.monde !== monde) {
+    if (s.monde != null) {
+      s.mondeChange = t
+      // Minecraft coupe tous les sons un tick AVANT de donner le nouveau monde : la piste vient d'être vue « finie »
+      // (essai PC : 10 à 20 s de silence au lieu de 2, musique de fin de soirée perdue). Elle repart 2 s après.
+      var c = s.coupee
+      if (c && t - c[0] < 100 && c[1] && !s.piste && !s.siege && (s.humeur == '' || s.humeur == c[1])) { s.humeur = c[2] ? 'fin_soiree' : c[1]; s.fin = false; s.prochainePiste = t + 40 }
+    }
+@@ 457 457 2e60ba16 b152080a
+    s.horsIle = monde != 'minecraft:overworld'
+@@ 495 495 ba635965 04161511
+  if (nom.indexOf('tournoi_') == 0 || nom.indexOf('podium_') == 0) { atheriaSonsJouer('atheria:signal.' + nom, 'AMBIENT', 1, 1, 0, 0, 0, true, false); return }
+@@ 506 506 0acbccc1 b6d08bab
+  if ((/^siege_/.test(m) || ((m == 'stop' || m == 'fin_soiree') && enCours == ATHERIA_SIEGE)) && atheriaSiegeDispo(ATHERIA_SIEGE)) { console.info('[Atheria sons] musique du moment : ' + m); atheriaSiegeRecu(m, event.data.contains('r') ? event.data.getDouble('r') * 1000 : null); return }
+@@ 518 517 d41d8cd9 3984c39e
+  if (s.humeur == m) s.fin = false   // le même moment renvoyé après un stop : la fin demandée est annulée
+@@ 550 549 d41d8cd9 3962bd9f
+// Connexion à un serveur : l'état repart de zéro. Sans cela un moment resté en mémoire (duel du tournoi, attaque) repartait
+// à la reconnexion, même la soirée finie. Le serveur renvoie de lui-même la zone et la musique en cours.
+ClientEvents.loggedIn(event => {
+  var s = ATHERIA_SONS
+  s.siege = null; ATHERIA_SIEGE.dispo = null; ATHERIA_RALLYE.dispo = null; s.monde = null; s.mondeChange = null; s.coupee = null; s.videoVue = null; s.horsIle = false
+  s.zone = ''; s.humeur = ''; s.piste = null; s.fin = false; s.fond = null; s.prochainFond = s.tick + ATHERIA_SONS_BASE.fondPremier; s.prochainIle = s.tick + 600
+})
+
+@@ FIN

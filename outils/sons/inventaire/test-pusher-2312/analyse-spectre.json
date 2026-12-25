@@ -1,0 +1,47 @@
+{
+ "departs": {
+  "debut": 0.11999335670472533,
+  "repit": 133.9643683567047,
+  "victoire": 326.0214933567047,
+  "action": 352.0833683567047,
+  "defaite": 390.76674335670475
+ },
+ "raccords": {
+  "debut>repit": {
+   "t": 133.9643683567047,
+   "fin_ancien_ms": 820,
+   "debut_nouveau_ms": 50,
+   "double_ms": 210,
+   "trou_ms_sur_600": 0
+  },
+  "repit>victoire": {
+   "t": 326.0214933567047,
+   "fin_ancien_ms": 710,
+   "debut_nouveau_ms": 0,
+   "double_ms": 50,
+   "trou_ms_sur_600": 30
+  },
+  "victoire>action": {
+   "t": 352.0833683567047,
+   "fin_ancien_ms": null,
+   "debut_nouveau_ms": 50,
+   "double_ms": 0,
+   "trou_ms_sur_600": 350
+  },
+  "action>defaite": {
+   "t": 390.76674335670475,
+   "fin_ancien_ms": 710,
+   "debut_nouveau_ms": 40,
+   "double_ms": 120,
+   "trou_ms_sur_600": 90
+  }
+ },
+ "chute_apres_repit": 113.5242268196472,
+ "ref": {
+  "debut": 0.003014919024165082,
+  "repit": 0.004074751847936271,
+  "victoire": 0.0026630121116105105,
+  "action": 0.0018200254679215065,
+  "defaite": 0.003752662636872908
+ }
+}

@@ -1,0 +1,7 @@
+@@ 233 233 1ac1fb7a f6b1607f
+    // coupée par un changement de monde : Minecraft affiche l'écran de chargement du monde, coupe les sons et joue un
+    // dernier tick dans l'ancien monde (voir ClientEvents.tick). Une piste finie d'elle-même ne repart pas.
+    s.coupee = /ReceivingLevelScreen/.test('' + mc.screen) ? [t, s.humeur, s.fin] : null
+@@ 464 464 dd8c0aff cb6c44ff
+      if (c && t - c[0] < 100 && c[1] && !s.piste && !s.siege && (s.humeur == '' || s.humeur == c[1])) { s.humeur = c[2] ? 'fin_soiree' : c[1]; s.fin = false; s.prochainePiste = t + 40; console.info('[Atheria sons] changement de monde : ' + s.humeur + ' repart dans 2 s') }
+@@ FIN

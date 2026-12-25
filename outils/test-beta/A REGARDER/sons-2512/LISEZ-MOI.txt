@@ -1,0 +1,43 @@
+Essai du son du 25/12 (fil des sons), sur l'instance d'essai Atheria-test-beta (pack 1.1.47, scripts du vrai serveur)
+
+Ce qui a été essayé : les corrections de la musique (atheria_sons.js et sounds.json corrigés), jeu muet à 1 %,
+fenêtre sans focus, jamais passée devant. Cinq lancements du jeu dans la matinée, de 6 à 10 minutes chacun.
+
+Passe 1 (07:32 à 07:42) : connexion pendant une attaque de Longoni, victoire, soirée du tournoi d'Angellow
+(duel, cloche de manche, mort subite, champion), podium du rallye (dont un podium avec un seul équipage),
+vidéo d'ouverture pendant une attaque, vidéo hors soirée (retour de la musique de fond), cloches lancées par le serveur.
+-> Tout marche comme prévu, sauf un point mineur à la connexion : la musique de l'attaque arrive bien, mais le
+   message du serveur tombait après la fin du chargement (réglage de l'essai, pas un défaut du jeu).
+
+Passe 2 (07:43 à 07:49) : connexion au tout début d'une attaque (OK), puis changement de monde (Nether, aller-retour)
+pendant la musique du tournoi.
+-> Défauts trouvés : dans le Nether la musique ne repart pas au bout de 2 s (rien au 1er passage, 5 s et 11,5 s
+   ensuite), la mention « hors île » n'apparaît jamais, et la musique de fin de soirée ne joue pas après le retour.
+   Le Nether n'existe pas dans le vrai pack (voyage interdit), c'est le cas d'un changement de monde en général
+   (arène du tournoi). Le fil des sons a corrigé, d'où les passes suivantes.
+
+Passe G (09:30 à 09:39, dossier passeG) : les mêmes cas rejoués avec les fichiers corrigés, plus 9 nouveaux sons de podium.
+-> Corrigé : après un changement de monde la musique repart en 1,5 à 2,6 s (5 mesures), « hors île » est juste partout
+   (11 lignes sur 11 dans le Nether, 0 sur 27 dans le monde normal), la musique de fin de soirée joue bien après le retour.
+-> Les 9 sons de podium (tournoi, rallye, championnat, 3e / 2e / 1re place) partent en 8 à 28 ms sans couper la musique.
+-> Quitter le monde et y revenir : la musique du duel ne revient pas toute seule.
+-> Un cas (G3) n'était pas valable : mon outil a envoyé l'ordre « fin » 3 s trop tard. Refait dans les deux passes suivantes.
+
+Passe G bis (09:48 à 09:54, dossier passeGbis) : le cas G3 refait à la milliseconde, trois fois.
+-> Réussi les trois fois : la musique de fin de soirée part 1,7 à 1,8 s après l'ordre « fin », la musique du champion
+   ne revient pas.
+
+Passe G3 finale (10:24 à 10:32, dossier passeG3final) : le même cas avec le fichier final du fil des sons, quatre fois,
+dont deux dans l'ordre exact du vrai tournoi (le serveur ramène les joueurs puis envoie « fin » dans le même instant).
+-> Réussi les quatre fois : fin de soirée 1,5 à 2,0 s après l'arrivée ou après « fin », jamais de champion relancé.
+   Le tableau est dans passeG3final\tableau-G3.txt.
+
+Dans toutes les passes : aucune erreur KubeJS, aucun son refusé par le moteur (« Unable to play » : 0).
+L'instance d'essai a été remise comme avant après chaque passe. Le joueur du monde d'essai, blessé par la passe 2
+(arrivée dans la roche du Nether), a été soigné par le jeu : il est enregistré à 20 PV dans le monde normal.
+
+Pas vérifié : le son réellement entendu (le volume est à 1 %, on mesure ce que le jeu demande au moteur de son),
+une vraie arène de tournoi et le multijoueur (le Nether sert de second monde).
+
+Dans chaque dossier : mesures-du-pilote.txt (les mesures en clair), un fichier de dépouillement (les lignes des
+journaux avec les millisecondes), lignes-utiles-latest.txt, puis les journaux complets.

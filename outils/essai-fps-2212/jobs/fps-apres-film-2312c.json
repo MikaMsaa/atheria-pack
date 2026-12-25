@@ -1,0 +1,23 @@
+﻿{
+    "fil":  "essais",
+    "type":  "script",
+    "verrou":  "file",
+    "client":  true,
+    "ram_mo":  4500,
+    "nom":  "fps-apres-film-2312c",
+    "priorite":  4,
+    "attente_max_min":  240,
+    "duree_max_min":  35,
+    "apres":  "fps-maj-apres-2312c",
+    "script":  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\essai-fps-2212\\fps-2312.ps1",
+    "arguments":  [
+                      "-Passage",
+                      "A",
+                      "-Instance",
+                      "Atheria-fps-2312-apres",
+                      "-Etiquette",
+                      "apres",
+                      "-Film"
+                  ],
+    "note":  "Avant la beta : passage FPS apres 1.1.45 filme, orage, losange, HUD"
+}

@@ -1,0 +1,88 @@
+﻿06:30:07 fichier de test pose : kubejs\client_scripts\atheria_reglages_imposes.js
+06:30:07 fichier de test pose : kubejs\client_scripts\zz_son_2412.js (nouveau)
+06:30:07 options Java de l'essai : -Datheria.intro.solo=true -Datheria.relance=true
+06:30:07 lancement partie sur Atheria-test-beta (Prism PID 2508), RAM libre 7405 Mo
+06:30:18 jeu PID 20004 a 11 s
+06:31:37 T+90s ecran  -> net.minecraft.client.gui.screens.GenericMessageScreen (?)
+06:32:03 JALON moteur son (menu) a 116 s
+06:32:42 JALON chargement du monde a 155 s
+06:32:47 T+160s SON demande 1798165966578 atheria_accueil:chargement_musique
+06:32:47 T+160s ecran net.minecraft.client.gui.screens.GenericMessageScreen -> net.minecraft.client.gui.screens.LevelLoadingScreen (?)
+06:32:47 T+160s SON joue 1798165966586 atheria_accueil:chargement_musique (+8 ms)
+06:33:03 T+176s ecran net.minecraft.client.gui.screens.LevelLoadingScreen -> net.minecraft.client.gui.screens.ReceivingLevelScreen (2455.7 68.0 -2815.1)
+06:33:03 T+176s coeur 2455.7 68.0 -2815.1 ecran net.minecraft.client.gui.screens.ReceivingLevelScreen i/s 0 ordre -1 reste 0
+06:33:03 T+176s ordre 700 recu, 79 actions
+06:33:03 T+176s PASSE B (file videe, ordres en direct) : base terrain, dialogue Bakoutoubo dehors, puis taille d'interface
+06:33:03 T+176s js -> canal serveur pret : true
+06:33:05 TAS utilise 4460 Mo ; processus 7050 Mo ; RAM libre 957 Mo
+06:33:05 T+178s SON fini 1798165984461 atheria_accueil:chargement_musique apres 17.9 s
+06:33:05 T+178s ecran net.minecraft.client.gui.screens.ReceivingLevelScreen -> net.minecraft.client.gui.screens.TitleScreen (2455.7 68.0 -2815.1)
+06:33:05 T+179s ecran net.minecraft.client.gui.screens.TitleScreen -> fr.atheria.hud.Menus (2455.7 68.0 -2815.1)
+06:33:13 T+186s coeur 2455.7 68.0 -2815.1 ecran fr.atheria.hud.Menus i/s 5 ordre 700 reste 76
+06:33:16 T+189s ETAT 2455.7 68.0 -2815.1 vue -180 0 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.hud.Menus i/s 8 monture - vise MISS infectes 0
+06:33:16 T+189s js -> serveur : tp @p 2459.5 69 -2897.5 160 0
+06:33:16 T+189s srv tp @p 2459.5 69 -2897.5 160 0
+06:33:17 T+190s SON demande 1798165997385 atheria:musique.live.comforting_memories
+06:33:17 T+190s SON joue 1798165997403 atheria:musique.live.comforting_memories (+18 ms)
+06:33:23 T+196s coeur 2455.7 68.0 -2815.1 ecran fr.atheria.hud.Menus i/s 11 ordre 700 reste 73
+06:33:33 T+206s coeur 2455.7 68.0 -2815.1 ecran fr.atheria.hud.Menus i/s 15 ordre 700 reste 73
+06:33:36 T+209s ETAT 2455.7 68.0 -2815.1 vue 160 0 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.hud.Menus i/s 16 monture - vise MISS infectes 0
+06:33:36 T+209s js -> rendu 8 gui 3
+06:33:36 T+209s IMAGE B-00-route-base
+06:33:43 T+216s coeur 2455.7 68.0 -2815.1 ecran fr.atheria.hud.Menus i/s 17 ordre 700 reste 69
+06:33:51 T+224s IMAGE B-01-route-base-15s
+06:33:53 T+226s coeur 2455.7 68.0 -2815.1 ecran fr.atheria.hud.Menus i/s 16 ordre 700 reste 66
+06:33:56 T+229s IMAGE B-02-autre-sens-base
+06:33:57 T+230s js -> serveur : tp @p 2418.5 67 -2760.5 90 0
+06:33:57 T+230s srv tp @p 2418.5 67 -2760.5 90 0
+06:34:03 T+236s coeur 2455.7 68.0 -2815.1 ecran fr.atheria.hud.Menus i/s 11 ordre 700 reste 63
+06:34:04 TAS utilise 3928 Mo ; processus 6837 Mo ; RAM libre 938 Mo
+06:34:06 T+239s ecran fr.atheria.hud.Menus -> - (2455.7 68.0 -2815.1)
+06:34:06 T+239s ecran - -> fr.atheria.recit.client.EcranCinematique (2455.7 68.0 -2815.1)
+06:34:11 T+244s ETAT 2455.7 68.0 -2815.1 vue 90 0 vie 20.0 main 1 atheria:carnet_survivant ecran fr.atheria.recit.client.EcranCinematique i/s 64 monture - vise MISS infectes 0
+06:34:11 T+244s IMAGE B-03-hameau-dehors-base
+06:34:12 T+245s ENTITES {"minecraft:player":1.0,"atheria_accueil:chien_guide":1.0,"mts:builder_existing":1.0,"mts:builder_rendering":1.0}
+06:34:12 T+245s js -> serveur : recit dialogue bakoutoubo @p @e[type=easy_npc:humanoid,tag=dialogue.bakoutoubo,limit=1,sort=nearest,distance=..40]
+06:34:12 T+245s srv recit dialogue bakoutoubo @p @e[type=easy_npc:humanoid,tag=dialogue.bakoutoubo,limit=1,sort=nearest,distance=..40]
+06:34:13 T+246s ecran fr.atheria.recit.client.EcranCinematique -> - (2455.7 68.0 -2815.1)
+06:34:13 T+246s coeur 2455.7 68.0 -2815.1 ecran - i/s 57 ordre 700 reste 58
+06:34:14 T+247s ETAT 2455.7 68.0 -2815.1 vue 90 0 vie 20.0 main 1 atheria:carnet_survivant ecran - i/s 51 monture - vise MISS infectes 0
+06:34:14 T+247s IMAGE B-04-dialogue-dehors-00
+06:34:18 T+251s IMAGE B-04-dialogue-dehors-01
+06:34:22 T+255s IMAGE B-04-dialogue-dehors-02
+06:34:24 T+258s coeur 2455.7 68.0 -2815.1 ecran - i/s 66 ordre 700 reste 44
+06:34:26 T+259s IMAGE B-04-dialogue-dehors-03
+06:34:30 T+263s IMAGE B-04-dialogue-dehors-04
+06:34:33 T+266s coeur 2455.7 68.0 -2815.1 ecran - i/s 69 ordre 700 reste 32
+06:34:35 T+268s IMAGE B-04-dialogue-dehors-05
+06:34:40 T+273s js -> serveur : tp @p 2459.5 69 -2897.5 160 0
+06:34:40 T+273s srv tp @p 2459.5 69 -2897.5 160 0
+06:34:43 T+277s coeur 2459.5 69.0 -2897.5 ecran - i/s 12 ordre 700 reste 22
+06:34:54 T+287s coeur 2459.5 69.0 -2897.5 ecran - i/s 34 ordre 700 reste 22
+06:34:56 T+289s IMAGE B-05-route-retour-base
+06:34:57 T+291s js -> gui 3
+06:35:01 T+294s IMAGE B-10-apres-gui3-5s
+06:35:03 T+296s coeur 2459.5 69.0 -2897.5 ecran - i/s 49 ordre 700 reste 17
+06:35:05 TAS utilise 4263 Mo ; processus 6808 Mo ; RAM libre 903 Mo
+06:35:13 T+306s coeur 2459.5 69.0 -2897.5 ecran - i/s 40 ordre 700 reste 17
+06:35:16 T+309s IMAGE B-11-apres-gui3-20s
+06:35:17 T+311s js -> gui remis 3
+06:35:21 T+314s IMAGE B-12-gui-remis-5s
+06:35:23 T+316s coeur 2459.5 69.0 -2897.5 ecran - i/s 58 ordre 700 reste 12
+06:35:34 T+327s coeur 2459.5 69.0 -2897.5 ecran - i/s 43 ordre 700 reste 12
+06:35:43 T+336s coeur 2459.5 69.0 -2897.5 ecran - i/s 56 ordre 700 reste 12
+06:35:51 T+344s IMAGE B-13-gui-remis-35s
+06:35:53 T+346s coeur 2459.5 69.0 -2897.5 ecran - i/s 42 ordre 700 reste 9
+06:35:56 T+349s IMAGE B-14-autre-sens-apres
+06:35:59 T+352s js -> iris recharge
+06:36:03 T+356s coeur 2459.5 69.0 -2897.5 ecran - i/s 49 ordre 700 reste 6
+06:36:06 TAS utilise 4263 Mo ; processus 6154 Mo ; RAM libre 1650 Mo
+06:36:10 T+363s IMAGE B-20-apres-iris-reload
+06:36:12 T+365s ETAT 2459.5 69.0 -2897.5 vue 160 0 vie 20.0 main 1 atheria:carnet_survivant ecran - i/s 45 monture - vise MISS infectes 0
+06:36:12 T+365s PASSE B fin
+06:36:12 T+365s FIN
+06:36:24 jeu quitte proprement
+06:36:26 fichier d'origine remis : kubejs\client_scripts\atheria_reglages_imposes.js
+06:36:26 fichier de test retire (range dans la passe) : kubejs\client_scripts\zz_son_2412.js
+06:36:26 RESULTAT fini ; jalons moteur son (menu)=116s, chargement du monde=155s
+06:36:26 FIN_PILOTE

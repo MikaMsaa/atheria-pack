@@ -1,0 +1,28 @@
+﻿{
+    "fil":  "essais",
+    "type":  "script",
+    "verrou":  "file",
+    "client":  true,
+    "ram_mo":  4500,
+    "nom":  "pilote-ancien-2312",
+    "priorite":  3,
+    "attente_max_min":  600,
+    "duree_max_min":  70,
+    "script":  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\pilote.ps1",
+    "arguments":  [
+                      "-Mode",
+                      "partie",
+                      "-MaxMin",
+                      "60",
+                      "-Instance",
+                      "Atheria-test-ancien-2212",
+                      "-Phases",
+                      "arrivee,hameau,quetes",
+                      "-MainDir",
+                      "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\essai-fps-2212\\main-1.1.45",
+                      "-JvmArgs",
+                      "XX:+UnlockExperimentalVMOptions -XX:G1NewSizePercent=5 -XX:G1MaxNewSizePercent=20 -XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=20 -XX:+UseStringDeduplication -Datheria.intro.solo=true"
+                  ],
+    "note":  "Travail 3 du 23/12 : robot arrivee, hameau, quetes sur la copie ancienne mise en 1.1.45 (dialogue de Rayek filme a 60 i/s)",
+    "apres":  "maj-ancien-2312"
+}

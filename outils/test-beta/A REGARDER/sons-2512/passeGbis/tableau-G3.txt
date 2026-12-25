@@ -1,0 +1,72 @@
+REPRISE DE G3 : depouillement de C:/Users/El-Afdal/Desktop/Atheria Zombie Edition/outils/test-beta/essais-2312/passes/essai-20261225-094825/latest.log
+(heures du PC ; toutes les durees viennent des millisecondes ecrites par le jeu dans latest.log)
+
+=== G3 bis 1 : commande de retour a 09:52:11.076
+   etat juste avant : piste:tournoi_champion | ecran= | monde=minecraft:the_nether (hors île)
+   tournoi_champion jouait depuis 10191 ms
+   « fin » envoye par le serveur : +983 ms apres la commande  [envoi fin (id 7)]
+   « fin » recu par le client (ligne du script des sons) : +991 ms apres la commande
+   arrivee (1re ligne d'etat du monde normal) : +746 ms apres la commande  [etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld]
+   ordre des deux : « fin » 237 ms APRES la ligne d'arrivee
+   musique de fin de soiree : +2755 ms apres la commande ; 1772 ms apres « fin » ; 2009 ms apres l'arrivee ; 1772 ms apres le plus tard des deux
+   « joue music tournoi_champion » apres la commande de retour : 0
+   musiques parties dans la fenetre : atheria:musique.evt.fin_soiree a +2755 ms
+   ecoute : 30.3 s apres le plus tard des deux ; dernier etat : piste:fin_soiree | ecran= | monde=minecraft:overworld
+   lignes dans l'ordre du journal (ms depuis la commande) :
+      09:52:11.076     +0  serveur  commande « execute in minecraft:overworld run tp @a 2459.5 69 -2897.5 » = undefined (id 6)
+      09:52:11.822   +746  sonde    etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+      09:52:12.059   +983  serveur  envoi fin (id 7)
+      09:52:12.067   +991  sons     [Atheria sons] musique du moment : fin_soiree
+      09:52:12.535  +1459  sonde    etat rien | ecran= | monde=minecraft:overworld
+      09:52:13.831  +2755  sonde    joue music atheria:musique.evt.fin_soiree
+      09:52:13.833  +2757  sonde    etat piste:fin_soiree | ecran= | monde=minecraft:overworld
+
+=== G3 bis 2 : commande de retour a 09:52:58.317
+   etat juste avant : piste:tournoi_champion | ecran= | monde=minecraft:the_nether (hors île)
+   tournoi_champion jouait depuis 10182 ms
+   « fin » envoye par le serveur : +1239 ms apres la commande  [envoi fin (id 13)]
+   « fin » recu par le client (ligne du script des sons) : +1276 ms apres la commande
+   arrivee (1re ligne d'etat du monde normal) : +882 ms apres la commande  [etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld]
+   ordre des deux : « fin » 357 ms APRES la ligne d'arrivee
+   musique de fin de soiree : +3053 ms apres la commande ; 1814 ms apres « fin » ; 2171 ms apres l'arrivee ; 1814 ms apres le plus tard des deux
+   « joue music tournoi_champion » apres la commande de retour : 0
+   musiques parties dans la fenetre : atheria:musique.evt.fin_soiree a +3053 ms
+   ecoute : 30.3 s apres le plus tard des deux ; dernier etat : piste:fin_soiree | ecran= | monde=minecraft:overworld
+   lignes dans l'ordre du journal (ms depuis la commande) :
+      09:52:58.317     +0  serveur  commande « execute in minecraft:overworld run tp @a 2459.5 69 -2897.5 » = undefined (id 12)
+      09:52:59.199   +882  sonde    etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+      09:52:59.449  +1132  sonde    etat rien | ecran= | monde=minecraft:overworld
+      09:52:59.556  +1239  serveur  envoi fin (id 13)
+      09:52:59.593  +1276  sons     [Atheria sons] musique du moment : fin_soiree
+      09:53:01.370  +3053  sonde    joue music atheria:musique.evt.fin_soiree
+      09:53:01.377  +3060  sonde    etat piste:fin_soiree | ecran= | monde=minecraft:overworld
+
+=== G3 ter : commande de retour a 09:53:46.084
+   etat juste avant : piste:tournoi_champion | ecran= | monde=minecraft:the_nether (hors île)
+   tournoi_champion jouait depuis 10205 ms
+   « fin » envoye par le serveur : +477 ms apres la commande  [envoi fin (id 19)]
+   « fin » recu par le client (ligne du script des sons) : +582 ms apres la commande
+   arrivee (1re ligne d'etat du monde normal) : +629 ms apres la commande  [etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld]
+   ordre des deux : « fin » 152 ms AVANT la ligne d'arrivee
+   musique de fin de soiree : +2206 ms apres la commande ; 1729 ms apres « fin » ; 1577 ms apres l'arrivee ; 1577 ms apres le plus tard des deux
+   « joue music tournoi_champion » apres la commande de retour : 0
+   musiques parties dans la fenetre : atheria:musique.evt.fin_soiree a +2206 ms
+   ecoute : 30.1 s apres le plus tard des deux ; dernier etat : piste:fin_soiree | ecran= | monde=minecraft:overworld
+   lignes dans l'ordre du journal (ms depuis la commande) :
+      09:53:46.084     +0  serveur  commande « execute in minecraft:overworld run tp @a 2459.5 69 -2897.5 » = undefined (id 18)
+      09:53:46.561   +477  serveur  envoi fin (id 19)
+      09:53:46.666   +582  sons     [Atheria sons] musique du moment : fin_soiree
+      09:53:46.713   +629  sonde    etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+      09:53:47.247  +1163  sonde    etat rien | ecran= | monde=minecraft:overworld
+      09:53:48.290  +2206  sonde    joue music atheria:musique.evt.fin_soiree
+      09:53:48.290  +2206  sonde    etat piste:fin_soiree | ecran= | monde=minecraft:overworld
+
+TABLEAU (ms apres la commande de retour)
+   cas        commande       « fin »   arrivee   fin_soiree     apres le plus tard   champion  verdict
+   G3 bis 1   09:52:11.076       983       746         2755                   1772          0  REUSSI
+   G3 bis 2   09:52:58.317      1239       882         3053                   1814          0  REUSSI
+   G3 ter     09:53:46.084       477       629         2206                   1577          0  REUSSI
+
+« Unable to play » dans latest.log : 0
+lignes « [Atheria sons] » du client : 12 ; dont « changement de monde » : 0
+lignes « refuse » de la sonde : 0 []

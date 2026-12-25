@@ -1,0 +1,970 @@
+{
+  "motorized": {
+    "hasRunningLights": true,
+    "hasHeadlights": true,
+    "hasTurnSignals": true,
+    "emptyMass": 1405,
+    "fuelCapacity": 11250,
+    "downForce": 0.11,
+    "overSteer": 3.0,
+    "axleRatio": 3.62,
+    "brakingFactor": 1.0,
+    "dragCoefficient": 0.32,
+    "litVariable": "running_light",
+    "panel": "mts:default_car",
+    "hudTexture": "svmp:textures/guis/hud.png",
+    "panelTexture": "svmp:textures/guis/panel.png"
+  },
+  "parts": [
+    {
+      "pos": [0.839568,0.0,0.0],
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "defaultPart": "svmp:wiesmannwheelblack",
+      "types": [
+        "ground_wheel"
+      ]
+    },
+    {
+      "pos": [-0.839568,0.0,0.0],
+      "rot": [0.0,180.0,0.0],
+      "isMirrored": true,
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "defaultPart": "svmp:wiesmannwheelblack",
+      "types": [
+        "ground_wheel"
+      ]
+    },
+    {
+      "pos": [0.798682,0.0,2.46141],
+      "turnsWithSteer": true,
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "defaultPart": "svmp:wiesmannwheelblack",
+      "types": [
+        "ground_wheel"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [0.798682,0.0,2.46141],
+          "axis": [0.0,-1.0,0.0]
+        }
+      ]
+    },
+    {
+      "pos": [-0.798682,0.0,2.46141],
+      "rot": [0.0,180.0,0.0],
+      "turnsWithSteer": true,
+      "isMirrored": true,
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "defaultPart": "svmp:wiesmannwheelblack",
+      "types": [
+        "ground_wheel"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [-0.798682,0.0,2.46141],
+          "axis": [0.0,-1.0,0.0]
+        }
+      ]
+    },
+    {
+      "pos": [0.440142,-0.21421,0.617575],
+      "isController": true,
+      "defaultPart": "svmp:wiesmannseat",
+      "types": [
+        "seat"
+      ]
+    },
+    {
+      "pos": [-0.440142,-0.21421,0.617575],
+      "defaultPart": "svmp:wiesmannseat",
+      "types": [
+        "seat"
+      ]
+    },
+    {
+      "pos": [-0.4,0.0,3.25],
+      "rot": [0.0,180.0,0.0],
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "craftspeedeuroplate"
+      ]
+    },
+    {
+      "pos": [0.0,0.2,-0.85],
+      "rot": [20.0,0.0,0.0],
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "craftspeedeuroplate"
+      ]
+    },
+    {
+      "pos": [0.440142,0.324541,1.1506],
+      "rot": [10.0,0.0,0.0],
+      "defaultPart": "svmp:wiesmannsteeringwheel",
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "steeringwheel"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [0.440142,0.324541,1.1506],
+          "axis": [0.0,0.0,0.5]
+        }
+      ]
+    },
+    {
+      "pos": [0.0,0.043786,1.62921],
+      "rot": [0.0,0.0,0.0],
+      "minValue": 1.0E-5,
+      "maxValue": 10.0,
+      "defaultPart": "svmp:wiesmannengine",
+      "types": [
+        "engine_car"
+      ],
+      "linkedParts": [1,2,8]
+    },
+    {
+      "pos": [0.840804,-0.285,1.230705],
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "underglow"
+      ]
+    }
+  ],
+  "constantValues": {
+    "wheelbaseOffset": 1.230705,
+    "frontOffset": 1.9,
+    "rearOffset": -1.9
+  },
+  "collisionGroups": [
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [0.0,0.45963,1.85],
+          "width": 0.5,
+          "height": 0.5,
+          "variableName": "doorhood",
+          "variableType": "toggle"
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "doorhood",
+          "axis": [0.0,0.8,0.8]
+        }
+      ]
+    },
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [0.0,0.407279,-0.604317],
+          "width": 0.5,
+          "height": 0.5,
+          "variableName": "doortrunk",
+          "variableType": "toggle"
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "doortrunk",
+          "axis": [0.0,1.0,0.4]
+        }
+      ]
+    },
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [0.773812,0.370206,0.54881],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "doorleft",
+          "variableType": "toggle"
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "doorleft",
+          "axis": [0.75,0.0,0.4]
+        }
+      ]
+    },
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [-0.773812,0.370206,0.54881],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "doorright",
+          "variableType": "toggle"
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "doorright",
+          "axis": [-0.75,0.0,0.4]
+        }
+      ]
+    },
+    {
+      "collisions": [
+        {
+          "pos": [-0.7,0.4,-0.475],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.7,0.4,-0.475],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.7,0.5,-0.125],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.7,0.5,-0.125],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.7,0.5,0.225],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.7,0.5,0.225],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.3,3.125],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.35,0.3,3.125],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.35,0.3,3.125],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.7,0.3,3.125],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.7,0.3,3.125],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.7,0.45,2.775],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.35,0.45,2.775],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.45,2.775],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.35,0.45,2.775],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.7,0.45,2.775],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.7,0.45,2.425],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.7,0.45,2.425],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.7,0.45,2.075],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.7,0.45,2.075],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.7,0.45,1.725],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.7,0.45,1.725],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.35,0.45,1.725],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.35,0.45,1.725],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.45,1.725],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.175,0.8,0.0],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.175,0.8,0.0],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.8,0.0],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.8,0.0],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.175,0.8,0.35],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.175,0.8,0.35],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.8,0.35],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.8,0.35],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.175,0.8,0.7],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.175,0.8,0.7],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.8,0.7],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.8,0.7],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.175,0.8,1.05],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.175,0.8,1.05],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.8,1.05],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.8,1.05],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.375,0.0],
+          "width": 0.75,
+          "height": 0.25
+        }
+      ]
+    }
+  ],
+  "connectionGroups": [
+    {
+      "groupName": "Trailer Bed",
+      "isHookup": true,
+      "connections": [
+        {
+          "type": "tow_wheel",
+          "pos": [0.0,-0.34375,2.46141],
+          "distance": 1.0
+        }
+      ]
+    }
+  ],
+  "instruments": [
+    {
+      "pos": [0.073451,0.366117,1.31703],
+      "rot": [0.0,-13.1,0.0],
+      "scale": 0.01,
+      "hudX": 150,
+      "hudY": 95,
+      "hudScale": 0.6,
+      "placeOnPanel": true
+    },
+    {
+      "pos": [-0.068813,0.366117,1.31703],
+      "rot": [0.0,-13.1,0.0],
+      "scale": 0.01,
+      "hudX": 250,
+      "hudY": 95,
+      "hudScale": 0.6,
+      "placeOnPanel": true
+    },
+    {
+      "pos": [0.142784,0.447107,1.32296],
+      "rot": [0.0,-13.1,0.0],
+      "scale": 0.005,
+      "hudX": 100,
+      "hudY": 35,
+      "hudScale": 0.3,
+      "placeOnPanel": true
+    },
+    {
+      "pos": [0.073934,0.447107,1.32296],
+      "rot": [0.0,-13.1,0.0],
+      "scale": 0.005,
+      "hudX": 150,
+      "hudY": 35,
+      "hudScale": 0.3,
+      "placeOnPanel": true
+    },
+    {
+      "pos": [0.004693,0.447107,1.32296],
+      "rot": [0.0,-13.1,0.0],
+      "scale": 0.005,
+      "hudX": 200,
+      "hudY": 35,
+      "hudScale": 0.3,
+      "placeOnPanel": true
+    },
+    {
+      "pos": [-0.065621,0.447107,1.32296],
+      "rot": [0.0,-13.1,0.0],
+      "scale": 0.005,
+      "hudX": 250,
+      "hudY": 35,
+      "hudScale": 0.3,
+      "placeOnPanel": true
+    },
+    {
+      "pos": [-0.135824,0.447107,1.32296],
+      "rot": [0.0,-13.1,0.0],
+      "scale": 0.005,
+      "hudX": 300,
+      "hudY": 35,
+      "hudScale": 0.3,
+      "placeOnPanel": true
+    },
+    {
+      "pos": [0.0,0.0,0.0],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.02,
+      "hudX": 395,
+      "hudY": 25,
+      "hudScale": 0.7
+    }
+  ],
+  "definitions": [
+    {
+      "subName": "black",
+      "name": "Wiesmann GT MF5 [Galaxy Black]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "black2",
+      "name": "Wiesmann GT MF5 [Galaxy Black, White Stripes]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "blank",
+      "name": "Wiesmann GT MF5 [Void White]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "blue",
+      "name": "Wiesmann GT MF5 [Sea Blue]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "blue2",
+      "name": "Wiesmann GT MF5 [Sea Blue, White Stripes]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "bronze",
+      "name": "Wiesmann GT MF5 [Bronze]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "darkred",
+      "name": "Wiesmann GT MF5 [Dark Red]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "darkred2",
+      "name": "Wiesmann GT MF5 [Dark Red, White Stripes]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "grey",
+      "name": "Wiesmann GT MF5 [Metal Grey]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "grey2",
+      "name": "Wiesmann GT MF5 [Metal Grey, White Stripes]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "lime",
+      "name": "Wiesmann GT MF5 [Sub Lime]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "paleblue",
+      "name": "Wiesmann GT MF5 [Pale Blue]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "purple",
+      "name": "Wiesmann GT MF5 [Shallow Purple]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "purple2",
+      "name": "Wiesmann GT MF5 [Shallow Purple, White Stripes]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "red",
+      "name": "Wiesmann GT MF5 [Ruby Red]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "silver",
+      "name": "Wiesmann GT MF5 [Silver]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "silver2",
+      "name": "Wiesmann GT MF5 [Silver, Black Stripes]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "yellow",
+      "name": "Wiesmann GT MF5 [Dandelion Yellow]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    }
+  ],
+  "initialVariables": [],
+  "rendering": {
+    "textObjects": [],
+    "animatedObjects": [
+      {
+        "objectName": "translucent_doorleft",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorleft",
+            "centerPoint": [0.800475,0.0,1.39285],
+            "axis": [0.0,-60.0,0.0],
+            "duration": 10
+          }
+        ]
+      },
+      {
+        "objectName": "translucent_doorright",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorright",
+            "centerPoint": [-0.800475,0.0,1.39285],
+            "axis": [0.0,60.0,0.0],
+            "duration": 10
+          }
+        ]
+      },
+      {
+        "objectName": "doorleft",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorleft",
+            "centerPoint": [0.800475,0.0,1.39285],
+            "axis": [0.0,-60.0,0.0],
+            "duration": 10,
+            "forwardsStartSound": "svmp:dooropening",
+            "reverseEndSound": "svmp:doorclosing"
+          }
+        ]
+      },
+      {
+        "objectName": "doorright",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorright",
+            "centerPoint": [-0.800475,0.0,1.39285],
+            "axis": [0.0,60.0,0.0],
+            "duration": 10,
+            "forwardsStartSound": "svmp:dooropening",
+            "reverseEndSound": "svmp:doorclosing"
+          }
+        ]
+      },
+      {
+        "objectName": "translucent_trunk",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doortrunk",
+            "centerPoint": [0.0,0.770044,0.149562],
+            "axis": [80.0,0.0,0.0],
+            "duration": 10
+          }
+        ]
+      },
+      {
+        "objectName": "trunk",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doortrunk",
+            "centerPoint": [0.0,0.770044,0.149562],
+            "axis": [80.0,0.0,0.0],
+            "duration": 10,
+            "forwardsStartSound": "svmp:hoodopening",
+            "reverseEndSound": "svmp:hoodclosing"
+          }
+        ]
+      },
+      {
+        "objectName": "trunk_brakelight",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doortrunk",
+            "centerPoint": [0.0,0.770044,0.149562],
+            "axis": [80.0,0.0,0.0],
+            "duration": 10
+          }
+        ]
+      },
+      {
+        "objectName": "translucent_hood",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorhood",
+            "centerPoint": [0.0,0.360689,2.75275],
+            "axis": [70.0,0.0,0.0],
+            "duration": 10
+          }
+        ]
+      },
+      {
+        "objectName": "hood",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorhood",
+            "centerPoint": [0.0,0.360689,2.75275],
+            "axis": [70.0,0.0,0.0],
+            "duration": 10,
+            "forwardsStartSound": "svmp:hoodopening",
+            "reverseEndSound": "svmp:hoodclosing"
+          }
+        ]
+      }
+    ],
+    "lightObjects": [
+      {
+        "objectName": "blinkerleft",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "10_10_0_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "blinkerright",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "10_10_0_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "headlight",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FFFFFF",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "running_light",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "taillight",
+        "emissive": true,
+        "isElectric": true,
+        "color": "E00000",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "running_light",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "brakelight",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF0000",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "brake",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "trunk_brakelight",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF0000",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "brake",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "reverselight",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FFFFFF",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_reversed_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "svmp:horn",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "horn",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "looping": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 0.0,
+        "maxDistanceVolume": 0.0
+      }
+    ],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "description": "The European Hotrod.",
+    "health": 100,
+    "materialLists": [
+      [
+        "minecraft:iron_block:0:18",
+        "minecraft:redstone:0:8",
+        "minecraft:leather:0:5",
+        "minecraft:dye:0:2",
+        "minecraft:glass_pane:0:5"
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

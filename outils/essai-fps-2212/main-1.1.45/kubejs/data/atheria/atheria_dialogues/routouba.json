@@ -1,0 +1,122 @@
+{
+ "pnj": {
+  "nom": "Routouba"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "repos": {
+   "texte": "Ma jambe... Dis à Skipoutchou que j'ai le plan.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} assis_blessure 120"
+    }
+   ]
+  },
+  "debut": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "r_soigner_routouba"
+      ]
+     },
+     "aller": "soigner"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_brassard"
+      ]
+     },
+     "aller": "demande"
+    },
+    {
+     "aller": "repos"
+    }
+   ]
+  },
+  "demande": {
+   "lignes": [
+    {
+     "texte": "Si tu bosses pour Pax, achève-moi vite. Sinon, aide-moi à me relever. On a 3 relais à trouver."
+    },
+    {
+     "texte": "Il me faut un pansement, une trousse de soins et un antifongique. Les 3."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} assis_blessure 120"
+    }
+   ]
+  },
+  "soigner": {
+   "lignes": [
+    {
+     "texte": "T'as tout ? Vas-y. J'ai connu pire."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} assis_blessure 120"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Le soigner.",
+     "style": "accepter",
+     "aller": "soigner_suite",
+     "actions": [
+      {
+       "commande": "atheria_remise r_soigner_routouba {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "aller": "repos",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ]
+  },
+  "soigner_suite": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "remise_refusee"
+      ]
+     },
+     "aller": "soigner_deja"
+    },
+    {
+     "aller": "soigner_ok"
+    }
+   ]
+  },
+  "soigner_ok": {
+   "lignes": [
+    {
+     "texte": "Ça tient. Prends mon plan des relais et ce boîtier d'écoute."
+    },
+    {
+     "texte": "Commence par la radio : écoute-la la nuit, depuis 3 hauteurs éloignées. Après, les 3 relais."
+    }
+   ]
+  },
+  "soigner_deja": {
+   "texte": "Quelqu'un vient de s'en occuper. Garde ton matériel."
+  }
+ }
+}

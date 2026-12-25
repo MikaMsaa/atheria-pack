@@ -1,0 +1,10 @@
+option batch abort
+option confirm off
+open Minestrator
+ls /
+mkdir /maj-carte-20261126
+cd /maj-carte-20261126
+put -transfer=binary atheria_maj_beta.zip
+put -transfer=binary atheria_majb2.zip
+ls /maj-carte-20261126
+exit

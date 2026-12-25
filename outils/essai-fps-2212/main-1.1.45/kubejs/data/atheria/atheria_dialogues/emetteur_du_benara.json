@@ -1,0 +1,96 @@
+{
+ "pnj": {
+  "nom": "Émetteur du Bénara"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "emetteur": {
+   "lignes": [
+    {
+     "texte": "ÉMETTEUR DU BÉNARA - 104.0 MHz Une platine à cassettes, un micro, un interrupteur rouge. La boucle de la fausse voix tourne toujours."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Mettre les cassettes de Salto",
+     "actions": [
+      {
+       "commande": "atheria_diffuser {joueur}"
+      }
+     ],
+     "aller": "emetteur_ok",
+     "style": "accepter",
+     "si": {
+      "tag": [
+       "a_cassettes"
+      ]
+     }
+    },
+    {
+     "texte": "Ne toucher à rien.",
+     "style": "refuser",
+     "fin": true
+    }
+   ]
+  },
+  "emetteur_ok": {
+   "lignes": [
+    {
+     "texte": "La vraie voix part sur toute l'île. Tu gardes les cassettes : c'est encore des preuves."
+    }
+   ]
+  },
+  "emetteur_fait": {
+   "lignes": [
+    {
+     "texte": "La boucle est coupée. Il reste plus que la voix de Salto."
+    }
+   ]
+  },
+  "repos": {
+   "texte": "La boucle de la fausse voix tourne. « Venez au Bénara... »"
+  },
+  "debut": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "salto_diffusee_joueur"
+      ]
+     },
+     "aller": "emetteur_fait"
+    },
+    {
+     "si": {
+      "tag": [
+       "acte_4",
+       "cassettes_rendues"
+      ],
+      "sans_tag": [
+       "a_cassettes"
+      ]
+     },
+     "aller": "emetteur_vide"
+    },
+    {
+     "si": {
+      "tag": [
+       "acte_4"
+      ]
+     },
+     "aller": "emetteur"
+    },
+    {
+     "aller": "repos"
+    }
+   ]
+  },
+  "emetteur_vide": {
+   "lignes": [
+    {
+     "texte": "La platine est vide et la boucle tourne toujours. Les bandes de Salto sont parties avec Kayssi."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,89 @@
+07:43:31 === A : connexion en pleine attaque (siege_debut) ; attente du jeu
+07:46:03    [SONDE] 1798170362827 joue music atheria_accueil:chargement_musique
+07:46:18    [SONDE] 1798170378270 joue ambient atheria:ile.chien_hurle
+07:46:18    [SONDE] 1798170378274 etat chargement | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+07:46:21    [SONDE] 1798170379743 joue ambient atheria_accueil:menu_vent
+07:46:21    [SONDE] 1798170379758 joue music spore:once_here
+07:46:21    [SONDE] 1798170379787 etat chargement | ecran=TitleScreen | monde=minecraft:overworld
+07:46:21    [SONDE] 1798170380268 etat rien | ecran=TitleScreen | monde=minecraft:overworld
+07:46:21    [SONDE] 1798170380566 etat (en attente:debut) | ecran=TitleScreen | monde=minecraft:overworld
+07:46:21    [ESSAI SONS] 1798170379901 renvoi siege_debut à MikaMsaa
+07:46:21 MESURE A renvoi a 1798170379901 (joueur MikaMsaa)
+07:46:27    [SONDE] 1798170384453 etat (en attente:debut) | ecran=EcranCinematique | monde=minecraft:overworld
+07:46:27    [SONDE] 1798170384649 joue music atheria:musique.siege.debut
+07:46:27    [SONDE] 1798170384653 etat siege:debut | ecran=EcranCinematique | monde=minecraft:overworld
+07:46:27 MESURE A depart de debut a 1798170384649 ; derniere ligne d'etat avec « chargement » a 1798170379787 ; ecart 4862 ms ; renvoi -> depart 4748 ms
+07:46:33    [SONDE] 1798170390489 joue master atheria_hud:radio_ouverture
+07:46:33    [SONDE] 1798170390521 etat siege:debut | ecran= | monde=minecraft:overworld
+07:46:36    [SONDE] 1798170394597 joue master atheria_hud:radio_fin
+07:46:36    [SONDE] 1798170395404 joue master atheria_hud:radio_ouverture
+07:46:42    [SONDE] 1798170400927 joue master atheria_hud:radio_fin
+07:46:42    [SONDE] 1798170401736 joue master atheria_hud:radio_ouverture
+07:46:42 ORDRE {"m": "siege_victoire", "id": 1}
+07:46:45    [SONDE] 1798170403727 joue music atheria:musique.siege.victoire
+07:46:45    [SONDE] 1798170403728 etat siege:victoire | ecran= | monde=minecraft:overworld
+07:46:45    [ESSAI SONS] 1798170402625 envoi siege_victoire (id 1)
+07:46:48    [SONDE] 1798170405739 joue ambient atheria:ile.chien_hurle
+07:46:54    [SONDE] 1798170413639 joue master atheria_hud:radio_fin
+07:47:00    [SONDE] 1798170417894 etat rien | ecran= | monde=minecraft:overworld
+07:47:00 MESURE A' apres la victoire : etat rien a 1798170417894
+07:47:00 === F : changement de monde
+07:47:03 ORDRE {"cmd": "effect give @a minecraft:fire_resistance 600 0 true", "id": 2}
+07:47:06    [ESSAI SONS] 1798170423623 commande « effect give @a minecraft:fire_resistance 600 0 true » = undefined (id 2)
+07:47:06 ORDRE {"cmd": "effect give @a minecraft:resistance 600 4 true", "id": 3}
+07:47:09    [ESSAI SONS] 1798170426625 commande « effect give @a minecraft:resistance 600 4 true » = undefined (id 3)
+07:47:09 ORDRE {"cmd": "effect give @a minecraft:slow_falling 600 0 true", "id": 4}
+07:47:12    [SONDE] 1798170432185 joue ambient atheria:ile.chien_hurle
+07:47:12    [ESSAI SONS] 1798170429620 commande « effect give @a minecraft:slow_falling 600 0 true » = undefined (id 4)
+07:47:12 ORDRE {"m": "tournoi", "id": 5}
+07:47:15    [SONDE] 1798170432686 joue music atheria:musique.evt.tournoi
+07:47:15    [SONDE] 1798170432687 etat piste:tournoi | ecran= | monde=minecraft:overworld
+07:47:15    [ESSAI SONS] 1798170432619 envoi tournoi (id 5)
+07:47:15 MESURE F tournoi : 67 ms apres l'envoi (1798170432619 -> 1798170432686)
+07:47:22 ORDRE {"cmd": "execute in minecraft:the_nether run tp @a 0 120 0", "id": 6}
+07:47:24    [ESSAI SONS] 1798170442927 commande « execute in minecraft:the_nether run tp @a 0 120 0 » = undefined (id 6)
+07:47:42    [SONDE] 1798170462407 etat rien | ecran=ReceivingLevelScreen | monde=minecraft:the_nether
+07:47:45    [SONDE] 1798170462770 etat rien | ecran= | monde=minecraft:the_nether
+07:47:54 DELAI DEPASSE (12 s) : F piste repartie apres l'arrivee dans le Nether
+07:47:54 MESURE F piste repartie apres l'arrivee dans le Nether : PAS VU
+07:47:54 MESURE F ligne d'etat dans le Nether : etat rien | ecran=ReceivingLevelScreen | monde=minecraft:the_nether
+07:47:54 MESURE F etat 10 s apres le voyage : rien | ecran= | monde=minecraft:the_nether
+07:47:54 ORDRE {"cmd": "execute in minecraft:overworld run tp @a 2459.5 69 -2897.5", "id": 7}
+07:47:57    [SONDE] 1798170476187 etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+07:47:57    [SONDE] 1798170476523 etat rien | ecran= | monde=minecraft:overworld
+07:47:57    [ESSAI SONS] 1798170474688 commande « execute in minecraft:overworld run tp @a 2459.5 69 -2897.5 » = undefined (id 7)
+07:48:03    [SONDE] 1798170481358 joue music atheria:musique.evt.tournoi
+07:48:03    [SONDE] 1798170481359 etat piste:tournoi | ecran= | monde=minecraft:overworld
+07:48:03 MESURE F piste repartie apres le retour (en boucle) : 5171 ms apres l'envoi (1798170476187 -> 1798170481358)
+07:48:04 ORDRE {"cmd": "execute in minecraft:the_nether run tp @a 0 120 0", "id": 8}
+07:48:06    [SONDE] 1798170485420 etat rien | ecran=ReceivingLevelScreen | monde=minecraft:the_nether
+07:48:06    [SONDE] 1798170485850 etat rien | ecran= | monde=minecraft:the_nether
+07:48:06    [ESSAI SONS] 1798170484933 commande « execute in minecraft:the_nether run tp @a 0 120 0 » = undefined (id 8)
+07:48:15    [SONDE] 1798170493534 joue master atheria:ui.radio
+07:48:18    [SONDE] 1798170496928 joue music atheria:musique.evt.tournoi
+07:48:18    [SONDE] 1798170496928 etat piste:tournoi | ecran= | monde=minecraft:the_nether
+07:48:18 MESURE F piste repartie apres la 2e arrivee dans le Nether : 11508 ms apres l'envoi (1798170485420 -> 1798170496928)
+07:48:18 ORDRE {"m": "tournoi_champion", "id": 9}
+07:48:21    [SONDE] 1798170498677 joue ambient atheria:signal.tournoi_cor
+07:48:21    [SONDE] 1798170498683 etat rien | ecran= | monde=minecraft:the_nether
+07:48:21    [SONDE] 1798170498733 joue music atheria:musique.evt.tournoi_champion
+07:48:21    [SONDE] 1798170498734 etat piste:tournoi_champion | ecran= | monde=minecraft:the_nether
+07:48:21    [SONDE] 1798170499879 joue master atheria:ui.radio
+07:48:21    [ESSAI SONS] 1798170498672 envoi tournoi_champion (id 9)
+07:48:21 MESURE F tournoi_champion : 61 ms apres l'envoi (1798170498672 -> 1798170498733)
+07:48:26 ORDRE {"m": "fin", "id": 10}
+07:48:27    [SONDE] 1798170506426 joue master atheria:ui.radio
+07:48:27    [ESSAI SONS] 1798170506920 envoi fin (id 10)
+07:48:27 ORDRE {"cmd": "execute in minecraft:overworld run tp @a 2459.5 69 -2897.5", "id": 11}
+07:48:30    [SONDE] 1798170508658 etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+07:48:30    [SONDE] 1798170509186 etat rien | ecran= | monde=minecraft:overworld
+07:48:30    [ESSAI SONS] 1798170507688 commande « execute in minecraft:overworld run tp @a 2459.5 69 -2897.5 » = undefined (id 11)
+07:48:33    [SONDE] 1798170510463 joue ambient atheria:ile.chien_hurle
+07:48:45 DELAI DEPASSE (15 s) : F fin_soiree apres le retour
+07:48:45 MESURE F fin_soiree apres le retour : PAS VU
+07:48:57 MESURE F etat 12 s apres le retour : rien | ecran= | monde=minecraft:overworld
+07:48:57 ORDRE {"cmd": "stopsound @a music", "id": 12}
+07:49:00    [ESSAI SONS] 1798170537672 commande « stopsound @a music » = undefined (id 12)
+07:49:00 BILAN lignes interdites (ne joue pas / musique.evt.siege_ / refus de la musique de chargement) : 0 []
+07:49:00 ordre de fin ecrit pour le relais
+07:49:00 FIN DU PILOTE DU SON (autoF)

@@ -1,0 +1,6030 @@
+{
+ "textureWidth": 128,
+ "textureHeight": 128,
+ "cubes": [
+  {
+   "name": "wendys",
+   "position": [
+    0.0,
+    24.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "hidden": true,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "dimensions": [
+    0,
+    0,
+    0
+   ],
+   "txOffset": [
+    0,
+    0
+   ],
+   "txMirror": false,
+   "children": [
+    {
+     "name": "Base",
+     "position": [
+      0.0,
+      -26.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "hidden": true,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "dimensions": [
+      0,
+      0,
+      0
+     ],
+     "txOffset": [
+      0,
+      0
+     ],
+     "txMirror": false,
+     "children": [
+      {
+       "name": "TorsoBase",
+       "position": [
+        0.0,
+        6.0,
+        0.0
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1,
+        1,
+        1
+       ],
+       "hidden": false,
+       "offset": [
+        -5.0,
+        -7.0,
+        -2.0
+       ],
+       "dimensions": [
+        10.0,
+        8.0,
+        6.0
+       ],
+       "txOffset": [
+        0,
+        29
+       ],
+       "txMirror": false,
+       "children": [
+        {
+         "name": "TorsoTumor",
+         "position": [
+          -1.5,
+          0.0,
+          0.0
+         ],
+         "rotation": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "scale": [
+          1,
+          1,
+          1
+         ],
+         "hidden": true,
+         "offset": [
+          0,
+          0,
+          0
+         ],
+         "dimensions": [
+          0,
+          0,
+          0
+         ],
+         "txOffset": [
+          0,
+          0
+         ],
+         "txMirror": false,
+         "children": [
+          {
+           "name": "Tumor_r1",
+           "position": [
+            -1.0426,
+            0.1874,
+            -0.683
+           ],
+           "rotation": [
+            -52.34542416315201,
+            -31.421005484974344,
+            11.54509957188609
+           ],
+           "scale": [
+            1,
+            1,
+            1
+           ],
+           "hidden": false,
+           "offset": [
+            -2.5,
+            -1.5,
+            0.0
+           ],
+           "dimensions": [
+            3.0,
+            3.0,
+            3.0
+           ],
+           "txOffset": [
+            3,
+            45
+           ],
+           "txMirror": false,
+           "children": []
+          },
+          {
+           "name": "Tumor_r2",
+           "position": [
+            2.0,
+            1.0,
+            1.0
+           ],
+           "rotation": [
+            30.0000701530499,
+            0.0,
+            -22.50005261478743
+           ],
+           "scale": [
+            1,
+            1,
+            1
+           ],
+           "hidden": false,
+           "offset": [
+            -2.0,
+            -2.0,
+            -2.0
+           ],
+           "dimensions": [
+            4.0,
+            4.0,
+            4.0
+           ],
+           "txOffset": [
+            0,
+            43
+           ],
+           "txMirror": false,
+           "children": []
+          }
+         ]
+        },
+        {
+         "name": "BaseSpine",
+         "position": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "rotation": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "scale": [
+          1,
+          1,
+          1
+         ],
+         "hidden": true,
+         "offset": [
+          0,
+          0,
+          0
+         ],
+         "dimensions": [
+          0,
+          0,
+          0
+         ],
+         "txOffset": [
+          0,
+          0
+         ],
+         "txMirror": false,
+         "children": [
+          {
+           "name": "Spine_r1",
+           "position": [
+            0.5,
+            -3.5,
+            4.5
+           ],
+           "rotation": [
+            -7.500017538262475,
+            0.0,
+            7.500017538262475
+           ],
+           "scale": [
+            1,
+            1,
+            1
+           ],
+           "hidden": false,
+           "offset": [
+            -1.0,
+            -3.5,
+            -1.0
+           ],
+           "dimensions": [
+            2.0,
+            7.0,
+            1.0
+           ],
+           "txOffset": [
+            15,
+            33
+           ],
+           "txMirror": false,
+           "children": []
+          }
+         ]
+        },
+        {
+         "name": "TorsoMiddle",
+         "position": [
+          0.5,
+          -4.05,
+          0.55
+         ],
+         "rotation": [
+          9.998113525032865,
+          0.0,
+          0.0
+         ],
+         "scale": [
+          1,
+          1,
+          1
+         ],
+         "hidden": false,
+         "offset": [
+          -5.99,
+          -9.0,
+          -3.0
+         ],
+         "dimensions": [
+          11.0,
+          7.0,
+          7.0
+         ],
+         "txOffset": [
+          0,
+          15
+         ],
+         "txMirror": false,
+         "children": [
+          {
+           "name": "MiddleRibs",
+           "position": [
+            0.0,
+            0.75,
+            0.0
+           ],
+           "rotation": [
+            0.0,
+            0.0,
+            0.0
+           ],
+           "scale": [
+            1,
+            1,
+            1
+           ],
+           "hidden": true,
+           "offset": [
+            0,
+            0,
+            0
+           ],
+           "dimensions": [
+            0,
+            0,
+            0
+           ],
+           "txOffset": [
+            0,
+            0
+           ],
+           "txMirror": false,
+           "children": [
+            {
+             "name": "Fungus_r1",
+             "position": [
+              2.5,
+              -7.0,
+              3.5
+             ],
+             "rotation": [
+              0.0,
+              24.99814860155782,
+              24.99814860155782
+             ],
+             "scale": [
+              1,
+              1,
+              1
+             ],
+             "hidden": false,
+             "offset": [
+              -4.5,
+              -1.0,
+              -2.75
+             ],
+             "dimensions": [
+              7.0,
+              0.0,
+              7.0
+             ],
+             "txOffset": [
+              39,
+              0
+             ],
+             "txMirror": false,
+             "children": []
+            },
+            {
+             "name": "Rib1",
+             "position": [
+              0.0,
+              1.0,
+              0.0
+             ],
+             "rotation": [
+              0.0,
+              0.0,
+              0.0
+             ],
+             "scale": [
+              1,
+              1,
+              1
+             ],
+             "hidden": false,
+             "offset": [
+              -6.5,
+              -6.0,
+              -3.5
+             ],
+             "dimensions": [
+              1.0,
+              2.0,
+              8.0
+             ],
+             "txOffset": [
+              15,
+              16
+             ],
+             "txMirror": false,
+             "children": [
+              {
+               "name": "Rib1_b1",
+               "position": [
+                0,
+                0,
+                0
+               ],
+               "rotation": [
+                0,
+                0,
+                0
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "children": [],
+               "offset": [
+                -5.5,
+                -6.0,
+                -3.5
+               ],
+               "dimensions": [
+                5.0,
+                2.0,
+                1.0
+               ],
+               "txOffset": [
+                19,
+                23
+               ],
+               "txMirror": false
+              },
+              {
+               "name": "Rib1_b2",
+               "position": [
+                0,
+                0,
+                0
+               ],
+               "rotation": [
+                0,
+                0,
+                0
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "children": [],
+               "offset": [
+                -5.5,
+                -6.0,
+                3.5
+               ],
+               "dimensions": [
+                5.0,
+                2.0,
+                1.0
+               ],
+               "txOffset": [
+                2,
+                25
+               ],
+               "txMirror": false
+              }
+             ]
+            },
+            {
+             "name": "Rib2",
+             "position": [
+              3.5,
+              -5.0,
+              -1.25
+             ],
+             "rotation": [
+              0.0,
+              0.0,
+              -7.500017538262475
+             ],
+             "scale": [
+              1,
+              1,
+              1
+             ],
+             "hidden": false,
+             "offset": [
+              0.75,
+              -1.0,
+              -2.25
+             ],
+             "dimensions": [
+              1.0,
+              2.0,
+              8.0
+             ],
+             "txOffset": [
+              1,
+              17
+             ],
+             "txMirror": false,
+             "children": [
+              {
+               "name": "Rib2_b1",
+               "position": [
+                0,
+                0,
+                0
+               ],
+               "rotation": [
+                0,
+                0,
+                0
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "children": [],
+               "offset": [
+                -3.25,
+                -1.0,
+                -2.25
+               ],
+               "dimensions": [
+                4.0,
+                2.0,
+                1.0
+               ],
+               "txOffset": [
+                3,
+                25
+               ],
+               "txMirror": false
+              },
+              {
+               "name": "Rib2_b2",
+               "position": [
+                0,
+                0,
+                0
+               ],
+               "rotation": [
+                0,
+                0,
+                0
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "children": [],
+               "offset": [
+                -3.25,
+                -1.0,
+                4.75
+               ],
+               "dimensions": [
+                4.0,
+                2.0,
+                1.0
+               ],
+               "txOffset": [
+                18,
+                17
+               ],
+               "txMirror": false
+              }
+             ]
+            },
+            {
+             "name": "Rib3",
+             "position": [
+              -3.75,
+              -6.75,
+              0.5
+             ],
+             "rotation": [
+              0.0,
+              0.0,
+              5.001921551492087
+             ],
+             "scale": [
+              1,
+              1,
+              1
+             ],
+             "hidden": false,
+             "offset": [
+              -2.5,
+              -1.0,
+              -4.0
+             ],
+             "dimensions": [
+              1.0,
+              2.0,
+              8.0
+             ],
+             "txOffset": [
+              3,
+              18
+             ],
+             "txMirror": false,
+             "children": [
+              {
+               "name": "Rib3_b1",
+               "position": [
+                0,
+                0,
+                0
+               ],
+               "rotation": [
+                0,
+                0,
+                0
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "children": [],
+               "offset": [
+                -1.5,
+                -1.0,
+                -4.0
+               ],
+               "dimensions": [
+                5.0,
+                2.0,
+                1.0
+               ],
+               "txOffset": [
+                10,
+                22
+               ],
+               "txMirror": false
+              },
+              {
+               "name": "Rib3_b2",
+               "position": [
+                0,
+                0,
+                0
+               ],
+               "rotation": [
+                0,
+                0,
+                0
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "children": [],
+               "offset": [
+                -1.5,
+                -1.0,
+                3.0
+               ],
+               "dimensions": [
+                5.0,
+                2.0,
+                1.0
+               ],
+               "txOffset": [
+                11,
+                24
+               ],
+               "txMirror": false
+              }
+             ]
+            },
+            {
+             "name": "Spine",
+             "position": [
+              0.0,
+              -7.0,
+              4.0
+             ],
+             "rotation": [
+              0.0,
+              0.0,
+              0.0
+             ],
+             "scale": [
+              1,
+              1,
+              1
+             ],
+             "hidden": true,
+             "offset": [
+              0,
+              0,
+              0
+             ],
+             "dimensions": [
+              0,
+              0,
+              0
+             ],
+             "txOffset": [
+              0,
+              0
+             ],
+             "txMirror": false,
+             "children": [
+              {
+               "name": "Spine_r2",
+               "position": [
+                -0.75,
+                1.0,
+                0.0
+               ],
+               "rotation": [
+                0.0,
+                0.0,
+                -9.998113525032865
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": false,
+               "offset": [
+                -0.75,
+                -4.0,
+                0.0
+               ],
+               "dimensions": [
+                2.0,
+                8.0,
+                1.0
+               ],
+               "txOffset": [
+                14,
+                17
+               ],
+               "txMirror": false,
+               "children": []
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "name": "TorsoTop",
+           "position": [
+            0.5,
+            -9.0,
+            0.5
+           ],
+           "rotation": [
+            0.0,
+            0.0,
+            0.0
+           ],
+           "scale": [
+            1,
+            1,
+            1
+           ],
+           "hidden": false,
+           "offset": [
+            -6.99,
+            -6.0,
+            -4.0
+           ],
+           "dimensions": [
+            12.0,
+            7.0,
+            8.0
+           ],
+           "txOffset": [
+            0,
+            0
+           ],
+           "txMirror": false,
+           "children": [
+            {
+             "name": "TopRibs",
+             "position": [
+              0.0,
+              0.0,
+              0.0
+             ],
+             "rotation": [
+              0.0,
+              0.0,
+              0.0
+             ],
+             "scale": [
+              1,
+              1,
+              1
+             ],
+             "hidden": true,
+             "offset": [
+              0,
+              0,
+              0
+             ],
+             "dimensions": [
+              0,
+              0,
+              0
+             ],
+             "txOffset": [
+              0,
+              0
+             ],
+             "txMirror": false,
+             "children": [
+              {
+               "name": "Rib4",
+               "position": [
+                2.5,
+                -1.0,
+                0.0
+               ],
+               "rotation": [
+                0.0,
+                0.0,
+                -9.998113525032865
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": false,
+               "offset": [
+                2.0,
+                -1.0,
+                -4.5
+               ],
+               "dimensions": [
+                1.0,
+                2.0,
+                9.0
+               ],
+               "txOffset": [
+                5,
+                2
+               ],
+               "txMirror": false,
+               "children": [
+                {
+                 "name": "Rib4_b1",
+                 "position": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "rotation": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "children": [],
+                 "offset": [
+                  -4.0,
+                  -1.0,
+                  -4.5
+                 ],
+                 "dimensions": [
+                  6.0,
+                  2.0,
+                  1.0
+                 ],
+                 "txOffset": [
+                  9,
+                  5
+                 ],
+                 "txMirror": false
+                },
+                {
+                 "name": "Rib4_b2",
+                 "position": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "rotation": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "children": [],
+                 "offset": [
+                  -3.0,
+                  -1.0,
+                  3.5
+                 ],
+                 "dimensions": [
+                  5.0,
+                  2.0,
+                  1.0
+                 ],
+                 "txOffset": [
+                  11,
+                  9
+                 ],
+                 "txMirror": false
+                }
+               ]
+              },
+              {
+               "name": "Rib5",
+               "position": [
+                2.5,
+                -4.0,
+                0.0
+               ],
+               "rotation": [
+                0.0,
+                0.0,
+                5.001921551492087
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": false,
+               "offset": [
+                2.0,
+                -1.0,
+                -4.5
+               ],
+               "dimensions": [
+                1.0,
+                2.0,
+                9.0
+               ],
+               "txOffset": [
+                13,
+                3
+               ],
+               "txMirror": false,
+               "children": [
+                {
+                 "name": "Rib5_b1",
+                 "position": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "rotation": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "children": [],
+                 "offset": [
+                  -4.0,
+                  -1.0,
+                  -4.5
+                 ],
+                 "dimensions": [
+                  6.0,
+                  2.0,
+                  1.0
+                 ],
+                 "txOffset": [
+                  17,
+                  11
+                 ],
+                 "txMirror": false
+                },
+                {
+                 "name": "Rib5_b2",
+                 "position": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "rotation": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "children": [],
+                 "offset": [
+                  -4.0,
+                  -1.0,
+                  3.5
+                 ],
+                 "dimensions": [
+                  6.0,
+                  2.0,
+                  1.0
+                 ],
+                 "txOffset": [
+                  11,
+                  5
+                 ],
+                 "txMirror": false
+                }
+               ]
+              },
+              {
+               "name": "Rib6",
+               "position": [
+                -4.35,
+                -1.0,
+                0.0
+               ],
+               "rotation": [
+                0.0,
+                0.0,
+                -5.001921551492087
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": false,
+               "offset": [
+                -3.0,
+                -1.0,
+                -4.5
+               ],
+               "dimensions": [
+                1.0,
+                2.0,
+                9.0
+               ],
+               "txOffset": [
+                7,
+                2
+               ],
+               "txMirror": false,
+               "children": [
+                {
+                 "name": "Rib6_b1",
+                 "position": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "rotation": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "children": [],
+                 "offset": [
+                  -2.0,
+                  -1.0,
+                  -4.5
+                 ],
+                 "dimensions": [
+                  4.0,
+                  2.0,
+                  1.0
+                 ],
+                 "txOffset": [
+                  13,
+                  11
+                 ],
+                 "txMirror": false
+                },
+                {
+                 "name": "Rib6_b2",
+                 "position": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "rotation": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "children": [],
+                 "offset": [
+                  -2.0,
+                  -1.0,
+                  3.5
+                 ],
+                 "dimensions": [
+                  4.0,
+                  2.0,
+                  1.0
+                 ],
+                 "txOffset": [
+                  6,
+                  11
+                 ],
+                 "txMirror": false
+                }
+               ]
+              },
+              {
+               "name": "Rib7",
+               "position": [
+                -4.35,
+                -4.0,
+                0.0
+               ],
+               "rotation": [
+                0.0,
+                0.0,
+                2.498095986770389
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": false,
+               "offset": [
+                -3.0,
+                -1.0,
+                -4.5
+               ],
+               "dimensions": [
+                1.0,
+                2.0,
+                9.0
+               ],
+               "txOffset": [
+                13,
+                1
+               ],
+               "txMirror": false,
+               "children": [
+                {
+                 "name": "Rib7_b1",
+                 "position": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "rotation": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "children": [],
+                 "offset": [
+                  -2.0,
+                  -1.0,
+                  -4.5
+                 ],
+                 "dimensions": [
+                  4.0,
+                  2.0,
+                  1.0
+                 ],
+                 "txOffset": [
+                  14,
+                  22
+                 ],
+                 "txMirror": false
+                },
+                {
+                 "name": "Rib7_b2",
+                 "position": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "rotation": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "children": [],
+                 "offset": [
+                  -2.0,
+                  -1.0,
+                  3.5
+                 ],
+                 "dimensions": [
+                  4.0,
+                  2.0,
+                  1.0
+                 ],
+                 "txOffset": [
+                  19,
+                  11
+                 ],
+                 "txMirror": false
+                }
+               ]
+              },
+              {
+               "name": "SpineTop",
+               "position": [
+                0.0,
+                0.0,
+                0.0
+               ],
+               "rotation": [
+                0.0,
+                0.0,
+                0.0
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": true,
+               "offset": [
+                0,
+                0,
+                0
+               ],
+               "dimensions": [
+                0,
+                0,
+                0
+               ],
+               "txOffset": [
+                0,
+                0
+               ],
+               "txMirror": false,
+               "children": [
+                {
+                 "name": "Spine_r3",
+                 "position": [
+                  -1.5,
+                  -2.5,
+                  4.5
+                 ],
+                 "rotation": [
+                  0.0,
+                  0.0,
+                  2.498095986770389
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -1.0,
+                  -3.5,
+                  -0.5
+                 ],
+                 "dimensions": [
+                  2.0,
+                  7.0,
+                  1.0
+                 ],
+                 "txOffset": [
+                  23,
+                  3
+                 ],
+                 "txMirror": false,
+                 "children": []
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "name": "Head",
+             "position": [
+              -2.0,
+              -5.0,
+              -3.0
+             ],
+             "rotation": [
+              0.0,
+              0.0,
+              0.0
+             ],
+             "scale": [
+              1,
+              1,
+              1
+             ],
+             "hidden": false,
+             "offset": [
+              -4.0,
+              -10.0,
+              -4.0
+             ],
+             "dimensions": [
+              8.0,
+              8.0,
+              8.0
+             ],
+             "txOffset": [
+              32,
+              21
+             ],
+             "txMirror": false,
+             "children": [
+              {
+               "name": "Head_b1",
+               "position": [
+                0,
+                0,
+                0
+               ],
+               "rotation": [
+                0,
+                0,
+                0
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "children": [],
+               "offset": [
+                -4.0,
+                -2.0,
+                0.0
+               ],
+               "dimensions": [
+                8.0,
+                2.0,
+                4.0
+               ],
+               "txOffset": [
+                74,
+                37
+               ],
+               "txMirror": false
+              },
+              {
+               "name": "Face",
+               "position": [
+                -0.375,
+                -6.375,
+                -3.5
+               ],
+               "rotation": [
+                0.0,
+                0.0,
+                0.0
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": true,
+               "offset": [
+                0,
+                0,
+                0
+               ],
+               "dimensions": [
+                0,
+                0,
+                0
+               ],
+               "txOffset": [
+                0,
+                0
+               ],
+               "txMirror": false,
+               "children": [
+                {
+                 "name": "Fangs",
+                 "position": [
+                  0.0,
+                  0.0,
+                  -0.25
+                 ],
+                 "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": true,
+                 "offset": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "dimensions": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "txOffset": [
+                  0,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": [
+                  {
+                   "name": "Fang3Seg2_r1",
+                   "position": [
+                    1.7095,
+                    4.4406,
+                    0.1251
+                   ],
+                   "rotation": [
+                    0.41252961249419273,
+                    -3.20856365273261,
+                    -14.661989977397768
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -0.5,
+                    1.4881,
+                    -0.8918
+                   ],
+                   "dimensions": [
+                    1.0,
+                    2.0,
+                    0.0
+                   ],
+                   "txOffset": [
+                    6,
+                    0
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "Fang3_r1",
+                   "position": [
+                    1.75,
+                    4.4881,
+                    -0.3582
+                   ],
+                   "rotation": [
+                    -19.589427015522844,
+                    -3.20856365273261,
+                    -14.661989977397768
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -0.5,
+                    -0.5119,
+                    0.1082
+                   ],
+                   "dimensions": [
+                    1.0,
+                    2.0,
+                    0.0
+                   ],
+                   "txOffset": [
+                    6,
+                    0
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "Fang2Seg2_r1",
+                   "position": [
+                    -2.7745,
+                    4.3601,
+                    1.5215
+                   ],
+                   "rotation": [
+                    15.504237936240077,
+                    -13.464508185574346,
+                    4.360208820945565
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -1.0,
+                    1.7322,
+                    -0.6623
+                   ],
+                   "dimensions": [
+                    0.0,
+                    1.0,
+                    1.0
+                   ],
+                   "txOffset": [
+                    6,
+                    -1
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "Fang2_r1",
+                   "position": [
+                    -3.25,
+                    4.4016,
+                    1.4309
+                   ],
+                   "rotation": [
+                    10.748688236654242,
+                    -17.4694831735388,
+                    22.047415956634076
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    0.0,
+                    -0.2678,
+                    -0.6623
+                   ],
+                   "dimensions": [
+                    0.0,
+                    2.0,
+                    1.0
+                   ],
+                   "txOffset": [
+                    6,
+                    -1
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "Fang1Seg2_r1",
+                   "position": [
+                    -1.5,
+                    4.2497,
+                    -0.0494
+                   ],
+                   "rotation": [
+                    12.501939089754563,
+                    0.0,
+                    0.0
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -0.5,
+                    1.5,
+                    -1.0
+                   ],
+                   "dimensions": [
+                    1.0,
+                    2.0,
+                    0.0
+                   ],
+                   "txOffset": [
+                    6,
+                    0
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "Fang1_r1",
+                   "position": [
+                    -1.5,
+                    4.5,
+                    -0.25
+                   ],
+                   "rotation": [
+                    -17.498131063295343,
+                    0.0,
+                    0.0
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -0.5,
+                    -0.5,
+                    0.0
+                   ],
+                   "dimensions": [
+                    1.0,
+                    2.0,
+                    0.0
+                   ],
+                   "txOffset": [
+                    6,
+                    0
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "name": "Jaw",
+               "position": [
+                0.0,
+                -1.0,
+                0.0
+               ],
+               "rotation": [
+                42.50200924280447,
+                0.0,
+                0.0
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": false,
+               "offset": [
+                0.0,
+                -1.0,
+                -4.0
+               ],
+               "dimensions": [
+                4.0,
+                2.0,
+                4.0
+               ],
+               "txOffset": [
+                83,
+                20
+               ],
+               "txMirror": false,
+               "children": [
+                {
+                 "name": "Jaw_b1",
+                 "position": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "rotation": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "children": [],
+                 "offset": [
+                  -4.0,
+                  -1.0,
+                  -4.0
+                 ],
+                 "dimensions": [
+                  4.0,
+                  1.0,
+                  4.0
+                 ],
+                 "txOffset": [
+                  85,
+                  26
+                 ],
+                 "txMirror": false
+                },
+                {
+                 "name": "Fang3_r2",
+                 "position": [
+                  -1.875,
+                  -0.875,
+                  -4.75
+                 ],
+                 "rotation": [
+                  22.50005261478743,
+                  0.0,
+                  0.0
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  4.0,
+                  -1.5,
+                  1.0
+                 ],
+                 "dimensions": [
+                  1.0,
+                  2.0,
+                  0.0
+                 ],
+                 "txOffset": [
+                  6,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Teeth_r1",
+                 "position": [
+                  3.9031,
+                  -2.4234,
+                  -3.3529
+                 ],
+                 "rotation": [
+                  6.795279450251563,
+                  10.519505118601915,
+                  33.1284197144642
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                 ],
+                 "dimensions": [
+                  0.0,
+                  1.0,
+                  1.0
+                 ],
+                 "txOffset": [
+                  6,
+                  1
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Teeth_r2",
+                 "position": [
+                  3.9666,
+                  -1.4541,
+                  -2.3427
+                 ],
+                 "rotation": [
+                  3.2830481660996167,
+                  12.066491165455139,
+                  15.349539331554755
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -0.25,
+                  -0.5,
+                  -1.5
+                 ],
+                 "dimensions": [
+                  0.0,
+                  1.0,
+                  3.0
+                 ],
+                 "txOffset": [
+                  1,
+                  3
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Teeth_r3",
+                 "position": [
+                  -0.0334,
+                  -1.9541,
+                  -2.5927
+                 ],
+                 "rotation": [
+                  -90.97996828882343,
+                  -74.18084573558768,
+                  91.02007533448258
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -0.75,
+                  -0.75,
+                  -2.0
+                 ],
+                 "dimensions": [
+                  0.0,
+                  2.0,
+                  4.0
+                 ],
+                 "txOffset": [
+                  0,
+                  2
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Teeth_r4",
+                 "position": [
+                  -2.8878,
+                  -3.9554,
+                  -3.5374
+                 ],
+                 "rotation": [
+                  6.153566719705041,
+                  -16.415240830498085,
+                  -20.890041210469814
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  0.0,
+                  0.0,
+                  -0.5
+                 ],
+                 "dimensions": [
+                  0.0,
+                  1.0,
+                  1.0
+                 ],
+                 "txOffset": [
+                  6,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Teeth_r5",
+                 "position": [
+                  -3.0,
+                  -1.0,
+                  -2.0
+                 ],
+                 "rotation": [
+                  2.354856537987683,
+                  -17.34343245861002,
+                  -7.860980949194894
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  0.25,
+                  -2.0,
+                  -1.75
+                 ],
+                 "dimensions": [
+                  0.0,
+                  2.0,
+                  4.0
+                 ],
+                 "txOffset": [
+                  0,
+                  2
+                 ],
+                 "txMirror": false,
+                 "children": []
+                }
+               ]
+              },
+              {
+               "name": "Nose",
+               "position": [
+                0.0,
+                -3.0,
+                -4.0
+               ],
+               "rotation": [
+                0.0,
+                0.0,
+                0.0
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": false,
+               "offset": [
+                -1.0,
+                -1.0,
+                -2.0
+               ],
+               "dimensions": [
+                2.0,
+                4.0,
+                2.0
+               ],
+               "txOffset": [
+                0,
+                79
+               ],
+               "txMirror": false,
+               "children": []
+              },
+              {
+               "name": "Antlers",
+               "position": [
+                0.0,
+                0.0,
+                0.0
+               ],
+               "rotation": [
+                0.0,
+                0.0,
+                0.0
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": true,
+               "offset": [
+                0,
+                0,
+                0
+               ],
+               "dimensions": [
+                0,
+                0,
+                0
+               ],
+               "txOffset": [
+                0,
+                0
+               ],
+               "txMirror": false,
+               "children": [
+                {
+                 "name": "RightAntler",
+                 "position": [
+                  -4.0,
+                  -5.5,
+                  0.0
+                 ],
+                 "rotation": [
+                  0.0,
+                  0.0,
+                  17.498131063295343
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": true,
+                 "offset": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "dimensions": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "txOffset": [
+                  0,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": [
+                  {
+                   "name": "AntlerSeg5_r1",
+                   "position": [
+                    -10.3345,
+                    -5.3329,
+                    0.0
+                   ],
+                   "rotation": [
+                    -12.501939089754563,
+                    15.00003507652495,
+                    39.998183678082775
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -4.1,
+                    -0.75,
+                    -0.9
+                   ],
+                   "dimensions": [
+                    5.0,
+                    2.0,
+                    2.0
+                   ],
+                   "txOffset": [
+                    95,
+                    19
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "AntlerSeg4_r1",
+                   "position": [
+                    -10.3345,
+                    -5.3329,
+                    0.0
+                   ],
+                   "rotation": [
+                    0.0,
+                    -15.00003507652495,
+                    2.498095986770389
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -3.1,
+                    -0.75,
+                    -1.15
+                   ],
+                   "dimensions": [
+                    4.0,
+                    2.0,
+                    2.0
+                   ],
+                   "txOffset": [
+                    12,
+                    97
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "AnterShootoff3_r1",
+                   "position": [
+                    -7.1624,
+                    -3.8538,
+                    0.0
+                   ],
+                   "rotation": [
+                    -27.141010755347097,
+                    4.60085109490051,
+                    63.890523735038094
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -4.5,
+                    -0.75,
+                    -0.5
+                   ],
+                   "dimensions": [
+                    5.0,
+                    1.0,
+                    1.0
+                   ],
+                   "txOffset": [
+                    88,
+                    32
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "AntlerSeg3_r1",
+                   "position": [
+                    -7.1624,
+                    -3.8538,
+                    0.0
+                   ],
+                   "rotation": [
+                    0.0,
+                    0.0,
+                    24.99814860155782
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -3.5,
+                    -1.0,
+                    -1.0
+                   ],
+                   "dimensions": [
+                    4.0,
+                    2.0,
+                    2.0
+                   ],
+                   "txOffset": [
+                    12,
+                    97
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "AntlerSeg2_r1",
+                   "position": [
+                    -4.5344,
+                    -1.3756,
+                    0.0
+                   ],
+                   "rotation": [
+                    0.0,
+                    0.0,
+                    42.50200924280447
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -3.6619,
+                    -1.0516,
+                    -1.0
+                   ],
+                   "dimensions": [
+                    4.0,
+                    2.0,
+                    2.0
+                   ],
+                   "txOffset": [
+                    10,
+                    79
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "AntlerSeg1_r1",
+                   "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                   ],
+                   "rotation": [
+                    0.0,
+                    0.0,
+                    17.498131063295343
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -5.0,
+                    -1.0,
+                    -1.0
+                   ],
+                   "dimensions": [
+                    6.0,
+                    2.0,
+                    2.0
+                   ],
+                   "txOffset": [
+                    85,
+                    31
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "RightAnlterTumorBase",
+                   "position": [
+                    0.5,
+                    0.0,
+                    0.0
+                   ],
+                   "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": true,
+                   "offset": [
+                    0,
+                    0,
+                    0
+                   ],
+                   "dimensions": [
+                    0,
+                    0,
+                    0
+                   ],
+                   "txOffset": [
+                    0,
+                    0
+                   ],
+                   "txMirror": false,
+                   "children": [
+                    {
+                     "name": "Tumor2_r1",
+                     "position": [
+                      0.2372,
+                      1.3097,
+                      -0.4293
+                     ],
+                     "rotation": [
+                      -85.21028329185603,
+                      33.97066767330651,
+                      34.085259232332675
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      -2.0,
+                      0.0,
+                      -2.0
+                     ],
+                     "dimensions": [
+                      2.0,
+                      2.0,
+                      2.0
+                     ],
+                     "txOffset": [
+                      4,
+                      43
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    },
+                    {
+                     "name": "Tumor2_r2",
+                     "position": [
+                      -0.5408,
+                      -0.6323,
+                      1.028
+                     ],
+                     "rotation": [
+                      -4.486259535874345,
+                      -20.276976369679833,
+                      82.477274609082
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      -1.75,
+                      -1.5,
+                      -1.5
+                     ],
+                     "dimensions": [
+                      3.0,
+                      3.0,
+                      3.0
+                     ],
+                     "txOffset": [
+                      3,
+                      44
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    },
+                    {
+                     "name": "Tumor1_r1",
+                     "position": [
+                      -0.5,
+                      0.5,
+                      0.5
+                     ],
+                     "rotation": [
+                      -20.90722994432374,
+                      14.026006824802552,
+                      32.40076331464805
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      -0.75,
+                      -1.5,
+                      -1.5
+                     ],
+                     "dimensions": [
+                      3.0,
+                      3.0,
+                      3.0
+                     ],
+                     "txOffset": [
+                      1,
+                      45
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    }
+                   ]
+                  },
+                  {
+                   "name": "RightShootoff1",
+                   "position": [
+                    -3.7654,
+                    -2.7278,
+                    -2.4785
+                   ],
+                   "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": true,
+                   "offset": [
+                    0,
+                    0,
+                    0
+                   ],
+                   "dimensions": [
+                    0,
+                    0,
+                    0
+                   ],
+                   "txOffset": [
+                    0,
+                    0
+                   ],
+                   "txMirror": false,
+                   "children": [
+                    {
+                     "name": "AntlerShootoff2_r1",
+                     "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                     ],
+                     "rotation": [
+                      -25.31900496683108,
+                      -25.01533733541174,
+                      65.70679994560281
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      -3.0,
+                      -0.5,
+                      -0.5
+                     ],
+                     "dimensions": [
+                      3.0,
+                      1.0,
+                      1.0
+                     ],
+                     "txOffset": [
+                      13,
+                      80
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    },
+                    {
+                     "name": "AntlerShootoff1Shootoff_r1",
+                     "position": [
+                      1.5873,
+                      1.2809,
+                      0.8533
+                     ],
+                     "rotation": [
+                      -5.741037107210849,
+                      -71.13271026549171,
+                      36.26822843178111
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      -2.5,
+                      -0.5,
+                      -0.5
+                     ],
+                     "dimensions": [
+                      3.0,
+                      1.0,
+                      1.0
+                     ],
+                     "txOffset": [
+                      98,
+                      20
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    },
+                    {
+                     "name": "AntlerShootoff1_r1",
+                     "position": [
+                      2.3435,
+                      1.9642,
+                      1.3108
+                     ],
+                     "rotation": [
+                      -13.470237763525654,
+                      -32.61275769884646,
+                      41.45922605566637
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      -3.7812,
+                      -1.0493,
+                      -0.453
+                     ],
+                     "dimensions": [
+                      6.0,
+                      2.0,
+                      2.0
+                     ],
+                     "txOffset": [
+                      85,
+                      31
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    }
+                   ]
+                  },
+                  {
+                   "name": "RightShootoff2",
+                   "position": [
+                    -7.7654,
+                    -1.9778,
+                    2.3785
+                   ],
+                   "rotation": [
+                    0.0,
+                    0.0,
+                    -30.0000701530499
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": true,
+                   "offset": [
+                    0,
+                    0,
+                    0
+                   ],
+                   "dimensions": [
+                    0,
+                    0,
+                    0
+                   ],
+                   "txOffset": [
+                    0,
+                    0
+                   ],
+                   "txMirror": false,
+                   "children": [
+                    {
+                     "name": "AntlerShootoff3_r1",
+                     "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                     ],
+                     "rotation": [
+                      25.31900496683108,
+                      25.01533733541174,
+                      65.70679994560281
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      -3.0,
+                      -0.5,
+                      -0.5
+                     ],
+                     "dimensions": [
+                      3.0,
+                      1.0,
+                      1.0
+                     ],
+                     "txOffset": [
+                      12,
+                      99
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    },
+                    {
+                     "name": "AntlerShootoff1Shootoff_r2",
+                     "position": [
+                      1.5873,
+                      1.2809,
+                      -0.8533
+                     ],
+                     "rotation": [
+                      5.741037107210849,
+                      71.13271026549171,
+                      36.26822843178111
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      -2.5,
+                      -0.5,
+                      -0.5
+                     ],
+                     "dimensions": [
+                      3.0,
+                      1.0,
+                      1.0
+                     ],
+                     "txOffset": [
+                      90,
+                      32
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    },
+                    {
+                     "name": "AntlerShootoff2_r2",
+                     "position": [
+                      2.3435,
+                      1.9642,
+                      -1.3108
+                     ],
+                     "rotation": [
+                      13.470237763525654,
+                      32.61275769884646,
+                      41.45922605566637
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      -3.7812,
+                      -1.0493,
+                      -1.547
+                     ],
+                     "dimensions": [
+                      6.0,
+                      2.0,
+                      2.0
+                     ],
+                     "txOffset": [
+                      85,
+                      31
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    }
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "name": "LeftAntler",
+                 "position": [
+                  4.0,
+                  -6.5,
+                  0.0
+                 ],
+                 "rotation": [
+                  0.0,
+                  0.0,
+                  -17.498131063295343
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": true,
+                 "offset": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "dimensions": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "txOffset": [
+                  0,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": [
+                  {
+                   "name": "AntlerSeg2_r2",
+                   "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                   ],
+                   "rotation": [
+                    0.0,
+                    0.0,
+                    -17.498131063295343
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -1.0,
+                    -1.0,
+                    -1.0
+                   ],
+                   "dimensions": [
+                    6.0,
+                    2.0,
+                    2.0
+                   ],
+                   "txOffset": [
+                    85,
+                    31
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "LeftAnlterTumorBase",
+                   "position": [
+                    -0.5,
+                    0.0,
+                    0.0
+                   ],
+                   "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": true,
+                   "offset": [
+                    0,
+                    0,
+                    0
+                   ],
+                   "dimensions": [
+                    0,
+                    0,
+                    0
+                   ],
+                   "txOffset": [
+                    0,
+                    0
+                   ],
+                   "txMirror": false,
+                   "children": [
+                    {
+                     "name": "Tumor3_r1",
+                     "position": [
+                      -0.2372,
+                      1.3097,
+                      0.3293
+                     ],
+                     "rotation": [
+                      85.21028329185603,
+                      33.97066767330651,
+                      -34.085259232332675
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      0.0,
+                      0.0,
+                      0.0
+                     ],
+                     "dimensions": [
+                      2.0,
+                      2.0,
+                      2.0
+                     ],
+                     "txOffset": [
+                      2,
+                      45
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    },
+                    {
+                     "name": "Tumor3_r2",
+                     "position": [
+                      0.5408,
+                      -0.6323,
+                      -1.128
+                     ],
+                     "rotation": [
+                      4.486259535874345,
+                      -20.276976369679833,
+                      -82.477274609082
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      -1.25,
+                      -1.5,
+                      -1.5
+                     ],
+                     "dimensions": [
+                      3.0,
+                      3.0,
+                      3.0
+                     ],
+                     "txOffset": [
+                      2,
+                      45
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    },
+                    {
+                     "name": "Tumor2_r3",
+                     "position": [
+                      0.5,
+                      0.5,
+                      -0.6
+                     ],
+                     "rotation": [
+                      20.90722994432374,
+                      14.026006824802552,
+                      -32.40076331464805
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      -2.25,
+                      -1.5,
+                      -1.5
+                     ],
+                     "dimensions": [
+                      3.0,
+                      3.0,
+                      3.0
+                     ],
+                     "txOffset": [
+                      2,
+                      44
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    }
+                   ]
+                  },
+                  {
+                   "name": "LeftShootoff",
+                   "position": [
+                    4.8809,
+                    -1.0094,
+                    0.1718
+                   ],
+                   "rotation": [
+                    -37.50008769131238,
+                    0.0,
+                    30.0000701530499
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": true,
+                   "offset": [
+                    0,
+                    0,
+                    0
+                   ],
+                   "dimensions": [
+                    0,
+                    0,
+                    0
+                   ],
+                   "txOffset": [
+                    0,
+                    0
+                   ],
+                   "txMirror": false,
+                   "children": [
+                    {
+                     "name": "AntlerShootoff4_r1",
+                     "position": [
+                      2.0139,
+                      -2.281,
+                      2.2067
+                     ],
+                     "rotation": [
+                      25.31900496683108,
+                      -25.01533733541174,
+                      -65.70679994560281
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      0.0,
+                      -0.5,
+                      -0.5
+                     ],
+                     "dimensions": [
+                      3.0,
+                      1.0,
+                      1.0
+                     ],
+                     "txOffset": [
+                      88,
+                      32
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    },
+                    {
+                     "name": "AntlerShootoff1Shootoff_r3",
+                     "position": [
+                      0.4266,
+                      -1.0001,
+                      1.3535
+                     ],
+                     "rotation": [
+                      5.741037107210849,
+                      -71.13271026549171,
+                      -36.26822843178111
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      -0.5,
+                      -0.5,
+                      -0.5
+                     ],
+                     "dimensions": [
+                      3.0,
+                      1.0,
+                      1.0
+                     ],
+                     "txOffset": [
+                      98,
+                      20
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    },
+                    {
+                     "name": "AntlerShootoff3_r2",
+                     "position": [
+                      -0.3296,
+                      -0.3168,
+                      0.8959
+                     ],
+                     "rotation": [
+                      13.470237763525654,
+                      -32.61275769884646,
+                      -41.45922605566637
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      -2.2188,
+                      -1.0493,
+                      -1.547
+                     ],
+                     "dimensions": [
+                      6.0,
+                      2.0,
+                      2.0
+                     ],
+                     "txOffset": [
+                      85,
+                      31
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    }
+                   ]
+                  },
+                  {
+                   "name": "Seg2",
+                   "position": [
+                    4.5263,
+                    -1.5502,
+                    0.0601
+                   ],
+                   "rotation": [
+                    0.0,
+                    0.0,
+                    50.002026781066945
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": true,
+                   "offset": [
+                    0,
+                    0,
+                    0
+                   ],
+                   "dimensions": [
+                    0,
+                    0,
+                    0
+                   ],
+                   "txOffset": [
+                    0,
+                    0
+                   ],
+                   "txMirror": false,
+                   "children": [
+                    {
+                     "name": "AntlerSeg3_r2",
+                     "position": [
+                      0.0081,
+                      0.1746,
+                      -0.0601
+                     ],
+                     "rotation": [
+                      0.0,
+                      0.0,
+                      -42.50200924280447
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      -0.3381,
+                      -1.0516,
+                      -1.0
+                     ],
+                     "dimensions": [
+                      4.0,
+                      2.0,
+                      2.0
+                     ],
+                     "txOffset": [
+                      10,
+                      79
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    },
+                    {
+                     "name": "Seg3",
+                     "position": [
+                      2.5754,
+                      -2.066,
+                      0.015
+                     ],
+                     "rotation": [
+                      0.0,
+                      0.0,
+                      22.50005261478743
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": true,
+                     "offset": [
+                      0,
+                      0,
+                      0
+                     ],
+                     "dimensions": [
+                      0,
+                      0,
+                      0
+                     ],
+                     "txOffset": [
+                      0,
+                      0
+                     ],
+                     "txMirror": false,
+                     "children": [
+                      {
+                       "name": "AntlerSeg5_r2",
+                       "position": [
+                        2.9828,
+                        -1.4668,
+                        -0.1752
+                       ],
+                       "rotation": [
+                        0.0,
+                        -15.00003507652495,
+                        -2.498095986770389
+                       ],
+                       "scale": [
+                        1,
+                        1,
+                        1
+                       ],
+                       "hidden": false,
+                       "offset": [
+                        -0.9,
+                        -0.75,
+                        -0.85
+                       ],
+                       "dimensions": [
+                        4.0,
+                        2.0,
+                        2.0
+                       ],
+                       "txOffset": [
+                        97,
+                        19
+                       ],
+                       "txMirror": false,
+                       "children": []
+                      },
+                      {
+                       "name": "AntlerSeg6_r1",
+                       "position": [
+                        2.9828,
+                        -1.4668,
+                        -0.1752
+                       ],
+                       "rotation": [
+                        12.501939089754563,
+                        15.00003507652495,
+                        -39.998183678082775
+                       ],
+                       "scale": [
+                        1,
+                        1,
+                        1
+                       ],
+                       "hidden": false,
+                       "offset": [
+                        -0.9,
+                        -0.75,
+                        -1.1
+                       ],
+                       "dimensions": [
+                        5.0,
+                        2.0,
+                        2.0
+                       ],
+                       "txOffset": [
+                        86,
+                        31
+                       ],
+                       "txMirror": false,
+                       "children": []
+                      },
+                      {
+                       "name": "AnterShootoff4_r1",
+                       "position": [
+                        -0.1892,
+                        0.0124,
+                        -0.0752
+                       ],
+                       "rotation": [
+                        -23.703263984562156,
+                        -14.364051923929738,
+                        -84.47116773613726
+                       ],
+                       "scale": [
+                        1,
+                        1,
+                        1
+                       ],
+                       "hidden": false,
+                       "offset": [
+                        -0.5,
+                        -0.75,
+                        -0.5
+                       ],
+                       "dimensions": [
+                        5.0,
+                        1.0,
+                        1.0
+                       ],
+                       "txOffset": [
+                        96,
+                        20
+                       ],
+                       "txMirror": false,
+                       "children": []
+                      },
+                      {
+                       "name": "AntlerSeg4_r2",
+                       "position": [
+                        -0.1892,
+                        0.0124,
+                        -0.0752
+                       ],
+                       "rotation": [
+                        0.0,
+                        0.0,
+                        -24.99814860155782
+                       ],
+                       "scale": [
+                        1,
+                        1,
+                        1
+                       ],
+                       "hidden": false,
+                       "offset": [
+                        -0.5,
+                        -1.0,
+                        -1.0
+                       ],
+                       "dimensions": [
+                        4.0,
+                        2.0,
+                        2.0
+                       ],
+                       "txOffset": [
+                        12,
+                        97
+                       ],
+                       "txMirror": false,
+                       "children": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "name": "TheEnfunganing",
+               "position": [
+                0.0,
+                0.0,
+                0.0
+               ],
+               "rotation": [
+                0.0,
+                0.0,
+                0.0
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": true,
+               "offset": [
+                0,
+                0,
+                0
+               ],
+               "dimensions": [
+                0,
+                0,
+                0
+               ],
+               "txOffset": [
+                0,
+                0
+               ],
+               "txMirror": false,
+               "children": [
+                {
+                 "name": "Tumor_r3",
+                 "position": [
+                  3.3915,
+                  -8.5893,
+                  1.9641
+                 ],
+                 "rotation": [
+                  -37.0932876567695,
+                  -56.78584707541589,
+                  24.642914768576706
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -1.5,
+                  -1.5,
+                  -1.5
+                 ],
+                 "dimensions": [
+                  3.0,
+                  3.0,
+                  3.0
+                 ],
+                 "txOffset": [
+                  1,
+                  44
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Tumor_r4",
+                 "position": [
+                  1.5585,
+                  -9.5946,
+                  2.796
+                 ],
+                 "rotation": [
+                  -18.116925482036628,
+                  -67.10481696572202,
+                  48.29461255157709
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -1.5,
+                  -1.5,
+                  -1.5
+                 ],
+                 "dimensions": [
+                  3.0,
+                  3.0,
+                  3.0
+                 ],
+                 "txOffset": [
+                  1,
+                  44
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Tumor_r5",
+                 "position": [
+                  1.75,
+                  -10.5,
+                  3.25
+                 ],
+                 "rotation": [
+                  -22.374001899858648,
+                  -37.809484900683024,
+                  14.16351669563395
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  0.25,
+                  -0.5,
+                  -1.5
+                 ],
+                 "dimensions": [
+                  3.0,
+                  3.0,
+                  3.0
+                 ],
+                 "txOffset": [
+                  3,
+                  44
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Fungus_r2",
+                 "position": [
+                  -3.5,
+                  -6.0,
+                  0.5
+                 ],
+                 "rotation": [
+                  -17.813257850617294,
+                  -29.409923624065154,
+                  4.096648235185386
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -3.5,
+                  0.0,
+                  -3.5
+                 ],
+                 "dimensions": [
+                  7.0,
+                  0.0,
+                  7.0
+                 ],
+                 "txOffset": [
+                  53,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Fungus_r3",
+                 "position": [
+                  -2.5,
+                  -3.9,
+                  0.5
+                 ],
+                 "rotation": [
+                  -18.856041037755393,
+                  29.719320833435805,
+                  4.308642619383791
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -3.5,
+                  0.0,
+                  -3.5
+                 ],
+                 "dimensions": [
+                  7.0,
+                  0.0,
+                  7.0
+                 ],
+                 "txOffset": [
+                  39,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Fungus_r4",
+                 "position": [
+                  -3.5,
+                  -3.9,
+                  0.5
+                 ],
+                 "rotation": [
+                  8.645933128524122,
+                  -29.719320833435805,
+                  -4.308642619383791
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -3.5,
+                  0.0,
+                  -3.5
+                 ],
+                 "dimensions": [
+                  7.0,
+                  0.0,
+                  7.0
+                 ],
+                 "txOffset": [
+                  53,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Fungus_r5",
+                 "position": [
+                  3.5,
+                  -6.0,
+                  -0.6
+                 ],
+                 "rotation": [
+                  3.4492059266875557,
+                  -29.530244761042628,
+                  2.9965692685342056
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -3.5,
+                  0.0,
+                  -3.5
+                 ],
+                 "dimensions": [
+                  7.0,
+                  0.0,
+                  7.0
+                 ],
+                 "txOffset": [
+                  39,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Fungus_r6",
+                 "position": [
+                  2.5,
+                  -3.9,
+                  -0.6
+                 ],
+                 "rotation": [
+                  4.703983498024059,
+                  28.023365759848563,
+                  -11.172677005051053
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -3.5,
+                  0.0,
+                  -3.5
+                 ],
+                 "dimensions": [
+                  7.0,
+                  0.0,
+                  7.0
+                 ],
+                 "txOffset": [
+                  53,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Fungus_r7",
+                 "position": [
+                  3.5,
+                  -3.9,
+                  -0.6
+                 ],
+                 "rotation": [
+                  -22.797990668255455,
+                  -28.023365759848563,
+                  11.172677005051053
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -3.5,
+                  0.0,
+                  -3.5
+                 ],
+                 "dimensions": [
+                  7.0,
+                  0.0,
+                  7.0
+                 ],
+                 "txOffset": [
+                  25,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Fungus_r8",
+                 "position": [
+                  0.5,
+                  -6.9,
+                  3.4
+                 ],
+                 "rotation": [
+                  4.703983498024059,
+                  28.023365759848563,
+                  -11.172677005051053
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -3.5,
+                  0.0,
+                  -3.5
+                 ],
+                 "dimensions": [
+                  7.0,
+                  0.0,
+                  7.0
+                 ],
+                 "txOffset": [
+                  25,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Fungus_r9",
+                 "position": [
+                  1.5,
+                  -6.9,
+                  3.4
+                 ],
+                 "rotation": [
+                  -22.797990668255455,
+                  -28.023365759848563,
+                  11.172677005051053
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -3.5,
+                  0.0,
+                  -3.5
+                 ],
+                 "dimensions": [
+                  7.0,
+                  0.0,
+                  7.0
+                 ],
+                 "txOffset": [
+                  39,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Fungus_r10",
+                 "position": [
+                  1.5,
+                  -6.9,
+                  -3.5
+                 ],
+                 "rotation": [
+                  22.797990668255455,
+                  28.023365759848563,
+                  51.170860683133824
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -3.5,
+                  0.0,
+                  -3.5
+                 ],
+                 "dimensions": [
+                  7.0,
+                  0.0,
+                  7.0
+                 ],
+                 "txOffset": [
+                  25,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Fungus_r11",
+                 "position": [
+                  0.5,
+                  -6.9,
+                  -3.5
+                 ],
+                 "rotation": [
+                  10.296051578500894,
+                  -28.023365759848563,
+                  28.831236250983025
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -3.5,
+                  0.0,
+                  -3.5
+                 ],
+                 "dimensions": [
+                  7.0,
+                  0.0,
+                  7.0
+                 ],
+                 "txOffset": [
+                  53,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Fungus_r12",
+                 "position": [
+                  0.5,
+                  -9.0,
+                  3.4
+                 ],
+                 "rotation": [
+                  22.797990668255455,
+                  28.023365759848563,
+                  11.172677005051053
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -3.5,
+                  0.0,
+                  -3.5
+                 ],
+                 "dimensions": [
+                  7.0,
+                  0.0,
+                  7.0
+                 ],
+                 "txOffset": [
+                  53,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Fungus_r13",
+                 "position": [
+                  1.5,
+                  -9.0,
+                  3.4
+                 ],
+                 "rotation": [
+                  3.4492059266875557,
+                  -29.530244761042628,
+                  2.9965692685342056
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -3.5,
+                  0.0,
+                  -3.5
+                 ],
+                 "dimensions": [
+                  7.0,
+                  0.0,
+                  7.0
+                 ],
+                 "txOffset": [
+                  39,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Fungus_r14",
+                 "position": [
+                  1.5,
+                  -10.0,
+                  -0.5
+                 ],
+                 "rotation": [
+                  -10.296051578500894,
+                  28.023365759848563,
+                  -11.172677005051053
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -3.5,
+                  0.0,
+                  -3.5
+                 ],
+                 "dimensions": [
+                  7.0,
+                  0.0,
+                  7.0
+                 ],
+                 "txOffset": [
+                  25,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Fungus_r15",
+                 "position": [
+                  0.5,
+                  -10.0,
+                  -0.5
+                 ],
+                 "rotation": [
+                  -41.407659854104594,
+                  -13.74525750518845,
+                  10.720040346897703
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -3.5,
+                  0.0,
+                  -3.5
+                 ],
+                 "dimensions": [
+                  7.0,
+                  0.0,
+                  7.0
+                 ],
+                 "txOffset": [
+                  39,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": []
+                }
+               ]
+              },
+              {
+               "name": "crown1",
+               "position": [
+                -1.9966,
+                -10.6308,
+                1.5513
+               ],
+               "rotation": [
+                -7.500017538262475,
+                -7.500017538262475,
+                -30.0000701530499
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": true,
+               "offset": [
+                0,
+                0,
+                0
+               ],
+               "dimensions": [
+                0,
+                0,
+                0
+               ],
+               "txOffset": [
+                0,
+                0
+               ],
+               "txMirror": false,
+               "children": [
+                {
+                 "name": "Petal4_r1",
+                 "position": [
+                  3.8861,
+                  -0.5245,
+                  0.0399
+                 ],
+                 "rotation": [
+                  9.998113525032865,
+                  0.0,
+                  -24.99814860155782
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -5.0,
+                  -1.0,
+                  -3.0
+                 ],
+                 "dimensions": [
+                  6.0,
+                  0.0,
+                  6.0
+                 ],
+                 "txOffset": [
+                  54,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Petal3_r1",
+                 "position": [
+                  -4.6315,
+                  1.4073,
+                  0.0399
+                 ],
+                 "rotation": [
+                  15.068790011940651,
+                  9.184513455947096,
+                  9.700175471564837
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -1.0,
+                  -2.0,
+                  -3.0
+                 ],
+                 "dimensions": [
+                  6.0,
+                  0.0,
+                  6.0
+                 ],
+                 "txOffset": [
+                  54,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Petal2_r1",
+                 "position": [
+                  -0.1139,
+                  -0.5245,
+                  -3.9601
+                 ],
+                 "rotation": [
+                  -24.99814860155782,
+                  0.0,
+                  0.0
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -3.0,
+                  0.0,
+                  -3.0
+                 ],
+                 "dimensions": [
+                  6.0,
+                  0.0,
+                  6.0
+                 ],
+                 "txOffset": [
+                  54,
+                  1
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "Petal1_r1",
+                 "position": [
+                  -0.1139,
+                  -0.5245,
+                  4.0399
+                 ],
+                 "rotation": [
+                  21.990120177120993,
+                  -12.198271458335228,
+                  27.622295303256987
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -3.0,
+                  0.0,
+                  -4.0
+                 ],
+                 "dimensions": [
+                  6.0,
+                  0.0,
+                  6.0
+                 ],
+                 "txOffset": [
+                  54,
+                  1
+                 ],
+                 "txMirror": false,
+                 "children": []
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "name": "Arms",
+             "position": [
+              -1.0,
+              -2.95,
+              0.95
+             ],
+             "rotation": [
+              0.0,
+              0.0,
+              0.0
+             ],
+             "scale": [
+              1,
+              1,
+              1
+             ],
+             "hidden": true,
+             "offset": [
+              0,
+              0,
+              0
+             ],
+             "dimensions": [
+              0,
+              0,
+              0
+             ],
+             "txOffset": [
+              0,
+              0
+             ],
+             "txMirror": false,
+             "children": [
+              {
+               "name": "ArmLeft",
+               "position": [
+                6.0,
+                -1.05,
+                -0.45
+               ],
+               "rotation": [
+                0.0,
+                0.0,
+                0.0
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": true,
+               "offset": [
+                0,
+                0,
+                0
+               ],
+               "dimensions": [
+                0,
+                0,
+                0
+               ],
+               "txOffset": [
+                0,
+                0
+               ],
+               "txMirror": false,
+               "children": [
+                {
+                 "name": "ArmSeg1_r1",
+                 "position": [
+                  2.5,
+                  4.0,
+                  0.0
+                 ],
+                 "rotation": [
+                  0.0,
+                  180.00042091829943,
+                  0.0
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -2.5,
+                  -5.0,
+                  -2.5
+                 ],
+                 "dimensions": [
+                  5.0,
+                  10.0,
+                  5.0
+                 ],
+                 "txOffset": [
+                  0,
+                  64
+                 ],
+                 "txMirror": false,
+                 "children": []
+                },
+                {
+                 "name": "ArmLeftSeg2",
+                 "position": [
+                  2.5,
+                  8.25,
+                  0.0
+                 ],
+                 "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -2.0,
+                  -1.0,
+                  -2.0
+                 ],
+                 "dimensions": [
+                  4.0,
+                  7.0,
+                  4.0
+                 ],
+                 "txOffset": [
+                  18,
+                  80
+                 ],
+                 "txMirror": false,
+                 "children": [
+                  {
+                   "name": "LeftArmFungus",
+                   "position": [
+                    17.0,
+                    10.0,
+                    0.9
+                   ],
+                   "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": true,
+                   "offset": [
+                    0,
+                    0,
+                    0
+                   ],
+                   "dimensions": [
+                    0,
+                    0,
+                    0
+                   ],
+                   "txOffset": [
+                    0,
+                    0
+                   ],
+                   "txMirror": false,
+                   "children": [
+                    {
+                     "name": "Fungus_r16",
+                     "position": [
+                      -17.0,
+                      -7.25,
+                      -0.9
+                     ],
+                     "rotation": [
+                      19.050846688099874,
+                      29.530244761042628,
+                      2.9965692685342056
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      -3.5,
+                      0.0,
+                      -3.5
+                     ],
+                     "dimensions": [
+                      7.0,
+                      0.0,
+                      7.0
+                     ],
+                     "txOffset": [
+                      25,
+                      0
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    },
+                    {
+                     "name": "Fungus_r17",
+                     "position": [
+                      -18.0,
+                      -7.25,
+                      -0.9
+                     ],
+                     "rotation": [
+                      -10.296051578500894,
+                      -28.023365759848563,
+                      11.172677005051053
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      -3.5,
+                      0.0,
+                      -3.5
+                     ],
+                     "dimensions": [
+                      7.0,
+                      0.0,
+                      7.0
+                     ],
+                     "txOffset": [
+                      39,
+                      0
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    },
+                    {
+                     "name": "Fungus_r18",
+                     "position": [
+                      -17.0,
+                      -4.25,
+                      -0.9
+                     ],
+                     "rotation": [
+                      1.9079494577856415,
+                      35.632245279185895,
+                      20.58637357905048
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      -4.25,
+                      -1.0,
+                      -3.5
+                     ],
+                     "dimensions": [
+                      7.0,
+                      0.0,
+                      7.0
+                     ],
+                     "txOffset": [
+                      25,
+                      0
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    },
+                    {
+                     "name": "Fungus_r19",
+                     "position": [
+                      -18.0,
+                      -4.25,
+                      -0.9
+                     ],
+                     "rotation": [
+                      10.215837487182577,
+                      -17.056953561044608,
+                      -5.208186357739183
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      -3.5,
+                      0.0,
+                      -3.5
+                     ],
+                     "dimensions": [
+                      7.0,
+                      0.0,
+                      7.0
+                     ],
+                     "txOffset": [
+                      53,
+                      0
+                     ],
+                     "txMirror": false,
+                     "children": []
+                    }
+                   ]
+                  },
+                  {
+                   "name": "ArmLeftSeg3",
+                   "position": [
+                    0.0,
+                    5.5,
+                    0.0
+                   ],
+                   "rotation": [
+                    -15.00003507652495,
+                    0.0,
+                    0.0
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -1.5,
+                    -1.0,
+                    -1.5
+                   ],
+                   "dimensions": [
+                    3.0,
+                    6.0,
+                    3.0
+                   ],
+                   "txOffset": [
+                    84,
+                    3
+                   ],
+                   "txMirror": false,
+                   "children": [
+                    {
+                     "name": "LeftHand",
+                     "position": [
+                      0.0,
+                      5.0,
+                      -0.1
+                     ],
+                     "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      0.0,
+                      -1.0,
+                      -4.0
+                     ],
+                     "dimensions": [
+                      0.0,
+                      11.0,
+                      7.0
+                     ],
+                     "txOffset": [
+                      111,
+                      10
+                     ],
+                     "txMirror": false,
+                     "children": [
+                      {
+                       "name": "cube_r1",
+                       "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                       ],
+                       "rotation": [
+                        0.0,
+                        0.0,
+                        -7.500017538262475
+                       ],
+                       "scale": [
+                        1,
+                        1,
+                        1
+                       ],
+                       "hidden": false,
+                       "offset": [
+                        1.0,
+                        -1.0,
+                        -4.0
+                       ],
+                       "dimensions": [
+                        0.0,
+                        11.0,
+                        7.0
+                       ],
+                       "txOffset": [
+                        111,
+                        10
+                       ],
+                       "txMirror": false,
+                       "children": []
+                      },
+                      {
+                       "name": "cube_r2",
+                       "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                       ],
+                       "rotation": [
+                        0.0,
+                        0.0,
+                        7.500017538262475
+                       ],
+                       "scale": [
+                        1,
+                        1,
+                        1
+                       ],
+                       "hidden": false,
+                       "offset": [
+                        -1.0,
+                        -1.0,
+                        -4.0
+                       ],
+                       "dimensions": [
+                        0.0,
+                        11.0,
+                        7.0
+                       ],
+                       "txOffset": [
+                        111,
+                        10
+                       ],
+                       "txMirror": false,
+                       "children": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "name": "ArmRight",
+               "position": [
+                -6.0,
+                -1.05,
+                -0.55
+               ],
+               "rotation": [
+                0.0,
+                0.0,
+                0.0
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": false,
+               "offset": [
+                -5.0,
+                -1.0,
+                -2.5
+               ],
+               "dimensions": [
+                5.0,
+                10.0,
+                5.0
+               ],
+               "txOffset": [
+                0,
+                64
+               ],
+               "txMirror": false,
+               "children": [
+                {
+                 "name": "ArmRightFungus",
+                 "position": [
+                  -2.4663,
+                  2.0501,
+                  0.9325
+                 ],
+                 "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": true,
+                 "offset": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "dimensions": [
+                  0,
+                  0,
+                  0
+                 ],
+                 "txOffset": [
+                  0,
+                  0
+                 ],
+                 "txMirror": false,
+                 "children": [
+                  {
+                   "name": "Tumor_r6",
+                   "position": [
+                    -0.7837,
+                    -3.5501,
+                    1.1675
+                   ],
+                   "rotation": [
+                    -127.18517136314016,
+                    -18.237246619014105,
+                    40.19871890637856
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    0.25,
+                    -0.5,
+                    -1.5
+                   ],
+                   "dimensions": [
+                    3.0,
+                    3.0,
+                    3.0
+                   ],
+                   "txOffset": [
+                    3,
+                    44
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "Tumor_r7",
+                   "position": [
+                    -0.9752,
+                    -2.6447,
+                    0.7136
+                   ],
+                   "rotation": [
+                    -98.15339988386133,
+                    4.176862326503702,
+                    67.47150995460574
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -1.5,
+                    -1.5,
+                    -1.5
+                   ],
+                   "dimensions": [
+                    3.0,
+                    3.0,
+                    3.0
+                   ],
+                   "txOffset": [
+                    1,
+                    45
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "Tumor_r8",
+                   "position": [
+                    0.8578,
+                    -1.6395,
+                    -0.1184
+                   ],
+                   "rotation": [
+                    -137.90521171003783,
+                    -7.00154425649866,
+                    57.45047811776764
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -3.5,
+                    -1.5,
+                    -1.5
+                   ],
+                   "dimensions": [
+                    3.0,
+                    3.0,
+                    3.0
+                   ],
+                   "txOffset": [
+                    3,
+                    44
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "Fungus_r20",
+                   "position": [
+                    -1.0337,
+                    4.9499,
+                    -0.8325
+                   ],
+                   "rotation": [
+                    10.215837487182577,
+                    -17.056953561044608,
+                    -5.208186357739183
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -3.5,
+                    0.0,
+                    -3.5
+                   ],
+                   "dimensions": [
+                    7.0,
+                    0.0,
+                    7.0
+                   ],
+                   "txOffset": [
+                    53,
+                    0
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "Fungus_r21",
+                   "position": [
+                    -0.0337,
+                    4.9499,
+                    -0.8325
+                   ],
+                   "rotation": [
+                    1.9079494577856415,
+                    35.632245279185895,
+                    20.58637357905048
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -4.25,
+                    -1.0,
+                    -3.5
+                   ],
+                   "dimensions": [
+                    7.0,
+                    0.0,
+                    7.0
+                   ],
+                   "txOffset": [
+                    25,
+                    0
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "Fungus_r22",
+                   "position": [
+                    -0.0337,
+                    0.9499,
+                    0.0675
+                   ],
+                   "rotation": [
+                    3.4492059266875557,
+                    -29.530244761042628,
+                    2.9965692685342056
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -3.5,
+                    0.0,
+                    -3.5
+                   ],
+                   "dimensions": [
+                    7.0,
+                    0.0,
+                    7.0
+                   ],
+                   "txOffset": [
+                    53,
+                    0
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "Fungus_r23",
+                   "position": [
+                    -0.0337,
+                    -2.0501,
+                    -1.8325
+                   ],
+                   "rotation": [
+                    -10.296051578500894,
+                    28.023365759848563,
+                    -11.172677005051053
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -3.5,
+                    0.0,
+                    -3.5
+                   ],
+                   "dimensions": [
+                    7.0,
+                    0.0,
+                    7.0
+                   ],
+                   "txOffset": [
+                    39,
+                    0
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "Fungus_r24",
+                   "position": [
+                    -1.0337,
+                    -2.0501,
+                    -1.8325
+                   ],
+                   "rotation": [
+                    -41.407659854104594,
+                    -13.74525750518845,
+                    10.720040346897703
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -3.5,
+                    0.0,
+                    -3.5
+                   ],
+                   "dimensions": [
+                    7.0,
+                    0.0,
+                    7.0
+                   ],
+                   "txOffset": [
+                    39,
+                    0
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  },
+                  {
+                   "name": "Fungus_r25",
+                   "position": [
+                    -1.0337,
+                    0.9499,
+                    0.0675
+                   ],
+                   "rotation": [
+                    22.797990668255455,
+                    28.023365759848563,
+                    11.172677005051053
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -3.5,
+                    0.0,
+                    -3.5
+                   ],
+                   "dimensions": [
+                    7.0,
+                    0.0,
+                    7.0
+                   ],
+                   "txOffset": [
+                    25,
+                    0
+                   ],
+                   "txMirror": false,
+                   "children": []
+                  }
+                 ]
+                },
+                {
+                 "name": "ArmRightSeg2",
+                 "position": [
+                  -2.5,
+                  8.25,
+                  0.0
+                 ],
+                 "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -2.0,
+                  -1.0,
+                  -2.0
+                 ],
+                 "dimensions": [
+                  4.0,
+                  7.0,
+                  4.0
+                 ],
+                 "txOffset": [
+                  18,
+                  80
+                 ],
+                 "txMirror": false,
+                 "children": [
+                  {
+                   "name": "ArmRightSeg3",
+                   "position": [
+                    0.0,
+                    5.5,
+                    0.0
+                   ],
+                   "rotation": [
+                    -24.99814860155782,
+                    0.0,
+                    0.0
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "hidden": false,
+                   "offset": [
+                    -1.5,
+                    -1.0,
+                    -1.5
+                   ],
+                   "dimensions": [
+                    3.0,
+                    6.0,
+                    3.0
+                   ],
+                   "txOffset": [
+                    84,
+                    3
+                   ],
+                   "txMirror": false,
+                   "children": [
+                    {
+                     "name": "Tumors",
+                     "position": [
+                      -0.5,
+                      5.5,
+                      0.5
+                     ],
+                     "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": true,
+                     "offset": [
+                      0,
+                      0,
+                      0
+                     ],
+                     "dimensions": [
+                      0,
+                      0,
+                      0
+                     ],
+                     "txOffset": [
+                      0,
+                      0
+                     ],
+                     "txMirror": false,
+                     "children": [
+                      {
+                       "name": "Tumor_r9",
+                       "position": [
+                        0.9499,
+                        0.0187,
+                        -0.5893
+                       ],
+                       "rotation": [
+                        -55.811818823693486,
+                        76.38673324684135,
+                        -33.214363383733826
+                       ],
+                       "scale": [
+                        1,
+                        1,
+                        1
+                       ],
+                       "hidden": false,
+                       "offset": [
+                        -1.0,
+                        -1.5,
+                        -1.0
+                       ],
+                       "dimensions": [
+                        2.0,
+                        2.0,
+                        2.0
+                       ],
+                       "txOffset": [
+                        2,
+                        46
+                       ],
+                       "txMirror": false,
+                       "children": []
+                      },
+                      {
+                       "name": "Tumor_r10",
+                       "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                       ],
+                       "rotation": [
+                        -23.11884703352872,
+                        46.438229295353224,
+                        30.074554666416912
+                       ],
+                       "scale": [
+                        1,
+                        1,
+                        1
+                       ],
+                       "hidden": false,
+                       "offset": [
+                        -1.0,
+                        -1.5,
+                        -1.0
+                       ],
+                       "dimensions": [
+                        2.0,
+                        2.0,
+                        2.0
+                       ],
+                       "txOffset": [
+                        3,
+                        46
+                       ],
+                       "txMirror": false,
+                       "children": []
+                      }
+                     ]
+                    },
+                    {
+                     "name": "RightHand",
+                     "position": [
+                      0.0,
+                      5.0,
+                      0.0
+                     ],
+                     "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                     ],
+                     "scale": [
+                      1,
+                      1,
+                      1
+                     ],
+                     "hidden": false,
+                     "offset": [
+                      0.0,
+                      -1.0,
+                      -4.0
+                     ],
+                     "dimensions": [
+                      0.0,
+                      11.0,
+                      7.0
+                     ],
+                     "txOffset": [
+                      111,
+                      10
+                     ],
+                     "txMirror": false,
+                     "children": [
+                      {
+                       "name": "cube_r3",
+                       "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                       ],
+                       "rotation": [
+                        0.0,
+                        0.0,
+                        -7.500017538262475
+                       ],
+                       "scale": [
+                        1,
+                        1,
+                        1
+                       ],
+                       "hidden": false,
+                       "offset": [
+                        1.0,
+                        -1.0,
+                        -4.0
+                       ],
+                       "dimensions": [
+                        0.0,
+                        11.0,
+                        7.0
+                       ],
+                       "txOffset": [
+                        111,
+                        10
+                       ],
+                       "txMirror": false,
+                       "children": []
+                      },
+                      {
+                       "name": "cube_r4",
+                       "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                       ],
+                       "rotation": [
+                        0.0,
+                        0.0,
+                        7.500017538262475
+                       ],
+                       "scale": [
+                        1,
+                        1,
+                        1
+                       ],
+                       "hidden": false,
+                       "offset": [
+                        -1.0,
+                        -1.0,
+                        -4.0
+                       ],
+                       "dimensions": [
+                        0.0,
+                        11.0,
+                        7.0
+                       ],
+                       "txOffset": [
+                        111,
+                        10
+                       ],
+                       "txMirror": false,
+                       "children": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "name": "crown2",
+             "position": [
+              2.0034,
+              -3.6308,
+              5.5513
+             ],
+             "rotation": [
+              -70.65715529553313,
+              15.355268909506064,
+              -23.095928721723485
+             ],
+             "scale": [
+              1,
+              1,
+              1
+             ],
+             "hidden": true,
+             "offset": [
+              0,
+              0,
+              0
+             ],
+             "dimensions": [
+              0,
+              0,
+              0
+             ],
+             "txOffset": [
+              0,
+              0
+             ],
+             "txMirror": false,
+             "children": [
+              {
+               "name": "Petal4_r2",
+               "position": [
+                3.8861,
+                -0.5245,
+                0.0399
+               ],
+               "rotation": [
+                9.998113525032865,
+                0.0,
+                -24.99814860155782
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": false,
+               "offset": [
+                -5.0,
+                0.0,
+                -3.0
+               ],
+               "dimensions": [
+                6.0,
+                0.0,
+                6.0
+               ],
+               "txOffset": [
+                54,
+                0
+               ],
+               "txMirror": false,
+               "children": []
+              },
+              {
+               "name": "Petal3_r2",
+               "position": [
+                -4.6315,
+                1.4073,
+                0.0399
+               ],
+               "rotation": [
+                -9.935088167568475,
+                9.184513455947096,
+                9.700175471564837
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": false,
+               "offset": [
+                -1.0,
+                -1.0,
+                -3.0
+               ],
+               "dimensions": [
+                6.0,
+                0.0,
+                6.0
+               ],
+               "txOffset": [
+                54,
+                0
+               ],
+               "txMirror": false,
+               "children": []
+              },
+              {
+               "name": "Petal2_r2",
+               "position": [
+                -0.1139,
+                -0.5245,
+                -3.9601
+               ],
+               "rotation": [
+                -24.99814860155782,
+                0.0,
+                0.0
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": false,
+               "offset": [
+                -3.0,
+                0.0,
+                -3.0
+               ],
+               "dimensions": [
+                6.0,
+                0.0,
+                6.0
+               ],
+               "txOffset": [
+                54,
+                1
+               ],
+               "txMirror": false,
+               "children": []
+              },
+              {
+               "name": "Petal1_r2",
+               "position": [
+                -0.1139,
+                -0.5245,
+                4.0399
+               ],
+               "rotation": [
+                21.990120177120993,
+                -12.198271458335228,
+                27.622295303256987
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": false,
+               "offset": [
+                -3.0,
+                0.0,
+                -5.0
+               ],
+               "dimensions": [
+                6.0,
+                0.0,
+                6.0
+               ],
+               "txOffset": [
+                54,
+                1
+               ],
+               "txMirror": false,
+               "children": []
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Legs",
+       "position": [
+        0.0,
+        26.0,
+        -1.0
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1,
+        1,
+        1
+       ],
+       "hidden": true,
+       "offset": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0,
+        0,
+        0
+       ],
+       "txOffset": [
+        0,
+        0
+       ],
+       "txMirror": false,
+       "children": [
+        {
+         "name": "RightLeg",
+         "position": [
+          -2.75,
+          -18.0,
+          1.0
+         ],
+         "rotation": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "scale": [
+          1,
+          1,
+          1
+         ],
+         "hidden": true,
+         "offset": [
+          0,
+          0,
+          0
+         ],
+         "dimensions": [
+          0,
+          0,
+          0
+         ],
+         "txOffset": [
+          0,
+          0
+         ],
+         "txMirror": false,
+         "children": [
+          {
+           "name": "RightLegSeg1",
+           "position": [
+            0.0,
+            1.0,
+            0.0
+           ],
+           "rotation": [
+            -15.00003507652495,
+            0.0,
+            0.0
+           ],
+           "scale": [
+            1,
+            1,
+            1
+           ],
+           "hidden": false,
+           "offset": [
+            -2.0,
+            -3.0,
+            -2.5
+           ],
+           "dimensions": [
+            4.0,
+            12.0,
+            5.0
+           ],
+           "txOffset": [
+            40,
+            65
+           ],
+           "txMirror": false,
+           "children": [
+            {
+             "name": "RightLegBase",
+             "position": [
+              0.0,
+              9.0,
+              0.0
+             ],
+             "rotation": [
+              30.0000701530499,
+              0.0,
+              0.0
+             ],
+             "scale": [
+              1,
+              1,
+              1
+             ],
+             "hidden": false,
+             "offset": [
+              -1.51,
+              -0.25,
+              -2.0
+             ],
+             "dimensions": [
+              3.0,
+              9.0,
+              4.0
+             ],
+             "txOffset": [
+              34,
+              82
+             ],
+             "txMirror": false,
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "LeftLeg",
+         "position": [
+          2.75,
+          -18.0,
+          1.0
+         ],
+         "rotation": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "scale": [
+          1,
+          1,
+          1
+         ],
+         "hidden": true,
+         "offset": [
+          0,
+          0,
+          0
+         ],
+         "dimensions": [
+          0,
+          0,
+          0
+         ],
+         "txOffset": [
+          0,
+          0
+         ],
+         "txMirror": false,
+         "children": [
+          {
+           "name": "LeftLegSeg1",
+           "position": [
+            0.0,
+            -1.25,
+            0.5
+           ],
+           "rotation": [
+            -15.00003507652495,
+            0.0,
+            0.0
+           ],
+           "scale": [
+            1,
+            1,
+            1
+           ],
+           "hidden": false,
+           "offset": [
+            -2.0,
+            0.3027,
+            -2.4006
+           ],
+           "dimensions": [
+            4.0,
+            11.0,
+            5.0
+           ],
+           "txOffset": [
+            58,
+            63
+           ],
+           "txMirror": false,
+           "children": [
+            {
+             "name": "LeftLegFungus",
+             "position": [
+              12.0,
+              23.3027,
+              -1.9006
+             ],
+             "rotation": [
+              0.0,
+              0.0,
+              0.0
+             ],
+             "scale": [
+              1,
+              1,
+              1
+             ],
+             "hidden": true,
+             "offset": [
+              0,
+              0,
+              0
+             ],
+             "dimensions": [
+              0,
+              0,
+              0
+             ],
+             "txOffset": [
+              0,
+              0
+             ],
+             "txMirror": false,
+             "children": [
+              {
+               "name": "Fungus_r26",
+               "position": [
+                -11.25,
+                -20.05,
+                0.55
+               ],
+               "rotation": [
+                2.245994556912827,
+                29.633377164166177,
+                14.501561794761136
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": false,
+               "offset": [
+                -3.5,
+                0.0,
+                -3.5
+               ],
+               "dimensions": [
+                7.0,
+                0.0,
+                7.0
+               ],
+               "txOffset": [
+                25,
+                0
+               ],
+               "txMirror": false,
+               "children": []
+              },
+              {
+               "name": "Fungus_r27",
+               "position": [
+                -12.25,
+                -17.05,
+                2.45
+               ],
+               "rotation": [
+                22.797990668255455,
+                28.023365759848563,
+                11.172677005051053
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": false,
+               "offset": [
+                -3.5,
+                0.0,
+                -3.5
+               ],
+               "dimensions": [
+                7.0,
+                0.0,
+                7.0
+               ],
+               "txOffset": [
+                25,
+                0
+               ],
+               "txMirror": false,
+               "children": []
+              },
+              {
+               "name": "Fungus_r28",
+               "position": [
+                -11.25,
+                -17.05,
+                2.45
+               ],
+               "rotation": [
+                3.4492059266875557,
+                -29.530244761042628,
+                2.9965692685342056
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": false,
+               "offset": [
+                -3.5,
+                0.0,
+                -3.5
+               ],
+               "dimensions": [
+                7.0,
+                0.0,
+                7.0
+               ],
+               "txOffset": [
+                39,
+                0
+               ],
+               "txMirror": false,
+               "children": []
+              },
+              {
+               "name": "Fungus_r29",
+               "position": [
+                -11.25,
+                -13.05,
+                1.55
+               ],
+               "rotation": [
+                1.9079494577856415,
+                35.632245279185895,
+                20.58637357905048
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": false,
+               "offset": [
+                -4.25,
+                -1.0,
+                -3.5
+               ],
+               "dimensions": [
+                7.0,
+                0.0,
+                7.0
+               ],
+               "txOffset": [
+                53,
+                0
+               ],
+               "txMirror": false,
+               "children": []
+              },
+              {
+               "name": "Fungus_r30",
+               "position": [
+                -12.25,
+                -13.05,
+                1.55
+               ],
+               "rotation": [
+                10.215837487182577,
+                -17.056953561044608,
+                -5.208186357739183
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": false,
+               "offset": [
+                -3.5,
+                0.0,
+                -3.5
+               ],
+               "dimensions": [
+                7.0,
+                0.0,
+                7.0
+               ],
+               "txOffset": [
+                39,
+                0
+               ],
+               "txMirror": false,
+               "children": []
+              }
+             ]
+            },
+            {
+             "name": "LeftLegBase",
+             "position": [
+              0.0,
+              11.3027,
+              0.0994
+             ],
+             "rotation": [
+              30.0000701530499,
+              0.0,
+              0.0
+             ],
+             "scale": [
+              1,
+              1,
+              1
+             ],
+             "hidden": false,
+             "offset": [
+              -1.49,
+              -1.25,
+              -2.0
+             ],
+             "dimensions": [
+              3.0,
+              10.0,
+              4.0
+             ],
+             "txOffset": [
+              54,
+              79
+             ],
+             "txMirror": false,
+             "children": [
+              {
+               "name": "LeftLegBaseTumor",
+               "position": [
+                0.0,
+                3.0,
+                0.0
+               ],
+               "rotation": [
+                0.0,
+                0.0,
+                0.0
+               ],
+               "scale": [
+                1,
+                1,
+                1
+               ],
+               "hidden": true,
+               "offset": [
+                0,
+                0,
+                0
+               ],
+               "dimensions": [
+                0,
+                0,
+                0
+               ],
+               "txOffset": [
+                0,
+                0
+               ],
+               "txMirror": false,
+               "children": [
+                {
+                 "name": "Tumor_r11",
+                 "position": [
+                  0.5,
+                  -0.5,
+                  -1.5
+                 ],
+                 "rotation": [
+                  -49.91035353384601,
+                  17.04549440514199,
+                  -62.246134863012635
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -5.5,
+                  -2.5,
+                  0.0
+                 ],
+                 "dimensions": [
+                  3.0,
+                  3.0,
+                  3.0
+                 ],
+                 "txOffset": [
+                  1,
+                  44
+                 ],
+                 "txMirror": false,
+                 "children": [
+                  {
+                   "name": "Tumor_r11_b1",
+                   "position": [
+                    0,
+                    0,
+                    0
+                   ],
+                   "rotation": [
+                    0,
+                    0,
+                    0
+                   ],
+                   "scale": [
+                    1,
+                    1,
+                    1
+                   ],
+                   "children": [],
+                   "offset": [
+                    -3.5,
+                    -2.5,
+                    -2.0
+                   ],
+                   "dimensions": [
+                    3.0,
+                    3.0,
+                    3.0
+                   ],
+                   "txOffset": [
+                    3,
+                    44
+                   ],
+                   "txMirror": false
+                  }
+                 ]
+                },
+                {
+                 "name": "Tumor_r12",
+                 "position": [
+                  0.5,
+                  -0.5,
+                  -1.5
+                 ],
+                 "rotation": [
+                  0.0,
+                  22.50005261478743,
+                  -20.00195662801704
+                 ],
+                 "scale": [
+                  1,
+                  1,
+                  1
+                 ],
+                 "hidden": false,
+                 "offset": [
+                  -1.5,
+                  -1.5,
+                  -1.5
+                 ],
+                 "dimensions": [
+                  3.0,
+                  3.0,
+                  3.0
+                 ],
+                 "txOffset": [
+                  1,
+                  44
+                 ],
+                 "txMirror": false,
+                 "children": []
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

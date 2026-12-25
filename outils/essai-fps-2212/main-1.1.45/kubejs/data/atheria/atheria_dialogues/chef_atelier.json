@@ -1,0 +1,557 @@
+{
+ "pnj": {
+  "nom": "Mzé Chébani"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "debut": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "l_mze"
+      ]
+     },
+     "aller": "corvee_livraison"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_corvee",
+       "corvee_pioche"
+      ]
+     },
+     "aller": "corvee_rappel"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_corvee"
+      ]
+     },
+     "aller": "corvee"
+    },
+    {
+     "si": {
+      "tag": [
+       "atelier_vu"
+      ]
+     },
+     "aller": "retour"
+    },
+    {
+     "aller": "premiere"
+    }
+   ]
+  },
+  "premiere": {
+   "lignes": [
+    {
+     "texte": "Karibou, entre, entre. Et doucement avec les outils, hein. Ils ont amputé plus de monde que tu ne le penses."
+    },
+    {
+     "nom": "Toi",
+     "texte": "C'est quoi, ici ?"
+    },
+    {
+     "texte": "Les Ateliers de Longoni. Forge, armes, véhicules, tissage. Si t'as passé le sas, tu te sers."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "tag {joueur} add atelier_vu"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_bonjour"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_bras_tendus 0 2"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Pourquoi c'est ouvert à tout le monde ?",
+     "aller": "pourquoi",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Ils sont où, les établis ?",
+     "aller": "box",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Faut une fiche métier ?",
+     "aller": "fiche",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "C'est bon, je me débrouille.",
+     "fin": true,
+     "style": "refuser"
+    }
+   ]
+  },
+  "retour": {
+   "lignes": [
+    {
+     "texte": "Encore toi. Les établis ont pas bougé hein, ils sont collés au sol. J'ai vérifié."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Pourquoi c'est ouvert à tout le monde ?",
+     "aller": "pourquoi",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Ils sont où, les établis ?",
+     "aller": "box",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Faut une fiche métier ?",
+     "aller": "fiche",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "C'est bon, je me débrouille.",
+     "fin": true,
+     "style": "refuser"
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} rire"
+    }
+   ]
+  },
+  "menu": {
+   "lignes": [
+    {
+     "texte": "Autre chose ?"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Pourquoi c'est ouvert à tout le monde ?",
+     "aller": "pourquoi",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Ils sont où, les établis ?",
+     "aller": "box",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Faut une fiche métier ?",
+     "aller": "fiche",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "C'est bon, je me débrouille.",
+     "fin": true,
+     "style": "refuser"
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_pencher_la_tete"
+    }
+   ]
+  },
+  "pourquoi": {
+   "lignes": [
+    {
+     "texte": "Ordre du Commandant Pax. Un gars qui répare son arme ici, ça coûte moins cher qu'un gars qui vient en réclamer une à l'armurerie."
+    },
+    {
+     "texte": "Monter tout ça dehors, ça te prend des semaines et ça s'entend de loin. Ici au moins, t'as des murs."
+    },
+    {
+     "texte": "Tu ramènes tes pièces, tu repars avec ton truc. Moi je prête que les outils."
+    }
+   ],
+   "suite": "menu",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_hausser_les_epaules"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant 0 1"
+    },
+    {
+     "commande": "atheria_emote {pnj} examiner_objet 60 2"
+    }
+   ]
+  },
+  "armes": {
+   "lignes": [
+    {
+     "texte": "Deuxième box en partant de la gauche. Table d'armurier, établi à munitions, celui des accessoires, et la table des armes blanches au fond."
+    },
+    {
+     "texte": "La poudre et le cuivre, c'est toi qui les trouves. Je fais pas de crédit. Je vends même pas, en fait."
+    }
+   ],
+   "suite": "box",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_indiquer_gauche"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_non_de_la_tete 0 1"
+    }
+   ]
+  },
+  "vehicules": {
+   "lignes": [
+    {
+     "texte": "Le box avec la fosse, à droite de la réserve. Châssis, moteurs, roues, sièges, compteurs, tout. 10 établis, un par truc."
+    },
+    {
+     "texte": "Fais tes essais avant la nuit. Un moteur, ça s'entend de loin. Et pas que par les vivants."
+    }
+   ],
+   "suite": "box",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_chut 0 1"
+    }
+   ]
+  },
+  "autres": {
+   "lignes": [
+    {
+     "texte": "Tout à gauche, la forge : enclume, fourneaux, table de forgeron, alambic. Tout à droite, le métier à tisser."
+    },
+    {
+     "texte": "Derrière moi, c'est la réserve. C'est fermé, et ça va le rester."
+    }
+   ],
+   "suite": "box",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_indiquer_gauche"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_regarder_derriere 0 1"
+    }
+   ]
+  },
+  "fiche": {
+   "lignes": [
+    {
+     "texte": "Officiellement, oui. Une fiche métier par outil, tamponnée par le brigadier Rayek."
+    },
+    {
+     "texte": "Mais bon, mon tampon a plus d'encre depuis l'An 12. Sers-toi. Si on te demande, tu faisais la queue au guichet."
+    }
+   ],
+   "suite": "menu",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_consulter_tablette 60"
+    },
+    {
+     "commande": "atheria_emote {pnj} rire 0 1"
+    }
+   ]
+  },
+  "box": {
+   "lignes": [
+    {
+     "texte": "Lequel ? Ils sont tous dans la même rangée, tu peux pas te perdre. Enfin, normalement."
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Les armes",
+     "aller": "armes"
+    },
+    {
+     "texte": "Les véhicules",
+     "aller": "vehicules"
+    },
+    {
+     "texte": "La forge et le reste",
+     "aller": "autres"
+    },
+    {
+     "texte": "Autre chose",
+     "aller": "menu"
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
+    }
+   ]
+  },
+  "corvee": {
+   "lignes": [
+    {
+     "texte": "Ah, le nouveau ! La PAF a mis ton nom sur la corvée du mur est. Félicitations, hein."
+    },
+    {
+     "nom": "Toi",
+     "texte": "C'est quoi, la corvée ?"
+    },
+    {
+     "texte": "Le mur est a pris cher. Il me faut 32 pierres taillées et 16 lingots de fer. Tu me les ramènes ici, la PAF te paie en bons."
+    },
+    {
+     "texte": "Tiens, une pioche. Je prête que les outils, tu te rappelles."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "give {joueur} minecraft:stone_pickaxe"
+    },
+    {
+     "commande": "tag {joueur} add corvee_pioche"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_bonjour"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_bras_tendus 0 3"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Je les trouve où, les pierres taillées ?",
+     "aller": "corvee_pierres",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Et le fer ?",
+     "aller": "corvee_fer",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Je voulais juste voir les Ateliers.",
+     "aller": "menu"
+    },
+    {
+     "texte": "Je m'y mets.",
+     "fin": true,
+     "style": "accepter"
+    }
+   ]
+  },
+  "corvee_rappel": {
+   "lignes": [
+    {
+     "texte": "Alors, cette corvée ? 32 pierres taillées, 16 lingots de fer. Quand t'as tout, tu reviens me voir."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_pencher_la_tete"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Je les trouve où, les pierres taillées ?",
+     "aller": "corvee_pierres",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Et le fer ?",
+     "aller": "corvee_fer",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Je voulais juste voir les Ateliers.",
+     "aller": "menu"
+    },
+    {
+     "texte": "Je m'y mets.",
+     "fin": true,
+     "style": "accepter"
+    }
+   ]
+  },
+  "corvee_menu": {
+   "lignes": [
+    {
+     "texte": "Autre chose ?"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Je les trouve où, les pierres taillées ?",
+     "aller": "corvee_pierres",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Et le fer ?",
+     "aller": "corvee_fer",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_pencher_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Je voulais juste voir les Ateliers.",
+     "aller": "menu"
+    },
+    {
+     "texte": "Je m'y mets.",
+     "fin": true,
+     "style": "accepter"
+    }
+   ]
+  },
+  "corvee_pierres": {
+   "lignes": [
+    {
+     "texte": "Les vieilles maisons du bourg, à l'ouest du hameau où t'as ouvert les yeux. Leurs murs sont en pierre taillée."
+    },
+    {
+     "texte": "Tu casses à la pioche, tu ramasses. Pas ici, hein : dans Longoni, on casse rien."
+    }
+   ],
+   "suite": "corvee_menu",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_non_de_la_tete 0 1"
+    }
+   ]
+  },
+  "corvee_fer": {
+   "lignes": [
+    {
+     "texte": "Des lingots, y en a dans les caisses des maisons vides. Sinon tu creuses : le minerai de fer, c'est la pierre à taches beiges."
+    },
+    {
+     "texte": "Le minerai, tu le fonds au haut fourneau de la forge, tout à gauche, avec du charbon. Il en sort des lingots."
+    }
+   ],
+   "suite": "corvee_menu",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_en_gesticulant"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_indiquer_gauche 0 1"
+    }
+   ]
+  },
+  "corvee_livraison": {
+   "lignes": [
+    {
+     "texte": "Fais voir ça. 32, 16... Le compte est bon. Pose ça là, je m'occupe du reste."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} examiner_objet"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Donner les pierres taillées et le fer.",
+     "style": "accepter",
+     "aller": "corvee_ok",
+     "actions": [
+      {
+       "commande": "atheria_remise livrer_mze {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "aller": "retour",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ]
+  },
+  "corvee_ok": {
+   "lignes": [
+    {
+     "texte": "Le mur est te dit merci. Enfin, il le dirait s'il tenait debout. Garde la pioche, va."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} rire"
+    }
+   ]
+  }
+ }
+}

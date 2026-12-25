@@ -1,0 +1,116 @@
+{
+	PresetMetadata: {
+		author: "Atheria",
+		category: "Atheria",
+		description: "PNJ de la campagne Atheria : Kamel (feu).",
+		entityTypeId: "easy_npc:humanoid",
+		name: "Kamel (feu)",
+		variantType: "STEVE",
+		version: "1.0.0"
+	},
+	data: {
+		ActionData: {
+			ActionEventSet: {
+				ON_INTERACTION: [
+					{
+						Type: "OPEN_DEFAULT_DIALOG"
+					}
+				]
+			}
+		},
+		CustomName: '{"text": "Kamel", "color": "#E8C66A"}',
+		DialogData: {
+			DialogDataSet: [
+				{
+					Buttons: [
+						{
+							Actions: [
+								{
+									Cmd: "/tag @initiator add q_ch2_feu",
+									PermLevel: 2,
+									Type: "COMMAND"
+								},
+								{
+									Cmd: "/give @initiator atheria:cassette_rnboi 1",
+									PermLevel: 2,
+									Type: "COMMAND"
+								},
+								{
+									Cmd: "/playsound minecraft:entity.experience_orb.pickup master @initiator ~ ~ ~ 0.6 1.2",
+									PermLevel: 2,
+									Type: "COMMAND"
+								},
+								{
+									Type: "CLOSE_DIALOG"
+								}
+							],
+							Label: "b_q_ch2_feu",
+							Name: "Écouter"
+						}
+					],
+					Conditions: [
+						{
+							Name: "q_ch2_kamel",
+							Type: "PLAYER_TAG"
+						}
+					],
+					Label: "q_ch2_feu",
+					Name: "q_ch2_feu",
+					Priority: 10,
+					Texts: [
+						{
+							Text: "Rayade, il filmait tout. La barge, les paysages, les moussos... 300 abonnés, et il faisait comme si tout le monde attendait sa vidéo. Je lui disais de lâcher son tél. Il me répondait que les gens avaient besoin de voir que la vie continuait. Il pensait trop qu'il avait du buzz miskine.\\n\\nJ'ai gardé sa dernière cassette. Tiens."
+						}
+					]
+				},
+				{
+					Conditions: [
+						{
+							Name: "q_ch2_feu",
+							Type: "PLAYER_TAG"
+						}
+					],
+					Label: "q_ch2_feu_fait",
+					Name: "q_ch2_feu (fait)",
+					Priority: 11,
+					Texts: [
+						{
+							Text: "Tu veux encore rentrer en slip ?"
+						}
+					]
+				},
+				{
+					Label: "repos",
+					Name: "Repos",
+					Priority: 1,
+					Texts: [
+						{
+							Text: "…"
+						}
+					]
+				}
+			],
+			Type: "STANDARD"
+		},
+		EasyNPCVersion: 3,
+		Invulnerable: 1b,
+		ObjectiveData: {
+			ObjectiveDataSet: [
+				{
+					Type: "LOOK_AT_PLAYER"
+				},
+				{
+					Type: "LOOK_AT_RESET"
+				}
+			]
+		},
+		PersistenceRequired: 1b,
+		Tags: ["dialogue.kamel_feu"],
+		VariantType: "STEVE",
+		id: "easy_npc:humanoid",
+		SkinData: {
+			Texture: "atheria:textures/entity/pnj/kamel.png",
+			Type: "RESOURCE_LOCATION"
+		}
+	}
+}

@@ -1,0 +1,88 @@
+@@ 46 46 fef2de68 8777a01d
+    rallye: [true, 200, 400], tournoi: [true, 200, 400], tournoi_duel: [true, 20, 40], tournoi_mort_subite: [true, 20, 40], tournoi_champion: [false], chm: [true, 400, 900], chm_hajar: [true, 200, 400], action: [true, 1200, 2400], calme_soiree: [true, 1200, 2400], fin_soiree: [false]
+@@ 48 48 3ca593a2 ad378d62
+  prioritaires: ['tournoi', 'tournoi_duel', 'tournoi_mort_subite', 'tournoi_champion', 'siege_boss', 'siege_victoire', 'siege_defaite', 'horde', 'lune_sang', 'chapitre', 'chm_hajar'],
+@@ 132 132 bb4a94e1 98f85fc7
+// Pendant une vidéo, Conditional Videos coupe lui-même tous les sons du jeu et refuse les nouveaux (VideoAudioState) :
+// une piste lancée à ce moment-là ne démarrerait jamais, d'où l'attente ici. `court` : pour l'attaque ou le rallye,
+// qui reprennent 1 s après le fondu de la musique de chargement au lieu de 7 s pour la musique de fond.
+var ATHERIA_SONS_CLASSES = {}
+function atheriaSonsClasse(nom) {
+  if (!(nom in ATHERIA_SONS_CLASSES)) { try { ATHERIA_SONS_CLASSES[nom] = Java.loadClass(nom) } catch (x) { ATHERIA_SONS_CLASSES[nom] = null } }
+  return ATHERIA_SONS_CLASSES[nom]
+}
+function atheriaSonsEcranMusical(court) {
+@@ 135 134 d41d8cd9 41e39457
+  try { var cv = atheriaSonsClasse('org.mateof24.conditionalvideos.video.VideoAudioState'); if (cv && cv.shouldMuteAudio()) return 'video' } catch (x) { }
+@@ 136 137 a907df45 804f288c
+  var protegee = false
+  try { var sc = atheriaSonsClasse('fr.atheria.accueil.client.SonChargement'); protegee = !!(sc && sc.protegee()) } catch (x) { }
+  if (protegee) { ATHERIA_SONS.chargementVu = ATHERIA_SONS.tick; return 'chargement' }
+  if (ATHERIA_SONS.chargementVu != null && ATHERIA_SONS.tick - ATHERIA_SONS.chargementVu < (court ? 80 : 200)) return 'chargement'
+@@ 197 197 ed18344e d1dbef12
+  var ecran = atheriaSonsEcranMusical(!!s.siege)
+@@ 201 201 ee44413f 151d70c0
+    if (s.siege && s.siege.inst) { var q = s.siege; sm.stop(q.inst); q.inst = null; if (q.coupe) q.nom = q.coupe.vers; q.coupe = null; q.pause = true }
+@@ 216 215 d41d8cd9 3902045f
+    // coupée par un changement de monde (Minecraft coupe alors tous les sons ; tournoi : entrée dans l'arène, retour
+    // chez soi à la fin) : elle repart 2 s après ; si la fin était demandée, c'est la musique de fin de soirée
+    if (s.mondeChange != null && t - s.mondeChange < 100) {
+      if (s.fin) { s.humeur = 'fin_soiree'; s.fin = false }
+      s.prochainePiste = t + 40
+      return
+    }
+@@ 273 272 d41d8cd9 bde83758
+  q.essais = (q.nom == nom && q.inst && Date.now() - q.t0 < 2500) ? (q.essais || 0) + 1 : 0   // même partie relancée aussitôt : voir atheriaSiegeTick
+@@ 274 273 d41d8cd9 c2cfe9b5
+  // vidéo d'ouverture (l'attaque part pendant que les retardataires la regardent) : le jeu est muet, la piste ne
+  // démarrerait pas ; musique de chargement (joueur qui se connecte en pleine attaque) : elle serait coupée net.
+  // Le morceau attend et repart après (atheriaSiegeTick).
+  if (atheriaSonsEcranMusical(true)) { q.inst = null; q.pause = true; return }
+@@ 324 324 ebcb0f39 504f0a95
+function atheriaRallyeRecu(m, r) {
+@@ 335 334 d41d8cd9 929a813d
+  // podium (r = ms jusqu'aux vainqueurs) : l'intro repart pour que la chute de 0:10 tombe sur les vainqueurs ;
+  // rallye_podium_fin (fin du film) : le dernier coup, comme une arrivée
+  if (m == 'rallye_podium') {
+    var debut = now + (r != null ? r : 14600) - (A.cartes.course[0][0] * 1000 + A.chute * A.T)
+    if (joue && q.nom != 'fin') sm.stop(q.inst)
+    q.inst = null; q.nom = ''; q.coupe = { t: Math.max(now, debut), vers: 'course' }
+    return
+  }
+@@ 348 347 d41d8cd9 0bc9b7d3
+  if (q.pause) {
+    // après la vidéo ou le chargement : la partie en cours repart (le moment suivant du serveur recale la suite) ; une fin, non
+    q.pause = false
+    if (q.coupe) { q.nom = q.coupe.vers; q.coupe = null }
+    if (q.cfg.fins.indexOf(q.nom) >= 0) { s.siege = null; s.humeur = ''; return }
+    atheriaSiegeJouer(q.nom == 'course' ? 'boucle' : q.nom); return
+  }
+@@ 350 350 3b0bf55a 2cc6138e
+  // arrêtée dans ses 2 premières secondes : coupée du dehors (changement de monde, rechargement des ressources) ou
+  // fichier illisible. Un nouvel essai ; s'il s'arrête encore, le fichier est en cause : anciennes pistes.
+  if (q.inst && now - q.t0 < 2000) {
+    if (!q.essais) { atheriaSiegeJouer(q.nom); return }
+    console.warn('[Atheria sons] ' + q.cfg.titre + ' : ' + q.nom + ' ne joue pas, anciennes pistes'); q.cfg.dispo = false; s.siege = null; return
+  }
+@@ 394 394 22afa0ec 3a66e844
+    s.siege = null; ATHERIA_SIEGE.dispo = null; ATHERIA_RALLYE.dispo = null; s.monde = null; s.mondeChange = null
+@@ 399 398 d41d8cd9 1b622455
+  if (s.monde !== mc.level) { if (s.monde) s.mondeChange = t; s.monde = mc.level }
+@@ 430 430 1673b307 76648096
+// signaux courts : decouverte (premier passage dans un lieu nommé, envoyé par atheria_decouvertes.js), rouge ;
+// tournoi_* : sons du spectacle, dans la catégorie Ambiance comme les sons des films du mod Récit (même niveau
+// qu'eux, et une piste qui démarre juste après ne les coupe pas : elle n'arrête que la catégorie Musique)
+@@ 433 432 d41d8cd9 ba635965
+  if (nom.indexOf('tournoi_') == 0) { atheriaSonsJouer('atheria:signal.' + nom, 'AMBIENT', 1, 1, 0, 0, 0, true, false); return }
+@@ 444 444 4524a99e 3d5b62c5
+  if ((/^rallye/.test(m) || ((m == 'stop' || m == 'fin_soiree') && enCours == ATHERIA_RALLYE)) && atheriaSiegeDispo(ATHERIA_RALLYE)) { console.info('[Atheria sons] musique du moment : ' + m); atheriaRallyeRecu(m, event.data.contains('r') ? event.data.getDouble('r') * 1000 : null); return }
+  // tournoi d'Angellow : une manche gagnée en finale = un coup de cloche, la musique du combat continue dessous ;
+  // le podium : un cor au départ du film (son « CHAMPION D'ANGELLOW » sonne déjà à 8,6 s), puis la musique du champion
+  if (m == 'tournoi_ko') { atheriaSonsSignal('tournoi_ko'); return }
+  if (m == 'tournoi_champion' && s.humeur != m) atheriaSonsSignal('tournoi_cor')
+@@ 457 458 7f8cd6cc 7acc7b5e
+  var actif = s.piste && Client.getSoundManager().isActive(s.piste), fort = ATHERIA_SONS_BASE.prioritaires.indexOf(m) >= 0
+  if (actif && fort) { Client.getSoundManager().stop(s.piste); s.piste = null; actif = false }
+@@ 460 460 0175b8d1 c2b273bb
+  if (!actif) { s.piste = null; s.prochainePiste = s.tick + (fort ? 2 : 40) }   // moment fort (« COMBAT ! ») : la piste part sur le coup
+@@ FIN

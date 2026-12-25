@@ -1,0 +1,25 @@
+{
+ "fil": "sons",
+ "type": "script",
+ "verrou": "file",
+ "client": true,
+ "ram_mo": 6000,
+ "priorite": 6,
+ "attente_max_min": 300,
+ "nom": "sons-2512",
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\sons\\test-sons\\essai-2512\\jeu-sons-2512.ps1",
+ "arguments": [
+  "-Ordres",
+  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\sons\\test-sons\\essai-2512\\ordres-sons-2512.json",
+  "-MaxMin",
+  "32",
+  "-Phase",
+  "auto",
+  "-Connexion",
+  "siege_vagues",
+  "-Ticks",
+  "200"
+ ],
+ "duree_max_min": 42,
+ "note": "Essai du son du 25/12 sur l'instance d'essai (pack 1.1.47, scripts du vrai serveur) : atheria_sons.js corrige, sounds.json, sonde. Connexion en pleine attaque, tournoi, podium du rallye, video pendant l'attaque. Son a 1 %, fenetre sans focus."
+}

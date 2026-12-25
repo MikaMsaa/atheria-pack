@@ -1,0 +1,19 @@
+{
+    "fil":  "sortie",
+    "type":  "script",
+    "verrou":  "file",
+    "client":  true,
+    "ram_mo":  6500,
+    "priorite":  7,
+    "attente_max_min":  720,
+    "nom":  "scenes-BCD-2312",
+    "script":  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\essais-2312\\jeu-2312.ps1",
+    "arguments":  [
+                      "-Ordres",
+                      "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\test-beta\\essais-2312\\ordres-BCD.json",
+                      "-MaxMin",
+                      "45"
+                  ],
+    "duree_max_min":  55,
+    "note":  "Preuves 1.1.45 : reconnexion, HUD, ciel, tempete, pluie, attaque de Longoni"
+}

@@ -1,0 +1,175 @@
+ * [14:47:53] [INFO] [TEST SONS] creation du monde test-sons
+   [14:48:16] [INFO] [TEST SONS] SON atheria_accueil:chargement_musique MUSIC | 0 0 0
+ * [14:48:30] [INFO] [TEST SONS] monde rejoint en 36.8 s
+   [14:48:30] [INFO] [TEST SONS] SON atheria:ile.chien AMBIENT | 2395 72 -2720
+ * [14:48:30] [INFO] [Atheria sons] musique de fond (jour) : atheria:musique.live.featherfall
+   [14:48:30] [INFO] [TEST SONS] SON atheria:musique.live.featherfall MUSIC | 0 0 0
+ * [14:48:30] [INFO] [TEST SONS] MUSIQUE DEBUT fond atheria:musique.live.featherfall fichier minecraft:music/game/featherfall
+ * [14:48:31] [INFO] [Atheria sons] ambiance : aucune -> refuge
+   [14:48:31] [INFO] [TEST SONS] SON atheria:ile.chien AMBIENT | 2395 72 -2720
+
+## [14:48:40] [INFO] [TEST SONS] etape 1 : PREP cycle coupe -> /gamerule doDaylightCycle false | pos 2414 66 -2753 heure 401
+
+## [14:48:41] [INFO] [TEST SONS] etape 2 : PREP meteo coupee -> /gamerule doWeatherCycle false | pos 2414 66 -2753 heure 414
+
+## [14:48:42] [INFO] [TEST SONS] etape 3 : PREP pas d apparition naturelle (un monstre proche bloque les pistes) -> /gamerule doMobSpawning false | pos 2
+
+## [14:48:43] [INFO] [TEST SONS] etape 4 : PREP temps clair -> /weather clear | pos 2414 66 -2753 heure 441
+
+## [14:48:44] [INFO] [TEST SONS] etape 5 : ETAPE 1 jour -> /time set 1000 | pos 2414 66 -2753 heure 441
+
+## [14:48:45] [INFO] [TEST SONS] etape 6 : ETAPE 1 hors de l enceinte -> /tp @s 2560 67 -2870 | pos 2414 66 -2753 heure 1019
+ * [14:48:47] [INFO] [Atheria sons] ambiance : refuge -> aucune
+
+## [14:48:49] [INFO] [TEST SONS] etape 7 : ETAPE 1 musique de jour attendue -> /stopsound @s music | pos 2561 66 -2870 heure 1059
+ * [14:48:49] [INFO] [TEST SONS] MUSIQUE FIN fond atheria:musique.live.featherfall apres 18.8 s
+ * [14:48:56] [INFO] [Atheria sons] musique de fond (jour) : atheria:musique.live.comforting_memories
+   [14:48:56] [INFO] [TEST SONS] SON atheria:musique.live.comforting_memories MUSIC | 0 0 0
+ * [14:48:56] [INFO] [TEST SONS] MUSIQUE DEBUT fond atheria:musique.live.comforting_memories fichier minecraft:music/game/comforting_memories
+
+## [14:49:29] [INFO] [TEST SONS] etape 8 : ETAPE 1 coupure demandee -> /stopsound @s music | pos 2561 66 -2870 heure 1605
+ * [14:49:29] [INFO] [TEST SONS] MUSIQUE FIN fond atheria:musique.live.comforting_memories apres 33.6 s
+
+## [14:49:30] [INFO] [TEST SONS] etape 9 : ETAPE 1 musique de nuit attendue -> /time set 18000 | pos 2561 66 -2870 heure 1619
+ * [14:49:35] [INFO] [Atheria sons] musique de fond (nuit) : atheria:musique.live.eld_unknown
+   [14:49:35] [INFO] [TEST SONS] SON atheria:musique.live.eld_unknown MUSIC | 0 0 0
+ * [14:49:35] [INFO] [TEST SONS] MUSIQUE DEBUT fond atheria:musique.live.eld_unknown fichier minecraft:music/game/eld_unknown
+   [14:49:39] [INFO] [TEST SONS] SON atheria:ile.chien_hurle AMBIENT | 2595 70 -2865
+
+## [14:50:00] [INFO] [TEST SONS] etape 10 : ETAPE 2 centre du district, nuit -> /tp @s 2502 67 -2966 | pos 2561 66 -2870 heure 18596
+   [14:50:00] [INFO] [TEST SONS] SON atheria:vie.groupe BLOCKS | 2503 67 -2965
+ * [14:50:01] [INFO] [Atheria sons] ambiance : aucune -> refuge
+
+## [14:50:05] [INFO] [TEST SONS] etape 11 : ETAPE 2 refuge et groupe electrogene -> /stopsound @s music | pos 2503 66 -2966 heure 18696
+ * [14:50:05] [INFO] [TEST SONS] MUSIQUE FIN fond atheria:musique.live.eld_unknown apres 30.4 s
+   [14:50:10] [INFO] [TEST SONS] SON atheria:vie.groupe BLOCKS | 2503 67 -2965
+ * [14:50:11] [INFO] [Atheria sons] musique de fond (refuge) : atheria:musique.live.left_to_bloom
+   [14:50:11] [INFO] [TEST SONS] SON atheria:musique.live.left_to_bloom MUSIC | 0 0 0
+ * [14:50:11] [INFO] [TEST SONS] MUSIQUE DEBUT fond atheria:musique.live.left_to_bloom fichier minecraft:music/game/left_to_bloom
+   [14:50:20] [INFO] [TEST SONS] SON atheria:vie.groupe BLOCKS | 2503 67 -2965
+   [14:50:30] [INFO] [TEST SONS] SON atheria:vie.groupe BLOCKS | 2503 67 -2965
+   [14:50:33] [INFO] [TEST SONS] SON atheria:ile.chien_hurle AMBIENT | 2494 69 -3001
+ * [14:50:53] [INFO] [TEST SONS] MUSIQUE FIN fond atheria:musique.live.left_to_bloom apres 42.3 s
+   [14:50:54] [INFO] [TEST SONS] SON atheria:vie.groupe BLOCKS | 2503 67 -2965
+ * [14:50:59] [INFO] [Atheria sons] musique de fond (refuge) : atheria:musique.fond.one_more_day
+   [14:50:59] [INFO] [TEST SONS] SON atheria:musique.fond.one_more_day MUSIC | 0 0 0
+ * [14:50:59] [INFO] [TEST SONS] MUSIQUE DEBUT fond atheria:musique.fond.one_more_day fichier minecraft:music/game/one_more_day
+
+## [14:51:02] [INFO] [TEST SONS] etape 12 : ETAPE 3 de jour, pour que des travaux soient possibles -> /time set 3000 | pos 2503 66 -2966 heure 19576
+
+## [14:51:03] [INFO] [TEST SONS] etape 13 : ETAPE 3 parmi les habitants -> /tp @s 2470 67 -3010 | pos 2503 66 -2966 heure 3012
+
+## [14:51:05] [INFO] [TEST SONS] etape 14 : ETAPE 3 TEMOIN sec sous un toit -> /fill 2467 70 -3013 2473 70 -3007 minecraft:stone | pos 2471 66 -3010 heur
+ * [14:51:36] [INFO] [TEST SONS] MUSIQUE FIN fond atheria:musique.fond.one_more_day apres 36.4 s
+ * [14:51:43] [INFO] [Atheria sons] musique de fond (refuge) : atheria:musique.live.comforting_memories
+   [14:51:43] [INFO] [TEST SONS] SON atheria:musique.live.comforting_memories MUSIC | 0 0 0
+ * [14:51:43] [INFO] [TEST SONS] MUSIQUE DEBUT fond atheria:musique.live.comforting_memories fichier minecraft:music/game/comforting_memories
+ * [14:51:57] [INFO] [TEST SONS] MUSIQUE FIN fond atheria:musique.live.comforting_memories apres 13.3 s
+ * [14:52:03] [INFO] [Atheria sons] musique de fond (refuge) : atheria:musique.live.left_to_bloom
+   [14:52:03] [INFO] [TEST SONS] SON atheria:musique.live.left_to_bloom MUSIC | 0 0 0
+ * [14:52:03] [INFO] [TEST SONS] MUSIQUE DEBUT fond atheria:musique.live.left_to_bloom fichier minecraft:music/game/left_to_bloom
+
+## [14:52:09] [INFO] [TEST SONS] etape 15 : ETAPE 3 PLUIE sous un toit -> /weather rain | pos 2471 66 -3010 heure 3626
+   [14:52:10] [INFO] [TEST SONS] SON atheria:ile.goutte WEATHER | 2470 68 -3007
+   [14:52:13] [INFO] [TEST SONS] SON atheria:ile.goutte WEATHER | 2470 68 -3012
+   [14:52:19] [INFO] [TEST SONS] SON atheria:ile.goutte WEATHER | 2471 68 -3012
+   [14:52:21] [INFO] [TEST SONS] SON atheria:ile.goutte WEATHER | 2472 68 -3012
+   [14:52:25] [INFO] [TEST SONS] SON atheria:ile.goutte WEATHER | 2470 68 -3012
+   [14:52:30] [INFO] [TEST SONS] SON atheria:ile.goutte WEATHER | 2468 68 -3010
+   [14:52:35] [INFO] [TEST SONS] SON atheria:ile.goutte WEATHER | 2471 68 -3012
+   [14:52:39] [INFO] [TEST SONS] SON atheria:ile.goutte WEATHER | 2473 68 -3009
+   [14:52:42] [INFO] [TEST SONS] SON atheria:ile.goutte WEATHER | 2472 68 -3012
+   [14:52:47] [INFO] [TEST SONS] SON atheria:ile.goutte WEATHER | 2472 68 -3012
+   [14:52:52] [INFO] [TEST SONS] SON atheria:ile.goutte WEATHER | 2470 68 -3012
+
+## [14:52:54] [INFO] [TEST SONS] etape 16 : ETAPE 3 fin de pluie -> /weather clear | pos 2471 66 -3010 heure 4226
+   [14:52:55] [INFO] [TEST SONS] SON atheria:ile.goutte WEATHER | 2473 68 -3011
+
+## [14:52:59] [INFO] [TEST SONS] etape 17 : ETAPE 4 siege -> /siege lancer | pos 2471 66 -3010 heure 4292
+ * [14:53:00] [INFO] [Atheria sons] musique du moment : siege_vagues
+ * [14:53:00] [INFO] [TEST SONS] MUSIQUE FIN fond atheria:musique.live.left_to_bloom apres 56.5 s
+ * [14:53:00] [INFO] [Atheria sons] ambiance : refuge -> ruines
+   [14:53:02] [INFO] [TEST SONS] SON atheria:musique.evt.siege_vagues MUSIC | 0 0 0
+ * [14:53:02] [INFO] [TEST SONS] MUSIQUE DEBUT piste atheria:musique.evt.siege_vagues fichier minecraft:records/precipice
+
+## [14:53:44] [INFO] [TEST SONS] etape 18 : ETAPE 4 arret -> /live stop | pos 2483 66 -2950 heure 12900
+   [14:53:50] [INFO] [TEST SONS] SON atheria:vie.groupe BLOCKS | 2503 67 -2965
+   [14:53:52] [INFO] [TEST SONS] SON atheria:ile.roussette AMBIENT | 2470 74 -2950
+
+## [14:53:56] [INFO] [TEST SONS] etape 19 : ETAPE 5 nuit -> /time set 18000 | pos 2483 66 -2950 heure 13126
+
+## [14:53:57] [INFO] [TEST SONS] etape 20 : ETAPE 5 dehors -> /tp @s 2560 67 -2870 | pos 2483 66 -2950 heure 18008
+ * [14:53:57] [INFO] [Atheria sons] ambiance : ruines -> aucune
+
+## [14:54:00] [INFO] [TEST SONS] etape 21 : ETAPE 5 horde -> /scoreboard players set #horde atheria 1 | pos 2561 66 -2870 heure 18068
+ * [14:54:01] [INFO] [Atheria sons] musique du moment : horde
+ * [14:54:01] [INFO] [TEST SONS] MUSIQUE FIN piste atheria:musique.evt.siege_vagues apres 59.7 s
+   [14:54:03] [INFO] [TEST SONS] SON atheria:musique.evt.horde MUSIC | 0 0 0
+ * [14:54:03] [INFO] [TEST SONS] MUSIQUE DEBUT piste atheria:musique.evt.horde fichier minecraft:music/game/eld_unknown
+
+## [14:54:20] [INFO] [TEST SONS] etape 22 : ETAPE 5 fin de horde -> /scoreboard players set #horde atheria 0 | pos 2561 66 -2870 heure 18468
+   [14:54:26] [INFO] [TEST SONS] SON atheria:ile.chien_hurle AMBIENT | 2517 74 -2887
+
+## [14:54:28] [INFO] [TEST SONS] etape 23 : ETAPE 6 crepuscule -> /time set 12400 | pos 2561 66 -2870 heure 18628
+
+## [14:54:29] [INFO] [TEST SONS] etape 24 : ETAPE 6 survie -> /gamemode survival | pos 2561 66 -2870 heure 12406
+
+## [14:54:30] [INFO] [TEST SONS] etape 25 : ETAPE 6 Majicavo -> /tp @s 2450 70 -1950 | pos 2561 66 -2870 heure 12426
+ * [14:54:31] [INFO] [Atheria sons] ambiance : aucune -> refuge
+
+## [14:54:42] [INFO] [TEST SONS] etape 26 : ETAPE 7 creatif -> /gamemode creative | pos 2412 66 -2760 heure 12666
+
+## [14:54:43] [INFO] [TEST SONS] etape 27 : ETAPE 7 dehors -> /tp @s 2560 67 -2870 | pos 2412 66 -2760 heure 12686
+ * [14:54:43] [INFO] [Atheria sons] ambiance : refuge -> aucune
+
+## [14:54:44] [INFO] [TEST SONS] etape 28 : ETAPE 7 chiens et roussettes -> /time set 12500 | pos 2561 66 -2870 heure 12706
+   [14:55:05] [INFO] [TEST SONS] SON atheria:ile.chien AMBIENT | 2599 71 -2866
+   [14:55:46] [INFO] [TEST SONS] SON atheria:ile.roussette AMBIENT | 2553 71 -2862
+   [14:55:47] [INFO] [TEST SONS] SON atheria:ile.roussette AMBIENT | 2553 71 -2862
+   [14:55:49] [INFO] [TEST SONS] SON atheria:ile.roussette AMBIENT | 2553 71 -2862
+   [14:55:49] [INFO] [TEST SONS] SON atheria:ile.roussette AMBIENT | 2553 71 -2862
+ * [14:56:04] [INFO] [TEST SONS] fin du test, sortie
+
+===== COMPTES PAR ETAPE
+- (avant) {'spore:once_here': 1, 'atheria_accueil:chargement_musique': 1, 'atheria:ile.chien': 2, 'atheria:musique.live.featherfall': 1, 'atheria:ambiance.refuge': 2}
+- PREP cycle coupe {'atheria:ui.radio': 1}
+- PREP meteo coupee {'atheria:ui.radio': 1}
+- PREP pas d apparition naturelle (un monstre proche bloque les pistes) {'atheria:ui.radio': 1}
+- PREP temps clair {'atheria:ui.radio': 1}
+- ETAPE 1 jour {}
+- ETAPE 1 hors de l enceinte {'atheria:ui.radio': 1}
+- ETAPE 1 musique de jour attendue {'atheria:ui.radio': 1, 'atheria:musique.live.comforting_memories': 1}
+- ETAPE 1 coupure demandee {'atheria:ui.radio': 1}
+- ETAPE 1 musique de nuit attendue {'atheria:ui.radio': 1, 'atheria:vie.gong': 3, 'atheria:musique.live.eld_unknown': 1, 'atheria:ile.chien_hurle': 1}
+- ETAPE 2 centre du district, nuit {'atheria:ui.radio': 1, 'atheria:vie.groupe': 1, 'atheria:ambiance.refuge': 1}
+- ETAPE 2 refuge et groupe electrogene {'atheria:ui.radio': 1, 'atheria:vie.groupe': 4, 'atheria:ambiance.refuge': 5, 'atheria:musique.live.left_to_bloom': 1, 'atheria:vie.parle': 1, 'atheria:ile.chien_hurle': 1, 'atheria:musique.fond.one_more_day': 1}
+- ETAPE 3 de jour, pour que des travaux soient possibles {'atheria:ui.radio': 1}
+- ETAPE 3 parmi les habitants {'atheria:ui.radio': 1, 'atheria:vie.radio': 1}
+- ETAPE 3 TEMOIN sec sous un toit {'atheria:ui.radio': 1, 'atheria:ambiance.refuge': 5, 'atheria:vie.bois': 7, 'atheria:vie.garde': 1, 'atheria:vie.parle': 2, 'atheria:musique.live.comforting_memories': 1, 'atheria:musique.live.left_to_bloom': 1}
+- ETAPE 3 PLUIE sous un toit {'atheria:ui.radio': 1, 'atheria:ile.goutte': 11, 'atheria:ambiance.refuge': 4, 'atheria:vie.parle': 1}
+- ETAPE 3 fin de pluie {'atheria:ui.radio': 1, 'atheria:ambiance.refuge': 1, 'atheria:ile.goutte': 1}
+- ETAPE 4 siege {'atheria:ui.radio': 1, 'atheria:ambiance.ruines': 5, 'atheria:vie.non': 12, 'atheria:musique.evt.siege_vagues': 1, 'atheria:accent.rafale': 1}
+- ETAPE 4 arret {'atheria:ui.radio': 1, 'atheria:vie.parle': 1, 'atheria:vie.garde': 2, 'atheria:ambiance.ruines': 1, 'atheria:vie.bois': 3, 'atheria:vie.groupe': 1, 'atheria:vie.gong': 3, 'atheria:ile.roussette': 1}
+- ETAPE 5 nuit {'atheria:ui.radio': 1}
+- ETAPE 5 dehors {'atheria:ui.radio': 1, 'atheria:ambiance.ruines': 1}
+- ETAPE 5 horde {'atheria:ui.radio': 40, 'atheria:musique.evt.horde': 1}
+- ETAPE 5 fin de horde {'atheria:ile.chien_hurle': 1}
+- ETAPE 6 crepuscule {'atheria:ui.radio': 1, 'atheria:vie.gong': 1}
+- ETAPE 6 survie {'atheria:ui.radio': 1}
+- ETAPE 6 Majicavo {'atheria:ui.radio': 1, 'atheria:ambiance.refuge': 2}
+- ETAPE 7 creatif {'atheria:ui.radio': 1}
+- ETAPE 7 dehors {'atheria:ui.radio': 1}
+- ETAPE 7 chiens et roussettes {'atheria:ui.radio': 1, 'atheria:ile.chien': 1, 'atheria:vie.gong': 3, 'atheria:ile.roussette': 4, 'spore:roads_once_travelled': 1}
+
+===== startup : 0 avertissements/erreurs nouveaux
+
+===== client : 0 avertissements/erreurs nouveaux
+
+===== server : 7 avertissements/erreurs nouveaux
+x7 [14:48:48] [WARN] [Atheria habitants] longoni : cabane_01 déplacé de 2510 68 -2836 vers 2509 66 -2837
+x2 [14:48:48] [WARN] [Atheria habitants] longoni : cabane_03 ÉCARTÉ (aucune place libre à 6 blocs de 2511 69 -2850)
+x8 [14:48:48] [WARN] [Atheria habitants] longoni : feu_01 déplacé de 2501 67 -2800 vers 2500 69 -2801
+x1 [14:48:48] [WARN] [Atheria habitants] longoni : guichet_01 déplacé de 2555 66 -2939 vers 2554 68 -2940
+x4 [14:48:48] [WARN] [Atheria habitants] longoni : porte_05 déplacé de 2487 67 -2914 vers 2486 66 -2915
+x1 [14:48:48] [WARN] [Atheria habitants] longoni : portique_01 déplacé de 2539 66 -3006 vers 2538 68 -3007
+x6 [14:48:48] [WARN] [Atheria habitants] longoni : r_docks_01 déplacé de 2640 68 -2935 vers 2640 66 -2936

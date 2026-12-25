@@ -1,0 +1,284 @@
+09:30:36 === passe G : attente du jeu (aucun moment renvoye a la connexion)
+09:32:04    [ESSAI G] 1798176724047 hors du monde | ecran GenericMessageScreen
+09:33:16    [SONDE] 1798176796513 joue music atheria_accueil:chargement_musique
+09:33:34    [ESSAI G] 1798176814084 dans le monde minecraft:overworld | ecran ReceivingLevelScreen
+09:33:34    [ESSAI G] 1798176814085 vie ? -> 1.12 | minecraft:overworld | 2459.5 69.0 -2897.5
+09:33:34    [SONDE] 1798176814231 etat chargement | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+09:33:34 MESURE depart : premiere ligne d'etat dans le monde a 1798176814231 : etat chargement | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+09:33:37    [SONDE] 1798176816633 joue ambient atheria_accueil:menu_vent
+09:33:37    [SONDE] 1798176816651 joue music spore:once_here
+09:33:37    [SONDE] 1798176816688 etat chargement | ecran=TitleScreen | monde=minecraft:overworld
+09:33:37    [SONDE] 1798176817209 etat rien | ecran=TitleScreen | monde=minecraft:overworld
+09:33:43    [SONDE] 1798176823435 etat rien | ecran=EcranCinematique | monde=minecraft:overworld
+09:33:49    [SONDE] 1798176829479 joue master atheria_hud:radio_ouverture
+09:33:49    [SONDE] 1798176829506 etat rien | ecran= | monde=minecraft:overworld
+09:33:55    [SONDE] 1798176833556 joue master atheria_hud:radio_fin
+09:33:55    [SONDE] 1798176834373 joue master atheria_hud:radio_ouverture
+09:33:59 MESURE depart : etat rien | ecran= | monde=minecraft:overworld
+09:33:59 ORDRE {"etat": 1, "id": 1}
+09:34:01    [SONDE] 1798176839910 joue master atheria_hud:radio_fin
+09:34:01    [SONDE] 1798176840712 joue master atheria_hud:radio_ouverture
+09:34:01    [ESSAI SONS] 1798176839864 etat MikaMsaa vie 1.1193046569824219 faim 17 monde minecraft:overworld pos 2459.5 69.0 -2897.5 (id 1)
+09:34:01 MESURE vie au depart (joueur enregistre par la passe F) : 1.12 sur 20 (faim 17, minecraft:overworld, position 2459.5 69.0 -2897.5)
+09:34:01 ORDRE {"soin": 1, "id": 2}
+09:34:04    [ESSAI G] 1798176842008 vie 1.12 -> 20.00 | minecraft:overworld | 2459.5 69.0 -2897.5
+09:34:04    [ESSAI SONS] 1798176841895 soin de MikaMsaa : vie 1.1193046569824219 -> 20 (id 2)
+09:34:04 MESURE soin au depart : soin de MikaMsaa : vie 1.1193046569824219 -> 20 (id 2)
+09:34:04 ORDRE {"cmd": "effect clear @a minecraft:slow_falling", "id": 3}
+09:34:07    [SONDE] 1798176847670 joue ambient atheria:ile.chien
+09:34:07    [client] 1798176847713 [Atheria sons] musique de fond (jour) : atheria:musique.fond.wending (journal 09:34:07)
+09:34:07    [SONDE] 1798176847674 joue music atheria:musique.fond.wending
+09:34:07    [SONDE] 1798176847675 etat fond | ecran= | monde=minecraft:overworld
+09:34:07    [ESSAI SONS] 1798176844877 commande « effect clear @a minecraft:slow_falling » = undefined (id 3)
+09:34:07 ORDRE {"cmd": "effect clear @a minecraft:fire_resistance", "id": 4}
+09:34:10    [ESSAI SONS] 1798176847863 commande « effect clear @a minecraft:fire_resistance » = undefined (id 4)
+09:34:12 ORDRE {"etat": 1, "id": 5}
+09:34:13    [SONDE] 1798176852626 joue master atheria_hud:radio_fin
+09:34:13    [ESSAI SONS] 1798176852863 etat MikaMsaa vie 20 faim 20 monde minecraft:overworld pos 2459.5 69.0 -2897.5 (id 5)
+09:34:13 MESURE vie apres le soin : 20.00 sur 20 (faim 20, minecraft:overworld, position 2459.5 69.0 -2897.5)
+09:34:13 === G1 : tournoi, 10 s, voyage dans le Nether (0 128 0), 20 s, retour
+09:34:13 ORDRE {"m": "tournoi", "id": 6}
+09:34:16    [client] 1798176856737 [Atheria sons] musique du moment : tournoi (journal 09:34:13)
+09:34:16    [SONDE] 1798176853922 etat rien | ecran= | monde=minecraft:overworld
+09:34:16    [SONDE] 1798176854932 joue music atheria:musique.evt.tournoi
+09:34:16    [SONDE] 1798176854933 etat piste:tournoi | ecran= | monde=minecraft:overworld
+09:34:16    [ESSAI SONS] 1798176853866 envoi tournoi (id 6)
+09:34:16 MESURE G1 tournoi (depart de la piste) : 1066 ms apres l'envoi (1798176853866 -> 1798176854932)
+09:34:23 MESURE G1 etat avant le voyage : piste:tournoi | ecran= | monde=minecraft:overworld
+09:34:23 ORDRE {"cmd": "execute in minecraft:the_nether run tp @a 0 128 0", "id": 7}
+09:34:25    [ESSAI SONS] 1798176864206 commande « execute in minecraft:the_nether run tp @a 0 128 0 » = undefined (id 7)
+09:34:28    [SONDE] 1798176868101 etat rien | ecran=ReceivingLevelScreen | monde=minecraft:the_nether (hors île)
+09:34:28 MESURE G1 arrivee dans le Nether : premiere ligne d'etat du nouveau monde 3895 ms apres la commande (a 1798176868101) : etat rien | ecran=ReceivingLevelScreen | monde=minecraft:the_nether (hors île)
+09:34:31    [SONDE] 1798176868747 etat rien | ecran= | monde=minecraft:the_nether (hors île)
+09:34:31    [SONDE] 1798176870168 joue music atheria:musique.evt.tournoi
+09:34:31    [SONDE] 1798176870169 etat piste:tournoi | ecran= | monde=minecraft:the_nether (hors île)
+09:34:31 MESURE G1 piste du tournoi repartie apres l'arrivee dans le Nether : 2067 ms apres la premiere ligne d'etat du nouveau monde (1798176868101 -> 1798176870168) ; attendu 1800 a 2600 ms : DANS L'ATTENDU
+09:34:31 ORDRE {"etat": 1, "id": 8}
+09:34:34    [ESSAI SONS] 1798176871927 etat MikaMsaa vie 20 faim 20 monde minecraft:the_nether pos 0.5 128.0 0.5 (id 8)
+09:34:34 MESURE vie G1 dans le Nether, a l'arrivee : 20.00 sur 20 (faim 20, minecraft:the_nether, position 0.5 128.0 0.5)
+09:34:44 ORDRE {"etat": 1, "id": 9}
+09:34:46    [ESSAI SONS] 1798176884361 etat MikaMsaa vie 20 faim 20 monde minecraft:the_nether pos 0.5 128.0 0.5 (id 9)
+09:34:46 MESURE vie G1 dans le Nether, 16 s apres : 20.00 sur 20 (faim 20, minecraft:the_nether, position 0.5 128.0 0.5)
+09:34:48 MESURE G1 etat 20 s apres l'arrivee : piste:tournoi | ecran= | monde=minecraft:the_nether (hors île)
+09:34:48 ORDRE {"cmd": "execute in minecraft:overworld run tp @a 2459.5 69 -2897.5", "id": 10}
+09:34:49    [SONDE] 1798176889471 etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+09:34:49    [ESSAI SONS] 1798176888371 commande « execute in minecraft:overworld run tp @a 2459.5 69 -2897.5 » = undefined (id 10)
+09:34:49 MESURE G1 retour dans le monde normal : premiere ligne d'etat du nouveau monde 1100 ms apres la commande (a 1798176889471) : etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+09:34:52    [SONDE] 1798176889781 etat rien | ecran= | monde=minecraft:overworld
+09:34:52    [SONDE] 1798176891145 joue music atheria:musique.evt.tournoi
+09:34:52    [SONDE] 1798176891156 etat piste:tournoi | ecran= | monde=minecraft:overworld
+09:34:52 MESURE G1 piste du tournoi repartie apres le retour : 1674 ms apres la premiere ligne d'etat du nouveau monde (1798176889471 -> 1798176891145) ; attendu 1800 a 2600 ms : HORS ATTENDU
+09:34:57 MESURE G1 « (hors île) » : lignes d'etat du Nether 3 dont 0 SANS la mention ; lignes d'etat du monde normal 3 dont 0 AVEC la mention
+09:34:57 MESURE G1 etat apres le retour : piste:tournoi | ecran= | monde=minecraft:overworld
+09:34:57 === G2 : Nether, champion, 10 s, fin, 2 s, retour : la musique de fin de soiree doit partir, pas le champion
+09:34:58    [SONDE] 1798176897028 joue ambient atheria:ile.chien
+09:34:58    [SONDE] 1798176898180 joue ambient atheria:ile.chien
+09:35:03 ORDRE {"cmd": "execute in minecraft:the_nether run tp @a 0 128 0", "id": 11}
+09:35:04    [SONDE] 1798176904422 etat rien | ecran= | monde=minecraft:the_nether (hors île)
+09:35:04    [ESSAI SONS] 1798176903878 commande « execute in minecraft:the_nether run tp @a 0 128 0 » = undefined (id 11)
+09:35:04 MESURE G2 arrivee dans le Nether : premiere ligne d'etat du nouveau monde 544 ms apres la commande (a 1798176904422) : etat rien | ecran= | monde=minecraft:the_nether (hors île)
+09:35:07    [SONDE] 1798176905939 joue music atheria:musique.evt.tournoi
+09:35:07    [SONDE] 1798176905941 etat piste:tournoi | ecran= | monde=minecraft:the_nether (hors île)
+09:35:07 MESURE G2 piste du tournoi repartie apres l'arrivee dans le Nether : 1517 ms apres la premiere ligne d'etat du nouveau monde (1798176904422 -> 1798176905939) ; attendu 1800 a 2600 ms : HORS ATTENDU
+09:35:10 ORDRE {"m": "tournoi_champion", "id": 12}
+09:35:13    [client] 1798176913708 [Atheria sons] signal : tournoi_cor (journal 09:35:10)
+09:35:13    [SONDE] 1798176910864 joue ambient atheria:signal.tournoi_cor
+09:35:13    [client] 1798176913709 [Atheria sons] musique du moment : tournoi_champion (journal 09:35:10)
+09:35:13    [SONDE] 1798176910907 etat rien | ecran= | monde=minecraft:the_nether (hors île)
+09:35:13    [SONDE] 1798176910957 joue music atheria:musique.evt.tournoi_champion
+09:35:13    [SONDE] 1798176910958 etat piste:tournoi_champion | ecran= | monde=minecraft:the_nether (hors île)
+09:35:13    [ESSAI SONS] 1798176910860 envoi tournoi_champion (id 12)
+09:35:13 MESURE G2 cor du champion : 4 ms apres l'envoi (1798176910860 -> 1798176910864)
+09:35:13 MESURE G2 tournoi_champion : 97 ms apres l'envoi (1798176910860 -> 1798176910957)
+09:35:16 ORDRE {"etat": 1, "id": 13}
+09:35:19    [ESSAI SONS] 1798176917109 etat MikaMsaa vie 20 faim 20 monde minecraft:the_nether pos 0.5 128.0 0.5 (id 13)
+09:35:19 MESURE vie G2 dans le Nether : 20.00 sur 20 (faim 20, minecraft:the_nether, position 0.5 128.0 0.5)
+09:35:20 ORDRE {"m": "fin", "id": 14}
+09:35:22    [client] 1798176922747 [Atheria sons] musique du moment : fin_soiree (journal 09:35:21)
+09:35:22    [ESSAI SONS] 1798176921120 envoi fin (id 14)
+09:35:23 MESURE G2 etat 2 s apres « fin » (dans le Nether) : piste:tournoi_champion | ecran= | monde=minecraft:the_nether (hors île)
+09:35:23 ORDRE {"cmd": "execute in minecraft:overworld run tp @a 2459.5 69 -2897.5", "id": 15}
+09:35:25    [SONDE] 1798176924166 etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+09:35:25    [SONDE] 1798176924378 etat rien | ecran= | monde=minecraft:overworld
+09:35:25    [ESSAI SONS] 1798176923367 commande « execute in minecraft:overworld run tp @a 2459.5 69 -2897.5 » = undefined (id 15)
+09:35:25 MESURE G2 retour dans le monde normal : premiere ligne d'etat du nouveau monde 799 ms apres la commande (a 1798176924166) : etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+09:35:28    [SONDE] 1798176926751 joue music atheria:musique.evt.fin_soiree
+09:35:28    [SONDE] 1798176926752 etat piste:fin_soiree | ecran= | monde=minecraft:overworld
+09:35:28 MESURE G2 musique de fin de soiree apres l'arrivee (attendu environ 2 s) : 2585 ms apres la premiere ligne d'etat du nouveau monde (1798176924166 -> 1798176926751) ; attendu 1800 a 2600 ms : DANS L'ATTENDU
+09:35:43    [SONDE] 1798176941303 joue ambient atheria:ile.chien
+09:35:43    [SONDE] 1798176942465 joue ambient atheria:ile.chien
+09:35:54 MESURE G2 30 s apres le retour : lignes « joue music tournoi_champion » depuis la commande de retour : 0 ; pistes parties : [(1798176926751, 'atheria:musique.evt.fin_soiree')] ; etat piste:fin_soiree | ecran= | monde=minecraft:overworld
+09:35:54 MESURE G2 « (hors île) » : lignes d'etat du Nether 4 dont 0 SANS la mention ; lignes d'etat du monde normal 3 dont 0 AVEC la mention
+09:35:54 === G3 : Nether, tournoi, champion, 10 s, retour, « fin » 1 s apres : fin de soiree 2 s apres « fin », pas le champion
+09:35:54 ORDRE {"cmd": "execute in minecraft:the_nether run tp @a 0 128 0", "id": 16}
+09:35:55    [SONDE] 1798176954893 etat rien | ecran= | monde=minecraft:the_nether (hors île)
+09:35:55    [ESSAI SONS] 1798176954374 commande « execute in minecraft:the_nether run tp @a 0 128 0 » = undefined (id 16)
+09:35:55 MESURE G3 arrivee dans le Nether : premiere ligne d'etat du nouveau monde 519 ms apres la commande (a 1798176954893) : etat rien | ecran= | monde=minecraft:the_nether (hors île)
+09:35:55 ORDRE {"m": "tournoi", "id": 17}
+09:35:58    [client] 1798176958753 [Atheria sons] musique du moment : tournoi (journal 09:35:56)
+09:35:58    [SONDE] 1798176956212 joue music atheria:musique.evt.tournoi
+09:35:58    [SONDE] 1798176956213 etat piste:tournoi | ecran= | monde=minecraft:the_nether (hors île)
+09:35:58    [ESSAI SONS] 1798176956117 envoi tournoi (id 17)
+09:35:58 MESURE G3 tournoi (depart de la piste) : 95 ms apres l'envoi (1798176956117 -> 1798176956212)
+09:36:02 ORDRE {"m": "tournoi_champion", "id": 18}
+09:36:04    [client] 1798176964712 [Atheria sons] signal : tournoi_cor (journal 09:36:02)
+09:36:04    [SONDE] 1798176962873 joue ambient atheria:signal.tournoi_cor
+09:36:04    [client] 1798176964716 [Atheria sons] musique du moment : tournoi_champion (journal 09:36:02)
+09:36:04    [SONDE] 1798176962903 etat rien | ecran= | monde=minecraft:the_nether (hors île)
+09:36:04    [SONDE] 1798176962956 joue music atheria:musique.evt.tournoi_champion
+09:36:04    [SONDE] 1798176962956 etat piste:tournoi_champion | ecran= | monde=minecraft:the_nether (hors île)
+09:36:04    [ESSAI SONS] 1798176962866 envoi tournoi_champion (id 18)
+09:36:04 MESURE G3 tournoi_champion : 90 ms apres l'envoi (1798176962866 -> 1798176962956)
+09:36:08 ORDRE {"etat": 1, "id": 19}
+09:36:10    [ESSAI SONS] 1798176969119 etat MikaMsaa vie 20 faim 20 monde minecraft:the_nether pos 0.5 128.0 0.5 (id 19)
+09:36:10 MESURE vie G3 dans le Nether : 20.00 sur 20 (faim 20, minecraft:the_nether, position 0.5 128.0 0.5)
+09:36:12 MESURE G3 etat avant le retour : piste:tournoi_champion | ecran= | monde=minecraft:the_nether (hors île)
+09:36:12 ORDRE {"cmd": "execute in minecraft:overworld run tp @a 2459.5 69 -2897.5", "id": 20}
+09:36:13    [ESSAI SONS] 1798176973122 commande « execute in minecraft:overworld run tp @a 2459.5 69 -2897.5 » = undefined (id 20)
+09:36:16    [SONDE] 1798176973802 etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+09:36:16    [SONDE] 1798176974005 etat rien | ecran= | monde=minecraft:overworld
+09:36:16    [SONDE] 1798176975280 joue music atheria:musique.evt.tournoi_champion
+09:36:16    [SONDE] 1798176975286 etat piste:tournoi_champion | ecran= | monde=minecraft:overworld
+09:36:16 MESURE G3 retour dans le monde normal : premiere ligne d'etat du nouveau monde 680 ms apres la commande (a 1798176973802) : etat rien | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+09:36:16 ORDRE {"m": "fin", "id": 21}
+09:36:19    [client] 1798176979713 [Atheria sons] musique du moment : fin_soiree (journal 09:36:16)
+09:36:19    [ESSAI SONS] 1798176976866 envoi fin (id 21)
+09:36:19 MESURE G3 « fin » envoye 3064 ms apres la premiere ligne d'etat du monde normal
+09:36:49 DELAI DEPASSE (30 s) : G3 musique de fin de soiree apres « fin » (attendu environ 2 s)
+09:36:49 MESURE G3 musique de fin de soiree apres « fin » (attendu environ 2 s) : PAS VU en 30 s ; etat piste:tournoi_champion | ecran= | monde=minecraft:overworld
+09:36:49 MESURE G3 30 s apres « fin » : lignes « joue music tournoi_champion » depuis la commande de retour : 1 ; pistes parties : [(1798176975280, 'atheria:musique.evt.tournoi_champion')] ; etat piste:tournoi_champion | ecran= | monde=minecraft:overworld
+09:36:49 MESURE G3 « (hors île) » : lignes d'etat du Nether 4 dont 0 SANS la mention ; lignes d'etat du monde normal 3 dont 0 AVEC la mention
+09:36:49 === G4 : les 9 signaux de podium, un toutes les 4 s, pendant la piste du tournoi
+09:36:49 ORDRE {"etat": 1, "id": 22}
+09:36:52    [ESSAI SONS] 1798177009869 etat MikaMsaa vie 20 faim 20 monde minecraft:overworld pos 2459.5 69.0 -2897.5 (id 22)
+09:36:52 MESURE vie avant G4 : 20.00 sur 20 (faim 20, minecraft:overworld, position 2459.5 69.0 -2897.5)
+09:36:52 ORDRE {"m": "tournoi", "id": 23}
+09:36:55    [client] 1798177015745 [Atheria sons] musique du moment : tournoi (journal 09:36:52)
+09:36:55    [SONDE] 1798177012876 etat rien | ecran= | monde=minecraft:overworld
+09:36:55    [SONDE] 1798177012906 joue music atheria:musique.evt.tournoi
+09:36:55    [SONDE] 1798177012907 etat piste:tournoi | ecran= | monde=minecraft:overworld
+09:36:55    [ESSAI SONS] 1798177012862 envoi tournoi (id 23)
+09:36:55 MESURE G4 tournoi (depart de la piste) : 44 ms apres l'envoi (1798177012862 -> 1798177012906)
+09:36:59 MESURE G4 etat avant les signaux : piste:tournoi | ecran= | monde=minecraft:overworld
+09:36:59 ORDRE {"s": "podium_tournoi_3", "id": 24}
+09:37:01    [client] 1798177021715 [Atheria sons] signal : podium_tournoi_3 (journal 09:36:59)
+09:37:01    [SONDE] 1798177019875 joue ambient atheria:signal.podium_tournoi_3
+09:37:01    [ESSAI SONS] 1798177019862 signal podium_tournoi_3 (id 24)
+09:37:01 MESURE G4 signal podium_tournoi_3 : 13 ms apres l'envoi (1798177019862 -> 1798177019875) ; etat piste:tournoi | ecran= | monde=minecraft:overworld
+09:37:03 ORDRE {"s": "podium_tournoi_2", "id": 25}
+09:37:04    [client] 1798177024756 [Atheria sons] signal : podium_tournoi_2 (journal 09:37:04)
+09:37:04    [SONDE] 1798177024138 joue ambient atheria:signal.podium_tournoi_2
+09:37:04    [ESSAI SONS] 1798177024113 signal podium_tournoi_2 (id 25)
+09:37:04 MESURE G4 signal podium_tournoi_2 : 25 ms apres l'envoi (1798177024113 -> 1798177024138) ; etat piste:tournoi | ecran= | monde=minecraft:overworld
+09:37:08 ORDRE {"s": "podium_tournoi_1", "id": 26}
+09:37:10    [client] 1798177030715 [Atheria sons] signal : podium_tournoi_1 (journal 09:37:08)
+09:37:10    [SONDE] 1798177028401 joue ambient atheria:signal.podium_tournoi_1
+09:37:10    [ESSAI SONS] 1798177028391 signal podium_tournoi_1 (id 26)
+09:37:10 MESURE G4 signal podium_tournoi_1 : 10 ms apres l'envoi (1798177028391 -> 1798177028401) ; etat piste:tournoi | ecran= | monde=minecraft:overworld
+09:37:12 ORDRE {"s": "podium_rallye_3", "id": 27}
+09:37:13    [client] 1798177033735 [Atheria sons] signal : podium_rallye_3 (journal 09:37:12)
+09:37:13    [SONDE] 1798177032633 joue ambient atheria:signal.podium_rallye_3
+09:37:13    [ESSAI SONS] 1798177032625 signal podium_rallye_3 (id 27)
+09:37:13 MESURE G4 signal podium_rallye_3 : 8 ms apres l'envoi (1798177032625 -> 1798177032633) ; etat piste:tournoi | ecran= | monde=minecraft:overworld
+09:37:16 ORDRE {"s": "podium_rallye_2", "id": 28}
+09:37:19    [client] 1798177039744 [Atheria sons] signal : podium_rallye_2 (journal 09:37:16)
+09:37:19    [SONDE] 1798177036888 joue ambient atheria:signal.podium_rallye_2
+09:37:19    [ESSAI SONS] 1798177036872 signal podium_rallye_2 (id 28)
+09:37:19 MESURE G4 signal podium_rallye_2 : 16 ms apres l'envoi (1798177036872 -> 1798177036888) ; etat piste:tournoi | ecran= | monde=minecraft:overworld
+09:37:20 ORDRE {"s": "podium_rallye_1", "id": 29}
+09:37:22    [client] 1798177042764 [Atheria sons] signal : podium_rallye_1 (journal 09:37:21)
+09:37:22    [SONDE] 1798177041129 joue ambient atheria:signal.podium_rallye_1
+09:37:22    [ESSAI SONS] 1798177041111 signal podium_rallye_1 (id 29)
+09:37:22 MESURE G4 signal podium_rallye_1 : 18 ms apres l'envoi (1798177041111 -> 1798177041129) ; etat piste:tournoi | ecran= | monde=minecraft:overworld
+09:37:25 ORDRE {"s": "podium_chm_3", "id": 30}
+09:37:25    [client] 1798177045733 [Atheria sons] signal : podium_chm_3 (journal 09:37:25)
+09:37:25    [SONDE] 1798177045388 joue ambient atheria:signal.podium_chm_3
+09:37:25    [ESSAI SONS] 1798177045360 signal podium_chm_3 (id 30)
+09:37:25 MESURE G4 signal podium_chm_3 : 28 ms apres l'envoi (1798177045360 -> 1798177045388) ; etat piste:tournoi | ecran= | monde=minecraft:overworld
+09:37:29 ORDRE {"s": "podium_chm_2", "id": 31}
+09:37:31    [client] 1798177051755 [Atheria sons] signal : podium_chm_2 (journal 09:37:29)
+09:37:31    [SONDE] 1798177049631 joue ambient atheria:signal.podium_chm_2
+09:37:31    [ESSAI SONS] 1798177049614 signal podium_chm_2 (id 31)
+09:37:31 MESURE G4 signal podium_chm_2 : 17 ms apres l'envoi (1798177049614 -> 1798177049631) ; etat piste:tournoi | ecran= | monde=minecraft:overworld
+09:37:33 ORDRE {"s": "podium_chm_1", "id": 32}
+09:37:34    [client] 1798177054721 [Atheria sons] signal : podium_chm_1 (journal 09:37:33)
+09:37:34    [SONDE] 1798177053889 joue ambient atheria:signal.podium_chm_1
+09:37:34    [ESSAI SONS] 1798177053868 signal podium_chm_1 (id 32)
+09:37:34 MESURE G4 signal podium_chm_1 : 21 ms apres l'envoi (1798177053868 -> 1798177053889) ; etat piste:tournoi | ecran= | monde=minecraft:overworld
+09:37:37 MESURE G4 bilan : 9 signaux vus sur 9, 9 a moins de 150 ms ; lignes d'etat pendant les signaux (attendu : aucune, l'etat reste piste:tournoi) : 0 [] ; refus : [] ; « Unable to play » : [] ; lignes du script des sons : ['[Atheria sons] signal : podium_tournoi_3 (journal 09:36:59)', '[Atheria sons] signal : podium_tournoi_2 (journal 09:37:04)', '[Atheria sons] signal : podium_tournoi_1 (journal 09:37:08)', '[Atheria sons] signal : podium_rallye_3 (journal 09:37:12)', '[Atheria sons] signal : podium_rallye_2 (journal 09:37:16)', '[Atheria sons] signal : podium_rallye_1 (journal 09:37:21)', '[Atheria sons] signal : podium_chm_3 (journal 09:37:25)', '[Atheria sons] signal : podium_chm_2 (journal 09:37:29)', '[Atheria sons] signal : podium_chm_1 (journal 09:37:33)']
+09:37:37 ORDRE {"etat": 1, "id": 33}
+09:37:40    [ESSAI SONS] 1798177058111 etat MikaMsaa vie 20 faim 20 monde minecraft:overworld pos 2459.5 69.0 -2897.5 (id 33)
+09:37:40 MESURE vie avant G5 : 20.00 sur 20 (faim 20, minecraft:overworld, position 2459.5 69.0 -2897.5)
+09:37:40 === G5 : duel du tournoi, quitter vers l'ecran titre, revenir dans le monde : le duel ne doit pas repartir seul
+09:37:40 ORDRE {"m": "tournoi_duel", "id": 34}
+09:37:43    [client] 1798177063756 [Atheria sons] musique du moment : tournoi_duel (journal 09:37:40)
+09:37:43    [SONDE] 1798177060905 etat rien | ecran= | monde=minecraft:overworld
+09:37:43    [SONDE] 1798177060961 joue music atheria:musique.evt.tournoi_duel
+09:37:43    [SONDE] 1798177060962 etat piste:tournoi_duel | ecran= | monde=minecraft:overworld
+09:37:43    [ESSAI SONS] 1798177060877 envoi tournoi_duel (id 34)
+09:37:43 MESURE G5 tournoi_duel (depart de la piste) : 84 ms apres l'envoi (1798177060877 -> 1798177060961)
+09:37:48 MESURE G5 etat avant de quitter : piste:tournoi_duel | ecran= | monde=minecraft:overworld
+09:37:48 ORDRE G5 {"id": 1, "a": "quitter"}
+09:37:49    [ESSAI G] 1798177069169 quitter : sortie du monde vers l'écran titre
+09:38:01    [SONDE] 1798177080539 joue ambient atheria_accueil:menu_vent
+09:38:01    [ESSAI G] 1798177080542 quitter : fait, ecran TitleScreen
+09:38:01    [SONDE] 1798177080569 joue music spore:once_here
+09:38:01    [ESSAI G] 1798177080571 hors du monde | ecran TitleScreen
+09:38:01 MESURE G5 hors du monde a 1798177080571 : hors du monde | ecran TitleScreen
+09:38:11 ORDRE G5 {"id": 2, "a": "revenir", "monde": "essai-2312"}
+09:38:13    [ESSAI G] 1798177092059 revenir : ouverture du monde essai-2312 depuis TitleScreen
+09:38:31    [ESSAI G] 1798177110732 revenir : demande passée, ecran LevelLoadingScreen
+09:38:31    [SONDE] 1798177110738 joue music atheria_accueil:chargement_musique
+09:38:40    [ESSAI G] 1798177120622 dans le monde minecraft:overworld | ecran ReceivingLevelScreen
+09:38:40    [ESSAI G] 1798177120622 vie ? -> 20.00 | minecraft:overworld | 2459.5 69.0 -2897.5
+09:38:40    [SONDE] 1798177120626 etat chargement | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+09:38:40 MESURE G5 de retour dans le monde a 1798177120622 (28 s apres la demande) : dans le monde minecraft:overworld | ecran ReceivingLevelScreen
+09:38:43    [SONDE] 1798177121160 joue ambient atheria_accueil:menu_vent
+09:38:43    [SONDE] 1798177121162 joue music spore:once_here
+09:38:43    [SONDE] 1798177121166 etat chargement | ecran=TitleScreen | monde=minecraft:overworld
+09:38:43    [SONDE] 1798177121506 etat rien | ecran=TitleScreen | monde=minecraft:overworld
+09:38:46    [SONDE] 1798177125290 etat rien | ecran=EcranCinematique | monde=minecraft:overworld
+09:38:52    [SONDE] 1798177131328 joue master atheria_hud:radio_ouverture
+09:38:52    [SONDE] 1798177131331 etat rien | ecran= | monde=minecraft:overworld
+09:38:55    [SONDE] 1798177135422 joue master atheria_hud:radio_fin
+09:38:58    [SONDE] 1798177136264 joue master atheria_hud:radio_ouverture
+09:38:58 MESURE G5 chargement et ecrans d'arrivee finis 12203 ms apres le retour
+09:39:04    [SONDE] 1798177141819 joue master atheria_hud:radio_fin
+09:39:04    [SONDE] 1798177142622 joue master atheria_hud:radio_ouverture
+09:39:10    [client] 1798177150794 [Atheria sons] musique de fond (jour) : atheria:musique.live.echo_in_the_wind (journal 09:39:09)
+09:39:10    [SONDE] 1798177149821 joue music atheria:musique.live.echo_in_the_wind
+09:39:10    [SONDE] 1798177149821 etat fond | ecran= | monde=minecraft:overworld
+09:39:16    [SONDE] 1798177154519 joue master atheria_hud:radio_fin
+09:39:28 MESURE G5 : lignes « joue music tournoi_duel » depuis le retour (attendu 0) : 0 ; pistes parties depuis le retour : [(-9884, 'atheria_accueil:chargement_musique'), (540, 'spore:once_here'), (29199, 'atheria:musique.live.echo_in_the_wind')] ; ecoute de 48 s apres le retour, dont 36 s apres la fin du chargement ; etat fond | ecran= | monde=minecraft:overworld
+09:39:28 ORDRE {"etat": 1, "id": 35}
+09:39:31    [ESSAI SONS] 1798177168920 etat MikaMsaa vie 20 faim 20 monde minecraft:overworld pos 2459.5 69.0 -2897.5 (id 35)
+09:39:31 MESURE vie a la fin : 20.00 sur 20 (faim 20, minecraft:overworld, position 2459.5 69.0 -2897.5)
+09:39:31 BILAN lignes interdites (ne joue pas / musique.evt.siege_ / refus de la musique de chargement) : 0 []
+09:39:31 BILAN lignes « [Atheria sons] changement de monde » : 0
+09:39:31 BILAN blessures du joueur notees par le serveur : 0 [] ; vie au depart 1.1193046569824219 ; vie la plus basse lue par le serveur apres le soin du depart : 20.0 ; alerte : non ; fausses alertes du script client : 0
+09:39:31 BILAN lignes de vie du script client : 3 [(1798176814085, 'vie ? -> 1.12 | minecraft:overworld | 2459.5 69.0 -2897.5'), (1798176842008, 'vie 1.12 -> 20.00 | minecraft:overworld | 2459.5 69.0 -2897.5'), (1798177120622, 'vie ? -> 20.00 | minecraft:overworld | 2459.5 69.0 -2897.5')]
+09:39:31 BILAN lignes « Unable to play » du latest.log depuis le lancement : 0 []
+09:39:31 BILAN lignes « [Atheria sons] » du client pendant la passe : 21
+09:39:31    [Atheria sons] musique de fond (jour) : atheria:musique.fond.wending (journal 09:34:07)
+09:39:31    [Atheria sons] musique du moment : tournoi (journal 09:34:13)
+09:39:31    [Atheria sons] signal : tournoi_cor (journal 09:35:10)
+09:39:31    [Atheria sons] musique du moment : tournoi_champion (journal 09:35:10)
+09:39:31    [Atheria sons] musique du moment : fin_soiree (journal 09:35:21)
+09:39:31    [Atheria sons] musique du moment : tournoi (journal 09:35:56)
+09:39:31    [Atheria sons] signal : tournoi_cor (journal 09:36:02)
+09:39:31    [Atheria sons] musique du moment : tournoi_champion (journal 09:36:02)
+09:39:31    [Atheria sons] musique du moment : fin_soiree (journal 09:36:16)
+09:39:31    [Atheria sons] musique du moment : tournoi (journal 09:36:52)
+09:39:31    [Atheria sons] signal : podium_tournoi_3 (journal 09:36:59)
+09:39:31    [Atheria sons] signal : podium_tournoi_2 (journal 09:37:04)
+09:39:31    [Atheria sons] signal : podium_tournoi_1 (journal 09:37:08)
+09:39:31    [Atheria sons] signal : podium_rallye_3 (journal 09:37:12)
+09:39:31    [Atheria sons] signal : podium_rallye_2 (journal 09:37:16)
+09:39:31    [Atheria sons] signal : podium_rallye_1 (journal 09:37:21)
+09:39:31    [Atheria sons] signal : podium_chm_3 (journal 09:37:25)
+09:39:31    [Atheria sons] signal : podium_chm_2 (journal 09:37:29)
+09:39:31    [Atheria sons] signal : podium_chm_1 (journal 09:37:33)
+09:39:31    [Atheria sons] musique du moment : tournoi_duel (journal 09:37:40)
+09:39:31    [Atheria sons] musique de fond (jour) : atheria:musique.live.echo_in_the_wind (journal 09:39:09)
+09:39:31 ordre de fin ecrit pour le relais
+09:39:31 FIN DU PILOTE DU SON (autoG)

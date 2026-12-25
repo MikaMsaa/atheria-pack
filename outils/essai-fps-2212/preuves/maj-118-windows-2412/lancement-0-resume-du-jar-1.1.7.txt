@@ -1,0 +1,10 @@
+Essai atheria-maj 1.1.8 sous Windows (24/12/2026, ~04:00 UTC) : NON LANCE.
+
+Raison : le jar fourni n'est pas un 1.1.8.
+- outils\essai-maj-118-2412\atheria-maj.jar : SHA-256 fe6141a2ba21ab94080c2986a30e300843890f72aa7042d61cfb7233b5faaea6 (= celui demande).
+- MANIFEST du mod et de installateur.jar : Implementation-Version 1.1.7 ; message de demarrage « Atheria, mise a jour 1.1.7 ».
+- Aucune trace de la propriete atheria.maj.veilleMs ni de l'ecran « Pas de reponse depuis 1 min » / compte a rebours de 30 s dans les classes.
+- Octet pour octet identique au mods\atheria-maj.jar deja pose dans instances\Atheria-fps-2312-apres (meme SHA-256).
+- Aucun autre jar atheria-maj 1.1.8 ni source contenant veilleMs sur le PC.
+
+Rien n'a ete change : copie gelee intacte (jar, atheria-maj.desactive, config\atheria-confiance.properties avec version_accueil=1, instance.cfg sans variable), rien depose dans la file.

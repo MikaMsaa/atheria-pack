@@ -1,0 +1,10 @@
+﻿Mise a jour reelle d'un ancien profil : Atheria-test-ancien-2212, 1.1.36-beta -> 1.1.45-beta (atheria-maj, commit 0f13510), 23/12 13:14-13:23.
+Verifie :
+- duree : travail 8,2 min au total ; telechargement packwiz 13:15:19 -> 13:17:25 (2 min 06 s, 5957 fichiers, code 0 "Finished successfully")
+- 1er lancement (avec mise a jour) : menu atteint a 265 s ; jeu relance : menu a 108 s ; les 2 sorties propres
+- taille : minecraft\ 6986 Mo -> 7658 Mo (+672 Mo), mods 221 -> 225 jars
+- nouveautes.txt ligne 1 : 1.1.45-beta
+- atheria-maj-installation.log : "maj=true accueil=false premiere=false" (choix deja enregistres en 1.1.36 : pas d'ecran d'accueil), "Choix enregistres : ... captures=false" (le choix non du joueur est garde), "packwiz termine, code 0"
+- relance : atheria-maj.log "Le pack est deja a jour."
+Preuves (ce dossier) : l1-chargement-01..03.png, l1-menu.png, l2-chargement-01..03.png, l2-menu.png ; atheria-maj-installation.log, atheria-maj.log, atheria-maj.etat, nouveautes.txt ; latest-1.log, latest-2.log, erreurs-1/2.txt (erreurs MTS et access transformer deja connues, aucune nouvelle bloquante) ; journal.txt, resultat.txt.
+Non verifie : robot pilote (arrivee, hameau, quetes) et cinematique Rayek, reportes apres la beta de Mika ; pas de film de ce travail.

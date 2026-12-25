@@ -1,0 +1,20 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "Tous droits réservés - Atheria Zombie Edition (usage privé)"
+
+[[mods]]
+modId = "atheria_horloge"
+version = "1.1.0"
+displayName = "Atheria Horloge de tournage"
+authors = "Atheria"
+description = '''
+Outil de tournage du teaser (instance de test seulement, jamais dans le pack) : une horloge factice qui avance
+d'une image vidéo à chaque capture, pour que le monde, les animations et l'eau tournent à vitesse réelle dans la vidéo.
+'''
+
+[[dependencies.atheria_horloge]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"

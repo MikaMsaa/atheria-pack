@@ -1,0 +1,19 @@
+[24Dec2026 00:39:36.779] [main/ERROR] [net.neoforged.fml.loading.moddiscovery.ModFile/LOADING]: Access transformer file META-INF/accesstransformer.cfg provided by mod thirstcanteen does not exist!
+[24Dec2026 00:39:36.826] [main/ERROR] [net.neoforged.fml.loading.moddiscovery.ModFile/LOADING]: Access transformer file META-INF/accesstransformer.cfg provided by mod pride does not exist!
+[24Dec2026 00:40:07.565] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Welcome to MTS VERSION: 24.0.0
+[24Dec2026 00:40:09.560] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Cannot read field "useVehicleTexture" because "definition.generic" is null
+[24Dec2026 00:40:10.669] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Could not parse: svmp:valkyrieengineauto.json
+[24Dec2026 00:40:10.669] [modloading-worker-0/ERROR] [mts/]: MTSERROR: java.lang.IllegalStateException: Expected BEGIN_ARRAY but was NUMBER at line 25 column 22 path $.engine.downShiftRPM
+[24Dec2026 00:40:11.644] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Object doorrright.001 found with no faces defined at line: 9110 in: /assets/svmp/objmodels/vehicles/swiftsedan.obj
+[24Dec2026 00:40:12.623] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Could not do model-based legacy compats on mtsofficialpack:engineamci4.  Lights and treads will likely not be present on this model.
+[24Dec2026 00:40:12.624] [modloading-worker-0/ERROR] [mts/]: MTSERROR: For input string: "roller2"
+[24Dec2026 00:40:14.705] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Was told to parse part oamp:exterior_luggage with part type luggage_rack, but that's not a valid type for creating a part.
+[24Dec2026 00:40:14.707] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Could not do model-based legacy compats on oamp:enginevwbus.  Lights and treads will likely not be present on this model.
+[24Dec2026 00:40:14.707] [modloading-worker-0/ERROR] [mts/]: MTSERROR: For input string: "roller2"
+[24Dec2026 00:40:14.733] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Could not do model-based legacy compats on oamp:engineecoline.  Lights and treads will likely not be present on this model.
+[24Dec2026 00:40:14.733] [modloading-worker-0/ERROR] [mts/]: MTSERROR: For input string: "roller2"
+[24Dec2026 00:40:14.746] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Could not do model-based legacy compats on oamp:engineikarus.  Lights and treads will likely not be present on this model.
+[24Dec2026 00:40:14.746] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Attempted to parse the OBJ model at: /assets/oamp/objmodels/parts/engineikarus.obj but could not find it.  Check the path and try again.
+[24Dec2026 00:40:14.806] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Object body_selection found with no faces defined at line: 9505 in: /assets/oamp/objmodels/vehicles/escargot.obj
+[24Dec2026 00:40:15.160] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Could not do model-based legacy compats on panzerkrieg:sparewheel.  Lights and treads will likely not be present on this model.
+[24Dec2026 00:40:15.160] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Cannot invoke "java.util.List.iterator()" because "definition.parts" is null

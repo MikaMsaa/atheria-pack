@@ -1,0 +1,293 @@
+{
+ "pnj": {
+  "nom": "Le Foundi Flat"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "fundi": {
+   "lignes": [
+    {
+     "texte": "Tu viens chercher l'Enfant. Tout le monde vient chercher l'Enfant. Les Goblini veulent un remède. La PAF veut une frontière. Et toi, tu veux quoi ?"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "La sauver",
+     "actions": [
+      {
+       "commande": "tag {joueur} add q_ch4_fundi"
+      }
+     ],
+     "aller": "fundi_sauver",
+     "style": "accepter"
+    },
+    {
+     "texte": "Un remède",
+     "actions": [
+      {
+       "commande": "tag {joueur} add q_ch4_fundi"
+      }
+     ],
+     "aller": "fundi_remede"
+    },
+    {
+     "texte": "Je sais pas",
+     "actions": [
+      {
+       "commande": "tag {joueur} add q_ch4_fundi"
+      },
+      {
+       "commande": "tag {joueur} add confiance_fundi"
+      },
+      {
+       "commande": "scoreboard players add {joueur} aura_enfants 1"
+      }
+     ],
+     "aller": "fundi_sais_pas",
+     "style": "refuser"
+    },
+    {
+     "texte": "Joyeux Anniversaire.",
+     "actions": [
+      {
+       "commande": "tag {joueur} add q_ch4_fundi"
+      },
+      {
+       "commande": "tag {joueur} add fundi_hostile"
+      }
+     ],
+     "aller": "fundi_ratio",
+     "style": "accepter"
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_expliquer_tableau 120"
+    }
+   ]
+  },
+  "fundi_sauver": {
+   "lignes": [
+    {
+     "texte": "La sauver de quoi ? De nous, surtout."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_non_de_la_tete"
+    }
+   ],
+   "suite": "fundi_epreuve"
+  },
+  "fundi_remede": {
+   "lignes": [
+    {
+     "texte": "T'oublies un truc dans ton calcul. Elle s'appelle Hajar."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_du_doigt"
+    }
+   ],
+   "suite": "fundi_epreuve"
+  },
+  "fundi_sais_pas": {
+   "lignes": [
+    {
+     "texte": "Enfin quelqu'un d'honnête. Elle veut te parler."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
+    }
+   ]
+  },
+  "fundi_ratio": {
+   "lignes": [
+    {
+     "texte": "Joyeux Anniversaire. Dehors."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
+    }
+   ]
+  },
+  "fundi_apres": {
+   "lignes": [
+    {
+     "texte": "Les Comocos respirent avec nous. Toi, tu respires trop fort. Apprends mon enfant."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_chut"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Prendre une décoction (10 bons).",
+     "style": "accepter",
+     "fin": true,
+     "actions": [
+      {
+       "commande": "atheria_decoction {joueur}"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Partir.",
+     "style": "refuser",
+     "fin": true
+    }
+   ]
+  },
+  "repos": {
+   "texte": "…1841… 74… Non. 76.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_lire_assis 200"
+    }
+   ]
+  },
+  "debut": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "l_foundi"
+      ]
+     },
+     "aller": "livraison"
+    },
+    {
+     "aller": "suite_normale"
+    }
+   ]
+  },
+  "suite_normale": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "q_ch4_fundi"
+      ],
+      "sans_tag": [
+       "confiance_fundi",
+       "q_ch4_souffle"
+      ]
+     },
+     "aller": "fundi_epreuve"
+    },
+    {
+     "si": {
+      "tag": [
+       "q_ch4_fundi"
+      ]
+     },
+     "aller": "fundi_apres"
+    },
+    {
+     "si": {
+      "tag": [
+       "chapitre_4"
+      ]
+     },
+     "aller": "fundi"
+    },
+    {
+     "aller": "repos"
+    }
+   ]
+  },
+  "livraison": {
+   "lignes": [
+    {
+     "texte": "Tu portes quelque chose pour les Enfants. Je l'ai senti avant de te voir."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_en_bas"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Lui donner la collecte.",
+     "style": "accepter",
+     "aller": "livraison_ok",
+     "actions": [
+      {
+       "commande": "atheria_remise livrer_foundi {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "aller": "suite_normale",
+     "actions": [
+      {
+       "commande": "atheria_emote {joueur} sp_non_de_la_tete 40"
+      }
+     ]
+    }
+   ]
+  },
+  "livraison_ok": {
+   "texte": "Les Comocos te remercient. Moi aussi, mais moins fort.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
+    }
+   ]
+  },
+  "fundi_epreuve": {
+   "lignes": [
+    {
+     "texte": "Tu veux lui parler ? Respire d'abord avec eux."
+    },
+    {
+     "texte": "Au bout du quai, le Nid. 30 secondes dedans, sans masque. Ma décoction te tiendra debout 45 secondes, pas une de plus."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Prendre la décoction (10 bons).",
+     "style": "accepter",
+     "fin": true,
+     "actions": [
+      {
+       "commande": "atheria_decoction {joueur}"
+      },
+      {
+       "commande": "atheria_emote {joueur} sp_oui_de_la_tete 40"
+      }
+     ]
+    },
+    {
+     "texte": "Plus tard.",
+     "style": "refuser",
+     "fin": true
+    }
+   ]
+  }
+ }
+}

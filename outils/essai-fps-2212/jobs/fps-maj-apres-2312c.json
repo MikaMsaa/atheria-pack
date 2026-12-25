@@ -1,0 +1,23 @@
+﻿{
+    "fil":  "essais",
+    "type":  "script",
+    "verrou":  "file",
+    "client":  true,
+    "ram_mo":  4500,
+    "nom":  "fps-maj-apres-2312c",
+    "priorite":  3,
+    "attente_max_min":  180,
+    "duree_max_min":  35,
+    "script":  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\essai-fps-2212\\lancer-fps-2312.ps1",
+    "arguments":  [
+                      "-Instance",
+                      "Atheria-fps-2312-apres",
+                      "-Nom",
+                      "maj-apres",
+                      "-Lancements",
+                      "menu",
+                      "-MaxMin",
+                      "30"
+                  ],
+    "note":  "Avant la beta : copie apres mise en 1.1.45 par atheria-maj"
+}

@@ -1,0 +1,42 @@
+enregistrement 684.2 s ; t relatif a la commande siege_debut (wav 185.78 s)
+  commande t=   0.00  siege_debut
+  commande t= 129.99  siege_repit
+  commande t= 249.99  siege_vagues
+  commande t= 324.99  siege_victoire
+  commande t= 349.99  siege_vagues
+  commande t= 389.99  siege_defaite
+
+== depart de chaque morceau (intercorrelation avec le fichier) ==
+  debut    commence a t=  0.120 s, 0.120 s apres sa commande (correlation 0.40)
+  repit    commence a t=134.024 s, 4.033 s apres sa commande (correlation 0.69)
+  victoire commence a t=326.021 s, 1.027 s apres sa commande (correlation 0.75)
+  action   commence a t=352.083 s, 2.092 s apres sa commande (correlation 0.32)
+  defaite  commence a t=390.812 s, 0.819 s apres sa commande (correlation 0.39)
+
+== gain du jeu sur chaque morceau (doit etre le meme partout : un seul reglage de volume) ==
+  debut    gain 0.0056
+  repit    gain -0.0051
+  victoire gain 0.0407
+  action   gain 0.0065
+  defaite  gain 0.0133
+
+== raccords : fenetres 20 ms, part de l ancien (A) et du nouveau (N) morceau, en %% de son gain de reference ==
+  debut -> repit a t=134.024 s : ancien entendu jusqu a 880 ms, nouveau a partir de None ms ; les deux a la fois 0 ms ; trou 100 ms
+     ms   :  -400  -360  -320  -280  -240  -200  -160  -120   -80   -40     0    40    80   120   160   200   240   280   320   360
+     A %%  :   588   306  -116   250  -308  -364    80    56    64  -217  -239   606   -95   137    -7  -129   -12  -143  -242   219
+     N %%  :    -0    -0    -0    -0    -0    -0    -0    -0    -0    -0  -804  -836  -899  -882  -912  -891  -857  -833  -743  -849
+  repit -> victoire a t=326.021 s : ancien entendu jusqu a 980 ms, nouveau a partir de 0 ms ; les deux a la fois 500 ms ; trou 0 ms
+     ms   :  -400  -360  -320  -280  -240  -200  -160  -120   -80   -40     0    40    80   120   160   200   240   280   320   360
+     A %%  :    91  -133   134   259    90  -549 -1320   -30   269   335  -726  -162  1093  1587  -325  -124   183   -68   -13  1261
+     N %%  :     0     0     0     0     0     0     0     0     0     0   101   106   113   111   112    97   113    94    95   113
+  victoire -> action a t=352.083 s : ancien entendu jusqu a None ms, nouveau a partir de 20 ms ; les deux a la fois 0 ms ; trou 1020 ms
+     ms   :  -400  -360  -320  -280  -240  -200  -160  -120   -80   -40     0    40    80   120   160   200   240   280   320   360
+     A %%  :     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+     N %%  :     0     0     0     0     0     0     0     0     0     0     6     5   -80   509   175  -115  1075  -214   228  -264
+  action -> defaite a t=390.812 s : ancien entendu jusqu a 900 ms, nouveau a partir de 20 ms ; les deux a la fois 140 ms ; trou 0 ms
+     ms   :  -400  -360  -320  -280  -240  -200  -160  -120   -80   -40     0    40    80   120   160   200   240   280   320   360
+     A %%  :  -508   313   -80   171  -713   110    58   -76    21  -383    17  -276   266   505    46   205  -196     2    26    36
+     N %%  :     0     0     0     0     0     0     0     0     0     0   -29   -75  -123  -162    -6   348   301   215   207   164
+
+== chute de la montee : t=243.58 s, soit 113.58 s apres /siege_repit (attendu 114 s) ; le fichier repit joue encore a ce moment (gain 31 % du reference) ==
+fin du fichier victoire a t=340.14 s ; part entendue sur ses 3 dernieres s : -68 %

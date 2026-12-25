@@ -1,0 +1,92 @@
+[
+ {
+  "id": "a_salon",
+  "x": 2713.5,
+  "y": 87,
+  "z": -1139.5,
+  "yaw": 170,
+  "pitch": 8,
+  "fov": 70,
+  "temps": 12700,
+  "meteo": "clear",
+  "attente": 200,
+  "gui": "pov",
+  "cmds": [
+   "clear @moi",
+   "item replace entity @moi weapon.mainhand with tacz:modern_kinetic_gun[custom_data={GunId:\"tacz:ak47\",GunCurrentAmmoCount:0,GunFireMode:\"AUTO\",HasBulletInBarrel:0b}]",
+   "give @moi tacz:ammo[custom_data={AmmoId:\"tacz:762x39\"}] 60"
+  ]
+ },
+ {
+  "id": "b_chambre",
+  "x": 2708.6,
+  "y": 87,
+  "z": -1143.6,
+  "yaw": 135,
+  "pitch": 10,
+  "fov": 70,
+  "temps": 12700,
+  "meteo": "clear",
+  "attente": 200,
+  "gui": "pov",
+  "cmds": [
+   "clear @moi",
+   "item replace entity @moi weapon.mainhand with tacz:modern_kinetic_gun[custom_data={GunId:\"tacz:ak47\",GunCurrentAmmoCount:0,GunFireMode:\"AUTO\",HasBulletInBarrel:0b}]",
+   "give @moi tacz:ammo[custom_data={AmmoId:\"tacz:762x39\"}] 60"
+  ]
+ },
+ {
+  "id": "c_couloir",
+  "x": 2909.5,
+  "y": 72,
+  "z": -1258.5,
+  "yaw": 90,
+  "pitch": 2,
+  "fov": 70,
+  "temps": 18000,
+  "meteo": "clear",
+  "attente": 200,
+  "gui": "pov",
+  "cmds": [
+   "clear @moi",
+   "item replace entity @moi weapon.mainhand with tacz:modern_kinetic_gun[custom_data={GunId:\"tacz:ak47\",GunCurrentAmmoCount:0,GunFireMode:\"AUTO\",HasBulletInBarrel:0b}]",
+   "give @moi tacz:ammo[custom_data={AmmoId:\"tacz:762x39\"}] 60"
+  ]
+ },
+ {
+  "id": "d_cuisine",
+  "x": 2708.6,
+  "y": 87,
+  "z": -1139.0,
+  "yaw": 110,
+  "pitch": 10,
+  "fov": 70,
+  "temps": 12700,
+  "meteo": "clear",
+  "attente": 200,
+  "gui": "pov",
+  "cmds": [
+   "clear @moi",
+   "item replace entity @moi weapon.mainhand with tacz:modern_kinetic_gun[custom_data={GunId:\"tacz:ak47\",GunCurrentAmmoCount:0,GunFireMode:\"AUTO\",HasBulletInBarrel:0b}]",
+   "give @moi tacz:ammo[custom_data={AmmoId:\"tacz:762x39\"}] 60"
+  ]
+ },
+ {
+  "id": "e_salon_nuit",
+  "x": 2713.5,
+  "y": 87,
+  "z": -1139.5,
+  "yaw": 170,
+  "pitch": 8,
+  "fov": 70,
+  "temps": 18000,
+  "meteo": "clear",
+  "attente": 200,
+  "gui": "pov",
+  "cmds": [
+   "clear @moi",
+   "item replace entity @moi weapon.mainhand with tacz:modern_kinetic_gun[custom_data={GunId:\"tacz:ak47\",GunCurrentAmmoCount:0,GunFireMode:\"AUTO\",HasBulletInBarrel:0b}]",
+   "give @moi tacz:ammo[custom_data={AmmoId:\"tacz:762x39\"}] 60"
+  ]
+ }
+]

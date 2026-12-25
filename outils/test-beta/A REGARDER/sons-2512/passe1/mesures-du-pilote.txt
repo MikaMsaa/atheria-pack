@@ -1,0 +1,218 @@
+07:32:24 === A : connexion en pleine attaque (siege_vagues) ; attente du jeu
+07:35:00    [SONDE] 1798169700665 joue music atheria_accueil:chargement_musique
+07:35:18    [SONDE] 1798169717074 etat chargement | ecran=ReceivingLevelScreen | monde=minecraft:overworld
+07:35:21    [SONDE] 1798169719027 joue ambient atheria_accueil:menu_vent
+07:35:21    [SONDE] 1798169719043 joue music spore:once_here
+07:35:21    [SONDE] 1798169719074 etat chargement | ecran=TitleScreen | monde=minecraft:overworld
+07:35:21    [SONDE] 1798169719524 etat rien | ecran=TitleScreen | monde=minecraft:overworld
+07:35:24    [SONDE] 1798169722683 etat rien | ecran=Menus | monde=minecraft:overworld
+07:35:27    [SONDE] 1798169727582 joue music atheria:musique.siege.action
+07:35:27    [SONDE] 1798169727583 etat siege:action | ecran=Menus | monde=minecraft:overworld
+07:35:27    [ESSAI SONS] 1798169725875 renvoi siege_vagues à MikaMsaa
+07:35:27 MESURE A renvoi a 1798169725875 (joueur MikaMsaa)
+07:35:27 MESURE A depart de action a 1798169727582 ; derniere ligne d'etat avec « chargement » a 1798169719074 ; ecart 8508 ms ; renvoi -> depart 1707 ms
+07:35:27 === B : victoire 15 s apres le depart de l'action
+07:35:42 ORDRE {"m": "siege_victoire", "id": 1}
+07:35:42    [ESSAI SONS] 1798169742833 envoi siege_victoire (id 1)
+07:35:45    [SONDE] 1798169744492 joue music atheria:musique.siege.victoire
+07:35:45    [SONDE] 1798169744493 etat siege:victoire | ecran=Menus | monde=minecraft:overworld
+07:35:45 MESURE B victoire : 1659 ms apres l'envoi (1798169742833 -> 1798169744492)
+07:36:00    [SONDE] 1798169758708 etat rien | ecran=Menus | monde=minecraft:overworld
+07:36:00 MESURE B apres la victoire : etat rien a 1798169758708
+07:36:20 MESURE B apres la fin de la victoire : nouvelles lignes « joue music atheria:musique.siege.victoire » dans les 20 s : 0 ; etat rien | ecran=Menus | monde=minecraft:overworld
+07:36:20 === C : tournoi
+07:36:21    [SONDE] 1798169780287 joue master atheria_hud:radio_ouverture
+07:36:21    [SONDE] 1798169780304 etat rien | ecran= | monde=minecraft:overworld
+07:36:21    [SONDE] 1798169780695 etat rien | ecran=EcranCinematique | monde=minecraft:overworld
+07:36:25 ORDRE {"m": "tournoi", "id": 2}
+07:36:27    [SONDE] 1798169786235 joue music atheria:musique.evt.tournoi
+07:36:27    [SONDE] 1798169786237 etat piste:tournoi | ecran=EcranCinematique | monde=minecraft:overworld
+07:36:27    [SONDE] 1798169786742 etat piste:tournoi | ecran= | monde=minecraft:overworld
+07:36:27    [ESSAI SONS] 1798169786117 envoi tournoi (id 2)
+07:36:27 MESURE C tournoi (1er) : 118 ms apres l'envoi (1798169786117 -> 1798169786235)
+07:36:30    [SONDE] 1798169790432 joue master atheria_hud:radio_fin
+07:36:33    [SONDE] 1798169791255 joue master atheria_hud:radio_ouverture
+07:36:34 ORDRE {"cmd": "stopsound @a music", "id": 3}
+07:36:36    [SONDE] 1798169794443 etat rien | ecran= | monde=minecraft:overworld
+07:36:36    [SONDE] 1798169796789 joue master atheria_hud:radio_fin
+07:36:36    [ESSAI SONS] 1798169794324 commande « stopsound @a music » = undefined (id 3)
+07:36:39    [SONDE] 1798169797624 joue master atheria_hud:radio_ouverture
+07:36:48    [SONDE] 1798169807426 joue music atheria:musique.evt.tournoi
+07:36:48    [SONDE] 1798169807427 etat piste:tournoi | ecran= | monde=minecraft:overworld
+07:36:48 MESURE C tournoi relance apres stopsound sans changement de monde (attendu 10 a 20,5 s) : 13102 ms apres l'envoi (1798169794324 -> 1798169807426)
+07:36:51    [SONDE] 1798169809495 joue master atheria_hud:radio_fin
+07:36:52 ORDRE {"m": "tournoi_duel", "id": 4}
+07:36:54    [SONDE] 1798169813080 etat rien | ecran= | monde=minecraft:overworld
+07:36:54    [SONDE] 1798169813125 joue music atheria:musique.evt.tournoi_duel
+07:36:54    [SONDE] 1798169813126 etat piste:tournoi_duel | ecran= | monde=minecraft:overworld
+07:36:54    [ESSAI SONS] 1798169813071 envoi tournoi_duel (id 4)
+07:36:54 MESURE C tournoi_duel : 54 ms apres l'envoi (1798169813071 -> 1798169813125)
+07:37:05 ORDRE {"m": "tournoi_ko", "id": 5}
+07:37:06    [SONDE] 1798169825343 joue ambient atheria:signal.tournoi_ko
+07:37:06    [ESSAI SONS] 1798169825324 envoi tournoi_ko (id 5)
+07:37:06 MESURE C tournoi_ko (cloche) : 19 ms apres l'envoi (1798169825324 -> 1798169825343)
+07:37:11 MESURE C etat apres tournoi_ko : piste:tournoi_duel | ecran= | monde=minecraft:overworld
+07:37:11 ORDRE {"m": "tournoi_mort_subite", "id": 6}
+07:37:12    [SONDE] 1798169831636 etat rien | ecran= | monde=minecraft:overworld
+07:37:12    [SONDE] 1798169831678 joue music atheria:musique.evt.tournoi_mort_subite
+07:37:12    [SONDE] 1798169831679 etat piste:tournoi_mort_subite | ecran= | monde=minecraft:overworld
+07:37:12    [ESSAI SONS] 1798169831572 envoi tournoi_mort_subite (id 6)
+07:37:12 MESURE C tournoi_mort_subite : 106 ms apres l'envoi (1798169831572 -> 1798169831678)
+07:37:21 ORDRE {"m": "tournoi", "id": 7}
+07:37:21    [SONDE] 1798169841881 etat rien | ecran= | monde=minecraft:overworld
+07:37:22    [ESSAI SONS] 1798169841843 envoi tournoi (id 7)
+07:37:24    [SONDE] 1798169841929 joue music atheria:musique.evt.tournoi
+07:37:24    [SONDE] 1798169841929 etat piste:tournoi | ecran= | monde=minecraft:overworld
+07:37:24 MESURE C tournoi (retour) : 86 ms apres l'envoi (1798169841843 -> 1798169841929)
+07:37:31 ORDRE {"m": "tournoi_champion", "id": 8}
+07:37:33    [SONDE] 1798169852142 joue ambient atheria:signal.tournoi_cor
+07:37:33    [SONDE] 1798169852151 etat rien | ecran= | monde=minecraft:overworld
+07:37:33    [SONDE] 1798169852181 joue music atheria:musique.evt.tournoi_champion
+07:37:33    [SONDE] 1798169852181 etat piste:tournoi_champion | ecran= | monde=minecraft:overworld
+07:37:33    [ESSAI SONS] 1798169852121 envoi tournoi_champion (id 8)
+07:37:33 MESURE C cor du champion : 21 ms apres l'envoi (1798169852121 -> 1798169852142)
+07:37:33 MESURE C tournoi_champion : 60 ms apres l'envoi (1798169852121 -> 1798169852181)
+07:37:39    [SONDE] 1798169859331 joue ambient atheria:ile.chien
+07:37:42    [SONDE] 1798169860436 joue ambient atheria:ile.chien
+07:37:52 ORDRE {"m": "fin", "id": 9}
+07:37:54    [ESSAI SONS] 1798169872322 envoi fin (id 9)
+07:37:57 MESURE C etat 5 s apres fin : piste:tournoi_champion | ecran= | monde=minecraft:overworld
+07:37:57 ORDRE {"m": "stop", "id": 10}
+07:37:57    [ESSAI SONS] 1798169877571 envoi stop (id 10)
+07:37:59 ORDRE {"cmd": "stopsound @a music", "id": 11}
+07:38:00    [SONDE] 1798169879125 etat rien | ecran= | monde=minecraft:overworld
+07:38:01    [ESSAI SONS] 1798169879072 commande « stopsound @a music » = undefined (id 11)
+07:38:01 MESURE C apres stopsound : etat rien a 1798169879125
+07:38:21 MESURE C apres stopsound (champion) : nouvelles lignes « joue music atheria:musique.evt.tournoi_champion » dans les 20 s : 0 ; etat rien | ecran= | monde=minecraft:overworld
+07:38:21 === D : podium du rallye
+07:38:23 ORDRE {"m": "rallye_intro", "id": 12}
+07:38:24    [SONDE] 1798169903078 joue music atheria:musique.rallye.course
+07:38:24    [SONDE] 1798169903086 etat rallye:course | ecran= | monde=minecraft:overworld
+07:38:24    [ESSAI SONS] 1798169903068 envoi rallye_intro (id 12)
+07:38:24 MESURE D rallye_intro -> course : 10 ms apres l'envoi (1798169903068 -> 1798169903078)
+07:38:27    [SONDE] 1798169905831 joue master atheria_hud:radio_ouverture
+07:38:36    [SONDE] 1798169915319 joue blocks atheria:vie.gong
+07:38:36    [SONDE] 1798169916423 joue master atheria_hud:radio_fin
+07:38:39    [SONDE] 1798169916969 joue blocks atheria:vie.gong
+07:38:39    [SONDE] 1798169918674 joue blocks atheria:vie.gong
+07:38:39    [SONDE] 1798169918827 joue ambient atheria:ile.roussette
+07:38:39    [SONDE] 1798169919792 joue ambient atheria:ile.roussette
+07:38:42    [SONDE] 1798169920827 joue ambient atheria:ile.roussette
+07:38:43 ORDRE {"m": "rallye_arrivee", "id": 13}
+07:38:45    [SONDE] 1798169925935 joue music atheria:musique.rallye.fin
+07:38:45    [SONDE] 1798169925936 etat rallye:fin | ecran= | monde=minecraft:overworld
+07:38:45    [ESSAI SONS] 1798169923325 envoi rallye_arrivee (id 13)
+07:38:45 MESURE D rallye_arrivee -> fin : 2610 ms apres l'envoi (1798169923325 -> 1798169925935)
+07:38:51 ORDRE {"m": "rallye_podium", "r": 14.6, "id": 14}
+07:38:51    [SONDE] 1798169931587 etat rien | ecran= | monde=minecraft:overworld
+07:38:51    [ESSAI SONS] 1798169931571 envoi rallye_podium r=14.6 (id 14)
+07:38:57    [SONDE] 1798169935983 joue music atheria:musique.rallye.course
+07:38:57    [SONDE] 1798169935984 etat rallye:course | ecran= | monde=minecraft:overworld
+07:38:57 MESURE D rallye_podium -> course : 4412 ms apres l'envoi (1798169931571 -> 1798169935983)
+07:39:20 ORDRE {"m": "rallye_podium_fin", "id": 15}
+07:39:21    [SONDE] 1798169961382 joue music atheria:musique.rallye.fin
+07:39:21    [SONDE] 1798169961383 etat rallye:fin | ecran= | monde=minecraft:overworld
+07:39:21    [ESSAI SONS] 1798169960322 envoi rallye_podium_fin (id 15)
+07:39:21 MESURE D rallye_podium_fin -> fin : 1060 ms apres l'envoi (1798169960322 -> 1798169961382)
+07:39:27    [SONDE] 1798169967136 etat rien | ecran= | monde=minecraft:overworld
+07:39:27 MESURE D apres le podium : etat rien a 1798169967136
+07:39:27 === D bis : podium a un seul equipage (r=5.8), puis soiree coupee pendant l'attente
+07:39:30 ORDRE {"m": "rallye_podium", "r": 5.8, "id": 16}
+07:39:31    [ESSAI SONS] 1798169970077 envoi rallye_podium r=5.8 (id 16)
+07:39:36    [SONDE] 1798169975882 joue music atheria:musique.rallye.boucle
+07:39:36    [SONDE] 1798169975883 etat rallye:boucle | ecran= | monde=minecraft:overworld
+07:39:36 MESURE D bis premiere piste : joue music atheria:musique.rallye.boucle a 5805 ms apres l'envoi
+07:39:36 MESURE D bis lignes rallye.course : 0
+07:39:44 ORDRE {"m": "rallye_podium_fin", "id": 17}
+07:39:45    [ESSAI SONS] 1798169984323 envoi rallye_podium_fin (id 17)
+07:39:48    [SONDE] 1798169985987 joue music atheria:musique.rallye.fin
+07:39:48    [SONDE] 1798169985988 etat rallye:fin | ecran= | monde=minecraft:overworld
+07:39:48 MESURE D bis rallye_podium_fin -> fin : 1664 ms apres l'envoi (1798169984323 -> 1798169985987)
+07:39:51    [SONDE] 1798169991729 etat rien | ecran= | monde=minecraft:overworld
+07:39:51 MESURE D bis apres la fin : etat rien a 1798169991729
+07:39:54 ORDRE {"m": "rallye_podium", "r": 14.6, "id": 18}
+07:39:54    [ESSAI SONS] 1798169994069 envoi rallye_podium r=14.6 (id 18)
+07:39:56 ORDRE {"m": "rallye_arrivee", "id": 19}
+07:39:58    [ESSAI SONS] 1798169996322 envoi rallye_arrivee (id 19)
+07:40:16 MESURE D bis pistes dans les 20 s apres l'arrivee pendant l'attente : 0 [] ; etat rien | ecran= | monde=minecraft:overworld
+07:40:16 ORDRE {"m": "stop", "id": 20}
+07:40:18    [SONDE] 1798170016886 joue ambient atheria:ile.chien_hurle
+07:40:18    [ESSAI SONS] 1798170016575 envoi stop (id 20)
+07:40:18 ORDRE {"cmd": "stopsound @a music", "id": 21}
+07:40:21    [ESSAI SONS] 1798170019068 commande « stopsound @a music » = undefined (id 21)
+07:40:24 === E : video pendant l'attaque
+07:40:26 ORDRE {"cmd": "scoreboard objectives add atheria_intro_reprise dummy", "id": 22}
+07:40:27    [ESSAI SONS] 1798170026070 commande « scoreboard objectives add atheria_intro_reprise dummy » = undefined (id 22)
+07:40:27 ORDRE {"cmd": "scoreboard players set @a atheria_intro_reprise 1", "id": 23}
+07:40:31    [SONDE] 1798170028175 etat video-muet | ecran=VideoPlaybackScreen | monde=minecraft:overworld
+07:40:31    [ESSAI SONS] 1798170028067 commande « scoreboard players set @a atheria_intro_reprise 1 » = undefined (id 23)
+07:40:31 MESURE E video ouverte a 1798170028175 (108 ms apres la commande)
+07:40:31 ORDRE {"m": "siege_debut", "id": 24}
+07:40:33    [SONDE] 1798170031088 etat (en attente:debut)+video-muet | ecran=VideoPlaybackScreen | monde=minecraft:overworld
+07:40:33    [ESSAI SONS] 1798170031074 envoi siege_debut (id 24)
+07:40:39 MESURE E etat 8 s apres siege_debut : (en attente:debut)+video-muet | ecran=VideoPlaybackScreen | monde=minecraft:overworld
+07:40:39 ORDRE {"m": "siege_vagues", "id": 25}
+07:40:40    [ESSAI SONS] 1798170039322 envoi siege_vagues (id 25)
+07:40:47 MESURE E etat 8 s apres siege_vagues : (en attente:debut)+video-muet | ecran=VideoPlaybackScreen | monde=minecraft:overworld
+07:40:47 ORDRE {"cmd": "conditionalvideos stop MikaMsaa", "id": 26}
+07:40:48    [SONDE] 1798170047693 joue music atheria:musique.siege.action
+07:40:48    [SONDE] 1798170047702 etat siege:action | ecran= | monde=minecraft:overworld
+07:40:48    [ESSAI SONS] 1798170047573 commande « conditionalvideos stop MikaMsaa » = undefined (id 26)
+07:40:48 ORDRE {"cmd": "scoreboard players set @a atheria_intro_reprise 0", "id": 27}
+07:40:51    [ESSAI SONS] 1798170049072 commande « scoreboard players set @a atheria_intro_reprise 0 » = undefined (id 27)
+07:40:51 MESURE E video fermee a 1798170047702
+07:40:51 MESURE E reprise de l'action apres la video : -9 ms apres l'envoi (1798170047702 -> 1798170047693)
+07:40:51 MESURE E lignes « joue music atheria » pendant la video : 1 ['joue music atheria:musique.siege.action']
+07:40:58 ORDRE {"m": "siege_victoire", "id": 28}
+07:41:00    [SONDE] 1798170058275 joue music atheria:musique.siege.victoire
+07:41:01    [SONDE] 1798170058275 etat siege:victoire | ecran= | monde=minecraft:overworld
+07:41:01    [ESSAI SONS] 1798170058070 envoi siege_victoire (id 28)
+07:41:01 MESURE E victoire : 205 ms apres l'envoi (1798170058070 -> 1798170058275)
+07:41:13    [SONDE] 1798170072484 etat rien | ecran= | monde=minecraft:overworld
+07:41:13 MESURE E apres la victoire : etat rien a 1798170072484
+07:41:13 === E bis : fin de video sans soiree, retour de la musique de fond
+07:41:13 ORDRE {"m": "stop", "id": 29}
+07:41:16    [SONDE] 1798170073779 joue ambient atheria:ile.chien_hurle
+07:41:16    [ESSAI SONS] 1798170073071 envoi stop (id 29)
+07:41:16 ORDRE {"cmd": "stopsound @a music", "id": 30}
+07:41:19    [ESSAI SONS] 1798170076073 commande « stopsound @a music » = undefined (id 30)
+07:41:19 ORDRE {"cmd": "tp @a 2459.5 69 -2897.5", "id": 31}
+07:41:21    [ESSAI SONS] 1798170079072 commande « tp @a 2459.5 69 -2897.5 » = undefined (id 31)
+07:41:26 MESURE E bis etat avant la video : rien | ecran= | monde=minecraft:overworld
+07:41:26 ORDRE {"cmd": "scoreboard players set @a atheria_intro_reprise 0", "id": 32}
+07:41:27    [ESSAI SONS] 1798170086069 commande « scoreboard players set @a atheria_intro_reprise 0 » = undefined (id 32)
+07:41:29 ORDRE {"cmd": "scoreboard players set @a atheria_intro_reprise 1", "id": 33}
+07:41:30    [SONDE] 1798170089128 etat video-muet | ecran=VideoPlaybackScreen | monde=minecraft:overworld
+07:41:31    [ESSAI SONS] 1798170089071 commande « scoreboard players set @a atheria_intro_reprise 1 » = undefined (id 33)
+07:41:37 ORDRE {"cmd": "conditionalvideos stop MikaMsaa", "id": 34}
+07:41:40    [SONDE] 1798170097383 etat rien | ecran= | monde=minecraft:overworld
+07:41:40    [ESSAI SONS] 1798170097319 commande « conditionalvideos stop MikaMsaa » = undefined (id 34)
+07:41:40 ORDRE {"cmd": "scoreboard players set @a atheria_intro_reprise 0", "id": 35}
+07:41:43    [ESSAI SONS] 1798170100081 commande « scoreboard players set @a atheria_intro_reprise 0 » = undefined (id 35)
+07:41:43 MESURE E bis video fermee a 1798170097383 ; lignes joue music pendant la video : 0 []
+07:41:55    [SONDE] 1798170112324 joue music atheria:musique.live.eld_unknown
+07:41:55    [SONDE] 1798170112324 etat fond | ecran= | monde=minecraft:overworld
+07:41:55 MESURE E bis musique de fond : joue music atheria:musique.live.eld_unknown a 14941 ms apres la fin de la video
+07:41:55 MESURE E bis autres pistes avant : []
+07:41:55 === cloches (au hameau, la ou est le joueur) : playsound du serveur sans puis avec « execute at »
+07:41:55 ORDRE {"cmd": "playsound minecraft:block.note_block.bell player @a ~ ~ ~ 0.45 0.8", "id": 36}
+07:41:58    [ESSAI SONS] 1798170115078 commande « playsound minecraft:block.note_block.bell player @a ~ ~ ~ 0.45 0.8 » = undefined (id 36)
+07:41:59 MESURE cloche a) au hameau, la ou est le joueur : resultat ['commande « playsound minecraft:block.note_block.bell player @a ~ ~ ~ 0.45 0.8 » = undefined (id 36)'] ; lignes de la sonde en 4 s : 0 []
+07:41:59 ORDRE {"cmd": "execute as @a at @s run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 0.45 0.8", "id": 37}
+07:42:00    [SONDE] 1798170119325 joue players minecraft:block.note_block.bell en 2459.5 69.0 -2897.5
+07:42:01    [ESSAI SONS] 1798170119324 commande « execute as @a at @s run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 0.45 0.8 » = undefined (id 37)
+07:42:03 MESURE cloche b) au hameau, la ou est le joueur : resultat ['commande « execute as @a at @s run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 0.45 0.8 » = undefined (id 37)'] ; lignes de la sonde en 4 s : 1 [(1, 'joue players minecraft:block.note_block.bell en 2459.5 69.0 -2897.5')]
+07:42:03 ORDRE {"cmd": "spreadplayers 2471 -2760 0 8 false @a", "id": 38}
+07:42:04    [ESSAI SONS] 1798170123578 commande « spreadplayers 2471 -2760 0 8 false @a » = undefined (id 38)
+07:42:07 === cloches (apres spreadplayers 2471 -2760) : playsound du serveur sans puis avec « execute at »
+07:42:07 ORDRE {"cmd": "playsound minecraft:block.note_block.bell player @a ~ ~ ~ 0.45 0.8", "id": 39}
+07:42:10    [SONDE] 1798170127081 joue players minecraft:block.note_block.bell en 2411.0 66.0 -2760.0
+07:42:10    [ESSAI SONS] 1798170127080 commande « playsound minecraft:block.note_block.bell player @a ~ ~ ~ 0.45 0.8 » = undefined (id 39)
+07:42:11 MESURE cloche a) apres spreadplayers 2471 -2760 : resultat ['commande « playsound minecraft:block.note_block.bell player @a ~ ~ ~ 0.45 0.8 » = undefined (id 39)'] ; lignes de la sonde en 4 s : 1 ['joue players minecraft:block.note_block.bell en 2411.0 66.0 -2760.0']
+07:42:11 ORDRE {"cmd": "execute as @a at @s run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 0.45 0.8", "id": 40}
+07:42:12    [SONDE] 1798170131340 joue players minecraft:block.note_block.bell en 2465.5 66.0 -2763.5
+07:42:12    [ESSAI SONS] 1798170131323 commande « execute as @a at @s run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 0.45 0.8 » = undefined (id 40)
+07:42:15 MESURE cloche b) apres spreadplayers 2471 -2760 : resultat ['commande « execute as @a at @s run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 0.45 0.8 » = undefined (id 40)'] ; lignes de la sonde en 4 s : 1 [(17, 'joue players minecraft:block.note_block.bell en 2465.5 66.0 -2763.5')]
+07:42:15 BILAN lignes interdites (ne joue pas / musique.evt.siege_ / refus de la musique de chargement) : 0 []
+07:42:15 ordre de fin ecrit pour le relais
+07:42:15 FIN DU PILOTE DU SON (auto)

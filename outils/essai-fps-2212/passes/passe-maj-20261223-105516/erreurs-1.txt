@@ -1,0 +1,33 @@
+[23Dec2026 10:57:44.071] [main/ERROR] [net.neoforged.fml.loading.moddiscovery.ModFile/LOADING]: Access transformer file META-INF/accesstransformer.cfg provided by mod thirstcanteen does not exist!
+[23Dec2026 10:57:44.119] [main/ERROR] [net.neoforged.fml.loading.moddiscovery.ModFile/LOADING]: Access transformer file META-INF/accesstransformer.cfg provided by mod pride does not exist!
+[23Dec2026 10:58:17.811] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Welcome to MTS VERSION: 24.0.0
+[23Dec2026 10:58:20.028] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Cannot read field "useVehicleTexture" because "definition.generic" is null
+[23Dec2026 10:58:21.233] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Could not parse: svmp:valkyrieengineauto.json
+[23Dec2026 10:58:21.233] [modloading-worker-0/ERROR] [mts/]: MTSERROR: java.lang.IllegalStateException: Expected BEGIN_ARRAY but was NUMBER at line 25 column 22 path $.engine.downShiftRPM
+[23Dec2026 10:58:22.181] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Object doorrright.001 found with no faces defined at line: 9110 in: /assets/svmp/objmodels/vehicles/swiftsedan.obj
+[23Dec2026 10:58:23.164] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Could not do model-based legacy compats on mtsofficialpack:engineamci4.  Lights and treads will likely not be present on this model.
+[23Dec2026 10:58:23.164] [modloading-worker-0/ERROR] [mts/]: MTSERROR: For input string: "roller2"
+[23Dec2026 10:58:25.435] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Was told to parse part oamp:exterior_luggage with part type luggage_rack, but that's not a valid type for creating a part.
+[23Dec2026 10:58:25.435] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Could not do model-based legacy compats on oamp:enginevwbus.  Lights and treads will likely not be present on this model.
+[23Dec2026 10:58:25.435] [modloading-worker-0/ERROR] [mts/]: MTSERROR: For input string: "roller2"
+[23Dec2026 10:58:25.464] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Could not do model-based legacy compats on oamp:engineecoline.  Lights and treads will likely not be present on this model.
+[23Dec2026 10:58:25.464] [modloading-worker-0/ERROR] [mts/]: MTSERROR: For input string: "roller2"
+[23Dec2026 10:58:25.479] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Could not do model-based legacy compats on oamp:engineikarus.  Lights and treads will likely not be present on this model.
+[23Dec2026 10:58:25.479] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Attempted to parse the OBJ model at: /assets/oamp/objmodels/parts/engineikarus.obj but could not find it.  Check the path and try again.
+[23Dec2026 10:58:25.555] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Object body_selection found with no faces defined at line: 9505 in: /assets/oamp/objmodels/vehicles/escargot.obj
+[23Dec2026 10:58:26.017] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Could not do model-based legacy compats on panzerkrieg:sparewheel.  Lights and treads will likely not be present on this model.
+[23Dec2026 10:58:26.017] [modloading-worker-0/ERROR] [mts/]: MTSERROR: Cannot invoke "java.util.List.iterator()" because "definition.parts" is null
+[23Dec2026 10:59:01.500] [Worker-ResourceReload-3/ERROR] [net.minecraft.Util/]: Invalid path in pack: oamp:sounds/ikarus/cjz932_verylow old.ogg, ignoring
+[23Dec2026 10:59:01.523] [Worker-ResourceReload-3/ERROR] [net.minecraft.Util/]: Invalid path in pack: mtsofficialpack:sounds/230ce/idle rear.ogg, ignoring
+[23Dec2026 10:59:01.525] [Worker-ResourceReload-3/ERROR] [net.minecraft.Util/]: Invalid path in pack: mtsofficialpack:sounds/230ce/idle front.ogg, ignoring
+[23Dec2026 10:59:02.089] [Worker-ResourceReload-12/ERROR] [GeckoLib/]: Unable to parse animation: melee_3
+[23Dec2026 10:59:02.156] [Worker-ResourceReload-8/ERROR] [GeckoLib/]: Unable to parse animation: sit
+[23Dec2026 10:59:02.166] [Worker-ResourceReload-5/ERROR] [GeckoLib/]: Unable to parse animation: animation.tactical_shovel.idle
+[23Dec2026 10:59:06.435] [Render thread/ERROR] [gg.essential.sps.LocalResourcePackIndex/]: Error while indexing resource packs
+[23Dec2026 10:59:10.800] [Render thread/ERROR] [xaero.map.WorldMap/]: io exception while checking versions: Online mod data expired! Date: Sun Dec 20 13:35:27 MUT 2026
+[23Dec2026 10:59:36.144] [Worker-ResourceReload-7/ERROR] [ModernFix/]: Couldn't load model mts:models/item/oamp.luggage_suitcase.json, substituting missing
+[23Dec2026 10:59:36.772] [Worker-ResourceReload-7/ERROR] [ModernFix/]: Couldn't load model oamp:models/item/parts/wheelvintage_lightblue.json, substituting missing
+[23Dec2026 10:59:36.772] [Worker-ResourceReload-7/ERROR] [ModernFix/]: Couldn't load model oamp:models/item/parts/wheelvintage_mint.json, substituting missing
+[23Dec2026 10:59:36.772] [Worker-ResourceReload-7/ERROR] [ModernFix/]: Couldn't load model oamp:models/item/parts/wheelvintage_police.json, substituting missing
+[23Dec2026 10:59:36.777] [Worker-ResourceReload-7/ERROR] [ModernFix/]: Couldn't load model oamp:models/item/parts/wheelvintage_sinty.json, substituting missing
+[23Dec2026 10:59:56.044] [Render thread/ERROR] [fzzy_config/]: Mod terralith uses outdated modproperties format. See https://github.com/fzzyhmstrs/fconfig/blob/master/wiki/config-design/Troubleshooting.mdx for proper 1.21.1+ syntax

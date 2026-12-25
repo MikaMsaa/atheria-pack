@@ -1,0 +1,12 @@
+{
+  "type": "firstaid:on_hit",
+  "debuffSlot": "body",
+  "potionName": "darkness",
+  "timeBoundaries": [
+    {
+      "damageTakenThreshold": 100000,
+      "effectDuration": 1,
+      "healthFractionThreshold": 0.0
+    }
+  ]
+}

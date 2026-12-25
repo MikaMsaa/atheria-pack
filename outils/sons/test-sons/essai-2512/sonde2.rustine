@@ -1,0 +1,17 @@
+@@ 9 9 d0efcc5a b8e23adf
+    var o = null; try { o = event.getOriginalSound() } catch (e) { }
+    if (o == null) o = event.getSound()
+    if (o == null) return
+@@ 13 13 ff0088f0 b93001da
+  } catch (e) { if (!SONDE_SONS.err1) { SONDE_SONS.err1 = true; console.info('[SONDE] erreur son : ' + e) } }
+@@ 23 23 dcd1d192 8a1591b6
+    var prot = false; try { var c1 = atheriaSonsClasse('fr.atheria.accueil.client.SonChargement'); prot = !!(c1 && c1.protegee()) } catch (e) { }
+@@ 25 25 b863f561 a559f101
+    var muet = false; try { var c2 = atheriaSonsClasse('org.mateof24.conditionalvideos.video.VideoAudioState'); muet = !!(c2 && c2.shouldMuteAudio()) } catch (e) { }
+@@ 28 28 5ca83116 ee7d1aae
+    var monde = '?'
+    try { monde = '' + Client.level.dimension; if (!/^[a-z0-9_.-]+:[a-z0-9_.\/-]+$/.test(monde)) monde = '' + Client.level.dimension().location() } catch (e) { monde = '?' }
+    var k = (a.join('+') || 'rien') + ' | ecran=' + ecran + ' | monde=' + monde + (s.horsIle ? ' (hors île)' : '')
+@@ 30 30 ff0088f0 0ccc0fed
+  } catch (e) { if (!SONDE_SONS.err2) { SONDE_SONS.err2 = true; console.info('[SONDE] erreur etat : ' + e) } }
+@@ FIN
