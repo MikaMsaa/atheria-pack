@@ -124,6 +124,25 @@
      "aller": "soins_demande"
     },
     {
+     "si": {
+      "tag": [
+       "q_plan_ouvert"
+      ],
+      "sans_tag": [
+       "traitre_goblini"
+      ]
+     },
+     "aller": "plan_demande"
+    },
+    {
+     "si": {
+      "tag": [
+       "traitre_goblini"
+      ]
+     },
+     "aller": "trahison"
+    },
+    {
      "aller": "suite_normale"
     }
    ]
@@ -344,6 +363,36 @@
   },
   "plan_trop_tard": {
    "texte": "Trop tard. Les tiens viennent de tout porter à Kayssi. Dégage de mon camp."
+  },
+  "plan_demande": {
+   "lignes": [
+    {
+     "texte": "Les soins, c'est réglé. Maintenant, je veux savoir ce qu'ils fabriquaient au labo 7."
+    },
+    {
+     "texte": "Ramène-moi le dossier du labo, le journal de l'opérateur et un kit d'analyse. Les 3, ici."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_parler_a_voix_basse"
+    }
+   ]
+  },
+  "trahison": {
+   "lignes": [
+    {
+     "texte": "Le journal de l'opérateur, chez la PAF. Tu croyais que ça se saurait pas ?"
+    },
+    {
+     "texte": "T'es encore vivant parce qu'ici on soigne tout le monde. Mais tu repasses plus par mon camp."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_taper_sur_la_table"
+    }
+   ]
   }
  }
 }

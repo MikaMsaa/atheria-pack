@@ -220,7 +220,10 @@ ItemEvents.rightClicked(event => {
     if (player.tags.contains('acte_3') && !player.tags.contains('radio_3_points') && player.y < 100) {
       atheriaHudAction(player, 'atheria:radio_portative', 'Trop bas pour un point d\'écoute : altitude ' + Math.floor(player.y) + ', il faut 100 ou plus.', 'ambre')
     }
-    if (player.tags.contains('acte_3') && player.y >= 100) {
+    // essai du 25/12 : une fois les 3 points relevés, chaque nouveau point loin des autres affichait « Point d'écoute 4 / 3 »
+    if (player.tags.contains('radio_3_points')) {
+      atheriaHudAction(player, 'atheria:radio_portative', 'Fréquence déjà notée : 104.7 MHz. Les 4 chiffres : 1, 0, 4, 7.', '')
+    } else if (player.tags.contains('acte_3') && player.y >= 100) {
       var data = player.persistentData
       // String(...) : sur la chaîne Java, « s.length » est une méthode, le filtre vidait la liste et on restait à 1 / 3 pour toujours
       var pts = String(data.getString('atheria_radio')).split(';').filter(s => s.length > 0)
