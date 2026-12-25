@@ -136,7 +136,7 @@ function atheriaVehBalises(p) {
 }
 
 function vcleSon(p, son, vol, hauteur) {
-  p.server.runCommandSilent('execute in ' + p.level.dimension + ' run playsound ' + son + ' player @a[distance=..' + VCLE.bruitPortee + '] ' + p.x + ' ' + p.y + ' ' + p.z + ' ' + vol + ' ' + hauteur)
+  p.server.runCommandSilent('execute in ' + p.level.dimension + ' positioned ' + p.x + ' ' + p.y + ' ' + p.z + ' run playsound ' + son + ' player @a[distance=..' + VCLE.bruitPortee + '] ~ ~ ~ ' + vol + ' ' + hauteur)
 }
 
 function vclePrevenirProprios(server, r, p) {

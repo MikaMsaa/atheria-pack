@@ -457,7 +457,7 @@ function vieScanner(server, nom, attente) {
   var e = vieTrouver(server.overworld(), tag, f, st)
   var debut = server.tickCount, lance = false
   st.mode = 'scene'; st.jusqua = debut + VIE_SCAN.fin + 20
-  var son = (p, s, vol, ton) => server.runCommandSilent('playsound ' + s + ' master @a[distance=..16] ' + p.x.toFixed(1) + ' ' + (p.y + 1).toFixed(1) + ' ' + p.z.toFixed(1) + ' ' + vol + ' ' + ton)
+  var son = (p, s, vol, ton) => server.runCommandSilent('execute in minecraft:overworld positioned ' + p.x.toFixed(1) + ' ' + (p.y + 1).toFixed(1) + ' ' + p.z.toFixed(1) + ' run playsound ' + s + ' master @a[distance=..16] ~ ~ ~ ' + vol + ' ' + ton)
   // sa place : un pas et demi DEVANT le joueur, dans l'axe de son regard. Jamais sur le côté : la caméra de Récit
   // passe devant tout personnage qui se met entre elle et ce qu'elle filme, et les plans de profil le perdaient
   var yaw0 = p0.yRot * Math.PI / 180, fx = -Math.sin(yaw0), fz = Math.cos(yaw0)

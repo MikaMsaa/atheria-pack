@@ -148,7 +148,7 @@ function atheriaContratsAvancer(p, type, test, combien) {
       if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'contrats', gain)
       if (typeof atheriaAoAvancer === 'function') atheriaAoAvancer(p, 'contrats', 1)
       atheriaHudRadio(p, 'contrats', d[2] + '. ' + gain + ' bons CAF.', 'Contrat rempli :')
-      p.server.runCommandSilent('playsound minecraft:entity.experience_orb.pickup master ' + p.username + ' ~ ~ ~ 0.7 1.1')
+      p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:entity.experience_orb.pickup master @s ~ ~ ~ 0.7 1.1')
     } else if (d[4] > 1) {
       var icone = atheriaContratIcone(d)
       atheriaHudAction(p, icone, d[2] + ' : ' + c.fait + '/' + d[4], '', c.fait / d[4])
