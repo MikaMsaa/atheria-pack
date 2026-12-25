@@ -26,9 +26,10 @@ var PNJVIE = {
       ],
       // 25/12 (Mika : « je n'aime pas que Bakoutoubo vienne devant la porte du joueur, il y en aura plusieurs qui voudront
       // interagir avec lui ») : il ne va plus vers personne. Il vit au milieu de l'allée du hameau, là où le chien mène
-      // (atheria_accueil, « bakoutoubo » = 2412.5 67 -2761.5) ; chaque nouveau qui sort de sa case et s'approche à 8 blocs (sa routine va du feu au tonneau)
+      // (atheria_accueil, « bakoutoubo » = 2412.5 67 -2761.5) ; chaque nouveau qui sort de sa case et s'approche à 4,5 blocs (sa routine va du feu au tonneau)
       // reçoit son propre dialogue, même si d'autres lui parlent déjà (une session Récit par joueur).
-      accueil: { rayon: 8, reste: true, sauf: 'bakoutoubo_rencontre', dialogue: 'bakoutoubo', signe: 'sp_faire_signe' },
+      // 4,5 blocs et pas 8 : accueilli de loin (6 blocs, essai PC du 25/12), il n'était qu'une petite silhouette derrière le dos du joueur.
+      accueil: { rayon: 4.5, reste: true, sauf: 'bakoutoubo_rencontre', dialogue: 'bakoutoubo', signe: 'sp_faire_signe' },
       adieu: { distance: 9, geste: 'sp_au_revoir' }
     },
     // Porte RN1 de Longoni : il fait les cent pas devant la guérite, arrête les nouveaux venus, se méfie des armes
