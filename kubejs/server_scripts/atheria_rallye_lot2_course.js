@@ -24,7 +24,7 @@ var RLC = {
   fusees: 19, fuseeTous: 50,   // dernier kilomètre : une fusée tous les 50 blocs, de 950 à 50 blocs de la ligne
   fuseeAvance: 28      // points du tracé avant la fusée où elle part : elle éclate quand la voiture de tête passe
 }
-var RL_COURSE = { c: null, bal: null, por: {}, tr: {}, poudre: {}, vert: {}, ikm: -1, ifus: null, ms: 0, msF: 0, ticks: 0, java: 0, vu: {}, tetes: [] }
+var RL_COURSE = { c: null, bal: null, por: {}, tr: {}, poudre: {}, vert: {}, ikm: -1, ifus: null, ms: 0, msF: 0, msS: 0, ticks: 0, java: 0, vu: {}, tetes: [] }
 
 function rlcEtat() { return RAL.on ? (RAL.course || (RAL.course = { tete: 0, km: 0, fus: 0 })) : null }
 function rlcClasses() {
@@ -235,7 +235,7 @@ RAL_LOTS.course = {
   depart: server => {
     rlcEtat(); rlcClasses()
     RL_COURSE.vert = {}; RL_COURSE.ikm = -1; RL_COURSE.ifus = null
-    RL_COURSE.ms = 0; RL_COURSE.msF = 0; RL_COURSE.ticks = 0; RL_COURSE.java = 0; RL_COURSE.vu = {}; RL_COURSE.tetes = []
+    RL_COURSE.ms = 0; RL_COURSE.msF = 0; RL_COURSE.msS = 0; RL_COURSE.ticks = 0; RL_COURSE.java = 0; RL_COURSE.vu = {}; RL_COURSE.tetes = []
   },
   tick: (server, tick) => {
     if (RAL.phase != 'course' || !rlcEtat()) return
@@ -248,11 +248,13 @@ RAL_LOTS.course = {
   course: (ctx, s, rangs) => {
     var S = rlcEtat(), server = ctx.server
     if (!S) return
+    var t0 = Date.now()
     var n = RAL.tete && rlcEnCourse() >= 2 ? RAL.tete : 0, bal = RL_COURSE.bal
     if (n && n == S.tete && (!bal || bal.isRemoved() || bal.getVehicle() == null)) S.tete = 0
     if (n != S.tete) rlcTete(server, n, 0)
     var poses = 0
     RAL.voitures.forEach(q => { if (!rlcRoule(q)) rlcTraineeRetirer(q.n); else if (poses < 4 && q.membres.length) poses += rlcTrainee(server, q) })
+    RL_COURSE.msS += Date.now() - t0   // mesure : la part de la seconde (balise et nuages)
     if (S.km) return
     var t = ralTrace(), i = rlcKm(t)
     for (var k = 0; k < rangs.length; k++) if (!rangs[k].fini && i - rangs[k].idx < 150 && i - rangs[k].idx > -30) { rlcArcheRouge(server, t, i, S); break }
