@@ -576,7 +576,8 @@ function chmDebut(ctx) {
   chmEquipes(ctx)
   chmCharges(s, 'add')
   if (typeof siegeCartePhoto === 'function') siegeCartePhoto(s, CHM.carte, CHM.carteCle, CHM.carteHaut)
-  // la nuit tombe avant la lune de sang : levée en plein jour, elle se couchait aussitôt (deux annonces à la suite)
+  // la nuit tombe avant la lune de sang (banc 25/12 : le mod écrit quand même ses deux annonces, lever puis coucher, au
+  // lancement ; elle est reposée par la seconde de la nuit et reste levée ensuite)
   level.setDayTime(Math.floor(d.jour0 / 24000) * 24000 + 13000)
   s.runCommandSilent('ec setLunarEvent ' + CHM.lune)
   s.runCommandSilent('weather clear 72000')
