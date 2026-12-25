@@ -236,6 +236,10 @@ function tnsPodium(ctx, noms, top) {
     tnTp(ctx.server, p, x + 0.5, 65 + h, P.z + 1, [x + 0.5, P.z + 12])
   })
   var cx = P.x + 0.5, zf = P.z + 1, yh = 65 + 3 + 1.6
+  try { tnsPodiumDecor(ctx, P, hauts, dx) } catch (e) { console.error('[Atheria tournoi] décor du podium : ' + e) }
+  // le trophée attend haut au-dessus du champion, tourne, et descend sur lui pendant son plan
+  var ty = 76.5
+  TNS.trophee.forEach(t => tnsBloc(ctx, t[6], [cx, ty, zf - 0.3], [t[3], t[4], t[5]], ['tns_trophee'], 'teleport_duration:22,', [t[0] - t[3] / 2, t[1], t[2] - t[5] / 2]))
   // Angellow à droite des marches, face à la place
   var ar = tnsAngellow(ctx)
   if (ar) try { ar.teleportTo(P.x + 6.5, 65, zf + 0.5); ar.setYRot(0); ar.setYHeadRot(0) } catch (e) { }
@@ -254,6 +258,10 @@ function tnsPodium(ctx, noms, top) {
   f.son(f.t - 3.4, 'minecraft:ui.toast.challenge_complete', 1, 1)
   var arc = (r, y) => { var l = []; for (var k = 0; k <= 4; k++) { var a = Math.PI * (0.22 + k * 0.14); l.push([cx + Math.cos(a) * r, y, zf + Math.sin(a) * r]) } return l }
   f.plan(5.6, tnsTrajet(level, [arc(6.5, 69.6), arc(5, 69.2), arc(8, 70.5)], rc), rc)
+  // trophée : un quinzième de tour par seconde, et 5 blocs de descente entre la fin des plans des marches et le milieu du tour
+  var tdeb = Math.round((f.t - 10.5) * 20), tsel = '@e[type=minecraft:block_display,tag=tns_trophee,tag=' + ctx.marque + ']'
+  for (var k = 0; k < 32; k++) (kk => ctx.server.scheduleInTicks(1 + kk * 20, () => tnCmd(ctx.server, 'execute in ' + TN.dim + ' as ' + tsel + ' at @s run tp @s ~ ~' +
+    (kk * 20 >= tdeb && kk * 20 < tdeb + 100 ? '-1' : '') + ' ~ ~24 ~')))(k)
   tnsGeste(ctx, 'six_seven', (f.t - 6) * 20)
   // gestes des 3 : le champion fête, les deux autres applaudissent (deux fois pendant le film)
   var gestes = () => top.slice(0, 3).forEach((n, i) => { var p = ctx.trouver(n); if (p && typeof atheriaEmoteJouer === 'function') try { atheriaEmoteJouer(p, i == 0 ? (Math.random() < 0.5 ? 'victoire' : 'victoire_2') : 'sp_applaudir', 110, 0) } catch (e) { } })
@@ -387,6 +395,42 @@ function tnsChoixAchat(ctx, m, n) {
 }
 
 // écran de pari pour les spectateurs d'un duel de la finale
+// pièce de décor (entité d'affichage, sans matière, retirée avec la soirée) : c = coin bas, ech = taille, dec = décalage
+function tnsBloc(ctx, bloc, c, ech, tags, plus, dec) {
+  dec = dec || [0, 0, 0]
+  tnCmd(ctx.server, 'summon minecraft:block_display ' + tnsR(c[0]) + ' ' + tnsR(c[1]) + ' ' + tnsR(c[2]) + ' {block_state:{Name:"' + bloc + '"},' + (plus || '') +
+    'transformation:{scale:[' + ech[0] + 'f,' + ech[1] + 'f,' + ech[2] + 'f],translation:[' + tnsR(dec[0]) + 'f,' + tnsR(dec[1]) + 'f,' + tnsR(dec[2]) + 'f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},' +
+    'brightness:{sky:15,block:15},view_range:3f,Tags:["atheria_live","' + ctx.marque + '","' + ctx.marque + '_jeu"' + (tags || []).map(x => ',"' + x + '"').join('') + ']}')
+}
+// le trophée (mêmes pièces que celui du rallye) : [est, haut, sud, largeur, hauteur, profondeur, bloc] autour de son axe
+TNS.trophee = [[0, 0, 0, 1.3, 0.25, 1.3, 'minecraft:polished_blackstone'], [0, 0.25, 0, 0.9, 0.2, 0.9, 'minecraft:gold_block'], [0, 0.45, 0, 0.32, 0.75, 0.32, 'minecraft:gold_block'],
+  [0, 0.72, 0, 0.55, 0.18, 0.55, 'minecraft:gold_block'], [0, 1.2, 0, 0.85, 0.3, 0.85, 'minecraft:gold_block'], [0, 1.5, 0, 1.25, 0.85, 1.25, 'minecraft:gold_block'],
+  [0, 2.35, 0, 1.5, 0.2, 1.5, 'minecraft:gold_block'], [0, 2.5, 0, 1.1, 0.08, 1.1, 'minecraft:glowstone'],
+  [-0.95, 1.55, 0, 0.2, 0.78, 0.3, 'minecraft:gold_block'], [0.95, 1.55, 0, 0.2, 0.78, 0.3, 'minecraft:gold_block'],
+  [-0.8, 2.15, 0, 0.36, 0.16, 0.26, 'minecraft:gold_block'], [0.8, 2.15, 0, 0.36, 0.16, 0.26, 'minecraft:gold_block'],
+  [-0.8, 1.57, 0, 0.36, 0.16, 0.26, 'minecraft:gold_block'], [0.8, 1.57, 0, 0.36, 0.16, 0.26, 'minecraft:gold_block']]
+
+// le décor du podium, comme au rallye : scène sombre à liseré à damier, tapis rouge, mur du fond coiffé d'un damier,
+// deux piliers à lanterne, liseré clair sur chaque marche et son rang en points (sans texte), public de part et d'autre
+function tnsPodiumDecor(ctx, P, hauts, dx) {
+  var noir = 'minecraft:black_concrete', blanc = 'minecraft:white_concrete', x0 = P.x - 6.5, z0 = P.z
+  tnsBloc(ctx, noir, [x0, 65, z0 - 0.6], [14, 0.05, 4.6])
+  for (var k = 0; k < 14; k++) tnsBloc(ctx, k % 2 ? blanc : noir, [x0 + k, 65, z0 + 4], [1, 0.07, 0.5])
+  tnsBloc(ctx, 'minecraft:red_wool', [P.x - 0.5, 65, z0 + 4.5], [2, 0.04, 3.5])
+  tnsBloc(ctx, noir, [x0, 65, z0 - 1.95], [14, 5.6, 0.3])
+  for (var r = 0; r < 2; r++) for (var k = 0; k < 14; k++) tnsBloc(ctx, (k + r) % 2 ? noir : blanc, [x0 + k, 70.6 + r * 0.6, z0 - 1.97], [1, 0.6, 0.34])
+  ;[x0 - 0.5, x0 + 14.05].forEach(x => { tnsBloc(ctx, 'minecraft:polished_blackstone', [x, 65, z0 - 2], [0.45, 7.2, 0.5]); tnsBloc(ctx, 'minecraft:sea_lantern', [x - 0.22, 72.2, z0 - 2.2], [0.9, 0.45, 0.9]) })
+  ;[0, 1, 2].forEach(i => {
+    var x = P.x + dx[i] - 1, h = hauts[i]
+    tnsBloc(ctx, 'minecraft:smooth_quartz', [x - 0.04, 65 + h, z0 - 0.04], [3.08, 0.06, 2.08])
+    for (var r = 0; r <= i; r++) tnsBloc(ctx, noir, [x + 1.33 + (r - i / 2) * 0.6, 65.33, z0 + 2.0], [0.34, 0.34, 0.06])
+  })
+  ;[-1, 1].forEach((cote, c) => { for (var k = 0; k < 4; k++) {
+    var x = P.x + 0.5 + cote * (7 + (k % 2)), z = z0 + 2.5 + k * 1.3   // x 142 à 143 et 157 à 158 : libres (relevé du 25/12)
+    tnsPnj(ctx, Math.floor(x) + 0.5, 65, Math.floor(z) + 0.5, cote < 0 ? -70 : 70, 'Spectateur', 'habitants/' + TNS.peaux[(k + c * 4 + 3) % TNS.peaux.length], ['tns_public', 'tns_v' + ((k + c) % 4)], false)
+  } })
+}
+
 // tête du joueur en 3D sur sa carte (le client prend son vrai skin)
 function tnsTete(n) { return 'minecraft:player_head[minecraft:profile={name:"' + n + '"}]' }
 

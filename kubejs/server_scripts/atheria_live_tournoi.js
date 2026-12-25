@@ -93,6 +93,11 @@ function tnVersSpawn(server, p) { var sp = server.overworld().getSharedSpawnPos(
 function tnVue(server, p) { tnTp(server, p, TN.vue[0], TN.vue[1], TN.vue[2], TN.centre) }
 
 // ---------------------------------------------------------------- entrée et sortie
+// emplacements Curios (sac à dos porté au dos) : mis de côté avec le sac, sinon le joueur ouvre son sac à dos dans l'arène
+// (ses soins, son armure) et peut y ranger le kit pour le garder (relu par le fil anti-triche, 25/12)
+var TN_CU = null
+try { TN_CU = Java.loadClass('top.theillusivec4.curios.api.CuriosApi') } catch (x) { }
+function tnCurios(p) { if (!TN_CU) return null; try { var o = TN_CU.getCuriosInventory(p); return o.isPresent() ? o.get().getEquippedCurios() : null } catch (x) { return null } }
 function tnModele(p) { if (!TN_FA) return null; try { return TN_FA.getDamageModel(p) } catch (x) { return null } }
 
 function tnMettreDeCote(p) {
@@ -111,6 +116,9 @@ function tnMettreDeCote(p) {
   pd.putInt('atheria_tournoi_faim', p.foodData.getFoodLevel())
   var mo = tnModele(p), parts = []
   if (mo) { mo.forEach(part => { parts.push(part.currentHealth) }); pd.putString('atheria_tournoi_fa', JSON.stringify(parts)) }
+  var cu = tnCurios(p), cs = []
+  if (cu) for (var c = 0; c < cu.getSlots(); c++) { var sc = cu.getStackInSlot(c); if (!sc.isEmpty()) { cs.push([c, String(TN_IS.CODEC.encodeStart(ops, sc).getOrThrow())]); cu.setStackInSlot(c, TN_IS.EMPTY) } }
+  if (cs.length) pd.putString('atheria_tournoi_curios', JSON.stringify(cs))
   p.inventory.clearContent()
 }
 
@@ -135,6 +143,17 @@ function tnRendre(server, p) {
   }
   p.setHealth(Math.max(1, pd.getFloat('atheria_tournoi_vie')))
   p.foodData.setFoodLevel(pd.getInt('atheria_tournoi_faim'))
+  if (pd.contains('atheria_tournoi_curios')) {
+    var cu = tnCurios(p)
+    try {
+      JSON.parse(String(pd.getString('atheria_tournoi_curios'))).forEach(o => {
+        var st = TN_IS.CODEC.parse(ops, TN_SNBT.parseTag(o[1])).getOrThrow()
+        // emplacement occupé ou disparu : l'objet va dans l'inventaire, jamais perdu
+        if (cu && o[0] < cu.getSlots() && cu.getStackInSlot(o[0]).isEmpty()) cu.setStackInSlot(o[0], st); else p.inventory.placeItemBackInInventory(st)
+      })
+      pd.remove('atheria_tournoi_curios')
+    } catch (x) { console.error('[Atheria tournoi] Curios non rendus à ' + p.username + ' : ' + x) }
+  }
   ;['atheria_tournoi_sac', 'atheria_tournoi_fa', 'atheria_tournoi_vie', 'atheria_tournoi_faim'].forEach(k => pd.remove(k))
   if (typeof ADMIN_JOURNAL !== 'undefined' && ADMIN_JOURNAL.gains) delete ADMIN_JOURNAL.gains[p.username]   // pas d'alerte « duplication » au retour du sac
 }
