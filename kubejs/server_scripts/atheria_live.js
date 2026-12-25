@@ -294,9 +294,14 @@ EntityEvents.spawned(event => {
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerEvent$Clone', event => {
   try {
     if (!event.isWasDeath()) return
-    var p = event.getEntity(), mort = event.getOriginal()
-    if (mort.getInventory().isEmpty() || !p.getInventory().isEmpty()) return
-    p.getInventory().replaceWith(mort.getInventory())
+    var p = event.getEntity(), mort = event.getOriginal(), sac = p.getInventory()
+    // règle encore active, ou mort en spectateur : le jeu vient déjà de tout rendre
+    if (mort.getInventory().isEmpty() || mort.isSpectator() || p.level.getGameRules().getBoolean(Java.loadClass('net.minecraft.world.level.GameRules').RULE_KEEPINVENTORY)) return
+    // le carnet de quêtes est déjà revenu dans le sac neuf (FTB Quests le rend à chaque mort) : il est remis après le reste
+    var deja = []
+    for (var i = 0; i < sac.getContainerSize(); i++) if (!sac.getItem(i).isEmpty()) deja.push(sac.getItem(i))
+    sac.replaceWith(mort.getInventory())
+    deja.forEach(o => sac.add(o))
     p.experienceLevel = mort.experienceLevel; p.totalExperience = mort.totalExperience; p.experienceProgress = mort.experienceProgress
     console.info('[Atheria live] sac rendu à ' + p.username + ' : mort pendant une soirée, réapparu après sa fin')
   } catch (e) { console.error('[Atheria live] sac du mort : ' + e) }
