@@ -895,7 +895,8 @@ function tnFinaleManche(ctx, m, s, gagnant, raison) {
   var x = m.x
   if (!x || x.phase != 'manche') return
   var i = x.j.indexOf(gagnant)
-  if (i >= 0) { x.sc[i]++; tnMusique(ctx, 'tournoi_ko') }
+  // le coup court ne passe pas par atheriaLiveMusique : un joueur qui se reconnecte doit retrouver la musique du duel
+  if (i >= 0) { x.sc[i]++; if (typeof atheriaSonsMusiqueTous === 'function') atheriaSonsMusiqueTous(ctx.server, 'tournoi_ko') }
   x.n++
   x.j.forEach(n => { var p = ctx.trouver(n); if (p) tnSpectateur(ctx, p) })
   if (x.sc[0] >= x.but || x.sc[1] >= x.but) {
