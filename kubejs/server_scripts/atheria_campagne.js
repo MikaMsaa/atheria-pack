@@ -99,7 +99,7 @@ function atheriaLivre(player, hand, titre, paragraphes) {
   player.connection.send(new J.SetSlot(-2, 0, slot, livre))
   player.connection.send(new J.OpenBook(hand))
   player.connection.send(new J.SetSlot(-2, 0, slot, reel))
-  atheriaCmd(player.server, `playsound minecraft:item.book.page_turn player ${player.username} ~ ~ ~ 1 1`)
+  atheriaCmd(player.server, `execute as ${player.username} at @s run playsound minecraft:item.book.page_turn player @s ~ ~ ~ 1 1`)
 }
 
 function atheriaLire(player, id, hand) {
@@ -254,7 +254,7 @@ ItemEvents.rightClicked(event => {
       event.item.shrink(1)
       player.addTag('boitier_installe')
       atheriaHudBanniere(player, 'quete', 'Relais', 'Boîtier installé', 'Le relais écoute pour les Goblini, maintenant.')
-      atheriaCmd(server, `playsound minecraft:block.beacon.power_select player ${name} ~ ~ ~ 0.6 1.4`)
+      atheriaCmd(server, `execute as ${name} at @s run playsound minecraft:block.beacon.power_select player @s ~ ~ ~ 0.6 1.4`)
     }
     event.cancel()
     return

@@ -74,7 +74,7 @@ function atheriaCarnetMontrer(p, o) {
   routeXp(p, 10)
   CARNET_FILE.montre[String(p.username)] = Date.now()
   atheriaHud(p, { t: 'note', titre: o[1], texte: o[2] })
-  p.server.runCommandSilent('playsound minecraft:item.book.page_turn player ' + p.username + ' ~ ~ ~ 0.8 1')
+  p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:item.book.page_turn player @s ~ ~ ~ 0.8 1')
   console.info('[Atheria carnet] ' + p.username + ' : note « ' + o[1] + ' »')
 }
 
@@ -152,7 +152,7 @@ EntityEvents.death(event => {
       // pendant l'attaque de Longoni la famille est notée dans le carnet sans s'afficher : chaque vague présente déjà ses créatures
       if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return
       atheriaHud(p, { t: 'note', titre: f[0], compte: n + '/' + CARNET_FAMILLES.length, texte: f[2] })
-      p.server.runCommandSilent('playsound minecraft:item.book.page_turn player ' + p.username + ' ~ ~ ~ 0.8 1')
+      p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:item.book.page_turn player @s ~ ~ ~ 0.8 1')
     }
     return
   }

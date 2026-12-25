@@ -36,6 +36,21 @@ function atheriaATerre(p) {
   }
 }
 
+// 25/12 (banc, Normal, vrai client) : un joueur à terre bien nourri et désaltéré (tout nouvel arrivant) était « stabilisé »
+// par la régénération naturelle en 0,5 à 4 s (elle soigne d'abord la tête ou le torse à 0), se relevait 6 s plus tard
+// avec 0,1 à 0,5 point, retombait au premier coup, et ainsi de suite : 10 mises à terre en 2 minutes face à 1 seul
+// zombie, sans mourir et sans pouvoir abandonner (l'abandon est fermé pendant la stabilisation). À terre, plus aucun
+// soin naturel ou de potion ne relève : il faut un secours (bandage 8 s, défibrillateur 3 s, adrénaline), comme le dit
+// l'avis du mod, ou abandonner. Le secours écrit les points directement, sans passer par cet événement. KubeJS écoute
+// en priorité normale, avant First Aid (basse), qui ignore un événement déjà annulé.
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingHealEvent', event => {
+  try {
+    var e = event.getEntity()
+    if (!e.isPlayer() || !atheriaATerre(e)) return
+    if (PORTAGE_FA.cu.getExistingDamageModel(e).isCriticalDowned()) event.setCanceled(true)
+  } catch (x) { }
+})
+
 function atheriaPortageDe(p) {
   var k = PORTAGE.liens[String(p.uuid)]
   if (!k) return null

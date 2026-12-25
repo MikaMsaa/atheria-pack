@@ -40,7 +40,7 @@ function atheriaTempeteDebut(server) {
   server.runCommandSilent('weather rain ' + (TEMPETE.dureeMin * 60) + 's')
   server.players.forEach(p => {
     atheriaHud(p, { t: 'tempete', actif: true })
-    server.runCommandSilent('playsound minecraft:item.elytra.flying ambient ' + p.username + ' ~ ~ ~ 0.6 0.5')
+    server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:item.elytra.flying ambient @s ~ ~ ~ 0.6 0.5')
   })
 }
 
@@ -76,13 +76,18 @@ ServerEvents.tick(event => {
     if (Date.now() >= fin) { atheriaTempeteFin(server); return }
     if (server.tickCount % TEMPETE.periodeAir != 0) return
     server.players.forEach(p => {
-      if (p.isSpectator() || p.isCreative() || !atheriaTempeteDehors(p)) return
-      server.runCommandSilent('execute at ' + p.username + ' run particle minecraft:white_ash ~ ~3 ~ 12 4 12 0.02 400 normal ' + p.username)
-      server.runCommandSilent('execute at ' + p.username + ' run particle minecraft:ash ~ ~2 ~ 8 3 8 0.01 200 normal ' + p.username)
-      if (airBiome(p)) return
-      var d = p.persistentData
-      if (!atheriaTempeteAbrite(p)) { d.putBoolean('atheria_air_tempete', true); airRespirer(p); return }
-      // à l'abri : la jauge d'air disparaît si elle était affichée
+      if (p.isSpectator() || p.isCreative()) return
+      var d = p.persistentData, dehors = atheriaTempeteDehors(p)
+      if (dehors) {
+        server.runCommandSilent('execute at ' + p.username + ' run particle minecraft:white_ash ~ ~3 ~ 12 4 12 0.02 400 normal ' + p.username)
+        server.runCommandSilent('execute at ' + p.username + ' run particle minecraft:ash ~ ~2 ~ 8 3 8 0.01 200 normal ' + p.username)
+      }
+      // 25/12 : déjà dans un air toxique (zone contaminée, zone rouge, Nid) : atheria_air.js le fait respirer, une seule
+      // fois. Seule la zone contaminée était exclue : en zone rouge ou au Nid sous la tempête, le filtre s'usait 2 fois plus vite.
+      if (d.getBoolean('atheria_air_dans')) return
+      if (dehors && !atheriaTempeteAbrite(p)) { d.putBoolean('atheria_air_tempete', true); airRespirer(p); return }
+      // 25/12 : sous un toit aussi (pas seulement en zone sûre), la jauge d'air disparaît et le souffle revient : elle
+      // restait figée à l'écran tout le temps passé à l'abri
       if (d.getBoolean('atheria_air_tempete')) { d.putBoolean('atheria_air_tempete', false); atheriaHud(p, { t: 'air', fin: true }) }
     })
     return

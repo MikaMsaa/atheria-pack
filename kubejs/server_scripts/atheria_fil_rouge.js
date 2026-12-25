@@ -876,7 +876,7 @@ function atheriaFilEnCours(p, hex) {
 function atheriaFilRappel(p, e) {
   var enCours = atheriaFilEnCours(p, e.hex)
   if (enCours) {
-    p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + p.username + ' ~ ~ ~ 0.45 0.8')
+    p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 0.45 0.8')
     atheriaHudAction(p, 'atheria:carnet_survivant', enCours, 'ambre')
     return
   }
@@ -887,7 +887,7 @@ function atheriaFilRappel(p, e) {
     texte += d > 12 ? ' · ' + l[2] + ', à ' + d + ' m. ' + (atheriaFilIntro(p) ? 'Suis la piste au sol.' : 'Maintiens Tab pour voir la piste au sol.') : ' · ' + l[2] + ', tu y es.'
     if (d > 12) atheriaFilPiste(p, e.hex)
   } else texte += ' · maintiens Tab pour le revoir.'
-  p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + p.username + ' ~ ~ ~ 0.45 0.8')
+  p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 0.45 0.8')
   atheriaHudAction(p, 'atheria:carnet_survivant', texte, 'ambre')
 }
 
@@ -986,7 +986,7 @@ ServerEvents.tick(event => {
       var lieuNom = (atheriaFilLieu(p, e.hex) || [0, 0, ''])[2]
       if (s.lieu != null && s.lieu != lieuNom && FIL.etapes[e.hex] && atheriaFilLieu(p, e.hex)) {
         var ls = atheriaFilLieu(p, e.hex)
-        p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + p.username + ' ~ ~ ~ 0.45 0.8')
+        p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 0.45 0.8')
         atheriaHudAction(p, 'atheria:carnet_survivant', ls[5] || ('Ensuite : ' + ls[2] + '.'), 'ambre')
         if (atheriaFilDistance(p, ls) > 12) atheriaFilPiste(p, e.hex)
         s.attente = 0; s.rappels = 0; s.seuil = FIL.premierSec
@@ -996,7 +996,7 @@ ServerEvents.tick(event => {
       if (e.hex == '442B76F23894199F' && s.libre && filSirene(p) == 'finie' && !p.persistentData.getBoolean('atheria_fil_dit_ratt_sirene')
         && !(typeof atheriaFichesEnCours === 'function' && atheriaFichesEnCours(p))) {
         p.persistentData.putBoolean('atheria_fil_dit_ratt_sirene', true)
-        p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + p.username + ' ~ ~ ~ 0.45 0.8')
+        p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 0.45 0.8')
         atheriaHudAction(p, 'atheria:carnet_survivant', 'La sirène est passée sans toi. Rattrapage : tiens 5 minutes de nuit sur le mur est, puis repousse 15 infectés.', 'ambre')
       }
       // le choix du chapitre 1 : les deux voies sont dites une fois, dès que la fiche de quête est passée (le premier
@@ -1006,7 +1006,7 @@ ServerEvents.tick(event => {
         var dit = atheriaFilEnCours(p, e.hex)
         if (dit) {
           p.persistentData.putBoolean('atheria_fil_dit_' + e.hex, true)
-          p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + p.username + ' ~ ~ ~ 0.45 0.8')
+          p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 0.45 0.8')
           atheriaHudAction(p, 'atheria:carnet_survivant', dit, 'ambre')
         }
       }

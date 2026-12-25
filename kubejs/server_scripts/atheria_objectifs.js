@@ -15,7 +15,7 @@ var OBJECTIFS = {
 }
 
 function atheriaObjSon(p, s) {
-  p.server.runCommandSilent('playsound ' + s[0] + ' player ' + p.username + ' ~ ~ ~ ' + s[1] + ' ' + s[2])
+  p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound ' + s[0] + ' player @s ~ ~ ~ ' + s[1] + ' ' + s[2])
 }
 
 function atheriaObjTitre(o) {

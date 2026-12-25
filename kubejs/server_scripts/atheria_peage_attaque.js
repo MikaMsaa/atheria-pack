@@ -94,7 +94,7 @@ EntityEvents.afterHurt(event => {
     groupe.forEach(q => {
       if (faits) q.persistentData.putLong('atheria_coupeurs_fin', maintenant + COUPEURS.vieMin * 60 * 1000)
       atheriaHudBanniere(q, 'danger', 'Péage de la RN1', 'Le barrage se défend', 'Abats Vinicius, ou décroche tant qu\'il est temps.')
-      q.server.runCommandSilent('playsound minecraft:entity.pillager.celebrate hostile ' + q.username + ' ~ ~ ~ 1 0.8')
+      q.server.runCommandSilent('execute as ' + q.username + ' at @s run playsound minecraft:entity.pillager.celebrate hostile @s ~ ~ ~ 1 0.8')
     })
   } catch (x) { console.warn('[Atheria péage attaque] ' + x) }
 })

@@ -63,7 +63,7 @@ function finalClore(server, camp) {
     p.give(FINAL.livre)
   })
   if (typeof atheriaHudBanniereTous === 'function') atheriaHudBanniereTous(server, 'quete', 'LA NUIT DU CHM EST FINIE', c.nom, c.gagnant + ' L\'épilogue est dans le livre remis à chaque participant.')
-  server.runCommandSilent('playsound minecraft:ui.toast.challenge_complete master @a ~ ~ ~ 1 0.8')
+  server.runCommandSilent('execute as @a at @s run playsound minecraft:ui.toast.challenge_complete master @s ~ ~ ~ 1 0.8')
   server.tell(Text.gold('★ Épilogue : ' + c.nom))
   c.lignes.forEach(l => server.tell(Text.gray(l)))
   console.info('[Atheria final] clôture : ' + camp + ', ' + n + ' participant(s) en ligne')

@@ -63,6 +63,7 @@ function atheriaReperesBalises(p) {
   repalEtat(server).forEach(r => { if (r.a == al && now - r.t < REPAL.duree) b.push(['repere', r.n, r.x, r.z, c, 0]) })
   var d = p.persistentData
   if (d.contains('atheria_corps_x')) b.push(['corps', 'Ton corps', d.getInt('atheria_corps_x'), d.getInt('atheria_corps_z'), 0xE04040, 0])
+  if (d.contains('atheria_corps2_x')) b.push(['corps', 'Ton premier corps', d.getInt('atheria_corps2_x'), d.getInt('atheria_corps2_z'), 0xE04040, 0])
   return b
 }
 
@@ -83,15 +84,32 @@ ItemEvents.rightClicked('minecraft:compass', event => {
 EntityEvents.death('minecraft:player', event => {
   var p = event.entity
   if (!p || !p.isPlayer() || String(p.level.dimension) != 'minecraft:overworld') return
-  p.persistentData.putInt('atheria_corps_x', Math.floor(p.x))
-  p.persistentData.putInt('atheria_corps_y', Math.floor(p.y))
-  p.persistentData.putInt('atheria_corps_z', Math.floor(p.z))
-  p.persistentData.putLong('atheria_corps_t', Date.now())
+  var d = p.persistentData
+  // 25/12 : sac gardé (attaque de Longoni, nuit du CHM : keepInventory) = rien ne reste sur place. Sans ce test, chaque
+  // mort du soir de l'ouverture affichait « Ton sac t'y attend » et un crâne rouge là où il n'y avait rien.
+  if (p.server.getGameRules().getBoolean(Java.loadClass('net.minecraft.world.level.GameRules').RULE_KEEPINVENTORY)) { d.remove('atheria_corps_vu'); return }
+  // 25/12 : mort de nouveau avant d'avoir retrouvé son sac (le cas courant d'un débutant qui retourne le chercher les
+  // mains vides). Le repère unique partait sur la 2e mort, vide : le premier corps, celui qui porte l'équipement,
+  // n'était plus montré nulle part. Il reste maintenant affiché à côté du nouveau.
+  if (d.contains('atheria_corps_x') && !d.contains('atheria_corps2_x')) {
+    d.putInt('atheria_corps2_x', d.getInt('atheria_corps_x'))
+    d.putInt('atheria_corps2_y', d.getInt('atheria_corps_y'))
+    d.putInt('atheria_corps2_z', d.getInt('atheria_corps_z'))
+    d.putLong('atheria_corps2_t', d.getLong('atheria_corps_t'))
+  }
+  d.putInt('atheria_corps_x', Math.floor(p.x))
+  d.putInt('atheria_corps_y', Math.floor(p.y))
+  d.putInt('atheria_corps_z', Math.floor(p.z))
+  d.putLong('atheria_corps_t', Date.now())
+  d.putBoolean('atheria_corps_vu', true)   // le message de réapparition ne vaut que pour une mort qui a laissé un sac
 })
 
 PlayerEvents.respawned(event => {
-  var p = event.player
-  if (p.persistentData.contains('atheria_corps_x')) atheriaHudAction(p, 'minecraft:skeleton_skull', 'Ton corps est sur ta boussole et ta carte (crâne rouge). Ton sac t\'y attend.', 'rouge')
+  var p = event.player, d = p.persistentData
+  if (!d.getBoolean('atheria_corps_vu')) return
+  d.remove('atheria_corps_vu')
+  if (d.contains('atheria_corps2_x')) atheriaHudAction(p, 'minecraft:skeleton_skull', 'Tes 2 corps sont sur ta boussole et ta carte (crânes rouges). Tes sacs t\'y attendent.', 'rouge')
+  else if (d.contains('atheria_corps_x')) atheriaHudAction(p, 'minecraft:skeleton_skull', 'Ton corps est sur ta boussole et ta carte (crâne rouge). Ton sac t\'y attend.', 'rouge')
 })
 
 ServerEvents.tick(event => {
@@ -100,12 +118,16 @@ ServerEvents.tick(event => {
   var now = Date.now()
   server.players.forEach(p => {
     var d = p.persistentData
-    if (!d.contains('atheria_corps_x') || !p.isAlive()) return
-    var dx = p.x - d.getInt('atheria_corps_x'), dz = p.z - d.getInt('atheria_corps_z')
-    var fini = now - d.getLong('atheria_corps_t') > REPAL.duree
-    if (!fini && dx * dx + dz * dz > REPAL.corpsRayon * REPAL.corpsRayon) return
-    ;['atheria_corps_x', 'atheria_corps_y', 'atheria_corps_z', 'atheria_corps_t'].forEach(k => d.remove(k))
-    if (!fini) atheriaHudAction(p, 'minecraft:skeleton_skull', 'Tu as retrouvé ton corps.', 'vert')
+    if (!p.isAlive()) return
+    ;['atheria_corps', 'atheria_corps2'].forEach(c => {
+      if (!d.contains(c + '_x')) return
+      var dx = p.x - d.getInt(c + '_x'), dz = p.z - d.getInt(c + '_z')
+      var fini = now - d.getLong(c + '_t') > REPAL.duree
+      // 25/12 : à la même hauteur aussi (6 blocs) : passer plusieurs étages au-dessus ou en dessous n'efface plus le repère
+      if (!fini && (dx * dx + dz * dz > REPAL.corpsRayon * REPAL.corpsRayon || Math.abs(p.y - d.getInt(c + '_y')) > 6)) return
+      ;['_x', '_y', '_z', '_t'].forEach(k => d.remove(c + k))
+      if (!fini) atheriaHudAction(p, 'minecraft:skeleton_skull', 'Tu as retrouvé ton corps.', 'vert')
+    })
   })
 })
 
