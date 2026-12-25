@@ -20,7 +20,7 @@ var RL_GRILLE = {
   projecteurs: [[10, -1], [10, 1], [32, -1], [32, 1], [54, -1], [54, 1], [76, -1], [76, 1]],
   verres: ['minecraft:white_stained_glass', 'minecraft:light_blue_stained_glass', 'minecraft:yellow_stained_glass'],
   confettis: ['red', 'yellow', 'lime', 'light_blue', 'white'],
-  souffle: [0, 10, 8, 6, 5, 4],   // feux rouges allumés -> un souffle d'échappement par voiture tous les n ticks
+  souffle: [0, 14, 12, 10, 8, 6], // feux rouges allumés -> un souffle d'échappement par voiture tous les n ticks
   consigneSec: 5,     // la consigne de départ reste 5 s en ligne du bas
   explosionTicks: 48, // durée des jets de flammes
   rangerSec: 25       // les projecteurs sont retirés 25 s après le feu vert (la grille est vide)
@@ -112,9 +112,10 @@ function rlgViser(server, k, d, ticks) {
   rspCmd(server, 'execute as @e[type=minecraft:block_display,tag=ral_proj_' + k + ',x=' + rspN(b[0]) + ',y=' + rspN(b[1]) + ',z=' + rspN(b[2]) + ',distance=..2] run data merge entity @s {start_interpolation:0,interpolation_duration:' + ticks +
     ',transformation:{left_rotation:[' + (d[2] * si).toFixed(4) + 'f,0f,' + (-d[0] * si).toFixed(4) + 'f,' + Math.cos(a).toFixed(4) + 'f]}}')
 }
-function rlgBalayer(server, s, serre, ticks) {
+// moitie (0 ou 1) : seulement un côté de la route, pour étaler les commandes d'une seconde sur l'autre ; sans : tous
+function rlgBalayer(server, s, serre, ticks, moitie) {
   var g = RAL.grille, cible = rlgCible()
-  if (g && g.proj) g.proj.forEach((b, k) => rlgViser(server, k, rlgDirection(k, s, serre, b, cible), ticks))
+  if (g && g.proj) g.proj.forEach((b, k) => { if (moitie == null || k % 2 == moitie) rlgViser(server, k, rlgDirection(k, s, serre, b, cible), ticks) })
 }
 
 // ---------- feu vert ----------
@@ -126,26 +127,27 @@ function rlgEventail(server, angles, couleurs, vol) {
       'd],FireworksItem:{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{flight_duration:1,explosions:[{shape:"' + (k % 2 ? 'small_ball' : 'star') + '",has_twinkle:1b,has_trail:1b,colors:[I;' + couleurs[k % couleurs.length] + '],fade_colors:[I;16777215]}]}}}}')
   })
 }
-// dt : ticks écoulés depuis le feu vert
+// dt : ticks écoulés depuis le feu vert. Les commandes sont étalées : 3 par tick au plus (coût mesuré sur le banc).
 function rlgExplosion(server, dt) {
   var g = RAL.grille, depart = RALLYE.grilleIdx + RALLYE.grillePas * 6, demi = rspDemi(depart)
-  // 2 jets de flammes droit au-dessus des pylônes : chaque flamme monte de 4 à 9 blocs selon sa vitesse, 6 en moyenne
+  // 2 colonnes de flammes de 6 blocs au-dessus des pylônes : tous les 4 ticks, 44 flammes réparties sur la hauteur
+  // (une commande par pylône), et entre deux une flamme lancée droit vers le haut, pour le mouvement
   if (dt % 2 == 0) [-1, 1].forEach(cote => {
     var b = rspPos(depart, cote * (demi + 0.5), 7.1, 0)
-    for (var j = 0; j < 4; j++) rspCmd(server, 'particle minecraft:flame ' + rspN(b[0]) + ' ' + rspN(b[1]) + ' ' + rspN(b[2]) + ' ' + rspN((Math.random() - 0.5) * 0.12) + ' 1 ' + rspN((Math.random() - 0.5) * 0.12) + ' ' + rspN(0.34 + Math.random() * 0.16) + ' 0 force')
+    if (dt % 4) rspCmd(server, 'particle minecraft:flame ' + rspN(b[0]) + ' ' + rspN(b[1]) + ' ' + rspN(b[2]) + ' 0 1 0 ' + rspN(0.4 + Math.random() * 0.12) + ' 0 force')
+    else rspCmd(server, 'particle minecraft:flame ' + rspN(b[0]) + ' ' + rspN(b[1] + 3) + ' ' + rspN(b[2]) + ' 0.14 1.5 0.14 0.012 44 force')
   })
   if (dt == 0 || dt == 14) rspSon(server, rspPos(depart, 0, 6, 0), 'minecraft:item.firecharge.use', 120, 1.6, dt ? 0.7 : 0.9)
-  // pluie de confettis, tour à tour sur les premiers rangs et sur le milieu de la grille
-  if (dt % 6 == 0 && dt <= 36) {
-    var c = rspPos(depart - (dt % 12 ? 44 : 10), 0, 8.5, 0)
-    RL_GRILLE.confettis.forEach(b => rspCmd(server, 'particle minecraft:falling_dust{block_state:{Name:"minecraft:' + b + '_concrete_powder"}} ' + rspN(c[0]) + ' ' + rspN(c[1]) + ' ' + rspN(c[2]) + ' 7 1.2 7 0 26 force'))
+  // pluie de confettis : une couleur par tick, tour à tour sur les premiers rangs et sur le milieu de la grille
+  if (dt <= 40 && dt % 6 < RL_GRILLE.confettis.length) {
+    var c = rspPos(depart - (Math.floor(dt / 6) % 2 ? 44 : 10), 0, 8.5, 0)
+    rspCmd(server, 'particle minecraft:falling_dust{block_state:{Name:"minecraft:' + RL_GRILLE.confettis[dt % 6] + '_concrete_powder"}} ' + rspN(c[0]) + ' ' + rspN(c[1]) + ' ' + rspN(c[2]) + ' 7 1.2 7 0 30 force')
   }
-  // fumée de pneus, là où chaque voiture a démarré
-  if ((dt == 0 || dt == 8 || dt == 16) && g.ech) g.ech.forEach(e => {
-    var p = e[0] + ' ' + rspN(e[1] - 0.15) + ' ' + e[2]
-    rspCmd(server, 'particle minecraft:campfire_cosy_smoke ' + p + ' 0.7 0.1 0.7 0.012 3')
-    rspCmd(server, 'particle minecraft:cloud ' + p + ' 0.6 0.08 0.6 0.04 5')
-  })
+  // fumée de pneus là où chaque voiture a démarré : une voiture par tick, un panache puis un nuage au sol
+  if (g.ech && dt < 24) for (var j = dt % 12; j < g.ech.length; j += 12) {
+    var e = g.ech[j]
+    rspCmd(server, 'particle minecraft:' + (dt < 12 ? 'campfire_cosy_smoke ' : 'cloud ') + e[0] + ' ' + rspN(e[1] - 0.15) + ' ' + e[2] + (dt < 12 ? ' 0.7 0.1 0.7 0.012 4' : ' 0.6 0.08 0.6 0.04 6'))
+  }
   if (dt == 12) rlgEventail(server, [-50, -30, -10, 10, 30, 50], [16766720, 16777215], 20)
 }
 
@@ -166,9 +168,7 @@ RAL_LOTS.grille = {
     var g = RAL.grille
     if (!g) return
     if (n == 1) rlgStarter(server, 'atheria_emote @s sp_bras_tendus 140')   // le drapeau levé jusqu'au vert
-    rlgBalayer(server, RAL.s || 0, 0.92 * n / 5, 10)
-    // un coup de gaz à chaque feu
-    if (g.ech) g.ech.forEach(e => rspCmd(server, 'particle minecraft:large_smoke ' + e[0] + ' ' + e[1] + ' ' + e[2] + ' 0.2 0.12 0.2 0.03 ' + (4 + n * 2)))
+    rlgBalayer(server, RAL.s || 0, 0.92 * n / 5, 10)   // les faisceaux se resserrent d'un cran au-dessus de la grille
   },
   depart: server => {
     var g = RAL.grille
@@ -181,13 +181,13 @@ RAL_LOTS.grille = {
     var g = RAL.grille
     if (!g) return
     if (RAL.phase == 'grille') {
-      // fumée d'échappement, plus dense à chaque feu rouge ; les voitures passent tour à tour (3 commandes par tick au plus)
+      // fumée d'échappement, plus dense à chaque feu rouge ; les voitures passent tour à tour (2 commandes par tick au
+      // plus à 12 voitures). Dès le 3e feu, un souffle sur trois est un panache qui reste en l'air.
       var n = RAL.feux || 0, pas = RL_GRILLE.souffle[n]
       if (!pas || !g.ech) return
       for (var j = (pas - tick % pas) % pas; j < g.ech.length; j += pas) {
-        var e = g.ech[j]
-        rspCmd(server, 'particle minecraft:large_smoke ' + e[0] + ' ' + e[1] + ' ' + e[2] + ' 0.12 0.08 0.12 0.015 ' + n)
-        if (n >= 3 && Math.random() < 0.5) rspCmd(server, 'particle minecraft:campfire_cosy_smoke ' + e[0] + ' ' + e[1] + ' ' + e[2] + ' 0.1 0.05 0.1 0.008 1')
+        var e = g.ech[j], p = e[0] + ' ' + e[1] + ' ' + e[2]
+        rspCmd(server, 'particle minecraft:' + (n >= 3 && ((tick + j) / pas) % 3 == 0 ? 'campfire_cosy_smoke ' + p + ' 0.1 0.05 0.1 0.008 1' : 'large_smoke ' + p + ' 0.12 0.08 0.12 0.015 ' + (1 + n)))
       }
     } else if (RAL.phase == 'course' && tick - RAL.tickDepart <= RL_GRILLE.explosionTicks) rlgExplosion(server, tick - RAL.tickDepart)
   },
@@ -201,10 +201,9 @@ RAL_LOTS.grille = {
     })
     if (!g.proj) return
     if (RAL.phase == 'podium' || (course && depuis >= RL_GRILLE.rangerSec)) { rlgRanger(server); return }
-    // paddock : un mouvement toutes les 2 s ; grille : chaque seconde, resserré selon les feux ; après le vert : 3 fois plus vif
-    if (RAL.phase == 'paddock') { if (s % 2 == 0) rlgBalayer(server, s, 0, 42) }
-    else if (RAL.phase == 'grille') rlgBalayer(server, s, 0.92 * (RAL.feux || 0) / 5, 21)
-    else rlgBalayer(server, s * 3, 0, 21)
+    // Chaque seconde, un côté de la route : chaque faisceau reçoit un nouveau cap toutes les 2 s et le jeu du joueur
+    // lisse le mouvement. Sur la grille, resserré selon les feux ; après le vert, 3 fois plus vif.
+    rlgBalayer(server, course ? s * 3 : s, RAL.phase == 'grille' ? 0.92 * (RAL.feux || 0) / 5 : 0, 42, s % 2)
   },
   fin: server => { rlgRanger(server) }
 }
