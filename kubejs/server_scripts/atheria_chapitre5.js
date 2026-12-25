@@ -50,6 +50,18 @@ function ch5CampManque(p) {
   return CH5.camp.filter(c => !p.tags.contains(c[0])).map(c => c[1])
 }
 
+// alliés en ligne du joueur (même alliance), lui exclu
+function ch5Allies(p) {
+  var a = typeof atheriaEquipeDe === 'function' ? atheriaEquipeDe(p) : null, r = []
+  if (!a) return r
+  p.server.players.forEach(q => {
+    if (String(q.uuid) == String(p.uuid)) return
+    var b = atheriaEquipeDe(q)
+    if (b && b.id == a.id) r.push(q)
+  })
+  return r
+}
+
 // appelé par atheria_campagne.js quand un joueur pose un bloc (pose déjà acceptée par la protection des lieux)
 function ch5Camp(p, id, bloc) {
   var i = (id.endsWith('_bed') || id.startsWith('comforts:')) ? 0 : (id.endsWith('chest') || id.endsWith('barrel')) ? 1 : id.endsWith('campfire') ? 2 : -1
@@ -95,9 +107,11 @@ ServerEvents.tick(event => {
       var c = CH5.crique
       if (p.tags.contains('kwassa_ok') || p.x < c[0] || p.x > c[2] + 1 || p.z < c[1] || p.z > c[3] + 1) return
       if (String(p.level.dimension) != 'minecraft:overworld' || ch5Quete(p, CH5.qKwassa) != 'ouverte') return
-      if (pitieCompte(p, 'atheria:montre_kamel') > 0 || p.tags.contains('rep_passeurs_2')) {
+      var montre = pitieCompte(p, 'atheria:montre_kamel') > 0
+      if (montre || p.tags.contains('rep_passeurs_2')) {
         p.addTag('kwassa_ok')
-        atheriaHudBanniere(p, 'quete', 'La crique des contrebandiers', 'Le kwassa des Passeurs', 'Le barreur reconnaît la montre de Kamel. Il tire un kwassa sur le sable sans poser de question.')
+        // essai du 25/12 : qui passe par son aura n'a pas la montre, la bannière parlait quand même de la montre
+        atheriaHudBanniere(p, 'quete', 'La crique des contrebandiers', 'Le kwassa des Passeurs', (montre ? 'Le barreur reconnaît la montre de Kamel.' : 'Le barreur te reconnaît : les Passeurs savent ce que tu as fait pour eux.') + ' Il tire un kwassa sur le sable sans poser de question.')
         console.info('[Atheria chapitre 5] ' + p.username + ' obtient le kwassa à la crique')
       } else {
         var t = Date.now()
@@ -115,6 +129,11 @@ ServerEvents.commandRegistry(event => {
   var kayssi = (quoi) => Commands.literal(quoi).then(Commands.argument('joueur', Arg.PLAYER.create(event)).executes(ctx => {
     var p = Arg.PLAYER.getResult(ctx, 'joueur')
     if (p.tags.contains('q_ch5_kayssi') || !p.tags.contains('q_kayssi_bandes')) return 0
+    // essai du 25/12 : 2 alliés qui répondent dans la même seconde, l'un le journal, l'autre les cassettes. Les tags ne se
+    // partagent que toutes les 2 s : les 2 réponses passaient (cassettes prises, aura gagnée, puis choix annulé). La première
+    // décide ; la réplique de Kayssi lit kayssi_alliee ou cassettes_rendues pour dire ce qui s'est vraiment passé.
+    var allies = ch5Allies(p)
+    if (allies.some(q => q.tags.contains('q_ch5_kayssi'))) return 0
     if (quoi == 'journal') {
       if (pitieCompte(p, 'atheria:archive_33') < 1) return 0
       p.addTag('kayssi_alliee')
@@ -126,11 +145,14 @@ ServerEvents.commandRegistry(event => {
       if (!pris) return 0
       p.addTag('cassettes_rendues')
       p.removeTag('a_cassettes')
+      // les copies des alliés partent avec (coffre-fort ouvert par 2 alliés au même instant)
+      allies.forEach(q => { p.server.runCommandSilent('clear ' + q.username + ' atheria:cassette_salto'); q.removeTag('a_cassettes') })
       p.server.runCommandSilent('scoreboard players add ' + p.username + ' aura_paf 2')
       p.server.runCommandSilent('scoreboard players add #pax_puissance atheria 1')
       atheriaHudBanniere(p, 'quete', 'Brigadière Kayssi', 'Les cassettes sont à la PAF', '+ 2 d\'aura PAF. Tu n\'as plus la voix de Salto, et Pax sera plus fort au CHM.')
     }
     p.addTag('q_ch5_kayssi')
+    allies.forEach(q => atheriaEquipeDire(q, p.username + ' a décidé pour l\'alliance : ' + EQUIPE.noms[quoi == 'journal' ? 'kayssi_alliee' : 'cassettes_rendues'] + '.'))
     console.info('[Atheria chapitre 5] ' + p.username + ' : Kayssi, ' + quoi)
     return 1
   }))
@@ -139,7 +161,7 @@ ServerEvents.commandRegistry(event => {
   event.register(Commands.literal('atheria_diffuser').requires(s => s.hasPermission(2))
     .then(Commands.argument('joueur', Arg.PLAYER.create(event)).executes(ctx => {
       var p = Arg.PLAYER.getResult(ctx, 'joueur'), server = p.server
-      if (!p.tags.contains('acte_4') || p.tags.contains('salto_diffusee_joueur') || pitieCompte(p, 'atheria:cassette_salto') < 1) return 0
+      if (!p.tags.contains('acte_4') || p.tags.contains('salto_diffusee_joueur') || p.tags.contains('cassettes_rendues') || pitieCompte(p, 'atheria:cassette_salto') < 1) return 0
       p.addTag('salto_diffusee_joueur')
       server.runCommandSilent('scoreboard players set #salto atheria 1')
       if (server.persistentData.getBoolean(CH5.cleDiffusion)) {
