@@ -396,7 +396,10 @@ function siegeAmener(ctx, p, raison) {
   ctx.server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + pos[0] + ' ' + pos[1] + ' ' + pos[2] + ' 0 0')
   if (typeof ARRIVEE === 'object' && ARRIVEE.attente[p.username]) { ARRIVEE.attente[p.username].x = pos[0]; ARRIVEE.attente[p.username].y = pos[1]; ARRIVEE.attente[p.username].z = pos[2] }
   if (typeof atheriaCineProteger === 'function') atheriaCineProteger(p, raison == 'mort' ? 5 : 4)
-  f.vu = ctx.secondes; f.va = d.v; f.dedans = 0; f.perche = 0; f.oisif = 0
+  // une mort ne compte pas comme une présence : un joueur laissé à la porte, tué en boucle par les infectés, restait
+  // « présent » toute la soirée sans rien faire (relecture anti-triche 25/12)
+  if (raison != 'mort') f.vu = ctx.secondes
+  f.va = d.v; f.dedans = 0; f.perche = 0; f.oisif = 0
   if (!f.kit) {
     f.kit = true
     if (SIEGE.pretArme && !siegeAUneArme(p)) {
