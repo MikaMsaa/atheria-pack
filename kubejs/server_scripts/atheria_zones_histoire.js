@@ -39,7 +39,7 @@ var ZONES_HISTOIRE = [
     cle: 'monde', nom: 'le reste de l\'île', passe: false, hors: true,
     boites: [[2036, ZH_BAS, -3330, 3010, ZH_HAUT, -2260]],
     ouverte: p => atheriaZoneArrivee(p),
-    refus: 'Pas avant le contrôle du Brigadier Rayek, à la porte de Longoni sur la RN1. Ensuite, toute l\'île est à toi.'
+    refus: 'Pas avant le contrôle du Brigadier Rayek, à la porte du district de Longoni. Ensuite, toute l\'île est à toi.'
   },
   {
     // toute la terre ferme de Petite-Terre, sans toucher Grande-Terre ; on peut nager jusqu'à la plage (exploit « Léon Marchand »)
