@@ -309,7 +309,7 @@ function tnFinJeu(ctx, s, raison) {
       m.jeu == 'finale' ? 'Les 3 premiers reçoivent bons CAF, points d\'honneur et leur titre à la sortie.' : '')
     if (m.jeu != 'finale' && typeof tnsJokerCarte === 'function') tnsJokerCarte(ctx, ((lf || 0) + 0.8 + 19) * 20)
     // après la finale, la soirée attend la fin du podium et du classement final avant de rendre chacun chez soi
-    if (m.jeu == 'finale') d.reprise = s + Math.ceil(lf || 0) + 12   // pas les 45 s d'entracte : chacun rentre 12 s après le podium
+    if (m.jeu == 'finale') d.reprise = s + Math.ceil(lf || 0) + 16   // pas les 45 s d'entracte : chacun rentre 16 s après le podium (le classement final reste 15 s)
     if (typeof tnsBouquet === 'function') { tnsBouquet(ctx, 4, [res.camp == 'a' ? TNS_ROUGE : res.camp == 'b' ? TNS_BLEU : TNS_OR, 16777215]); tnsAcclamer(ctx, 'joie', 1) }
   } catch (x) { console.error('[Atheria tournoi] film de fin : ' + x) }
 }
