@@ -415,9 +415,12 @@ function chmsFilmHajar(ctx, p) {
   f.ev.push({ t: t + 0.4, son: 'minecraft:block.amethyst_block.resonate', volume: 1, hauteur: 0.6 })
   f.ev.push({ t: t + 0.6, texte: 'Hajar : « Vous avez tous une raison. Une bonne raison, même. »', duree: 3.7 })
   f.ev.push({ t: t + 4.4, texte: 'Hajar : « Mais quand vous dites “il faut”, je sais que vous avez arrêté de me demander ce que je veux. »', duree: 4.5 })
-  t = chmsTemps(f, p, 5, chmsPlan(p, CHMS.plans.pax))
+  // cassettes rendues à la PAF au chapitre 5 : le plan sur Pax dure 4 s de plus, la phrase passe une fois le titre parti
+  var renfort = chmPaxRenfort(ctx.d)
+  t = chmsTemps(f, p, renfort ? 9 : 5, chmsPlan(p, CHMS.plans.pax))
   f.ev.push({ t: t + 0.3, son: 'minecraft:item.goat_horn.sound.2', volume: 0.7, hauteur: 0.8 })
   f.ev.push({ t: t + 0.6, titre: 'PAX DÉBARQUE', sur_titre: 'Front de mer', sous_titre: chmPremier(ctx, 'chm_kayssi') ? 'Kayssi vient l\'arrêter' : 'La PAF marche sur la salle', style: 'choc', duree: 3.8 })
+  if (renfort) f.ev.push({ t: t + 4.7, texte: renfort, duree: 4 })
   t = chmsTemps(f, p, 7, null)
   f.ev.push({ t: t + 0.2, carte: { titre: 'La salle de Hajar', lignes: ['Grande salle d\'opération, au 2e étage.', 'Reste ' + CHM.tenirSec + ' s près d\'elle, sans adversaire à moins de ' + CHM.rayonHajar + ' blocs : ton camp la tient.',
     mer ? 'La pirogue accoste ' + avant + ' min avant l\'aube : amenez-lui Hajar.' : 'Le camp qui la tient à l\'aube l\'emporte.'], icone: 'minecraft:lead' }, duree: 6.6 })
