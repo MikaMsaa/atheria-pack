@@ -244,18 +244,33 @@ function tnsPodium(ctx, noms, top) {
   var ar = tnsAngellow(ctx)
   if (ar) try { ar.teleportTo(P.x + 6.5, 65, zf + 0.5); ar.setYRot(0); ar.setYHeadRot(0) } catch (e) { }
   var f = tnsFilm(), rangs = ['1er', '2e', '3e']
-  // chacun sa marche, du 3e au 1er : plan de face, le point visé en l'air juste devant le visage
-  ;[2, 1, 0].forEach(i => {
-    if (!top[i]) return
-    var x = cx + dx[i], y = 65 + hauts[i] + 1.6, r = [x, y - 0.1, zf + 0.9]
-    f.plan(2.8, tnsTrajet(level, [[[x - 0.8, y + 0.3, zf + 5.5], [x, y, zf + 3.6]], [[x, y + 0.8, zf + 6], [x, y + 0.4, zf + 4]]], r), r)
-    f.titre(f.t - 2.6, top[i].toUpperCase(), '', rangs[i] + ' du tournoi', 2.4)
-  })
+  // chacun sa marche et sa propre mise en scène, de plus en plus forte (Mika 25/12 : « une de chaque pour mettre en valeur le positionnement »)
+  // 3e : travelling latéral, éclats cuivre ; 2e : contre-plongée qui monte, étincelles et coup de métal ; 1er : le grand plan du champion plus bas
+  var effet = (t, cmds) => ctx.server.scheduleInTicks(Math.max(1, Math.round(t * 20)), () => cmds.forEach(c => tnCmd(ctx.server, c)))
+  if (top[2]) {
+    var x3 = cx + dx[2], y3 = 65 + hauts[2] + 1.6, r3 = [x3, y3 - 0.1, zf + 0.9]
+    f.plan(2.6, tnsTrajet(level, [[[x3 + 3.2, y3 + 0.2, zf + 4.2], [x3 + 1.2, y3, zf + 3.8], [x3 - 0.6, y3, zf + 3.6]], [[x3 + 2, y3 + 0.6, zf + 5], [x3, y3 + 0.3, zf + 4]]], r3), r3)
+    f.titre(f.t - 2.4, top[2].toUpperCase(), '', rangs[2] + ' du tournoi', 2.2)
+    f.son(f.t - 2.0, 'minecraft:block.copper_bulb.turn_on', 1, 0.8)
+    effet(f.t - 2.0, ['particle minecraft:dust{color:[0.85,0.45,0.2],scale:1.6} ' + x3 + ' ' + (y3 - 0.6) + ' ' + zf + ' 0.7 0.5 0.4 0 40 force',
+      'particle minecraft:wax_off ' + x3 + ' ' + (y3 - 1) + ' ' + zf + ' 0.8 0.3 0.4 0.4 25 force'])
+  }
+  if (top[1]) {
+    var x2 = cx + dx[1], y2 = 65 + hauts[1] + 1.6, r2 = [x2, y2 + 0.1, zf + 0.9]
+    f.plan(3.2, tnsTrajet(level, [[[x2, y2 - 1.3, zf + 3.4], [x2 - 0.3, y2 - 0.6, zf + 3.4], [x2, y2 + 0.2, zf + 3.6]], [[x2, y2 - 0.8, zf + 4.5], [x2, y2 + 0.4, zf + 4.2]]], r2), r2)
+    f.titre(f.t - 2.4, top[1].toUpperCase(), '', rangs[1] + ' du tournoi', 2.2)
+    f.son(f.t - 1.8, 'minecraft:block.anvil.land', 0.5, 1.5)
+    effet(f.t - 1.8, ['particle minecraft:electric_spark ' + x2 + ' ' + (y2 - 0.4) + ' ' + zf + ' 0.8 0.8 0.4 0.6 60 force',
+      'particle minecraft:firework ' + x2 + ' ' + (y2 + 0.6) + ' ' + zf + ' 0.3 0.2 0.3 0.12 30 force'])
+  }
   // le champion : la caméra avance vers les marches, puis passe devant elles en arc
   var rc = [cx, yh - 0.6, zf + 1.6]
   f.plan(3.6, tnsTrajet(level, [[[cx, 70.5, zf + 14], [cx, 69.8, zf + 9], [cx, 69.4, zf + 6]], [[cx, 72, zf + 14], [cx, 70.5, zf + 7]]], rc), rc)
   f.titre(f.t - 3.4, 'CHAMPION D\'ANGELLOW', 'Le tournoi d\'Angellow', top[0], 3.6)
   f.son(f.t - 3.4, 'minecraft:ui.toast.challenge_complete', 1, 1)
+  f.son(f.t - 1.2, 'minecraft:item.totem.use', 0.8, 1)
+  effet(f.t - 1.2, ['particle minecraft:totem_of_undying ' + cx + ' ' + (yh - 0.4) + ' ' + zf + ' 0.6 0.8 0.5 0.7 160 force',
+    'particle minecraft:flash ' + cx + ' ' + (yh + 1.5) + ' ' + (zf - 0.5) + ' 0 0 0 0 1 force'])
   var arc = (r, y) => { var l = []; for (var k = 0; k <= 4; k++) { var a = Math.PI * (0.22 + k * 0.14); l.push([cx + Math.cos(a) * r, y, zf + Math.sin(a) * r]) } return l }
   f.plan(5.6, tnsTrajet(level, [arc(6.5, 69.6), arc(5, 69.2), arc(8, 70.5)], rc), rc)
   // trophée : un quinzième de tour par seconde, et 5 blocs de descente entre la fin des plans des marches et le milieu du tour
@@ -414,13 +429,15 @@ TNS.trophee = [[0, 0, 0, 1.3, 0.25, 1.3, 'minecraft:polished_blackstone'], [0, 0
 // le décor du podium, comme au rallye : scène sombre à liseré à damier, tapis rouge, mur du fond coiffé d'un damier,
 // deux piliers à lanterne, liseré clair sur chaque marche et son rang en points (sans texte), public de part et d'autre
 function tnsPodiumDecor(ctx, P, hauts, dx) {
-  var noir = 'minecraft:black_concrete', blanc = 'minecraft:white_concrete', x0 = P.x - 6.5, z0 = P.z
+  var noir = 'minecraft:black_concrete', x0 = P.x - 6.5, z0 = P.z
   tnsBloc(ctx, noir, [x0, 65, z0 - 0.6], [14, 0.05, 4.6])
-  for (var k = 0; k < 14; k++) tnsBloc(ctx, k % 2 ? blanc : noir, [x0 + k, 65, z0 + 4], [1, 0.07, 0.5])
+  tnsBloc(ctx, 'minecraft:gold_block', [x0, 65, z0 + 4.1], [14, 0.07, 0.3])   // liseré or au sol (le damier est la marque du rallye)
   tnsBloc(ctx, 'minecraft:red_wool', [P.x - 0.5, 65, z0 + 4.5], [2, 0.04, 3.5])
   tnsBloc(ctx, noir, [x0, 65, z0 - 1.95], [14, 5.6, 0.3])
-  for (var r = 0; r < 2; r++) for (var k = 0; k < 14; k++) tnsBloc(ctx, (k + r) % 2 ? noir : blanc, [x0 + k, 70.6 + r * 0.6, z0 - 1.97], [1, 0.6, 0.34])
-  ;[x0 - 0.5, x0 + 14.05].forEach(x => { tnsBloc(ctx, 'minecraft:polished_blackstone', [x, 65, z0 - 2], [0.45, 7.2, 0.5]); tnsBloc(ctx, 'minecraft:sea_lantern', [x - 0.22, 72.2, z0 - 2.2], [0.9, 0.45, 0.9]) })
+  // fond d'arène : bande rouge sang entre deux filets d'or, braseros sur les piliers
+  tnsBloc(ctx, 'minecraft:red_concrete', [x0, 70.4, z0 - 1.97], [14, 1.2, 0.34])
+  ;[70.3, 71.6].forEach(y => tnsBloc(ctx, 'minecraft:gold_block', [x0, y, z0 - 1.99], [14, 0.1, 0.36]))
+  ;[x0 - 0.5, x0 + 14.05].forEach(x => { tnsBloc(ctx, 'minecraft:polished_blackstone', [x, 65, z0 - 2], [0.45, 7.2, 0.5]); tnsBloc(ctx, 'minecraft:campfire', [x - 0.3, 72.2, z0 - 2.25], [1, 0.8, 1]) })
   ;[0, 1, 2].forEach(i => {
     var x = P.x + dx[i] - 1, h = hauts[i]
     tnsBloc(ctx, 'minecraft:smooth_quartz', [x - 0.04, 65 + h, z0 - 0.04], [3.08, 0.06, 2.08])
