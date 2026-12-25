@@ -62,6 +62,11 @@ var CHM = {
   // paxEtapeSec sur une étape (banc 22/12 : il restait collé au mur sud), il y est porté avec son escorte.
   paxRoute: [[2945.5, 67, -1250.5], [2942.5, 67, -1286.5], [2918.5, 77, -1259.5], [2918.5, 77, -1265.5]],
   paxEtapeSec: 90, paxSeuilKayssi: 100,      // Kayssi ne descend pas Pax sous 100 PV : aux joueurs de l'achever
+  // Chapitre 5 : chaque alliance qui rend les cassettes de Salto à Kayssi ajoute 1 au score #pax_puissance
+  // (atheria_chapitre5.js) et lit « Pax sera plus fort au CHM » ; rien ne lisait ce score. Par cassette rendue, Pax
+  // gagne 50 PV (3 cassettes comptées au plus : 450 PV) et 1 homme d'escorte (2 au plus : 6 hommes, la salle fait
+  // 17 blocs sur 14 et aucun combat à plusieurs contre la PAF n'a encore été mesuré).
+  paxVie: 300, paxEscorte: 4, paxParCassette: 50, paxCassettesMax: 3, paxEscortePlusMax: 2,
   vagueSec: 25, plafond: 70,
   infectes: [['spore:inf_human', 40], ['minecraft:zombie', 20], ['spore:inf_villager', 12], ['spore:leaper', 6], ['spore:spitter', 6], ['spore:knight', 4], ['spore:howler', 2]],
   tenirSec: 30, rayonHajar: 6,
@@ -149,6 +154,19 @@ function chmRendreEquipes(ctx) {
     s.runCommandSilent(avant ? 'team join ' + avant + ' ' + p.username : 'team leave ' + p.username)
   })
   Object.keys(CHM.camps).forEach(c => s.runCommandSilent('team remove chm_' + c))
+}
+
+// ---------- Pax et les cassettes du chapitre 5 ----------
+// d.cassettes : cassettes rendues qui comptent cette nuit, lues une fois à l'entrée en phase 3 (0 à CHM.paxCassettesMax)
+function chmCassettes(server) {
+  var n = typeof atheriaHabScore === 'function' ? atheriaHabScore(server, '#pax_puissance') : 0
+  return Math.max(0, Math.min(CHM.paxCassettesMax, n))
+}
+function chmPaxVie(d) { return CHM.paxVie + CHM.paxParCassette * (d.cassettes || 0) }
+function chmPaxEscorte(d) { return CHM.paxEscorte + Math.min(CHM.paxEscortePlusMax, d.cassettes || 0) }
+// la phrase lue par les joueurs (bannière hors du terrain, film de Hajar sur place) ; vide sans cassette rendue
+function chmPaxRenfort(d) {
+  return d.cassettes ? 'Les cassettes de Salto rendues à la PAF ont renforcé Pax : ' + chmPaxVie(d) + ' PV et ' + chmPaxEscorte(d) + ' hommes d\'escorte.' : ''
 }
 
 // ---------- la brèche : retirée puis remise à l'identique (la carte est gelée) ----------
@@ -361,13 +379,14 @@ function chmPhase(ctx, n) {
     chmOter(ctx, ['chm_hajar', 'chm_pax', 'chm_paf', 'chm_kayssi'])
     chmPnj(ctx, CHM.salle.hajar, 'Hajar', 'pnj/hajar', ['chm_hajar'], null, 0, null)
     var y = chmRetourY(level, [CHM.debarquement[0], CHM.debarquement[1], 66])
-    chmPnj(ctx, [CHM.debarquement[0] + 0.5, y, CHM.debarquement[1] + 0.5], 'Pax', 'habitants/garde_20_chef_poste_bunker', ['chm_pax'], 'ak47', 300, 'joueurs')
-    for (var j = 0; j < 4; j++) chmPnj(ctx, [CHM.debarquement[0] + 2.5 + j, y, CHM.debarquement[1] + 2.5], 'PAF', 'habitants/garde_01_sergent', ['chm_paf'], 'ak47', 40, 'joueurs')
+    d.cassettes = chmCassettes(s)
+    chmPnj(ctx, [CHM.debarquement[0] + 0.5, y, CHM.debarquement[1] + 0.5], 'Pax', 'habitants/garde_20_chef_poste_bunker', ['chm_pax'], 'ak47', chmPaxVie(d), 'joueurs')
+    for (var j = 0; j < chmPaxEscorte(d); j++) chmPnj(ctx, [CHM.debarquement[0] + 2.5 + j, y, CHM.debarquement[1] + 2.5], 'PAF', 'habitants/garde_01_sergent', ['chm_paf'], 'ak47', 40, 'joueurs')
     var kayssi = false
     s.players.forEach(p => { if (p.tags.contains('kayssi_alliee')) kayssi = true })
     if (kayssi) chmPnj(ctx, [CHM.debarquement[0] - 6.5, y, CHM.debarquement[1] - 6.5], 'Kayssi', 'pnj/brigadiere_kayssi', ['chm_kayssi'], 'ak47', 0, null)
     d.pax = { i: 0, s: 0 }
-    ctx.banniere('evenement', 'La nuit du CHM', 'La salle de Hajar', 'Hajar est dans la grande salle d\'opération, au 2e étage. Le camp qui la tient à l\'aube l\'emporte. Pax débarque avec la PAF' + (kayssi ? ', et Kayssi vient l\'arrêter.' : '.') + ' La pirogue de la Mer accoste ' + (CHM.phases[3] - CHM.pirogueMin) + ' min avant l\'aube.', qui)
+    ctx.banniere('evenement', 'La nuit du CHM', 'La salle de Hajar', 'Hajar est dans la grande salle d\'opération, au 2e étage. Le camp qui la tient à l\'aube l\'emporte. Pax débarque avec la PAF' + (kayssi ? ', et Kayssi vient l\'arrêter.' : '.') + (d.cassettes ? ' ' + chmPaxRenfort(d) : '') + ' La pirogue de la Mer accoste ' + (CHM.phases[3] - CHM.pirogueMin) + ' min avant l\'aube.', qui)
   }
   if (n == 4) {
     if (!d.gagnant) {
