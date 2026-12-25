@@ -94,6 +94,7 @@ ServerEvents.tick(event => {
     var p = event.server.playerList.getPlayerByName(n)
     if (!p || Date.now() - ZOOM.attente[n] > ZOOM.ATTENTE_MAX_MS) { delete ZOOM.attente[n]; return }
     if (typeof ARRIVEE == 'object' && ARRIVEE.attente[n]) return // terrain pas encore chargé chez lui
+    if (('' + p.level.dimension) === 'atheria_arene:arene') { delete ZOOM.attente[n]; return } // tournoi : jamais de caméra en plein jeu
     // retour sans abri (déconnexion en plein combat, chute, lave...) : pas de zoom, il garde la main
     if (typeof ARRIVEE == 'object' && ARRIVEE.expose && ARRIVEE.expose[n]) { delete ZOOM.attente[n]; console.info('[Atheria zoom] ' + n + ' : pas de zoom (retour sans abri)'); return }
     try {
