@@ -92,6 +92,8 @@ var REMISES = {
     ['q_labo7', '493426E2E8FDAC97'],
     // Skipoutchou ne recrute qu'une fois la preuve du labo 7 en main (elle recrutait dès l'acte III, avant les relais)
     ['q_skip_ouverte', '7C08E676813C9413'],
+    // essai du 25/12 : morphines livrées mais dossier, journal ou kit pas sur lui, Skipoutchou lançait une blague au lieu de dire quoi ramener
+    ['q_plan_ouvert', '7EF891538C7A0155'],
     // chapitre 4 : Hajar ne parle du carnet qu'une fois l'étape ouverte (elle le prenait dès l'ouverture du chapitre,
     // avant le Foundi), et le Foundi explique l'épreuve tant qu'elle est ouverte
     ['q_hajar_ouverte', '285F52D5CAB0AF0B'],

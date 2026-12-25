@@ -203,12 +203,13 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.AttackEntityEve
 
 // porté : sa boîte de passager dépasse au-dessus du porteur (tête vers 3,4 blocs). Sous un plafond bas, une porte ou
 // un tunnel, le jeu le croirait dans le mur et l'étoufferait : pas de dégât d'étouffement tant qu'il est porté
+// (25/12 : getMsgId() n'existe pas pour KubeJS, l'erreur était avalée et le porté étouffait quand même ; type().msgId())
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent', event => {
   try {
     var e = event.getEntity()
     if (!e || !e.isPlayer() || e.level.isClientSide()) return
     var v = e.getVehicle()
-    if (!v || !v.isPlayer() || String(event.getSource().getMsgId()) != 'inWall') return
+    if (!v || !v.isPlayer() || String(event.getSource().type().msgId()) != 'inWall') return
     event.setCanceled(true)
   } catch (err) { }
 })

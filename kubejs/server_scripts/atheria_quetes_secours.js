@@ -273,7 +273,7 @@ function secoursRendre(p) {
   d.putLong(SECOURS.delai, now)
   manque.forEach(m => {
     p.give(Item.of(m[0], m[1]))
-    rendus.push(m[1] + ' x ' + secoursNom(m[0]))
+    rendus.push((m[1] > 1 ? m[1] + ' × ' : '') + secoursNom(m[0]))
   })
   atheriaHudActionDemandee(p, 'minecraft:bundle', 'Objets de quête retrouvés : ' + rendus.join(', ') + '.', 'vert')
   console.info('[SECOURS] ' + p.username + ' : ' + rendus.join(', '))

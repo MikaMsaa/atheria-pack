@@ -594,15 +594,6 @@
 					type: "item"
 				}
 				{
-					count: 2
-					id: "049E6B968853A27C"
-					item: {
-						count: 1
-						id: "firstaid:morphine"
-					}
-					type: "item"
-				}
-				{
 					id: "5C243CB1DC0F729A"
 					item: {
 						count: 1
@@ -684,15 +675,6 @@
 					type: "command"
 				}
 				{
-					command: "/tag {p} add chapitre_4"
-					feedback_message: "Chapitre 4 débloqué"
-					id: "3E4312E081663980"
-					permission_level: 2
-					silent: true
-					auto: "invisible"
-					type: "command"
-				}
-				{
 					command: "/execute as {p} unless entity @s[tag=traitre_goblini] run tag @s add confiance_goblini"
 					feedback_message: "Skipoutchou te fait confiance"
 					id: "3EFC53806B0F1A23"
@@ -760,15 +742,6 @@
 					command: "/tag {p} remove confiance_goblini"
 					feedback_message: "Skipoutchou ne te fait plus confiance"
 					id: "21CADD5B32E8845A"
-					permission_level: 2
-					silent: true
-					auto: "invisible"
-					type: "command"
-				}
-				{
-					command: "/tag {p} add chapitre_4"
-					feedback_message: "Chapitre 4 débloqué"
-					id: "0F5D1852DE5B468F"
 					permission_level: 2
 					silent: true
 					auto: "invisible"
