@@ -241,3 +241,26 @@ PlayerEvents.respawned(event => {
   p.persistentData.remove('atheria_colis_perdu')
   atheriaHudAction(p, 'atheria:colis', 'Le colis est resté là où tu es tombé. Tu as 20 minutes pour le reprendre, si personne passe avant toi.', 'rouge')
 })
+
+// --- une communauté (survie) : la carte n'a qu'une vingtaine de villageois, regroupés hors des villes (relevé du 25/12) ;
+// les convertir ne suffisait pas pour tout le serveur. Les gardes déjà postés dans les villes se rallient aussi : une
+// ration offerte (clic droit, ration en main) à 3 gardes différents. La conversion d'un villageois compte toujours.
+function cpRallier(p, e) {
+  if (!preuvesTache(p, PREUVES.communaute.tache)) return false
+  var deja = String(e.persistentData.getString('atheria_rallie') || '').split(',')
+  if (deja.indexOf(p.username) >= 0) { atheriaHudAction(p, 'atheria:ration', 'Ce garde est déjà avec toi. Trouve-en un autre.', 'ambre'); return false }
+  if (atheriaRetirer(p, 'atheria:ration', 1) != 1) return false
+  deja.push(p.username)
+  e.persistentData.putString('atheria_rallie', deja.filter(x => x).join(','))
+  var n = p.persistentData.getInt('atheria_gardes_recrues') + 1
+  p.persistentData.putInt('atheria_gardes_recrues', n)
+  if (n >= PREUVES.communaute.gardes) preuvesValider(p, PREUVES.communaute.tache, 'minecraft:iron_sword', 'Une communauté : 3 gardes veillent sur le village.')
+  else atheriaHudAction(p, 'minecraft:iron_sword', 'Garde rallié : ' + n + ' / ' + PREUVES.communaute.gardes + '. Il a pris ta ration.', 'vert', n / PREUVES.communaute.gardes)
+  return true
+}
+
+ItemEvents.entityInteracted(event => {
+  var p = event.player, e = event.target
+  if (!p || !e || String(e.type) != 'guardvillagers:guard' || String(event.item.id) != 'atheria:ration') return
+  if (cpRallier(p, e)) event.cancel()
+})
