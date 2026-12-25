@@ -149,7 +149,7 @@ function siegeDuree(min) {
 function atheriaSiegeCompte(server, minutes, differe) {
   var m = siegeMeta(server)
   var mn = minutes == null ? SIEGE.prepMin : minutes
-  m.fin = Date.now() + mn * 60000; m.dits = {}; m.pret = false
+  m.fin = Date.now() + mn * 60000; m.dits = {}; m.pret = false; delete m.arrete
   if (differe) m.annonce = Date.now() + differe * 1000; else delete m.annonce
   siegeMetaEcrire(server, m)
   SIEGE_VIF.abords = true
@@ -182,7 +182,9 @@ function siegeCompteAnnoncer(server, mn) {
 
 function atheriaSiegeDepuisOuverture(server) {
   var m = siegeMeta(server)
-  if (m.fin || m.joue || atheriaLiveEtat(server)) return
+  // « arrete » : Mika a arrêté le compte à rebours (/siege compte stop). Le mode du jour 1 dure 24 h : sans cette marque,
+  // la sortie de case du retardataire suivant le relançait pour 1 h 30, avec le cor, l'annonce à tous et celle du Discord.
+  if (m.fin || m.joue || m.arrete || atheriaLiveEtat(server)) return
   // 22/12 : le cor et la radio tombaient à la seconde où le nouveau joueur ouvrait les yeux dans sa case, par-dessus le
   // plan du réveil et le « Suis-le » du chien. L'annonce attend 90 s ; l'attaque reste à 1 h 30 de la sortie des cases.
   console.info('[Atheria siège] ' + atheriaSiegeCompte(server, null, 90))
@@ -194,7 +196,7 @@ function atheriaSiegeDepuisOuverture(server) {
 // comptait dans les 3 h sans PvP (atheria_pvp_debutant.js). Jamais pendant une soirée en cours.
 function atheriaSiegeRemettre(server) {
   var m = siegeMeta(server)
-  if (atheriaLiveEtat(server) || !(m.fin || m.joue || m.finie)) return false
+  if (atheriaLiveEtat(server) || !(m.fin || m.joue || m.finie || m.arrete)) return false
   siegeMetaEcrire(server, {}); SIEGE_VIF.abords = false
   console.info('[Atheria siège] essais d\'avant effacés : le compte à rebours partira à la sortie des cases')
   return true
@@ -1908,7 +1910,7 @@ ServerEvents.commandRegistry(event => {
       .executes(ctx => dire(ctx, atheriaSiegeCompte(ctx.source.server, null)))
       .then(Commands.literal('stop').executes(ctx => {
         var s = ctx.source.server, m = siegeMeta(s)
-        m.fin = 0; siegeMetaEcrire(s, m); SIEGE_VIF.abords = false
+        m.fin = 0; m.arrete = true; siegeMetaEcrire(s, m); SIEGE_VIF.abords = false
         return dire(ctx, 'Compte à rebours arrêté. Les abords de Longoni redeviennent sûrs.')
       }))
       .then(Commands.argument('minutes', Arg.INTEGER.create(event)).executes(ctx => dire(ctx, atheriaSiegeCompte(ctx.source.server, Arg.INTEGER.getResult(ctx, 'minutes'))))))
