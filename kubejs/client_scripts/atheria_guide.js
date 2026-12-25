@@ -60,7 +60,9 @@ Object.keys(ATHERIA_LIVRETS).forEach(id => {
 })
 
 // Boutons : menu pause et inventaire. Priorité la plus basse, sinon FancyMenu les retire.
-NativeEvents.onEvent('LOWEST', 'net.neoforged.neoforge.client.event.ScreenEvent$Init$Post', event => {
+// La priorité est passée en objet Java et non en texte 'LOWEST' : convertir un texte ici lance le balayage des
+// registres de KubeJS pendant le chargement des mods, et le jeu peut rester bloqué au lancement (vu le 25/12).
+NativeEvents.onEvent(Java.loadClass('net.neoforged.bus.api.EventPriority').LOWEST, 'net.neoforged.neoforge.client.event.ScreenEvent$Init$Post', event => {
   try {
     var ecran = event.getScreen()
     var nom = '' + ecran

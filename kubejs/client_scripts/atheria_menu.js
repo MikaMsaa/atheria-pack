@@ -90,7 +90,9 @@ function atheriaMenuPause(event) {
 }
 
 // Priorité la plus basse : Create ajoute son bouton pendant ce même événement
-NativeEvents.onEvent('LOWEST', 'net.neoforged.neoforge.client.event.ScreenEvent$Init$Post', event => {
+// La priorité est passée en objet Java et non en texte 'LOWEST' : convertir un texte ici lance le balayage des
+// registres de KubeJS pendant le chargement des mods, et le jeu peut rester bloqué au lancement (vu le 25/12).
+NativeEvents.onEvent(Java.loadClass('net.neoforged.bus.api.EventPriority').LOWEST, 'net.neoforged.neoforge.client.event.ScreenEvent$Init$Post', event => {
   try {
     // KubeJS interdit getClass() : le nom de la classe se lit dans le texte de l'objet
     if (ATHERIA_ECRAN_PAUSE.test('' + event.getScreen())) {
