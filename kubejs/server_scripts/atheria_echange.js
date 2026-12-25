@@ -70,6 +70,8 @@ function atheriaEchPresDuTableau(p) {
 
 function atheriaEchInterdit(stack) {
   if (ECHANGE_INTERDITS.indexOf(String(stack.id)) >= 0) return 'Les bons CAF, les clés et les badges, ça se vend pas ici.'
+  // pistolet prêté par la PAF pendant l'attaque de Longoni : repris à la fin, il se vendait 10 bons à la brocante (banc 25/12)
+  if (/atheria_pret/.test('' + stack.getComponentsPatch())) return 'Cette arme est prêtée par la PAF : elle se rend, elle se vend pas.'
   if (typeof atheriaReserveQuetes == 'function' && atheriaReserveQuetes(stack)) return 'Cette pièce vient d\'une mission : la PAF veut pas qu\'elle change de main.'
   return ''
 }
