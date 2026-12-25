@@ -18,6 +18,7 @@ var PORTAGE = {
   rayonAstuce: 6,
   lenteur: 1,                 // lenteur II
   saut: -0.12,                // force de saut retirée (0,42 au départ) : on ne grimpe plus un bloc entier d'un bond
+  execGarde: true,            // achever un allié (tir allié interdit) ou un joueur protégé est refusé ; false = comme le mod
   seulRayon: 16,              // à terre : on ne se relève seul que sans monstre à moins de 16 blocs (0 = jamais seul, toujours un secours)
   liens: {}                   // porteur (uuid) -> porté (uuid)
 }
@@ -56,6 +57,73 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingHealEvent
     var r = PORTAGE.seulRayon
     if (r > 0 && !e.level.getEntitiesWithin(AABB.of(e.x - r, e.y - r, e.z - r, e.x + r, e.y + r, e.z + r)).some(m => m.isAlive() && m.isMonster())) return
     event.setCanceled(true)
+  } catch (x) { }
+})
+
+// 25/12 : achever un joueur à terre (First Aid : accroupi 5 s, épée ou outil en main) n'est pas un coup. Ni la protection
+// des 3 premières heures (atheria_pvp_debutant.js) ni le tir allié (interdit par défaut, réglé par le chef d'alliance)
+// ne s'en mêlaient : un allié achevait son ami, n'importe qui achevait un nouvel arrivant. Le mod n'offre aucun
+// évènement à annuler, et son client peut demander l'exécution d'un coup : le serveur exige seulement que l'exécuteur
+// soit accroupi. Donc, à la fin de chaque tick, celui qui s'apprête à achever un joueur qu'il n'a pas le droit de
+// blesser est remis debout côté serveur : le mod ne compte plus rien et refuse la demande.
+// shortcut: sous un plafond de 1,5 bloc le jeu force la posture accroupie et le maintien de 5 s passe encore ; l'écran de
+// l'exécuteur montre sa jauge, seul le message dit non ; près d'un allié à terre, arme en main, on ne peut plus
+// s'accroupir (au bord d'un vide aussi). À remplacer par un contrôle dans le mod (fil des mods).
+var EXEC = { soins: { 'firstaid:bandage': 1, 'firstaid:plaster': 1, 'firstaid:defibrillator': 1, 'firstaid:adrenaline_injector': 1 }, pdm: undefined, debout: null }
+
+// la cible que First Aid retiendrait pour une exécution : même ordre des mains, même rayon, le plus proche ; sinon null
+function atheriaExecCible(server, p) {
+  var cu = PORTAGE_FA.cu, m = p.getMainHandItem(), o = p.getOffhandItem()
+  if (EXEC.soins[String(m.id)]) return null
+  if (!cu.isExecutionItem(m) && (EXEC.soins[String(o.id)] || !cu.isExecutionItem(o))) return null
+  var r = EXEC.pdm.getRescueRange(), d2 = r * r, cible = null, dim = String(p.level.dimension)
+  server.players.forEach(q => {
+    if (String(q.uuid) == String(p.uuid) || !q.isAlive() || String(q.level.dimension) != dim) return
+    var dx = q.x - p.x, dy = q.y - p.y, dz = q.z - p.z, d = dx * dx + dy * dy + dz * dz
+    if (d > d2) return
+    var modele = cu.getExistingDamageModel(q)
+    if (modele == null || !modele.canBeRescued()) return
+    d2 = d; cible = q
+  })
+  return cible
+}
+
+// la raison du refus, ou '' : les règles d'un coup entre ces deux joueurs
+function atheriaExecRefus(server, auteur, cible) {
+  if (typeof atheriaPvpBloque === 'function' && atheriaPvpBloque(cible, auteur)) {
+    var ma = atheriaPvpProtectionMin(auteur)
+    return ma > 0 ? 'Tu es encore protégé pendant ' + atheriaPvpDuree(ma) + ' : pas de combat entre joueurs.'
+      : cible.username + ' vient d\'arriver : protégé encore ' + atheriaPvpDuree(atheriaPvpProtectionMin(cible)) + '.'
+  }
+  if (typeof atheriaMemeAlliance === 'function' && atheriaMemeAlliance(auteur, cible)
+    && !(typeof atheriaAllianceTirAllie === 'function' && atheriaAllianceTirAllie(server, atheriaAlliance(auteur).id))) {
+    return 'Tu ne peux pas achever un allié. Avec un bandage en main, tu le relèves.'
+  }
+  return ''
+}
+
+NativeEvents.onEvent('net.neoforged.neoforge.event.tick.ServerTickEvent$Post', event => {
+  if (!PORTAGE.execGarde || !PORTAGE_FA.cu) return
+  try {
+    var server = event.getServer()
+    if (EXEC.pdm === undefined) {
+      EXEC.pdm = null
+      EXEC.debout = Java.loadClass('net.minecraft.world.entity.Pose').STANDING
+      EXEC.pdm = Java.loadClass('ichttt.mods.firstaid.common.damagesystem.PlayerDamageModel')
+    }
+    if (!EXEC.pdm) return
+    server.players.forEach(p => {
+      if (!p.isShiftKeyDown() && !p.isCrouching()) return
+      var cible = atheriaExecCible(server, p)
+      if (!cible) return
+      var raison = atheriaExecRefus(server, p, cible)
+      if (!raison) return
+      p.setShiftKeyDown(false)
+      p.setPose(EXEC.debout)
+      if (typeof atheriaPvpRappel === 'function') atheriaPvpRappel(p, raison)
+      // l'astuce « le porter » (toutes les 2,5 s, même bandeau) effaçait ce refus en 1 s (banc 25/12) : elle attend 4 s
+      p.persistentData.putLong('atheria_portage_astuce', Date.now() + 1500)
+    })
   } catch (x) { }
 })
 

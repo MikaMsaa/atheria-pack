@@ -23,6 +23,8 @@ var FIL = {
   appelSec: 60,
   maxJeuTicks: 6 * 3600 * 20,
   groupe: '655C988475622574',
+  // quête « Le checkpoint » : le contrôle de Rayek est personnel (Mika 2/12), voir atheriaFilEtape ('' = sans effet)
+  controle: '1B0324F1DEFCFC25',
   // étapes de l'histoire que l'on sait situer : lieu, PNJ (tag dialogue.*), sa phrase d'appel, et la consigne du zoom
   // (une ligne au centre bas de l'écran, même police et même bandeau que « Un chien t'attend devant la porte. Suis-le. »)
   etapes: {
@@ -150,12 +152,16 @@ function atheriaFilEtape(p) {
   if (!FIL.SQF || !FIL.SQF.INSTANCE) return null
   var f = FIL.SQF.INSTANCE, td = f['getOrCreateTeamData(net.minecraft.world.entity.Entity)'](p)
   if (!td) return null
-  var avance = 0, connue = null, premiere = null, principale = null, sansLieu = null
+  var avance = 0, connue = null, premiere = null, principale = null, sansLieu = null, rayek = null
+  // 25/12 : le livre est commun à l'alliance, le contrôle de Rayek non. Dès qu'un membre l'avait passé, la piste des
+  // autres partait vers la Docteure Saouda, dans l'enceinte qui leur reste fermée. Leur étape reste Rayek.
+  var sansControle = !!FIL.controle && !p.tags.contains('q_ch1_checkpoint') && !(typeof atheriaProgAncien === 'function' && atheriaProgAncien(p))
   f.getAllChapters().forEach(ch => {
     try { if (atheriaFilHex(ch.getGroup()) != FIL.groupe) return } catch (e) { return }
     var duChapitre = []
     ch.getQuests().forEach(q => {
       q.getTasksAsList().forEach(t => { if (td.isCompleted(t)) avance++ })
+      if (sansControle && !rayek && td.isCompleted(q) && atheriaFilHex(q) == FIL.controle) rayek = { quete: q, hex: FIL.controle }
       if (td.isCompleted(q) || !td.canStartTasks(q)) return
       var hex = atheriaFilHex(q)
       if (!premiere) premiere = { quete: q, hex: hex }
@@ -169,7 +175,7 @@ function atheriaFilEtape(p) {
       principale = duChapitre[0]
     }
   })
-  var e = principale || sansLieu || connue || premiere
+  var e = rayek || principale || sansLieu || connue || premiere
   if (!e) return { quete: null, hex: '', titre: '', avance: avance }
   var titre = ''
   try { titre = String(e.quete.getTitle().getString()).replace(/§./g, '') } catch (x) {}
