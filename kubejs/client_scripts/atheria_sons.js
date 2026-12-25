@@ -129,12 +129,23 @@ function atheriaSonsMenuJoue() {
 }
 // Mika 22/12 (passe finale) : la vidéo d'ouverture ou d'intro a sa propre bande son, et la musique des écrans de
 // chargement (mod atheria_accueil) finit en fondu toute seule : pendant ce temps, aucune piste ici.
-function atheriaSonsEcranMusical() {
+// Pendant une vidéo, Conditional Videos coupe lui-même tous les sons du jeu et refuse les nouveaux (VideoAudioState) :
+// une piste lancée à ce moment-là ne démarrerait jamais, d'où l'attente ici. `court` : pour l'attaque ou le rallye,
+// qui reprennent 1 s après le fondu de la musique de chargement au lieu de 7 s pour la musique de fond.
+var ATHERIA_SONS_CLASSES = {}
+function atheriaSonsClasse(nom) {
+  if (!(nom in ATHERIA_SONS_CLASSES)) { try { ATHERIA_SONS_CLASSES[nom] = Java.loadClass(nom) } catch (x) { ATHERIA_SONS_CLASSES[nom] = null } }
+  return ATHERIA_SONS_CLASSES[nom]
+}
+function atheriaSonsEcranMusical(court) {
   var e = Client.screen ? '' + Client.screen : ''
   if (/conditionalvideos|watermedia/i.test(e)) return 'video'
+  try { var cv = atheriaSonsClasse('org.mateof24.conditionalvideos.video.VideoAudioState'); if (cv && cv.shouldMuteAudio()) return 'video' } catch (x) { }
   // protegee() repasse à faux dès le début du fondu de sortie (3 s) : on attend encore 10 s (test PC 23/12)
-  try { if (Java.loadClass('fr.atheria.accueil.client.SonChargement').protegee()) ATHERIA_SONS.chargementVu = ATHERIA_SONS.tick } catch (x) { }
-  if (ATHERIA_SONS.chargementVu && ATHERIA_SONS.tick - ATHERIA_SONS.chargementVu < 200) return 'chargement'
+  var protegee = false
+  try { var sc = atheriaSonsClasse('fr.atheria.accueil.client.SonChargement'); protegee = !!(sc && sc.protegee()) } catch (x) { }
+  if (protegee) { ATHERIA_SONS.chargementVu = ATHERIA_SONS.tick; return 'chargement' }
+  if (ATHERIA_SONS.chargementVu != null && ATHERIA_SONS.tick - ATHERIA_SONS.chargementVu < (court ? 80 : 200)) return 'chargement'
   return ''
 }
 function atheriaSonsPiste(id, reglage) {
@@ -194,7 +205,7 @@ function atheriaSonsMusique(t) {
     var mm = mc.getMusicManager(), sit = mc.getSituationalMusic()
     if (sit && mm.isPlayingMusic(sit)) mm.stopPlaying()
   } catch (e) { }
-  var ecran = atheriaSonsEcranMusical()
+  var ecran = atheriaSonsEcranMusical(!!s.siege)
   if (ecran == 'video') {
     if (s.fond && sm.isActive(s.fond)) { sm.stop(s.fond); s.fond = null; s.prochainFond = t + 600 }
     if (s.piste && sm.isActive(s.piste)) { sm.stop(s.piste); s.piste = null; s.prochainePiste = t + 200 }
@@ -271,9 +282,10 @@ function atheriaSiegeJouer(nom) {
   var s = ATHERIA_SONS, q = s.siege
   if (q.inst) Client.getSoundManager().stop(q.inst)
   q.nom = nom; q.coupe = null; q.t0 = Date.now(); s.piste = null
-  // vidéo d'ouverture (l'attaque part pendant que les retardataires la regardent) ou musique de chargement (joueur qui
-  // se connecte en pleine attaque) : rien par-dessus, le morceau attend et repart après (atheriaSiegeTick)
-  if (atheriaSonsEcranMusical()) { q.inst = null; q.pause = true; return }
+  // vidéo d'ouverture (l'attaque part pendant que les retardataires la regardent) : le jeu est muet, la piste ne
+  // démarrerait pas ; musique de chargement (joueur qui se connecte en pleine attaque) : elle serait coupée net.
+  // Le morceau attend et repart après (atheriaSiegeTick).
+  if (atheriaSonsEcranMusical(true)) { q.inst = null; q.pause = true; return }
   q.inst = atheriaSonsPiste('atheria:musique.' + q.cfg.id + '.' + nom, atheriaSonsReglages().musique_live)
   console.info('[Atheria sons] ' + q.cfg.titre + ' : ' + nom)
   if (!q.inst) s.siege = null   // musique des soirées à 0 : rien
@@ -461,9 +473,9 @@ function atheriaSonsRecuMusique(event) {
   if ((/^siege_/.test(m) || (m == 'stop' && enCours == ATHERIA_SIEGE)) && atheriaSiegeDispo(ATHERIA_SIEGE)) { console.info('[Atheria sons] musique du moment : ' + m); atheriaSiegeRecu(m, event.data.contains('r') ? event.data.getDouble('r') * 1000 : null); return }
   if ((/^rallye/.test(m) || ((m == 'stop' || m == 'fin_soiree') && enCours == ATHERIA_RALLYE)) && atheriaSiegeDispo(ATHERIA_RALLYE)) { console.info('[Atheria sons] musique du moment : ' + m); atheriaRallyeRecu(m, event.data.contains('r') ? event.data.getDouble('r') * 1000 : null); return }
   // tournoi d'Angellow : une manche gagnée en finale = un coup court, la musique du combat continue dessous ;
-  // le podium : la fanfare, puis la musique du champion
+  // le podium : un cor au départ du film (son « CHAMPION D'ANGELLOW » sonne déjà à 8,6 s), puis la musique du champion
   if (m == 'tournoi_ko') { atheriaSonsSignal('tournoi_ko'); return }
-  if (m == 'tournoi_champion' && s.humeur != m) { atheriaSonsSignal('tournoi_champion'); atheriaSonsSignal('tournoi_cor') }
+  if (m == 'tournoi_champion' && s.humeur != m) atheriaSonsSignal('tournoi_cor')
   if (m == 'stop') {
     // on laisse finir la piste en cours plutôt que de la couper net
     if (s.piste) s.fin = true
@@ -488,8 +500,6 @@ function atheriaSonsRecuMusique(event) {
 NativeEvents.onEvent('net.neoforged.neoforge.client.event.sound.PlaySoundEvent', event => {
   try {
     var s = event.getSound()
-    // la vidéo a sa propre bande son (lecteur à part) : aucun son du jeu par-dessus
-    if (s != null && Client.screen && /conditionalvideos|watermedia/i.test('' + Client.screen)) { event.setSound(null); return }
     // test PC 23/12 : la musique de Spore (they_awaken) partait par-dessus Pusher. Une de nos pistes joue :
     // toute autre musique est refusée avant même de démarrer (une seule musique à la fois).
     if (s != null && String(s.getSource()).toLowerCase() == 'music' && String(s.getLocation()).indexOf('atheria:') != 0 && atheriaSonsNotreMusique()) { event.setSound(null); return }
