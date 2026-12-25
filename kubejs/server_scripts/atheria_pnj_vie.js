@@ -344,6 +344,9 @@ function vieTour(server) {
     if (st.mode == 'accueil') {
       var p = server.getPlayerList().getPlayerByName(st.qui)
       if (!p || t > st.jusqua || p.distanceToSqr(e) > 30 * 30) { st.mode = 'retour'; st.i = 0; return }
+      // une attaque ou un film a commencé pendant l'approche : il laisse le joueur et l'accueillera une fois libre (sinon son
+      // dialogue s'ouvrait à la fin de l'attaque, par-dessus la récompense ; vrai jeu 25/12)
+      if (!vieDisponible(p)) { delete st.salues[p.username]; vieArreter(e); st.mode = 'retour'; st.i = 0; return }
       var ar = f.accueil.arme
       if (ar && vieArme(p) && p.distanceToSqr(e) < 20 * 20) {
         // arme en main : il le tient en joue et attend qu'il la range
