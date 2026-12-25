@@ -15,7 +15,8 @@ var TNS = {
     cholera: { v: [[[118, 70, 160], [134, 69.5, 160]], [[130, 71.5, 160], [136, 69.5, 160]]], r: [150, 66.5, 160], quoi: 'Le patient zéro peut être n\'importe qui' },
     sabotage: { v: [[[147, 82, 119], [147, 80, 113]], [[147, 86, 119], [147, 84, 113]]], r: [147, 76, 101], quoi: 'Site A : l\'entrepôt nord. Site B : l\'entrepôt sud' },
     papiers: { v: [[[176, 73, 171], [170, 70, 166]], [[178, 80, 174], [172, 76, 168]]], r: [160, 66, 160], quoi: 'Ramasse les papiers CAF de ta victime' },
-    puff: { v: [[[171, 71, 167], [164, 68, 163]], [[169, 70, 166], [163.8, 68, 163]]], r: [159.5, 66.5, 160.5], quoi: 'Le Puff doré attend sur la place' },
+    puff: { v: [[[173, 68.6, 160.5], [166.5, 67.8, 160.5]], [[146, 68.6, 160.5], [152.5, 67.8, 160.5]], [[171, 71, 167], [164, 68, 163]]], r: [159.5, 66.5, 160.5],   // entre les pieds du château d'eau, par l'avenue
+    quoi: 'Le Puff doré attend sur la place' },
     zone: { v: [[[160, 94, 124], [160, 92, 130]], [[151.8, 100, 137.4], [153.8, 98, 143.1]]], r: [160, 66, 160], quoi: 'Le nuage de spores se resserre en 4 temps' },
     finale: { v: [[[160, 73, 176], [160, 70.5, 170]], [[160, 78, 178], [160, 74, 172]]], r: [160, 66, 160], quoi: 'Le duel d\'Angellow' }
   },
