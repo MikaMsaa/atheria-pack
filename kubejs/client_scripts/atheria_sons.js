@@ -356,11 +356,13 @@ function atheriaRallyeRecu(m, r) {
   if (m == 'rallye') return   // paddock : silence, l'intro part avec le film de la grille
   if (m == 'rallye_intro') { if (!joue || q.nom == 'fin') atheriaSiegeJouer('course'); return }
   // podium (r = ms jusqu'aux vainqueurs) : l'intro repart pour que la chute de 0:10 tombe sur les vainqueurs ;
+  // un seul équipage arrivé (r = 5,8 s) : l'intro de 10,2 s ne tient pas, l'action part seule sur les vainqueurs ;
   // rallye_podium_fin (fin du film) : le dernier coup, comme une arrivée
   if (m == 'rallye_podium') {
-    var debut = now + (r != null ? r : 14600) - (A.cartes.course[0][0] * 1000 + A.chute * A.T)
+    if (r == null) r = 14600
+    var attente = r - (A.cartes.course[0][0] * 1000 + A.chute * A.T)
     if (joue && q.nom != 'fin') sm.stop(q.inst)
-    q.inst = null; q.nom = ''; q.coupe = { t: Math.max(now, debut), vers: 'course' }
+    q.inst = null; q.nom = ''; q.coupe = attente > -300 ? { t: now + Math.max(0, attente), vers: 'course' } : { t: now + r, vers: 'boucle' }
     return
   }
   if (m == 'rallye_action') {
