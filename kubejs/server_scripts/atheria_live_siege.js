@@ -741,6 +741,22 @@ function siegeGardesGeste(ctx, liste, part, etale) {
     siegeGeste(g, c[0], c[1], Math.floor(Math.random() * (etale == null ? 30 : etale)))
   })
 }
+// podium de la victoire (atheriaSiegeFin) : la gerbe du 3e part la première, celle du 1er en dernier, au-dessus de la foule
+var SIEGE_PODIUM = [
+  { geste: 'victoire', forme: 'large_ball', couleurs: '16766720,16777130', n: 3 },        // or, 3 bouquets scintillants
+  { geste: 'sp_salut_militaire', forme: 'star', couleurs: '12632256,16777215', n: 2 },    // argent, salut de soldat
+  { geste: 'sp_grand_salut', forme: 'burst', couleurs: '13467442,9127187', n: 1 }         // bronze, grand salut
+]
+function siegePodiumGerbe(p, rang) {
+  try {
+    if (!p.isAlive()) return
+    var c = SIEGE_PODIUM[rang]
+    var f = '{LifeTime:' + (16 + 3 * rang) + ',FireworksItem:{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{flight_duration:1,explosions:[{shape:"' + c.forme + '",colors:[I;' + c.couleurs + '],has_trail:1b' + (rang == 0 ? ',has_twinkle:1b' : '') + '}]}}}}'
+    // 6 blocs au-dessus de sa tête : la gerbe éclate haut, loin des joueurs rassemblés devant la porte
+    for (var i = 0; i < c.n; i++) p.server.runCommandSilent('execute at ' + p.username + ' run summon minecraft:firework_rocket ~' + ((i - (c.n - 1) / 2) * 2) + ' ~6 ~ ' + f)
+    if (rang == 0) p.server.runCommandSilent('execute at ' + p.username + ' run particle minecraft:totem_of_undying ~ ~1 ~ 0.5 1 0.5 0.35 50 normal')
+  } catch (e) { console.error('[Atheria siège] podium : ' + e) }
+}
 var SIEGE_GESTES = {
   garde: [['sp_salut_militaire', 70], ['arme_prete', 90], ['sp_montrer_devant', 60], ['sp_longue_vue', 90], ['viser_pistolet', 90], ['regarder_au_loin', 90], ['sp_garde_combat', 80]],
   alerte: [['sp_montrer_devant', 60], ['regarder_au_loin', 80], ['sp_longue_vue', 80], ['viser_pistolet', 80], ['sp_montrer_du_doigt', 60], ['arme_prete', 80]],
@@ -1531,8 +1547,13 @@ function siegeFinDebut(ctx, victoire) {
   if (victoire) {
     siegeHabitantsFete(ctx)
     server.scheduleInTicks(150, () => siegeHabitantsFete(ctx))
+    // 25/12 (Mika : une mise en scène par place, plus la même pour les 3) : chacun son geste et sa gerbe, du bronze à l'or
     var podium = siegeClassement(ctx).slice(0, 3).map(x => x[0])
-    server.scheduleInTicks(125, () => siegeJoueurs(ctx).forEach(p => siegeGeste(p, podium.indexOf('' + p.username) >= 0 ? 'victoire' : 'sp_applaudir', 110, Math.floor(Math.random() * 10))))
+    server.scheduleInTicks(125, () => siegeJoueurs(ctx).forEach(p => {
+      var rang = podium.indexOf('' + p.username)
+      siegeGeste(p, rang < 0 ? 'sp_applaudir' : SIEGE_PODIUM[rang].geste, 110, rang < 0 ? Math.floor(Math.random() * 10) : 0)
+      if (rang >= 0) server.scheduleInTicks(10 + (2 - rang) * 20, () => siegePodiumGerbe(p, rang))
+    }))
   }
   if (typeof atheriaDiscord === 'function') {
     var top = siegeClassement(ctx).slice(0, 3).map((x, i) => (i + 1) + '. ' + x[0] + ' (' + x[1] + ' points)').join(', ')
