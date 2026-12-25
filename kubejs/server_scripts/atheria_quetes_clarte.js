@@ -178,6 +178,7 @@ function clarteObjetsRecus(q) {
 function atheriaFichesEnCours(p) {
   // pendant l'attaque de Longoni (atheria_live_siege.js) une seule voix parle : celle de l'attaque
   if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return true
+  if (typeof atheriaChmPris === 'function' && atheriaChmPris(p)) return true   // de même pendant la nuit du CHM, sur son terrain
   var t = CLARTE.fin[String(p.username)]
   return !!t && Date.now() < t + 1500
 }

@@ -135,6 +135,9 @@ ServerEvents.tick(event => {
     // équipage du rallye : la course le tient. Sa protection de 3 s ne suffisait pas : serveur ralenti, elle tombait, et les
     // pilotes pas encore passés au contrôle étaient sortis de voiture en pleine course et renvoyés au hameau (banc 23/12)
     if (typeof ralDe === 'function' && ralDe(p.username) != null) return
+    // nuit du CHM : son terrain est ouvert à tous le temps de la nuit (un nouveau venu peut prendre un camp d'un soir) ;
+    // à la fin, qui n'a pas le droit d'être là est ramené comme d'habitude
+    if (typeof atheriaChmPris === 'function' && atheriaChmPris(p)) return
     var pd = p.persistentData, fermee = null
     for (var i = 0; i < ZONES_HISTOIRE.length; i++) {
       var z = ZONES_HISTOIRE[i]

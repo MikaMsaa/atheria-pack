@@ -52,6 +52,8 @@ function atheriaPvpBloque(victime, auteur) {
   if (victime == null || auteur == null || !victime.isPlayer() || !auteur.isPlayer() || auteur == victime) return false
   // soirée « convoi de la PAF » : qui porte une caisse renonce à sa protection tant qu'il la porte
   if (victime.tags.contains('atheria_caisse_portee')) return atheriaPvpProtectionMin(auteur) > 0
+  // nuit du CHM : deux joueurs qui ont pris un camp se battent, protégés ou non (le camp et l'alliance restent épargnés par la soirée)
+  if (typeof atheriaChmCombat === 'function' && atheriaChmCombat(victime, auteur)) return false
   return atheriaPvpProtectionMin(victime) > 0 || atheriaPvpProtectionMin(auteur) > 0
 }
 
