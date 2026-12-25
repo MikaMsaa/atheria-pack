@@ -364,7 +364,7 @@ function atheriaBaseMontrer(p) {
     inst: [
       ['Infirmerie', n.infirmerie > 0 ? 1 : 0, 'Soin 2 fois plus rapide', 'minecraft:brewing_stand'],
       ['Atelier', n.atelier > 0 ? 1 : 0, 'Armure et outil réparés doucement', 'minecraft:anvil'],
-      ['Cloche', n.cloche > 0 ? 1 : 0, 'Prévient une minute avant un raid', 'minecraft:bell']
+      ['Cloche', n.cloche > 0 ? 1 : 0, 'Prévient 1 minute avant un raid', 'minecraft:bell']
     ],
     bonus: [0, 1, 2, 3, 4].map(i => [Math.round(BASE.faim[i] * 100), Math.round(BASE.soif[i] * 100), BASE.soinTicks[i] ? Math.round(BASE.soinTicks[i] / 20) : 0]),
     essence: etat.niveau >= 3 ? (etat.carburant ? Math.max(1, Math.round(reste / 3600000)) : 0) : -1, essenceMax: Math.round(BASE.carburant.dureeMs / 3600000),
@@ -456,7 +456,7 @@ function atheriaRaidLancer(p, etat, force) {
     // la cloche sonne une minute avant : le temps de se préparer
     raid.debut = Date.now() + 60000
     server.runCommandSilent('playsound minecraft:block.bell.use block @a[x=' + etat.lit.x + ',y=' + etat.lit.y + ',z=' + etat.lit.z + ',distance=..64] ' + etat.lit.x + ' ' + etat.lit.y + ' ' + etat.lit.z + ' 3 0.8')
-    atheriaRaidPresents(server, etat.lit).forEach(q => atheriaHudBanniere(q, 'danger', 'La cloche sonne', 'Raid dans une minute',
+    atheriaRaidPresents(server, etat.lit).forEach(q => atheriaHudBanniere(q, 'danger', 'La cloche sonne', 'Raid dans 1 minute',
       'Des infectés arrivent par ' + pt.cote + '. Préparez-vous : chaque survivant présent sera payé.'))
     server.scheduleInTicks(1200, () => { if (!raid.fini) atheriaRaidVague(server, raid) })
     return true

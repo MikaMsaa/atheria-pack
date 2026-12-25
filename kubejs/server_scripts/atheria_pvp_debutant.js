@@ -86,7 +86,13 @@ ServerEvents.tick(event => {
     // partent avec le compte à rebours de l'attaque (préparation et attaque comprises) : plus de pause une fois qu'il est lancé
     if (p.tags.contains('atheria_ouverture_retenu') && !atheriaPvpCompteParti(server)) p.persistentData.putInt('atheria_pvp_attente', p.persistentData.getInt('atheria_pvp_attente') + 200)
     if (p.persistentData.getBoolean('atheria_pvp_libre')) return
-    if (atheriaPvpProtectionMin(p) > 0) return
+    var min = atheriaPvpProtectionMin(p)
+    // 25/12 : prévenu 15 minutes avant, le temps de rentrer ou de rejoindre une alliance (la fin tombait sans préavis, en pleine route)
+    if (min > 0 && min <= 15 && !p.persistentData.getBoolean('atheria_pvp_avis')) {
+      p.persistentData.putBoolean('atheria_pvp_avis', true)
+      atheriaHudAction(p, 'minecraft:shield', 'Ta protection de nouvel arrivant finit dans ' + min + ' minutes de jeu : ensuite, les autres joueurs pourront t\'attaquer.', 'ambre')
+    }
+    if (min > 0) return
     p.persistentData.putBoolean('atheria_pvp_libre', true)
     atheriaHudBanniere(p, 'danger', 'Fin de la protection', 'Les autres survivants', 'Tes ' + PVP_DEBUT.heures + ' premières heures sont passées. À partir de maintenant, les autres joueurs peuvent t\'attaquer, et toi aussi.')
   })

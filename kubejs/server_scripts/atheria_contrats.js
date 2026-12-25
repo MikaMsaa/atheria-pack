@@ -116,7 +116,8 @@ function atheriaContratsAfficher(p) {
     if (typeof MISSIONS !== 'undefined') semaine = { bons: MISSIONS.bons, xp: MISSIONS.xp, bonus: MISSIONS.bonus,
       fin: 7 * 86400000 - ((maintenant + 3 * 86400000) % (7 * 86400000)) }
     atheriaHud(p, { t: 'ecran', genre: 'contrats', json: JSON.stringify({
-      liste: liste, recompense: CONTRATS.recompense[etat.stade], bonus: CONTRATS.bonus,
+      // 25/12 : la paie affichée est celle qui sera versée (semaine « radio » +50 %, compétence +2), plus la paie de base
+      liste: liste, recompense: Math.round(CONTRATS.recompense[etat.stade] * (atheriaSemaine() == 'radio' ? 1.5 : 1)) + (p.tags.contains('skill_debrouille_2') ? 2 : 0), bonus: CONTRATS.bonus,
       minuit: 86400000 - (maintenant % 86400000), x: p.x, z: p.z, semaine: semaine
     }) })
     return 1

@@ -114,6 +114,9 @@ function atheriaAoAvancer(p, cle, n) {
       change = true
       if (c.n >= c.but) {
         c.fini = true
+        // 25/12 : payé à ceux qui sont membres ce jour-là. Sans cette liste, qui rejoignait l'alliance après coup touchait
+        // les contrats déjà remplis, et les retouchait en passant d'une alliance à l'autre.
+        c.m = eq.membres.slice()
         if (typeof atheriaRenommee === 'function') atheriaRenommee(server, eq.id, eq.nom, 'contrat')
         eq.membres.forEach(u => {
           var q = server.getPlayerList().getPlayer(Java.loadClass('java.util.UUID').fromString(u))
@@ -136,7 +139,7 @@ function atheriaAoPayer(server, e, eq) {
   eq.membres.forEach(u => {
     var q = server.getPlayerList().getPlayer(Java.loadClass('java.util.UUID').fromString(u))
     if (!q) return
-    var deja = f.payes[u] || 0, finis = f.c.filter(c => c.fini).length
+    var deja = f.payes[u] || 0, finis = f.c.filter(c => c.fini && (!c.m || c.m.indexOf(u) >= 0)).length
     if (finis > deja) {
       atheriaEcoDonner(q, (finis - deja) * ALLIANCE_OBJ.bons, 'alliance_contrat')
       f.payes[u] = finis
