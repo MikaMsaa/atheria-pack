@@ -159,7 +159,7 @@ function atheriaSonsHeure(h, a, b) { return a <= b ? (h >= a && h < b) : (h >= a
 
 function atheriaSonsIle(t, p) {
   var s = ATHERIA_SONS, z = s.zone, lvl = Client.level, B = ATHERIA_SONS_BASE
-  if (z == 'rouge' || z == 'gaz' || p.y < 50) return
+  if (z == 'rouge' || z == 'gaz' || p.y < 50 || s.horsIle) return
   var vol = atheriaSonsReglages().accents
   if (lvl.isRaining()) {
     // à l'abri sous la pluie : quelques gouttes qui tombent du toit, tout près
@@ -441,12 +441,17 @@ ClientEvents.tick(event => {
   var mc = Client, s = ATHERIA_SONS
   if (!mc.player || !mc.level) {
     if (s.fond || s.piste || s.siege) { try { if (s.fond) mc.getSoundManager().stop(s.fond); if (s.piste) mc.getSoundManager().stop(s.piste); if (s.siege && s.siege.inst) mc.getSoundManager().stop(s.siege.inst) } catch (e) { } }
-    s.siege = null; ATHERIA_SIEGE.dispo = null; ATHERIA_RALLYE.dispo = null; s.monde = null; s.mondeChange = null; s.videoVue = null
+    s.siege = null; ATHERIA_SIEGE.dispo = null; ATHERIA_RALLYE.dispo = null; s.monde = null; s.mondeChange = null; s.videoVue = null; s.horsIle = false
     s.zone = ''; s.humeur = ''; s.piste = null; s.fin = false; s.fond = null; s.prochainFond = s.tick + ATHERIA_SONS_BASE.fondPremier; s.prochainIle = s.tick + 600
     return
   }
   var t = ++s.tick
-  if (s.monde !== mc.level) { if (s.monde) s.mondeChange = t; s.monde = mc.level }
+  if (s.monde !== mc.level) {
+    if (s.monde) s.mondeChange = t
+    s.monde = mc.level
+    // la vie de l'île (chiens, roussettes, gouttes du toit) ne s'entend que sur l'île, pas dans l'arène du tournoi
+    try { var dim = '' + mc.level.dimension; if (!/^[a-z0-9_.-]+:[a-z0-9_.\/-]+$/.test(dim)) dim = '' + mc.level.dimension().location(); s.horsIle = dim != 'minecraft:overworld' } catch (e) { s.horsIle = false }
+  }
   if (t % 20 == 0) {
     var p = mc.player
     s.dedans = !mc.level.canSeeSky(p.blockPosition().above())
