@@ -107,12 +107,11 @@ function clartePourquoi(q, plusieurs) {
 
 // Ce qu'il a reçu. Les récompenses se réclament toutes seules (data.snbt : default_autoclaim_rewards).
 function clarteRecu(q, server) {
-  var recu = [], objets = false
+  var recu = []
   q.getRewards().forEach(r => {
     var type = ''
     try { type = String(r.getType().getTypeForNBT()) } catch (e) {}
     if (type == 'item') {
-      objets = true
       var n = 1, nom = ''
       try { n = Number(r.getCount()) } catch (e) {}
       try { nom = clarteObjet(r.getItem()) } catch (e) {}
@@ -135,8 +134,7 @@ function clarteRecu(q, server) {
   })
   if (!recu.length) return ''
   if (recu.length > 4) recu = recu.slice(0, 4).concat(['…'])
-  // une réputation ou de l'expérience seule ne va pas dans l'inventaire
-  return 'Reçu : ' + recu.join(', ') + (objets ? ' (dans ton inventaire, ou à tes pieds s\'il est plein).' : '.')
+  return 'Reçu : ' + recu.join(', ') + ' (dans ton inventaire, ou à tes pieds s\'il est plein).'
 }
 
 // 7/12 (joueurs qui lisent peu) : les objets reçus, pour les dessiner en grand sous la page (« id*n;… », 4 au plus)
