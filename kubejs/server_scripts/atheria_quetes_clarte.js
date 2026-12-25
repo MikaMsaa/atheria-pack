@@ -96,7 +96,7 @@ function clartePourquoi(q, plusieurs) {
     // essai du chapitre 3 (25/12) : les titres de lieu sont souvent un verbe (« Atteindre la tour du relais », « Trouver
     // le lieu ») et la page disait « tu es passé par atteindre la tour du relais »
     else if (type == 'structure') raisons.push(!titre ? 'tu es passé par le lieu demandé' : /^\S+(er|ir|re)\b/i.test(titre) ? titre.charAt(0).toLowerCase() + titre.slice(1) + ' : fait' : 'tu es passé par ' + titre.charAt(0).toLowerCase() + titre.slice(1))
-    else if (type == 'biome') raisons.push('tu es entré dans ' + (titre || 'la zone demandée'))
+    else if (type == 'biome') raisons.push(!titre ? 'tu es entré dans la zone demandée' : /^\S+(er|ir|re)\b/i.test(titre) ? titre.charAt(0).toLowerCase() + titre.slice(1) + ' : fait' : 'tu as traversé ' + titre.charAt(0).toLowerCase() + titre.slice(1))
     else if (type == 'stat') raisons.push('ta statistique a atteint le seuil (' + titre + ')')
     // case validée par un PNJ (« Prévenir Kamel », remise en main propre) : la page disait « coché dans le livre »
     else if (type == 'checkmark') raisons.push(titre && typeof remisesQuetesManuelles === 'function' && remisesQuetesManuelles()[String(q.getCodeString())] ? titre.charAt(0).toLowerCase() + titre.slice(1) + ' : fait' : 'coché dans le livre')
