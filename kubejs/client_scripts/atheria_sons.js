@@ -43,9 +43,9 @@ var ATHERIA_SONS_BASE = {
   moments: {
     siege_debut: [true, 400, 900], siege_vagues: [true, 400, 900], siege_repit: [true, 200, 400], siege_boss: [true, 200, 400], siege_victoire: [false], siege_defaite: [false],
     horde: [true, 600, 1200], lune_sang: [false], chapitre: [false], premiere_nuit: [true, 1200, 2400],
-    rallye: [true, 200, 400], tournoi: [true, 600, 1200], chm: [true, 400, 900], chm_hajar: [true, 200, 400], action: [true, 1200, 2400], calme_soiree: [true, 1200, 2400], fin_soiree: [false]
+    rallye: [true, 200, 400], tournoi: [true, 200, 400], tournoi_duel: [true, 20, 40], tournoi_mort_subite: [true, 20, 40], tournoi_champion: [false], chm: [true, 400, 900], chm_hajar: [true, 200, 400], action: [true, 1200, 2400], calme_soiree: [true, 1200, 2400], fin_soiree: [false]
   },
-  prioritaires: ['siege_boss', 'siege_victoire', 'siege_defaite', 'horde', 'lune_sang', 'chapitre', 'chm_hajar'],
+  prioritaires: ['tournoi', 'tournoi_duel', 'tournoi_mort_subite', 'tournoi_champion', 'siege_boss', 'siege_victoire', 'siege_defaite', 'horde', 'lune_sang', 'chapitre', 'chm_hajar'],
   // anciens noms envoyés par les scripts de soirée
   alias: { tension: 'action', calme: 'calme_soiree', course: 'rallye', fin: 'fin_soiree' },
   fondSilenceMin: 2400, fondSilenceMax: 6000, fondPremier: 600,
@@ -324,7 +324,7 @@ function atheriaSiegeRecu(m, corne) {
   if (action) q.coupe = { t: atheriaSiegeCoupe(1, now + 100, null) || now, vers: 'defaite' }
   else { if (joue && q.nom != 'victoire' && q.nom != 'defaite') sm.stop(q.inst); if (!joue || (q.nom != 'victoire' && q.nom != 'defaite')) { s.siege = null; s.humeur = '' } }
 }
-function atheriaRallyeRecu(m) {
+function atheriaRallyeRecu(m, r) {
   var s = ATHERIA_SONS, sm = Client.getSoundManager(), now = Date.now(), A = ATHERIA_RALLYE
   if (s.fond && sm.isActive(s.fond)) { sm.stop(s.fond); s.fond = null }
   if (s.piste && sm.isActive(s.piste)) { sm.stop(s.piste); s.piste = null }
@@ -335,6 +335,14 @@ function atheriaRallyeRecu(m) {
   s.humeur = m
   if (m == 'rallye') return   // paddock : silence, l'intro part avec le film de la grille
   if (m == 'rallye_intro') { if (!joue || q.nom == 'fin') atheriaSiegeJouer('course'); return }
+  // podium (r = ms jusqu'aux vainqueurs) : l'intro repart pour que la chute de 0:10 tombe sur les vainqueurs ;
+  // rallye_podium_fin (fin du film) : le dernier coup, comme une arrivée
+  if (m == 'rallye_podium') {
+    var debut = now + (r != null ? r : 14600) - (A.cartes.course[0][0] * 1000 + A.chute * A.T)
+    if (joue && q.nom != 'fin') sm.stop(q.inst)
+    q.inst = null; q.nom = ''; q.coupe = { t: Math.max(now, debut), vers: 'course' }
+    return
+  }
   if (m == 'rallye_action') {
     // l'intro tombe d'elle-même sur 0:10 ; si elle n'y est pas (serveur qui rame, joueur qui revient), l'action part là
     var chute = q.nom == 'course' ? q.t0 + A.cartes.course[0][0] * 1000 + A.chute * A.T : 0
@@ -451,7 +459,11 @@ function atheriaSonsRecuMusique(event) {
   m = ATHERIA_SONS_BASE.alias[m] || m
   var enCours = s.siege ? s.siege.cfg : null
   if ((/^siege_/.test(m) || (m == 'stop' && enCours == ATHERIA_SIEGE)) && atheriaSiegeDispo(ATHERIA_SIEGE)) { console.info('[Atheria sons] musique du moment : ' + m); atheriaSiegeRecu(m, event.data.contains('r') ? event.data.getDouble('r') * 1000 : null); return }
-  if ((/^rallye/.test(m) || ((m == 'stop' || m == 'fin_soiree') && enCours == ATHERIA_RALLYE)) && atheriaSiegeDispo(ATHERIA_RALLYE)) { console.info('[Atheria sons] musique du moment : ' + m); atheriaRallyeRecu(m); return }
+  if ((/^rallye/.test(m) || ((m == 'stop' || m == 'fin_soiree') && enCours == ATHERIA_RALLYE)) && atheriaSiegeDispo(ATHERIA_RALLYE)) { console.info('[Atheria sons] musique du moment : ' + m); atheriaRallyeRecu(m, event.data.contains('r') ? event.data.getDouble('r') * 1000 : null); return }
+  // tournoi d'Angellow : une manche gagnée en finale = un coup court, la musique du combat continue dessous ;
+  // le podium : la fanfare, puis la musique du champion
+  if (m == 'tournoi_ko') { atheriaSonsSignal('tournoi_ko'); return }
+  if (m == 'tournoi_champion' && s.humeur != m) { atheriaSonsSignal('tournoi_champion'); atheriaSonsSignal('tournoi_cor') }
   if (m == 'stop') {
     // on laisse finir la piste en cours plutôt que de la couper net
     if (s.piste) s.fin = true
@@ -464,10 +476,10 @@ function atheriaSonsRecuMusique(event) {
   // une fin (victoire, fin de soirée) attend la fin de la piste en cours au lieu de la couper ; un autre moment la remplace
   if (!boucle && s.piste && Client.getSoundManager().isActive(s.piste) && (m == 'fin_soiree')) { s.fin = true; return }
   // un moment fort (boss, horde, lune, fin d'attaque) coupe la piste en cours ; sinon elle finit et la suivante suit le moment
-  var actif = s.piste && Client.getSoundManager().isActive(s.piste)
-  if (actif && ATHERIA_SONS_BASE.prioritaires.indexOf(m) >= 0) { Client.getSoundManager().stop(s.piste); s.piste = null; actif = false }
+  var actif = s.piste && Client.getSoundManager().isActive(s.piste), fort = ATHERIA_SONS_BASE.prioritaires.indexOf(m) >= 0
+  if (actif && fort) { Client.getSoundManager().stop(s.piste); s.piste = null; actif = false }
   s.humeur = m; s.fin = false
-  if (!actif) { s.piste = null; s.prochainePiste = s.tick + 40 }
+  if (!actif) { s.piste = null; s.prochainePiste = s.tick + (fort ? 2 : 40) }   // moment fort (« COMBAT ! ») : la piste part sur le coup
 }
 
 // Mika 6/12 : « les zombies ne spawnent pas dans les zones sûres mais on entend quand même leurs sons ». Les cris

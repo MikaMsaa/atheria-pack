@@ -826,19 +826,14 @@
  "musique.evt.tournoi": {
   "sounds": [
    {
-    "name": "minecraft:records/precipice",
+    "name": "minecraft:records/otherside",
     "stream": true,
-    "volume": 0.61
+    "volume": 0.65
    },
    {
-    "name": "minecraft:music/game/nether/nether_wastes/rubedo",
+    "name": "minecraft:music/game/featherfall",
     "stream": true,
-    "volume": 0.69
-   },
-   {
-    "name": "minecraft:records/creator",
-    "stream": true,
-    "volume": 0.57
+    "volume": 0.44
    }
   ]
  },
@@ -1098,6 +1093,66 @@
    {
     "name": "atheria:musique/rallye/rallye_fin",
     "stream": true
+   }
+  ]
+ },
+ "musique.evt.tournoi_duel": {
+  "sounds": [
+   {
+    "name": "minecraft:records/precipice",
+    "stream": true,
+    "volume": 0.61
+   },
+   {
+    "name": "minecraft:music/game/nether/nether_wastes/rubedo",
+    "stream": true,
+    "volume": 0.69
+   }
+  ]
+ },
+ "musique.evt.tournoi_mort_subite": {
+  "sounds": [
+   {
+    "name": "minecraft:music/game/nether/crimson_forest/chrysopoeia",
+    "stream": true,
+    "volume": 0.63
+   }
+  ]
+ },
+ "musique.evt.tournoi_champion": {
+  "sounds": [
+   {
+    "name": "minecraft:records/creator",
+    "stream": true,
+    "volume": 0.57
+   }
+  ]
+ },
+ "signal.tournoi_ko": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.lightning_bolt.impact",
+    "type": "event",
+    "volume": 0.5,
+    "pitch": 0.8
+   }
+  ]
+ },
+ "signal.tournoi_champion": {
+  "sounds": [
+   {
+    "name": "minecraft:ui.toast.challenge_complete",
+    "type": "event",
+    "volume": 0.8
+   }
+  ]
+ },
+ "signal.tournoi_cor": {
+  "sounds": [
+   {
+    "name": "minecraft:item.goat_horn.sound.0",
+    "type": "event",
+    "volume": 0.45
    }
   ]
  }
