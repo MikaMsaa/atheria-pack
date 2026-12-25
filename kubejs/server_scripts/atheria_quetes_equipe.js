@@ -189,7 +189,7 @@ function atheriaEquipeUnir(fiche, joueurs) {
           // choix contraire à celui de l'alliance : retiré, le joueur est prévenu
           p.removeTag(t)
           var grp = EQUIPE.groupes.filter(x => x[0] == g)[0]
-          atheriaEquipeDire(p, 'ton alliance a déjà fait ' + grp[1] + ' : ' + (EQUIPE.noms[fiche.x[g]] || fiche.x[g]) + '. Ton choix personnel ne compte plus.')
+          atheriaEquipeDire(p, grp[1] + ', c\'est déjà décidé : ' + (EQUIPE.noms[fiche.x[g]] || fiche.x[g]) + '. Ton choix personnel ne compte plus.')
           return
         }
       }

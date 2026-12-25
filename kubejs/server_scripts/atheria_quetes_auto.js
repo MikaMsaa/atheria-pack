@@ -157,6 +157,16 @@ function qautoLotComplet(td, q, sources) {
   return ok
 }
 
+// sur le lieu de livraison avec une partie seulement du lot : un rappel, au plus une fois par minute
+function qautoLotDire(p, q) {
+  var t = Date.now()
+  if (t - p.persistentData.getLong('atheria_lot_dit') < 60000 || typeof atheriaHudAction !== 'function') return
+  p.persistentData.putLong('atheria_lot_dit', t)
+  var titre = ''
+  try { titre = String(q.getTitle().getString()).replace(/§./g, '') } catch (e) { }
+  atheriaHudAction(p, 'minecraft:bundle', '« ' + titre + ' » : rien ne part tant qu\'une seule personne ne porte pas tout le lot.', 'ambre')
+}
+
 function qautoJoueur(p) {
   var J = qautoJ(), td = J.TD.get(p)
   if (!td || td.isLocked()) return
@@ -174,7 +184,11 @@ function qautoJoueur(p) {
     sources.forEach(x => { if (!x.pile.isEmpty() && (t.test(x.pile) || (aussi && String(x.pile.id) === aussi))) dispo += x.pile.getCount() })
     if (dispo <= 0) return
     if (t.consumesResources()) {
-      if (QAUTO.courantsEnUneFois && qautoMatiere(t) && !qautoLotComplet(td, q, sources)) return
+      if (QAUTO.courantsEnUneFois && qautoMatiere(t) && !qautoLotComplet(td, q, sources)) {
+        // essai du chapitre 5 (25/12) : 2 alliés se partagent le lot de la barge, rien ne part au quai et rien ne dit pourquoi
+        if (lieu) qautoLotDire(p, q)
+        return
+      }
       var prendre = Math.min(dispo, reste), pris = 0, nom = ''
       for (var i = 0; i < sources.length && pris < prendre; i++) {
         var x = sources[i]
