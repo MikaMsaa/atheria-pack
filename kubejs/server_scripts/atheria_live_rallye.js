@@ -6,7 +6,7 @@
 //  1. annonce radio 30 min avant. À l'heure, le paddock ouvre à la porte du district : des voitures prêtées attendent sur la
 //     grille, une étiquette au-dessus de chacune. On choisit en montant dedans : au volant on est pilote, sur un autre
 //     siège on est équipier. /rallye conduit au paddock depuis n'importe où (et on retrouve sa place à la fin) ;
-//  2. après 4 minutes (ou 20 s une fois tout le monde assis), tirage au sort de la grille, 3, 2, 1, départ ;
+//  2. après 4 minutes (ou 20 s une fois tout le monde assis), la grille (les moins rapides devant), 3, 2, 1, départ ;
 //  3. la course : quatre portes à passer dans l'ordre, bonus et pièges (atheria_rallye_bonus.js) ;
 //  4. arrivée au carrefour de Coconi. La course s'arrête quand tous sont arrivés, ou 3 minutes après le premier ;
 //  5. podium, puis chacun est ramené là où il était, les voitures sont retirées et la route est remise en état.
@@ -33,7 +33,7 @@ var RALLYE = {
   // le vert tombe sur le 16e temps, là où l'action commence (10 218 ms). Chaque valeur = le temps du morceau + 30 ms (le
   // son met 20 à 40 ms à démarrer chez le joueur) - 25 ms (le serveur agit au premier tick qui suit, soit 0 à 50 ms plus
   // tard). Mesuré sur le banc le 23/12 : feux et vert à moins de 45 ms de leur temps.
-  introSansFilmMs: 1500,  // sans le film de la grille, l'introduction part 1,5 s après le tirage
+  introSansFilmMs: 1500,  // sans le film de la grille, l'introduction part 1,5 s après la mise en grille
   feuxMs: [3905, 5170, 6435, 7695, 8960], vertMs: 10225,
   apresPremierSec: 180,   // la course s'arrête 3 min après le premier arrivé
   courseMaxSec: 1800,
@@ -49,14 +49,18 @@ var RALLYE = {
   absenceSec: 240, relaisSec: 10,
   antiDerive: 3,          // gain de vitesse permis en virage (blocs par seconde, chaque seconde)
   portes: ['Porte du district de Longoni', 'Station Total', 'Péage de Bacar', 'Camp de la RN1', 'Carrefour de Coconi'],
-  ordre: ['valkyrie', 'evija', 'pantera', '037stradale', 'citadel', 'rangerover'],
+  // Du modèle le moins rapide au plus rapide sur l'ensemble du parcours (course à 12 voitures du banc, même pilotage
+  // pour toutes, 25/12 : Range Rover 425 s, 037 419, Evija 412, Citadel 407, Pantera 406, Valkyrie 404). C'est l'ordre du
+  // paddock et celui de la grille : les moins rapides partent devant (Mika, 25/12 : les plus rapides devant et les plus
+  // lentes derrière, « ce n'est pas équilibré »).
+  ordre: ['rangerover', '037stradale', 'evija', 'citadel', 'pantera', 'valkyrie'],
   // Les sportives du catalogue (décision du 21/12 : les plus belles parmi celles qui tiennent tout le parcours, mesurées
   // sur le banc). Chacune garde son moteur d'origine. plafond : vitesse de pointe (blocs par seconde) ; aide : coup de
   // pouce au-delà de la vitesse « aideDes » ; stock : bonus en réserve ; duree : part de la durée des pièges subis ; don : un bonus offert
   // toutes les « don » secondes ; pack : le paquet de véhicules du modèle. Peintures unies seulement.
   modeles: {
     valkyrie: { nom: 'Valkyrie', pack: 'svmp', places: 2, plafond: 27.4, aide: 3, aideDes: 15, stock: 1, duree: 1, don: 0, subs: ['hred', 'iblue', 'plime', 'corange', 'qblue', 'sgreen'],
-      plus: 'la plus rapide en pointe', moins: '1 seul bonus en réserve' },
+      plus: 'la plus rapide en pointe', moins: '1 seul bonus en réserve, part derrière' },
     evija: { nom: 'Evija', pack: 'svmp', places: 2, plafond: 24.9, aide: 0, stock: 2, duree: 1, don: 0, subs: ['lblue', 'awhite', 'ared', 'lgold', 'cblack', 'agreen'],
       plus: 'électrique, la relance la plus vive', moins: 'la moins rapide en pointe' },
     pantera: { nom: 'Pantera', pack: 'svmp', places: 2, plafond: 27.0, aide: 5.2, aideDes: 12, stock: 3, duree: 1, don: 0, subs: ['fyellow', 'fred', 'lblue', 'agray', 'lgold', 'brick'],
@@ -66,7 +70,7 @@ var RALLYE = {
     citadel: { nom: 'Citadel', pack: 'svmp', places: 2, plafond: 26.8, aide: 1.5, aideDes: 16, stock: 2, duree: 1, don: 45, subs: ['vbull', 'rred', 'rblue', 'mcyan', 'bsun', 'bromberry'],
       plus: 'un bonus offert toutes les 45 secondes', moins: 'un peu moins rapide en pointe' },
     rangerover: { nom: 'Range Rover', pack: 'svmp', places: 4, plafond: 27.0, aide: 10, aideDes: 3, stock: 2, duree: 1, don: 0, subs: ['ogreen', 'dblue', 'pred', 'asilver', 'black', 'orange'],
-      plus: '4 places, le seul pour un équipage complet', moins: 'le plus lent, et large pour les voies du péage de Bacar' }
+      plus: '4 places, le seul pour un équipage complet, part devant', moins: 'le plus lent, et large pour les voies du péage de Bacar' }
   },
   // passages ouverts le temps de l'épreuve : x1, y1, z1, x2, y2, z2
   ouvertures: [
@@ -607,8 +611,10 @@ function ralVersGrille(ctx, s) {
     return
   }
   ralCielClair(server)
-  // tirage au sort de la grille
+  // la grille : les modèles les moins rapides devant (RALLYE.ordre), tirage au sort entre voitures du même modèle
   for (var i = equipages.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), tmp = equipages[i]; equipages[i] = equipages[j]; equipages[j] = tmp }
+  equipages.forEach((q, k) => { q.grille = RALLYE.ordre.indexOf(q.modele) * 100 + k })
+  equipages.sort((a, b) => a.grille - b.grille)
   // les cases libres d'abord, dans l'ordre ; une case gênée par un véhicule étranger ne sert que s'il n'en reste plus
   var cases = [], genees = []
   for (var n = 0; n < RALLYE.voituresMax; n++) (ralCaseLibre(server, n) ? cases : genees).push(n)
@@ -623,7 +629,7 @@ function ralVersGrille(ctx, s) {
     rmtsPhares(v, true)
     if (!q.aPilote) { var p = ralJoueur(server, q.membres[0]); if (p) rmtsAsseoir(v, p, 0) }
     // avec le spectacle, le film de la grille part tout de suite : la place est dite après lui, juste avant les feux
-    if (typeof rspGrille !== 'function') ralBanniere(server, q, 'Équipage n° ' + q.n, 'Tirage de la grille : ' + (rang + 1) + (rang ? 'e' : 're') + ' place sur ' + equipages.length + '. Pilote : ' + q.membres[0] + '.')
+    if (typeof rspGrille !== 'function') ralBanniere(server, q, 'Équipage n° ' + q.n, 'Grille : ' + (rang + 1) + (rang ? 'e' : 're') + ' place sur ' + equipages.length + ', les moins rapides devant. Pilote : ' + q.membres[0] + '.')
   })
   RAL.phase = 'grille'
   RAL.nbGrille = equipages.length
@@ -635,7 +641,7 @@ function ralVersGrille(ctx, s) {
   RAL.introDit = false
   ralLots('grille', ctx, equipages, avant)
   RAL.feux = 0
-  ralRadio(server, equipages.length + (equipages.length > 1 ? ' équipages' : ' équipage') + ' sur la grille. Départ dans quelques secondes.')
+  ralRadio(server, equipages.length + (equipages.length > 1 ? ' équipages' : ' équipage') + ' sur la grille, les voitures les moins rapides devant. Départ dans quelques secondes.')
 }
 
 // Route sèche pour toute l'épreuve : sous la pluie les voitures glissent dans les épingles. Une tempête de cendres en
