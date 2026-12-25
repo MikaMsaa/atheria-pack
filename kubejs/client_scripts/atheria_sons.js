@@ -141,6 +141,7 @@ function atheriaSonsEcranMusical(court) {
   var e = Client.screen ? '' + Client.screen : ''
   if (/conditionalvideos|watermedia/i.test(e)) return 'video'
   try { var cv = atheriaSonsClasse('org.mateof24.conditionalvideos.video.VideoAudioState'); if (cv && cv.shouldMuteAudio()) return 'video' } catch (x) { }
+  try { if (Client.options.getSoundSourceVolume(atheriaSonsClasse('net.minecraft.sounds.SoundSource').MUSIC) <= 0) return 'video' } catch (x) { }
   // protegee() repasse à faux dès le début du fondu de sortie (3 s) : on attend encore 10 s (test PC 23/12)
   var protegee = false
   try { var sc = atheriaSonsClasse('fr.atheria.accueil.client.SonChargement'); protegee = !!(sc && sc.protegee()) } catch (x) { }
@@ -203,7 +204,7 @@ function atheriaSonsMusique(t) {
   // la musique de situation du jeu (boss, etc.) se tait : c'est ce script qui la remplace
   try {
     var mm = mc.getMusicManager(), sit = mc.getSituationalMusic()
-    if (sit && mm.isPlayingMusic(sit)) mm.stopPlaying()
+    if (sit && mm.isPlayingMusic(sit)) sm.stop(sit.getEvent().value().getLocation(), atheriaSonsClasse('net.minecraft.sounds.SoundSource').MUSIC)
   } catch (e) { }
   var ecran = atheriaSonsEcranMusical(!!s.siege)
   if (ecran == 'video') {
@@ -229,6 +230,7 @@ function atheriaSonsMusique(t) {
   if (s.piste) {
     // piste finie : pause avant la suivante ; un moment qui ne boucle pas, ou la fin demandée : retour à la musique de fond
     s.piste = null
+    s.coupee = [t, s.humeur, s.fin]   // pour le changement de monde, vu un tick plus tard (voir ClientEvents.tick)
     // coupée par un changement de monde (Minecraft coupe alors tous les sons ; tournoi : entrée dans l'arène, retour
     // chez soi à la fin) : elle repart 2 s après ; si la fin était demandée, c'est la musique de fin de soirée
     if (s.mondeChange != null && t - s.mondeChange < 100) {
@@ -301,7 +303,8 @@ function atheriaSiegeJouer(nom) {
   if (atheriaSonsEcranMusical(true)) { q.inst = null; q.pause = true; return }
   q.inst = atheriaSonsPiste('atheria:musique.' + q.cfg.id + '.' + nom, atheriaSonsReglages().musique_live)
   console.info('[Atheria sons] ' + q.cfg.titre + ' : ' + nom)
-  if (!q.inst) s.siege = null   // musique des soirées à 0 : rien
+  if (!q.inst) { s.siege = null; return }   // musique des soirées à 0 : rien
+  q.muet = !Client.getSoundManager().isActive(q.inst)   // refusée par le moteur (son à 0, fenêtre réduite) : le fichier n'y est pour rien
 }
 // instants (ms) du fichier en cours où tombe le temps de rang `rang` dans la mesure (0 = le premier, 1 = le deuxième),
 // hors calme et montée du répit ; le plus proche de `cible` (ou le premier) parmi ceux d'après `apres`
@@ -396,6 +399,7 @@ function atheriaSiegeTick(t) {
   // fichier illisible. Un nouvel essai ; s'il s'arrête encore, le fichier est en cause : anciennes pistes.
   if (q.inst && now - q.t0 < 2000) {
     if (!q.essais) { atheriaSiegeJouer(q.nom); return }
+    if (q.muet) { s.siege = null; return }   // anciennes pistes pour ce moment seulement : le moment suivant du serveur réessaie
     console.warn('[Atheria sons] ' + q.cfg.titre + ' : ' + q.nom + ' ne joue pas, anciennes pistes'); q.cfg.dispo = false; s.siege = null; return
   }
   if (q.cfg.fins.indexOf(q.nom) >= 0 || !q.inst) { s.siege = null; s.humeur = ''; s.prochainFond = t + Math.floor(atheriaSonsAleatoire(1200, 2400)); return }
@@ -446,15 +450,22 @@ ClientEvents.tick(event => {
     return
   }
   var t = ++s.tick
-  // un nouveau monde = un nouvel objet (changement de dimension) ; son numéro d'objet se compare sans dépendre de la
-  // façon dont KubeJS compare deux objets Java
-  var monde = 0
-  try { monde = mc.level.hashCode() } catch (e) { }
-  if (s.monde !== monde) {
-    if (s.monde != null) s.mondeChange = t
+  // changement de monde = changement de dimension (essai PC du 25/12 : le numéro d'objet du monde, essayé avant, ne
+  // voyait rien sur le vrai client ; la dimension, lue comme la sonde de l'essai la lit, y est juste)
+  var monde = ''
+  try { monde = '' + mc.level.dimension; if (!/^[a-z0-9_.-]+:[a-z0-9_.\/-]+$/.test(monde)) monde = '' + mc.level.dimension().location() } catch (e) { monde = '' }
+  if (!monde) s.horsIle = false   // dimension illisible : on garde les sons de l'île
+  else if (s.monde !== monde) {
+    if (s.monde != null) {
+      s.mondeChange = t
+      // Minecraft coupe tous les sons un tick AVANT de donner le nouveau monde : la piste vient d'être vue « finie »
+      // (essai PC : 10 à 20 s de silence au lieu de 2, musique de fin de soirée perdue). Elle repart 2 s après.
+      var c = s.coupee
+      if (c && t - c[0] < 100 && c[1] && !s.piste && !s.siege && (s.humeur == '' || s.humeur == c[1])) { s.humeur = c[2] ? 'fin_soiree' : c[1]; s.fin = false; s.prochainePiste = t + 40 }
+    }
     s.monde = monde
     // la vie de l'île (chiens, roussettes, gouttes du toit) ne s'entend que sur l'île, pas dans l'arène du tournoi
-    try { var dim = '' + mc.level.dimension; if (!/^[a-z0-9_.-]+:[a-z0-9_.\/-]+$/.test(dim)) dim = '' + mc.level.dimension().location(); s.horsIle = dim != 'minecraft:overworld' } catch (e) { s.horsIle = false }
+    s.horsIle = monde != 'minecraft:overworld'
   }
   if (t % 20 == 0) {
     var p = mc.player
@@ -492,7 +503,7 @@ function atheriaSonsAmbiance(event) {
 // qu'eux, et une piste qui démarre juste après ne les coupe pas : elle n'arrête que la catégorie Musique)
 function atheriaSonsSignal(nom) {
   console.info('[Atheria sons] signal : ' + nom)
-  if (nom.indexOf('tournoi_') == 0) { atheriaSonsJouer('atheria:signal.' + nom, 'AMBIENT', 1, 1, 0, 0, 0, true, false); return }
+  if (nom.indexOf('tournoi_') == 0 || nom.indexOf('podium_') == 0) { atheriaSonsJouer('atheria:signal.' + nom, 'AMBIENT', 1, 1, 0, 0, 0, true, false); return }
   atheriaSonsJouer('atheria:signal.' + nom, 'MUSIC', nom == 'rouge' ? atheriaSonsReglages().accents : atheriaSonsReglages().musique_fond, 1, 0, 0, 0, true, false)
 }
 NetworkEvents.dataReceived('atheria_signal', event => { try { atheriaSonsSignal(String(event.data.getString('s') || 'decouverte')) } catch (e) { console.error('[Atheria sons] ' + e) } })
@@ -503,7 +514,7 @@ function atheriaSonsRecuMusique(event) {
   var s = ATHERIA_SONS, m = String(event.data.getString('m') || '')
   m = ATHERIA_SONS_BASE.alias[m] || m
   var enCours = s.siege ? s.siege.cfg : null
-  if ((/^siege_/.test(m) || (m == 'stop' && enCours == ATHERIA_SIEGE)) && atheriaSiegeDispo(ATHERIA_SIEGE)) { console.info('[Atheria sons] musique du moment : ' + m); atheriaSiegeRecu(m, event.data.contains('r') ? event.data.getDouble('r') * 1000 : null); return }
+  if ((/^siege_/.test(m) || ((m == 'stop' || m == 'fin_soiree') && enCours == ATHERIA_SIEGE)) && atheriaSiegeDispo(ATHERIA_SIEGE)) { console.info('[Atheria sons] musique du moment : ' + m); atheriaSiegeRecu(m, event.data.contains('r') ? event.data.getDouble('r') * 1000 : null); return }
   if ((/^rallye/.test(m) || ((m == 'stop' || m == 'fin_soiree') && enCours == ATHERIA_RALLYE)) && atheriaSiegeDispo(ATHERIA_RALLYE)) { console.info('[Atheria sons] musique du moment : ' + m); atheriaRallyeRecu(m, event.data.contains('r') ? event.data.getDouble('r') * 1000 : null); return }
   // tournoi d'Angellow : une manche gagnée en finale = un coup de cloche, la musique du combat continue dessous ;
   // le podium : un cor au départ du film (son « CHAMPION D'ANGELLOW » sonne déjà à 8,6 s), puis la musique du champion
@@ -515,6 +526,7 @@ function atheriaSonsRecuMusique(event) {
     else s.humeur = ''
     return
   }
+  if (s.humeur == m) s.fin = false   // le même moment renvoyé après un stop : la fin demandée est annulée
   if (!ATHERIA_SONS_BASE.moments[m] || s.humeur == m) return
   console.info('[Atheria sons] musique du moment : ' + m)
   var boucle = ATHERIA_SONS_BASE.moments[m][0]
@@ -545,4 +557,12 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.sound.PlaySoundEvent',
     var dx = s.getX() - p.getX(), dy = s.getY() - p.getY(), dz = s.getZ() - p.getZ()
     if (dx * dx + dy * dy + dz * dz > 64) event.setSound(null)
   } catch (e) { }
+})
+
+// Connexion à un serveur : l'état repart de zéro. Sans cela un moment resté en mémoire (duel du tournoi, attaque) repartait
+// à la reconnexion, même la soirée finie. Le serveur renvoie de lui-même la zone et la musique en cours.
+ClientEvents.loggedIn(event => {
+  var s = ATHERIA_SONS
+  s.siege = null; ATHERIA_SIEGE.dispo = null; ATHERIA_RALLYE.dispo = null; s.monde = null; s.mondeChange = null; s.coupee = null; s.videoVue = null; s.horsIle = false
+  s.zone = ''; s.humeur = ''; s.piste = null; s.fin = false; s.fond = null; s.prochainFond = s.tick + ATHERIA_SONS_BASE.fondPremier; s.prochainIle = s.tick + 600
 })
