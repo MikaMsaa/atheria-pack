@@ -209,6 +209,7 @@ function atheriaFilChapitre(p, e) {
 
 function atheriaFilDispo(p) {
   if (p.isSpectator() || p.isCreative()) return false
+  if (('' + p.level.dimension) === 'atheria_arene:arene') return false   // arène du tournoi : ni rappel d'objectif ni plan de repérage (film du PC, 25/12)
   if (typeof atheriaCineProtege === 'function' && atheriaCineProtege(p)) return false
   if (typeof atheriaDidaPret === 'function' && !atheriaDidaPret(p)) return false
   var debut = 0

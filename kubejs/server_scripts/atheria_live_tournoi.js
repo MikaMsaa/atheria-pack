@@ -86,6 +86,8 @@ function tnFusil(id) {
   var g = TN.armes[id]
   return 'tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:' + id + '",GunCurrentAmmoCount:' + g[1] + ',HasBulletInBarrel:1b,GunFireMode:"' + g[2] + '"}] 1'
 }
+// Icône d'arme des lignes d'action : un fusil TaCZ sans GunId se dessine en carré rose et noir (film du PC, 25/12)
+function tnIcone(id) { return 'tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:' + (id || 'glock_17') + '"}]' }
 function tnMun(id, chargeurs) { var g = TN.armes[id]; return 'tacz:ammo[minecraft:custom_data={AmmoId:"tacz:' + g[0] + '"}] ' + Math.max(1, g[1] * chargeurs) }
 function tnLancer(id) { return 'lrtactical:throwable[minecraft:custom_data={ThrowableId:"lrtactical:' + id + '"}] 1' }
 var TN_OR = 'lrtactical:melee[minecraft:custom_data={MeleeWeaponId:"lrtactical:karambit"},minecraft:custom_name=\'{"text":"Couteau en or","color":"gold","italic":false}\',minecraft:enchantment_glint_override=true] 1'
@@ -98,6 +100,8 @@ function tnTp(server, p, x, y, z, vers) {
   tnCmd(server, 'tp ' + p.username + ' ' + x.toFixed(2) + ' ' + y + ' ' + z.toFixed(2) + (vers ? ' facing ' + vers[0] + ' ' + (y + 1) + ' ' + vers[1] : ''))
 }
 // regard à l'apparition : la direction la plus dégagée à hauteur des yeux, de préférence vers le centre (pas le nez contre un mur, vu sur le PC)
+// un point de TN_POINTS est un bloc : son coin mettrait le joueur à cheval sur les blocs voisins, à moitié dans un mur (banc 25/12)
+function tnMilieu(v) { return v % 1 === 0 ? v + 0.5 : v }
 function tnRegard(server, x, y, z) {
   var l = tnNiveau(server), cx = TN.centre[0] - x, cz = TN.centre[1] - z, cn = Math.sqrt(cx * cx + cz * cz) || 1, best = null, bs = -1
   if (!l || typeof lcPlein !== 'function') return TN.centre
@@ -220,7 +224,8 @@ function tnApparaitre(ctx, m, nom, s, point) {
   var pt = point || tnPoint(ctx, m, nom)
   p.persistentData.remove('atheria_tournoi_spec')
   try { p.setCamera(p) } catch (x) {}
-  tnTp(ctx.server, p, pt[0], pt.length > 2 ? pt[2] : 65, pt[1], tnRegard(ctx.server, pt[0], pt.length > 2 ? pt[2] : 65, pt[1]))
+  var px = tnMilieu(pt[0]), py = pt.length > 2 ? pt[2] : 65, pz = tnMilieu(pt[1])
+  tnTp(ctx.server, p, px, py, pz, tnRegard(ctx.server, px, py, pz))
   tnMode(p, 'adventure')
   tnEquiper(ctx, m, p)
   var mo = tnModele(p)
@@ -243,7 +248,7 @@ function tnEchEntrer(ctx, n) {
   if (d.phase != 'inscription' || TN.inscriptionSec - ctx.secondes < 25 || !ctx.trouver(n)) return
   d.ech = d.ech || {}; d.ech[n] = { f: 0, prot: 0 }
   tnEchApparaitre(ctx, n)
-  ctx.action(ctx.trouver(n), 'tacz:modern_kinetic_gun', 'Échauffement au pistolet, sans points, jusqu\'à la fin des inscriptions.', 'or')
+  ctx.action(ctx.trouver(n), tnIcone(), 'Échauffement au pistolet, sans points, jusqu\'à la fin des inscriptions.', 'or')
 }
 function tnEchApparaitre(ctx, n) {
   var d = ctx.d, p = ctx.trouver(n)
@@ -253,7 +258,7 @@ function tnEchApparaitre(ctx, n) {
   tnMelanger(TN_POINTS.slice()).slice(0, 12).forEach(q => { var dm = 999; autres.forEach(o => { dm = Math.min(dm, tnDist(o, q[0], q[1])) }); if (dm > bd) { bd = dm; pt = q } })
   p.persistentData.remove('atheria_tournoi_spec')
   try { p.setCamera(p) } catch (x) {}
-  tnTp(ctx.server, p, pt[0], 65, pt[1], tnRegard(ctx.server, pt[0], 65, pt[1]))
+  tnTp(ctx.server, p, tnMilieu(pt[0]), 65, tnMilieu(pt[1]), tnRegard(ctx.server, tnMilieu(pt[0]), 65, tnMilieu(pt[1])))
   tnMode(p, 'adventure')
   p.inventory.clearContent()
   ctx.server.runCommandSilent('give ' + n + ' ' + tnFusil('glock_17')); ctx.server.runCommandSilent('give ' + n + ' ' + tnMun('glock_17', 3))
@@ -411,7 +416,7 @@ function tnTombeCtx(ctx, v, a) {
   v = String(v); a = a ? String(a) : null
   if (d.phase == 'inscription' && d.ech && d.ech[v]) {
     var pe = a && a != v && d.ech[a] ? ctx.trouver(a) : null
-    if (pe) { d.ech[a].f++; ctx.action(pe, 'tacz:modern_kinetic_gun', 'Échauffement : ' + d.ech[a].f + ' frag' + (d.ech[a].f > 1 ? 's' : '') + ', sans points.', 'or') }
+    if (pe) { d.ech[a].f++; ctx.action(pe, tnIcone(), 'Échauffement : ' + d.ech[a].f + ' frag' + (d.ech[a].f > 1 ? 's' : '') + ', sans points.', 'or') }
     tnEchApparaitre(ctx, v)
     return true
   }
@@ -487,7 +492,7 @@ var TN_JEUX = {
         if (pa) {
           tnEquiper(ctx, m, pa)
           var id = TN_ECHELLE[m.niv[a]]
-          ctx.action(pa, 'tacz:modern_kinetic_gun', 'Arme ' + (m.niv[a] + 1) + ' sur 12 : ' + (id == 'or' ? 'le couteau en or' : TN.noms[id]) + '.', 'ambre')
+          ctx.action(pa, id == 'or' ? 'minecraft:golden_sword' : tnIcone(id), 'Arme ' + (m.niv[a] + 1) + ' sur 12 : ' + (id == 'or' ? 'le couteau en or' : TN.noms[id]) + '.', 'ambre')
         }
       }
       return 2
@@ -495,7 +500,7 @@ var TN_JEUX = {
     seconde: (ctx, m, s) => {
       if (s % 3) return
       var t = m.joue.slice().sort((x, y) => m.niv[y] - m.niv[x])[0]
-      m.joue.forEach(n => { var p = ctx.trouver(n); if (p && ctx.d.j[n].etat == 'vivant') ctx.action(p, 'tacz:modern_kinetic_gun', 'Arme ' + (m.niv[n] + 1) + '/12 · en tête : ' + t + ' (' + (m.niv[t] + 1) + '/12)', 'ambre', (m.fin - s) / 480) })
+      m.joue.forEach(n => { var p = ctx.trouver(n); if (p && ctx.d.j[n].etat == 'vivant') ctx.action(p, TN_ECHELLE[m.niv[n]] == 'or' ? 'minecraft:golden_sword' : tnIcone(TN_ECHELLE[m.niv[n]]), 'Arme ' + (m.niv[n] + 1) + '/12 · en tête : ' + t + ' (' + (m.niv[t] + 1) + '/12)', 'ambre', (m.fin - s) / 480) })
     },
     resultat: (ctx, m) => ({ ordre: m.joue.slice().sort((x, y) => (y == m.gagnant) - (x == m.gagnant) || m.niv[y] - m.niv[x] || (m.frags[y] || 0) - (m.frags[x] || 0)) })
   },
@@ -555,7 +560,7 @@ var TN_JEUX = {
     seconde: (ctx, m, s) => {
       m.joue.forEach(n => { if (m.inf.indexOf(n) < 0 && ctx.d.j[n].etat == 'vivant') m.pt[n] = (m.pt[n] || 0) + 1 })
       if (s >= m.tfin) { tnCholeraFinManche(ctx, m, s); return }
-      if (s % 3 == 0) m.joue.forEach(n => { var p = ctx.trouver(n); if (p) ctx.action(p, m.inf.indexOf(n) >= 0 ? 'minecraft:rotten_flesh' : 'tacz:modern_kinetic_gun', (m.inf.indexOf(n) >= 0 ? 'Infecté' : 'Survivant') + ' · manche ' + m.tour + '/2 · ' + (m.tfin - s) + ' s · survivants : ' + m.joue.filter(x => m.inf.indexOf(x) < 0).length, m.inf.indexOf(n) >= 0 ? 'rouge' : 'vert', (m.tfin - s) / 180) })
+      if (s % 3 == 0) m.joue.forEach(n => { var p = ctx.trouver(n); if (p) ctx.action(p, m.inf.indexOf(n) >= 0 ? 'minecraft:rotten_flesh' : tnIcone(), (m.inf.indexOf(n) >= 0 ? 'Infecté' : 'Survivant') + ' · manche ' + m.tour + '/2 · ' + (m.tfin - s) + ' s · survivants : ' + m.joue.filter(x => m.inf.indexOf(x) < 0).length, m.inf.indexOf(n) >= 0 ? 'rouge' : 'vert', (m.tfin - s) / 180) })
     },
     resultat: (ctx, m) => ({ ordre: m.joue.slice().sort((x, y) => (m.pt[y] || 0) - (m.pt[x] || 0)) })
   },
@@ -770,7 +775,7 @@ var TN_JEUX = {
           if (typeof tnsDrapeau === 'function') { tnsDrapeau(ctx, m, s, pl); return }
           tnFinaleManche(ctx, m, s, pl[0].health == pl[1].health ? tnHasard(x.j) : pl[0].health > pl[1].health ? x.j[0] : x.j[1]); return
         }
-        if (s % 2 == 0) x.j.forEach(n => ctx.action(ctx.trouver(n), 'tacz:modern_kinetic_gun', x.j[0] + ' ' + x.sc[0] + ' - ' + x.sc[1] + ' ' + x.j[1] + ' · ' + (x.mfin - s) + ' s', 'ambre', (x.mfin - s) / 40))
+        if (s % 2 == 0) x.j.forEach(n => ctx.action(ctx.trouver(n), tnIcone(), x.j[0] + ' ' + x.sc[0] + ' - ' + x.sc[1] + ' ' + x.j[1] + ' · ' + (x.mfin - s) + ' s', 'ambre', (x.mfin - s) / 40))
       }
     },
     resultat: (ctx, m) => {
@@ -886,7 +891,7 @@ function tnSabSeconde(ctx, m, s) {
   var att = tnVivants(ctx, m, m.att), def = tnVivants(ctx, m, m.att == 'a' ? 'b' : 'a')
   if (m.ph == 'achat') {
     // pendant l'achat, chacun reste devant son camp (le magasin est là)
-    m.joue.forEach(n => { var p = ctx.trouver(n), b = tnCamp(m, n) == m.att ? TN.attaque[0] : TN.defense[0]; if (p && ctx.d.j[n].etat == 'vivant' && tnDist(p, b[0], b[1]) > 12) tnTp(ctx.server, p, b[0], 65, b[1], TN.centre) })
+    m.joue.forEach(n => { var p = ctx.trouver(n), b = tnCamp(m, n) == m.att ? TN.attaque[0] : TN.defense[0]; if (p && ctx.d.j[n].etat == 'vivant' && tnDist(p, b[0], b[1]) > 12) tnTp(ctx.server, p, tnMilieu(b[0]), 65, tnMilieu(b[1]), TN.centre) })
     if (s >= m.pfin) { m.ph = 'jeu'; m.pfin = s + 105; ctx.radio('Allez.', 'Angellow arbitre :') }
   }
   else if (m.ph == 'jeu' || m.ph == 'posee') {
@@ -1100,7 +1105,7 @@ function tnRejoindre(ctx, p) {
     if (m.jeu != 'cholera') tnApparaitre(ctx, m, n, ctx.secondes)
     else { m.inf.push(n); tnApparaitre(ctx, m, n, ctx.secondes) }
   }
-  ctx.action(p, 'tacz:modern_kinetic_gun', 'Bienvenue au tournoi. Ton sac t\'attend, rien n\'est perdu. /tournoi quitter pour partir.', 'or')
+  ctx.action(p, tnIcone(), 'Bienvenue au tournoi. Ton sac t\'attend, rien n\'est perdu. /tournoi quitter pour partir.', 'or')
   return null
 }
 
@@ -1214,7 +1219,7 @@ atheriaLiveDeclarer('tournoi', {
 ServerEvents.commandRegistry(event => {
   var { commands: Commands, arguments: Arg } = event
   var avecCtx = (src, f) => { var e = tnEtat(src.server); if (!e) return null; var ctx = atheriaLiveCtx(src.server, e), r = f(ctx, e); atheriaLiveEcrire(src.server, e); return r }
-  var dire = (p, t, c) => { atheriaHudAction(p, 'tacz:modern_kinetic_gun', t, c || 'rouge'); return 0 }
+  var dire = (p, t, c) => { atheriaHudAction(p, tnIcone(), t, c || 'rouge'); return 0 }
   var parier = (cx, qui, bons) => {
     var p = cx.source.player
     if (!p) return 0
@@ -1244,7 +1249,7 @@ ServerEvents.commandRegistry(event => {
       if (bons < 1 || total > 20) return 'De 1 à 20 bons par duel (déjà misés : ' + (deja ? deja.bons : 0) + ').'
       // les bons du sac mis de côté ne sont pas sur le joueur : la mise est retirée du sac rendu à la sortie
       var dispo = tnBonsSac(p)
-      if (dispo < total) return 'Tu n\'as pas ' + bons + ' bons dans ton sac.'
+      if (dispo < bons) return 'Tu n\'as pas ' + bons + ' bons dans ton sac.'   // les mises déjà faites sont déjà sorties du sac
       d.paris[p.username] = { sur: sur, bons: total }
       tnRetirerBonsSac(p, bons)
       atheriaHudAction(p, 'atheria:bon_caf', 'Pari : ' + total + ' bons sur ' + sur + '.', 'vert')
@@ -1287,7 +1292,7 @@ ServerEvents.commandRegistry(event => {
     if (!TN.classes[c]) return dire(p, 'Classes : assaut (M4A1), eclaireur (MP5, plus rapide), tireur (Kar98), choc (M870).')
     var r = avecCtx(cx.source, ctx => { var j = ctx.d.j[p.username]; if (!j) return 'Tu n\'es pas dans le tournoi.'; j.classe = c; return null })
     if (r) return dire(p, r)
-    atheriaHudAction(p, 'tacz:modern_kinetic_gun', 'Classe ' + TN.classes[c][0] + ' : à ta prochaine apparition.', 'vert')
+    atheriaHudAction(p, tnIcone(), 'Classe ' + TN.classes[c][0] + ' : à ta prochaine apparition.', 'vert')
     return 1
   }
   var acheter = (cx, k) => {
@@ -1375,21 +1380,27 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerInteractE
 })
 
 // bons CAF dans le sac mis de côté (pour les paris de la finale)
+// Seules les piles de bons comptent, pas un objet qui en contient. Le texte d'un objet finit par son propre nombre et son
+// propre nom : le motif est ancré là. Avant (relecture anti-triche, 25/12), « bon_caf » était cherché n'importe où dans le
+// texte et le premier « count » lu : un colis de Create ou une boîte avec 64 pierres et 1 bon valait 64 bons, la mise
+// retirait des pierres, et le pari gagné ou remboursé payait de vrais bons.
+var TN_BON = /count:(\d+),id:"atheria:bon_caf"\}$/
 function tnBonsSac(p) {
   var sac = []
   try { sac = JSON.parse(String(p.persistentData.getString('atheria_tournoi_sac'))) } catch (x) { return 0 }
   var t = 0
-  sac.forEach(o => { var m = /id:"atheria:bon_caf"/.exec(o[1]); if (m) { var c = /count:(\d+)/.exec(o[1]); t += c ? parseInt(c[1]) : 1 } })
+  sac.forEach(o => { var c = TN_BON.exec(o[1]); if (c) t += parseInt(c[1]) })
   return t
 }
 function tnRetirerBonsSac(p, n) {
   var sac = JSON.parse(String(p.persistentData.getString('atheria_tournoi_sac')))
   sac = sac.map(o => {
-    if (n <= 0 || !/id:"atheria:bon_caf"/.test(o[1])) return o
-    var c = /count:(\d+)/.exec(o[1]), k = c ? parseInt(c[1]) : 1, pris = Math.min(k, n)
+    var c = n > 0 ? TN_BON.exec(o[1]) : null
+    if (!c) return o
+    var k = parseInt(c[1]), pris = Math.min(k, n)
     n -= pris
     if (pris == k) return null
-    return [o[0], o[1].replace(/count:\d+/, 'count:' + (k - pris))]
+    return [o[0], o[1].replace(TN_BON, 'count:' + (k - pris) + ',id:"atheria:bon_caf"}')]
   }).filter(o => o)
   p.persistentData.putString('atheria_tournoi_sac', JSON.stringify(sac))
 }
