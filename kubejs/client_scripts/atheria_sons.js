@@ -471,9 +471,12 @@ function atheriaSonsAmbiance(event) {
   s.prochainAccent = s.tick + Math.floor(atheriaSonsAleatoire(300, 900))
 }
 
-// signaux courts : decouverte (premier passage dans un lieu nommé, envoyé par atheria_decouvertes.js), rouge
+// signaux courts : decouverte (premier passage dans un lieu nommé, envoyé par atheria_decouvertes.js), rouge ;
+// tournoi_* : sons du spectacle, dans la catégorie Ambiance comme les sons des films du mod Récit (même niveau
+// qu'eux, et une piste qui démarre juste après ne les coupe pas : elle n'arrête que la catégorie Musique)
 function atheriaSonsSignal(nom) {
   console.info('[Atheria sons] signal : ' + nom)
+  if (nom.indexOf('tournoi_') == 0) { atheriaSonsJouer('atheria:signal.' + nom, 'AMBIENT', 1, 1, 0, 0, 0, true, false); return }
   atheriaSonsJouer('atheria:signal.' + nom, 'MUSIC', nom == 'rouge' ? atheriaSonsReglages().accents : atheriaSonsReglages().musique_fond, 1, 0, 0, 0, true, false)
 }
 NetworkEvents.dataReceived('atheria_signal', event => { try { atheriaSonsSignal(String(event.data.getString('s') || 'decouverte')) } catch (e) { console.error('[Atheria sons] ' + e) } })
@@ -486,7 +489,7 @@ function atheriaSonsRecuMusique(event) {
   var enCours = s.siege ? s.siege.cfg : null
   if ((/^siege_/.test(m) || (m == 'stop' && enCours == ATHERIA_SIEGE)) && atheriaSiegeDispo(ATHERIA_SIEGE)) { console.info('[Atheria sons] musique du moment : ' + m); atheriaSiegeRecu(m, event.data.contains('r') ? event.data.getDouble('r') * 1000 : null); return }
   if ((/^rallye/.test(m) || ((m == 'stop' || m == 'fin_soiree') && enCours == ATHERIA_RALLYE)) && atheriaSiegeDispo(ATHERIA_RALLYE)) { console.info('[Atheria sons] musique du moment : ' + m); atheriaRallyeRecu(m, event.data.contains('r') ? event.data.getDouble('r') * 1000 : null); return }
-  // tournoi d'Angellow : une manche gagnée en finale = un coup court, la musique du combat continue dessous ;
+  // tournoi d'Angellow : une manche gagnée en finale = un coup de cloche, la musique du combat continue dessous ;
   // le podium : un cor au départ du film (son « CHAMPION D'ANGELLOW » sonne déjà à 8,6 s), puis la musique du champion
   if (m == 'tournoi_ko') { atheriaSonsSignal('tournoi_ko'); return }
   if (m == 'tournoi_champion' && s.humeur != m) atheriaSonsSignal('tournoi_cor')
