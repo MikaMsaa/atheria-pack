@@ -16,6 +16,13 @@ var SECOURS = {
   delai: 'atheria_objets_delai',
   attenteMs: 300000,
   toujours: { 'atheria:carnet_survivant': 1, 'atheria:carte_caf': 1, 'atheria:carte_citoyen': 1, 'atheria:montre_kamel': 1 },
+  // triche du 25/12 : un ami tendait sa carte CAF ou sa montre de Kamel 5 s, la rangeait, et l'autre la « retrouvait »
+  // (4 bons par jour, Passeurs ouverts sans la quête). Ces objets ne sont rendus qu'à qui a reçu lui-même la récompense
+  // du livre qui les donne (identifiants de récompense FTB), et chaque objet au plus une fois par 24 h.
+  recompenses: { 'atheria:carte_caf': ['4D0CCEA469DD2B0F'], 'atheria:carte_citoyen': ['7C7EC3D8FABCD859', '52DFEB8249A2FCCD'],
+    'atheria:montre_kamel': ['1B347FEDD28253CA'] },
+  rendus: 'atheria_objets_rendus',
+  rendusMs: 86400000,
   taches: {
     'atheria:badge_somaco': [['07EAA2F389CA1196', 1, 0]],
     'atheria:caisse_medocs': [['31F9C96D127AC985', 1, 1]],
@@ -210,8 +217,8 @@ function secoursAttendu(p, id) {
   if (id == 'atheria:carnet_survivant' && p.tags.contains('q_ch4_hajar')) return 0
   // chapitre 5 : rendues à Kayssi, les cassettes sont à la PAF pour de bon
   if (id == 'atheria:cassette_salto' && p.tags.contains('cassettes_rendues')) return 0
-  if (SECOURS.toujours[id]) return SECOURS.toujours[id]
   var J = secoursJ(), f = J.SQF.INSTANCE, td = J.TD.get(p), max = 0
+  if (SECOURS.toujours[id]) return secoursRecompenseRecue(p, id) ? SECOURS.toujours[id] : 0
   var liste = SECOURS.taches[id] || []
   for (var i = 0; i < liste.length; i++) {
     var t = f.getTask(J.QOB.parseCodeString(liste[i][0]))
@@ -221,6 +228,14 @@ function secoursAttendu(p, id) {
     if (!td.isCompleted(t)) max = Math.max(max, liste[i][2] ? liste[i][1] - Number(td.getProgress(t)) : liste[i][1])
   }
   return max
+}
+
+// vrai si le joueur a reçu lui-même une récompense du livre qui donne cet objet (vrai pour un objet sans récompense listée)
+function secoursRecompenseRecue(p, id) {
+  var rec = SECOURS.recompenses[id]
+  if (!rec) return true
+  var J = secoursJ(), f = J.SQF.INSTANCE, td = J.TD.get(p)
+  return rec.some(r => { var w = f.getReward(J.QOB.parseCodeString(r)); return w != null && td.isRewardClaimed(p.uuid, w) })
 }
 
 function secoursNom(id) {
@@ -256,14 +271,19 @@ function secoursTour(server) {
 function secoursRendre(p) {
   var d = p.persistentData, now = Date.now(), dernier = Number(d.getLong(SECOURS.delai))
   var vus = secoursLire(p), a = secoursCompter(p), rendus = []
-  var manque = []
+  var manque = [], recents = []
+  var dejaRendus = {}
+  try { dejaRendus = JSON.parse(String(d.getString(SECOURS.rendus) || '{}')) } catch (x) { dejaRendus = {} }
   Object.keys(vus).forEach(id => {
     if (!SECOURS.taches[id] && !SECOURS.toujours[id]) return
     var n = Math.min(vus[id], secoursAttendu(p, id)) - (a[id] || 0)
-    if (n > 0) manque.push([id, n])
+    if (n <= 0) return
+    if (dejaRendus[id] && now - Number(dejaRendus[id]) < SECOURS.rendusMs) recents.push(secoursNom(id))
+    else manque.push([id, n])
   })
   if (manque.length == 0) {
-    atheriaHudActionDemandee(p, 'minecraft:bundle', 'Aucun objet de quête à retrouver : tu as tout ce que tes quêtes attendent.', 'vert')
+    if (recents.length) atheriaHudActionDemandee(p, 'minecraft:clock', 'Déjà rendu dans les dernières 24 h : ' + recents.join(', ') + '. Cherche dans tes coffres.', 'ambre')
+    else atheriaHudActionDemandee(p, 'minecraft:bundle', 'Aucun objet de quête à retrouver : tu as tout ce que tes quêtes attendent.', 'vert')
     return 0
   }
   if (dernier && now - dernier < SECOURS.attenteMs) {
@@ -274,7 +294,9 @@ function secoursRendre(p) {
   manque.forEach(m => {
     p.give(Item.of(m[0], m[1]))
     rendus.push(m[1] + ' x ' + secoursNom(m[0]))
+    dejaRendus[m[0]] = now
   })
+  d.putString(SECOURS.rendus, JSON.stringify(dejaRendus))
   atheriaHudActionDemandee(p, 'minecraft:bundle', 'Objets de quête retrouvés : ' + rendus.join(', ') + '.', 'vert')
   console.info('[SECOURS] ' + p.username + ' : ' + rendus.join(', '))
   return rendus.length

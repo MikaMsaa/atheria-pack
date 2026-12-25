@@ -263,7 +263,12 @@ ItemEvents.rightClicked(event => {
   if (id === 'atheria:carte_caf') {
     var jour = Math.floor(Date.now() / 86400000)
     var data = player.persistentData
-    if (data.getInt('atheria_caf_jour') === jour) {
+    // 25/12 : une carte tendue d'ami en ami payait chacun ; seul celui qui l'a reçue du livre est payé
+    var aSonNom = true
+    try { aSonNom = typeof secoursRecompenseRecue !== 'function' || secoursRecompenseRecue(player, 'atheria:carte_caf') } catch (x) { aSonNom = true }
+    if (!aSonNom) {
+      atheriaHudAction(player, 'atheria:carte_caf', 'Cette carte n\'est pas à votre nom. Aucun versement.', 'ambre')
+    } else if (data.getInt('atheria_caf_jour') === jour) {
       atheriaHudAction(player, 'atheria:carte_caf', 'Votre demande a déjà été traitée aujourd\'hui. Merci de votre patience.', '')
     } else {
       data.putInt('atheria_caf_jour', jour)
