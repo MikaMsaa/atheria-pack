@@ -22,6 +22,10 @@ var SIEGE = {
   prepMin: 90,
   rappels: [60, 30, 15, 10, 5, 3, 1],
   porte: [2487, 66, -2958], rayonPorte: 8,
+  // la porte du district elle-même (mécanisme Create) : la rangée où ses battants et ses pistons se déplacent, sa bascule
+  // (elle alimente = porte ouverte) et ses 4 boutons. Pendant l'attaque elle se ferme et ne se rouvre plus : mon choix du
+  // 25/12, à couper ici (verrou: false) si Mika préfère la laisser libre.
+  porteCreate: { rangee: [2467, 66, 2504, 69, -2959], bascule: [2485, 63, -2959], boutons: [[2480, -2958], [2491, -2958], [2480, -2960], [2491, -2960]], yBouton: 67, verrou: true },
   rayonCible: 24,                       // un joueur ne détourne un infecté de sa route qu'à moins de 24 blocs
   integrite: 100,
   porteMaxParVague: 25,                 // ce qu'une vague peut retirer au plus à la porte (sur 100) : pas de défaite avant la vague 4
@@ -1254,6 +1258,22 @@ function siegeCartePhoto(server, champ, cle, yHaut) {
     console.info('[Atheria siège] carte : photo du champ de bataille prise (' + n + ' sections, ' + cle + ')')
   } catch (e) { console.error('[Atheria siège] carte, photo : ' + e) }
 }
+// la porte du district est-elle ouverte ? true, false, ou null si sa bascule n'est pas là (monde sans la porte)
+function siegePorteOuverte(level) {
+  var b = SIEGE.porteCreate.bascule, bloc = level.getBlock(b[0], b[1], b[2])
+  return ('' + bloc.id) == 'create:powered_toggle_latch' ? ('' + bloc.properties.powering) == 'true' : null
+}
+// au lancement : ouverte, elle se referme toute seule (6 s), par sa bascule comme après un appui sur un bouton
+function siegePorteFermer(server) {
+  if (!SIEGE.porteCreate.verrou) return
+  try {
+    var level = server.overworld(), b = SIEGE.porteCreate.bascule
+    if (siegePorteOuverte(level) !== true) return
+    var pr = level.getBlock(b[0], b[1], b[2]).properties
+    server.runCommandSilent('setblock ' + b.join(' ') + ' create:powered_toggle_latch[facing=' + pr.facing + ',powered=' + pr.powered + ',powering=false]')
+    console.info('[Atheria siège] porte du district : ouverte au lancement, refermée')
+  } catch (e) { console.error('[Atheria siège] porte du district, fermeture : ' + e) }
+}
 // renvoie le nombre de blocs remis (-1 si la photo n'a pas pu être lue)
 function siegeCarteRemettre(server, cle, yHaut) {
   var pd = server.persistentData
@@ -1263,7 +1283,7 @@ function siegeCarteRemettre(server, cle, yHaut) {
   try {
     var level = server.overworld(), codec = siegeCarteCodec(), racine = pd.getCompound(cle)
     var libre = typeof PROTECTION === 'object' ? PROTECTION.poseLibre : /^$/
-    var Bloc = Java.loadClass('net.minecraft.world.level.block.Block')
+    var Bloc = Java.loadClass('net.minecraft.world.level.block.Block'), rg = SIEGE.porteCreate.rangee
     var cles = []
     racine.getAllKeys().forEach(k => cles.push('' + k))
     cles.forEach(tr => {
@@ -1281,6 +1301,9 @@ function siegeCarteRemettre(server, cle, yHaut) {
           if (id0 == id1) continue
           if (libre.test(id0) || libre.test(id1) || id0 == 'minecraft:light') continue
           var wx = (cx << 4) + x, wy = y0 + y, wz = (cz << 4) + z
+          // la porte du district bouge par son mécanisme : remise d'après la photo dès qu'un bouton avait été pressé pendant
+          // l'attaque, elle restait bloquée (tiges et têtes de piston reposées devant des pistons rentrés ; banc du 25/12)
+          if (wz == rg[4] && wy >= rg[1] && wy <= rg[3] && wx >= rg[0] && wx <= rg[2]) continue
           if (typeof atheriaProtegeA === 'function' && !atheriaProtegeA(level.dimension, wx, wz)) continue
           level.setBlock(new SIEGE_CARTE.Pos(wx, wy, wz), e0, 18)
           remis++
@@ -1320,6 +1343,7 @@ function siegeDebut(ctx) {
   m.fin = 0; m.joue = Date.now()
   siegeMetaEcrire(server, m)
   siegeForcer(server, true)
+  siegePorteFermer(server)
   siegeCartePhoto(server)
   d.gardes = siegeGardes(ctx)
   d.barreVue = null; d.bbPorte = null; d.bbBoss = null
@@ -1391,7 +1415,7 @@ function siegeJoueursTick(ctx) {
     if (f.fige > 90 && f.oisif > 90) return
     if (dedans) {
       f.dedans++
-      if (f.dedans == 6) ctx.action(p, 'minecraft:iron_door', 'Longoni se défend dehors. Repasse la porte du district.', 'rouge')
+      if (f.dedans == 6) ctx.action(p, 'minecraft:iron_door', 'Longoni se défend dehors : retour devant la porte du district dans 14 secondes.', 'rouge')
       if (f.dedans >= 20) {
         siegeAmener(ctx, p, 'dedans')
         ctx.action(p, 'minecraft:iron_door', 'La PAF te ramène devant la porte : tout le monde défend.', 'ambre')
@@ -1700,6 +1724,20 @@ function siegeRefugieMort(m) {
     atheriaLiveEcrire(server, e)
   } catch (err) { }
 }
+
+// Pendant l'attaque, la porte du district peut se fermer mais plus s'ouvrir : un appui sur un de ses 4 boutons l'ouvrait
+// aux infectés pendant que tout le monde la défend, et chaque appui suivant la faisait battre. Un admin en créatif passe.
+BlockEvents.rightClicked(event => {
+  if (!SIEGE_VIF.actif || !SIEGE.porteCreate.verrou) return
+  var b = event.block, g = SIEGE.porteCreate, p = event.player
+  if (b.y != g.yBouton || !g.boutons.some(k => k[0] == b.x && k[1] == b.z)) return
+  if (!p || p.isCreative() || siegePorteOuverte(event.level) !== false) return
+  if (('' + event.hand) == 'MAIN_HAND') {
+    atheriaHudAction(p, 'minecraft:iron_door', 'La porte du district reste fermée jusqu\'à la fin de l\'attaque.', 'rouge')
+    SIEGE_VIF.recent['' + p.username] = Date.now() + 4000   // la ligne de situation attend, sinon elle l'efface dans la seconde
+  }
+  event.cancel()
+})
 
 EntityEvents.death(event => {
   var m = event.entity
