@@ -470,8 +470,18 @@ function chmSeconde(ctx, sec) {
         if (!fin) d.pax.i++
         d.pax.s = 0
       } else if (!arrive && !pax.getTarget()) try { pax.getNavigation().moveTo(w[0], w[1], w[2], 1.0) } catch (e) { }
-      // l'escorte reste autour de lui
-      chmEntites(ctx, 'chm_paf').forEach(m => { try { if (!m.getTarget() && m.distanceToSqr(pax) > 64) m.getNavigation().moveTo(pax, 1.1) } catch (e) { } })
+      // l'escorte reste autour de lui, chacun à sa place sur un cercle de 2,5 blocs : ces PNJ ne se poussent pas, et en
+      // marchant tous vers Pax ils finissaient au même point (banc du 25/12 : 6 hommes en un seul). Un homme resté
+      // coincé à plus de 24 blocs (vu au même banc, au pied du front de mer) est ramené près de lui
+      var paf = chmEntites(ctx, 'chm_paf')
+      paf.forEach((m, i) => {
+        try {
+          var a = i * 6.2832 / paf.length, x = pax.x + Math.cos(a) * 2.5, z = pax.z + Math.sin(a) * 2.5
+          if (m.getTarget()) return
+          if (m.distanceToSqr(pax) > 576) m.teleportTo(pax.x, pax.y, pax.z)
+          else if (m.distanceToSqr(x, pax.y, z) > 4) m.getNavigation().moveTo(x, pax.y, z, 1.1)
+        } catch (e) { }
+      })
     }
     // Pax et la PAF visent le joueur le plus proche qui n'est pas de l'Ordre (banc 22/12 : un joueur de l'Ordre à
     // côté d'eux attirait tous leurs tirs, annulés un par un, et les autres camps n'étaient jamais visés)
