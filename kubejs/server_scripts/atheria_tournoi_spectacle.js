@@ -224,15 +224,11 @@ function tnsPodium(ctx, noms, top) {
   // 3 marches de 3 blocs : 2e à gauche de l'image, 1er au centre, 3e à droite ; dos aux façades, face à la caméra
   var P = TNS.pod, hauts = [3, 2, 1], dx = [0, -3, 3], tops = ['minecraft:gold_block', 'minecraft:iron_block', 'minecraft:waxed_copper_block']
   tnCmd(ctx.server, 'fill ' + (P.x + 5) + ' 65 ' + P.z + ' ' + (P.x + 5) + ' 69 ' + P.z + ' minecraft:air')   // le petit poteau à grilles collé à la 3e marche (remis avec l'arène)
-  var mq = ',Tags:["atheria_live","' + ctx.marque + '","' + ctx.marque + '_jeu"]}'
   top.slice(0, 3).forEach((n, i) => {
     var x = P.x + dx[i], h = hauts[i]
     if (h > 1) tnCmd(ctx.server, 'fill ' + (x - 1) + ' 65 ' + P.z + ' ' + (x + 1) + ' ' + (64 + h - 1) + ' ' + (P.z + 1) + ' minecraft:polished_blackstone_bricks')
     tnCmd(ctx.server, 'fill ' + (x - 1) + ' ' + (64 + h) + ' ' + P.z + ' ' + (x + 1) + ' ' + (64 + h) + ' ' + (P.z + 1) + ' ' + tops[i])
-    // colonne de lumière derrière la marche (comme au podium du rallye) : or, argent, bronze
-    var c = ['minecraft:gold_block', 'minecraft:iron_block', 'minecraft:copper_block'][i]
-    tnCmd(ctx.server, 'summon minecraft:block_display ' + (x + 0.15) + ' 65 ' + (P.z - 1.35) + ' {block_state:{Name:"' + c + '"},Glowing:1b,brightness:{sky:15,block:15},' +
-      'transformation:{scale:[0.7f,' + [16, 12, 9][i] + 'f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}' + mq)
+    // pas de colonne de lumière derrière les marches : vue sur le PC, elle coupait la silhouette des joueurs et son contour brillant passait devant eux
     var p = ctx.trouver(n)
     if (!p) return
     p.persistentData.remove('atheria_tournoi_spec')
@@ -330,8 +326,9 @@ var TNS_ROUGE = 14423100, TNS_BLEU = 3832575, TNS_OR = 15435844
 
 // réapparition : colonne de lumière et petit son, vus par tous
 function tnsApparition(ctx, nom) {
-  ctx.server.runCommandSilent('execute as ' + nom + ' at @s run particle minecraft:end_rod ~ ~1 ~ 0.2 1 0.2 0.02 25 force')
-  ctx.server.runCommandSilent('execute as ' + nom + ' at @s run particle minecraft:reverse_portal ~ ~0.2 ~ 0.4 0.1 0.4 0.4 40 force')
+  // vus par les autres seulement : chez le joueur lui-même, les particules collées à la caméra font de gros carrés blancs (vu sur le PC)
+  ctx.server.runCommandSilent('execute as ' + nom + ' at @s run particle minecraft:end_rod ~ ~1 ~ 0.2 1 0.2 0.02 25 force @a[name=!' + nom + ']')
+  ctx.server.runCommandSilent('execute as ' + nom + ' at @s run particle minecraft:reverse_portal ~ ~0.2 ~ 0.4 0.1 0.4 0.4 40 force @a[name=!' + nom + ']')
   ctx.server.runCommandSilent('execute as ' + nom + ' at @s run playsound minecraft:block.respawn_anchor.charge master @a ~ ~ ~ 0.5 1.4')
 }
 

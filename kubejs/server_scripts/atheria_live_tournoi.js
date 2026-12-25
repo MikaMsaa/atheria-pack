@@ -62,7 +62,7 @@ function tnHasard(l) { return l[Math.floor(Math.random() * l.length)] }
 function tnMelanger(l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t } return l }
 function tnDist(a, x, z) { var dx = a.x - x, dz = a.z - z; return Math.sqrt(dx * dx + dz * dz) }
 function tnMode(p, nom) { try { p.setGameMode(TN_MODES.byName(nom, TN_MODES.SURVIVAL)) } catch (x) { console.error('[Atheria tournoi] mode : ' + x) } }
-// arène prête : la remise à neuf (datapack atheria_arene, score #etape) est finie ; elle dure environ 1 min 30
+// arène prête : la remise à neuf (datapack atheria_arene, score #etape) est finie ; environ 7 s (1 min la toute première pose)
 var TN_SCORE = Java.loadClass('net.minecraft.world.scores.ScoreHolder')
 function tnArenePrete(server) {
   try {
@@ -71,6 +71,15 @@ function tnArenePrete(server) {
     var sc = sb.getPlayerScoreInfo(TN_SCORE.forNameOnly('#etape'), o)
     return !sc || sc.value() < 1
   } catch (x) { return true }
+}
+var TN_SOIREE = 0   // numéro de soirée : une remise à neuf différée ne part pas si une autre soirée a commencé entre-temps
+// arène neuve : la dernière remise à neuf est allée au bout et aucune soirée ne s'y est jouée depuis (score #propre)
+function tnArenePropre(server) {
+  try {
+    var sb = server.getScoreboard(), o = sb.getObjective('atheria_arene')
+    var sc = o ? sb.getPlayerScoreInfo(TN_SCORE.forNameOnly('#propre'), o) : null
+    return !!sc && sc.value() == 1 && tnArenePrete(server)
+  } catch (x) { return false }
 }
 function tnCmd(server, c) { server.runCommandSilent('execute in ' + TN.dim + ' run ' + c) }
 function tnFusil(id) {
@@ -87,6 +96,18 @@ function tnTp(server, p, x, y, z, vers) {
   if (typeof atheriaArriveeLiberer === 'function') atheriaArriveeLiberer(p, 'tournoi')
   if (p.isPassenger() && typeof rmtsFaireDescendre === 'function') rmtsFaireDescendre(p)   // descente propre d'un véhicule (atheria_rallye_mts.js)
   tnCmd(server, 'tp ' + p.username + ' ' + x.toFixed(2) + ' ' + y + ' ' + z.toFixed(2) + (vers ? ' facing ' + vers[0] + ' ' + (y + 1) + ' ' + vers[1] : ''))
+}
+// regard à l'apparition : la direction la plus dégagée à hauteur des yeux, de préférence vers le centre (pas le nez contre un mur, vu sur le PC)
+function tnRegard(server, x, y, z) {
+  var l = tnNiveau(server), cx = TN.centre[0] - x, cz = TN.centre[1] - z, cn = Math.sqrt(cx * cx + cz * cz) || 1, best = null, bs = -1
+  if (!l || typeof lcPlein !== 'function') return TN.centre
+  for (var k = 0; k < 16; k++) {
+    var a = k * Math.PI / 8, dx = Math.cos(a), dz = Math.sin(a), n = 0
+    while (n < 24 && !lcPlein(l, x + dx * (n + 1), y + 1.6, z + dz * (n + 1))) n++
+    var sc = n + 6 * (dx * cx + dz * cz) / cn
+    if (sc > bs) { bs = sc; best = [x + dx * 10, z + dz * 10] }
+  }
+  return best
 }
 // filet : plus de place d'origine connue, retour au point d'apparition du monde
 function tnVersSpawn(server, p) { var sp = server.overworld().getSharedSpawnPos(); server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + (sp.x + 0.5) + ' ' + sp.y + ' ' + (sp.z + 0.5)) }
@@ -199,7 +220,7 @@ function tnApparaitre(ctx, m, nom, s, point) {
   var pt = point || tnPoint(ctx, m, nom)
   p.persistentData.remove('atheria_tournoi_spec')
   try { p.setCamera(p) } catch (x) {}
-  tnTp(ctx.server, p, pt[0], pt.length > 2 ? pt[2] : 65, pt[1], TN.centre)
+  tnTp(ctx.server, p, pt[0], pt.length > 2 ? pt[2] : 65, pt[1], tnRegard(ctx.server, pt[0], pt.length > 2 ? pt[2] : 65, pt[1]))
   tnMode(p, 'adventure')
   tnEquiper(ctx, m, p)
   var mo = tnModele(p)
@@ -273,7 +294,7 @@ function tnLancerJeu(ctx, s) {
   var eqTxt = m.eq ? ' Rouges : ' + m.eq.a.join(', ') + '. Bleus : ' + m.eq.b.join(', ') + '.' : ''
   ctx.radio(jeu.nom + ' : ' + jeu.regle + eqTxt, 'Angellow arbitre :')
   ctx.banniere('evenement', 'Le tournoi d\'Angellow', jeu.nom, jeu.regle, noms.map(n => ctx.trouver(n)).filter(p => p))
-  tnCmd(ctx.server, 'playsound minecraft:block.bell.use master @a[distance=0..] 160 70 160 4 1')
+  tnCmd(ctx.server, 'playsound minecraft:block.bell.use master @a[distance=0..] 160 70 160 4 1 0.5')
   if (typeof tnsBouquet === 'function') { tnsBouquet(ctx, 3, [TNS_ROUGE, TNS_BLEU, 16777215]); tnsAcclamer(ctx, 'joie', 1) }
   if (id != 'finale') tnMusique(ctx, 'tournoi_duel')   // la finale commence par ses paris : sa musique part au premier duel
 }
@@ -612,7 +633,8 @@ var TN_JEUX = {
       var l = TN_POINTS.filter(q => tnDist({ x: q[0], z: q[1] }, m.c[0], m.c[1]) < m.rayon - 6)
       // en duo : à côté de son équipier s'il est debout dans la ville
       var eq = m.duo && m.duo[n], pe = eq && m.joue.indexOf(eq) >= 0 && ctx.d.j[eq].etat == 'vivant' && !(m.duel && m.duel.indexOf(eq) >= 0) ? ctx.trouver(eq) : null
-      if (pe) l = l.slice().sort((x, y) => tnDist(pe, x[0], x[1]) - tnDist(pe, y[0], y[1])).slice(0, 2)
+      // pas sur sa place même : au PC, deux équipiers apparus au même point se voyaient la tête l'un dans l'autre
+      if (pe) { var l2 = l.filter(q => tnDist(pe, q[0], q[1]) > 3); l = (l2.length ? l2 : l).slice().sort((x, y) => tnDist(pe, x[0], x[1]) - tnDist(pe, y[0], y[1])).slice(0, 2) }
       return l.length ? l : TN_POINTS
     },
     kit: (ctx, m, n) => m.duel && m.duel.indexOf(n) >= 0 ? { objets: [tnFusil('glock_17'), tnMun('glock_17', 2)] } : { objets: [tnFusil('glock_17'), tnMun('glock_17', 2), TN.couteau + ' 1'] },
@@ -1047,10 +1069,17 @@ atheriaLiveDeclarer('tournoi', {
   podium: ctx => ctx.d.podium ? ctx.d.podium.map(n => [n]) : null,
   // pose de l'arène dès l'annonce (environ 1 min, dimension vide la première fois)
   pret: server => tnArenePrete(server),
-  preparer: ctx => { ctx.server.runCommandSilent('execute in ' + TN.dim + ' run function atheria_arene:' + (ctx.server.persistentData.getBoolean('atheria_arene_posee') ? 'remettre_a_neuf' : 'installer')); ctx.server.persistentData.putBoolean('atheria_arene_posee', true) },
+  // déjà neuve (remise à neuf faite après la soirée précédente) : rien à refaire, donc aucun à-coup pendant l'inscription
+  preparer: ctx => {
+    var posee = ctx.server.persistentData.getBoolean('atheria_arene_posee')
+    if (posee && tnArenePropre(ctx.server)) return
+    ctx.server.runCommandSilent('execute in ' + TN.dim + ' run function atheria_arene:' + (posee ? 'remettre_a_neuf' : 'installer')); ctx.server.persistentData.putBoolean('atheria_arene_posee', true)
+  },
   debut: ctx => {
     var d = ctx.d
     d.phase = 'inscription'; d.j = {}; d.m = null; d.i = 0; d.prog = []; d.paris = {}
+    ctx.server.runCommandSilent('scoreboard players set #propre atheria_arene 0')   // l'arène va servir : à refaire après
+    TN_SOIREE++
     // Angellow arbitre au pied du château d'eau, face à l'avenue
     tnCmd(ctx.server, 'forceload add 128 128 191 191'); tnCmd(ctx.server, 'forceload add 96 144 111 159')   // place et magasins chargés toute la soirée (rendus à la fin)
     tnCmd(ctx.server, 'summon easy_npc:humanoid 157.5 65 152.5 {EasyNPCVersion:3,PersistenceRequired:1b,NoGravity:1b,CustomName:\'{"text":"Angellow","color":"#E8C66A"}\',CustomNameVisible:1b,' +
@@ -1121,7 +1150,9 @@ atheriaLiveDeclarer('tournoi', {
     tnNettoyer(ctx.server, ctx.marque)
     tnCmd(ctx.server, 'kill @e[tag=' + ctx.marque + ',type=!minecraft:player]')   // Angellow, public, Zaida, Eniy
     tnCmd(ctx.server, 'forceload remove 128 128 191 191'); tnCmd(ctx.server, 'forceload remove 96 144 111 159')
-    ctx.server.runCommandSilent('execute in ' + TN.dim + ' run function atheria_arene:remettre_a_neuf')   // l'arène repart neuve pour la prochaine fois
+    // l'arène repart neuve pour la prochaine fois, 2 min plus tard : chacun a d'abord rechargé les alentours de chez lui
+    var n = TN_SOIREE
+    ctx.server.scheduleInTicks(2400, () => { if (n == TN_SOIREE && tnArenePrete(ctx.server) && !tnArenePropre(ctx.server)) ctx.server.runCommandSilent('execute in ' + TN.dim + ' run function atheria_arene:remettre_a_neuf') })
   }
 })
 

@@ -1,0 +1,11 @@
+execute if score #etape atheria_arene matches 413 run execute in atheria_arene:arene run place template atheria_arene:ville_0_0 0 50 0
+execute if score #etape atheria_arene matches 421 run execute in atheria_arene:arene run place template atheria_arene:ville_0_1 0 50 80
+execute if score #etape atheria_arene matches 429 run execute in atheria_arene:arene run place template atheria_arene:ville_0_2 0 50 160
+execute if score #etape atheria_arene matches 437 run execute in atheria_arene:arene run place template atheria_arene:ville_0_3 0 50 240
+execute if score #etape atheria_arene matches 445 run execute in atheria_arene:arene run place template atheria_arene:ville_1_0 80 50 0
+execute if score #etape atheria_arene matches 453 run execute in atheria_arene:arene run place template atheria_arene:ville_1_1 80 50 80
+execute if score #etape atheria_arene matches 461 run execute in atheria_arene:arene run place template atheria_arene:ville_1_2 80 50 160
+execute if score #etape atheria_arene matches 469 run execute in atheria_arene:arene run place template atheria_arene:ville_1_3 80 50 240
+execute if score #etape atheria_arene matches 477 run execute in atheria_arene:arene run place template atheria_arene:ville_2_0 160 50 0
+execute if score #etape atheria_arene matches 485 run execute in atheria_arene:arene run place template atheria_arene:ville_2_1 160 50 80
+execute if score #etape atheria_arene matches 493 run execute in atheria_arene:arene run place template atheria_arene:ville_2_2 160 50 160
