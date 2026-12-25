@@ -236,6 +236,42 @@ function tnApparaitre(ctx, m, nom, s, point) {
   if (m.joue.indexOf(nom) < 0) m.joue.push(nom)
 }
 
+// ÉCHAUFFEMENT pendant les inscriptions (comme dans les jeux de tir en ligne) : pistolet, réapparition tout de suite, aucun point.
+// On y entre en s'inscrivant (sauf dans les 25 dernières secondes) ; tout le monde redevient spectateur à la fin des inscriptions.
+function tnEchEntrer(ctx, n) {
+  var d = ctx.d
+  if (d.phase != 'inscription' || TN.inscriptionSec - ctx.secondes < 25 || !ctx.trouver(n)) return
+  d.ech = d.ech || {}; d.ech[n] = { f: 0, prot: 0 }
+  tnEchApparaitre(ctx, n)
+  ctx.action(ctx.trouver(n), 'tacz:modern_kinetic_gun', 'Échauffement au pistolet, sans points, jusqu\'à la fin des inscriptions.', 'or')
+}
+function tnEchApparaitre(ctx, n) {
+  var d = ctx.d, p = ctx.trouver(n)
+  if (!p || !d.ech || !d.ech[n]) return
+  // le point le plus loin des autres, parmi 12 tirés au hasard
+  var autres = Object.keys(d.ech).filter(x => x != n).map(x => ctx.trouver(x)).filter(q => q && tnDansArene(q)), pt = null, bd = -1
+  tnMelanger(TN_POINTS.slice()).slice(0, 12).forEach(q => { var dm = 999; autres.forEach(o => { dm = Math.min(dm, tnDist(o, q[0], q[1])) }); if (dm > bd) { bd = dm; pt = q } })
+  p.persistentData.remove('atheria_tournoi_spec')
+  try { p.setCamera(p) } catch (x) {}
+  tnTp(ctx.server, p, pt[0], 65, pt[1], tnRegard(ctx.server, pt[0], 65, pt[1]))
+  tnMode(p, 'adventure')
+  p.inventory.clearContent()
+  ctx.server.runCommandSilent('give ' + n + ' ' + tnFusil('glock_17')); ctx.server.runCommandSilent('give ' + n + ' ' + tnMun('glock_17', 3))
+  var mo = tnModele(p)
+  if (mo) { mo.forEach(part => { part.currentHealth = part.getMaxHealth() }); mo.scheduleResync() }
+  p.setHealth(p.maxHealth); p.foodData.setFoodLevel(20); p.clearFire()
+  ctx.server.runCommandSilent('effect clear ' + n)
+  ctx.server.runCommandSilent('effect give ' + n + ' minecraft:saturation infinite 0 true')
+  d.ech[n].prot = ctx.secondes + 2
+  if (typeof tnsApparition === 'function') tnsApparition(ctx, n)
+}
+function tnEchFinir(ctx) {
+  var d = ctx.d
+  if (!d.ech) return
+  Object.keys(d.ech).forEach(n => { var p = ctx.trouver(n); if (p && d.j[n] && tnDansArene(p)) tnSpectateur(ctx, p) })
+  d.ech = null
+}
+
 function tnEquiper(ctx, m, p) {
   var s = ctx.server, n = p.username, jeu = TN_JEUX[m.jeu]
   p.inventory.clearContent()
@@ -373,6 +409,12 @@ function tnTombe(server, victime, auteur) {
 function tnTombeCtx(ctx, v, a) {
   var d = ctx.d, m = d.m, s = ctx.secondes
   v = String(v); a = a ? String(a) : null
+  if (d.phase == 'inscription' && d.ech && d.ech[v]) {
+    var pe = a && a != v && d.ech[a] ? ctx.trouver(a) : null
+    if (pe) { d.ech[a].f++; ctx.action(pe, 'tacz:modern_kinetic_gun', 'Échauffement : ' + d.ech[a].f + ' frag' + (d.ech[a].f > 1 ? 's' : '') + ', sans points.', 'or') }
+    tnEchApparaitre(ctx, v)
+    return true
+  }
   if (!m || d.phase != 'jeu' || !d.j[v] || d.j[v].etat != 'vivant') return false
   if (a == v || (a && (!d.j[a] || (m.eq && tnCamp(m, a) == tnCamp(m, v)) || (m.duo && m.duo[a] == v)))) a = null
   var pv = ctx.trouver(v), pa = a ? ctx.trouver(a) : null
@@ -1016,6 +1058,11 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
     if (!e) return
     var d = e.data, m = d.m, j = d.j[v.username]
     var a = event.getSource().actual
+    if (d.phase == 'inscription' && d.ech) {
+      var ev = d.ech['' + v.username]
+      if (!(ev && a && a.isPlayer() && a != v && d.ech['' + a.username] && Math.floor((Date.now() - e.t0) / 1000) >= ev.prot)) event.setCanceled(true)
+      return
+    }
     var non = !m || d.phase != 'jeu' || !j || j.etat != 'vivant' || (m.prot[v.username] && Math.floor((Date.now() - e.t0) / 1000) < m.prot[v.username])
     if (!non && a && a.isPlayer() && a != v) {
       var ja = d.j[a.username]
@@ -1045,6 +1092,7 @@ function tnRejoindre(ctx, p) {
   ctx.fixerScore(n, d.j[n].pts)
   ctx.server.runCommandSilent('team leave ' + n)
   tnSpectateur(ctx, p)
+  tnEchEntrer(ctx, n)
   // arrivée pendant un jeu à réapparition : on entre tout de suite
   var m = d.m
   if (m && d.phase == 'jeu' && TN_JEUX[m.jeu].respawn) {
@@ -1110,10 +1158,11 @@ atheriaLiveDeclarer('tournoi', {
       if (s % 60 == 0 && s < TN.inscriptionSec) ctx.radio('Inscriptions au tournoi, sur la carte « Combattre » : encore ' + Math.round((TN.inscriptionSec - s) / 60) + ' min. ' + tnJoueurs(d).length + ' inscrits.', 'Zaida :')
       // inscrits dans l'arène : le temps d'attente et le nombre d'inscrits à l'écran (le PC montrait 5 min de ciel sans rien)
       if (s < TN.inscriptionSec && typeof tnsHud === 'function') {
-        var ni = tnPresents(ctx).length, bi = { q: 'barre', jeu: 'Inscriptions', reste: TN.inscriptionSec - s, total: TN.inscriptionSec, obj: ni + (ni > 1 ? ' inscrits' : ' inscrit') + ' · vole librement dans l\'arène en attendant' }
+        var ni = tnPresents(ctx).length, bi = { q: 'barre', jeu: 'Inscriptions', reste: TN.inscriptionSec - s, total: TN.inscriptionSec, obj: ni + (ni > 1 ? ' inscrits' : ' inscrit') + (TN.inscriptionSec - s >= 25 ? ' · échauffement au pistolet, sans points' : ' · le tournoi commence') }
         tnPresents(ctx).forEach(nm => tnsHud(ctx.trouver(nm), tnsCopie(bi)))
       }
       if (s < TN.inscriptionSec) return
+      tnEchFinir(ctx)
       var n = tnPresents(ctx).length
       if (n < 2) { ctx.radio('Pas assez de combattants (' + n + '). Angellow range son couteau : « six-seven ». À la prochaine.', 'Zaida :'); ctx.terminer(); return }
       d.prog = tnProgramme(n)
@@ -1353,5 +1402,6 @@ PlayerEvents.loggedIn(event => {
   if (!e || !e.data.j || !e.data.j[p.username]) { tnSortir(p.server, p); if (tnDansArene(p)) tnVersSpawn(p.server, p); return }
   var ctx = atheriaLiveCtx(p.server, e)
   tnSpectateur(ctx, p)
+  tnEchEntrer(ctx, '' + p.username)
   atheriaLiveEcrire(p.server, e)
 })
