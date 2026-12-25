@@ -140,6 +140,17 @@ function rspFeux(server, allumes, vert) {
   for (var f = 0; f < 5; f++) rspCmd(server, 'execute as @e[tag=ral_feu_' + f + ',tag=' + RAL.marque + '] run data merge entity @s {block_state:{Name:"' +
     (vert ? 'minecraft:emerald_block' : f < allumes ? 'minecraft:redstone_block' : 'minecraft:gray_concrete') + '"}}')
 }
+// Les mêmes feux à l'écran (interface « feux » du HUD 1.1.32) : 5 feux rouges puis le vert et le mot « Partez ». Un seul
+// paquet suffit : le jeu du joueur allume les feux au pas de la musique. ecoule = secondes depuis le premier feu rouge
+// (négatif : il s'allumera dans autant de secondes). Un jeu resté en 1.1.31 ignore le paquet : il garde les feux du
+// portique, les bips et la ligne du bas.
+function rspFeuxHud(server, ecoule) {
+  var pas = (RALLYE.vertMs - RALLYE.feuxMs[0]) / 5000
+  var envoyer = p => rspHud(p, { q: 'feux', n: 5, dans: Math.round(-ecoule * 1000) / 1000, pas: pas, mot: 'Partez' })
+  RAL.feuxHud = 1
+  RAL.voitures.forEach(q => { if (!q.retiree && !q.abandon) ralEnLigne(server, q).forEach(envoyer) })
+  ;(RAL.aPied || []).forEach(nom => { var p = ralJoueur(server, nom); if (p != null && !ralDe(nom)) envoyer(p) })
+}
 
 function rspFusee(server, pos, couleurs, forme, vol) {
   rspCmd(server, 'summon minecraft:firework_rocket ' + rspN(pos[0]) + ' ' + rspN(pos[1]) + ' ' + rspN(pos[2]) + ' {LifeTime:' + (vol || 20) + ',FireworksItem:{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{flight_duration:1,explosions:[{shape:"' +
@@ -343,15 +354,24 @@ function rspPlansGrille(level) {
   return [p1, p2, p3]
 }
 
-function rspFilmGrille(p, plans) {
-  var t = ralTrace(), f = rspFilm(), km = ('' + Math.round(t.s[t.arrivee] / 100) / 10).replace('.', ','), tt = RSPEC.titreFilm
+function rspFilmGrille(p, plans, pres, equipages) {
+  // dec : durée de la présentation des équipages (lot « grille »), glissée après le premier plan. Tout ce qui suit est
+  // décalé d'autant : le titre, donc la musique, tombe toujours 3,4 s avant la fin du film.
+  var t = ralTrace(), f = rspFilm(), km = ('' + Math.round(t.s[t.arrivee] / 100) / 10).replace('.', ','), dec = pres ? pres.duree : 0, tt = RSPEC.titreFilm + dec
   // 1. la grue au-dessus de la grille, le haut-parleur de la PAF
   f.plan(5, plans[0].pts, plans[0].regard)
   f.ev.push({ t: 0.3, son: 'minecraft:event.raid.horn', volume: 0.8, hauteur: 0.9 })
   f.ev.push({ t: 0.8, texte: 'PAF, haut-parleur : équipages en place. La RN1 est ouverte jusqu\'à Coconi.', duree: 3.8 })
+  // 1 bis. les équipages, du dernier rang au premier : une carte par voiture (ou par rangée de 2 au-delà de 6 voitures)
+  if (pres) pres.plans.forEach(pl => {
+    var t0 = f.t
+    f.plan(pl.duree, pl.pts, pl.regard)
+    f.ev.push({ t: lcR(t0 + 0.05), carte: rlgCarte(p, pl, equipages), duree: lcR(pl.duree - 0.1) })
+    f.ev.push({ t: lcR(t0 + 0.1), son: 'minecraft:block.beacon.power_select', volume: 0.5, hauteur: 1.6 })
+  })
   // 2. les feux vus de la première ligne, essayés un instant (rspGrille) : la règle du départ
-  f.plan(tt - 5.3, plans[2].pts, plans[2].regard)
-  f.ev.push({ t: 5.4, texte: '5 feux rouges. Quand ils passent au vert, fonce.', duree: 3.6 })
+  f.plan(RSPEC.titreFilm - 5.3, plans[2].pts, plans[2].regard)
+  f.ev.push({ t: 5.4 + dec, texte: '5 feux rouges. Quand ils passent au vert, fonce.', duree: 3.6 })
   // 3. face à la première ligne, les phares : le titre tombe sur la première note de la musique, puis le noir, et
   //    chacun retrouve son volant une demi-seconde avant le premier feu rouge
   f.plan(3.7, plans[1].pts, plans[1].regard)
@@ -382,20 +402,30 @@ function rspPaddock(ctx, s, reste) {
 // Le tirage de la grille est fait : le film part pour chaque équipier. Rend le temps, en millisecondes, au bout duquel la
 // musique du rallye doit commencer : sur le titre du film (0 sans film : la course choisit).
 function rspGrille(ctx, equipages) {
-  var server = ctx.server, duree = 0, plans = null
+  var server = ctx.server, duree = 0, plans = null, pres = null
   rspBarreDepartRetirer(server)
   rspFeux(server, 0, false)
   try { plans = rspPlansGrille(server.overworld()) } catch (e) { console.error('[Atheria rallye] plans de la grille : ' + e) }
-  if (plans) equipages.forEach(q => ralEnLigne(server, q).forEach(p => { var d = rspFilmGrille(p, plans); if (d > duree) duree = d }))
+  // les équipages présentés un par un (lot « grille », atheria_rallye_lot1_grille.js) ; sans lui, le film d'avant
+  try { if (plans && typeof rlgPresentation === 'function') pres = rlgPresentation(server, equipages) } catch (e) { pres = null; console.error('[Atheria rallye] présentation des équipages : ' + e) }
+  var dec = pres ? pres.duree : 0
+  if (plans) equipages.forEach(q => ralEnLigne(server, q).forEach(p => { var d = rspFilmGrille(p, plans, pres, equipages); if (d > duree) duree = d }))
   // pendant le film : le haut-parleur, les commissaires s'agitent, les feux sont essayés (tous rouges un instant)
   rspGestes(server, 'tag=ral_starter', 'commissaire', 1)
   rspCmd(server, 'execute as @e[tag=ral_starter,tag=' + RAL.marque + ',limit=1] run atheria_emote @s porte_voix 90')
   if (duree > 0) {
-    // l'essai des feux, pendant le deuxième plan du film (qui commence 1,2 s après son envoi)
-    server.scheduleInTicks(Math.round((1.2 + 6.3) * 20), () => { try { if (RAL.on && RAL.phase == 'grille') rspFeux(server, 5, false) } catch (e) { } })
-    server.scheduleInTicks(Math.round((1.2 + 7.5) * 20), () => { try { if (RAL.on && RAL.phase == 'grille') rspFeux(server, 0, false) } catch (e) { } })
+    // l'essai des feux, pendant le plan des feux (le film commence 1,2 s après son envoi ; la présentation passe avant)
+    server.scheduleInTicks(Math.round((1.2 + 6.3 + dec) * 20), () => { try { if (RAL.on && RAL.phase == 'grille' && !RAL.feux) rspFeux(server, 5, false) } catch (e) { } })
+    server.scheduleInTicks(Math.round((1.2 + 7.5 + dec) * 20), () => { try { if (RAL.on && RAL.phase == 'grille' && !RAL.feux) rspFeux(server, 0, false) } catch (e) { } })
   }
-  return duree > 0 ? Math.round((1.2 + RSPEC.titreFilm) * 1000) : 0
+  // la musique part sur le titre du film : 11,2 s après la mise en grille, plus la présentation des équipages
+  var avant = duree > 0 ? Math.round((1.2 + RSPEC.titreFilm + dec) * 1000) : 0
+  // Les feux à l'écran s'annoncent éteints 1,5 s avant le premier rouge (le film vient de finir). Si ce rendez-vous est
+  // perdu (scripts rechargés entre-temps), rspCompte les envoie au premier feu.
+  server.scheduleInTicks(Math.round(((avant || RALLYE.introSansFilmMs) + RALLYE.feuxMs[0] - 1500) / 50), () => {
+    try { if (RAL.on && RAL.phase == 'grille' && !RAL.feux && !RAL.feuxHud) rspFeuxHud(server, (Date.now() - RAL.introMs - RALLYE.feuxMs[0]) / 1000) } catch (e) { console.error('[Atheria rallye] feux à l\'écran : ' + e) }
+  })
+  return avant
 }
 
 // Le n-ième feu rouge s'allume (n de 1 à 5), sur un temps de la musique.
@@ -403,9 +433,15 @@ function rspCompte(server, n) {
   var depart = RALLYE.grilleIdx + RALLYE.grillePas * 6, c = rspPos(depart, 0, 5, 0)
   rspFeux(server, n, false)
   rspSon(server, c, 'minecraft:block.note_block.bit', 120, 1.6, 0.7)
-  RAL.voitures.forEach(q => {
+  // Les feux à l'écran : déjà annoncés par rspGrille, sinon envoyés ici ; renvoyés, calés sur l'horloge, si un feu a été
+  // sauté (serveur figé, scripts rechargés). La ligne du bas ne répète pas le compte (jamais deux fois la même
+  // information) : elle dit quoi faire, et reste le repère d'un jeu en HUD 1.1.31 avec les feux du portique et les bips.
+  var saut = n - (RAL.feuxVus || 0)
+  RAL.feuxVus = n
+  if (saut != 1 || !RAL.feuxHud) rspFeuxHud(server, (Date.now() - RAL.introMs - RALLYE.feuxMs[0]) / 1000)
+  if (n == 1 || n == 4) RAL.voitures.forEach(q => {
     if (q.retiree || q.abandon) return
-    ralEnLigne(server, q).forEach(p => atheriaHudAction(p, 'minecraft:redstone_block', n < 5 ? 'Feux rouges : ' + n + ' sur 5' : '5 feux rouges : prêt...', 'rouge', n / 5))
+    ralEnLigne(server, q).forEach(p => atheriaHudAction(p, 'minecraft:redstone_block', '5 feux rouges, puis le vert : accélère au feu vert.', 'rouge'))
   })
   if (n == 3) rspGesteGroupe(server, 0, 'attente', 1)
 }
@@ -413,6 +449,9 @@ function rspCompte(server, n) {
 function rspDepart(server) {
   var depart = RALLYE.grilleIdx + RALLYE.grillePas * 6, demi = rspDemi(depart), c = rspPos(depart, 0, 5, 0)
   rspFeux(server, 0, true)
+  // à l'écran, le jeu du joueur passe au vert seul ; renvoyé seulement si le départ a plus de 0,3 s de retard sur lui
+  // (serveur figé) ou si les feux n'y ont jamais été envoyés
+  if (!RAL.feuxHud || Date.now() - RAL.introMs - RALLYE.vertMs > 300) rspFeuxHud(server, (RALLYE.vertMs - RALLYE.feuxMs[0]) / 1000 + 0.01)
   rspSon(server, c, 'minecraft:item.goat_horn.sound.2', 160, 2, 1)
   rspSon(server, c, 'minecraft:block.note_block.bit', 120, 1.8, 1.6)
   ;[-1, 1].forEach(cote => {

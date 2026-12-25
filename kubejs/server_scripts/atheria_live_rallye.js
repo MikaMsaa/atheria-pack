@@ -715,11 +715,20 @@ function ralGrilleTick(server) {
 function ralDepart(server) {
   RAL.phase = 'course'
   RAL.tickDepart = server.tickCount
+  // La consigne de départ, en ligne du bas : la bannière « Partez ! » attendait son tour dans la file des bannières et
+  // s'affichait 22 s trop tard. Le mot « Partez » est donné par les feux à l'écran (rspFeuxHud). Le nom de la porte
+  // vient de la liste des portes du tracé. Le lot « grille » tient la ligne 5 s (la ligne du chrono la remplace sinon).
+  RAL.consigneDepart = 'Première porte : ' + RALLYE.portes[Math.min(ralTrace().portes.length - 1, 1)] + '. Clic droit pour lancer un bonus.'
   RAL.voitures.forEach(q => {
     if (q.retiree || q.abandon) return
     q.gel = 0
     ralMusiqueEquipage(server, q, 'rallye_action')
-    ralEnLigne(server, q).forEach(p => { ralSoigner(p); atheriaHudBanniere(p, 'evenement', 'Rallye de la RN1', 'Partez !', 'Première porte : la station Total. Clic droit pour lancer un bonus.'); ralSon(server, p, 'minecraft:block.note_block.pling', 1, 1.6) })
+    ralEnLigne(server, q).forEach(p => {
+      ralSoigner(p)
+      if (typeof rspDepart === 'function') atheriaHudAction(p, ralObjet(q), RAL.consigneDepart, 'vert')
+      else atheriaHudBanniere(p, 'evenement', 'Rallye de la RN1', 'Partez !', RAL.consigneDepart)
+      ralSon(server, p, 'minecraft:block.note_block.pling', 1, 1.6)
+    })
   })
   try { if (typeof rspDepart === 'function') rspDepart(server) } catch (e) { console.error('[Atheria rallye] départ : ' + e) }
   ralLots('depart', server)
