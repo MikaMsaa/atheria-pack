@@ -41,7 +41,13 @@ function chasseVaincue(ctx, p) {
   ctx.score(p, CHASSE.points.coup)
   var a = typeof atheriaAlliance == 'function' ? atheriaAlliance(p) : { id: String(p.uuid), nom: String(p.username) }
   var membres = []
-  server.players.forEach(q => { if ((typeof atheriaAlliance == 'function' ? atheriaAlliance(q).id : String(q.uuid)) == a.id) membres.push(q) })
+  // la prime va aux membres de l'alliance qui ont pris part à la chasse (inscrits) ou qui sont sur place (160 blocs) ;
+  // un allié resté à sa base touchait aussi 60 bons et le trophée (relecture anti-triche 25/12)
+  server.players.forEach(q => {
+    if ((typeof atheriaAlliance == 'function' ? atheriaAlliance(q).id : String(q.uuid)) != a.id) return
+    var surPlace = q.level == p.level && q.distanceToSqr(p.x, p.y, p.z) < 160 * 160
+    if (q == p || surPlace || ctx.inscrit(q)) membres.push(q)
+  })
   if (membres.indexOf(p) < 0) membres.push(p)
   membres.forEach(q => {
     ctx.inscrire(q)

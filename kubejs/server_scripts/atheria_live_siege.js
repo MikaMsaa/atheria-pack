@@ -22,6 +22,10 @@ var SIEGE = {
   prepMin: 90,
   rappels: [60, 30, 15, 10, 5, 3, 1],
   porte: [2487, 66, -2958], rayonPorte: 8,
+  // la porte du district elle-même (mécanisme Create) : la rangée où ses battants et ses pistons se déplacent, sa bascule
+  // (elle alimente = porte ouverte) et ses 4 boutons. Pendant l'attaque elle se ferme et ne se rouvre plus : mon choix du
+  // 25/12, à couper ici (verrou: false) si Mika préfère la laisser libre.
+  porteCreate: { rangee: [2467, 66, 2504, 69, -2959], bascule: [2485, 63, -2959], boutons: [[2480, -2958], [2491, -2958], [2480, -2960], [2491, -2960]], yBouton: 67, verrou: true },
   rayonCible: 24,                       // un joueur ne détourne un infecté de sa route qu'à moins de 24 blocs
   integrite: 100,
   porteMaxParVague: 25,                 // ce qu'une vague peut retirer au plus à la porte (sur 100) : pas de défaite avant la vague 4
@@ -145,7 +149,7 @@ function siegeDuree(min) {
 function atheriaSiegeCompte(server, minutes, differe) {
   var m = siegeMeta(server)
   var mn = minutes == null ? SIEGE.prepMin : minutes
-  m.fin = Date.now() + mn * 60000; m.dits = {}; m.pret = false
+  m.fin = Date.now() + mn * 60000; m.dits = {}; m.pret = false; delete m.arrete
   if (differe) m.annonce = Date.now() + differe * 1000; else delete m.annonce
   siegeMetaEcrire(server, m)
   SIEGE_VIF.abords = true
@@ -178,7 +182,9 @@ function siegeCompteAnnoncer(server, mn) {
 
 function atheriaSiegeDepuisOuverture(server) {
   var m = siegeMeta(server)
-  if (m.fin || m.joue || atheriaLiveEtat(server)) return
+  // « arrete » : Mika a arrêté le compte à rebours (/siege compte stop). Le mode du jour 1 dure 24 h : sans cette marque,
+  // la sortie de case du retardataire suivant le relançait pour 1 h 30, avec le cor, l'annonce à tous et celle du Discord.
+  if (m.fin || m.joue || m.arrete || atheriaLiveEtat(server)) return
   // 22/12 : le cor et la radio tombaient à la seconde où le nouveau joueur ouvrait les yeux dans sa case, par-dessus le
   // plan du réveil et le « Suis-le » du chien. L'annonce attend 90 s ; l'attaque reste à 1 h 30 de la sortie des cases.
   console.info('[Atheria siège] ' + atheriaSiegeCompte(server, null, 90))
@@ -190,7 +196,7 @@ function atheriaSiegeDepuisOuverture(server) {
 // comptait dans les 3 h sans PvP (atheria_pvp_debutant.js). Jamais pendant une soirée en cours.
 function atheriaSiegeRemettre(server) {
   var m = siegeMeta(server)
-  if (atheriaLiveEtat(server) || !(m.fin || m.joue || m.finie)) return false
+  if (atheriaLiveEtat(server) || !(m.fin || m.joue || m.finie || m.arrete)) return false
   siegeMetaEcrire(server, {}); SIEGE_VIF.abords = false
   console.info('[Atheria siège] essais d\'avant effacés : le compte à rebours partira à la sortie des cases')
   return true
@@ -396,7 +402,10 @@ function siegeAmener(ctx, p, raison) {
   ctx.server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + pos[0] + ' ' + pos[1] + ' ' + pos[2] + ' 0 0')
   if (typeof ARRIVEE === 'object' && ARRIVEE.attente[p.username]) { ARRIVEE.attente[p.username].x = pos[0]; ARRIVEE.attente[p.username].y = pos[1]; ARRIVEE.attente[p.username].z = pos[2] }
   if (typeof atheriaCineProteger === 'function') atheriaCineProteger(p, raison == 'mort' ? 5 : 4)
-  f.vu = ctx.secondes; f.va = d.v; f.dedans = 0; f.perche = 0; f.oisif = 0
+  // une mort ne compte pas comme une présence : un joueur laissé à la porte, tué en boucle par les infectés, restait
+  // « présent » toute la soirée sans rien faire (relecture anti-triche 25/12)
+  if (raison != 'mort') f.vu = ctx.secondes
+  f.va = d.v; f.dedans = 0; f.perche = 0; f.oisif = 0
   if (!f.kit) {
     f.kit = true
     if (SIEGE.pretArme && !siegeAUneArme(p)) {
@@ -734,6 +743,22 @@ function siegeGardesGeste(ctx, liste, part, etale) {
     var c = liste[(i + dec) % liste.length]
     siegeGeste(g, c[0], c[1], Math.floor(Math.random() * (etale == null ? 30 : etale)))
   })
+}
+// podium de la victoire (atheriaSiegeFin) : la gerbe du 3e part la première, celle du 1er en dernier, au-dessus de la foule
+var SIEGE_PODIUM = [
+  { geste: 'victoire', forme: 'large_ball', couleurs: '16766720,16777130', n: 3 },        // or, 3 bouquets scintillants
+  { geste: 'sp_salut_militaire', forme: 'star', couleurs: '12632256,16777215', n: 2 },    // argent, salut de soldat
+  { geste: 'sp_grand_salut', forme: 'burst', couleurs: '13467442,9127187', n: 1 }         // bronze, grand salut
+]
+function siegePodiumGerbe(p, rang) {
+  try {
+    if (!p.isAlive()) return
+    var c = SIEGE_PODIUM[rang]
+    var f = '{LifeTime:' + (16 + 3 * rang) + ',FireworksItem:{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{flight_duration:1,explosions:[{shape:"' + c.forme + '",colors:[I;' + c.couleurs + '],has_trail:1b' + (rang == 0 ? ',has_twinkle:1b' : '') + '}]}}}}'
+    // 6 blocs au-dessus de sa tête : la gerbe éclate haut, loin des joueurs rassemblés devant la porte
+    for (var i = 0; i < c.n; i++) p.server.runCommandSilent('execute at ' + p.username + ' run summon minecraft:firework_rocket ~' + ((i - (c.n - 1) / 2) * 2) + ' ~6 ~ ' + f)
+    if (rang == 0) p.server.runCommandSilent('execute at ' + p.username + ' run particle minecraft:totem_of_undying ~ ~1 ~ 0.5 1 0.5 0.35 50 normal')
+  } catch (e) { console.error('[Atheria siège] podium : ' + e) }
 }
 var SIEGE_GESTES = {
   garde: [['sp_salut_militaire', 70], ['arme_prete', 90], ['sp_montrer_devant', 60], ['sp_longue_vue', 90], ['viser_pistolet', 90], ['regarder_au_loin', 90], ['sp_garde_combat', 80]],
@@ -1254,6 +1279,44 @@ function siegeCartePhoto(server, champ, cle, yHaut) {
     console.info('[Atheria siège] carte : photo du champ de bataille prise (' + n + ' sections, ' + cle + ')')
   } catch (e) { console.error('[Atheria siège] carte, photo : ' + e) }
 }
+// la porte du district est-elle ouverte ? true, false, ou null si sa bascule n'est pas là (monde sans la porte)
+function siegePorteOuverte(level) {
+  var b = SIEGE.porteCreate.bascule, bloc = level.getBlock(b[0], b[1], b[2])
+  return ('' + bloc.id) == 'create:powered_toggle_latch' ? ('' + bloc.properties.powering) == 'true' : null
+}
+// au lancement : ouverte, elle se referme toute seule (6 s), par sa bascule comme après un appui sur un bouton
+function siegePorteFermer(server) {
+  if (!SIEGE.porteCreate.verrou) return
+  try {
+    var level = server.overworld(), b = SIEGE.porteCreate.bascule
+    if (siegePorteOuverte(level) !== true) return
+    var pr = level.getBlock(b[0], b[1], b[2]).properties
+    server.runCommandSilent('setblock ' + b.join(' ') + ' create:powered_toggle_latch[facing=' + pr.facing + ',powered=' + pr.powered + ',powering=false]')
+    console.info('[Atheria siège] porte du district : ouverte au lancement, refermée')
+  } catch (e) { console.error('[Atheria siège] porte du district, fermeture : ' + e) }
+}
+// Ses 2 battants tiennent chacun par une colle Create de 6 x 4 blocs. Banc C du 25/12 : colles d'un seul bloc de haut,
+// la porte « fermée » ne bougeait que sa rangée du bas (la pose du jour 1, dans atheria_ouverture.js, ne passe qu'une fois).
+// 8 s après le lancement, porte arrêtée et entités chargées : sans 2 colles entières, la fonction de pose du datapack la
+// remet (ouverte, puis son mécanisme la ferme en 6 s, pendant le film d'entrée). Banc C : 0 entière, 2 abîmées, reposée,
+// fermée en entier 5 s plus tard, intacte après la victoire et la remise de la carte, puis ouverte et refermée au bouton.
+function siegePorteColles(server, reste) {
+  try {
+    if (!SIEGE_VIF.actif || !server.functions.get('atheria_porte:poser').isPresent()) return
+    var level = server.overworld(), CP = Java.loadClass('net.minecraft.world.level.ChunkPos')
+    var charge = [154, 155, 156].every(cx => level.areEntitiesLoaded(CP.asLong(cx, -186)) && level.areEntitiesLoaded(CP.asLong(cx, -185)))
+    var entieres = 0, abimees = 0, bouge = 0
+    if (charge) level.getEntitiesWithin(AABB.of(2464, 62, -2962, 2509, 75, -2951)).forEach(e => {
+      var t = '' + e.type, b = e.boundingBox
+      if (t == 'create:super_glue') { if (b.maxY - b.minY >= 4 && b.maxX - b.minX >= 6) entieres++; else abimees++ }
+      else if (t.indexOf('contraption') >= 0) bouge++
+    })
+    if (!charge || bouge) { if (reste > 1) server.scheduleInTicks(60, () => siegePorteColles(server, reste - 1)); return }
+    if (entieres == 2 && !abimees) return
+    server.runCommandSilent('function atheria_porte:poser')
+    console.warn('[Atheria siège] porte du district : ' + entieres + ' colle(s) entière(s), ' + abimees + ' abîmée(s) : reposée par sa fonction')
+  } catch (e) { console.error('[Atheria siège] porte du district, colles : ' + e) }
+}
 // renvoie le nombre de blocs remis (-1 si la photo n'a pas pu être lue)
 function siegeCarteRemettre(server, cle, yHaut) {
   var pd = server.persistentData
@@ -1263,7 +1326,7 @@ function siegeCarteRemettre(server, cle, yHaut) {
   try {
     var level = server.overworld(), codec = siegeCarteCodec(), racine = pd.getCompound(cle)
     var libre = typeof PROTECTION === 'object' ? PROTECTION.poseLibre : /^$/
-    var Bloc = Java.loadClass('net.minecraft.world.level.block.Block')
+    var Bloc = Java.loadClass('net.minecraft.world.level.block.Block'), rg = SIEGE.porteCreate.rangee
     var cles = []
     racine.getAllKeys().forEach(k => cles.push('' + k))
     cles.forEach(tr => {
@@ -1281,6 +1344,9 @@ function siegeCarteRemettre(server, cle, yHaut) {
           if (id0 == id1) continue
           if (libre.test(id0) || libre.test(id1) || id0 == 'minecraft:light') continue
           var wx = (cx << 4) + x, wy = y0 + y, wz = (cz << 4) + z
+          // la porte du district bouge par son mécanisme : remise d'après la photo dès qu'un bouton avait été pressé pendant
+          // l'attaque, elle restait bloquée (tiges et têtes de piston reposées devant des pistons rentrés ; banc du 25/12)
+          if (wz == rg[4] && wy >= rg[1] && wy <= rg[3] && wx >= rg[0] && wx <= rg[2]) continue
           if (typeof atheriaProtegeA === 'function' && !atheriaProtegeA(level.dimension, wx, wz)) continue
           level.setBlock(new SIEGE_CARTE.Pos(wx, wy, wz), e0, 18)
           remis++
@@ -1320,6 +1386,8 @@ function siegeDebut(ctx) {
   m.fin = 0; m.joue = Date.now()
   siegeMetaEcrire(server, m)
   siegeForcer(server, true)
+  siegePorteFermer(server)
+  server.scheduleInTicks(160, () => siegePorteColles(server, 4))
   siegeCartePhoto(server)
   d.gardes = siegeGardes(ctx)
   d.barreVue = null; d.bbPorte = null; d.bbBoss = null
@@ -1338,12 +1406,23 @@ function siegeDebut(ctx) {
     amenes++
   })
   d.introDuree = typeof SIEGE_CINE === 'object' ? SIEGE_CINE.introSec : 0
-  // la cinématique part une seconde après la téléportation, quand le client a chargé la porte
+  // le film part 3 ticks après la téléportation, avec 1,85 s de noir en plus : ses plans commencent 2 s après, comme avant
+  var films = {}
+  var filmer = (p, avance) => {
+    if (!films[p.username] && siegeDansChamp(p.x, p.z) && typeof siegeCineIntro === 'function' && siegeCineIntro(ctx, p, avance)) { films[p.username] = 1; cine++ }
+    return films[p.username]
+  }
+  server.scheduleInTicks(3, () => server.players.forEach(p => { if (siegeParticipe(p)) filmer(p, 1.85) }))
   server.scheduleInTicks(40, () => {
-    server.players.forEach(p => { if (siegeParticipe(p) && siegeDansChamp(p.x, p.z) && typeof siegeCineIntro === 'function' && siegeCineIntro(ctx, p)) cine++ })
+    server.players.forEach(p => {
+      if (!siegeParticipe(p)) return
+      if (!filmer(p, 0)) server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.8 0.6')   // pas de film : la corne quand même
+    })
     console.info('[Atheria siège] ' + amenes + ' joueur(s) amenés à la porte du district, ' + cine + ' cinématique(s) lancée(s), ' + d.gardes + ' gardes')
   })
-  server.runCommandSilent('execute as @a at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.8 0.6')
+  // la corne du lancement : le film d'entrée la sonne lui-même à 0,3 s pour ceux qu'il emmène à la porte. Les deux à
+  // 2,3 s d'écart se recouvraient 7 à 9 s (une corne dure 9,5 à 11,5 s à cette hauteur) ; ici, seulement pour les autres.
+  server.players.forEach(p => { if (!siegeParticipe(p)) server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.8 0.6') })
   if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:bell', 'L\'attaque de Longoni commence à la porte du district.', 'rouge')
 }
 
@@ -1385,7 +1464,7 @@ function siegeJoueursTick(ctx) {
     if (f.fige > 90 && f.oisif > 90) return
     if (dedans) {
       f.dedans++
-      if (f.dedans == 6) ctx.action(p, 'minecraft:iron_door', 'Longoni se défend dehors. Repasse la porte du district.', 'rouge')
+      if (f.dedans == 6) ctx.action(p, 'minecraft:iron_door', 'Longoni se défend dehors : retour devant la porte du district dans 14 secondes.', 'rouge')
       if (f.dedans >= 20) {
         siegeAmener(ctx, p, 'dedans')
         ctx.action(p, 'minecraft:iron_door', 'La PAF te ramène devant la porte : tout le monde défend.', 'ambre')
@@ -1483,6 +1562,7 @@ function siegeFinDebut(ctx, victoire) {
   siegeMissionFin(ctx)
   siegeEntites(ctx, 'atheria_siege_mob').forEach(m => m.discard())
   siegeRetirerBombes(ctx)
+  siegeRelever(ctx)
   ctx.server.runCommandSilent('kill @e[tag=' + ctx.marque + ',tag=atheria_siege_bonus]')
   d.bonus = []
   if (victoire) { d.heureCible = SIEGE.heures.aube; ctx.server.runCommandSilent('weather clear 6000') }
@@ -1499,8 +1579,13 @@ function siegeFinDebut(ctx, victoire) {
   if (victoire) {
     siegeHabitantsFete(ctx)
     server.scheduleInTicks(150, () => siegeHabitantsFete(ctx))
+    // 25/12 (Mika : une mise en scène par place, plus la même pour les 3) : chacun son geste et sa gerbe, du bronze à l'or
     var podium = siegeClassement(ctx).slice(0, 3).map(x => x[0])
-    server.scheduleInTicks(125, () => siegeJoueurs(ctx).forEach(p => siegeGeste(p, podium.indexOf('' + p.username) >= 0 ? 'victoire' : 'sp_applaudir', 110, Math.floor(Math.random() * 10))))
+    server.scheduleInTicks(125, () => siegeJoueurs(ctx).forEach(p => {
+      var rang = podium.indexOf('' + p.username)
+      siegeGeste(p, rang < 0 ? 'sp_applaudir' : SIEGE_PODIUM[rang].geste, 110, rang < 0 ? Math.floor(Math.random() * 10) : 0)
+      if (rang >= 0) server.scheduleInTicks(10 + (2 - rang) * 20, () => siegePodiumGerbe(p, rang))
+    }))
   }
   if (typeof atheriaDiscord === 'function') {
     var top = siegeClassement(ctx).slice(0, 3).map((x, i) => (i + 1) + '. ' + x[0] + ' (' + x[1] + ' points)').join(', ')
@@ -1567,8 +1652,16 @@ function siegeCouloirsCharges(ctx, op) {
   }))
 }
 
+// gagnée, perdue ou arrêtée : un joueur à terre à la fin mourait seul une fois la bataille finie, et perdait tout (keepInventory
+// est rendu) ; film du PC du 25/12, « Mort dans 128 s » par-dessus les récompenses
+function siegeRelever(ctx) {
+  if (typeof atheriaRelever !== 'function') return
+  siegeJoueurs(ctx).forEach(p => { if (atheriaRelever(p)) console.info('[Atheria siège] ' + p.username + ' relevé à la fin de l\'attaque') })
+}
+
 function siegeNettoyer(ctx) {
   siegeCouloirsCharges(ctx, 'remove')
+  siegeRelever(ctx)
   var d = ctx.d, server = ctx.server
   server.getAllLevels().forEach(level => level.getEntities().forEach(m => {
     try {
@@ -1599,6 +1692,7 @@ function siegeNettoyer(ctx) {
   server.scheduleInTicks(420, () => server.players.forEach(p => {
     if (String(p.persistentData.getString('atheria_siege_retour') || '')) atheriaHudAction(p, 'minecraft:compass', 'Tu étais loin avant l\'attaque : la commande /siege_retour te ramène où tu étais (15 minutes).', 'ambre')
   }))
+  SIEGE_VIF.fini = Date.now()   // les PNJ de la porte laissent lire récompenses et fiche de fin (atheria_pnj_vie.js)
   SIEGE_VIF.actif = false; SIEGE_VIF.heure = false; SIEGE_VIF.chemin = false; SIEGE_VIF.abords = false; SIEGE_VIF.double = false; SIEGE_VIF.mortel = false; SIEGE_VIF.bossCoup = 1; SIEGE_VIF.dedans = {}
 }
 
@@ -1694,6 +1788,20 @@ function siegeRefugieMort(m) {
     atheriaLiveEcrire(server, e)
   } catch (err) { }
 }
+
+// Pendant l'attaque, la porte du district peut se fermer mais plus s'ouvrir : un appui sur un de ses 4 boutons l'ouvrait
+// aux infectés pendant que tout le monde la défend, et chaque appui suivant la faisait battre. Un admin en créatif passe.
+BlockEvents.rightClicked(event => {
+  if (!SIEGE_VIF.actif || !SIEGE.porteCreate.verrou) return
+  var b = event.block, g = SIEGE.porteCreate, p = event.player
+  if (b.y != g.yBouton || !g.boutons.some(k => k[0] == b.x && k[1] == b.z)) return
+  if (!p || p.isCreative() || siegePorteOuverte(event.level) !== false) return
+  if (('' + event.hand) == 'MAIN_HAND') {
+    atheriaHudAction(p, 'minecraft:iron_door', 'La porte du district reste fermée jusqu\'à la fin de l\'attaque.', 'rouge')
+    SIEGE_VIF.recent['' + p.username] = Date.now() + 4000   // la ligne de situation attend, sinon elle l'efface dans la seconde
+  }
+  event.cancel()
+})
 
 EntityEvents.death(event => {
   var m = event.entity
@@ -1864,7 +1972,7 @@ ServerEvents.commandRegistry(event => {
       .executes(ctx => dire(ctx, atheriaSiegeCompte(ctx.source.server, null)))
       .then(Commands.literal('stop').executes(ctx => {
         var s = ctx.source.server, m = siegeMeta(s)
-        m.fin = 0; siegeMetaEcrire(s, m); SIEGE_VIF.abords = false
+        m.fin = 0; m.arrete = true; siegeMetaEcrire(s, m); SIEGE_VIF.abords = false
         return dire(ctx, 'Compte à rebours arrêté. Les abords de Longoni redeviennent sûrs.')
       }))
       .then(Commands.argument('minutes', Arg.INTEGER.create(event)).executes(ctx => dire(ctx, atheriaSiegeCompte(ctx.source.server, Arg.INTEGER.getResult(ctx, 'minutes'))))))
@@ -1911,6 +2019,7 @@ ServerEvents.commandRegistry(event => {
     if (SIEGE_VIF.actif) { atheriaHudActionDemandee(p, 'minecraft:compass', 'Pas pendant l\'attaque.', 'rouge'); return 1 }
     var m = siegeMeta(p.server)
     if (Date.now() - (m.finie || 0) > 15 * 60000) { p.persistentData.remove('atheria_siege_retour'); atheriaHudActionDemandee(p, 'minecraft:compass', 'Trop tard : le retour n\'était proposé que 15 minutes.', 'ambre'); return 1 }
+    if (typeof atheriaEnCombat === 'function' && atheriaEnCombat(p, 30)) { atheriaHudActionDemandee(p, 'minecraft:barrier', 'Pas en plein combat. Réessaie dans 30 s sans être touché.', 'rouge'); return 1 }
     p.persistentData.remove('atheria_siege_retour')
     if (p.isPassenger() && typeof rmtsFaireDescendre === 'function') rmtsFaireDescendre(p)   // descente propre d'un véhicule (atheria_rallye_mts.js)
     p.server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + brut[0] + ' ' + brut[1] + ' ' + brut[2])
@@ -2343,7 +2452,14 @@ function siegeBossTick(ctx, mobs) {
     siegeRadio(ctx, 'Tous les mortiers sur l\'Obusier. Écartez-vous.')
     boss.removeTag('siege_bouclier')
     ctx.server.runCommandSilent('execute in minecraft:overworld positioned ' + b.x + ' ' + b.y + ' ' + b.z + ' run particle minecraft:explosion_emitter ~ ~3 ~ 3 3 3 0 8 force')
+    // Sa mort est notée ici, dans l'état de cette seconde. Tué au milieu de la seconde, il passait par le gestionnaire de
+    // mort, qui relit l'état enregistré, y note la mort et l'écrit ; puis cette seconde réécrivait le sien par-dessus et
+    // la mort était oubliée : l'Obusier revenait toutes les 9 s, était achevé de nouveau, et l'attaque ne finissait plus.
+    // Sans l'étiquette, le gestionnaire de mort ne le compte pas une 2e fois.
+    boss.removeTag('atheria_siege_mob')
     boss.kill()
+    if (boss.isAlive()) boss.discard()
+    siegeBossMort(ctx, null)
   }
 }
 
@@ -2364,5 +2480,6 @@ function siegeBossMort(ctx, p) {
   siegeRetirerBombes(ctx)
   ctx.etat.inscrits.forEach(k => ctx.score(k, 100))
   if (p && p.isPlayer()) siegeMedaille(ctx, p, 'coup_de_grace', 'Médaille « Coup de grâce » : c\'est toi qui as achevé l\'Obusier.')
-  siegeSon(ctx, 'minecraft:entity.ender_dragon.death', 1.2, 0.7)
+  // (la mort du dragon dure 18 s, 26 s à la hauteur 0,7 : elle grondait sous tout le film de victoire et 8 s après)
+  siegeSon(ctx, 'minecraft:entity.warden.death', 1.2, 0.6)
 }

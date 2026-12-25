@@ -165,6 +165,15 @@
     {
      "si": {
       "tag": [
+       "q_ch1_checkpoint",
+       "q_controle_caf"
+      ]
+     },
+     "aller": "controle_caf"
+    },
+    {
+     "si": {
+      "tag": [
        "q_ch1_checkpoint"
       ]
      },
@@ -255,6 +264,238 @@
      "commande": "atheria_emote {pnj} sp_consulter_tablette 60"
     }
    ]
+  },
+  "controle_papy": {
+   "texte": "Il a oublié sa photocopie chez lui. Il a 81 ans. C'est pas ça, la fraude. Regarde encore.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_non_de_la_tete"
+    }
+   ],
+   "suite": "controle_caf"
+  },
+  "controle_infirmiere": {
+   "texte": "Elle dort au CHM parce qu'elle bosse au CHM. Regarde encore.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_non_de_la_tete"
+    }
+   ],
+   "suite": "controle_caf"
+  },
+  "controle_ok": {
+   "texte": "Bien vu. Celui-là, je le note. Reviens demain, y aura d'autres dossiers.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_oui_de_la_tete"
+    }
+   ]
+  },
+  "controle_caf": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "caf_lot_1"
+      ]
+     },
+     "aller": "controle_caf_1"
+    },
+    {
+     "si": {
+      "tag": [
+       "caf_lot_2"
+      ]
+     },
+     "aller": "controle_caf_2"
+    },
+    {
+     "aller": "controle_caf_0"
+    }
+   ]
+  },
+  "controle_caf_0": {
+   "lignes": [
+    {
+     "texte": "Le contrôle CAF du jour. 3 dossiers, un seul fraudeur. Trouve-le."
+    },
+    {
+     "texte": "Dossier 1 : un papy de 81 ans. Il manque la photocopie de sa carte."
+    },
+    {
+     "texte": "Dossier 2 : un gars qui touche l'allocation à Longoni et à Coconi, le même jour."
+    },
+    {
+     "texte": "Dossier 3 : une infirmière du CHM. Adresse : le CHM."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_consulter_tablette 60"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Le dossier 1, le papy.",
+     "aller": "controle_papy"
+    },
+    {
+     "texte": "Le dossier 2, les 2 guichets.",
+     "style": "accepter",
+     "aller": "controle_ok",
+     "actions": [
+      {
+       "commande": "atheria_preuve controle_caf {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      }
+     ]
+    },
+    {
+     "texte": "Le dossier 3, l'infirmière.",
+     "aller": "controle_infirmiere"
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "aller": "q_ch1_checkpoint_fait"
+    }
+   ]
+  },
+  "controle_caf_1": {
+   "lignes": [
+    {
+     "texte": "Le contrôle CAF du jour. 3 dossiers, un seul fraudeur. Trouve-le."
+    },
+    {
+     "texte": "Dossier 1 : une mère qui déclare 4 enfants. Les 4 sont passés au Refuge cette semaine."
+    },
+    {
+     "texte": "Dossier 2 : un pêcheur du Sud, pas d'adresse. Il dort sur son bateau."
+    },
+    {
+     "texte": "Dossier 3 : un gars mort en novembre. Il signe encore pour ses rations chaque lundi."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_consulter_tablette 60"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Le dossier 1, la mère.",
+     "aller": "controle_mere"
+    },
+    {
+     "texte": "Le dossier 2, le pêcheur.",
+     "aller": "controle_pecheur"
+    },
+    {
+     "texte": "Le dossier 3, le mort.",
+     "style": "accepter",
+     "aller": "controle_ok",
+     "actions": [
+      {
+       "commande": "atheria_preuve controle_caf {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      }
+     ]
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "aller": "q_ch1_checkpoint_fait"
+    }
+   ]
+  },
+  "controle_caf_2": {
+   "lignes": [
+    {
+     "texte": "Le contrôle CAF du jour. 3 dossiers, un seul fraudeur. Trouve-le."
+    },
+    {
+     "texte": "Dossier 1 : un ancien de la PAF. Il touche sa solde et se déclare civil pour l'allocation."
+    },
+    {
+     "texte": "Dossier 2 : une femme avec 2 noms sur son dossier. Elle s'est mariée en octobre."
+    },
+    {
+     "texte": "Dossier 3 : un gamin de 12 ans, seul. Son dossier est signé par l'école de Coconi."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_consulter_tablette 60"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Le dossier 1, l'ancien agent.",
+     "style": "accepter",
+     "aller": "controle_ok",
+     "actions": [
+      {
+       "commande": "atheria_preuve controle_caf {joueur}"
+      },
+      {
+       "commande": "playsound minecraft:entity.experience_orb.pickup master {joueur} ~ ~ ~ 0.6 1.2"
+      }
+     ]
+    },
+    {
+     "texte": "Le dossier 2, la mariée.",
+     "aller": "controle_mariee"
+    },
+    {
+     "texte": "Le dossier 3, le gamin.",
+     "aller": "controle_gamin"
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "aller": "q_ch1_checkpoint_fait"
+    }
+   ]
+  },
+  "controle_mere": {
+   "texte": "4 enfants déclarés, 4 enfants vus. Elle fait juste vivre sa famille. Regarde encore.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_non_de_la_tete"
+    }
+   ],
+   "suite": "controle_caf"
+  },
+  "controle_pecheur": {
+   "texte": "Un bateau, c'est une adresse comme une autre, ici. Regarde encore.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_non_de_la_tete"
+    }
+   ],
+   "suite": "controle_caf"
+  },
+  "controle_mariee": {
+   "texte": "Elle a changé de nom en se mariant. C'est noté, c'est propre. Regarde encore.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_non_de_la_tete"
+    }
+   ],
+   "suite": "controle_caf"
+  },
+  "controle_gamin": {
+   "texte": "L'école le suit, c'est elle qui signe. Il est réglo, ce gamin. Regarde encore.",
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_non_de_la_tete"
+    }
+   ],
+   "suite": "controle_caf"
   }
  }
 }

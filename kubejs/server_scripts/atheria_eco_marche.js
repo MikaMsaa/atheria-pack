@@ -145,8 +145,10 @@ function atheriaIndiceMonnaie(server) {
       if (!f.exists()) continue
       var lignes = ECO_FU['readLines(java.io.File,java.lang.String)'](f, 'UTF-8')
       for (var i = 0; i < lignes.size(); i++) {
-        var l = null
-        try { l = JSON.parse(String(lignes.get(i))) } catch (x) { continue }
+        // 25/12 : seules les lignes de solde servent ici ; le reste du registre de 7 jours n'est plus décodé
+        var s = String(lignes.get(i)), l = null
+        if (s.indexOf('"s":"solde"') < 0) continue
+        try { l = JSON.parse(s) } catch (x) { continue }
         if (l.s == 'solde' && (!soldes[l.j] || soldes[l.j].t < l.t)) soldes[l.j] = l
       }
     }
@@ -257,7 +259,7 @@ function atheriaBrocanteAcheter(p, id, ecran) {
   d.put('lots', l)
   atheriaBrocanteSauver(server, d)
   var st = Java.loadClass('net.minecraft.world.item.ItemStack').parseOptional(server.registryAccess(), lot.getCompound('o'))
-  p.give(st.copy())
+  atheriaEchDonner(p, st.copy())   // sac plein : à ses pieds, pour lui seul (atheria_echange.js)
   atheriaEcoNoter(p, 'eniy_brocante_achat', -prix)
   // un achat d'occasion dit que l'objet est demandé (prix ramené à l'état neuf)
   atheriaCoursNoter(server, { cle: String(lot.getString('cle')), prix: prix / atheriaUsure(st), objet: st, source: 'brocante_achat', vendeur: 'eniy', acheteur: p.username })

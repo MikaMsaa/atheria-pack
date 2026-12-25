@@ -21,7 +21,7 @@ var CONTRATS_POOL = [
   ['tuer', 'koro', 'Éliminer 2 Koro', ['spore:brute', 'spore:gargoyle', 'spore:ogre'], 2, 4],
   ['lieu', 'coconi', 'Faire un relevé à Coconi', [-1041, -849], 1, 1],
   ['lieu', 'total', 'Passer à la station Total de la RN1', [2791, -553], 1, 1],
-  ['lieu', 'kaweni', 'Explorer Kaweni', [1503, -2369], 1, 1],
+  ['lieu', 'kaweni', 'Explorer Kawéni', [1503, -2369], 1, 1],
   ['lieu', 'majicavo', 'Fouiller Majicavo', [2559, -2001], 1, 1],
   ['lieu', 'mamoudzou', 'Atteindre le CHM de Mamoudzou', [2887, -1209], 1, 1],
   ['lieu', 'dembeni', 'Explorer Dembeni', [2047, 255], 1, 2],
@@ -116,7 +116,8 @@ function atheriaContratsAfficher(p) {
     if (typeof MISSIONS !== 'undefined') semaine = { bons: MISSIONS.bons, xp: MISSIONS.xp, bonus: MISSIONS.bonus,
       fin: 7 * 86400000 - ((maintenant + 3 * 86400000) % (7 * 86400000)) }
     atheriaHud(p, { t: 'ecran', genre: 'contrats', json: JSON.stringify({
-      liste: liste, recompense: CONTRATS.recompense[etat.stade], bonus: CONTRATS.bonus,
+      // 25/12 : la paie affichée est celle qui sera versée (semaine « radio » +50 %, compétence +2), plus la paie de base
+      liste: liste, recompense: Math.round(CONTRATS.recompense[etat.stade] * (atheriaSemaine() == 'radio' ? 1.5 : 1)) + (p.tags.contains('skill_debrouille_2') ? 2 : 0), bonus: CONTRATS.bonus,
       minuit: 86400000 - (maintenant % 86400000), x: p.x, z: p.z, semaine: semaine
     }) })
     return 1
@@ -148,7 +149,7 @@ function atheriaContratsAvancer(p, type, test, combien) {
       if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'contrats', gain)
       if (typeof atheriaAoAvancer === 'function') atheriaAoAvancer(p, 'contrats', 1)
       atheriaHudRadio(p, 'contrats', d[2] + '. ' + gain + ' bons CAF.', 'Contrat rempli :')
-      p.server.runCommandSilent('playsound minecraft:entity.experience_orb.pickup master ' + p.username + ' ~ ~ ~ 0.7 1.1')
+      p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:entity.experience_orb.pickup master @s ~ ~ ~ 0.7 1.1')
     } else if (d[4] > 1) {
       var icone = atheriaContratIcone(d)
       atheriaHudAction(p, icone, d[2] + ' : ' + c.fait + '/' + d[4], '', c.fait / d[4])

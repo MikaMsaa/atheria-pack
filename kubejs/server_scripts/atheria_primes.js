@@ -59,6 +59,15 @@ function atheriaPrimeMeurtre(tueur, victime) {
     victime.persistentData.remove('atheria_prime_fin')
     victime.persistentData.remove('atheria_meurtres')
     victime.removeTag('atheria_recherche')
+    // triche du 25/12 : deux amis se tuaient en boucle (A abat B 3 fois, B abat A et touche la prime, et ainsi de suite).
+    // La prime d'un même recherché n'est payée qu'une fois par 24 h ; après, l'arrestation efface l'avis sans argent.
+    var dejaPayee = victime.persistentData.getLong('atheria_prime_payee')
+    if (dejaPayee > 0 && maintenant - dejaPayee < PRIME_FENETRE) {
+      atheriaRadio(server, '« ' + atheriaNom(victime) + ' a été arrêté par ' + tueur.username + '. Sa prime a déjà été payée aujourd\'hui. »')
+      if (typeof atheriaJournal === 'function') atheriaJournal(server, 'atheria:bon_caf', tueur.username + ' a abattu ' + atheriaNom(victime) + ' : prime déjà payée dans les 24 h, rien versé.', 'rouge')
+      return
+    }
+    victime.persistentData.putLong('atheria_prime_payee', maintenant)
     server.runCommandSilent('give ' + tueur.username + ' atheria:bon_caf ' + prime)
     if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(tueur, 'prime', prime)
     atheriaRadio(server, '« ' + atheriaNom(victime) + ' ne fera plus de victimes. ' + tueur.username + ' touche la prime de ' + prime + ' bons CAF. »')
@@ -67,21 +76,26 @@ function atheriaPrimeMeurtre(tueur, victime) {
     return
   }
 
-  // sinon c'est un meurtre : on garde ceux des dernières 24 h
+  // sinon c'est un meurtre : on garde ceux des dernières 24 h, « heure:uuid de la victime »
+  // (25/12 : la règle dit « 3 autres joueurs » ; tuer 3 fois le même ami suffisait à créer une prime à encaisser)
   var d = tueur.persistentData
-  var liste = String(d.getString('atheria_meurtres') || '').split(',').filter(t => t && maintenant - Number(t) < PRIME_FENETRE)
-  liste.push(String(maintenant))
+  var liste = String(d.getString('atheria_meurtres') || '').split(',').filter(t => t && maintenant - Number(t.split(':')[0]) < PRIME_FENETRE)
+  liste.push(maintenant + ':' + victime.uuid)
   d.putString('atheria_meurtres', liste.join(','))
-  if (liste.length < PRIME_SEUIL) return
+  var victimes = {}
+  liste.forEach(t => { victimes[t.split(':')[1] || t] = true })
+  var nbVictimes = Object.keys(victimes).length
+  if (nbVictimes < PRIME_SEUIL) return
 
   var avant = atheriaPrimeLue(tueur)
-  var nouvelle = Math.min(PRIME_MAX, (avant > 0 ? avant : (PRIME_SEUIL - 1) * PRIME_PAR_MEURTRE) + PRIME_PAR_MEURTRE)
+  // la prime suit le nombre de joueurs DIFFÉRENTS abattus : retuer le même ami ne la fait plus monter (relecture 25/12)
+  var nouvelle = Math.min(PRIME_MAX, Math.max(avant, nbVictimes * PRIME_PAR_MEURTRE))
   d.putInt('atheria_prime', nouvelle)
   d.putLong('atheria_prime_fin', maintenant + PRIME_DUREE)
   tueur.addTag('atheria_recherche')
   atheriaRadio(server, '« Avis à tous : ' + tueur.username + ' abat les siens. Prime : ' + nouvelle + ' bons CAF pour qui l\'arrête. »')
   if (typeof atheriaDiscord === 'function') atheriaDiscord(D => D.recherche(tueur.username, nouvelle,
-    liste.length + ' survivants abattus en moins de 24 heures. La prime tient 2 heures, payée à qui l\'arrête.'))
+    nbVictimes + ' survivants abattus en moins de 24 heures. La prime tient 2 heures, payée à qui l\'arrête.'))
   if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:skeleton_skull', tueur.username + ' est recherché : ' + nouvelle + ' bons CAF sur sa tête.', 'rouge')
   atheriaHudBanniere(tueur, 'danger', 'Avis de recherche', 'Ta tête est mise à prix', nouvelle + ' bons CAF. Hodina FM donne ta position toutes les 5 minutes pendant 2 heures.')
 }

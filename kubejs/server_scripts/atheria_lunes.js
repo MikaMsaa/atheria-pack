@@ -91,6 +91,9 @@ ServerEvents.tick(event => {
   if (server.tickCount % 100 != 50) return
   var level = server.overworld()
   var heure = level.getDayTime() % 24000
+  // 25/12 : effacée au lever du jour, comme annoncé plus haut. Elle ne l'était qu'en repassant entre 11000 et 12400 : une
+  // soirée qui saute cette fenêtre en forçant la nuit gardait le renfort de la lune de sang de la veille sous un ciel normal
+  if (heure < 11000) LUNES_CE_SOIR = 0
   if (heure >= 11000 && heure <= 12400) {
     LUNES_CE_SOIR = 0
     var forecast = EC2.lunarForecastWorldData(level).orElse(null)

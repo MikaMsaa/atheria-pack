@@ -41,6 +41,9 @@ function atheriaPvpDuree(min) {
 }
 
 function atheriaPvpRappel(p, texte) {
+  // Pendant l'attaque de Longoni, tout le monde tire côte à côte et tout le monde est encore protégé : chaque balle perdue
+  // sur un voisin affichait ce rappel à la place de la ligne de l'attaque (infectés abattus, mission). Le coup reste annulé.
+  if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return
   var maintenant = Date.now(), avant = PVP_DEBUT.rappels[p.username] || 0
   if (maintenant - avant < PVP_DEBUT.rappelMs) return
   PVP_DEBUT.rappels[p.username] = maintenant
@@ -50,8 +53,11 @@ function atheriaPvpRappel(p, texte) {
 // vrai si ce coup entre deux joueurs doit être annulé (l'un des deux est encore protégé)
 function atheriaPvpBloque(victime, auteur) {
   if (victime == null || auteur == null || !victime.isPlayer() || !auteur.isPlayer() || auteur == victime) return false
+  if (('' + victime.level.dimension) === 'atheria_arene:arene') return false   // arène du tournoi : PvP pour tous, protection mise en pause
   // soirée « convoi de la PAF » : qui porte une caisse renonce à sa protection tant qu'il la porte
   if (victime.tags.contains('atheria_caisse_portee')) return atheriaPvpProtectionMin(auteur) > 0
+  // nuit du CHM : deux joueurs qui ont pris un camp se battent, protégés ou non (le camp et l'alliance restent épargnés par la soirée)
+  if (typeof atheriaChmCombat === 'function' && atheriaChmCombat(victime, auteur)) return false
   return atheriaPvpProtectionMin(victime) > 0 || atheriaPvpProtectionMin(auteur) > 0
 }
 
@@ -86,7 +92,13 @@ ServerEvents.tick(event => {
     // partent avec le compte à rebours de l'attaque (préparation et attaque comprises) : plus de pause une fois qu'il est lancé
     if (p.tags.contains('atheria_ouverture_retenu') && !atheriaPvpCompteParti(server)) p.persistentData.putInt('atheria_pvp_attente', p.persistentData.getInt('atheria_pvp_attente') + 200)
     if (p.persistentData.getBoolean('atheria_pvp_libre')) return
-    if (atheriaPvpProtectionMin(p) > 0) return
+    var min = atheriaPvpProtectionMin(p)
+    // 25/12 : prévenu 15 minutes avant, le temps de rentrer ou de rejoindre une alliance (la fin tombait sans préavis, en pleine route)
+    if (min > 0 && min <= 15 && !p.persistentData.getBoolean('atheria_pvp_avis')) {
+      p.persistentData.putBoolean('atheria_pvp_avis', true)
+      atheriaHudAction(p, 'minecraft:shield', 'Ta protection de nouvel arrivant finit dans ' + min + ' minutes de jeu : ensuite, les autres joueurs pourront t\'attaquer.', 'ambre')
+    }
+    if (min > 0) return
     p.persistentData.putBoolean('atheria_pvp_libre', true)
     atheriaHudBanniere(p, 'danger', 'Fin de la protection', 'Les autres survivants', 'Tes ' + PVP_DEBUT.heures + ' premières heures sont passées. À partir de maintenant, les autres joueurs peuvent t\'attaquer, et toi aussi.')
   })

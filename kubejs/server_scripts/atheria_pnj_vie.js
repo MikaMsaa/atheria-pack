@@ -21,10 +21,15 @@ var PNJVIE = {
       // [x, y, z, regard, geste, durée du geste en ticks]
       routine: [
         [2412.5, 67, -2756.5, -90, 'se_chauffer', 120],          // devant le feu de camp du hameau
-        [2412.5, 67, -2765.5, 90, 'sp_fouiller_dans_un_tas', 90], // le tonneau près de la case
+        [2412.5, 66, -2765.5, 90, 'sp_fouiller_dans_un_tas', 90], // le tonneau près de la case
         [2413.5, 67, -2762.5, 45, 'balayer', 120]                 // sa place, devant la case 0
       ],
-      accueil: { rayon: 12, sauf: 'bakoutoubo_rencontre', dialogue: 'bakoutoubo', signe: 'sp_faire_signe' },
+      // 25/12 (Mika : « je n'aime pas que Bakoutoubo vienne devant la porte du joueur, il y en aura plusieurs qui voudront
+      // interagir avec lui ») : il ne va plus vers personne. Il vit au milieu de l'allée du hameau, là où le chien mène
+      // (atheria_accueil, « bakoutoubo » = 2412.5 67 -2761.5) ; chaque nouveau qui sort de sa case et s'approche à 4,5 blocs (sa routine va du feu au tonneau)
+      // reçoit son propre dialogue, même si d'autres lui parlent déjà (une session Récit par joueur).
+      // 4,5 blocs et pas 8 : accueilli de loin (6 blocs, essai PC du 25/12), il n'était qu'une petite silhouette derrière le dos du joueur.
+      accueil: { rayon: 4.5, reste: true, sauf: 'bakoutoubo_rencontre', dialogue: 'bakoutoubo', signe: 'sp_faire_signe' },
       adieu: { distance: 9, geste: 'sp_au_revoir' }
     },
     // Porte RN1 de Longoni : il fait les cent pas devant la guérite, arrête les nouveaux venus, se méfie des armes
@@ -89,6 +94,13 @@ function vieEnDialogue(p) {
   } catch (x) { return false }
 }
 
+// PNJ caché pour ce joueur (atheria_pnj_masques.js). Essai du chapitre 1 sur la 1.1.49 (25/12) : Kamel, caché dans sa
+// cellule du QG jusqu'au chapitre 2, accueillait quand même le joueur venu voir Kayssi et lui ouvrait son dialogue « … »,
+// ce qui fermait celui de Kayssi 3 s après son ouverture.
+function vieCachePour(p, e) {
+  try { var c = MASQUES.caches[String(p.username)]; return !!(c && c[String(e.getUuid())]) } catch (x) { return false }
+}
+
 function vieArreter(e) { try { e.getNavigation().stop() } catch (x) {} }
 
 function vieRegarder(e, yaw) {
@@ -131,9 +143,13 @@ function vieDisponible(p) {
   if (p.isSpectator() || p.isCreative()) return false
   if (!p.tags.contains('atheria_intro_vue')) return false
   try { if (atheriaCineProtege(p)) return false } catch (x) {}
+  // ni un coffre, un sac ou une boutique ouverts : le dialogue passait par-dessus sans les fermer côté serveur, et
+  // l'inventaire ne répondait plus à l'ouverture suivante. Le PNJ attend que le joueur ait fini.
+  try { if (p.containerMenu != p.inventoryMenu) return false } catch (x) {}
   // pas en pleine attaque de Longoni, sur le champ de bataille : Rayek arrêtait un défenseur qui n'avait pas encore passé son
   // contrôle et lui ouvrait son dialogue au milieu d'une vague (banc 23/12). Le clic sur lui marche toujours.
-  try { if (SIEGE_VIF.actif && siegeDansChamp(p.x, p.z)) return false } catch (x) {}
+  // ni pendant les 45 s qui suivent : son « Papiers. » s'ouvrait par-dessus la récompense et la fiche de fin (PC 25/12)
+  try { if ((SIEGE_VIF.actif || Date.now() - (SIEGE_VIF.fini || 0) < 45000) && siegeDansChamp(p.x, p.z)) return false } catch (x) {}
   // ni un joueur pris par le rallye : le paddock s'ouvre à 18 blocs de son poste (PC 24/12)
   try { if (atheriaRallyePris(p)) return false } catch (x) {}
   // pas pendant l'arrivée (terrain qui charge), la vidéo d'intro ni les 6 premières secondes après la connexion
@@ -255,6 +271,27 @@ ItemEvents.entityInteracted(event => {
   } catch (x) {}
 })
 
+// le joueur est-il encore dans une cabane du hameau (atheria_ouverture.js) ?
+function vieDansCase(p) {
+  try { return typeof OUV == 'object' && OUV.cabanes.some(c => ouvDansCabane(p, c)) } catch (x) { return false }
+}
+
+// accueil sans approche : le plus proche des nouveaux à portée, vu, sorti de sa case et libre, reçoit son dialogue
+function vieAccueilSurPlace(server, f, st, e, proches) {
+  var nouveau = null, nd = 1e9
+  proches.forEach(p => {
+    if (p.tags.contains(f.accueil.sauf) || st.salues[p.username] || !vieDisponible(p) || vieEnDialogue(p) || vieDansCase(p)) return
+    var d = p.distanceToSqr(e)
+    if (d < f.accueil.rayon * f.accueil.rayon && d < nd && vieVoit(e, p)) { nd = d; nouveau = p }
+  })
+  if (!nouveau) return
+  st.salues[nouveau.username] = true
+  vieArreter(e); vieRegarderVers(e, nouveau); vieGeste(e, f.accueil.signe, 40)
+  console.info('[PNJVIE] ' + f.accueil.dialogue + ' accueille sur place ' + nouveau.username)
+  server.runCommandSilent('execute as ' + nouveau.username + ' at @s anchored eyes run tp @s ~ ~ ~ facing entity ' + vieUuid(e) + ' eyes')
+  server.runCommandSilent('recit dialogue ' + f.accueil.dialogue + ' ' + nouveau.username + ' ' + vieUuid(e))
+}
+
 function vieTour(server) {
   var level = server.overworld(), joueurs = []
   server.players.forEach(p => { if (String(p.level.dimension) == 'minecraft:overworld') joueurs.push(p) })
@@ -270,6 +307,9 @@ function vieTour(server) {
     if (!e) return
     if (!f.routine) vieAutoRoutine(level, f)
 
+    // accueil sur place (fiche « reste ») : il ne bouge pas vers le joueur ; un nouveau par passage (toutes les 0,5 s)
+    if (f.accueil && f.accueil.reste) vieAccueilSurPlace(server, f, st, e, proches)
+
     // 19/12 (Mika : « bug de caméra quand on interagit avec Bakoutoubo depuis une case ») : un joueur lui parle, dialogue
     // ouvert au clic pendant sa routine. Il repartait vers son point suivant au milieu de la conversation et la caméra
     // du dialogue le suivait à travers les murs. Tant qu'un joueur tout proche est en dialogue, il reste et le regarde.
@@ -280,10 +320,10 @@ function vieTour(server) {
     }
 
     // accueil : le joueur le plus proche qui ne l'a jamais rencontré
-    if (f.accueil && (st.mode == 'routine' || st.mode == 'retour')) {
+    if (f.accueil && !f.accueil.reste && (st.mode == 'routine' || st.mode == 'retour')) {
       var nouveau = null, nd = 1e9
       proches.forEach(p => {
-        if (p.tags.contains(f.accueil.sauf) || st.salues[p.username] || !vieDisponible(p)) return
+        if (p.tags.contains(f.accueil.sauf) || st.salues[p.username] || !vieDisponible(p) || vieEnDialogue(p) || vieCachePour(p, e)) return
         var d = p.distanceToSqr(e)
         if (d < f.accueil.rayon * f.accueil.rayon && d < nd && vieVoit(e, p)) { nd = d; nouveau = p }
       })
@@ -307,6 +347,9 @@ function vieTour(server) {
     if (st.mode == 'accueil') {
       var p = server.getPlayerList().getPlayerByName(st.qui)
       if (!p || t > st.jusqua || p.distanceToSqr(e) > 30 * 30) { st.mode = 'retour'; st.i = 0; return }
+      // une attaque ou un film a commencé pendant l'approche : il laisse le joueur et l'accueillera une fois libre (sinon son
+      // dialogue s'ouvrait à la fin de l'attaque, par-dessus la récompense ; vrai jeu 25/12)
+      if (!vieDisponible(p)) { delete st.salues[p.username]; vieArreter(e); st.mode = 'retour'; st.i = 0; return }
       var ar = f.accueil.arme
       if (ar && vieArme(p) && p.distanceToSqr(e) < 20 * 20) {
         // arme en main : il le tient en joue et attend qu'il la range
@@ -351,6 +394,9 @@ function vieTour(server) {
         return
       }
       st.cache = 0
+      // entre-temps, un autre PNJ lui a ouvert son dialogue (ou celui-ci vient de passer caché pour lui) : on ne le coupe
+      // pas, et on pourra l'accueillir plus tard, une fois libre
+      if (vieEnDialogue(p) || vieCachePour(p, e)) { delete st.salues[p.username]; st.mode = 'retour'; st.i = 0; return }
       st.mode = 'parle'; st.jusqua = t + 20 * 60 * 3
       console.info('[PNJVIE] ' + tag + ' parle à ' + p.username)
       // le joueur se tourne vers lui (la caméra du dialogue part de la vue du joueur), puis le dialogue s'ouvre
@@ -457,7 +503,7 @@ function vieScanner(server, nom, attente) {
   var e = vieTrouver(server.overworld(), tag, f, st)
   var debut = server.tickCount, lance = false
   st.mode = 'scene'; st.jusqua = debut + VIE_SCAN.fin + 20
-  var son = (p, s, vol, ton) => server.runCommandSilent('playsound ' + s + ' master @a[distance=..16] ' + p.x.toFixed(1) + ' ' + (p.y + 1).toFixed(1) + ' ' + p.z.toFixed(1) + ' ' + vol + ' ' + ton)
+  var son = (p, s, vol, ton) => server.runCommandSilent('execute in minecraft:overworld positioned ' + p.x.toFixed(1) + ' ' + (p.y + 1).toFixed(1) + ' ' + p.z.toFixed(1) + ' run playsound ' + s + ' master @a[distance=..16] ~ ~ ~ ' + vol + ' ' + ton)
   // sa place : un pas et demi DEVANT le joueur, dans l'axe de son regard. Jamais sur le côté : la caméra de Récit
   // passe devant tout personnage qui se met entre elle et ce qu'elle filme, et les plans de profil le perdaient
   var yaw0 = p0.yRot * Math.PI / 180, fx = -Math.sin(yaw0), fz = Math.cos(yaw0)
@@ -497,7 +543,7 @@ function vieScanner(server, nom, attente) {
           var x = p.x + ux * 0.27 - uz * i * 0.11, z = p.z + uz * 0.27 + ux * i * 0.11
           server.runCommandSilent('particle minecraft:dust{color:[0.35,1.0,0.5],scale:0.35} ' + x.toFixed(2) + ' ' + (p.y + h).toFixed(2) + ' ' + z.toFixed(2) + ' 0 0 0 0 1 force')
         }
-        if (g % 8 < 2) son(p, 'minecraft:block.note_block.bit', 0.3, (1.5 + 0.3 * h).toFixed(2))
+        if (g % 8 < 2) son(p, 'minecraft:block.note_block.bit', 0.3, Math.min(2, 1.5 + 0.3 * h).toFixed(2))
       }
       if (g >= 104 && g < 106) son(p, 'minecraft:block.note_block.chime', 0.55, 1.5)   // résultat à l'écran
       if (g >= VIE_SCAN.geste + 4 && g < VIE_SCAN.geste + 6 && e) vieGeste(e, 'sp_oui_de_la_tete', 0)   // c'est bon, il passe

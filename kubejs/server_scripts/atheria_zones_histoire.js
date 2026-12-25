@@ -39,7 +39,7 @@ var ZONES_HISTOIRE = [
     cle: 'monde', nom: 'le reste de l\'île', passe: false, hors: true,
     boites: [[2036, ZH_BAS, -3330, 3010, ZH_HAUT, -2260]],
     ouverte: p => atheriaZoneArrivee(p),
-    refus: 'Pas avant le contrôle du Brigadier Rayek, à la porte de Longoni sur la RN1. Ensuite, toute l\'île est à toi.'
+    refus: 'Pas avant le contrôle du Brigadier Rayek, à la porte du district de Longoni. Ensuite, toute l\'île est à toi.'
   },
   {
     // toute la terre ferme de Petite-Terre, sans toucher Grande-Terre ; on peut nager jusqu'à la plage (exploit « Léon Marchand »)
@@ -76,6 +76,15 @@ var ZONES_HISTOIRE_REGLAGES = { periode: 10, pause: 3000 }
 // région d'arrivée : ouverte une fois passé le contrôle de Rayek, et toujours pour les joueurs installés avant la mise à jour
 function atheriaZoneArrivee(p) {
   return atheriaZoneMarque(p, 'q_ch1_checkpoint') || (typeof atheriaProgAncien === 'function' && atheriaProgAncien(p))
+}
+
+// nage en mer seulement : un seau d'eau versé sous ses pieds sur la terre ferme ne donnait pas le droit d'entrer (banc 25/12).
+// Il faut au moins 2 blocs d'eau (sous les pieds ou à la tête : plongeur au fond compris) et rester au niveau de la mer
+// (lacs perchés exclus).
+function atheriaZoneNage(p) {
+  if (!p.isInWater() || p.y >= 64) return false
+  var x = Math.floor(p.x), y = Math.floor(p.y), z = Math.floor(p.z)
+  return String(p.level.getBlock(x, y - 1, z).id) == 'minecraft:water' || String(p.level.getBlock(x, y + 1, z).id) == 'minecraft:water'
 }
 
 function atheriaZoneRefus(z, p) {
@@ -135,10 +144,13 @@ ServerEvents.tick(event => {
     // équipage du rallye : la course le tient. Sa protection de 3 s ne suffisait pas : serveur ralenti, elle tombait, et les
     // pilotes pas encore passés au contrôle étaient sortis de voiture en pleine course et renvoyés au hameau (banc 23/12)
     if (typeof ralDe === 'function' && ralDe(p.username) != null) return
+    // nuit du CHM : son terrain est ouvert à tous le temps de la nuit (un nouveau venu peut prendre un camp d'un soir) ;
+    // à la fin, qui n'a pas le droit d'être là est ramené comme d'habitude
+    if (typeof atheriaChmPris === 'function' && atheriaChmPris(p)) return
     var pd = p.persistentData, fermee = null
     for (var i = 0; i < ZONES_HISTOIRE.length; i++) {
       var z = ZONES_HISTOIRE[i]
-      if (z.boites.length == 0 || (z.eau && p.isInWater()) || !atheriaZoneDedans(z, p) || atheriaZoneOuverte(z, p)) continue
+      if (z.boites.length == 0 || (z.eau && atheriaZoneNage(p)) || !atheriaZoneDedans(z, p) || atheriaZoneOuverte(z, p)) continue
       if (z.eau && typeof leonArrive === 'function' && leonArrive(p)) continue
       if (z.passe && atheriaRetirer(p, 'atheria:passe_eniy', 1) == 1) {
         p.addTag('atheria_ouvert_' + z.cle)

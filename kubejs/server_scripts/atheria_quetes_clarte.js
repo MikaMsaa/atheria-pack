@@ -93,15 +93,18 @@ function clartePourquoi(q, plusieurs) {
       if (pris) raisons.push((n > 1 ? n + ' × ' : '') + nom + ' : remis')
       else raisons.push((n > 1 ? n + ' × ' : '') + nom + (plusieurs ? ' sur toi ou un allié' : ' sur toi') + ' : tu le gardes')
     } else if (type == 'kill') raisons.push(titre ? titre.charAt(0).toLowerCase() + titre.slice(1) + ', c\'est fait' : 'les ennemis demandés sont tombés')
-    else if (type == 'structure') raisons.push('tu es passé par ' + (titre ? titre.charAt(0).toLowerCase() + titre.slice(1) : 'le lieu demandé'))
-    else if (type == 'biome') raisons.push('tu es entré dans ' + (titre || 'la zone demandée'))
+    // essai du chapitre 3 (25/12) : les titres de lieu sont souvent un verbe (« Atteindre la tour du relais », « Trouver
+    // le lieu ») et la page disait « tu es passé par atteindre la tour du relais »
+    else if (type == 'structure') raisons.push(!titre ? 'tu es passé par le lieu demandé' : /^\S+(er|ir|re)\b/i.test(titre) ? titre.charAt(0).toLowerCase() + titre.slice(1) + ' : fait' : 'tu es passé par ' + titre.charAt(0).toLowerCase() + titre.slice(1))
+    else if (type == 'biome') raisons.push(!titre ? 'tu es entré dans la zone demandée' : /^\S+(er|ir|re)\b/i.test(titre) ? titre.charAt(0).toLowerCase() + titre.slice(1) + ' : fait' : 'tu as traversé ' + titre.charAt(0).toLowerCase() + titre.slice(1))
     else if (type == 'stat') raisons.push('ta statistique a atteint le seuil (' + titre + ')')
     // case validée par un PNJ (« Prévenir Kamel », remise en main propre) : la page disait « coché dans le livre »
     else if (type == 'checkmark') raisons.push(titre && typeof remisesQuetesManuelles === 'function' && remisesQuetesManuelles()[String(q.getCodeString())] ? titre.charAt(0).toLowerCase() + titre.slice(1) + ' : fait' : 'coché dans le livre')
     else if (type == 'custom') raisons.push(titre ? titre.charAt(0).toLowerCase() + titre.slice(1) + ', fait pour de vrai' : 'fait pour de vrai')
   })
   if (!raisons.length) return ''
-  if (raisons.length > 2) raisons = raisons.slice(0, 2).concat(['…'])
+  // « remis ; …. Reçu » : pas de point après les points de suspension
+  if (raisons.length > 2) return 'Pourquoi : ' + raisons.slice(0, 2).join(' ; ') + '…'
   return 'Pourquoi : ' + raisons.join(' ; ') + '.'
 }
 
@@ -133,8 +136,11 @@ function clarteRecu(q, server) {
     }
   })
   if (!recu.length) return ''
+  // essai du chapitre 3 (25/12) : « Reçu : réputation Goblini +2 (dans ton inventaire...) » quand rien n'est un objet
+  var objets = false
+  q.getRewards().forEach(r => { try { if (String(r.getType().getTypeForNBT()) == 'item') objets = true } catch (e) {} })
   if (recu.length > 4) recu = recu.slice(0, 4).concat(['…'])
-  return 'Reçu : ' + recu.join(', ') + ' (dans ton inventaire, ou à tes pieds s\'il est plein).'
+  return 'Reçu : ' + recu.join(', ') + (objets ? ' (dans ton inventaire, ou à tes pieds s\'il est plein).' : '.')
 }
 
 // 7/12 (joueurs qui lisent peu) : les objets reçus, pour les dessiner en grand sous la page (« id*n;… », 4 au plus)
@@ -178,6 +184,7 @@ function clarteObjetsRecus(q) {
 function atheriaFichesEnCours(p) {
   // pendant l'attaque de Longoni (atheria_live_siege.js) une seule voix parle : celle de l'attaque
   if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return true
+  if (typeof atheriaChmPris === 'function' && atheriaChmPris(p)) return true   // de même pendant la nuit du CHM, sur son terrain
   var t = CLARTE.fin[String(p.username)]
   return !!t && Date.now() < t + 1500
 }

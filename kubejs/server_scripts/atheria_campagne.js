@@ -99,7 +99,7 @@ function atheriaLivre(player, hand, titre, paragraphes) {
   player.connection.send(new J.SetSlot(-2, 0, slot, livre))
   player.connection.send(new J.OpenBook(hand))
   player.connection.send(new J.SetSlot(-2, 0, slot, reel))
-  atheriaCmd(player.server, `playsound minecraft:item.book.page_turn player ${player.username} ~ ~ ~ 1 1`)
+  atheriaCmd(player.server, `execute as ${player.username} at @s run playsound minecraft:item.book.page_turn player @s ~ ~ ~ 1 1`)
 }
 
 function atheriaLire(player, id, hand) {
@@ -220,7 +220,10 @@ ItemEvents.rightClicked(event => {
     if (player.tags.contains('acte_3') && !player.tags.contains('radio_3_points') && player.y < 100) {
       atheriaHudAction(player, 'atheria:radio_portative', 'Trop bas pour un point d\'écoute : altitude ' + Math.floor(player.y) + ', il faut 100 ou plus.', 'ambre')
     }
-    if (player.tags.contains('acte_3') && player.y >= 100) {
+    // essai du 25/12 : une fois les 3 points relevés, chaque nouveau point loin des autres affichait « Point d'écoute 4 / 3 »
+    if (player.tags.contains('radio_3_points')) {
+      atheriaHudAction(player, 'atheria:radio_portative', 'Fréquence déjà notée : 104.7 MHz. Les 4 chiffres : 1, 0, 4, 7.', '')
+    } else if (player.tags.contains('acte_3') && player.y >= 100) {
       var data = player.persistentData
       // String(...) : sur la chaîne Java, « s.length » est une méthode, le filtre vidait la liste et on restait à 1 / 3 pour toujours
       var pts = String(data.getString('atheria_radio')).split(';').filter(s => s.length > 0)
@@ -254,7 +257,7 @@ ItemEvents.rightClicked(event => {
       event.item.shrink(1)
       player.addTag('boitier_installe')
       atheriaHudBanniere(player, 'quete', 'Relais', 'Boîtier installé', 'Le relais écoute pour les Goblini, maintenant.')
-      atheriaCmd(server, `playsound minecraft:block.beacon.power_select player ${name} ~ ~ ~ 0.6 1.4`)
+      atheriaCmd(server, `execute as ${name} at @s run playsound minecraft:block.beacon.power_select player @s ~ ~ ~ 0.6 1.4`)
     }
     event.cancel()
     return
@@ -263,7 +266,12 @@ ItemEvents.rightClicked(event => {
   if (id === 'atheria:carte_caf') {
     var jour = Math.floor(Date.now() / 86400000)
     var data = player.persistentData
-    if (data.getInt('atheria_caf_jour') === jour) {
+    // 25/12 : une carte tendue d'ami en ami payait chacun ; seul celui qui l'a reçue du livre est payé
+    var aSonNom = true
+    try { aSonNom = typeof secoursRecompenseRecue !== 'function' || secoursRecompenseRecue(player, 'atheria:carte_caf') } catch (x) { aSonNom = true }
+    if (!aSonNom) {
+      atheriaHudAction(player, 'atheria:carte_caf', 'Cette carte n\'est pas à votre nom. Aucun versement.', 'ambre')
+    } else if (data.getInt('atheria_caf_jour') === jour) {
       atheriaHudAction(player, 'atheria:carte_caf', 'Votre demande a déjà été traitée aujourd\'hui. Merci de votre patience.', '')
     } else {
       data.putInt('atheria_caf_jour', jour)

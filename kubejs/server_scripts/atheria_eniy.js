@@ -52,10 +52,10 @@ var ENIY_ARTICLES = [
   ['filtre_militaire', 'Filtre militaire de masque', 'tacz_tactical_breaching:military_filter', 1, 16, 3, 'equipement', 8, 2, false],
   ['vision', 'Lunettes de vision nocturne simples', 'fracturepoint:simple_nvg_goggles', 1, 120, 4, 'equipement', 2, 1, true],
   ['batterie', 'Batterie de vision nocturne', 'fracturepoint:nvg_battery', 1, 20, 4, 'equipement', 6, 2, false],
-  ['marmite', 'Marmite (Farmer\'s Delight)', 'farmersdelight:cooking_pot', 1, 15, 1, 'outils', 5, 1, false],
+  ['marmite', 'Marmite', 'farmersdelight:cooking_pot', 1, 15, 1, 'outils', 5, 1, false],
   ['sac', 'Sac à dos', 'sophisticatedbackpacks:backpack', 1, 20, 1, 'outils', 8, 1, false],
   ['couchage', 'Sac de couchage', 'comforts:sleeping_bag_brown', 1, 10, 1, 'outils', 10, 1, false],
-  ['poele', 'Poêle (Farmer\'s Delight)', 'farmersdelight:skillet', 1, 4, 1, 'outils', 8, 1, false],
+  ['poele', 'Poêle', 'farmersdelight:skillet', 1, 4, 1, 'outils', 8, 1, false],
   ['graines', 'Graines de tomate (x4)', 'farmersdelight:tomato_seeds', 4, 1, 1, 'outils', 20, 2, false],
   ['coffre', 'Coffre-fort personnel', 'minecraft:ender_chest', 1, 60, 2, 'outils', 4, 1, false],
   ['manivelle', 'Manivelle (Create)', 'create:hand_crank', 1, 12, 2, 'outils', 10, 2, false],
@@ -118,9 +118,18 @@ function atheriaEniySemaine() {
   return Math.floor((Date.now() + 4 * 3600 * 1000 + 3 * 86400 * 1000) / (7 * 86400 * 1000))
 }
 
+// 25/12 : sous Rhino (le moteur des scripts du serveur), charCodeAt renvoie un caractère Java, qui vaut NaN dans un
+// calcul : le tirage ne dépendait que de la LONGUEUR du texte. Rejoué dans le serveur : mêmes contrats du jour tous les
+// jours pour un joueur (100 % des jours), même promotion et même objet recherché toutes les semaines, mêmes contrats
+// d'alliance et mêmes missions chaque semaine. Le code du caractère est lu dans un alphabet (comme
+// atheria_vehicules_variete.js), puis un brassage final sépare deux textes qui ne diffèrent que par la fin (le jour, la
+// semaine). Multiplication en 2 moitiés de 16 bits, exacte. Vérifié : mêmes valeurs dans le serveur et hors du jeu.
+var ENIY_ALPHA = ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~'
 function atheriaEniyHash(s) {
   var h = 2166136261
-  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0 }
+  s = String(s)
+  for (var i = 0; i < s.length; i++) { h ^= ENIY_ALPHA.indexOf(s.charAt(i)) + 32; h = (h * 16777619) >>> 0 }
+  for (var k = 0; k < 3; k++) { h ^= h >>> 15; h = ((h & 65535) * 40503 + ((((h >>> 16) * 40503) & 65535) << 16)) >>> 0 }
   return h / 4294967296
 }
 
@@ -266,7 +275,7 @@ function atheriaEniyAcheter(p, cle, ecran) {
   if (!a) return 0
   if (a[5] > atheriaEniyStade(p)) { atheriaEniyDire(p, ecran, 'Eniy : « Ça, c\'est pour ceux qui ont tenu un peu plus longtemps que toi. Reviens plus tard. » (S\'ouvre au stade ' + a[5] + '.)', 'gray'); return 0 }
   if (atheriaEniyReste(a, p.server) <= 0) { atheriaEniyDire(p, ecran, 'Eniy : « Rupture de stock. Ça revient lundi. »', 'red'); return 0 }
-  if (atheriaEniyResteJoueur(a, p) <= 0) { atheriaEniyDire(p, ecran, 'Eniy : « Un par client et par semaine pour ' + a[1].toLowerCase() + '. Pas de revendeurs. À part moi. »', 'red'); return 0 }
+  if (atheriaEniyResteJoueur(a, p) <= 0) { atheriaEniyDire(p, ecran, 'Eniy : « ' + a[8] + ' par client et par semaine pour ' + a[1].toLowerCase() + '. Pas de revendeurs. À part moi. »', 'red'); return 0 }
   var prix = atheriaEniyPrix(a, p)
   var dispo = atheriaCompter(p, 'atheria:bon_caf')
   if (dispo < prix) { atheriaEniyDire(p, ecran, a[1] + ' : ' + prix + ' bons. Il t\'en manque ' + (prix - dispo) + '. Eniy ne fait pas crédit.', 'red'); return 0 }
@@ -282,6 +291,23 @@ function atheriaEniyAcheter(p, cle, ecran) {
 
 function atheriaEniyVendre(p, ecran) {
   var recherche = atheriaEniyRecherche(), total = 0, lignes = []
+  // 25/12 : le bouton « Tout vendre » annonce le plein tarif, mais au-delà de 120 bons revendus dans la semaine Eniy paie
+  // 50 % puis 25 % : le joueur l'apprenait une fois la marchandise partie. Quand la paie sera réduite, Eniy le dit
+  // d'abord, rien n'est pris, et un 2e clic dans les 30 s vend (comme la brocante, corrigée le 16/12).
+  var brut = 0
+  ENIY_RACHAT.forEach(r => {
+    var lots = Math.floor(atheriaEniyCompterRachat(p, r) / r[3])
+    if (lots > 0) brut += Math.round(lots * atheriaEniyRachatPrix(r, p.server) * (r[0] == recherche ? 2 : 1) * (atheriaSemaine() == 'marche' ? 1.5 : 1))
+  })
+  if (brut > 0 && typeof atheriaEcoRachatApercu === 'function') {
+    var apercu = atheriaEcoRachatApercu(p, brut), pd = p.persistentData
+    if (apercu.reduit && !(Date.now() - pd.getLong('atheria_eniy_vente_avis') < 30000)) {
+      pd.putLong('atheria_eniy_vente_avis', Date.now())
+      atheriaEniyDire(p, ecran, 'Eniy : « Je croule sous ta marchandise cette semaine : ' + apercu.paye + ' bons pour le tout, pas ' + brut + '. » Reclique pour vendre quand même.', 'red')
+      return 0
+    }
+    pd.remove('atheria_eniy_vente_avis')
+  }
   ENIY_RACHAT.forEach(r => {
     var lots = Math.floor(atheriaEniyCompterRachat(p, r) / r[3])
     if (lots <= 0) return
@@ -361,6 +387,8 @@ function atheriaEniyBouton(p, action, cle) {
     p.tell(Text.gray('Eniy est parti. Retourne le voir pour faire affaire.'))
     return 0
   }
+  // 25/12 : chaque action acceptée relance les 10 minutes (elles ne partaient que de l'ouverture : « Eniy est parti » face à lui)
+  p.persistentData.putLong('atheria_eniy_ecran', Date.now())
   var ecran = {}
   var r = action == 'vendre' ? atheriaEniyVendre(p, ecran) : action == 'brocante_vendre' ? atheriaBrocanteVendre(p, ecran)
     : action == 'brocante_acheter' ? atheriaBrocanteAcheter(p, parseInt(cle), ecran) : atheriaEniyAcheter(p, cle, ecran)

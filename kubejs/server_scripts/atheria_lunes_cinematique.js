@@ -148,6 +148,8 @@ function lcAdd(a, b, k) { return [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] 
 function lcDispo(p) {
   if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return 'attaque de Longoni'
   if (typeof atheriaRallyePris === 'function' && atheriaRallyePris(p)) return 'rallye'   // paddock, grille, équipage : après l'épreuve
+  // nuit du CHM : elle a son propre film d'ouverture, et sa lune de sang est posée par la soirée (pas de renforts Dakouane en plus)
+  if (typeof atheriaChmHeure === 'function' && atheriaChmHeure()) return 'nuit du CHM'
   if (!p.isAlive() || p.isSpectator() || p.isSleeping()) return 'occupé'
   if (('' + p.level.dimension) != 'minecraft:overworld') return 'dimension'
   if (LCINE.Protection.protege(p)) return 'déjà dans une cinématique'
@@ -409,6 +411,7 @@ function lcLancer(p, idLune) {
   var nom = 'lune_' + ('' + p.username).toLowerCase()
   var def = LCINE.JsonParser.parseString(json).getAsJsonObject()
   LCINE.Donnees.CINEMATIQUES.put(nom, new LCINE.Cine(json, r.duree, 'toujours', def))
+  atheriaCineEcranLibre(p)
   if (!LCINE.Protection.lancerCinematique(p, nom)) return false
   if (typeof atheriaCineProteger == 'function') atheriaCineProteger(p, 1) // invulnérable dès ce tick, Récit prend le relais
   lcRenforts(p.server, p.level, r.renfort)

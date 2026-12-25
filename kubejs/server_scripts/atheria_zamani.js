@@ -128,7 +128,7 @@ function zamaniNoter(p, espece) {
   var n = zamaniVues(p).length
   routeXp(p, 15)
   atheriaHudNote(p, e[1], zamaniTexte(e), n + '/' + ZAMANI_ESPECES.length)
-  p.server.runCommandSilent('playsound minecraft:item.book.page_turn player ' + p.username + ' ~ ~ ~ 0.8 1')
+  p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:item.book.page_turn player @s ~ ~ ~ 0.8 1')
   ZAMANI_PALIERS.forEach(pl => {
     if (n != pl[0]) return
     pl[2].forEach(c => p.server.runCommandSilent(c.replace('{j}', p.username)))
@@ -406,7 +406,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.ProjectileImpactEvent'
     }
     marque.putBoolean('atheria_dit', true)
     var nom = e[1]
-    p.server.runCommandSilent('playsound minecraft:entity.arrow.hit_player player ' + p.username + ' ~ ~ ~ 0.6 1.4')
+    p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:entity.arrow.hit_player player @s ~ ~ ~ 0.6 1.4')
     atheriaHudAction(p, 'jurassicreborn:dart_tranquilizer', 'Touché : ' + nom + ' s\'endort pour 1 min 30 environ. Approche et nourris-le à la main (' + (e[3] == 'AGGRESSIVE' ? 'viande' : 'plantes') + ') : ' + zamaniRepas(e) + ' repas.', 'vert')
   } catch (err) { console.warn('[Atheria Zamani] fléchette : ' + err) }
 })

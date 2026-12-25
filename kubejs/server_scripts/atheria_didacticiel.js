@@ -18,7 +18,7 @@ var DIDA = {
   soifSec: 480,
   joueursSec: 240,       // audit 4/12 (D04) : la protection des premières heures devient une leçon à 4 min au lieu d'un message dès la 1re connexion
   textes: {
-    soif: ['La soif', 'L\'eau des rivières rend malade : fais-la bouillir sur un feu avant de la boire.'],
+    soif: ['La soif', 'L\'eau des rivières rend malade : remplis une bouteille, puis fais-la bouillir sur un feu de camp avant de la boire.'],
     blessures: ['Les blessures', 'Chaque partie du corps se soigne à part. Bandages et attelles : clic droit, puis choisis la partie. [[keybinds.show_wounds]] montre tes blessures. Tête ou torse à 0 : tu tombes à terre, un autre joueur peut te relever.'],
     bruit: ['Le bruit', 'Un coup de feu s\'entend de loin et attire les infectés. Le couteau, lui, est silencieux.'],
     radio: ['Hodina FM', 'Les nouvelles de l\'île arrivent maintenant à droite de l\'écran : largages, primes, contrats. Rien à faire, écoute.'],
@@ -33,6 +33,7 @@ var DIDA = {
 function atheriaDidaPret(p) {
   // pendant l'attaque de Longoni (atheria_live_siege.js) une seule voix parle : celle de l'attaque
   if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return false
+  if (typeof atheriaChmPris === 'function' && atheriaChmPris(p)) return false   // ni pendant la nuit du CHM, sur son terrain
   if (typeof ARRIVEE !== 'undefined' && ARRIVEE.attente[p.username]) return false
   if (typeof INTRO_VIDEO !== 'undefined' && INTRO_VIDEO.attente[p.username]) return false
   var depuis = p.persistentData.getLong('atheria_dida_depuis')

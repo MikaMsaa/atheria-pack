@@ -15,7 +15,7 @@ var OBJECTIFS = {
 }
 
 function atheriaObjSon(p, s) {
-  p.server.runCommandSilent('playsound ' + s[0] + ' player ' + p.username + ' ~ ~ ~ ' + s[1] + ' ' + s[2])
+  p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound ' + s[0] + ' player @s ~ ~ ~ ' + s[1] + ' ' + s[2])
 }
 
 function atheriaObjTitre(o) {
@@ -44,10 +44,29 @@ function atheriaObjTache(ev) {
   }
 }
 
+// Essai du chapitre 4 (25/12). Les 4 suites de « À qui confier Hajar ? » : la voie des Goblini ou de la fuite démarre
+// toute seule (sa tâche d'étape est déjà remplie) et s'annonçait comme objectif en cours pendant le choix, puis encore
+// après qu'une autre voie avait été choisie. Le choix se fait devant Hajar : aucune voie n'est « l'objectif en cours ».
+var OBJ_CHOIX_PNJ = ['3F2732E6F1341840']
+function atheriaObjVoieDeChoix(q) {
+  if (typeof EQUIPE === 'undefined') return false
+  var id = String(q.getCodeString())
+  return EQUIPE.livre.some(l => OBJ_CHOIX_PNJ.indexOf(l[0]) >= 0 && l[1].some(v => v[0] == id))
+}
+
+// Essai du chapitre 1 sur la 1.1.49 (25/12) : à la fin de la sirène, « Les restes de la sirène » s'annonçait comme quête
+// en cours aussi à ceux qui venaient de tenir le mur (même chose pour la lune de sang du chapitre 2). Le rattrapage ne
+// s'annonce plus à qui porte l'étiquette de l'événement (partagée dans l'alliance).
+var OBJ_RATTRAPAGES = { '1A91DBAE0D5C0377': 'sirene_tenue', '28153527678D4A6C': 'lune_de_sang_tenue' }
+
 function atheriaObjQuete(ev) {
   try {
     var q = ev.getObject(), titre = atheriaObjTitre(q), td = ev.getData()
-    if (!titre) return
+    if (!titre || atheriaObjVoieDeChoix(q)) return
+    var tenue = OBJ_RATTRAPAGES[String(q.getCodeString())]
+    // un contrat, une archive ou un bonus facultatif qui démarre en chemin n'est pas la suite de l'histoire : la ligne le dit
+    var annexe = false
+    try { annexe = q.isOptional() || (typeof clarteSurtitre === 'function' && clarteSurtitre(q).indexOf('Annexe') == 0) } catch (e0) { }
     // Revue du chapitre 1 (11/12, vrai jeu) : une quête d'un seul geste (lire le panneau, ramasser une archive) démarre
     // et se finit au même instant ; la ligne « Objectif en cours » passait alors en même temps que la page « VALIDÉ »,
     // pour une quête déjà finie. On regarde 3 ticks plus tard : finie, la page de fin suffit.
@@ -57,15 +76,17 @@ function atheriaObjQuete(ev) {
     // Et quand une quête se termine en ouvrant la suivante (fin du chapitre : trois fiches à la suite), la ligne attend
     // que les fiches soient passées : nouvel essai toutes les 2 s, une minute au plus.
     var dire = (n, essais) => {
-      try { if (td.isCompleted(q)) return } catch (e2) { }
+      // finie entre-temps, ou fermée par un choix exclusif fait pendant l'attente : plus rien à annoncer
+      try { if (td.isCompleted(q) || !td.canStartTasks(q)) return } catch (e2) { }
       var p = srv.getPlayerList().getPlayerByName(n)
       if (!p || (typeof atheriaCineProtege === 'function' && atheriaCineProtege(p))) return
+      if (tenue && p.tags.contains(tenue)) return
       if (essais > 0 && typeof atheriaFichesEnCours === 'function' && atheriaFichesEnCours(p)) {
         srv.scheduleInTicks(40, () => dire(n, essais - 1))
         return
       }
       atheriaObjSon(p, OBJECTIFS.sonNouveau)
-      atheriaHudAction(p, 'minecraft:compass', 'Objectif en cours : ' + titre, '')
+      atheriaHudAction(p, 'minecraft:compass', (annexe ? 'Quête annexe en cours : ' : 'Objectif en cours : ') + titre, '')
     }
     srv.scheduleInTicks(3, () => noms.forEach(n => dire(n, 30)))
   } catch (e) {

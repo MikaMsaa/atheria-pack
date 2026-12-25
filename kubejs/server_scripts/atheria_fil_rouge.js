@@ -23,6 +23,8 @@ var FIL = {
   appelSec: 60,
   maxJeuTicks: 6 * 3600 * 20,
   groupe: '655C988475622574',
+  // quête « Le checkpoint » : le contrôle de Rayek est personnel (Mika 2/12), voir atheriaFilEtape ('' = sans effet)
+  controle: '1B0324F1DEFCFC25',
   // étapes de l'histoire que l'on sait situer : lieu, PNJ (tag dialogue.*), sa phrase d'appel, et la consigne du zoom
   // (une ligne au centre bas de l'écran, même police et même bandeau que « Un chien t'attend devant la porte. Suis-le. »)
   etapes: {
@@ -150,12 +152,16 @@ function atheriaFilEtape(p) {
   if (!FIL.SQF || !FIL.SQF.INSTANCE) return null
   var f = FIL.SQF.INSTANCE, td = f['getOrCreateTeamData(net.minecraft.world.entity.Entity)'](p)
   if (!td) return null
-  var avance = 0, connue = null, premiere = null, principale = null, sansLieu = null
+  var avance = 0, connue = null, premiere = null, principale = null, sansLieu = null, rayek = null
+  // 25/12 : le livre est commun à l'alliance, le contrôle de Rayek non. Dès qu'un membre l'avait passé, la piste des
+  // autres partait vers la Docteure Saouda, dans l'enceinte qui leur reste fermée. Leur étape reste Rayek.
+  var sansControle = !!FIL.controle && !p.tags.contains('q_ch1_checkpoint') && !(typeof atheriaProgAncien === 'function' && atheriaProgAncien(p))
   f.getAllChapters().forEach(ch => {
     try { if (atheriaFilHex(ch.getGroup()) != FIL.groupe) return } catch (e) { return }
     var duChapitre = []
     ch.getQuests().forEach(q => {
       q.getTasksAsList().forEach(t => { if (td.isCompleted(t)) avance++ })
+      if (sansControle && !rayek && td.isCompleted(q) && atheriaFilHex(q) == FIL.controle) rayek = { quete: q, hex: FIL.controle }
       if (td.isCompleted(q) || !td.canStartTasks(q)) return
       var hex = atheriaFilHex(q)
       if (!premiere) premiere = { quete: q, hex: hex }
@@ -169,7 +175,7 @@ function atheriaFilEtape(p) {
       principale = duChapitre[0]
     }
   })
-  var e = principale || sansLieu || connue || premiere
+  var e = rayek || principale || sansLieu || connue || premiere
   if (!e) return { quete: null, hex: '', titre: '', avance: avance }
   var titre = ''
   try { titre = String(e.quete.getTitle().getString()).replace(/§./g, '') } catch (x) {}
@@ -203,6 +209,7 @@ function atheriaFilChapitre(p, e) {
 
 function atheriaFilDispo(p) {
   if (p.isSpectator() || p.isCreative()) return false
+  if (('' + p.level.dimension) === 'atheria_arene:arene') return false   // arène du tournoi : ni rappel d'objectif ni plan de repérage (film du PC, 25/12)
   if (typeof atheriaCineProtege === 'function' && atheriaCineProtege(p)) return false
   if (typeof atheriaDidaPret === 'function' && !atheriaDidaPret(p)) return false
   var debut = 0
@@ -465,6 +472,7 @@ FIL.lueurZones = {
 function atheriaFilZoom(p, e) {
   if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return false   // pas de zoom pendant l'attaque de Longoni
   if (typeof atheriaRallyePris === 'function' && atheriaRallyePris(p)) return false     // ni pour un joueur pris par le rallye
+  if (typeof atheriaChmPris === 'function' && atheriaChmPris(p)) return false           // ni pendant la nuit du CHM, sur son terrain
   // pas de plan de repérage vers un coffre à fouiller (PR 90) : seulement vers les lieux fixes de l'histoire
   var l = FIL.etapes[e.hex] ? atheriaFilLieu(p, e.hex) : null
   if (!l || typeof ZOOM !== 'object' || typeof lcChemin !== 'function') return false
@@ -516,7 +524,8 @@ function atheriaFilZoom(p, e) {
   // la consigne, comme pour le chien : même police, même bandeau, même place (atheria_indice.js côté client) ;
   // elle reste un peu après le zoom, le temps de la lire en reprenant la main
   // comme le chien : la ligne arrive quand le joueur retrouve sa vue (fin du zoom), 6,5 s
-  p.sendData('atheria_indice', { texte: l[5] || l[2], delai: r.duree + 0.6, duree: 6.5 })
+  // 25/12 : les consignes longues (plus de 80 caractères) restent plus longtemps : 6,5 s ne laissaient pas le temps de lire les 124 de la caisse de médicaments
+  p.sendData('atheria_indice', { texte: l[5] || l[2], delai: r.duree + 0.6, duree: Math.max(6.5, 2 + String(l[5] || l[2]).length / 18) })
   // puis la piste lumineuse au sol, du joueur vers le lieu, dès que la cinématique a rendu la main
   var nomJ = String(p.username), hex = e.hex, server = p.server
   var essai = n => server.scheduleInTicks(n == 0 ? Math.ceil(r.duree * 20) + 14 : 10, () => {
@@ -876,7 +885,7 @@ function atheriaFilEnCours(p, hex) {
 function atheriaFilRappel(p, e) {
   var enCours = atheriaFilEnCours(p, e.hex)
   if (enCours) {
-    p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + p.username + ' ~ ~ ~ 0.45 0.8')
+    p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 0.45 0.8')
     atheriaHudAction(p, 'atheria:carnet_survivant', enCours, 'ambre')
     return
   }
@@ -887,7 +896,7 @@ function atheriaFilRappel(p, e) {
     texte += d > 12 ? ' · ' + l[2] + ', à ' + d + ' m. ' + (atheriaFilIntro(p) ? 'Suis la piste au sol.' : 'Maintiens Tab pour voir la piste au sol.') : ' · ' + l[2] + ', tu y es.'
     if (d > 12) atheriaFilPiste(p, e.hex)
   } else texte += ' · maintiens Tab pour le revoir.'
-  p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + p.username + ' ~ ~ ~ 0.45 0.8')
+  p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 0.45 0.8')
   atheriaHudAction(p, 'atheria:carnet_survivant', texte, 'ambre')
 }
 
@@ -986,7 +995,7 @@ ServerEvents.tick(event => {
       var lieuNom = (atheriaFilLieu(p, e.hex) || [0, 0, ''])[2]
       if (s.lieu != null && s.lieu != lieuNom && FIL.etapes[e.hex] && atheriaFilLieu(p, e.hex)) {
         var ls = atheriaFilLieu(p, e.hex)
-        p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + p.username + ' ~ ~ ~ 0.45 0.8')
+        p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 0.45 0.8')
         atheriaHudAction(p, 'atheria:carnet_survivant', ls[5] || ('Ensuite : ' + ls[2] + '.'), 'ambre')
         if (atheriaFilDistance(p, ls) > 12) atheriaFilPiste(p, e.hex)
         s.attente = 0; s.rappels = 0; s.seuil = FIL.premierSec
@@ -996,7 +1005,7 @@ ServerEvents.tick(event => {
       if (e.hex == '442B76F23894199F' && s.libre && filSirene(p) == 'finie' && !p.persistentData.getBoolean('atheria_fil_dit_ratt_sirene')
         && !(typeof atheriaFichesEnCours === 'function' && atheriaFichesEnCours(p))) {
         p.persistentData.putBoolean('atheria_fil_dit_ratt_sirene', true)
-        p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + p.username + ' ~ ~ ~ 0.45 0.8')
+        p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 0.45 0.8')
         atheriaHudAction(p, 'atheria:carnet_survivant', 'La sirène est passée sans toi. Rattrapage : tiens 5 minutes de nuit sur le mur est, puis repousse 15 infectés.', 'ambre')
       }
       // le choix du chapitre 1 : les deux voies sont dites une fois, dès que la fiche de quête est passée (le premier
@@ -1006,7 +1015,7 @@ ServerEvents.tick(event => {
         var dit = atheriaFilEnCours(p, e.hex)
         if (dit) {
           p.persistentData.putBoolean('atheria_fil_dit_' + e.hex, true)
-          p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + p.username + ' ~ ~ ~ 0.45 0.8')
+          p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:block.note_block.bell player @s ~ ~ ~ 0.45 0.8')
           atheriaHudAction(p, 'atheria:carnet_survivant', dit, 'ambre')
         }
       }

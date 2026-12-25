@@ -17,7 +17,7 @@ var DIDA_BASES = {
   textes: {
     casser: ['Récolter', 'Maintiens [[key.attack]] sur un bloc pour le casser : ce qui tombe va dans ton sac ([[key.inventory]]). La molette ou les touches 1 à 9 changent l\'objet en main.'],
     fabriquer: ['Fabriquer', '[[key.inventory]] ouvre ton sac : sa petite grille fabrique. 4 planches donnent une table de fabrication pour les gros objets. Clique sur un objet de la liste à droite pour voir sa recette.'],
-    manger: ['Manger', 'Ta faim baisse. Tiens de la nourriture et maintiens [[key.use]]. Le ventre vide, tu ne guéris plus.'],
+    manger: ['Manger', 'Ta faim baisse. Tiens de la nourriture et maintiens [[key.use]]. Le ventre vide ou la gorge sèche, tu ne guéris plus.'],
     arme: ['Ton arme', '[[key.tacz.aim.desc]] pour viser, [[key.tacz.shoot.desc]] pour tirer, [[key.tacz.reload.desc]] pour recharger avec des munitions dans ton sac. [[key.tacz.fire_select.desc]] change le mode de tir. Tout est dans F4.'],
     // 11/12 : la course rapide n'a pas de touche dans les réglages du pack, la leçon affichait « (touche non attribuée) »
     parkour: ['Le parkour', 'En courant, [[key.parcool.hang]] contre un rebord pour t\'y accrocher. [[key.parcool.breakfall]] juste avant de toucher le sol amortit la chute.']

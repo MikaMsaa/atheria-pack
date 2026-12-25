@@ -108,15 +108,28 @@ ServerEvents.commandRegistry(event => {
   // fin de scène du choix : la PAF descend, les tirs réveillent les galeries, Hajar disparaît dans le vacarme
   event.register(Commands.literal('atheria_hajar_sortie').requires(s => s.hasPermission(2))
     .then(Commands.argument('joueur', Arg.PLAYER.create(event)).executes(ctx => {
-      var p = Arg.PLAYER.getResult(ctx, 'joueur'), s = p.server, n = p.username
-      var son = (quand, id, vol, ton) => s.scheduleInTicks(quand, () => s.runCommandSilent('execute as ' + n + ' at @s run playsound ' + id + ' master @s ^ ^ ^12 ' + vol + ' ' + ton))
-      son(10, 'minecraft:entity.firework_rocket.blast', 0.9, 0.6)
-      son(16, 'minecraft:entity.firework_rocket.blast', 0.8, 0.7)
-      son(30, 'minecraft:entity.firework_rocket.large_blast', 1, 0.5)
-      son(50, 'minecraft:entity.generic.explode', 0.9, 0.5)
-      son(58, 'minecraft:block.gravel.break', 1, 0.5)
-      son(70, 'minecraft:entity.zombie.ambient', 0.8, 0.6)
-      s.scheduleInTicks(60, () => atheriaHudBanniere(p, 'danger', 'Les galeries', 'La PAF descend', 'Les tirs réveillent tout ce qui dormait. Une voûte cède. Quand la poussière retombe, Hajar a disparu.'))
+      var p = Arg.PLAYER.getResult(ctx, 'joueur'), s = p.server
+      // Essai à plusieurs (25/12) : l'allié debout dans la rame voyait Hajar s'effacer sans un bruit. Les alliés présents
+      // (48 blocs) vivent la même fin de scène que celui qui a choisi.
+      var temoins = [p.username], a = typeof atheriaEquipeDe === 'function' ? atheriaEquipeDe(p) : null
+      if (a) s.players.forEach(q => {
+        if (String(q.uuid) == String(p.uuid) || String(q.level.dimension) != String(p.level.dimension) || q.distanceToSqr(p) > 48 * 48) return
+        var b = atheriaEquipeDe(q)
+        if (b && b.id == a.id) temoins.push(q.username)
+      })
+      temoins.forEach(n => {
+        var son = (quand, id, vol, ton) => s.scheduleInTicks(quand, () => s.runCommandSilent('execute as ' + n + ' at @s run playsound ' + id + ' master @s ^ ^ ^12 ' + vol + ' ' + ton))
+        son(10, 'minecraft:entity.firework_rocket.blast', 0.9, 0.6)
+        son(16, 'minecraft:entity.firework_rocket.blast', 0.8, 0.7)
+        son(30, 'minecraft:entity.firework_rocket.large_blast', 1, 0.5)
+        son(50, 'minecraft:entity.generic.explode', 0.9, 0.5)
+        son(58, 'minecraft:block.gravel.break', 1, 0.5)
+        son(70, 'minecraft:entity.zombie.ambient', 0.8, 0.6)
+        s.scheduleInTicks(60, () => {
+          var q = s.getPlayerList().getPlayerByName(n)
+          if (q) atheriaHudBanniere(q, 'danger', 'Les galeries', 'La PAF descend', 'Les tirs réveillent tout ce qui dormait. Une voûte cède. Quand la poussière retombe, Hajar a disparu.')
+        })
+      })
       return 1
     })))
 })

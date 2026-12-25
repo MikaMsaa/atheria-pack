@@ -102,7 +102,7 @@ BlockEvents.rightClicked(event => {
       var danger = obstDanger(p)
       if (danger) p.setStatusMessage(Text.of(danger))
       else {
-        event.server.runCommandSilent('playsound minecraft:ui.button.click master ' + nomJ + ' ~ ~ ~ 0.2 1.6')
+        event.server.runCommandSilent('execute as ' + nomJ + ' at @s run playsound minecraft:ui.button.click master @s ~ ~ ~ 0.2 1.6')
         event.server.runCommandSilent('recit dialogue ' + vise.nom + ' ' + nomJ + ' ' + vise.e.uuid)
       }
     }

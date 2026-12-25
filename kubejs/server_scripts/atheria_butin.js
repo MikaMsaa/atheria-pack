@@ -230,7 +230,8 @@ LootJS.modifiers(event => {
   event.addTableModifier(LootType.CHEST).randomChance(0.004).addLoot('atheria:archive_26')
   event.addTableModifier(LootType.CHEST).randomChance(0.004).addLoot('atheria:archive_27')
   event.addTableModifier(LootType.CHEST).randomChance(0.004).addLoot('atheria:archive_28')
-  event.addTableModifier(LootType.CHEST).randomChance(0.004).addLoot('atheria:archive_33')
+  // essai du chapitre 5 (25/12) : l'archive 33 (journal de Pax) ne tombe plus au hasard. C'est la révélation du chapitre 5,
+  // elle se prend dans le bunker de Pax ; trouvée avant, elle finissait « Le bureau de Pax » sans y aller.
   event.addTableModifier(LootType.CHEST).randomChance(0.004).addLoot('atheria:archive_34')
   event.addTableModifier(LootType.CHEST).randomChance(0.004).addLoot('atheria:archive_35')
   event.addTableModifier(LootType.CHEST).randomChance(0.004).addLoot('atheria:archive_36')

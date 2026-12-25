@@ -31,6 +31,44 @@ function bruitFacteur(level) {
   return BRUIT_NUIT.facteur
 }
 
+// Mesuré au banc à 30 joueurs (25/12) : 20 à 30 tireurs côte à côte faisaient recalculer leur chemin aux mêmes infectés
+// des dizaines de fois par seconde, relances comprises, et un infecté massé devant la porte ne trouve jamais de chemin
+// vers un tireur perché : chaque recherche allait au bout pour rien. Le tiers du temps du serveur pendant l'attaque.
+// Un infecté déjà en marche vers ce bruit garde son chemin, et il ne change pas de bruit plus d'une fois par seconde.
+var bruitMarches = new (Java.loadClass('java.util.WeakHashMap'))()
+var bruitMarcheErreur = false
+function bruitMarcher(mob, x, y, z) {
+  var nav = mob.getNavigation()
+  try {
+    var vise = nav.isInProgress() ? nav.getTargetPos() : null
+    if (vise != null && Math.abs(vise.getX() + 0.5 - x) <= 2 && Math.abs(vise.getZ() + 0.5 - z) <= 2 && Math.abs(vise.getY() - y) <= 3) return
+    var t = Number(mob.level.getLevelData().getGameTime()), avant = bruitMarches.get(mob)
+    if (avant != null && t - Number(avant) >= 0 && t - Number(avant) < BRUIT_DELAI_TICKS) return
+    bruitMarches.put(mob, t)
+  } catch (e) {
+    // en cas d'erreur le bruit marche comme avant ; elle est écrite une fois au journal
+    if (!bruitMarcheErreur) { bruitMarcheErreur = true; console.error('[Atheria bruit] marche : ' + e) }
+  }
+  nav.moveTo(x, y, z, BRUIT_VITESSE)
+}
+
+// Deux tirs dans la même demi-seconde à moins de 8 blocs l'un de l'autre attirent les mêmes infectés au même endroit :
+// le second ne refait pas le tour des créatures (ni ses relances). Chaque tireur garde son propre délai d'une seconde.
+var BRUIT_PROCHE = { blocs: 8, hauteur: 4, ticks: 10 }
+var bruitRecents = []
+function bruitDejaEntendu(level, x, y, z, portee, t) {
+  var dim = '' + level.dimension, garde = [], deja = false
+  for (var i = 0; i < bruitRecents.length; i++) {
+    var b = bruitRecents[i]
+    if (t < b[3] || t - b[3] >= BRUIT_PROCHE.ticks) continue
+    garde.push(b)
+    if (b[5] == dim && b[4] >= portee && Math.abs(b[0] - x) <= BRUIT_PROCHE.blocs && Math.abs(b[2] - z) <= BRUIT_PROCHE.blocs && Math.abs(b[1] - y) <= BRUIT_PROCHE.hauteur) deja = true
+  }
+  if (!deja) garde.push([x, y, z, t, portee, dim])
+  bruitRecents = garde
+  return deja
+}
+
 function bruitAttirer(level, x, y, z, portee, genre) {
   var facteur = bruitFacteur(level)
   portee = Math.round(portee * facteur)
@@ -44,7 +82,7 @@ function bruitAttirer(level, x, y, z, portee, genre) {
     var mob = mobs.get(i)
     if (!bruitEstInfecte(mob)) continue
     if (mob.isNoAi() || mob.getTarget() != null) continue
-    mob.getNavigation().moveTo(x, y, z, BRUIT_VITESSE)
+    bruitMarcher(mob, x, y, z)
     attires.push(mob)
   }
   // Les errances du mob reprennent vite le dessus : la marche est relancée quelques fois. Pas pour un moteur : il rappelle
@@ -71,7 +109,7 @@ function bruitSignaler(level, x, y, z, portee, genre, n) {
 function bruitRelancer(level, mobs, x, y, z, reste) {
   level.getServer().scheduleInTicks(BRUIT_PAS_RELANCE, () => {
     mobs.forEach(mob => {
-      if (mob.isAlive() && mob.getTarget() == null && mob.distanceToSqr(x, y, z) > 16) mob.getNavigation().moveTo(x, y, z, BRUIT_VITESSE)
+      if (mob.isAlive() && mob.getTarget() == null && mob.distanceToSqr(x, y, z) > 16) bruitMarcher(mob, x, y, z)
     })
     if (reste > 1) bruitRelancer(level, mobs, x, y, z, reste - 1)
   })
@@ -86,7 +124,9 @@ NativeEvents.onEvent('com.tacz.guns.api.event.common.GunFireEvent', event => {
     if (bruitDernier[cle] != null && maintenant - bruitDernier[cle] < BRUIT_DELAI_TICKS) return
     bruitDernier[cle] = maintenant
     var silencieux = ('' + event.getGunItemStack().getComponentsPatch()).indexOf('silencer') >= 0
-    bruitAttirer(tireur.level, tireur.getX(), tireur.getY(), tireur.getZ(), silencieux ? BRUIT_PORTEE_SILENCIEUX : BRUIT_PORTEE_TIR, 'tir')
+    var portee = silencieux ? BRUIT_PORTEE_SILENCIEUX : BRUIT_PORTEE_TIR
+    if (bruitDejaEntendu(tireur.level, tireur.getX(), tireur.getY(), tireur.getZ(), portee, Number(maintenant))) return
+    bruitAttirer(tireur.level, tireur.getX(), tireur.getY(), tireur.getZ(), portee, 'tir')
   } catch (e) {
     console.error('[Atheria bruit] ' + e)
   }

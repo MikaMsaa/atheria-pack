@@ -18,8 +18,7 @@
        "commande": "tag {joueur} add q_ch4_fundi"
       }
      ],
-     "aller": "fundi_sauver",
-     "style": "accepter"
+     "aller": "fundi_sauver"
     },
     {
      "texte": "Un remède",
@@ -43,8 +42,7 @@
        "commande": "scoreboard players add {joueur} aura_enfants 1"
       }
      ],
-     "aller": "fundi_sais_pas",
-     "style": "refuser"
+     "aller": "fundi_sais_pas"
     },
     {
      "texte": "Joyeux Anniversaire.",
@@ -56,8 +54,7 @@
        "commande": "tag {joueur} add fundi_hostile"
       }
      ],
-     "aller": "fundi_ratio",
-     "style": "accepter"
+     "aller": "fundi_ratio"
     }
    ],
    "actions": [
@@ -148,6 +145,36 @@
     }
    ]
   },
+  "fundi_attente": {
+   "lignes": [
+    {
+     "texte": "Tu sens encore la surface. Les stations d'abord : Majicavo, Bancoul, la nôtre. 3 plaques, et tu réveilles personne."
+    },
+    {
+     "texte": "Ensuite le mur, juste là. Lis les noms. Après seulement, tu me dis ce que tu viens chercher."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_non_de_la_tete"
+    }
+   ]
+  },
+  "fundi_attente_mur": {
+   "lignes": [
+    {
+     "texte": "T'as réveillé personne. C'est bien. Le mur, maintenant : les noms à la cendre, et ce qu'on a laissé à son pied."
+    },
+    {
+     "texte": "Après seulement, tu me dis ce que tu viens chercher."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
+    }
+   ]
+  },
   "repos": {
    "texte": "…1841… 74… Non. 76.",
    "actions": [
@@ -195,11 +222,23 @@
     },
     {
      "si": {
+      "quete_finie": "7B7250D709503272"
+     },
+     "aller": "fundi"
+    },
+    {
+     "si": {
+      "quete_finie": "3A9B2F03982A532A"
+     },
+     "aller": "fundi_attente_mur"
+    },
+    {
+     "si": {
       "tag": [
        "chapitre_4"
       ]
      },
-     "aller": "fundi"
+     "aller": "fundi_attente"
     },
     {
      "aller": "repos"

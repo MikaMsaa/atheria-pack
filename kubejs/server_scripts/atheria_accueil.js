@@ -67,14 +67,18 @@ ServerEvents.tick(event => {
 
 function accueilJoueur(p, lent) {
   var d = p.persistentData
-  var etat = d.getInt('atheria_accueil_chien')
+  // l'état du chien est écrit par le mod dans ses propres données (forgePersistentData). Lu dans celles des scripts,
+  // il valait toujours 0 et la question n'était jamais reposée (vu avec le vrai jeu le 24/12)
+  var etat = p.forgePersistentData.getInt('atheria_accueil_chien')
   // prologue fini sans avoir décidé pour le chien : la question (le garder ou non) lui est reposée une fois
   if (etat >= 1 && etat <= 3 && !d.getBoolean('atheria_accueil_fin') && lent && accueilFini(p, ACCUEIL.prologue)) {
     d.putBoolean('atheria_accueil_fin', true)
     p.server.runCommandSilent('atheria_accueil chien fin ' + p.username)
   }
+  // carte de survivant : la note du script, ou celle que le mod pose en remettant la carte (commande du mod comprise)
+  var carte = d.getBoolean('atheria_accueil_carte') || p.forgePersistentData.getBoolean('atheria_accueil_carte')
   // mention CAF
-  if (d.getBoolean('atheria_accueil_carte') && !p.tags.contains('atheria_mention_caf') && lent && accueilFini(p, ACCUEIL.caf)) {
+  if (carte && !p.tags.contains('atheria_mention_caf') && lent && accueilFini(p, ACCUEIL.caf)) {
     p.addTag('atheria_mention_caf')
   }
   // photo au checkpoint : une seule fois, près de Rayek (y compris pour ceux passés avant cette mise à jour)
@@ -83,7 +87,7 @@ function accueilJoueur(p, lent) {
   try { enScene = typeof atheriaCineProtege == 'function' && atheriaCineProtege(p) } catch (x) {}
   // ni pendant qu'il attend son tour au scanner (à plusieurs, un scan à la fois : atheria_pnj_vie.js)
   try { if (!enScene && typeof vieScanEnAttente == 'function' && vieScanEnAttente(p.username)) enScene = true } catch (x) {}
-  if (!enScene && !d.getBoolean('atheria_accueil_carte') && p.tags.contains('q_ch1_checkpoint') && !ACCUEIL.photo[p.username]) {
+  if (!enScene && !carte && p.tags.contains('q_ch1_checkpoint') && !ACCUEIL.photo[p.username]) {
     var r = ACCUEIL.rayek, dx = p.x - r[0], dz = p.z - r[2]
     if (dx * dx + dz * dz < ACCUEIL.rayon * ACCUEIL.rayon) {
       var nom = p.username
@@ -94,7 +98,7 @@ function accueilJoueur(p, lent) {
         var q = p.server.playerList.getPlayerByName(nom)
         var attend = false
         try { attend = typeof vieScanEnAttente == 'function' && vieScanEnAttente(nom) } catch (x) {}
-        if (q && !attend && !q.persistentData.getBoolean('atheria_accueil_carte')) {
+        if (q && !attend && !q.persistentData.getBoolean('atheria_accueil_carte') && !q.forgePersistentData.getBoolean('atheria_accueil_carte')) {
           q.persistentData.putBoolean('atheria_accueil_carte', true)
           p.server.runCommandSilent('atheria_accueil photo ' + nom)
         }
@@ -102,3 +106,16 @@ function accueilJoueur(p, lent) {
     }
   }
 }
+
+// Ce que le mod atheria_accueil note sur le joueur (état du chien, endroit où il attend assis, numéro de dossier, jour
+// d'arrivée, carte remise) ne le suit pas quand il meurt : à la réapparition le jeu ne recopie que le tiroir
+// « PlayerPersisted » des données d'un joueur. Mort avant d'avoir choisi de garder son chien, un nouveau joueur le
+// perdait pour de bon, et la question avec (24/12). On recopie donc ces notes sur le joueur qui réapparaît.
+// shortcut: fait ici faute de le faire dans le mod ; à retirer quand le mod les recopiera lui-même (PlayerEvent.Clone).
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerEvent$Clone', event => {
+  // jamais d'erreur qui sorte d'ici : elle remonterait dans la réapparition du joueur
+  try {
+    var avant = event.getOriginal().forgePersistentData, apres = event.getEntity().forgePersistentData
+    avant.getAllKeys().forEach(k => { if (('' + k).indexOf('atheria_accueil_') == 0 && !apres.contains(k)) apres.put(k, avant.get(k).copy()) })
+  } catch (e) { console.warn('[Atheria accueil] notes du mod à la réapparition : ' + e) }
+})

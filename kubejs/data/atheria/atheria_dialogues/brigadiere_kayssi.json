@@ -97,7 +97,7 @@
        "commande": "atheria_emote {joueur} sp_bras_tendus 40"
       }
      ],
-     "aller": "kayssi_allie",
+     "aller": "kayssi_suite_journal",
      "style": "accepter",
      "si": {
       "tag": [
@@ -115,7 +115,7 @@
        "commande": "atheria_emote {joueur} sp_bras_tendus 40"
       }
      ],
-     "aller": "kayssi_merci",
+     "aller": "kayssi_suite_cassettes",
      "style": "accepter",
      "si": {
       "tag": [
@@ -373,6 +373,48 @@
   },
   "journal_trop_tard": {
    "texte": "Trop tard. Les tiens viennent de tout donner aux Goblini. Sors de mon bureau."
+  },
+  "kayssi_suite_journal": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "kayssi_alliee"
+      ]
+     },
+     "aller": "kayssi_allie"
+    },
+    {
+     "aller": "kayssi_deja"
+    }
+   ]
+  },
+  "kayssi_suite_cassettes": {
+   "aiguillage": [
+    {
+     "si": {
+      "tag": [
+       "cassettes_rendues"
+      ]
+     },
+     "aller": "kayssi_merci"
+    },
+    {
+     "aller": "kayssi_deja"
+    }
+   ]
+  },
+  "kayssi_deja": {
+   "lignes": [
+    {
+     "texte": "Les tiens m'ont déjà répondu. J'ai ce qu'il me faut."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_non_de_la_tete"
+    }
+   ]
   }
  }
 }

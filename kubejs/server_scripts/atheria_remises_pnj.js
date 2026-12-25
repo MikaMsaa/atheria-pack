@@ -92,6 +92,8 @@ var REMISES = {
     ['q_labo7', '493426E2E8FDAC97'],
     // Skipoutchou ne recrute qu'une fois la preuve du labo 7 en main (elle recrutait dès l'acte III, avant les relais)
     ['q_skip_ouverte', '7C08E676813C9413'],
+    // essai du 25/12 : morphines livrées mais dossier, journal ou kit pas sur lui, Skipoutchou lançait une blague au lieu de dire quoi ramener
+    ['q_plan_ouvert', '7EF891538C7A0155'],
     // chapitre 4 : Hajar ne parle du carnet qu'une fois l'étape ouverte (elle le prenait dès l'ouverture du chapitre,
     // avant le Foundi), et le Foundi explique l'épreuve tant qu'elle est ouverte
     ['q_hajar_ouverte', '285F52D5CAB0AF0B'],
@@ -138,8 +140,39 @@ function remiseTache(r) {
   return t
 }
 
+// Essai à plusieurs du chapitre 4 (25/12) : deux alliés choisissent chacun un sort pour Hajar dans la même seconde. La
+// voie « Goblini » (ou « fuite ») attend encore sa tâche d'étape une seconde après le choix : sa quête n'est pas finie,
+// le livre ne ferme rien, et le second choix passait puis l'emportait. Une voie voisine déjà cochée par l'alliance
+// ferme les autres tout de suite : le premier choix gagne.
+function remiseVoisineFaite(p, r) {
+  if (r[4].length < 2) return false
+  var td = remisesJ().TD.get(p)
+  if (!td) return false
+  return REMISES.liste.some(x => {
+    if (x === r || x[4].length < 2 || !x[4].some(t => r[4].indexOf(t) >= 0)) return false
+    var t = remiseTache(x)
+    return !!t && td.isCompleted(t)
+  })
+}
+
+// le choix exclusif qui vient d'être fait devant un PNJ : chaque allié en ligne lit qui a décidé, et quoi
+function remiseAnnoncer(p, r) {
+  try {
+    if (r[4].length < 2 || typeof EQUIPE === 'undefined') return
+    var choix = null, a = atheriaEquipeDe(p)
+    EQUIPE.livre.forEach(l => l[1].forEach(v => { if (v[0] == r[1] && v[1]) choix = v[1] }))
+    if (!a || !choix || !EQUIPE.noms[choix]) return
+    p.server.players.forEach(q => {
+      if (String(q.uuid) == String(p.uuid)) return
+      var b = atheriaEquipeDe(q)
+      if (b && b.id == a.id) atheriaEquipeDire(q, p.username + ' a décidé pour l\'alliance : ' + EQUIPE.noms[choix] + '.')
+    })
+  } catch (e) { console.error('[Atheria remise] annonce : ' + e) }
+}
+
 function remisePossible(p, r) {
   for (var i = 0; i < r[4].length; i++) if (p.tags.contains(r[4][i])) return false
+  if (remiseVoisineFaite(p, r)) return false
   var t = remiseTache(r)
   if (!t) return false
   var td = remisesJ().TD.get(p)
@@ -203,6 +236,26 @@ function remisesQuetesManuelles() {
   REMISES.manuelles = m; REMISES.manuellesF = remisesJ().F.INSTANCE
   return m
 }
+
+// Contrats répétables livrés à un PNJ : le bouton « Valider » du carnet les prenait de n'importe où (banc 25/12 : un colis
+// gratuit d'Eniy validé devant son étal, 15 bons sans le trajet) et gardait un 2e lot sans le payer. « task_screen_only »
+// ferme ce bouton ; la livraison au PNJ, elle, remplit la tâche comme avant. Posé au démarrage, juste après la lecture des
+// quêtes (ServerEvents.loaded passe avant) : le carnet des joueurs reçoit ce réglage à leur connexion.
+NativeEvents.onEvent(Java.loadClass('net.neoforged.bus.api.EventPriority').LOWEST, 'net.neoforged.neoforge.event.server.ServerStartedEvent', event => {
+  try {
+    var m = remisesQuetesManuelles(), acces = event.server.registryAccess(), n = 0
+    var Tag = Java.loadClass('net.minecraft.nbt.CompoundTag')
+    remisesJ().F.INSTANCE.collect(qautoJ().ItemTask).forEach(t => {
+      if (!t.consumesResources() || !t.getQuest().canBeRepeated() || !m[String(t.getQuest().getCodeString())]) return
+      var nbt = new Tag()
+      t.writeData(nbt, acces)
+      nbt.putBoolean('task_screen_only', true)
+      t.readData(nbt, acces)
+      n++
+    })
+    console.info('[Atheria remise] ' + n + ' tâches de contrats remises seulement aux PNJ')
+  } catch (e) { console.error('[Atheria remise] contrats remis seulement aux PNJ : ' + e) }
+})
 
 // ce que la quête attend encore, si le joueur porte TOUT ce qui manque (sinon null) ; les tâches sans objet doivent être faites
 function remiseLivraisonReste(p, td, q, sources) {
@@ -394,7 +447,7 @@ ServerEvents.commandRegistry(event => {
         // Le tag envoie son dialogue vers la réplique « trop tard » (noeuds cle_suite et prevenir_suite).
         try {
           var t0 = remiseTache(r), td0 = remisesJ().TD.get(p)
-          if (r[4].length > 1 && t0 && td0 && !td0.canStartTasks(t0.getQuest())) p.tags.add('remise_refusee')
+          if (r[4].length > 1 && t0 && td0 && (!td0.canStartTasks(t0.getQuest()) || remiseVoisineFaite(p, r))) p.tags.add('remise_refusee')
         } catch (e) { }
         return 0
       }
@@ -406,6 +459,7 @@ ServerEvents.commandRegistry(event => {
       p.tags.remove(r[0])
       p.server.runCommandSilent('ftbquests change_progress ' + p.username + ' complete ' + r[2])
       console.info('[Atheria remise] ' + p.username + ' : ' + r[0])
+      remiseAnnoncer(p, r)
       return 1
     })))
   })

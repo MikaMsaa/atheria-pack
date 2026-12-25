@@ -1,7 +1,8 @@
-// Atheria Zombie Edition : seul l'Overworld est jouable. Le retour vers l'Overworld reste permis
-// pour un joueur qui serait encore dans une autre dimension sur un ancien monde.
+// Atheria Zombie Edition : seul l'Overworld est jouable, plus l'arène du tournoi d'Angellow
+// (atheria_live_tournoi.js y envoie et en ramène les joueurs). Le retour vers l'Overworld reste permis.
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent', event => {
-  if (('' + event.getDimension().location()) != 'minecraft:overworld') event.setCanceled(true)
+  const d = '' + event.getDimension().location()
+  if (d != 'minecraft:overworld' && d != 'atheria_arene:arene') event.setCanceled(true)
 })
 
 NativeEvents.onEvent('net.neoforged.neoforge.event.level.BlockEvent$PortalSpawnEvent', event => {

@@ -60,7 +60,7 @@ function atheriaLiveMemoireEcrire(server, m) {
 function atheriaLiveJoueurs(server) {
   var l = []
   // les spectateurs ne comptent pas, sauf ceux que le tournoi d'Angellow a mis en spectateur
-  server.players.forEach(p => { if ((!p.isSpectator() || p.persistentData.contains('atheria_tournoi_spec')) && p.isAlive() && ('' + p.level.dimension) === 'minecraft:overworld') l.push(p) })
+  server.players.forEach(p => { if ((!p.isSpectator() || p.persistentData.contains('atheria_tournoi_spec')) && p.isAlive() && (('' + p.level.dimension) === 'minecraft:overworld' || ('' + p.level.dimension) === 'atheria_arene:arene')) l.push(p) })
   LIVE.faux.forEach(f => l.push(f))
   return l
 }
@@ -128,6 +128,7 @@ function atheriaLiveDonner(server, m, nom, bons, objets, tags, texte) {
 }
 
 function atheriaLivePayer(p, m) {
+  if (p.persistentData.contains('atheria_tournoi_sac')) return false   // pendant le tournoi : payé au retour du sac
   var d = m.dus[p.username]
   if (!d) return false
   // inventaire plein : ce qui ne rentre pas tombe aux pieds du joueur (lui seul peut le ramasser) et disparaît au bout de 5 minutes
@@ -193,13 +194,15 @@ function atheriaLiveFinir(server, e, recompenser) {
     e2.scores.experience[nom] = (e2.scores.experience[nom] || 0) + LIVE.points[i]
     atheriaHonneurEcrire(server, e2)
     var d = m.dus[nom]
-    if (d) d.textes.unshift(def.titre + ' : ' + (i + 1) + (i ? 'e' : 'er') + ', ' + LIVE.points[i] + ' points d\'honneur')
+    if (d) d.textes.unshift(def.titre + ' : ' + (i + 1) + (i ? 'e' : 'er') + ', ' + LIVE.points[i] + ' d\'honneur')   // 3 lignes au plus sur la carte : « points d'honneur » se lisait « 300 points » (PC 25/12)
     if (i == 0 && def.titreGagnant) atheriaLiveDonner(server, m, nom, 0, [], ['titre_' + def.titreGagnant[0]], null)
   }))
   // sansConsolation (première nuit de horde) : pas de part pour les absents, ce n'est pas une soirée annoncée
   if (!def.sansConsolation) m.soirees.push({ nom: e.nom, titre: def.titre, fin: Date.now(), presents: Object.keys(presents) })
   var podium = groupes.map(g => g.join(' et '))
   var resume = podium.length ? podium[0] + (groupes[0].length > 1 ? ' gagnent' : ' gagne') + (podium.length > 1 ? ' devant ' + podium.slice(1).join(', puis ') : '') : 'personne n\'a marqué de points'
+  // def.resume (nuit du CHM) : la soirée a son propre vainqueur, ce n'est pas le premier au score
+  if (def.resume) try { resume = def.resume(ctx, groupes) || resume } catch (x) { console.error('[Atheria live] résumé ' + e.nom + ' : ' + x) }
   if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:firework_rocket', (def.surtitre ? def.titre : 'Soirée « ' + def.titre + ' »') + ' : ' + resume + '.', 'or')
   // sansRadioFin (attaque de Longoni) : le film de fin a déjà donné le podium, on n'ajoute pas une radio par-dessus la récompense
   if (!def.sansRadioFin) atheriaHudRadioTous(server, def.radio || 'semaine', 'C\'est fini. ' + resume.charAt(0).toUpperCase() + resume.substring(1) + '. Merci à tous les présents.', def.titre + ' :')
@@ -223,7 +226,8 @@ ServerEvents.tick(event => {
           atheriaHudRadioTous(server, def.radio || 'semaine', def.rappel || def.annonce, def.titre + ', dans ' + mn + ' min :')
         }
       })
-      var partie = reste <= 0
+      // def.pret : la soirée attend que son lieu soit prêt (arène en cours de remise à neuf)
+      var partie = reste <= 0 && (!def.pret || def.pret(server))
       if (partie) {
         e.phase = 'encours'
         e.t0 = Date.now()
@@ -283,6 +287,26 @@ EntityEvents.spawned(event => {
   if (!e || !m.tags.contains('atheria_live_' + e.id)) event.cancel()
 })
 
+// « Les morts gardent leur sac » (attaque de Longoni, nuit du CHM) : à la mort rien ne tombe, et le jeu ne rend le sac qu'à
+// la réapparition, selon la règle keepInventory DU MOMENT. Mort pendant la soirée et réapparu après sa fin (écran de mort
+// resté ouvert, déconnexion), un joueur perdait tout, sans rien au sol (banc 25/12). Un sac encore plein à la réapparition
+// n'a pas été lâché à la mort : il lui revient.
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerEvent$Clone', event => {
+  try {
+    if (!event.isWasDeath()) return
+    var p = event.getEntity(), mort = event.getOriginal(), sac = p.getInventory()
+    // règle encore active, ou mort en spectateur : le jeu vient déjà de tout rendre
+    if (mort.getInventory().isEmpty() || mort.isSpectator() || p.level.getGameRules().getBoolean(Java.loadClass('net.minecraft.world.level.GameRules').RULE_KEEPINVENTORY)) return
+    // le carnet de quêtes est déjà revenu dans le sac neuf (FTB Quests le rend à chaque mort) : il est remis après le reste
+    var deja = []
+    for (var i = 0; i < sac.getContainerSize(); i++) if (!sac.getItem(i).isEmpty()) deja.push(sac.getItem(i))
+    sac.replaceWith(mort.getInventory())
+    deja.forEach(o => sac.add(o))
+    p.experienceLevel = mort.experienceLevel; p.totalExperience = mort.totalExperience; p.experienceProgress = mort.experienceProgress
+    console.info('[Atheria live] sac rendu à ' + p.username + ' : mort pendant une soirée, réapparu après sa fin')
+  } catch (e) { console.error('[Atheria live] sac du mort : ' + e) }
+})
+
 ServerEvents.commandRegistry(event => {
   var { commands: Commands, arguments: Arg } = event
   var dire = (ctx, s) => { ctx.source.sendSystemMessage(Text.of(s)); return 1 }
@@ -304,7 +328,7 @@ ServerEvents.commandRegistry(event => {
       var e = atheriaLiveEtat(ctx.source.server)
       if (!e) return dire(ctx, 'Aucune soirée en cours. Soirées : ' + Object.keys(LIVE.defs).join(', '))
       var sc = Object.keys(e.scores).map(k => k + ' ' + e.scores[k]).join(', ')
-      return dire(ctx, LIVE.defs[e.nom].titre + ' : ' + (e.phase == 'annonce' ? 'début dans ' + Math.ceil((e.t0 - Date.now()) / 60000) + ' min' : 'en cours depuis ' + Math.floor((Date.now() - e.t0) / 60000) + ' min') + '. Scores : ' + (sc || 'aucun') + '.')
+      return dire(ctx, LIVE.defs[e.nom].titre + ' : ' + (e.phase == 'annonce' ? (e.t0 > Date.now() ? 'début dans ' + Math.ceil((e.t0 - Date.now()) / 60000) + ' min' : 'début dès que le lieu est prêt') : 'en cours depuis ' + Math.floor((Date.now() - e.t0) / 60000) + ' min') + '. Scores : ' + (sc || 'aucun') + '.')
     }))
     .then(Commands.argument('nom', Arg.STRING.create(event))
       .then(Commands.literal('start')

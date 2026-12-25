@@ -826,19 +826,14 @@
  "musique.evt.tournoi": {
   "sounds": [
    {
-    "name": "minecraft:records/precipice",
+    "name": "minecraft:records/otherside",
     "stream": true,
-    "volume": 0.61
+    "volume": 0.65
    },
    {
-    "name": "minecraft:music/game/nether/nether_wastes/rubedo",
+    "name": "minecraft:music/game/featherfall",
     "stream": true,
-    "volume": 0.69
-   },
-   {
-    "name": "minecraft:records/creator",
-    "stream": true,
-    "volume": 0.57
+    "volume": 0.44
    }
   ]
  },
@@ -1098,6 +1093,134 @@
    {
     "name": "atheria:musique/rallye/rallye_fin",
     "stream": true
+   }
+  ]
+ },
+ "musique.evt.tournoi_duel": {
+  "sounds": [
+   {
+    "name": "minecraft:records/precipice",
+    "stream": true,
+    "volume": 0.61
+   }
+  ]
+ },
+ "musique.evt.tournoi_mort_subite": {
+  "sounds": [
+   {
+    "name": "minecraft:records/pigstep",
+    "stream": true,
+    "volume": 0.52
+   }
+  ]
+ },
+ "musique.evt.tournoi_champion": {
+  "sounds": [
+   {
+    "name": "minecraft:records/creator",
+    "stream": true,
+    "volume": 0.57
+   }
+  ]
+ },
+ "signal.tournoi_ko": {
+  "sounds": [
+   {
+    "name": "minecraft:block.bell.use",
+    "type": "event",
+    "volume": 0.8
+   }
+  ]
+ },
+ "signal.tournoi_cor": {
+  "sounds": [
+   {
+    "name": "minecraft:item.goat_horn.sound.0",
+    "type": "event",
+    "volume": 0.8
+   }
+  ]
+ },
+ "signal.podium_tournoi_3": {
+  "sounds": [
+   {
+    "name": "minecraft:block.bell.use",
+    "type": "event",
+    "volume": 0.8,
+    "pitch": 0.7
+   }
+  ]
+ },
+ "signal.podium_tournoi_2": {
+  "sounds": [
+   {
+    "name": "minecraft:block.bell.use",
+    "type": "event",
+    "volume": 0.8,
+    "pitch": 1.25
+   }
+  ]
+ },
+ "signal.podium_tournoi_1": {
+  "sounds": [
+   {
+    "name": "minecraft:item.goat_horn.sound.4",
+    "type": "event",
+    "volume": 0.8
+   }
+  ]
+ },
+ "signal.podium_rallye_3": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.firework_rocket.blast",
+    "type": "event",
+    "volume": 0.8
+   }
+  ]
+ },
+ "signal.podium_rallye_2": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.firework_rocket.large_blast",
+    "type": "event",
+    "volume": 0.8
+   }
+  ]
+ },
+ "signal.podium_rallye_1": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.firework_rocket.twinkle",
+    "type": "event",
+    "volume": 0.8
+   }
+  ]
+ },
+ "signal.podium_chm_3": {
+  "sounds": [
+   {
+    "name": "minecraft:block.beacon.activate",
+    "type": "event",
+    "volume": 0.8
+   }
+  ]
+ },
+ "signal.podium_chm_2": {
+  "sounds": [
+   {
+    "name": "minecraft:block.conduit.activate",
+    "type": "event",
+    "volume": 0.8
+   }
+  ]
+ },
+ "signal.podium_chm_1": {
+  "sounds": [
+   {
+    "name": "minecraft:block.end_portal.spawn",
+    "type": "event",
+    "volume": 0.6
    }
   ]
  }

@@ -72,7 +72,7 @@ function atheriaTraqueEtat(server) {
     if (!e.semaine) e.semaine = atheriaEniySemaine()
     TRAQUE.etat = e
   }
-  ;['pots', 'posee', 'expo', 'payes', 'defenses', 'repit', 'equipes', 'fuyards', 'avis', 'revelee'].forEach(k => { if (!e[k]) e[k] = {} })
+  ;['pots', 'posee', 'expo', 'payes', 'defenses', 'repit', 'equipes', 'fuyards', 'avis', 'revelee', 'lieux'].forEach(k => { if (!e[k]) e[k] = {} })
   if (!e.top) e.top = []
   if (e.semaine != atheriaEniySemaine()) {
     // lundi : une prime encore debout revient pour moitié à celui qui l'a portée
@@ -109,7 +109,9 @@ function atheriaTraqueIndice(server, e) {
       if (!f.exists()) continue
       String(TRAQUE_FU['readFileToString(java.io.File,java.lang.String)'](f, 'UTF-8')).split('\n').forEach(l => {
         if (!l) return
-        try { var o = JSON.parse(l); if (o.m > 0 && o.s != 'solde' && o.s != 'echange_remboursement' && !/^prime_traque/.test(o.s)) gains[o.j] = (gains[o.j] || 0) + o.m } catch (x) {}
+        // les ventes entre joueurs du tableau sont des transferts, pas des revenus : 3 amis qui se repassent des bons
+        // tenaient la médiane et poussaient l'indice à 4 (banc 25/12)
+        try { var o = JSON.parse(l); if (o.m > 0 && o.s != 'solde' && !/^echange_/.test(o.s) && !/^prime_traque/.test(o.s)) gains[o.j] = (gains[o.j] || 0) + o.m } catch (x) {}
       })
     }
   } catch (x) { console.warn('[Atheria traque] indice : ' + x) }
@@ -191,6 +193,11 @@ function atheriaTraqueReveler(server, p, rang, e) {
   var cx = Math.round(p.x + Math.cos(a) * d), cz = Math.round(p.z + Math.sin(a) * d)
   var I = atheriaTraqueIndice(server, e)
   var ajout = Math.max(1, Math.round(((e.posee[nom] ? 0 : R.base) + TRAQUE.parRevelation) * I)) | 0
+  // la prime ne grossit pas pour un joueur absent du clavier : même place (4 blocs) et même regard qu'à la révélation
+  // d'avant (AFK : jusqu'à 800 bons la semaine sans jouer, moitié versée le lundi). Il reste révélé comme les autres.
+  var avant = e.lieux[nom], regard = Math.round(p.yRot * 10) / 10
+  if (e.posee[nom] && avant && (p.x - avant[0]) * (p.x - avant[0]) + (p.z - avant[1]) * (p.z - avant[1]) < 4 * 4 && Math.abs(regard - avant[2]) < 1) ajout = 0
+  e.lieux[nom] = [Math.round(p.x), Math.round(p.z), regard]
   e.posee[nom] = 1
   e.pots[nom] = ((e.pots[nom] || 0) + ajout) | 0
   e.revelee[nom] = now
@@ -206,14 +213,14 @@ function atheriaTraqueReveler(server, p, rang, e) {
   server.runCommandSilent('execute as @a at @s run playsound minecraft:item.goat_horn.sound.2 master @s ~ ~ ~ 0.8 ' + R.son)
   var place = atheriaTraquePlace(rang), couleur = rang == 0 ? 'dorées' : rang == 1 ? 'argentées' : 'bronze'
   server.players.forEach(q => {
-    if (q.username == nom) atheriaHudBanniere(q, 'danger', 'Traque · ' + place + ' de la cote', 'Tu es repéré', 'Fumée et fusées sur ta zone pendant 2 minutes. ' + prime + ' bons sur ta tête. Tiens jusqu\'à lundi et la moitié est pour toi.')
+    if (q.username == nom) atheriaHudBanniere(q, 'danger', 'Traque · ' + place + ' de la cote', 'Tu es repéré', 'Fumée et fusées sur ta zone pendant 2 minutes. ' + (ajout == 0 ? 'Pas bougé depuis la dernière fois : ta prime n\'a pas grossi. ' : '') + prime + ' bons sur ta tête. Tiens jusqu\'à lundi et la moitié est pour toi.')
     else if (typeof atheriaPvpProtectionMin == 'function' && atheriaPvpProtectionMin(q) > 0) return       // les nouveaux arrivants ne chassent pas
     else if (typeof atheriaMemeAlliance == 'function' && atheriaMemeAlliance(p, q)) atheriaHudBanniere(q, 'danger', 'Traque · ' + place + ' de la cote', nom + ' est repéré', 'Ton allié a ' + prime + ' bons sur la tête. Les chasseurs suivent la fumée : va le couvrir.')
     else atheriaHudBanniere(q, 'danger', 'Traque · ' + place + ' de la cote', nom + ' est repéré', 'Suis la flèche de l\'avis à droite, ou les fusées ' + couleur + '. ' + prime + ' bons pour qui l\'abat.')
   })
   atheriaHudRadioTous(server, 'primes', '« ' + nom + ' (' + place + ' de la cote) repéré vers X ' + Math.round(cx / 50) * 50 + ', Z ' + Math.round(cz / 50) * 50 + '. ' + prime + ' bons pour qui l\'abat. »')
   if (typeof atheriaJournal == 'function') atheriaJournal(server, 'minecraft:spyglass', nom + ', ' + place + ' de la cote de combat, a été repéré.', 'rouge', nom)
-  console.info('[Atheria traque] ' + nom + ' (' + place + ') révélé, zone ' + cx + ' ' + cz + ', prime ' + prime)
+  console.info('[Atheria traque] ' + nom + ' (' + place + ') révélé, zone ' + cx + ' ' + cz + ', prime ' + prime + ' (+' + ajout + ')')
 }
 
 function atheriaTraqueFumee(server) {
@@ -425,9 +432,11 @@ function atheriaTraqueElimination(server, victime, credit, abandon) {
     TRAQUE.fumees = TRAQUE.fumees.filter(f => f[5] != victime)
   }
   var bonsDefense = 0
-  if (defense && (e.pots[chef] | 0) > 0 && !e.defenses[chef + '|' + victime]) {
+  // une fois par jour par traqué (et non par chasseur abattu) : des amis qui venaient se faire tuer l'un après l'autre
+  // lui versaient chacun 25 % de son pot, sans que le pot baisse
+  if (defense && (e.pots[chef] | 0) > 0 && !e.defenses[chef + '|' + victime] && !e.defenses[chef]) {
     bonsDefense = Math.round(e.pots[chef] * TRAQUE.defense.part) | 0
-    e.defenses[chef + '|' + victime] = 1
+    e.defenses[chef + '|' + victime] = 1; e.defenses[chef] = 1
     atheriaTraquePayer(server, chef, bonsDefense, 'prime_traque_defense', 'Tu as abattu ton chasseur')
   }
   atheriaTraqueEcrire(server, e)
@@ -489,6 +498,7 @@ function atheriaTraqueMeurtre(victime, src) {
 PlayerEvents.loggedOut(event => {
   var p = event.player, server = p.server, nom = p.username
   try { if (!server.isRunning()) return } catch (x) {}
+  if (('' + p.level.dimension) === 'atheria_arene:arene') return   // tournoi : pas de fuite
   var now = Date.now(), e = atheriaTraqueEtat(server)
   delete TRAQUE.hud[nom]
   if (now - (TRAQUE.abandons[nom] || 0) < 5000) return           // déjà compté comme une élimination

@@ -114,6 +114,9 @@ function atheriaAoAvancer(p, cle, n) {
       change = true
       if (c.n >= c.but) {
         c.fini = true
+        // triche du 25/12 : seuls les membres présents dans l'alliance quand le contrat est rempli le touchent
+        // (un joueur qui rejoignait une alliance aux contrats finis touchait 45 bons et la caisse, d'alliance en alliance)
+        c.ayants = eq.membres.slice()
         if (typeof atheriaRenommee === 'function') atheriaRenommee(server, eq.id, eq.nom, 'contrat')
         eq.membres.forEach(u => {
           var q = server.getPlayerList().getPlayer(Java.loadClass('java.util.UUID').fromString(u))
@@ -128,6 +131,15 @@ function atheriaAoAvancer(p, cle, n) {
   }
 }
 
+// Plafond par joueur et par semaine, toutes alliances confondues (25/12 : dissoudre puis recréer l'alliance donnait 3
+// nouveaux contrats ; changer d'alliance faisait toucher ceux des autres) : 3 contrats payés et 1 caisse.
+function atheriaAoQuota(q, semaine) {
+  var d = q.persistentData, o = null
+  try { o = JSON.parse(String(d.getString('atheria_ao_quota') || '')) } catch (x) { o = null }
+  if (!o || o.s != semaine) o = { s: semaine, n: 0, caisse: false }
+  return o
+}
+
 // paye les membres connectés de ce qui leur revient (contrats remplis pas encore touchés)
 function atheriaAoPayer(server, e, eq) {
   var f = e.equipes[eq.id]
@@ -136,14 +148,23 @@ function atheriaAoPayer(server, e, eq) {
   eq.membres.forEach(u => {
     var q = server.getPlayerList().getPlayer(Java.loadClass('java.util.UUID').fromString(u))
     if (!q) return
-    var deja = f.payes[u] || 0, finis = f.c.filter(c => c.fini).length
+    // contrats remplis pendant qu'il était membre (fiches d'avant le 25/12 sans liste : tous les membres actuels)
+    var siens = f.c.filter(c => c.fini && (!c.ayants || c.ayants.indexOf(u) >= 0))
+    var deja = f.payes[u] || 0, finis = siens.length, quota = atheriaAoQuota(q, e.semaine)
     if (finis > deja) {
-      atheriaEcoDonner(q, (finis - deja) * ALLIANCE_OBJ.bons, 'alliance_contrat')
+      var dus = Math.min(finis - deja, Math.max(0, ALLIANCE_OBJ.parSemaine - quota.n))
+      if (dus > 0) atheriaEcoDonner(q, dus * ALLIANCE_OBJ.bons, 'alliance_contrat')
+      quota.n += dus
       f.payes[u] = finis
+      q.persistentData.putString('atheria_ao_quota', JSON.stringify(quota))
       change = true
     }
     if (finis >= f.c.length && !f.caisse[u]) {
       f.caisse[u] = true
+      change = true
+      if (quota.caisse) return
+      quota.caisse = true
+      q.persistentData.putString('atheria_ao_quota', JSON.stringify(quota))
       ALLIANCE_OBJ.caisse.forEach(o => server.runCommandSilent('give ' + q.username + ' ' + o[0] + ' ' + o[1]))
       atheriaHudBanniere(q, 'fin', 'Semaine d\'alliance', 'Les 3 contrats sont remplis', 'Une caisse d\'alliance t\'attend dans ton sac : soins, rations, munitions et filtres.')
       change = true
@@ -155,7 +176,7 @@ function atheriaAoPayer(server, e, eq) {
 function atheriaAoMontrer(p) {
   var eq = atheriaAllianceEquipe(p)
   if (!eq || eq.membres.length < 2) {
-    atheriaHudNoteDemandee(p, 'Contrats d\'alliance', 'Rejoins ou crée une alliance d\'au moins 2 joueurs (touche des équipes, ou /ftbteams) : chaque semaine, elle reçoit 3 contrats à remplir ensemble.', '')
+    atheriaHudNoteDemandee(p, 'Contrats d\'alliance', 'Rejoins ou crée une alliance d\'au moins 2 joueurs (inventaire, bouton Mon alliance) : chaque semaine, elle reçoit 3 contrats à remplir ensemble.', '')
     return 1
   }
   var e = atheriaAoLire(p.server), f = atheriaAoFiche(e, eq)

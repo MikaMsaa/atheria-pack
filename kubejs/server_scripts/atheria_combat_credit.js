@@ -44,10 +44,15 @@ function atheriaCombatDernierCoup(nom) {
   return [t, qui]
 }
 
+// blessé par un joueur dans les sec dernières secondes : pas de téléportation de confort pour fuir un combat
+function atheriaEnCombat(p, sec) {
+  return Date.now() - atheriaCombatDernierCoup(String(p.username))[0] < (sec || 30) * 1000
+}
+
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent', event => {
   try {
     var v = event.getEntity()
-    if (!v.isPlayer() || v.level.isClientSide()) return
+    if (!v.isPlayer() || v.level.isClientSide() || ('' + v.level.dimension) === 'atheria_arene:arene') return   // tournoi : hors cote, traque, primes
     var k = event.getSource().actual
     if (!k || !k.isPlayer() || String(k.uuid) == String(v.uuid)) return
     // tirer depuis l'intérieur d'une zone sûre : annulé
@@ -98,8 +103,11 @@ ServerEvents.tick(event => {
 // pour quelque chose. Rappelé pour la même mort (dans les 5 secondes), il rend le même objet : chaque script y pose sa
 // marque avec atheriaCombatUneFois pour ne compter qu'une fois une mort annoncée deux fois (vu au banc avec First Aid).
 function atheriaCombatCredit(v, src) {
+  if (('' + v.level.dimension) === 'atheria_arene:arene') return { parts: [], degats: {}, aTerre: false, porte: false, x: v.x, z: v.z, acheve: '' }   // tournoi : aucun crédit
   var nom = v.username, now = Date.now(), deja = COMBAT.rendu[nom]
   if (deja && now - deja[0] < 5000) return deja[1]
+  // nuit du CHM : les camps se battent sur son terrain, sans cote, traque ni prime (la soirée compte ses propres points)
+  if (typeof atheriaChmCombat === 'function' && atheriaChmCombat(v, null)) return { parts: [], degats: {}, aTerre: false, porte: false, x: v.x, z: v.z, acheve: '' }
   var rec = COMBAT.aTerre[nom], degats, porte = false, x = v.x, z = v.z
   if (rec && now - rec.t < COMBAT.aTerreMaxMs) { degats = rec.degats; porte = rec.porte; x = rec.x; z = rec.z }
   else {

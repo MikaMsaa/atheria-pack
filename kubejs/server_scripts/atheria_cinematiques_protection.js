@@ -25,6 +25,11 @@ function atheriaCineProteger(p, secondes) {
 function atheriaCineFin(p) {
   p.persistentData.putLong('atheria_cine_jusqua', Date.now() + CINE_PROT.GRACE_MS)
 }
+// À appeler juste avant d'envoyer un film : ferme l'écran ouvert (coffre, sac, inventaire, carnet). Sinon le film attendait
+// 3 s chez ce joueur, et son coffre restait ouvert côté serveur : l'inventaire ne répondait plus à l'ouverture suivante.
+function atheriaCineEcranLibre(p) {
+  try { p.closeMenu() } catch (e) { console.error('[Atheria ciné] écran de ' + p.username + ' : ' + e) }
+}
 // Vrai si ce script tient le joueur invulnérable (lu par atheria_spawn_sur.js et atheria_arrivee.js)
 function atheriaCineProtege(p) {
   try { return p.persistentData.getBoolean('atheria_cine_inv') } catch (e) { return false }

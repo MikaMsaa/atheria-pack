@@ -125,6 +125,38 @@ function atheriaEquipeLivre(p, ancienId) {
   } catch (e) { console.error('[EQUIPE] livre : ' + e); return false }
 }
 
+// Délais des contrats (24 h) : FTB Quests ne les recopie pas quand un joueur change d'équipe (TeamData.copyData, mergeData).
+// Créer une alliance rouvrait donc tous les contrats du jour, payés à nouveau à chaque alliance créée ou quittée. Le délai le
+// plus long suit maintenant le joueur, dans l'instant : un contrat de présence se valide seul en 1 seconde.
+// S'il rejoint l'alliance d'un autre, rien ne change pour elle : il ne ferme pas les contrats de ses alliés.
+function atheriaEquipeDelais(ev) {
+  var equipe = ev.getTeam(), avant = ev.getPreviousTeam()
+  if (!avant.isPresent() || (equipe.isPartyTeam() && String(equipe.getOwner()) != String(ev.getPlayerId()))) return
+  var F = atheriaEquipeFtbq(), fichier = F.SQF.INSTANCE
+  var vieux = fichier.getNullableTeamData(avant.get().getId()), neuf = fichier.getNullableTeamData(equipe.getId())
+  if (!vieux || !neuf) return
+  // champ privé de TeamData : lu et réécrit par la sauvegarde de FTB Quests
+  var pris = vieux.serializeNBT().getCompound('repeatable'), t = neuf.serializeNBT(), delais = t.getCompound('repeatable'), n = 0
+  pris.getAllKeys().forEach(k => { if (pris.getLong(k) > delais.getLong(k)) { delais.putLong(k, pris.getLong(k)); n++ } })
+  if (n == 0) return
+  t.put('repeatable', delais)
+  neuf.deserializeNBT(t)
+  neuf.markDirty()
+  F.Net.sendToPlayers(equipe.getOnlineMembers(), new F.Sync(neuf))
+  console.info('[EQUIPE] ' + neuf.getName() + ' : ' + n + ' délai(s) de contrat gardé(s) au changement d\'alliance')
+}
+
+// abonné une seule fois par lancement (un /reload en ajouterait un de plus) ; la fonction, elle, suit chaque /reload
+if (global.atheriaRelais) {
+  global.atheriaRelais.equipe = atheriaEquipeDelais
+  if (!global.atheriaRelais.equipeEcoute) {
+    global.atheriaRelais.equipeEcoute = true
+    Java.loadClass('dev.ftb.mods.ftbteams.api.event.TeamEvent').PLAYER_CHANGED.register(ev => {
+      try { global.atheriaRelais.equipe(ev) } catch (e) { console.error('[EQUIPE] délais des contrats : ' + e) }
+    })
+  }
+}
+
 function atheriaEquipeFtbq() {
   if (!EQUIPE.ftbq) EQUIPE.ftbq = {
     SQF: Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile'),
@@ -189,7 +221,7 @@ function atheriaEquipeUnir(fiche, joueurs) {
           // choix contraire à celui de l'alliance : retiré, le joueur est prévenu
           p.removeTag(t)
           var grp = EQUIPE.groupes.filter(x => x[0] == g)[0]
-          atheriaEquipeDire(p, 'ton alliance a déjà fait ' + grp[1] + ' : ' + (EQUIPE.noms[fiche.x[g]] || fiche.x[g]) + '. Ton choix personnel ne compte plus.')
+          atheriaEquipeDire(p, grp[1] + ', c\'est déjà décidé : ' + (EQUIPE.noms[fiche.x[g]] || fiche.x[g]) + '. Ton choix personnel ne compte plus.')
           return
         }
       }
