@@ -100,6 +100,8 @@ function tnTp(server, p, x, y, z, vers) {
   tnCmd(server, 'tp ' + p.username + ' ' + x.toFixed(2) + ' ' + y + ' ' + z.toFixed(2) + (vers ? ' facing ' + vers[0] + ' ' + (y + 1) + ' ' + vers[1] : ''))
 }
 // regard à l'apparition : la direction la plus dégagée à hauteur des yeux, de préférence vers le centre (pas le nez contre un mur, vu sur le PC)
+// un point de TN_POINTS est un bloc : son coin mettrait le joueur à cheval sur les blocs voisins, à moitié dans un mur (banc 25/12)
+function tnMilieu(v) { return v % 1 === 0 ? v + 0.5 : v }
 function tnRegard(server, x, y, z) {
   var l = tnNiveau(server), cx = TN.centre[0] - x, cz = TN.centre[1] - z, cn = Math.sqrt(cx * cx + cz * cz) || 1, best = null, bs = -1
   if (!l || typeof lcPlein !== 'function') return TN.centre
@@ -222,7 +224,8 @@ function tnApparaitre(ctx, m, nom, s, point) {
   var pt = point || tnPoint(ctx, m, nom)
   p.persistentData.remove('atheria_tournoi_spec')
   try { p.setCamera(p) } catch (x) {}
-  tnTp(ctx.server, p, pt[0], pt.length > 2 ? pt[2] : 65, pt[1], tnRegard(ctx.server, pt[0], pt.length > 2 ? pt[2] : 65, pt[1]))
+  var px = tnMilieu(pt[0]), py = pt.length > 2 ? pt[2] : 65, pz = tnMilieu(pt[1])
+  tnTp(ctx.server, p, px, py, pz, tnRegard(ctx.server, px, py, pz))
   tnMode(p, 'adventure')
   tnEquiper(ctx, m, p)
   var mo = tnModele(p)
@@ -255,7 +258,7 @@ function tnEchApparaitre(ctx, n) {
   tnMelanger(TN_POINTS.slice()).slice(0, 12).forEach(q => { var dm = 999; autres.forEach(o => { dm = Math.min(dm, tnDist(o, q[0], q[1])) }); if (dm > bd) { bd = dm; pt = q } })
   p.persistentData.remove('atheria_tournoi_spec')
   try { p.setCamera(p) } catch (x) {}
-  tnTp(ctx.server, p, pt[0], 65, pt[1], tnRegard(ctx.server, pt[0], 65, pt[1]))
+  tnTp(ctx.server, p, tnMilieu(pt[0]), 65, tnMilieu(pt[1]), tnRegard(ctx.server, tnMilieu(pt[0]), 65, tnMilieu(pt[1])))
   tnMode(p, 'adventure')
   p.inventory.clearContent()
   ctx.server.runCommandSilent('give ' + n + ' ' + tnFusil('glock_17')); ctx.server.runCommandSilent('give ' + n + ' ' + tnMun('glock_17', 3))
@@ -888,7 +891,7 @@ function tnSabSeconde(ctx, m, s) {
   var att = tnVivants(ctx, m, m.att), def = tnVivants(ctx, m, m.att == 'a' ? 'b' : 'a')
   if (m.ph == 'achat') {
     // pendant l'achat, chacun reste devant son camp (le magasin est là)
-    m.joue.forEach(n => { var p = ctx.trouver(n), b = tnCamp(m, n) == m.att ? TN.attaque[0] : TN.defense[0]; if (p && ctx.d.j[n].etat == 'vivant' && tnDist(p, b[0], b[1]) > 12) tnTp(ctx.server, p, b[0], 65, b[1], TN.centre) })
+    m.joue.forEach(n => { var p = ctx.trouver(n), b = tnCamp(m, n) == m.att ? TN.attaque[0] : TN.defense[0]; if (p && ctx.d.j[n].etat == 'vivant' && tnDist(p, b[0], b[1]) > 12) tnTp(ctx.server, p, tnMilieu(b[0]), 65, tnMilieu(b[1]), TN.centre) })
     if (s >= m.pfin) { m.ph = 'jeu'; m.pfin = s + 105; ctx.radio('Allez.', 'Angellow arbitre :') }
   }
   else if (m.ph == 'jeu' || m.ph == 'posee') {
