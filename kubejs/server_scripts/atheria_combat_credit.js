@@ -106,6 +106,8 @@ function atheriaCombatCredit(v, src) {
   if (('' + v.level.dimension) === 'atheria_arene:arene') return { parts: [], degats: {}, aTerre: false, porte: false, x: v.x, z: v.z, acheve: '' }   // tournoi : aucun crédit
   var nom = v.username, now = Date.now(), deja = COMBAT.rendu[nom]
   if (deja && now - deja[0] < 5000) return deja[1]
+  // nuit du CHM : les camps se battent sur son terrain, sans cote, traque ni prime (la soirée compte ses propres points)
+  if (typeof atheriaChmCombat === 'function' && atheriaChmCombat(v, null)) return { parts: [], degats: {}, aTerre: false, porte: false, x: v.x, z: v.z, acheve: '' }
   var rec = COMBAT.aTerre[nom], degats, porte = false, x = v.x, z = v.z
   if (rec && now - rec.t < COMBAT.aTerreMaxMs) { degats = rec.degats; porte = rec.porte; x = rec.x; z = rec.z }
   else {

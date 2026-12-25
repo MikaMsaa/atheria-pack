@@ -201,6 +201,8 @@ function atheriaLiveFinir(server, e, recompenser) {
   if (!def.sansConsolation) m.soirees.push({ nom: e.nom, titre: def.titre, fin: Date.now(), presents: Object.keys(presents) })
   var podium = groupes.map(g => g.join(' et '))
   var resume = podium.length ? podium[0] + (groupes[0].length > 1 ? ' gagnent' : ' gagne') + (podium.length > 1 ? ' devant ' + podium.slice(1).join(', puis ') : '') : 'personne n\'a marqué de points'
+  // def.resume (nuit du CHM) : la soirée a son propre vainqueur, ce n'est pas le premier au score
+  if (def.resume) try { resume = def.resume(ctx, groupes) || resume } catch (x) { console.error('[Atheria live] résumé ' + e.nom + ' : ' + x) }
   if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:firework_rocket', (def.surtitre ? def.titre : 'Soirée « ' + def.titre + ' »') + ' : ' + resume + '.', 'or')
   // sansRadioFin (attaque de Longoni) : le film de fin a déjà donné le podium, on n'ajoute pas une radio par-dessus la récompense
   if (!def.sansRadioFin) atheriaHudRadioTous(server, def.radio || 'semaine', 'C\'est fini. ' + resume.charAt(0).toUpperCase() + resume.substring(1) + '. Merci à tous les présents.', def.titre + ' :')

@@ -151,6 +151,7 @@ EntityEvents.death(event => {
       var n = atheriaCarnetListe(p, 'atheria_carnet_familles').length
       // pendant l'attaque de Longoni la famille est notée dans le carnet sans s'afficher : chaque vague présente déjà ses créatures
       if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return
+      if (typeof atheriaChmPris === 'function' && atheriaChmPris(p)) return   // de même pendant la nuit du CHM
       atheriaHud(p, { t: 'note', titre: f[0], compte: n + '/' + CARNET_FAMILLES.length, texte: f[2] })
       p.server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:item.book.page_turn player @s ~ ~ ~ 0.8 1')
     }
