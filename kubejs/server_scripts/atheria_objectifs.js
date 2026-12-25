@@ -54,10 +54,16 @@ function atheriaObjVoieDeChoix(q) {
   return EQUIPE.livre.some(l => OBJ_CHOIX_PNJ.indexOf(l[0]) >= 0 && l[1].some(v => v[0] == id))
 }
 
+// Essai du chapitre 1 sur la 1.1.49 (25/12) : à la fin de la sirène, « Les restes de la sirène » s'annonçait comme quête
+// en cours aussi à ceux qui venaient de tenir le mur (même chose pour la lune de sang du chapitre 2). Le rattrapage ne
+// s'annonce plus à qui porte l'étiquette de l'événement (partagée dans l'alliance).
+var OBJ_RATTRAPAGES = { '1A91DBAE0D5C0377': 'sirene_tenue', '28153527678D4A6C': 'lune_de_sang_tenue' }
+
 function atheriaObjQuete(ev) {
   try {
     var q = ev.getObject(), titre = atheriaObjTitre(q), td = ev.getData()
     if (!titre || atheriaObjVoieDeChoix(q)) return
+    var tenue = OBJ_RATTRAPAGES[String(q.getCodeString())]
     // un contrat, une archive ou un bonus facultatif qui démarre en chemin n'est pas la suite de l'histoire : la ligne le dit
     var annexe = false
     try { annexe = q.isOptional() || (typeof clarteSurtitre === 'function' && clarteSurtitre(q).indexOf('Annexe') == 0) } catch (e0) { }
@@ -74,6 +80,7 @@ function atheriaObjQuete(ev) {
       try { if (td.isCompleted(q) || !td.canStartTasks(q)) return } catch (e2) { }
       var p = srv.getPlayerList().getPlayerByName(n)
       if (!p || (typeof atheriaCineProtege === 'function' && atheriaCineProtege(p))) return
+      if (tenue && p.tags.contains(tenue)) return
       if (essais > 0 && typeof atheriaFichesEnCours === 'function' && atheriaFichesEnCours(p)) {
         srv.scheduleInTicks(40, () => dire(n, essais - 1))
         return
