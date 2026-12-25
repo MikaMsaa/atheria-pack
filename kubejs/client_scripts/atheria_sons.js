@@ -210,8 +210,13 @@ function atheriaSonsMusique(t) {
     if (s.fond && sm.isActive(s.fond)) { sm.stop(s.fond); s.fond = null; s.prochainFond = t + 600 }
     if (s.piste && sm.isActive(s.piste)) { sm.stop(s.piste); s.piste = null; s.prochainePiste = t + 200 }
     if (s.siege && s.siege.inst) { var q = s.siege; sm.stop(q.inst); q.inst = null; if (q.coupe) q.nom = q.coupe.vers; q.coupe = null; q.pause = true }
+    s.videoVue = t
     return
   }
+  // fin d'une vidéo (ouverture du jour 1, intro) : la musique de fond revient 15 s après, quand le réveil est passé (le
+  // chien gratte à la porte). Le lecteur avait coupé tous les sons : elle revenait sur la dernière image de la vidéo, ou
+  // seulement 2 à 5 minutes après, au hasard de ce qui jouait avant.
+  if (s.videoVue != null) { s.videoVue = null; if (s.fond && !sm.isActive(s.fond)) s.fond = null; s.prochainFond = t + 300 }
   if (ecran == 'chargement') return
   // une de nos pistes joue : toute autre musique (lune d'Enhanced Celestials, boss d'un mod...) est arrêtée
   if (t % 20 == 0 && atheriaSonsNotreMusique()) { try { mc.getMusicManager().stopPlaying() } catch (e) { } }
@@ -436,7 +441,7 @@ ClientEvents.tick(event => {
   var mc = Client, s = ATHERIA_SONS
   if (!mc.player || !mc.level) {
     if (s.fond || s.piste || s.siege) { try { if (s.fond) mc.getSoundManager().stop(s.fond); if (s.piste) mc.getSoundManager().stop(s.piste); if (s.siege && s.siege.inst) mc.getSoundManager().stop(s.siege.inst) } catch (e) { } }
-    s.siege = null; ATHERIA_SIEGE.dispo = null; ATHERIA_RALLYE.dispo = null; s.monde = null; s.mondeChange = null
+    s.siege = null; ATHERIA_SIEGE.dispo = null; ATHERIA_RALLYE.dispo = null; s.monde = null; s.mondeChange = null; s.videoVue = null
     s.zone = ''; s.humeur = ''; s.piste = null; s.fin = false; s.fond = null; s.prochainFond = s.tick + ATHERIA_SONS_BASE.fondPremier; s.prochainIle = s.tick + 600
     return
   }
