@@ -145,7 +145,8 @@ function vieDisponible(p) {
   try { if (atheriaCineProtege(p)) return false } catch (x) {}
   // pas en pleine attaque de Longoni, sur le champ de bataille : Rayek arrêtait un défenseur qui n'avait pas encore passé son
   // contrôle et lui ouvrait son dialogue au milieu d'une vague (banc 23/12). Le clic sur lui marche toujours.
-  try { if (SIEGE_VIF.actif && siegeDansChamp(p.x, p.z)) return false } catch (x) {}
+  // ni pendant les 45 s qui suivent : son « Papiers. » s'ouvrait par-dessus la récompense et la fiche de fin (PC 25/12)
+  try { if ((SIEGE_VIF.actif || Date.now() - (SIEGE_VIF.fini || 0) < 45000) && siegeDansChamp(p.x, p.z)) return false } catch (x) {}
   // ni un joueur pris par le rallye : le paddock s'ouvre à 18 blocs de son poste (PC 24/12)
   try { if (atheriaRallyePris(p)) return false } catch (x) {}
   // pas pendant l'arrivée (terrain qui charge), la vidéo d'intro ni les 6 premières secondes après la connexion

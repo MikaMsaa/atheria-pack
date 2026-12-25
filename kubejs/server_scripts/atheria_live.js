@@ -194,7 +194,7 @@ function atheriaLiveFinir(server, e, recompenser) {
     e2.scores.experience[nom] = (e2.scores.experience[nom] || 0) + LIVE.points[i]
     atheriaHonneurEcrire(server, e2)
     var d = m.dus[nom]
-    if (d) d.textes.unshift(def.titre + ' : ' + (i + 1) + (i ? 'e' : 'er') + ', ' + LIVE.points[i] + ' points d\'honneur')
+    if (d) d.textes.unshift(def.titre + ' : ' + (i + 1) + (i ? 'e' : 'er') + ', ' + LIVE.points[i] + ' d\'honneur')   // 3 lignes au plus sur la carte : « points d'honneur » se lisait « 300 points » (PC 25/12)
     if (i == 0 && def.titreGagnant) atheriaLiveDonner(server, m, nom, 0, [], ['titre_' + def.titreGagnant[0]], null)
   }))
   // sansConsolation (première nuit de horde) : pas de part pour les absents, ce n'est pas une soirée annoncée

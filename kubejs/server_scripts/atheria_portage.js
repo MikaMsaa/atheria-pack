@@ -38,6 +38,14 @@ function atheriaATerre(p) {
   }
 }
 
+// relève un joueur à terre sans secouriste (fin d'une soirée : plus personne ne viendrait) : First Aid remet à 1 point ses
+// blessures mortelles, puis le remet debout après son délai habituel ; un peu de soin par-dessus, sinon il retombait à la 1re chute
+function atheriaRelever(p) {
+  if (!atheriaATerre(p)) return false
+  try { PORTAGE_FA.cu.getExistingDamageModel(p).revivePlayer(p); p.heal(8); return true }
+  catch (e) { console.error('[Atheria portage] relever ' + p.username + ' : ' + e); return false }
+}
+
 // 25/12 (banc, Normal, vrai client) : un joueur à terre bien nourri et désaltéré (tout nouvel arrivant) était « stabilisé »
 // par la régénération naturelle en 0,5 à 4 s (elle soigne d'abord la tête ou le torse à 0), se relevait 6 s plus tard
 // avec 0,1 à 0,5 point, retombait au premier coup, et ainsi de suite : 10 mises à terre en 2 minutes face à 1 seul

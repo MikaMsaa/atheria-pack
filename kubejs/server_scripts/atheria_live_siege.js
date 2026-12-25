@@ -1406,12 +1406,17 @@ function siegeDebut(ctx) {
     amenes++
   })
   d.introDuree = typeof SIEGE_CINE === 'object' ? SIEGE_CINE.introSec : 0
-  // la cinématique part une seconde après la téléportation, quand le client a chargé la porte
+  // le film part 3 ticks après la téléportation, avec 1,85 s de noir en plus : ses plans commencent 2 s après, comme avant
+  var films = {}
+  var filmer = (p, avance) => {
+    if (!films[p.username] && siegeDansChamp(p.x, p.z) && typeof siegeCineIntro === 'function' && siegeCineIntro(ctx, p, avance)) { films[p.username] = 1; cine++ }
+    return films[p.username]
+  }
+  server.scheduleInTicks(3, () => server.players.forEach(p => { if (siegeParticipe(p)) filmer(p, 1.85) }))
   server.scheduleInTicks(40, () => {
     server.players.forEach(p => {
       if (!siegeParticipe(p)) return
-      if (siegeDansChamp(p.x, p.z) && typeof siegeCineIntro === 'function' && siegeCineIntro(ctx, p)) cine++
-      else server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.8 0.6')   // pas de film : la corne quand même
+      if (!filmer(p, 0)) server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.8 0.6')   // pas de film : la corne quand même
     })
     console.info('[Atheria siège] ' + amenes + ' joueur(s) amenés à la porte du district, ' + cine + ' cinématique(s) lancée(s), ' + d.gardes + ' gardes')
   })
@@ -1557,6 +1562,7 @@ function siegeFinDebut(ctx, victoire) {
   siegeMissionFin(ctx)
   siegeEntites(ctx, 'atheria_siege_mob').forEach(m => m.discard())
   siegeRetirerBombes(ctx)
+  siegeRelever(ctx)
   ctx.server.runCommandSilent('kill @e[tag=' + ctx.marque + ',tag=atheria_siege_bonus]')
   d.bonus = []
   if (victoire) { d.heureCible = SIEGE.heures.aube; ctx.server.runCommandSilent('weather clear 6000') }
@@ -1646,8 +1652,16 @@ function siegeCouloirsCharges(ctx, op) {
   }))
 }
 
+// gagnée, perdue ou arrêtée : un joueur à terre à la fin mourait seul une fois la bataille finie, et perdait tout (keepInventory
+// est rendu) ; film du PC du 25/12, « Mort dans 128 s » par-dessus les récompenses
+function siegeRelever(ctx) {
+  if (typeof atheriaRelever !== 'function') return
+  siegeJoueurs(ctx).forEach(p => { if (atheriaRelever(p)) console.info('[Atheria siège] ' + p.username + ' relevé à la fin de l\'attaque') })
+}
+
 function siegeNettoyer(ctx) {
   siegeCouloirsCharges(ctx, 'remove')
+  siegeRelever(ctx)
   var d = ctx.d, server = ctx.server
   server.getAllLevels().forEach(level => level.getEntities().forEach(m => {
     try {
@@ -1678,6 +1692,7 @@ function siegeNettoyer(ctx) {
   server.scheduleInTicks(420, () => server.players.forEach(p => {
     if (String(p.persistentData.getString('atheria_siege_retour') || '')) atheriaHudAction(p, 'minecraft:compass', 'Tu étais loin avant l\'attaque : la commande /siege_retour te ramène où tu étais (15 minutes).', 'ambre')
   }))
+  SIEGE_VIF.fini = Date.now()   // les PNJ de la porte laissent lire récompenses et fiche de fin (atheria_pnj_vie.js)
   SIEGE_VIF.actif = false; SIEGE_VIF.heure = false; SIEGE_VIF.chemin = false; SIEGE_VIF.abords = false; SIEGE_VIF.double = false; SIEGE_VIF.mortel = false; SIEGE_VIF.bossCoup = 1; SIEGE_VIF.dedans = {}
 }
 

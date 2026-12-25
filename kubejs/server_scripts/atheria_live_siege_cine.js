@@ -54,7 +54,8 @@ function siegeCineFilm() {
 }
 
 // ---------- entrée ----------
-function siegeCineIntro(ctx, p) {
+// avance : secondes de noir ajoutées avant le film (0 = départ normal)
+function siegeCineIntro(ctx, p, avance) {
   var f = siegeCineFilm()
   // 1. au-dessus de Longoni, la caméra descend vers le mur et l'avenue
   // (la caméra s'arrête à plus de 24 blocs des joueurs rangés devant la porte : en deçà, le mod Récit la ramène vers le
@@ -86,6 +87,14 @@ function siegeCineIntro(ctx, p) {
   f.ev.push({ t: 14.75, son: 'minecraft:entity.lightning_bolt.impact', volume: 0.7, hauteur: 0.5 })
   f.retour(p)
   SIEGE_CINE.introSec = Math.ceil(f.t)
+  if (avance) {
+    // après la téléportation, le client charge la porte : 4 à 5 s de ville à moitié chargée (PC 25/12). Le film part donc
+    // tout de suite, l'écran reste noir et l'image s'ouvre 1,5 s plus tard ; plans, sons et vagues gardent leurs instants
+    f.ev.forEach(e => { e.t = lcR(e.t + avance) })
+    f.ev[0].t = lcR(avance + 1.5)
+    f.plans.unshift({ duree: avance, doux: false, points: [f.plans[0].points[0]], regard: f.plans[0].regard })
+    f.t += avance
+  }
   return siegeCineLancer(p, f.scenario(true), f.t)
 }
 
@@ -155,7 +164,8 @@ function siegeCineFin(ctx, p, victoire) {
     lignes.push('Porte du district : ' + d.integrite + ' %')
     f.ev.push({ t: 6.2, titre: 'LE DISTRICT A TENU', sur_titre: 'Victoire', sous_titre: 'L\'Obusier est tombé', style: 'choc', duree: 3 })
     f.ev.push({ t: 6.35, son: 'minecraft:ui.toast.challenge_complete', volume: 0.9, hauteur: 0.8 })
-    f.ev.push({ t: 9.4, carte: { titre: 'Les meilleurs défenseurs', lignes: lignes, icone: 'minecraft:shield' }, duree: 5.3 })
+    // une ligne par défenseur : le mod Récit met les lignes bout à bout, sans retour à la ligne elles se suivaient (PC 25/12)
+    f.ev.push({ t: 9.4, carte: { titre: 'Les meilleurs défenseurs', lignes: lignes.map((l, i) => i ? '\n' + l : l), icone: 'minecraft:shield' }, duree: 5.3 })
   } else {
     f.plan(6, [[2488.5, 67.4, -2949], [2488.5, 68.6, -2940], [2488.5, 70.5, -2928]], [2487.5, 69.5, -2955])
     f.ev.push({ t: 0, fondu: 'ouverture', duree: 1 })
