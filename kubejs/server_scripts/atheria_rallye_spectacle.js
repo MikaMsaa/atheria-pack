@@ -525,7 +525,7 @@ function rspPod(est, haut, sud) {
 // interfaces du mod atheria_hud 1.1.32 (les mêmes que le tournoi d'Angellow) ; un jeu plus ancien ignore ces paquets
 function rspHud(p, o) {
   if (!p || typeof atheriaHud !== 'function' || (typeof atheriaLiveFaux === 'function' && atheriaLiveFaux(p))) return
-  o.t = 'epreuve'
+  o.t = 'epreuve'; o.da = 'course'   // habillage propre au rallye (HUD 1.1.32 final) ; un HUD plus ancien ignore le champ
   atheriaHud(p, o)
 }
 function rspTemps(sec) { var s = Math.floor(sec % 60); return Math.floor(sec / 60) + ':' + (s < 10 ? '0' : '') + s }

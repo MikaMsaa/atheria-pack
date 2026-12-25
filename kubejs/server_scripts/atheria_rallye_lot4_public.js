@@ -161,7 +161,7 @@ function rlpDirect(server, s, rangs, st) {
     if (da > z[0][2] && db > z[1][2]) return
     if (!eq) eq = rlpEquipiers()
     if (eq['' + p.username] || ('' + p.level.dimension) != 'minecraft:overworld' || rlpOccupe(p)) return
-    if (!barre) { barre = rlpBarre(server, s, rangs, t); barre.t = 'epreuve'; liste = rlpClassement(rangs, t); liste.t = 'epreuve' }
+    if (!barre) { barre = rlpBarre(server, s, rangs, t); barre.t = 'epreuve'; barre.da = 'course'; liste = rlpClassement(rangs, t); liste.t = 'epreuve'; liste.da = 'course' }
     // les deux à chaque seconde (le chrono avance seconde par seconde) : 11 µs par envoi pour 12 équipages, mesuré au banc
     atheriaHud(p, barre)
     atheriaHud(p, liste)
