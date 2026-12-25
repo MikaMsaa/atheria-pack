@@ -71,7 +71,7 @@ var CHM = {
   infectes: [['spore:inf_human', 40], ['minecraft:zombie', 20], ['spore:inf_villager', 12], ['spore:leaper', 6], ['spore:spitter', 6], ['spore:knight', 4], ['spore:howler', 2]],
   tenirSec: 30, rayonHajar: 6,
   retourSec: 20,
-  lune: 'enhancedcelestials2defaultlunarevents:blood_moon', luneFin: 'enhancedcelestials2core:default'
+  lune: 'enhancedcelestials2defaultlunarevents:blood_moon'
 }
 var CHM_VIF = { actif: false, marque: '', aube: false }
 var CHM_MORTS = {}    // heure de la dernière mort de chaque joueur
@@ -454,12 +454,19 @@ function chmSeconde(ctx, sec) {
     if (n == 4) return
     break
   }
-  // la nuit avance de la tombée (13 000) à l'aube (23 500), chaque seconde (22/12 : par pas de 10 s, la couleur de la lune
+  // la nuit avance de la tombée (13 300) à l'aube (23 500), chaque seconde (22/12 : par pas de 10 s, la couleur de la lune
   // de sang montait par à-coups)
   var fin = CHM.phases[3] * 60, t = Math.min(1, sec / fin)
-  level.setDayTime(Math.floor(d.jour0 / 24000) * 24000 + 13000 + Math.floor(t * 10500))
-  // reposée seulement si elle n'est pas levée (22/12) : chaque pose relance la montée de la couleur du ciel
-  if (sec % 30 == 1 && !(typeof lunesDeSangLevee === 'function' && lunesDeSangLevee(level))) s.runCommandSilent('ec setLunarEvent ' + CHM.lune)
+  // de 13300, lever de la lune, à 23500 : l'heure ne repasse jamais avant ce lever, sinon le mod couche la lune
+  level.setDayTime(Math.floor(d.jour0 / 24000) * 24000 + 13300 + Math.floor(t * 10200))
+  if (sec % 5 == 1) {
+    // « weather clear 72000 » ne tient que 60 min ; à son terme le jeu lance aussitôt pluie et orage (vu au banc 25/12),
+    // qui cachent la lune. Renouvelé ici, il couvre la nuit entière (75 ou 110 min)
+    s.runCommandSilent('weather clear 72000')
+    // reposée seulement si elle n'est pas levée (22/12) : chaque pose relance la montée de la couleur du ciel. Toutes les
+    // 5 s : lancée sous la pluie, la nuit voit sa lune refusée tant que la pluie n'a pas fini de cesser (4 s)
+    if (!(typeof lunesDeSangLevee === 'function' && lunesDeSangLevee(level))) s.runCommandSilent('ec setLunarEvent ' + CHM.lune)
+  }
   // camps : couleurs, anneau au-dessus de la tête
   if (sec % 2 == 0) s.players.forEach(p => {
     var c = chmCampDe(p)
@@ -489,8 +496,18 @@ function chmSeconde(ctx, sec) {
         if (!fin) d.pax.i++
         d.pax.s = 0
       } else if (!arrive && !pax.getTarget()) try { pax.getNavigation().moveTo(w[0], w[1], w[2], 1.0) } catch (e) { }
-      // l'escorte reste autour de lui
-      chmEntites(ctx, 'chm_paf').forEach(m => { try { if (!m.getTarget() && m.distanceToSqr(pax) > 64) m.getNavigation().moveTo(pax, 1.1) } catch (e) { } })
+      // l'escorte reste autour de lui, chacun à sa place sur un cercle de 2,5 blocs : ces PNJ ne se poussent pas, et en
+      // marchant tous vers Pax ils finissaient au même point (banc du 25/12 : 6 hommes en un seul). Un homme resté
+      // coincé à plus de 24 blocs (vu au même banc, au pied du front de mer) est ramené près de lui
+      var paf = chmEntites(ctx, 'chm_paf')
+      paf.forEach((m, i) => {
+        try {
+          var a = i * 6.2832 / paf.length, x = pax.x + Math.cos(a) * 2.5, z = pax.z + Math.sin(a) * 2.5
+          if (m.getTarget()) return
+          if (m.distanceToSqr(pax) > 576) m.teleportTo(pax.x, pax.y, pax.z)
+          else if (m.distanceToSqr(x, pax.y, z) > 4) m.getNavigation().moveTo(x, pax.y, z, 1.1)
+        } catch (e) { }
+      })
     }
     // Pax et la PAF visent le joueur le plus proche qui n'est pas de l'Ordre (banc 22/12 : un joueur de l'Ordre à
     // côté d'eux attirait tous leurs tirs, annulés un par un, et les autres camps n'étaient jamais visés)
@@ -595,11 +612,12 @@ function chmDebut(ctx) {
   chmEquipes(ctx)
   chmCharges(s, 'add')
   if (typeof siegeCartePhoto === 'function') siegeCartePhoto(s, CHM.carte, CHM.carteCle, CHM.carteHaut)
-  // la nuit tombe avant la lune de sang (banc 25/12 : le mod écrit quand même ses deux annonces, lever puis coucher, au
-  // lancement ; elle est reposée par la seconde de la nuit et reste levée ensuite)
-  level.setDayTime(Math.floor(d.jour0 / 24000) * 24000 + 13000)
-  s.runCommandSilent('ec setLunarEvent ' + CHM.lune)
+  // ciel dégagé d'abord (sous la pluie le mod refuse la lune), puis l'heure de son lever (13300, dimension_settings),
+  // puis la lune. Banc 25/12 : par ciel encore clair, la commande du mod avance l'heure à 13300 ; la nuit partait de 13000
+  // et la ramenait aussitôt avant ce lever : lune levée puis couchée au lancement, avec les deux annonces du mod
   s.runCommandSilent('weather clear 72000')
+  level.setDayTime(Math.floor(d.jour0 / 24000) * 24000 + 13300)
+  s.runCommandSilent('ec setLunarEvent ' + CHM.lune)
   // les morts gardent leur sac le temps de la nuit (la règle d'avant est remise à la fin)
   d.sac = level.getGameRules().getBoolean(Java.loadClass('net.minecraft.world.level.GameRules').RULE_KEEPINVENTORY)
   s.runCommandSilent('gamerule keepInventory true')
@@ -620,9 +638,13 @@ function chmFin(ctx) {
   s.overworld().getEntities().forEach(m => { try { if (m.tags.contains(ctx.marque)) m.discard() } catch (e) { } })
   if (typeof siegeCarteRemettre === 'function') siegeCarteRemettre(s, CHM.carteCle, CHM.carteHaut)
   // l'heure d'abord, la lune ensuite (22/12) : éteinte à l'heure de la nuit du CHM, la lune de sang restait inscrite pour
-  // ce jour-là et se relevait une fois l'heure d'avant remise
+  // ce jour-là et se relevait une fois l'heure d'avant remise. Retirée sans la commande du mod (banc 25/12) : le ciel de
+  // l'aube étant clair, « ec setLunarEvent » remettait l'heure à 13300 et la nuit retombait juste après l'aube
   if (d.jour0 != null) s.overworld().setDayTime(d.jour0)
-  s.runCommandSilent('ec setLunarEvent ' + CHM.luneFin)
+  try {
+    var lunes = Java.loadClass('dev.corgitaco.enhancedcelestials2core.EnhancedCelestials').lunarForecastWorldData(s.overworld()).orElse(null)
+    if (lunes) lunes.removeLunarEvent(0)
+  } catch (e) { console.error('[Atheria CHM] lune de sang : ' + e) }
   CHM_VIF.actif = false; CHM_VIF.aube = false
   if (d.gagnant && typeof finalClore === 'function') {
     // titres de la nuit avant l'épilogue
