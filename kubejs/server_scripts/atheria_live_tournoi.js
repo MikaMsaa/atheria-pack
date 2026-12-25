@@ -1375,21 +1375,27 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerInteractE
 })
 
 // bons CAF dans le sac mis de côté (pour les paris de la finale)
+// Seules les piles de bons comptent, pas un objet qui en contient. Le texte d'un objet finit par son propre nombre et son
+// propre nom : le motif est ancré là. Avant (relecture anti-triche, 25/12), « bon_caf » était cherché n'importe où dans le
+// texte et le premier « count » lu : un colis de Create ou une boîte avec 64 pierres et 1 bon valait 64 bons, la mise
+// retirait des pierres, et le pari gagné ou remboursé payait de vrais bons.
+var TN_BON = /count:(\d+),id:"atheria:bon_caf"\}$/
 function tnBonsSac(p) {
   var sac = []
   try { sac = JSON.parse(String(p.persistentData.getString('atheria_tournoi_sac'))) } catch (x) { return 0 }
   var t = 0
-  sac.forEach(o => { var m = /id:"atheria:bon_caf"/.exec(o[1]); if (m) { var c = /count:(\d+)/.exec(o[1]); t += c ? parseInt(c[1]) : 1 } })
+  sac.forEach(o => { var c = TN_BON.exec(o[1]); if (c) t += parseInt(c[1]) })
   return t
 }
 function tnRetirerBonsSac(p, n) {
   var sac = JSON.parse(String(p.persistentData.getString('atheria_tournoi_sac')))
   sac = sac.map(o => {
-    if (n <= 0 || !/id:"atheria:bon_caf"/.test(o[1])) return o
-    var c = /count:(\d+)/.exec(o[1]), k = c ? parseInt(c[1]) : 1, pris = Math.min(k, n)
+    var c = n > 0 ? TN_BON.exec(o[1]) : null
+    if (!c) return o
+    var k = parseInt(c[1]), pris = Math.min(k, n)
     n -= pris
     if (pris == k) return null
-    return [o[0], o[1].replace(/count:\d+/, 'count:' + (k - pris))]
+    return [o[0], o[1].replace(TN_BON, 'count:' + (k - pris) + ',id:"atheria:bon_caf"}')]
   }).filter(o => o)
   p.persistentData.putString('atheria_tournoi_sac', JSON.stringify(sac))
 }
