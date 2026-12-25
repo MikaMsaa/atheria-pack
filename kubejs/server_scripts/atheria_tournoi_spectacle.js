@@ -7,7 +7,7 @@
 // ligne de vue, sinon la caméra saute ; un plan qui traverse un bloc est remplacé par une variante libre (tnsTrajet).
 var TNS = {
   scene: [157.5, 65, 152.5],          // Angellow au pied du château d'eau
-  podium: [[157.5, 152.5], [155.5, 152.5], [159.5, 152.5]],   // 1er au centre, 2e à gauche, 3e à droite (vus de face)
+  pod: { x: 150, z: 140 },             // podium : marche du 1er x 149..151, z 140..141 (place nord, dégagée de x 142 à 164, z 138 à 147)
   // plans de présentation par jeu : variantes [points de caméra], point regardé
   plans: {
     course: { v: [[[122, 86, 145], [134, 82, 150]], [[124.3, 87, 147], [129.9, 85, 149.1]]], r: [160, 67, 160], quoi: 'Toute la ville' },
@@ -48,12 +48,22 @@ function tnsFilm() {
   return f
 }
 
+// la cible reste visible depuis chaque point du trajet (tous les blocs), pas seulement depuis l'arrivée :
+// un pied du château d'eau passait devant le champion au milieu d'un plan du podium (film du PC, 25/12)
+function tnsVoit(level, pts, regard) {
+  for (var j = 0; j + 1 < pts.length; j++) {
+    var a = pts[j], b = pts[j + 1], n = Math.max(1, Math.ceil(Math.sqrt((b[0] - a[0]) * (b[0] - a[0]) + (b[1] - a[1]) * (b[1] - a[1]) + (b[2] - a[2]) * (b[2] - a[2]))))
+    for (var i = 0; i <= n; i++) { var f = i / n; if (!lcTrajet(level, [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f], regard)) return false }
+  }
+  return lcTrajet(level, pts[pts.length - 1], regard)
+}
 // un plan libre : la première variante qui ne traverse aucun bloc et voit sa cible, sinon la première
 function tnsTrajet(level, variantes, regard) {
   if (typeof lcChemin !== 'function') return variantes[0]
   for (var k = 0; k < variantes.length; k++) {
-    try { if (lcChemin(level, variantes[k]) && lcTrajet(level, variantes[k][variantes[k].length - 1], regard)) return variantes[k] } catch (e) { }
+    try { if (lcChemin(level, variantes[k]) && tnsVoit(level, variantes[k], regard)) return variantes[k] } catch (e) { }
   }
+  console.warn('[Atheria tournoi] plan sans variante dégagée, départ ' + JSON.stringify(variantes[0][0]) + ' vers ' + JSON.stringify(regard))
   return variantes[0]
 }
 
@@ -163,20 +173,27 @@ function tnsFinJeu(ctx, m, noms, mvp) {
     var dx = fk[3] - fk[0], dz = fk[5] - fk[2], l = Math.sqrt(dx * dx + dz * dz) || 1, ux = dx / l, uz = dz / l
     var A = [fk[0] - ux * 2.6 + uz * 0.8, fk[1] + 2.1, fk[2] - uz * 2.6 - ux * 0.8], B = [fk[0] - ux * 1.6 + uz * 0.6, fk[1] + 1.9, fk[2] - uz * 1.6 - ux * 0.6]
     var cible = [fk[3], fk[4] + 1.2, fk[5]]
-    f.plan(TNS.final, tnsTrajet(level, [[A, B], [[A[0], A[1] + 2, A[2]], [B[0], B[1] + 2, B[2]]]], cible), cible)
+    // derrière le tireur s'il est à moins de 28 blocs (Récit : cible à moins de 48 blocs de la caméra), sinon près de la victime,
+    // du côté du tireur, puis au-dessus d'elle
+    var V = (d, h, lat) => [fk[3] - ux * d + uz * lat, fk[4] + h, fk[5] - uz * d - ux * lat]
+    var vs = l <= 28 ? [[A, B], [[A[0], A[1] + 2, A[2]], [B[0], B[1] + 2, B[2]]]] : []
+    vs.push([V(6, 2.4, 1.2), V(4, 2, 0.8)], [V(5, 4.5, -1), V(3.5, 3.6, -0.6)], [[fk[3] + 0.6, fk[4] + 8, fk[5] + 0.6], [fk[3] + 0.4, fk[4] + 6, fk[5] + 0.4]])
+    f.plan(TNS.final, tnsTrajet(level, vs, cible), cible)
     f.titre(0.3, 'LE COUP FINAL', '', fk[6] + ' sur ' + fk[7], 2.6)
     f.son(0.3, 'minecraft:entity.player.attack.crit', 1, 0.6)
   }
   var pm = mvp ? ctx.trouver(mvp.nom) : null
   if (pm) {
-    // le joueur du match monte sur la scène, à côté d'Angellow, le temps du plan
-    var s = TNS.scene, x = s[0] - 2, z = s[2] + 1
+    // le joueur du match va sur la place nord, à l'endroit du podium, le temps du plan (au pied du château d'eau,
+    // un pied passait devant lui pendant le tour de caméra : film du PC, 25/12)
+    var x = TNS.pod.x, z = TNS.pod.z + 1
     pm.persistentData.remove('atheria_tournoi_spec')
     tnMode(pm, 'adventure')
     tnTp(ctx.server, pm, x + 0.5, 65, z + 0.5, [x + 0.5, z + 8])
     var t0 = f.t, pts = []
-    for (var i = 0; i <= 4; i++) { var a = Math.PI * (0.25 + i * 0.22); pts.push([x + 0.5 + Math.cos(a) * 4.5, 67.2, z + 0.5 + Math.sin(a) * 4.5]) }
-    f.plan(TNS.mvp, pts, [x + 0.5, 66.4, z + 0.5])
+    var tour = (r, y) => { var l = []; for (var i = 0; i <= 4; i++) { var a = Math.PI * (0.25 + i * 0.125); l.push([x + 0.5 + Math.cos(a) * r, y, z + 0.5 + Math.sin(a) * r]) } return l }
+    var rm = [x + 0.5, 66.4, z + 1.2]
+    f.plan(TNS.mvp, tnsTrajet(level, [tour(4.5, 67.2), tour(6, 67.8)], rm), rm)
     f.titre(t0 + 0.4, 'JOUEUR DU MATCH', '', mvp.nom + ' · ' + mvp.texte, 3.6)
     f.son(t0 + 0.4, 'minecraft:ui.toast.challenge_complete', 0.8, 1)
     ctx.server.scheduleInTicks(Math.round((t0 + 0.6) * 20), () => { if (typeof atheriaEmoteJouer === 'function') atheriaEmoteJouer(pm, 'sp_frimer', 0) })
@@ -198,35 +215,51 @@ function tnsFinJeu(ctx, m, noms, mvp) {
 function tnsPodium(ctx, noms, top) {
   var level = tnNiveau(ctx.server)
   if (!level || !top.length) return 0
-  var s = TNS.scene, hauts = [2, 1, 0], blocs = ['minecraft:gold_block', 'minecraft:iron_block', 'minecraft:copper_block']
-  // 3 marches posées sur la place (l'arène est remise à neuf à la fin de la soirée)
+  // sur la place nord, dégagée sur 20 blocs (relevé du 25/12 : l'ancien, sous le château d'eau, était caché par un pied)
+  // 3 marches de 3 blocs : 2e à gauche de l'image, 1er au centre, 3e à droite ; dos aux façades, face à la caméra
+  var P = TNS.pod, hauts = [3, 2, 1], dx = [0, -3, 3], tops = ['minecraft:gold_block', 'minecraft:iron_block', 'minecraft:waxed_copper_block']
+  tnCmd(ctx.server, 'fill ' + (P.x + 5) + ' 65 ' + P.z + ' ' + (P.x + 5) + ' 69 ' + P.z + ' minecraft:air')   // le petit poteau à grilles collé à la 3e marche (remis avec l'arène)
+  var mq = ',Tags:["atheria_live","' + ctx.marque + '","' + ctx.marque + '_jeu"]}'
   top.slice(0, 3).forEach((n, i) => {
-    var q = TNS.podium[i], x = Math.floor(q[0]), z = Math.floor(q[1]) + 3
-    if (hauts[i]) tnCmd(ctx.server, 'fill ' + x + ' 65 ' + z + ' ' + x + ' ' + (64 + hauts[i]) + ' ' + z + ' ' + blocs[i])
-    else tnCmd(ctx.server, 'setblock ' + x + ' 64 ' + z + ' ' + blocs[i])
+    var x = P.x + dx[i], h = hauts[i]
+    if (h > 1) tnCmd(ctx.server, 'fill ' + (x - 1) + ' 65 ' + P.z + ' ' + (x + 1) + ' ' + (64 + h - 1) + ' ' + (P.z + 1) + ' minecraft:polished_blackstone_bricks')
+    tnCmd(ctx.server, 'fill ' + (x - 1) + ' ' + (64 + h) + ' ' + P.z + ' ' + (x + 1) + ' ' + (64 + h) + ' ' + (P.z + 1) + ' ' + tops[i])
+    // colonne de lumière derrière la marche (comme au podium du rallye) : or, argent, bronze
+    var c = ['minecraft:gold_block', 'minecraft:iron_block', 'minecraft:copper_block'][i]
+    tnCmd(ctx.server, 'summon minecraft:block_display ' + (x + 0.15) + ' 65 ' + (P.z - 1.35) + ' {block_state:{Name:"' + c + '"},Glowing:1b,brightness:{sky:15,block:15},' +
+      'transformation:{scale:[0.7f,' + [16, 12, 9][i] + 'f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}' + mq)
     var p = ctx.trouver(n)
     if (!p) return
     p.persistentData.remove('atheria_tournoi_spec')
     tnMode(p, 'adventure')
-    tnTp(ctx.server, p, x + 0.5, 65 + hauts[i], z + 0.5, [x + 0.5, z + 10])
+    tnTp(ctx.server, p, x + 0.5, 65 + h, P.z + 1, [x + 0.5, P.z + 12])
   })
-  var cx = s[0], cz = s[2] + 3.5
-  tnCmd(ctx.server, 'summon minecraft:item_display ' + cx + ' 69.2 ' + cz + ' {Tags:["atheria_live","' + ctx.marque + '","' + ctx.marque + '_jeu"],billboard:"vertical",Glowing:1b,item:{id:"minecraft:totem_of_undying",count:1},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.4f,1.4f,1.4f]}}')
-  var f = tnsFilm(), rangs = ['3e', '2e', '1er']
+  var cx = P.x + 0.5, zf = P.z + 1, yh = 65 + 3 + 1.6
+  // Angellow à droite des marches, face à la place
+  var ar = tnsAngellow(ctx)
+  if (ar) try { ar.teleportTo(P.x + 6.5, 65, zf + 0.5); ar.setYRot(0); ar.setYHeadRot(0) } catch (e) { }
+  var f = tnsFilm(), rangs = ['1er', '2e', '3e']
+  // chacun sa marche, du 3e au 1er : plan de face, le point visé en l'air juste devant le visage
   ;[2, 1, 0].forEach(i => {
     if (!top[i]) return
-    var q = TNS.podium[i], x = Math.floor(q[0]) + 0.5, z = Math.floor(q[1]) + 3.5, y = 66.6 + hauts[i]
-    f.plan(3, [[x - 1, y + 0.4, z + 5], [x, y + 0.2, z + 3.6]], [x, y, z])
-    f.titre(f.t - 2.8, top[i].toUpperCase(), '', rangs[2 - i] + ' du tournoi', 2.6)
+    var x = cx + dx[i], y = 65 + hauts[i] + 1.6, r = [x, y - 0.1, zf + 0.9]
+    f.plan(2.8, tnsTrajet(level, [[[x - 0.8, y + 0.3, zf + 5.5], [x, y, zf + 3.6]], [[x, y + 0.8, zf + 6], [x, y + 0.4, zf + 4]]], r), r)
+    f.titre(f.t - 2.6, top[i].toUpperCase(), '', rangs[i] + ' du tournoi', 2.4)
   })
-  var pts = []
-  for (var k = 0; k <= 6; k++) { var a = Math.PI * (0.5 + k / 3); pts.push([cx + Math.cos(a) * 7, 69, cz + Math.sin(a) * 7]) }
-  f.plan(7, pts, [cx, 67, cz])
-  f.titre(f.t - 6.6, 'CHAMPION D\'ANGELLOW', 'Le tournoi d\'Angellow', top[0], 4)
-  f.son(f.t - 6.6, 'minecraft:ui.toast.challenge_complete', 1, 1)
+  // le champion : la caméra avance vers les marches, puis passe devant elles en arc
+  var rc = [cx, yh - 0.6, zf + 1.6]
+  f.plan(3.6, tnsTrajet(level, [[[cx, 70.5, zf + 14], [cx, 69.8, zf + 9], [cx, 69.4, zf + 6]], [[cx, 72, zf + 14], [cx, 70.5, zf + 7]]], rc), rc)
+  f.titre(f.t - 3.4, 'CHAMPION D\'ANGELLOW', 'Le tournoi d\'Angellow', top[0], 3.6)
+  f.son(f.t - 3.4, 'minecraft:ui.toast.challenge_complete', 1, 1)
+  var arc = (r, y) => { var l = []; for (var k = 0; k <= 4; k++) { var a = Math.PI * (0.22 + k * 0.14); l.push([cx + Math.cos(a) * r, y, zf + Math.sin(a) * r]) } return l }
+  f.plan(5.6, tnsTrajet(level, [arc(6.5, 69.6), arc(5, 69.2), arc(8, 70.5)], rc), rc)
   tnsGeste(ctx, 'six_seven', (f.t - 6) * 20)
-  // le bouquet final
-  for (var b = 0; b < 6; b++) ctx.server.scheduleInTicks(Math.round((f.t - 6 + b * 0.8) * 20), () => tnCmd(ctx.server, 'summon minecraft:firework_rocket ' + (cx - 6 + Math.random() * 12).toFixed(1) + ' 68 ' + (cz - 4 + Math.random() * 8).toFixed(1) +
+  // gestes des 3 : le champion fête, les deux autres applaudissent (deux fois pendant le film)
+  var gestes = () => top.slice(0, 3).forEach((n, i) => { var p = ctx.trouver(n); if (p && typeof atheriaEmoteJouer === 'function') try { atheriaEmoteJouer(p, i == 0 ? (Math.random() < 0.5 ? 'victoire' : 'victoire_2') : 'sp_applaudir', 110, 0) } catch (e) { } })
+  ctx.server.scheduleInTicks(Math.round((f.t - 9) * 20), gestes)
+  ctx.server.scheduleInTicks(Math.round((f.t - 4) * 20), gestes)
+  // le bouquet final, derrière et sur les côtés des marches (dans le champ de la caméra)
+  for (var b = 0; b < 8; b++) ctx.server.scheduleInTicks(Math.round((f.t - 7 + b * 0.8) * 20), () => tnCmd(ctx.server, 'summon minecraft:firework_rocket ' + (cx - 8 + Math.random() * 16).toFixed(1) + ' 66 ' + (P.z - 1.8 + Math.random() * 1.2).toFixed(1) +
     ' {LifeTime:' + (20 + Math.floor(Math.random() * 14)) + ',FireworksItem:{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{flight_duration:2,explosions:[{shape:"large_ball",colors:[I;15435844,16777215,16766720]}]}}}}'))
   f.noir()
   return tnsLancerTous(ctx, noms, f, 'podium')
@@ -370,7 +403,21 @@ function tnsInvitation(ctx) {
     if (typeof atheriaCombatDernierCoup === 'function') { var dc = atheriaCombatDernierCoup(n); if (dc && dc[0] && Date.now() - dc[0] < 20000) return }
     tnsHud(p, { q: 'choix', titre: 'Le tournoi d\'Angellow', sous: tnJoueurs(d).length + ' inscrits. Les inscriptions ferment dans ' + Math.ceil(reste / 60) + ' min.', duree: 20,
       o: [{ nom: 'Combattre', texte: 'Ton sac est mis de côté et te sera rendu à la fin. Rien n\'est perdu.', cmd: 'tournoi', c: 'or' },
-        { nom: 'Plus tard', texte: 'Fermer. /tournoi reste possible jusqu\'à la fin des inscriptions.', cmd: '', c: 'gris' }] })
+        { nom: 'Plus tard', texte: 'Fermer. La carte revient à chaque annonce, jusqu\'à la fin des inscriptions.', cmd: '', c: 'gris' }] })
+  })
+}
+
+// entracte : chaque seconde, la barre dit quel jeu vient et dans combien de temps, et le classement reste à droite
+// (sans ça, on regardait l'arène du ciel sans rien à l'écran entre deux jeux)
+function tnsEntracte(ctx, s) {
+  var d = ctx.d, suite = d.i < d.prog.length ? TN_JEUX[d.prog[d.i]] : null
+  var barre = { q: 'barre', jeu: 'Entracte', reste: Math.max(0, (d.reprise - s) | 0), total: TN.entracteSec, obj: suite ? 'Prochain jeu : ' + suite.nom : 'Fin du tournoi : le podium arrive.' }
+  var l = tnClassement(d)
+  tnPresents(ctx).forEach(n => {
+    var p = ctx.trouver(n), k = l.indexOf(n), lignes = []
+    l.forEach((x, i) => { if (i < 5 || i == k) lignes.push({ r: '' + (i + 1), c: i == 0 ? 'or' : 'gris', n: x, d: (d.j[x].pts | 0) + ' pts', moi: x == n }) })
+    tnsHud(p, tnsCopie(barre))
+    tnsHud(p, { q: 'classement', titre: 'Tournoi', mode: 'court', l: lignes })
   })
 }
 

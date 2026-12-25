@@ -256,6 +256,7 @@ function tnLancerJeu(ctx, s) {
   ctx.banniere('evenement', 'Le tournoi d\'Angellow', jeu.nom, jeu.regle, noms.map(n => ctx.trouver(n)).filter(p => p))
   tnCmd(ctx.server, 'playsound minecraft:block.bell.use master @a[distance=0..] 160 70 160 4 1')
   if (typeof tnsBouquet === 'function') { tnsBouquet(ctx, 3, [TNS_ROUGE, TNS_BLEU, 16777215]); tnsAcclamer(ctx, 'joie', 1) }
+  if (id != 'finale') tnMusique(ctx, 'tournoi_duel')   // la finale commence par ses paris : sa musique part au premier duel
 }
 
 // fin d'un jeu : classement (ordre de noms) ou camp gagnant, points du tournoi, entracte
@@ -277,6 +278,7 @@ function tnFinJeu(ctx, s, raison) {
   if (jeu.finir) jeu.finir(ctx, m)
   tnNettoyer(ctx.server, ctx.marque)
   d.m = null; d.i++
+  tnMusique(ctx, m.jeu == 'finale' ? 'tournoi_champion' : 'tournoi')
   tnEntracte(ctx, s, (raison ? raison + ' ' : '') + lignes.join(' '))
   try {
     var vus = tnPresents(ctx)
@@ -288,7 +290,7 @@ function tnFinJeu(ctx, s, raison) {
       m.jeu == 'finale' ? 'Les 3 premiers reçoivent bons CAF, points d\'honneur et leur titre à la sortie.' : '')
     if (m.jeu != 'finale' && typeof tnsJokerCarte === 'function') tnsJokerCarte(ctx, ((lf || 0) + 0.8 + 19) * 20)
     // après la finale, la soirée attend la fin du podium et du classement final avant de rendre chacun chez soi
-    if (m.jeu == 'finale') d.reprise = Math.max(d.reprise, s + Math.ceil(lf || 0) + 20)
+    if (m.jeu == 'finale') d.reprise = s + Math.ceil(lf || 0) + 12   // pas les 45 s d'entracte : chacun rentre 12 s après le podium
     if (typeof tnsBouquet === 'function') { tnsBouquet(ctx, 4, [res.camp == 'a' ? TNS_ROUGE : res.camp == 'b' ? TNS_BLEU : TNS_OR, 16777215]); tnsAcclamer(ctx, 'joie', 1) }
   } catch (x) { console.error('[Atheria tournoi] film de fin : ' + x) }
 }
@@ -419,7 +421,7 @@ var TN_JEUX = {
   // 2. inspiré du Hardpoint (CoD) et du roi de la colline (Battlefield)
   point: {
     nom: 'Le point chaud', duree: 420, respawn: true, equipes: true, min: 4,
-    regle: 'Une zone active, qui change de place toutes les 60 s. Seul un camp dedans marque 1 point par seconde. Premier à 250. /tournoi classe pour changer d\'arme.',
+    regle: 'Une zone active, qui change de place toutes les 60 s. Seul un camp dedans marque 1 point par seconde. Premier à 250. À chaque retour, choisis ton arme sur l\'écran.',
     debut: (ctx, m) => { m.z = 0; m.zt = 0 },
     classes: true,
     kit: (ctx, m, n) => tnKitClasse(ctx, n),
@@ -664,7 +666,7 @@ var TN_JEUX = {
   // finale : duels des 4 meilleurs, façon Gunfight (CoD) : manches de 40 s, même kit pour les deux, changé toutes les 2 manches
   finale: {
     nom: 'Le duel d\'Angellow', duree: 1200, min: 2, sansApparition: true,
-    regle: 'Les 4 meilleurs du tournoi. Demi-finales en 2 manches gagnantes, finale en 3. Manches de 40 s, même arme pour les deux. Au temps, le plus en forme gagne. Pariez avec /parier <joueur> <bons>.',
+    regle: 'Les 4 meilleurs du tournoi. Demi-finales en 2 manches gagnantes, finale en 3. Manches de 40 s, même arme pour les deux. Au temps, le plus en forme gagne. Les autres parient sur l\'écran qui s\'ouvre.',
     debut: (ctx, m, s, noms) => {
       var top = tnClassement(ctx.d).filter(n => noms.indexOf(n) >= 0).slice(0, 4)
       m.matchs = top.length >= 4 ? [[top[0], top[3], 2], [top[1], top[2], 2]] : [[top[0], top[1], 3]]
@@ -676,7 +678,7 @@ var TN_JEUX = {
     seconde: (ctx, m, s) => {
       var x = m.x
       if (!x) return
-      if (x.phase == 'paris' && s >= x.debut) { x.phase = 'manche'; x.mfin = s + 40; x.j.forEach((n, i) => tnApparaitre(ctx, m, n, s, TN.duel[i])); ctx.radio('SIX… SEVEN… COMBAT !', 'Angellow :') }
+      if (x.phase == 'paris' && s >= x.debut) { tnMusique(ctx, 'tournoi_duel'); x.phase = 'manche'; x.mfin = s + 40; x.j.forEach((n, i) => tnApparaitre(ctx, m, n, s, TN.duel[i])); ctx.radio('SIX… SEVEN… COMBAT !', 'Angellow :') }
       else if (x.phase == 'pause' && s >= x.debut) { x.phase = 'manche'; x.mfin = s + 40; x.j.forEach((n, i) => tnApparaitre(ctx, m, n, s, TN.duel[(i + x.n) % 2])) }
       else if (x.phase == 'manche') {
         var pl = x.j.map(n => ctx.trouver(n))
@@ -879,16 +881,21 @@ function tnFinaleMatch(ctx, m, s) {
   m.x = { j: [mt[0], mt[1]], sc: [0, 0], but: mt[2], n: 0, phase: 'paris', debut: s + 20, arme: tnHasard(poolArmes) }
   ctx.d.paris = {}
   var titre = (m.enFinale ? 'Finale : ' : 'Demi-finale : ') + mt[0] + ' contre ' + mt[1]
-  ctx.radio(titre + ', en ' + mt[2] + ' manches gagnantes. Pariez : /parier <joueur> <bons>, jusqu\'à 20 bons. Début dans 20 s.', 'Zaida :')
-  ctx.banniere('evenement', 'Le tournoi d\'Angellow', titre, 'Les paris sont ouverts : /parier <joueur> <bons>.', tnPresents(ctx).map(n => ctx.trouver(n)).filter(p => p))
+  ctx.radio(titre + ', en ' + mt[2] + ' manches gagnantes. Les paris s\'ouvrent à l\'écran, jusqu\'à 20 bons. Début dans 20 s.', 'Zaida :')
+  ctx.banniere('evenement', 'Le tournoi d\'Angellow', titre, 'Les paris sont ouverts : clique sur l\'écran qui s\'ouvre.', tnPresents(ctx).map(n => ctx.trouver(n)).filter(p => p))
   if (typeof tnsChoixPari === 'function') tnsChoixPari(ctx, m, s)
 }
+
+// moments de musique (le fil des sons dose les pistes côté client, kubejs/client_scripts/atheria_sons.js) :
+// tournoi (attente, paris, entracte), tournoi_duel (combat), tournoi_mort_subite (dernière minute, balle de match des deux),
+// tournoi_ko (coup court par-dessus la musique), tournoi_champion (podium) ; « fin » est envoyé par atheria_live.js
+function tnMusique(ctx, h) { if (typeof atheriaLiveMusique === 'function') atheriaLiveMusique(ctx.server, ctx.etat, h) }
 
 function tnFinaleManche(ctx, m, s, gagnant, raison) {
   var x = m.x
   if (!x || x.phase != 'manche') return
   var i = x.j.indexOf(gagnant)
-  if (i >= 0) x.sc[i]++
+  if (i >= 0) { x.sc[i]++; tnMusique(ctx, 'tournoi_ko') }
   x.n++
   x.j.forEach(n => { var p = ctx.trouver(n); if (p) tnSpectateur(ctx, p) })
   if (x.sc[0] >= x.but || x.sc[1] >= x.but) {
@@ -904,6 +911,7 @@ function tnFinaleManche(ctx, m, s, gagnant, raison) {
   }
   if (x.n % 2 == 0) x.arme = tnHasard(['glock_17', 'deagle', 'm870', 'hk_mp5a5', 'ak47', 'kar98', 'vector45'])
   x.phase = 'pause'; x.debut = s + 5
+  if (x.sc[0] == x.but - 1 && x.sc[1] == x.but - 1) tnMusique(ctx, 'tournoi_mort_subite')
   ctx.radio(x.j[0] + ' ' + x.sc[0] + ' - ' + x.sc[1] + ' ' + x.j[1] + '. Manche suivante : ' + TN.noms[x.arme] + '.', 'Zaida :')
 }
 
@@ -1009,9 +1017,9 @@ function tnRejoindre(ctx, p) {
 atheriaLiveDeclarer('tournoi', {
   titre: 'Le tournoi d\'Angellow',
   radio: 'semaine',
-  annonce: 'Le tournoi d\'Angellow : 7 jeux de combat dans l\'arène, en solo et en équipe, puis la finale des 4 meilleurs. Même équipement pour tous, rien à perdre. Tapez /tournoi pour entrer.',
-  rappel: 'Le tournoi d\'Angellow approche. Tapez /tournoi pour entrer dans l\'arène, d\'où que vous soyez.',
-  consigne: 'Inscription 5 minutes : tapez /tournoi pour entrer dans l\'arène. Votre sac est mis de côté et rendu à la sortie.',
+  annonce: 'Le tournoi d\'Angellow : 7 jeux de combat dans l\'arène, en solo et en équipe, puis la finale des 4 meilleurs. Même équipement pour tous, rien à perdre. Une carte s\'ouvrira à l\'écran pour entrer.',
+  rappel: 'Le tournoi d\'Angellow approche. Une carte s\'ouvrira à l\'écran : « Combattre » pour entrer dans l\'arène, d\'où que vous soyez.',
+  consigne: 'Inscription 5 minutes : clique « Combattre » sur la carte du tournoi. Votre sac est mis de côté et rendu à la sortie.',
   dureeMin: TN.dureeMin,
   objets: [['atheria:ration', 2]],
   titreGagnant: ['champion_angellow', 'Champion d\'Angellow'],
@@ -1031,7 +1039,7 @@ atheriaLiveDeclarer('tournoi', {
       'VariantType:"STEVE",SkinData:{Type:"RESOURCE_LOCATION",Texture:"atheria:textures/entity/pnj/angellow.png"},' +
       'ObjectiveData:{ObjectiveDataSet:[{Type:"LOOK_AT_PLAYER",Prio:7}]}}')
     if (typeof tnsDecor === 'function') tnsDecor(ctx)
-    ctx.radio('L\'arène est ouverte. Tapez /tournoi dans les 5 minutes pour combattre. Angellow arbitre.', 'Zaida :')
+    ctx.radio('L\'arène est ouverte. Clique « Combattre » sur la carte du tournoi dans les 5 minutes. Angellow arbitre.', 'Zaida :')
   },
   seconde: (ctx, s) => {
     var d = ctx.d
@@ -1050,7 +1058,7 @@ atheriaLiveDeclarer('tournoi', {
     if (d.phase == 'inscription') {
       // carte d'inscription à l'ouverture puis chaque minute (horloge murale : une seconde peut sauter, d'où la date suivante)
       if (s >= (d.inviteA || 2) && s < TN.inscriptionSec - 20 && typeof tnsInvitation === 'function') { d.inviteA = s + 60; tnsInvitation(ctx) }
-      if (s % 60 == 0 && s < TN.inscriptionSec) ctx.radio('Inscriptions au tournoi : /tournoi, encore ' + Math.round((TN.inscriptionSec - s) / 60) + ' min. ' + tnJoueurs(d).length + ' inscrits.', 'Zaida :')
+      if (s % 60 == 0 && s < TN.inscriptionSec) ctx.radio('Inscriptions au tournoi, sur la carte « Combattre » : encore ' + Math.round((TN.inscriptionSec - s) / 60) + ' min. ' + tnJoueurs(d).length + ' inscrits.', 'Zaida :')
       if (s < TN.inscriptionSec) return
       var n = tnPresents(ctx).length
       if (n < 2) { ctx.radio('Pas assez de combattants (' + n + '). Angellow range son couteau : « six-seven ». À la prochaine.', 'Zaida :'); ctx.terminer(); return }
@@ -1062,7 +1070,7 @@ atheriaLiveDeclarer('tournoi', {
       return
     }
     if (d.phase == 'entracte') {
-      if (s < d.reprise) return
+      if (s < d.reprise) { if (typeof tnsEntracte === 'function') tnsEntracte(ctx, s); return }
       if (d.i >= d.prog.length) { ctx.radio('Le tournoi est fini. Merci à tous. Angellow salue le public : « six-seven ».', 'Zaida :'); ctx.terminer(); return }
       // le film du jeu d'abord (lieu, règle, équipes alignées, compte à rebours d'Angellow), puis le jeu
       var id = d.prog[d.i], jeu = TN_JEUX[id], noms = tnPresents(ctx)
@@ -1080,6 +1088,7 @@ atheriaLiveDeclarer('tournoi', {
     TN_JEUX[m.jeu].seconde(ctx, m, s)
     if (d.m && typeof tnsBarre === 'function') tnsBarre(ctx, d.m, s)
     if (d.m && typeof tnsSeconde === 'function') tnsSeconde(ctx, d.m, s)
+    if (d.m && d.phase == 'jeu' && !d.m.x && !d.m.mus60 && d.m.jeu != 'finale' && s >= d.m.fin - 60) { d.m.mus60 = true; tnMusique(ctx, 'tournoi_mort_subite') }   // points doublés
     if (d.m && d.phase == 'jeu' && s >= d.m.fin) tnFinJeu(ctx, s, 'Temps écoulé.')
     // jeu d'équipe sans adversaire : fini
     if (d.m && d.m.eq && d.m.jeu != 'sabotage' && (!d.m.eq.a.some(n => tnPresents(ctx).indexOf(n) >= 0) || !d.m.eq.b.some(n => tnPresents(ctx).indexOf(n) >= 0))) tnFinJeu(ctx, s, 'Un camp n\'a plus personne.')
