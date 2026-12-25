@@ -33,7 +33,7 @@
 	quest.0009F3033F222CD3.title: "Bonus : ce que Hajar a laissé"
 	quest.00BEB935AFC183BA.quest_desc: ["&6Objectif :&r utiliser un bandage First Aid sur un membre blessé.", "", "[{\"text\":\"Texte : \",\"color\":\"gold\"},{\"text\":\"« Le bandage, tu le mets là où ça saigne. Chaque partie du corps a sa propre vie, touche \"},{\"keybind\":\"keybinds.show_wounds\"},{\"text\":\" pour voir. Si tu tombes dans les pommes, un pote peut te relever. »\"}]"]
 	quest.00BEB935AFC183BA.title: "Tuto vertical : se soigner"
-	quest.0135CFCB1695CDDC.quest_desc: ["Trouver les marques de navigation sur la côte."]
+	quest.0135CFCB1695CDDC.quest_desc: ["Relever 3 marques de navigation sur des plages de la côte, à 300 m au moins l'une de l'autre.", "", "Marche sur le sable : chaque marque se note toute seule. Ça se valide à la 3e."]
 	quest.0135CFCB1695CDDC.title: "Pêcheurs du Sud : La mer se souvient"
 	quest.02D32734EEFD50EF.quest_desc: ["&6Réseau de transport urbain - version prévisionnelle&r", "", "Station Bancoul : correspondance future avec le centre hospitalier. Mise en service : prochaine phase. Pas de date. Annoté au stylo par un ingénieur : « Si un jour ça ouvre, faudra vider la station des archives temporaires. » Les archives temporaires sont toujours là. Le tram a jamais roulé."]
 	quest.02D32734EEFD50EF.title: "20. Plan du tram, An -1"
@@ -107,7 +107,7 @@
 	quest.1B0324F1DEFCFC25.title: "Le checkpoint"
 	quest.1B34A82D1B682F22.quest_desc: ["K2 jure que les infectés ont une « phase 2 » et il veut la filmer. Tuer 5 infectés de nuit à l'arme de mêlée, à côté de lui, pendant qu'il crie ses attaques (« Tatakae ! »).", "", "&oLes infectés ont jamais de phase 2."]
 	quest.1B34A82D1B682F22.title: "Coconi : La phase 2"
-	quest.1B7BCCB2A515AC8B.quest_desc: ["Observer 5 Chimiks sans les tuer."]
+	quest.1B7BCCB2A515AC8B.quest_desc: ["Observer 5 Chimiks différents sans les tuer.", "", "Approche-toi accroupi, à 8 blocs au plus, et regarde-le 3 secondes sans qu'il te repère. Si tu en tues un pendant le contrat, tout est à refaire."]
 	quest.1B7BCCB2A515AC8B.title: "Enfants du Choléra : Les Dormeurs"
 	quest.1BED2FF43B0A15BB.quest_desc: ["&6Objectif :&r descendre dans la mine de la carrière et récupérer le fusible Somaco, dans un coffre tout au fond. Prends un masque et au moins 2 filtres.", "", "&6Révélation :&r le logo Somaco sur une pièce qui aurait jamais dû être là, et pas depuis 20 ans."]
 	quest.1BED2FF43B0A15BB.title: "La carrière"
@@ -287,7 +287,7 @@
 	quest.4E99820201538464.title: "04. Registre des disparitions de la PAF"
 	quest.4F4D0FCC196D01B4.quest_desc: ["Trouver 5 Puffs."]
 	quest.4F4D0FCC196D01B4.title: "5 Puffs"
-	quest.509F756A2596B3EC.quest_desc: ["Apporter à Eniy une archive qu'il a pas encore vue. En échange, il te dit où chercher la suivante."]
+	quest.509F756A2596B3EC.quest_desc: ["Apporter à Eniy une archive qu'il a pas encore vue. En échange, il te dit où chercher une archive qui te manque.", "", "Parle-lui avec l'archive sur toi. Ça se valide tout seul."]
 	quest.509F756A2596B3EC.title: "Info contre info"
 	quest.51424CD0921ECEA0.quest_desc: ["&6Objectif :&r monter tout en haut de la tour du relais, sur son pic, et y installer le boîtier d'écoute (clic droit avec le boîtier en main). Des infectés traînent dans les escaliers.", "", "&6Texte :&r « Y a des gens qui payaient des formations pour apprendre la discipline. Ici, la discipline, c'est pas courir quand t'entends respirer derrière toi. »"]
 	quest.51424CD0921ECEA0.title: "Kaizen : ne cours pas"
@@ -303,7 +303,7 @@
 	quest.547954D5039113D5.title: "La mer (Pêcheurs / solitaires)"
 	quest.5861A5A08968DC7A.quest_desc: ["Un avant-poste ou un manoir revisité."]
 	quest.5861A5A08968DC7A.title: "Diversité : Repurposed Structures"
-	quest.5931FF58C4E9FC34.quest_desc: ["Escorter un réfugié de Longoni à Coconi, de nuit."]
+	quest.5931FF58C4E9FC34.quest_desc: ["Faire passer la route de Longoni à Coconi de nuit, pour ouvrir le chemin aux réfugiés.", "", "Quitte le district de Longoni après la tombée de la nuit, puis entre au Refuge de Coconi avant le lever du jour. Un véhicule aide. Ça se valide tout seul."]
 	quest.5931FF58C4E9FC34.title: "Passeurs : Traversée de nuit"
 	quest.59641266811C7052.quest_desc: ["Un bunker abandonné, gardé ou de recherche."]
 	quest.59641266811C7052.title: "Militaire : le bunker"
@@ -379,7 +379,7 @@
 	quest.69F326320D184DC8.title: "23. Notification de Rayade_off"
 	quest.6A67E27AF214767A.quest_desc: ["Avoir trouvé 30 archives sur 40.", "", "Arme custom « Le Journaliste »."]
 	quest.6A67E27AF214767A.title: "30 archives"
-	quest.6BB048A372BCD13B.quest_desc: ["Sortir un colis de Longoni par les galeries. Le colis peut se faire voler, et tu le perds si tu meurs.", "", "&6Où livrer :&r à Zaida, au Refuge de Coconi. Rien ne part tout seul : parle-lui avec tout le lot sur toi."]
+	quest.6BB048A372BCD13B.quest_desc: ["Sortir un colis de Longoni par les galeries. Si tu meurs, le colis tombe là où tu es tombé, et n'importe qui peut le ramasser.", "", "&6Où livrer :&r à Zaida, au Refuge de Coconi. Rien ne part tout seul : parle-lui avec tout le lot sur toi."]
 	quest.6BB048A372BCD13B.title: "Passeurs : Le colis du quai"
 	quest.6BCD1A8EB604DCF6.quest_desc: ["Kayssi veut récupérer les cassettes. Elle attend au QG de Longoni et sur le quai de Petite-Terre. Elle te répond seulement si tu portes les cassettes ou le journal de Pax.", "", "&6Kayssi :&r « Donne-moi les bandes. J'ai pas envie de tirer. »", "", "&6« T'étais au courant, pour Rayade ? »&r - « Je savais qu'il y avait des noms. Pas lesquels. J'ai signé des ordres sans trop poser de questions. J'avoue que j'ai été conne sur ce coup-là. »", "", "&6Lui montrer le journal de Pax :&r elle change de camp et se battra contre Pax au final.", "&6Lui donner les cassettes :&r tu gagnes 2 d'aura PAF, tu perds les cassettes, et Pax sera plus fort au final.", "", "&7Un seul choix par alliance."]
 	quest.6BCD1A8EB604DCF6.quest_subtitle: "Dialogue pivot"
@@ -425,13 +425,13 @@
 	quest.7332D9F934E02B37.quest_desc: ["&6Objectif :&r préparer 3 bidons d'essence, 10 rations, 2 trousses de soins et 8 filtres. Le lot part d'un coup dès que tu portes tout.", "", "&6Zaida ou Skipoutchou :&r « Personne est jamais revenu de Petite-Terre. Alors vous, vous allez revenir. C'est un ordre. Je sais bien que ça suffit pas, mais c'est un ordre. »"]
 	quest.7332D9F934E02B37.quest_subtitle: "Conseillé à plusieurs"
 	quest.7332D9F934E02B37.title: "Personne en revient"
-	quest.737E75F75E7449B8.quest_desc: ["Porter un colis d'Eniy de Longoni à Coconi sans mourir. Le colis peut se faire voler, et tu le perds si tu meurs.", "", "&6Où livrer :&r à Zaida, au Refuge de Coconi. Rien ne part tout seul : parle-lui avec tout le lot sur toi."]
+	quest.737E75F75E7449B8.quest_desc: ["Porter un colis d'Eniy de Longoni à Coconi sans mourir. Si tu meurs, le colis tombe là où tu es tombé, et n'importe qui peut le ramasser.", "", "&6Où livrer :&r à Zaida, au Refuge de Coconi. Rien ne part tout seul : parle-lui avec tout le lot sur toi."]
 	quest.737E75F75E7449B8.title: "Livraison discrète"
 	quest.73819ABC084FE688.quest_desc: ["Ils promettent de pas improviser, mais ils parlent déjà de prélèvements."]
 	quest.73819ABC084FE688.title: "Les Goblini"
 	quest.74661AB8211C0EA2.quest_desc: ["&6Histoire-géo - appréciation&r", "", "Élève capable, mais transforme chaque désaccord en débat de 3 heures. Répond « Joyeux Anniversaire » au lieu de justifier ses réponses. Une fois, ça passe. Ça reste pas une démonstration. Peut mieux faire s'il accepte de pas toujours avoir le dernier mot.", "", "Mot du Foundi, au dos : « Il a raison sur un point : j'ai toujours voulu avoir le dernier mot. »"]
 	quest.74661AB8211C0EA2.title: "36. Bulletin de notes d'un ancien élève du Foundi Flat"
-	quest.74B8662F10F50A49.quest_desc: ["Vérifier 3 dossiers de réfugiés et trouver ce qui cloche.", "", "&oLe soi-disant fraudeur, c'est un papy qui a oublié sa photocopie."]
+	quest.74B8662F10F50A49.quest_desc: ["Vérifier 3 dossiers de réfugiés au checkpoint de Rayek et trouver le fraudeur.", "", "Parle au brigadier Rayek. Un mauvais choix, tu relis les dossiers."]
 	quest.74B8662F10F50A49.title: "PAF : Contrôle CAF"
 	quest.74D7FFD525B59A3E.quest_desc: ["&6Objectif :&r monter à l'émetteur du mont Bénara avec les cassettes de Salto et lancer la vraie bande. Facultatif, et impossible si tu as donné les cassettes à Kayssi.", "", "&6Annonce serveur :&r « À ceux qui écoutent encore : la voix vous a fait venir ici. Sur Hajar, elle a pas menti. Mais on vous a menti sur ce qu'on voulait lui faire. Voilà la vraie bande. » Puis la cassette de Salto passe. Toute l'île l'entend ; Hajar réapparaît au CHM.", "", "&7Tu gardes les cassettes après la diffusion : c'est encore des preuves."]
 	quest.74D7FFD525B59A3E.quest_subtitle: "Fin de chapitre"
@@ -619,7 +619,7 @@
 	task.0CCC18BFD8060645.title: "Avoir la confiance de Skipoutchou (journal livré aux Goblini au chapitre 3)"
 	task.0D6CA5CC49D4E816.title: "Trouver le lieu"
 	task.0DC2B3BA06F8FFA2.title: "Colis d'Eniy"
-	task.0E274C026E89169C.title: "Réfugié arrivé à Coconi"
+	task.0E274C026E89169C.title: "Refuge de Coconi atteint de nuit"
 	task.0EC6937C2372F6C4.title: "Remettre la clé des galeries"
 	task.0F2DE7104370AD3A.title: "La carte des galeries de Kamel"
 	task.0F326C50D0E2AF7F.title: "Installer ton couchage (sac de couchage la nuit, ou lit hors du camp)"
@@ -640,7 +640,7 @@
 	task.15DB608E1705ADD2.title: "Archive 28"
 	task.15E3BD401936DD09.title: "3 × Bidon d'essence"
 	task.164B59AAC9880073.title: "Toucher la plage de Petite-Terre à la nage"
-	task.16A165A2459B8693.title: "Eniy a examiné une archive"
+	task.16A165A2459B8693.title: "Archive montrée à Eniy"
 	task.17DE22F4BA2343E1.title: "64 rondins de chêne, à livrer à Zaida"
 	task.1845AEABEFFAC34D.title: "Archive 6 : Eniy la vend 10 bons"
 	task.19586D90C58FDEFC.title: "Avoir la confiance du Foundi"
