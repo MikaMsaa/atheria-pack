@@ -287,6 +287,21 @@ EntityEvents.spawned(event => {
   if (!e || !m.tags.contains('atheria_live_' + e.id)) event.cancel()
 })
 
+// « Les morts gardent leur sac » (attaque de Longoni, nuit du CHM) : à la mort rien ne tombe, et le jeu ne rend le sac qu'à
+// la réapparition, selon la règle keepInventory DU MOMENT. Mort pendant la soirée et réapparu après sa fin (écran de mort
+// resté ouvert, déconnexion), un joueur perdait tout, sans rien au sol (banc 25/12). Un sac encore plein à la réapparition
+// n'a pas été lâché à la mort : il lui revient.
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerEvent$Clone', event => {
+  try {
+    if (!event.isWasDeath()) return
+    var p = event.getEntity(), mort = event.getOriginal()
+    if (mort.getInventory().isEmpty() || !p.getInventory().isEmpty()) return
+    p.getInventory().replaceWith(mort.getInventory())
+    p.experienceLevel = mort.experienceLevel; p.totalExperience = mort.totalExperience; p.experienceProgress = mort.experienceProgress
+    console.info('[Atheria live] sac rendu à ' + p.username + ' : mort pendant une soirée, réapparu après sa fin')
+  } catch (e) { console.error('[Atheria live] sac du mort : ' + e) }
+})
+
 ServerEvents.commandRegistry(event => {
   var { commands: Commands, arguments: Arg } = event
   var dire = (ctx, s) => { ctx.source.sendSystemMessage(Text.of(s)); return 1 }
