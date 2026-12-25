@@ -59,13 +59,13 @@ function tnsVoit(level, pts, regard) {
   return lcTrajet(level, pts[pts.length - 1], regard)
 }
 // un plan libre : la première variante qui ne traverse aucun bloc et voit sa cible, sinon la première
-function tnsTrajet(level, variantes, regard) {
+function tnsTrajet(level, variantes, regard, sansRepli) {
   if (typeof lcChemin !== 'function') return variantes[0]
   for (var k = 0; k < variantes.length; k++) {
     try { if (lcChemin(level, variantes[k]) && tnsVoit(level, variantes[k], regard)) return variantes[k] } catch (e) { }
   }
-  console.warn('[Atheria tournoi] plan sans variante dégagée, départ ' + JSON.stringify(variantes[0][0]) + ' vers ' + JSON.stringify(regard))
-  return variantes[0]
+  console.warn('[Atheria tournoi] plan sans variante dégagée' + (sansRepli ? ' (plan sauté)' : '') + ', départ ' + JSON.stringify(variantes[0][0]) + ' vers ' + JSON.stringify(regard))
+  return sansRepli ? null : variantes[0]
 }
 
 function tnsLancer(p, f, nom) {
@@ -179,9 +179,13 @@ function tnsFinJeu(ctx, m, noms, mvp) {
     var V = (d, h, lat) => [fk[3] - ux * d + uz * lat, fk[4] + h, fk[5] - uz * d - ux * lat]
     var vs = l <= 28 ? [[A, B], [[A[0], A[1] + 2, A[2]], [B[0], B[1] + 2, B[2]]]] : []
     vs.push([V(6, 2.4, 1.2), V(4, 2, 0.8)], [V(5, 4.5, -1), V(3.5, 3.6, -0.6)], [[fk[3] + 0.6, fk[4] + 8, fk[5] + 0.6], [fk[3] + 0.4, fk[4] + 6, fk[5] + 0.4]])
-    f.plan(TNS.final, tnsTrajet(level, vs, cible), cible)
-    f.titre(0.3, 'LE COUP FINAL', '', fk[6] + ' sur ' + fk[7], 2.6)
-    f.son(0.3, 'minecraft:entity.player.attack.crit', 1, 0.6)
+    // KO sous un toit ou contre un mur : pas de plan plutôt qu'une caméra dans un mur
+    var pc = tnsTrajet(level, vs, cible, true)
+    if (pc) {
+      f.plan(TNS.final, pc, cible)
+      f.titre(0.3, 'LE COUP FINAL', '', fk[6] + ' sur ' + fk[7], 2.6)
+      f.son(0.3, 'minecraft:entity.player.attack.crit', 1, 0.6)
+    }
   }
   var pm = mvp ? ctx.trouver(mvp.nom) : null
   if (pm) {
