@@ -359,7 +359,7 @@ function tnsExplosion(ctx, x, y, z) {
 var TNS_DC = Java.loadClass('net.minecraft.core.component.DataComponents')
 function tnsHud(p, o) {
   if (!p || typeof atheriaHud !== 'function' || (typeof atheriaLiveFaux === 'function' && atheriaLiveFaux(p))) return
-  o.t = 'epreuve'
+  o.t = 'epreuve'; o.da = 'arene'   // habillage du tournoi dans le HUD 1.1.32 (braise, liseré en lames) ; sans effet sur un HUD plus ancien
   atheriaHud(p, o)
 }
 function tnsCopie(o) { var r = {}; Object.keys(o).forEach(k => { r[k] = o[k] }); return r }
