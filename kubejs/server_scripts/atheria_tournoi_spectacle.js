@@ -460,7 +460,7 @@ function tnsInvitation(ctx) {
 // (sans ça, on regardait l'arène du ciel sans rien à l'écran entre deux jeux)
 function tnsEntracte(ctx, s) {
   var d = ctx.d, suite = d.i < d.prog.length ? TN_JEUX[d.prog[d.i]] : null
-  var barre = { q: 'barre', jeu: 'Entracte', reste: Math.max(0, (d.reprise - s) | 0), total: TN.entracteSec, obj: suite ? 'Prochain jeu : ' + suite.nom : 'Fin du tournoi : le podium arrive.' }
+  var barre = { q: 'barre', jeu: 'Entracte', reste: Math.max(0, (d.reprise - s) | 0), total: TN.entracteSec, obj: suite ? 'Prochain jeu : ' + suite.nom : d.podium ? 'Fin du tournoi : retour chez toi, ton sac t\'attend.' : 'Fin du tournoi : le podium arrive.' }
   var l = tnClassement(d)
   tnPresents(ctx).forEach(n => {
     var p = ctx.trouver(n), k = l.indexOf(n), lignes = []
