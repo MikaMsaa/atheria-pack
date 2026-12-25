@@ -1340,10 +1340,16 @@ function siegeDebut(ctx) {
   d.introDuree = typeof SIEGE_CINE === 'object' ? SIEGE_CINE.introSec : 0
   // la cinématique part une seconde après la téléportation, quand le client a chargé la porte
   server.scheduleInTicks(40, () => {
-    server.players.forEach(p => { if (siegeParticipe(p) && siegeDansChamp(p.x, p.z) && typeof siegeCineIntro === 'function' && siegeCineIntro(ctx, p)) cine++ })
+    server.players.forEach(p => {
+      if (!siegeParticipe(p)) return
+      if (siegeDansChamp(p.x, p.z) && typeof siegeCineIntro === 'function' && siegeCineIntro(ctx, p)) cine++
+      else server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.8 0.6')   // pas de film : la corne quand même
+    })
     console.info('[Atheria siège] ' + amenes + ' joueur(s) amenés à la porte du district, ' + cine + ' cinématique(s) lancée(s), ' + d.gardes + ' gardes')
   })
-  server.runCommandSilent('execute as @a at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.8 0.6')
+  // la corne du lancement : le film d'entrée la sonne lui-même à 0,3 s pour ceux qu'il emmène à la porte. Les deux à
+  // 2,3 s d'écart se recouvraient 7 à 9 s (une corne dure 9,5 à 11,5 s à cette hauteur) ; ici, seulement pour les autres.
+  server.players.forEach(p => { if (!siegeParticipe(p)) server.runCommandSilent('execute as ' + p.username + ' at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.8 0.6') })
   if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:bell', 'L\'attaque de Longoni commence à la porte du district.', 'rouge')
 }
 
@@ -2364,5 +2370,6 @@ function siegeBossMort(ctx, p) {
   siegeRetirerBombes(ctx)
   ctx.etat.inscrits.forEach(k => ctx.score(k, 100))
   if (p && p.isPlayer()) siegeMedaille(ctx, p, 'coup_de_grace', 'Médaille « Coup de grâce » : c\'est toi qui as achevé l\'Obusier.')
-  siegeSon(ctx, 'minecraft:entity.ender_dragon.death', 1.2, 0.7)
+  // (la mort du dragon dure 18 s, 26 s à la hauteur 0,7 : elle grondait sous tout le film de victoire et 8 s après)
+  siegeSon(ctx, 'minecraft:entity.warden.death', 1.2, 0.6)
 }
