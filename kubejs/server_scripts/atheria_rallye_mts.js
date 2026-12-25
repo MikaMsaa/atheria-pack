@@ -365,6 +365,12 @@ function rmtsDemarrer(v) {
   if (m != null && !m.running) m.autoStartEngine()
 }
 
+// Contact coupé : le moteur s'arrête de lui-même (voitures exposées au podium : ni bruit de ralenti, ni fumée d'échappement)
+function rmtsCouper(v) {
+  var m = rmtsMoteur(v)
+  if (m != null) m.magnetoVar.setTo(0, true)
+}
+
 function rmtsFreinMain(v, serre) { rmtsVar(v, 'p_brake').setTo(serre ? 1 : 0, true) }
 
 // Voiture tenue à l'arrêt (grille, pilote absent) : frein à main, pied levé

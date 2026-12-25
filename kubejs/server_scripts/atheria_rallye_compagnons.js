@@ -106,7 +106,8 @@ function rcompVeiller(p) {
       // sinon il est noté « assis dans un autre monde » : le mod ne le recrée alors nulle part, donc ni sur la piste ni
       // au paddock, où sa question « le garder ? » s'ouvrait en plein écran (PC, 24/12). rcompRetrouver retire la note
       var la = new RCOMP.CT()
-      la.putDouble('x', e.x); la.putDouble('y', e.y); la.putDouble('z', e.z); la.putFloat('r', e.yaw)
+      // le lacet par la tête : en monde solo (PC d'essai) « e.yaw » n'existe pas, un mod de trains y remplace Entity.getYRot
+      la.putDouble('x', e.x); la.putDouble('y', e.y); la.putDouble('z', e.z); la.putFloat('r', e.getYHeadRot())
       la.putString('monde', 'atheria:rallye')
       p.forgePersistentData.put('atheria_accueil_assis', la)   // les données du mod, pas celles des scripts (p.persistentData)
       d.putBoolean('atheria_rallye_guide', true)
