@@ -1122,6 +1122,7 @@ function ralCmdVenir(p) {
   var t = ralTrace(), c = ralPoint(2 + Math.floor(Math.random() * 5), (Math.random() - 0.5) * 3)
   var dx = p.x - c.x, dz = p.z - c.z
   if (dx * dx + dz * dz > RALLYE.rayonPaddock * RALLYE.rayonPaddock) {
+    if (typeof atheriaEnCombat === 'function' && atheriaEnCombat(p, 30)) { atheriaHudActionDemandee(p, 'minecraft:barrier', 'Pas en plein combat. Réessaie dans 30 s sans être touché.', 'rouge'); return }
     ralOrigine(p)
     rmtsFaireDescendre(p)
     p.teleportTo(c.x, c.y + 0.2, c.z)

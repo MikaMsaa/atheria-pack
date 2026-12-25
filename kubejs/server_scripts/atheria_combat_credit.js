@@ -44,6 +44,11 @@ function atheriaCombatDernierCoup(nom) {
   return [t, qui]
 }
 
+// blessé par un joueur dans les sec dernières secondes : pas de téléportation de confort pour fuir un combat
+function atheriaEnCombat(p, sec) {
+  return Date.now() - atheriaCombatDernierCoup(String(p.username))[0] < (sec || 30) * 1000
+}
+
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent', event => {
   try {
     var v = event.getEntity()

@@ -1911,6 +1911,7 @@ ServerEvents.commandRegistry(event => {
     if (SIEGE_VIF.actif) { atheriaHudActionDemandee(p, 'minecraft:compass', 'Pas pendant l\'attaque.', 'rouge'); return 1 }
     var m = siegeMeta(p.server)
     if (Date.now() - (m.finie || 0) > 15 * 60000) { p.persistentData.remove('atheria_siege_retour'); atheriaHudActionDemandee(p, 'minecraft:compass', 'Trop tard : le retour n\'était proposé que 15 minutes.', 'ambre'); return 1 }
+    if (typeof atheriaEnCombat === 'function' && atheriaEnCombat(p, 30)) { atheriaHudActionDemandee(p, 'minecraft:barrier', 'Pas en plein combat. Réessaie dans 30 s sans être touché.', 'rouge'); return 1 }
     p.persistentData.remove('atheria_siege_retour')
     if (p.isPassenger() && typeof rmtsFaireDescendre === 'function') rmtsFaireDescendre(p)   // descente propre d'un véhicule (atheria_rallye_mts.js)
     p.server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + brut[0] + ' ' + brut[1] + ' ' + brut[2])
