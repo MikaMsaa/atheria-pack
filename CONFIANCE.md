@@ -83,7 +83,7 @@ Pour couper la mise à jour : crée un fichier vide `atheria-maj.desactive` dans
 | `atheria-emf-fix` | corrige des animations (client seulement) |
 | `atheria_icone` | met l'icône d'Atheria sur la fenêtre dès le début du chargement (client seulement) |
 | `atheria_ambiance` | donne au jeu sans shader la même ambiance qu'avec (client seulement) |
-| `atheria_parcours` | corrige des figures de ParCool et retire la fenêtre de partage de données d'Essential : le partage reste coupé (client seulement) |
+| `atheria_parcours` | corrige des figures de ParCool, retire la fenêtre de partage de données d'Essential (le partage reste coupé) et affiche « Atheria Zombie Edition » sur ton Discord (client seulement) |
 | `atheria_admin` | outils de construction et de modération **réservés aux admins** (op) ; pour un joueur normal, il ne fait rien |
 
 Aucun de ces mods n'envoie quoi que ce soit sur internet. Seul l'installateur se connecte, et seulement à GitHub
@@ -122,6 +122,13 @@ l'inventaire ou le coffre de l'Ender d'un joueur connecté (pour vérifier une t
 devenir invisibles pour surveiller une partie. **Chaque ouverture d'inventaire est notée** avec la date, l'admin et
 le joueur concerné (`logs/atheria_admin.log` sur le serveur), tout comme chaque gros chantier de construction.
 Un joueur qui n'est pas admin ne peut utiliser aucun de ces outils : le serveur vérifie chaque demande.
+
+## Ce que Discord affiche
+
+Si Discord est ouvert sur ton PC, ton profil affiche « Joue à Atheria Zombie Edition » avec le logo du pack, la version
+de Minecraft et, en jeu, « Sur le serveur ». **Jamais ton pseudo Minecraft ni l'adresse du serveur.** C'est le mod
+Essential qui parle à ton Discord, comme avant sous le nom « Essential Mod ».
+Pour le couper : réglages d'Essential, « Set activity status on Discord », ou les paramètres d'activité de Discord.
 
 ## Ce que le pack ne fait jamais
 
