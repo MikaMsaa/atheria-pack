@@ -3,6 +3,7 @@
   "minVersion": "0.8",
   "package": "fr.atheria.vehicules.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["PoseMotardMixin"],
+  "mixins": ["PedalierMixin"],
+  "client": ["PoseMotardMixin", "EclairageMixin"],
   "injectors": { "defaultRequire": 0 }
 }

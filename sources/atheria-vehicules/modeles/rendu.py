@@ -104,7 +104,7 @@ def pose_parts(parts, base):
         tx = fichier(pp, 'parts', pn, 'png') or fichier(pp, 'parts', nb, 'png')
         if mo: importe(mo, tx, M, mirror=p.get('isMirrored', False))
         if pj.get('parts'): pose_parts(pj['parts'], M)
-pose_parts(d['parts'], Matrix())
+pose_parts(d.get('parts', []), Matrix())
 
 # MTS : Y en haut, Z vers l'avant -> Blender Z en haut, -Y vers l'avant
 racine = bpy.data.objects.new('racine', None); sc.collection.objects.link(racine)

@@ -8,6 +8,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -22,6 +23,7 @@ public final class AtheriaVehicules {
             var joueur = Minecraft.getInstance().player;
             if (joueur != null && Selle.de(joueur) != null) e.setRoll(Mth.wrapDegrees(e.getRoll()) * VUE);
         });
+        if (ModList.get().isLoaded("lambdynlights")) NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> Phares.suivre());
         bus.addListener((FMLClientSetupEvent e) -> {
             if (!ModList.get().isLoaded("entity_model_features")) return;
             try { traben.entity_model_features.EMFAnimationApi.registerAnimationHook(new PoseMotard()); }

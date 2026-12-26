@@ -312,6 +312,8 @@ function routeLancerMeute(joueur) {
   return true
 }
 
+function routeVelo(v) { return String(v.cachedItem.getRegistrationName()).indexOf('atheriavh.velo') == 0 }
+
 function routeNettoyerMeutes(server) {
   var reste = []
   routeEtat.meutes.forEach(m => {
@@ -337,7 +339,7 @@ ServerEvents.tick(event => {
       var siege = joueur.getVehicle()
       if (siege == null || ('' + siege.getType()).indexOf('mts') < 0) return
       var v = routeVehiculeProche(joueur, 12)
-      if (v == null || !v.enginesRunning) return
+      if (v == null || !v.enginesRunning || routeVelo(v)) return   // un vélo n'attire personne
       // un seul bruit par véhicule, pas un par passager ; aucun pour une voiture du rallye (route fermée, et les infectés
       // attirés n'arrivaient qu'après son passage, sur la route des voitures suivantes)
       var id = '' + v.uniqueUUID

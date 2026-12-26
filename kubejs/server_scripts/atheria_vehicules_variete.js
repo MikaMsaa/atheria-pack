@@ -63,8 +63,11 @@ var VVAR_MODELES = {
   'betamontecarlo': ['svmp', 3.6, 1.8, ['amber', 'amber2', 'green', 'green2', 'lblue', 'lblue2', 'black', 'black2', 'red', 'red2', 'sblue', 'sblue2', 'silver', 'silver2', 'white', 'white2', 'yellow', 'yellow2']],
   'ghia': ['svmp', 4.8, 2.0, ['black', 'red', 'darkred', 'blue', 'darkblue', 'tan', 'brown', 'silver', 'steelred', 'teal', 'yellowcream']],
   'quad': ['mtsofficialpack', 2.1, 0.8, ['_white', '_olive', '_green', '_red', '_yellow', '_tan', '_gray', '_orange']],
-  // épaves comme en marche : la moto maison (Mika 26/12)
+  // épaves comme en marche : les deux-roues maison (Mika 26/12)
   'moto_trail': ['atheriavh', 2.2, 0.8, ['_rouge', '_bleu', '_blanc', '_vert', '_noir', '_sable']],
+  'moto_scooter': ['atheriavh', 1.9, 0.8, ['_rouge', '_bleu', '_blanc', '_vert', '_noir', '_sable']],
+  'moto_route': ['atheriavh', 2.2, 0.8, ['_rouge', '_bleu', '_blanc', '_vert', '_noir', '_sable']],
+  'velo': ['atheriavh', 1.9, 0.7, ['_rouge', '_bleu', '_blanc', '_vert', '_noir', '_sable']],
 }
 
 // Poids par classe d'épave et par lieu. « garder » = l'épave maison reste. Un modèle « m:sub1|sub2 » limite les teintes.
@@ -72,15 +75,15 @@ var VVAR_MODELES = {
 var VVAR_SC = 'supercar'
 var VVAR_CHOIX = {
   berline: {
-    ville: { garder: 6, moto_trail: 1, swift: 3, swift3: 3, swiftsedan: 3, swiftgti: 1, swiftcabrio: 1, megane: 3, '480': 2, w201: 3, f30: 2, hbcosmo: 2, t180: 3, flamingo: 2, x8: 3, rangerover: 1, supercar: 0.8 },
-    garage: { garder: 4, moto_trail: 1, betamontecarlo: 3, w201: 2, hbcosmo: 2, '480': 2, t180: 2, f30: 2, supercar: 2.3 },
+    ville: { garder: 6, moto_trail: 1, moto_scooter: 2, moto_route: 0.5, velo: 2, swift: 3, swift3: 3, swiftsedan: 3, swiftgti: 1, swiftcabrio: 1, megane: 3, '480': 2, w201: 3, f30: 2, hbcosmo: 2, t180: 3, flamingo: 2, x8: 3, rangerover: 1, supercar: 0.8 },
+    garage: { garder: 4, moto_trail: 1, moto_scooter: 2, moto_route: 1, betamontecarlo: 3, w201: 2, hbcosmo: 2, '480': 2, t180: 2, f30: 2, supercar: 2.3 },
     police: { garder: 3, x8p: 5, f30: 1 },
     militaire: { garder: 2, kubel: 6, quad: 2 },
     hopital: { garder: 4, megane: 2, t180: 2, swiftsedan: 2, w201: 1 },
-    refugies: { garder: 3, moto_trail: 2, voscarrion: 4, vosexplorer: 4, quad: 2, swift3: 1 },
-    cote: { garder: 4, moto_trail: 2, vosexplorer: 2, swiftcabrio: 2, flamingo: 2, t180: 2, quad: 2, rangerover: 1, supercar: 0.2 },
-    montagne: { garder: 4, moto_trail: 2, rangerover: 4, vosexplorer: 2, kubel: 1, quad: 2, t180: 1 },
-    campagne: { garder: 4, moto_trail: 2, rangerover: 2, vosexplorer: 2, t180: 2, '480': 2, megane: 2, swift: 2, quad: 1, kubel: 1, supercar: 0.2 }
+    refugies: { garder: 3, moto_trail: 2, velo: 3, voscarrion: 4, vosexplorer: 4, quad: 2, swift3: 1 },
+    cote: { garder: 4, moto_trail: 2, moto_scooter: 2, moto_route: 0.5, velo: 2, vosexplorer: 2, swiftcabrio: 2, flamingo: 2, t180: 2, quad: 2, rangerover: 1, supercar: 0.2 },
+    montagne: { garder: 4, moto_trail: 2, moto_route: 0.5, rangerover: 4, vosexplorer: 2, kubel: 1, quad: 2, t180: 1 },
+    campagne: { garder: 4, moto_trail: 2, velo: 1, moto_scooter: 1, rangerover: 2, vosexplorer: 2, t180: 2, '480': 2, megane: 2, swift: 2, quad: 1, kubel: 1, supercar: 0.2 }
   },
   pickup: {
     ville: { garder: 5, campo: 3, campod: 1, campop: 1, citadel: 2, ghia: 1, highwayman: 1, rangerover: 2, transporter: 2 },
@@ -237,7 +240,8 @@ function vvarRemplacer(server, v, choix, id) {
   w.spawnEntity(n)
   n.addPartsPostAddition(null, null)
   vvarEmplacements(n, 'engine').forEach(i => { var pa = n.partsInSlots.get(i); if (pa != null) n.removePart(pa, false, true) })
-  var roues = vvarEmplacements(n, 'ground_'), aOter = 1 + Math.floor(vvarHash(id, 3) * 3)
+  // un deux-roues garde ses roues : sans elles, il s'enfonce à moitié dans le sol. Il ne lui manque que le moteur
+  var roues = choix.pack == 'atheriavh' ? [] : vvarEmplacements(n, 'ground_'), aOter = 1 + Math.floor(vvarHash(id, 3) * 3)
   for (var k = 0; k < aOter && roues.length; k++) {
     var j = Math.floor(vvarHash(id, 4 + k) * roues.length), pa = n.partsInSlots.get(roues[j])
     if (pa != null) n.removePart(pa, false, true)

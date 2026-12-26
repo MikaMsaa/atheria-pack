@@ -1,12 +1,12 @@
-# Objets d'inventaire de la moto : icônes 32 px (rendus détourés), modèles d'objet, noms. Usage : moto_objets.py <assets>
+# Objets d'inventaire des deux-roues : icônes 32 px (rendus détourés), modèles d'objet, noms. Usage : moto_objets.py <assets>
 import json, os, sys
 from PIL import Image
-from moto_trail import VARIANTES
 from moto_json import vehicule, moteur, pneu
+from deux_roues_json import VEHICULES, PIECES
 A = sys.argv[1]; P = f'{A}/atheriavh'; IC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'icones')
 noms = {}
-for sys_, d in (('moto_trail', vehicule), ('moteur_mono', moteur), ('roue_trail', pneu)):
-    gen = 'vehicles' if d is vehicule else 'parts'
+for gen, sys_, d in [('vehicles', 'moto_trail', vehicule), ('parts', 'moteur_mono', moteur), ('parts', 'roue_trail', pneu)] + [
+        (g, n, d) for g, l in (('vehicles', VEHICULES), ('parts', PIECES)) for n, d in l.items()]:
     noms[f'atheriavh.{sys_}.description'] = d['general']['description']
     for e in d['definitions']:
         n = sys_ + e['subName']; noms[f'atheriavh.{n}.name'] = e['name']

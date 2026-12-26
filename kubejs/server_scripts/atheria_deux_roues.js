@@ -5,7 +5,7 @@
 //  - TOUCHÉ EN ROULANT : un gros coup reçu à plus de 18 km/h peut faire tomber (jamais une petite griffure).
 // Se sert des fonctions de atheria_rallye_mts.js. Rien n'est cherché quand personne n'est assis dans un véhicule.
 var DROUES = {
-  modeles: ['moto_trail'],
+  modeles: ['moto_trail', 'moto_scooter', 'moto_route', 'velo'],
   choc: 4.5,          // m/s perdus en un seul tick
   coupVitesse: 5,     // m/s
   coupDegats: 4,
