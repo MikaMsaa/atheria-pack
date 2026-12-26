@@ -3,8 +3,9 @@
 # Version 2 (6/12) : touches de Mika (instance Prism Atheria), sauf ParCool (clic droit pour s'accrocher, demande de Mika du 6/12).
 # Doublons separes (choix de Mika du 6/12) : vision nocturne Fin, lunettes Origine, sac Fracture Point sans touche, zoom cinematique bouton 5 de la souris.
 # Version 3 (19/12, oui de Mika) : vrais conflits regles. Helicoptere : tourner avec les fleches, zooms sans touche ; Interactions sociales et Progres sans touche (P et L a l'helicoptere) ; s'asseoir sur V ; config TaCZ et modules 1-2 du sac sans touche ; ramper (ParCool) sur C au lieu d'Alt (Alt reste aux menus de Create et Rails), lacher le microraptor sur / du pave numerique.
+# Version 4 (26/12) : menu « retirer les plaques » de Fracture Point sans touche. Il prenait U, la touche du tableau de bord des vehicules (phares, moteur) : U ouvrait les plaques au lieu du tableau de bord.
 # Ne changer ces touches pour les joueurs qu'avec l'accord de Mika.
-version=3
+version=4
 key_key.attack:key.mouse.left
 key_key.use:key.mouse.right
 key_key.forward:key.keyboard.w
@@ -293,6 +294,7 @@ key_key.parcool.hide_in_block:key.keyboard.unknown
 key_key.parcool.open_setting_skilltree:key.keyboard.p:ALT
 key_key.parcool.enable:key.keyboard.unknown:CONTROL
 key_key.warborn.open_backpack:key.keyboard.unknown
+key_key.warborn.remove_plate_menu:key.keyboard.unknown
 key_key.warborn.toggle_special_vision:key.keyboard.end
 key_key.warborn.toggle_helmet_top:key.keyboard.home
 key_key.presencefootsteps.settings:key.keyboard.f10
