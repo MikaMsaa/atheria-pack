@@ -123,7 +123,7 @@ def construire():
     for x in (-0.50, 0.10):
         m.boite(I, x, x + 0.40, YS + 0.05, YS + 0.30, ZCR + 0.61, ZCR + 0.62, J)
     m.boite(I, -W + 0.06, W - 0.06, YT - 0.30, YT - 0.02, ZCR + 0.06, ZCR + 0.50, {'*': 'plastique', 'zp': 'portiere'})
-    m.boite(I, -0.80, 0.80, YT - 0.24, YT - 0.02, 3.60, 3.90, {'*': 'plastique', 'yn': 'radio'})   # console de pavillon
+    m.boite(I, -0.80, 0.80, YT - 0.08, YT - 0.02, 3.70, 3.90, {'*': 'plastique', 'yn': 'plastique_gris'})   # console de pavillon
     plafond(m, W - 0.06, YT - 0.02, ZCR + 0.50, 3.58)
     return m, a
 

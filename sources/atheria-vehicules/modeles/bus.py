@@ -91,7 +91,7 @@ def construire():
     # face avant : grand pare-brise, girouette (éteinte, sans texte), calandre, pare-chocs
     m.boite(B, -W + 0.04, W - 0.04, YB, 0.95, ZF - 0.06, ZF, C)
     m.boite('window_avant', -W + 0.06, W - 0.06, 0.95, 2.22, ZF - 0.04, ZF + 0.005, '@verre', sauf=('xp', 'xn', 'yp', 'yn'))
-    m.boite(B, -W + 0.04, W - 0.04, 2.22, YT, ZF - 0.06, ZF, C)
+    m.boite(B, -W + 0.04, W - 0.04, 2.22, YT, ZF - 0.06, ZF, {'*': C, 'zn': 'ciel'})
     m.boite(B, -1.00, 1.00, 2.26, 2.46, ZF, ZF + 0.01, 'noir')                       # girouette
     m.boite(B, -0.02, 0.02, 0.95, 2.22, ZF, ZF + 0.02, 'noir')
     m.boite(B, -0.50, 0.50, 0.56, 0.80, ZF, ZF + 0.015, 'grille_fine')

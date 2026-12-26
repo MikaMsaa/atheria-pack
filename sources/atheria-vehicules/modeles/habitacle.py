@@ -58,7 +58,7 @@ def poste(m, cp, ax, demi, y_sol, z_tablier, tunnel=True, profond=0.30, passager
         m.boite(I, X(-cx - 0.34), X(-cx + 0.18), y_sol + 0.005, y_sol + 0.02, cz - 0.18, zd + 0.02, 'tapis')
     # volant : couronne, trois branches, moyeu ; colonne, cache, commodos
     m.tore('volant', cp, ax, rayon, 0.035, 14, 'caoutchouc')
-    m.prisme('volant', cp, ax, 0.055, 0.05, 8, 'plastique', 'noir')
+    m.prisme('volant', cp, ax, 0.042, 0.05, 8, 'plastique', 'noir')
     e2 = (0, ax[2], -ax[1])
     for ang in (90, 210, 330):
         t = math.radians(ang)
@@ -90,7 +90,7 @@ def plafond(m, xs, yt, zr, zf, retro_z=None):
     """Plafonnier, pare-soleil, rétroviseur intérieur sous un pavillon à yt."""
     m.boite(I, -0.08, 0.08, yt - 0.02, yt, (zr + zf) / 2 - 0.05, (zr + zf) / 2 + 0.05, 'plafonnier')
     for s in (1, -1):
-        m.pente(I, s * 0.10, s * (xs - 0.20), yt - 0.03, yt - 0.01, zf + 0.02, yt - 0.03, yt - 0.01, zf - 0.18, {'*': 'ciel', 'yn': 'plastique_gris'})
+        m.pente(I, s * 0.16, s * (xs - 0.26), yt - 0.016, yt - 0.004, zf + 0.01, yt - 0.016, yt - 0.004, zf - 0.09, {'*': 'ciel', 'yn': 'plastique_gris'})
     if retro_z is not None:
-        m.boite(I, -0.02, 0.02, yt - 0.06, yt, retro_z, retro_z + 0.03, 'noir')
-        m.boite(I, -0.13, 0.13, yt - 0.13, yt - 0.06, retro_z, retro_z + 0.03, {'*': 'noir', 'zn': 'retro'})
+        m.boite(I, -0.012, 0.012, yt - 0.03, yt, retro_z, retro_z + 0.02, 'noir')   # rétro mesuré en jeu : plus grand, il cache la route
+        m.boite(I, -0.09, 0.09, yt - 0.075, yt - 0.03, retro_z, retro_z + 0.02, {'*': 'noir', 'zn': 'retro'})
