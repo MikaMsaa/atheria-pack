@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="Atheria"
+
+[[mods]]
+modId="atheriavh"
+version="4"
+displayName="Atheria - vehicules MTS"
+description='''
+Vehicules faits pour Atheria, dans le style du pack officiel.
+'''
+
+[[mixins]]
+config="atheriavh.mixins.json"
+
+# phares qui éclairent la route (LambDynamicLights appelle cette classe s'il est là)
+[[modproperties.atheriavh."yumi:entrypoints"."lambdynlights:initializer"]]
+value="fr.atheria.vehicules.Phares"
+
+[[dependencies.atheriavh]]
+    modId="mts"
+    type="required"
+    versionRange="[23.0.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.atheriavh]]
+    modId="mtsofficialpack"
+    type="required"
+    versionRange="[29,)"
+    ordering="NONE"
+    side="BOTH"
