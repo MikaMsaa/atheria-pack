@@ -87,7 +87,7 @@ ServerEvents.tick(event => {
         var sec = data.getInt('atheria_dida_vh_sec') + DIDA_VH.periode / 20
         data.putInt('atheria_dida_vh_sec', sec)
         atheriaDidaVh(p, 'monte')
-        if (v.engines.size() > 0 && v.fuelTank != null && v.fuelTank.getFluidLevel() < 1) atheriaDidaVh(p, 'vide')
+        if (v.engines.size() > 0 && !routeVelo(v) && v.fuelTank != null && v.fuelTank.getFluidLevel() < 1) atheriaDidaVh(p, 'vide')
         if (sec >= DIDA_VH.tableauSec) atheriaDidaVh(p, 'tableau')
         if (sec >= DIDA_VH.cleSec) atheriaDidaVh(p, 'cle')
         var vie = v.definition.general.health

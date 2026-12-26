@@ -101,8 +101,10 @@ function vclePrendre(p, v, pourquoi) {
   var server = p.server, e = vcleEtat(server), id = String(v.uniqueUUID), al = vcleAlliance(p)
   if (vcleRallye(server, id)) return
   // plafond par alliance : le plus ancien redevient libre
+  // les vélos se comptent à part : en prendre un ne fait pas perdre sa voiture
+  var velo = routeVelo(v)
   var seul = al == String(p.uuid), max = seul ? VCLE.maxSeul : VCLE.maxParAlliance, rendu = ''
-  var a = Object.keys(e).filter(k => (e[k].a == al || e[k].a == String(p.uuid)) && k != id).sort((x, y) => e[x].d - e[y].d)
+  var a = Object.keys(e).filter(k => (e[k].a == al || e[k].a == String(p.uuid)) && k != id && (String(e[k].n).indexOf('Vélo') == 0) == velo).sort((x, y) => e[x].d - e[y].d)
   while (a.length >= max) { var vieux = a.shift(); rendu = e[vieux].n; delete e[vieux] }
   e[id] = { a: al, an: vcleNomAlliance(p), n: vcleNomVehicule(v), x: Math.round(v.position.x), z: Math.round(v.position.z), d: Date.now(), t: Date.now() }
   vcleEcrire(server)

@@ -137,6 +137,7 @@ function atheriaCacherPseudoPerso() {
 }
 // Le corps complet du joueur passe à travers l'habitacle : la vue vanilla reprend le temps d'un trajet en véhicule.
 var atheriaEnVehicule = false
+var atheriaArmeEnVehicule = false
 var atheriaAideVehicule = {}
 var atheriaRappelAttendu = false
 var ATHERIA_AIDES_VEHICULE = {
@@ -202,7 +203,15 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
   if (joueur == null) return
   var vehicule = joueur.getVehicle()
   var dansMts = vehicule != null && ('' + vehicule.getType()).indexOf('mts') >= 0
+  // arme en main : le rappel des touches s'efface, il recouvrait le compteur de munitions
+  var arme = dansMts && ('' + joueur.getMainHandItem().id) == 'tacz:modern_kinetic_gun'
+  if (dansMts && arme != atheriaArmeEnVehicule) {
+    atheriaArmeEnVehicule = arme
+    if (arme) { try { Java.loadClass('fr.atheria.hud.AtheriaHud').conduite(null) } catch (e) { } }
+    atheriaRappelAttendu = !arme
+  }
   if (dansMts != atheriaEnVehicule) {
+    atheriaArmeEnVehicule = false
     atheriaEnVehicule = dansMts
     atheriaRappelAttendu = dansMts
     if (!dansMts) {
@@ -215,7 +224,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
       console.error('[Atheria vehicule] ' + e)
     }
   }
-  if (atheriaRappelAttendu) {
+  if (atheriaRappelAttendu && !arme) {
     var genre = atheriaGenreVehicule(vehicule)
     if (genre == null) return
     atheriaRappelAttendu = false
