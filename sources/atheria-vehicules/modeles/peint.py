@@ -310,6 +310,39 @@ class Peintre:
 
     def t_tole_int(self, r): return self.plat((150, 150, 146), 4, 'ti', 6)
 
+    # ---------- deux-roues ----------
+    def t_selle(self, r):
+        im = self.plat((40, 38, 38), 4, 'selle'); d = ImageDraw.Draw(im)
+        for y in range(3, T, 7): d.line([(0, y), (T, y)], fill=(28, 27, 27))
+        d.line([(3, 0), (3, T)], fill=(86, 80, 72)); d.line([(T - 4, 0), (T - 4, T)], fill=(86, 80, 72))
+        return im
+
+    def t_pneu(self, r):
+        im = self.plat((34, 33, 32), 4, 'pneu'); d = ImageDraw.Draw(im)
+        for y in range(0, T, 4): d.line([(0, y), (T, y)], fill=(22, 22, 22))
+        for _ in range(26): d.point((r.randrange(T), r.randrange(T)), fill=(92, 76, 56))
+        return im
+
+    def t_chaine(self, r):
+        im = self.plat((66, 62, 58), 5, 'chaine'); d = ImageDraw.Draw(im)
+        for x in range(0, T, 4): d.rectangle([x, 8, x + 1, T - 9], fill=(28, 27, 26))
+        return im
+
+    def t_ressort(self, r):
+        im = self.plat((30, 30, 32), 3, 'ressort'); d = ImageDraw.Draw(im)
+        for y in range(0, T, 6): d.rectangle([0, y, T, y + 2], fill=(168, 60, 40))
+        return im
+
+    def t_alu(self, r):
+        im = self.plat((146, 146, 142), 6, 'alu', 8); d = ImageDraw.Draw(im)
+        for _ in range(4): d.point((r.randrange(T), r.randrange(T)), fill=(92, 84, 74))
+        return im
+
+    def t_ailettes(self, r):
+        im = self.plat((112, 112, 110), 4, 'ail'); d = ImageDraw.Draw(im)
+        for y in range(1, T, 4): d.rectangle([0, y, T, y + 1], fill=(40, 40, 40))
+        return im
+
     def t_medical(self, r):
         im = self.plat((200, 202, 198), 3, 'med'); d = ImageDraw.Draw(im)
         d.rectangle([0, 0, T - 1, T - 1], outline=(150, 150, 146))

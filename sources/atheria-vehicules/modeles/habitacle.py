@@ -23,6 +23,7 @@ def poste(m, cp, ax, demi, y_sol, z_tablier, tunnel=True, profond=0.30, passager
     m.boite(I, -demi, demi, y_sol + 0.12, yb, zd + 0.10, zf, 'tableau')
     # compteurs sous casquette
     m.boite(I, X(cx - 0.22), X(cx + 0.22), yh - 0.16, yh - 0.01, zd - 0.02, zd, {'*': 'tableau', 'zn': 'compteurs'})
+    m.boite('&compteurs', X(cx - 0.215), X(cx + 0.215), yh - 0.155, yh - 0.015, zd - 0.022, zd - 0.021, {'zn': 'compteurs'})   # éclairé avec les phares
     m.pente(I, X(cx - 0.24), X(cx + 0.24), yh - 0.01, yh + 0.02, zd - 0.06, yh - 0.01, yh + 0.05, zd + 0.08, 'tableau_haut')
     for x in (cx - 0.24, cx + 0.22):
         m.boite(I, X(x), X(x + 0.02), yh - 0.16, yh + 0.02, zd - 0.06, zd, 'tableau')

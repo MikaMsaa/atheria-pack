@@ -142,6 +142,9 @@ def vise(pos, cible, lens=35):
 for v in vues:
     toit = []
     if v == 'ext': vise(ctr + Vector((-taille * 0.55, taille * 0.75, taille * 0.32)), ctr, 40)
+    elif v == 'icone':   # objet d'inventaire : fond transparent, trois quarts avant
+        sol.hide_render = True; sc.render.film_transparent = True; sc.render.resolution_x = sc.render.resolution_y = 256; sc.cycles.samples = 16
+        vise(ctr + Vector((taille * 1.3, taille * 0.55, taille * 0.35)), ctr, 48)
     elif v == 'cote': vise(ctr + Vector((taille * 1.05, 0, taille * 0.08)), ctr, 40)
     elif v == 'arr': vise(ctr + Vector((taille * 0.55, -taille * 0.75, taille * 0.32)), ctr, 40)
     elif v == 'int':
