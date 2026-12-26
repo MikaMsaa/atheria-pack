@@ -4,5 +4,5 @@ Presque deux fois plus haut qu'un saut normal. Avec [le rebord](parcool:actions/
 
 ## Comment faire
 
-1. Maintiens <key name="key.sneak"/> pour charger
+1. Maintiens <key name="key.sneak"/> pour charger, même en marchant
 2. Saute

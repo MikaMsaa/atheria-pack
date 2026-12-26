@@ -82,11 +82,14 @@ function atheriaMenuPause(event) {
   var guide = Button.builder(Texte.literal('Guide'), b => atheriaOuvrirGuide(null)).bounds(0, 0, 98, 20).build()
   var carnet = Button.builder(Texte.literal('Carnet'), b => atheriaOuvrirCarnet()).bounds(0, 0, 98, 20).build()
   var apparence = Button.builder(Texte.literal('Apparence'), b => atheriaOuvrirApparence(ecran)).bounds(0, 0, 98, 20).build()
-  event.addListener(guide); event.addListener(carnet); event.addListener(apparence)
+  // Mode paisible (Mika 26/12 : « un bouton dédié dans le menu ») : le serveur répond en ouvrant l'écran
+  var paisible = Button.builder(Texte.literal('Mode paisible'), b => { Client.setScreen(null); Client.player.connection.sendCommand('paisible ecran') }).bounds(0, 0, 98, 20).build()
+  event.addListener(guide); event.addListener(carnet); event.addListener(apparence); event.addListener(paisible)
   placer(guide, 0, 1); placer(carnet, 1, 1); placer(apparence, 0, 2)
   if (garde["'menu.options'"]) placer(garde["'menu.options'"], 1, 2)
   var quitter = garde["'menu.returnToMenu'"] || garde["'menu.disconnect'"]
-  if (quitter) placer(quitter, 0, 3, true)
+  placer(paisible, 0, 3, true)
+  if (quitter) placer(quitter, 0, 4, true)
 }
 
 // Priorité la plus basse : Create ajoute son bouton pendant ce même événement

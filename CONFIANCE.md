@@ -82,6 +82,8 @@ Pour couper la mise à jour : crée un fichier vide `atheria-maj.desactive` dans
 | `atheria-vehicules` | véhicules de l'île |
 | `atheria-emf-fix` | corrige des animations (client seulement) |
 | `atheria_icone` | met l'icône d'Atheria sur la fenêtre dès le début du chargement (client seulement) |
+| `atheria_ambiance` | donne au jeu sans shader la même ambiance qu'avec (client seulement) |
+| `atheria_parcours` | corrige des figures de ParCool et retire la fenêtre de partage de données d'Essential : le partage reste coupé (client seulement) |
 | `atheria_admin` | outils de construction et de modération **réservés aux admins** (op) ; pour un joueur normal, il ne fait rien |
 
 Aucun de ces mods n'envoie quoi que ce soit sur internet. Seul l'installateur se connecte, et seulement à GitHub

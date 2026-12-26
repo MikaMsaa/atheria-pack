@@ -1832,7 +1832,7 @@ hash = "1f4f47046830aab30d5ad86f56e6d73a7e44f1660cac7393e6bf64174f3ada53"
 
 [[files]]
 file = "config/mtscraftingoverrides.json"
-hash = "9ac4486587afaa53bb2d35dd5fda6cda1516992e8bb970e13730110c7a8a9ef8"
+hash = "801d511cb5c7b10682497ac56a1f1d4799b3d83cb10919c663d791a5fc6ac0c7"
 
 [[files]]
 file = "config/naturescompass-client.toml"
@@ -1962,7 +1962,7 @@ hash = "390cb983090cdc5ba9013c0551fcde8ecf579040f970e33de5ecfc500841cb7f"
 
 [[files]]
 file = "config/sophisticatedbackpacks-server.toml"
-hash = "fa0948d11cde985637e86f4d6f1bd8a95bc0119d3b6f63bb2022c24744beeb90"
+hash = "4c5b5deb0fce06644eb42a223e3f9adbc93ba33053100d8b46f36385f0115092"
 
 [[files]]
 file = "config/sophisticatedcore-client.toml"
@@ -3523,19 +3523,23 @@ hash = "b9c2035400f0b5c5653892666ba60ea2e60f922d3ee9e5e3567fecd326ac981d"
 
 [[files]]
 file = "kubejs/assets/atheria/guide/guide.json"
-hash = "135eb1f685f8df2d6b30799b88e9ff1d04822f06ca547a5179c5381c89e916c3"
+hash = "6f2b240d09c4ae8b841a7e2490e37747d359d3b8a5f3c8fac98c7aaafa89c624"
 
 [[files]]
 file = "kubejs/assets/atheria/lang/en_us.json"
-hash = "2c2abf7f74cb9be3af1a96c245ae8311e51c73511db0ef1f84fe43155d0d84a0"
+hash = "623cce57c141bddb2e73222076fbcad338a4cdb316da3facb34ebcce6e80af72"
 
 [[files]]
 file = "kubejs/assets/atheria/lang/fr_fr.json"
-hash = "b5a14fe21c1dfa05f48e38780df1f2f0ef202f434b08b320b9c7866a8abefc2a"
+hash = "ddf609772ab490a1e0f0b89b0c61f27aa2c51c760ab22231b258feae97d9dd0c"
 
 [[files]]
 file = "kubejs/assets/atheria/sidebar_buttons/avantpostes.json"
 hash = "14c7912e054ffb20c978681fec454816804d7e9d3ac5758f8aa5277f30ada118"
+
+[[files]]
+file = "kubejs/assets/atheria/sidebar_buttons/base.json"
+hash = "629631a21fe06bc0a49fab2620eefc323442f015f31288ded51cf66d4da0998a"
 
 [[files]]
 file = "kubejs/assets/atheria/sidebar_buttons/carnet.json"
@@ -3560,6 +3564,10 @@ hash = "0384203c2a8d4fac7fef36db9199b7d0d8e73218fd17d978daba5d93fa78578b"
 [[files]]
 file = "kubejs/assets/atheria/sidebar_buttons/objets_perdus.json"
 hash = "2a71d4f36ea2f3187b0acac7c6d84ee69f69f48c9e079b75f1805e40b6985f25"
+
+[[files]]
+file = "kubejs/assets/atheria/sidebar_buttons/paisible.json"
+hash = "29b1ebfe0a4adff79985956770ca72d70c81307d469bd746a5ec1cb2dc492425"
 
 [[files]]
 file = "kubejs/assets/atheria/sidebar_buttons/semaine.json"
@@ -4918,6 +4926,10 @@ file = "kubejs/assets/atheria/textures/gui/boutons/avantpostes.png"
 hash = "9468dbec7334b86322d2f203b78d2cc7b7e0f22b4d87dee36f69ffe428b442dd"
 
 [[files]]
+file = "kubejs/assets/atheria/textures/gui/boutons/base.png"
+hash = "d18ef065cae129dd67f6a12ad528c0a0f3294a2cb01822e88ddb42e21d703e64"
+
+[[files]]
 file = "kubejs/assets/atheria/textures/gui/boutons/carnet.png"
 hash = "cce09d1c69880647b14836c325f3a98edef8d35a1d2bb4a2bf69e0d13fd93594"
 
@@ -4942,6 +4954,10 @@ file = "kubejs/assets/atheria/textures/gui/boutons/objets_perdus.png"
 hash = "f150a7a302dc357f186d080cb86140ad85f56a9e47c336e186fd330eafabf1f1"
 
 [[files]]
+file = "kubejs/assets/atheria/textures/gui/boutons/paisible.png"
+hash = "7f28ff4fc398d4f7ba1c4034eb46bce5aa72af8745371bed36777d7ce7154a40"
+
+[[files]]
 file = "kubejs/assets/atheria/textures/gui/boutons/semaine.png"
 hash = "d7113f94d33a6ea2467c048d113dc62810576aa39e18eecff66185a5dd151ecc"
 
@@ -4952,6 +4968,10 @@ hash = "ef2c81423f198ec071caa2061baa7c3ba11b16c9a79f9239229bb029fc106605"
 [[files]]
 file = "kubejs/assets/atheria/textures/gui/fond_menu.png"
 hash = "baaf444a55af09eb2b263cf50251b47d7e4cf8de0280aa642d6a525ff45e172a"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/gui/guide/avantpostes.png"
+hash = "e9b5b9315f92eebb741323011865d6a22e015b9492bb7ae1741ec743240d683a"
 
 [[files]]
 file = "kubejs/assets/atheria/textures/gui/guide/barre_rang1.png"
@@ -4966,8 +4986,24 @@ file = "kubejs/assets/atheria/textures/gui/guide/barre_rang3.png"
 hash = "f2cbb8c9c0fd83db31a43cbbcf1ee05b96147e8531418376344a368865564335"
 
 [[files]]
+file = "kubejs/assets/atheria/textures/gui/guide/barre_rang4.png"
+hash = "7f3b2540be034316ceebbcc1e333b595269f50e62afc9954fa4ea05516693317"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/gui/guide/base.png"
+hash = "d3e9b7b520b4dc894167c627b40e4e5c9b3476055a75c42d057cb55b5fade20d"
+
+[[files]]
 file = "kubejs/assets/atheria/textures/gui/guide/grotte-glace.png"
 hash = "776437e9bccc43845a78de136b37385f6f98849e029ce2b53d454ea166f523e1"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/gui/guide/largages.png"
+hash = "f7d400938dfb6cba9b69556d9112746839f9afedb28f9b380e5509b70666d16f"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/gui/guide/paisible.png"
+hash = "910a97d4d602b42f662a76619ec22ec403b0c732ef89b450bd26799004bde1e9"
 
 [[files]]
 file = "kubejs/assets/atheria/textures/gui/sprites/menu_apparence.png"
@@ -5356,6 +5392,14 @@ hash = "2ced76d3a1be45f300d7da8dfef4a0507bb379a8538d3d900c7f4e8d482b5c58"
 [[files]]
 file = "kubejs/assets/atheria/textures/item/photo_identite.png"
 hash = "c7c031f075b807154f839d6c63c895f32ecbc93094e090c15ef0973068ab56e4"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/item/piece_course.png"
+hash = "6adf314784e466d2ca2fe95871b091b6ded057d7b451f93ab7e6c0f29d9742d6"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/item/piece_sport.png"
+hash = "06c8f4799251e0df6f24ed9e42f977689901a29afe4c3d7906cfde9638d4db4e"
 
 [[files]]
 file = "kubejs/assets/atheria/textures/item/pieces_vehicule.png"
@@ -6252,7 +6296,7 @@ hash = "f3b36ff63bd8851696561708ce2c0a84f6570822f54909fcbc437b0ca189d5d1"
 
 [[files]]
 file = "kubejs/assets/parcool/parcool_guide/fr_fr/actions/charge_jump.md"
-hash = "f36bd2034a5d9db53436874f5b03aa4c332f49e71a383527be331b9ed34c20ec"
+hash = "5cc8bbb22ace3d69d4363cef5d16a330f535a298f9012dc8af9a26f124ceaad0"
 
 [[files]]
 file = "kubejs/assets/parcool/parcool_guide/fr_fr/actions/climb_up.md"
@@ -6292,7 +6336,7 @@ hash = "5372f6c0b6a02d61e1a4d0eac8084c8edf22c242ab1331b105d997da620af7f9"
 
 [[files]]
 file = "kubejs/assets/parcool/parcool_guide/fr_fr/actions/hide_in_block.md"
-hash = "c8ca99f8a44c3065ad75142ac837f5968110623fcb29b93f23a9d1390d846797"
+hash = "38e531205733558e83c9ddf8a279ce37fe86349e697bf0ec0839bdb8294ceac5"
 
 [[files]]
 file = "kubejs/assets/parcool/parcool_guide/fr_fr/actions/horizontal_wall_run.md"
@@ -6636,7 +6680,7 @@ hash = "9f09e51c356ffb2de9a90b174e2430558dc2e528ffca83f92a2034d67c20aa87"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_menu.js"
-hash = "3a572dce48c43bee13ea0f20650fa2875fc550f7b39128ff5e38a3bd11489b1d"
+hash = "59c9e071069b2039a3e9df31fa837b9b004fb84f44f1493d03867780ba8a6afc"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_portage.js"
@@ -6685,6 +6729,10 @@ hash = "a2cb7f32fb2346dc8a23a8e929f8c5693d143021c879f1e0020cae1fc3f6b5cd"
 [[files]]
 file = "kubejs/client_scripts/atheria_touches_contenu.js"
 hash = "337cf79ea59641f43b0ed4f58ff3f6fa31cd190a6b6cf2750b581f119c4f8a3e"
+
+[[files]]
+file = "kubejs/client_scripts/atheria_vehicules_rares.js"
+hash = "fc6193f986ad40e5540b6c15b371b8e4455b28ca2c01134b8fef0bdc2286f963"
 
 [[files]]
 file = "kubejs/client_scripts/main.js"
@@ -17423,6 +17471,10 @@ file = "kubejs/startup_scripts/atheria_saison.js"
 hash = "e669c5afc657882fe26f502bb7dd02722c07fdd54c666dba1b65b900de21079b"
 
 [[files]]
+file = "kubejs/startup_scripts/atheria_vehicules_rares.js"
+hash = "0a481624e58f52296d9d0414b816e986fc254756e314ffe93527f20c2b1752b6"
+
+[[files]]
 file = "kubejs/startup_scripts/atheria_zamani_objets.js"
 hash = "2d545d37146fb2047c72b5c36134abe828de72314c23401f3324796d395487d1"
 
@@ -17491,8 +17543,8 @@ file = "mods/atheria-recit.jar"
 hash = "ee2dd396bfd0d6f49d49c92454898a6b916a3f1faa8335edfae3f8d022ac88da"
 
 [[files]]
-file = "mods/atheria-vehicules-10.jar"
-hash = "fb2b54601439318e35af12df581176d355623878f71244f83d8876d46287c600"
+file = "mods/atheria-vehicules-10.1.jar"
+hash = "743507facd7410d58890fd3d067e8e820ef5b904b72a7a60971bb29b25bb4190"
 
 [[files]]
 file = "mods/atheria_accueil-1.0.16.jar"
@@ -17519,12 +17571,16 @@ file = "mods/atheria_garde-1.0.1.jar"
 hash = "393d88d81fb876ccfd519e41a4893b55dff176d0e1f115114a8ae1f10a992f3d"
 
 [[files]]
-file = "mods/atheria_hud-1.1.32.jar"
-hash = "e0a916fc632c8693c3b3b4922b6f7a5ef96a808ed91e5f99367b6a97d3d3336b"
+file = "mods/atheria_hud-1.1.34.jar"
+hash = "2ae0245dbadab2c4772ef53e1ed6322bca95e66a523561d2ce1e1190252cd0c3"
 
 [[files]]
 file = "mods/atheria_icone-1.0.0.jar"
 hash = "6d8c5ab62a109ed9eaf53b0f4a203725366ec7516f23da1864e0bbbb7661a7df"
+
+[[files]]
+file = "mods/atheria_parcours-1.0.0.jar"
+hash = "1f6375764fb468d4ff38d92259d1d6196a8fe962aa6524423b1400fe895fc914"
 
 [[files]]
 file = "mods/atheria_reglages-1.0.25.jar"
