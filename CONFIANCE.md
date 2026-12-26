@@ -23,13 +23,14 @@ SHA-256 est listée dans [`index.toml`](index.toml) : tu peux la comparer avec c
 2. s'il a changé, il vérifie la **signature de Mika** ([`atheria-signature.txt`](atheria-signature.txt), voir plus bas).
    Sans signature valide, la mise à jour est refusée et le jeu démarre avec tes fichiers actuels ;
 3. il ouvre la fenêtre « Atheria » (bordereau de ravitaillement), avec les nouveautés de la version ;
-4. cette fenêtre lance **packwiz-installer 0.5.14**, un outil libre ([code source](https://github.com/packwiz/packwiz-installer)).
+4. elle télécharge seulement ce qui a changé et montre les Mo reçus, la vitesse et le temps restant. Chaque fichier doit
+   porter l'empreinte de la liste signée ([`index.toml`](index.toml)) : un fichier différent est jeté. Ton jeu ne change
+   que quand tout est reçu et vérifié. Si la connexion coupe, elle réessaie toute seule et reprend là où elle s'était
+   arrêtée, même si tu as fermé le jeu entre-temps ;
+5. elle lance ensuite **packwiz-installer 0.5.14**, un outil libre ([code source](https://github.com/packwiz/packwiz-installer)),
+   qui recontrôle tous les fichiers, retire ceux qui ne sont plus dans le pack et prend les quelques mods de CurseForge.
    Sa version est figée : l'outil est livré dans `atheria-maj.jar` et son empreinte est vérifiée avant chaque
-   lancement. Rien d'exécutable n'est téléchargé en dehors des fichiers du pack ;
-5. packwiz télécharge seulement ce qui a changé et vérifie l'empreinte de chaque fichier
-   (liste complète dans [`index.toml`](index.toml)). Un fichier dont l'empreinte ne correspond pas est refusé.
-   Si un site demande d'attendre (trop de téléchargements à la fois) ou si la connexion coupe, il réessaie tout seul
-   deux fois, et reprend là où il s'était arrêté.
+   lancement. Rien d'exécutable n'est téléchargé en dehors des fichiers du pack.
 
 6. si ton lanceur donne au jeu moins de mémoire que le pack n'en demande (5120 Mo sur un PC de 13 Go ou plus), il relance
    le jeu tout de suite avec la bonne valeur, avant le chargement des mods (quelques secondes, au lieu d'un second
@@ -73,7 +74,7 @@ Pour couper la mise à jour : crée un fichier vide `atheria-maj.desactive` dans
 
 | Fichier | Ce qu'il fait |
 |---|---|
-| `atheria-maj.jar` | l'installateur décrit plus haut |
+| `atheria-maj.jar` | l'installateur décrit plus haut ; il attend aussi que la fenêtre de chargement soit prête avant de lancer la suite (évite un plantage rare au démarrage) |
 | `atheria_reglages` | règle les graphismes selon ton PC (voir plus bas) |
 | `atheria_hud` | l'interface d'Atheria : quêtes, carte, radio, écran de mort, outil `/bug` |
 | `atheria-recit` | cinématiques et dialogues des personnages |
@@ -83,7 +84,7 @@ Pour couper la mise à jour : crée un fichier vide `atheria-maj.desactive` dans
 | `atheria-emf-fix` | corrige des animations (client seulement) |
 | `atheria_icone` | met l'icône d'Atheria sur la fenêtre dès le début du chargement (client seulement) |
 | `atheria_ambiance` | donne au jeu sans shader la même ambiance qu'avec (client seulement) |
-| `atheria_parcours` | corrige des figures de ParCool, retire la fenêtre de partage de données d'Essential (le partage reste coupé) et affiche « Atheria Zombie Edition » sur ton Discord (client seulement) |
+| `atheria_parcours` | corrige des figures de ParCool, garde la vue stable quand un menu s'ouvre, retire la fenêtre de partage de données d'Essential (le partage reste coupé) et affiche « Atheria Zombie Edition » sur ton Discord (client seulement) |
 | `atheria_admin` | outils de construction et de modération **réservés aux admins** (op) ; pour un joueur normal, il ne fait rien |
 
 Aucun de ces mods n'envoie quoi que ce soit sur internet. Seul l'installateur se connecte, et seulement à GitHub
