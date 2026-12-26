@@ -19,23 +19,24 @@
 {"t":"p","texte":"Une barre de soif s'ajoute à la faim. Quand elle est vide, tu perds de la vie. L'eau d'une rivière peut te rendre malade : fais-la d'abord bouillir sur un feu de camp. Une gourde se remplit et se transporte."},
 {"t":"p","texte":"La nourriture finit par pourrir : mange d'abord le plus frais, et garde les conserves pour les longues expéditions."},
 {"t":"titre","texte":"Le jour et la nuit"},
-{"t":"p","texte":"La nuit, les infectés sont plus nombreux, et certaines lunes annoncent pire encore. Une horde finit toujours par venir : prépare des murs solides et un endroit où te replier."},
+{"t":"p","texte":"La nuit, les infectés sont plus nombreux, et une horde peut te tomber dessus sans prévenir longtemps : prépare des murs solides et un endroit où te replier. Voir le chapitre Ta base."},
 {"t":"titre","texte":"La vue à l'épaule"},
 {"t":"touches","lignes":[
 ["@key.togglePerspective","Changer de vue"],
 ["@key.shouldersurfing.swap_shoulder","Passer à l'autre épaule"],
 ["@key.cinematiczoom.zoom","Zoom cinématique (maintenir)"]]},
 {"t":"titre","texte":"Si tu meurs"},
-{"t":"p","texte":"Tes affaires restent sur ton corps : retourne les chercher, il reste en place une heure. Les autres joueurs peuvent te relever avant cela, voir le chapitre Soins."},
+{"t":"p","texte":"Tes affaires restent sur ton corps pendant 4 h. Retourne vite les chercher : après 30 min, les autres joueurs peuvent aussi l'ouvrir. Les autres joueurs peuvent te relever avant cela, voir le chapitre Soins."},
 {"t":"titre","texte":"Les icônes de l'inventaire"},
 {"t":"p","texte":"En haut à gauche de ton inventaire, une grille d'icônes ouvre tes outils en un clic. Chaque rangée a son thème."},
 {"t":"image","tex":"atheria:textures/gui/guide/barre_rang1.png","l":288,"h":72,"largeur":96,"legende":"Mon aventure : quêtes, carnet de survie, carte de l'île, lieux découverts."},
 {"t":"image","tex":"atheria:textures/gui/guide/barre_rang2.png","l":288,"h":72,"largeur":96,"legende":"Sur l'île : contrats du jour, cette semaine, tableau d'honneur, avant-postes."},
 {"t":"image","tex":"atheria:textures/gui/guide/barre_rang3.png","l":288,"h":72,"largeur":96,"legende":"Moi et mon alliance : mon alliance, mes titres, objets de quête perdus."},
+{"t":"image","tex":"atheria:textures/gui/guide/barre_rang4.png","l":288,"h":72,"largeur":96,"legende":"Chez toi : ta base et ce qui lui manque, le mode paisible."},
 {"t":"astuce","texte":"Passe la souris sur la grille : une fiche donne le nom et le rôle de chaque icône. Clique un nom pour l'ouvrir."}
 ]},
 
-{"id":"touches","titre":"Toutes les touches","icone":"minecraft:tripwire_hook",
+{"id":"touches","titre":"Les touches","icone":"minecraft:tripwire_hook",
 "resume":[
 {"t":"titre","texte":"Les réflexes en situation d'urgence"},
 {"t":"touches","lignes":[
@@ -90,6 +91,159 @@
 ["@key.ponder.ponder","Sur un objet : son tutoriel animé (maintenir)"],
 ["F4","Ce guide"]]},
 {"t":"astuce","texte":"Dans un véhicule, Immersive Vehicles lit le clavier lui-même : les touches du chapitre Véhicules sont fixes et ne servent qu'une fois assis."}
+]},
+
+{"id":"base","titre":"Ta base","icone":"minecraft:red_bed",
+"resume":[
+{"t":"titre","texte":"Ta base, c'est là où tu dors"},
+{"t":"image","tex":"atheria:textures/gui/guide/base.png","l":960,"h":540},
+{"t":"p","texte":"Dors dans un lit ou un sac de couchage : l'endroit devient ta base. Ce que tu poses à moins de 12 blocs du lit la fait monter de niveau, tout seul."},
+{"t":"materiaux","titre":"1. Abri : un lit","items":[["minecraft:red_bed",1]]},
+{"t":"p","texte":"Tu as moins faim."},
+{"t":"materiaux","titre":"2. Campement : 4 rangements, 1 feu","items":[["minecraft:barrel",4],["minecraft:campfire",1]]},
+{"t":"p","texte":"Tu as aussi moins soif, et tu guéris tout seul."},
+{"t":"materiaux","titre":"3. Refuge : 8 cultures, de l'eau","items":[["minecraft:wheat",8],["minecraft:cauldron",1],["atheria:bidon_essence",1]]},
+{"t":"p","texte":"Tout est plus fort, mais il faut de l'essence."},
+{"t":"materiaux","titre":"4. Bastion : 24 défenses, 6 lampes","items":[["minecraft:oak_fence",24],["minecraft:lantern",6]]},
+{"t":"p","texte":"Barrières, murets ou barbelés. Les raids repoussés paient plus."},
+{"t":"astuce","texte":"L'icône en forme de maison, dans ton inventaire, montre ton niveau et ce qu'il te manque pour le suivant."}
+],
+"detail":[
+{"t":"titre","texte":"Tes bonus, à moins de 32 blocs du lit"},
+{"t":"materiaux","titre":"Faim","items":[["minecraft:cooked_beef",1]]},
+{"t":"p","texte":"25 % de moins dès l'Abri, 40 % au Campement, 50 % ensuite."},
+{"t":"materiaux","titre":"Soif","items":[["minecraft:potion",1]]},
+{"t":"p","texte":"25 % de moins au Campement, 40 % ensuite."},
+{"t":"materiaux","titre":"Soin","items":[["minecraft:golden_apple",1]]},
+{"t":"p","texte":"Un demi-cœur toutes les 30 s au Campement, toutes les 20 s ensuite, hors combat."},
+{"t":"titre","texte":"3 blocs utiles à côté du lit"},
+{"t":"materiaux","titre":"Alambic","items":[["minecraft:brewing_stand",1]]},
+{"t":"p","texte":"Tu guéris 2 fois plus vite."},
+{"t":"materiaux","titre":"Enclume","items":[["minecraft:anvil",1]]},
+{"t":"p","texte":"Ton armure et l'objet dans ta main se réparent doucement."},
+{"t":"materiaux","titre":"Cloche","items":[["minecraft:bell",1]]},
+{"t":"p","texte":"Elle sonne 1 min avant un raid et dit d'où il arrive."},
+{"t":"titre","texte":"L'essence"},
+{"t":"p","texte":"À partir du Refuge, range un bidon d'essence dans un coffre de la base : il dure 4 jours. Le premier est offert. Sans essence, tu gardes les bonus d'un Campement et rien n'est détruit."},
+{"t":"titre","texte":"Les raids"},
+{"t":"p","texte":"La nuit, à partir du Campement, des infectés peuvent attaquer ta base en 2 vagues : au plus une fois toutes les 48 h, et jamais quand personne n'est là. Tu as 6 min pour les abattre et gagner des bons."},
+{"t":"p","texte":"Ils cassent les barrières, les murets et les barbelés, jamais les murs. Remets les défenses après l'attaque."},
+{"t":"titre","texte":"Les hordes"},
+{"t":"p","texte":"Une horde peut aussi te chercher là où tu es, surtout la nuit. Tu es prévenu 20 s avant : 3 vagues en 2 min. Mets-toi à l'abri ou bats-toi en hauteur."},
+{"t":"titre","texte":"Fermer ton terrain aux autres joueurs"},
+{"t":"p","texte":"Ouvre la carte du monde, fais un clic droit sur ton terrain, puis Revendiquer. Tu as 25 carrés de 16 blocs. Les autres joueurs ne peuvent plus rien y casser ni ouvrir. Tes alliés, si."},
+{"t":"touches","lignes":[
+["@gui.xaero_open_map","Carte du monde"]]},
+{"t":"astuce","texte":"En mode paisible, ta base est fermée toute seule. Vois le chapitre Entre joueurs."},
+{"t":"titre","texte":"À plusieurs"},
+{"t":"p","texte":"Près du lit d'un allié, tu profites de sa base si elle est meilleure que la tienne."}
+]},
+
+{"id":"joueurs","titre":"Entre joueurs","icone":"minecraft:player_head",
+"resume":[
+{"t":"titre","texte":"Quand peuvent-ils te blesser ?"},
+{"t":"materiaux","titre":"Tes 3 premières heures","items":[["minecraft:clock",3]]},
+{"t":"p","texte":"Aucun joueur ne peut te blesser, et toi non plus tu ne peux pas les attaquer."},
+{"t":"materiaux","titre":"Après une mort","items":[["minecraft:shield",1]]},
+{"t":"p","texte":"1 min de bouclier. Il tombe si tu attaques. Les infectés, eux, te blessent."},
+{"t":"materiaux","titre":"Lieux protégés","items":[["minecraft:oak_door",1]]},
+{"t":"p","texte":"Au hameau et devant la porte du district, pas de combat."},
+{"t":"materiaux","titre":"Partout ailleurs : oui. Méfie-toi.","items":[["minecraft:iron_sword",1]]},
+{"t":"titre","texte":"Tu ne veux pas te battre ?"},
+{"t":"p","texte":"Choisis le mode paisible : bouton dans le menu Échap, ou bouclier vert dans l'inventaire. Aucun joueur ne te blesse, ta base est fermée, et tu ne blesses personne."},
+{"t":"image","tex":"atheria:textures/gui/guide/paisible.png","l":960,"h":540}
+],
+"detail":[
+{"t":"titre","texte":"Le mode paisible"},
+{"t":"p","texte":"Ton choix tient 24 h au moins. Il ne te protège pas des infectés, ni près d'un avant-poste ou d'une caisse larguée. L'écran explique tout."},
+{"t":"titre","texte":"Ton corps après la mort"},
+{"t":"p","texte":"Pendant 30 min, toi seul peux ouvrir ton corps. Ensuite, tout le monde peut se servir. Il disparaît au bout de 4 h."},
+{"t":"titre","texte":"Ton véhicule"},
+{"t":"p","texte":"Une voiture que tu répares ou que tu conduis en premier est à toi et à ton alliance. Un voleur peut la démarrer sans clé en 25 s, mais ça fait du bruit et tu es prévenu. Gare-la dans ta base."},
+{"t":"titre","texte":"Tueur recherché"},
+{"t":"p","texte":"3 joueurs tués en 24 h, et ta tête est mise à prix pendant 2 h : la radio dit où tu es. Celui qui t'abat touche la prime."},
+{"t":"titre","texte":"Une alliance"},
+{"t":"p","texte":"Vous pouvez être 4 au plus. Crée la tienne avec l'icône Mon alliance de l'inventaire. Vous partagez vos bases, vos véhicules et vos avant-postes."}
+]},
+
+{"id":"avantpostes","titre":"Avant-postes","icone":"minecraft:white_banner",
+"resume":[
+{"t":"titre","texte":"5 lieux à prendre et à garder"},
+{"t":"image","tex":"atheria:textures/gui/guide/avantpostes.png","l":960,"h":540},
+{"t":"p","texte":"Un avant-poste se voit de loin : une colonne de lumière monte dans le ciel. Blanche, il est libre. En couleur, une alliance le tient. Seul, tu peux aussi en prendre un."},
+{"t":"p","texte":"1. Suis la colonne de lumière."},
+{"t":"p","texte":"2. Reste 3 min dans le cercle au sol : une barre avance en haut de l'écran. Si un adversaire entre, tout s'arrête."},
+{"t":"p","texte":"3. La lumière prend ta couleur : il est à toi."},
+{"t":"p","texte":"4. Reviens vider le tonneau au pied de la lumière."},
+{"t":"astuce","texte":"Le tonneau n'est pas fermé : n'importe qui peut le vider avant toi. Passe souvent."}
+],
+"detail":[
+{"t":"titre","texte":"Ce que donne chaque lieu"},
+{"t":"p","texte":"Chaque avant-poste met 2 bons par heure et par membre dans son tonneau, 30 au plus. Chacun a en plus son avantage."},
+{"t":"materiaux","titre":"Station Total","items":[["atheria:bidon_essence",1]]},
+{"t":"p","texte":"Un bidon d'essence toutes les 2 h."},
+{"t":"materiaux","titre":"Kawéni","items":[["minecraft:iron_sword",1]]},
+{"t":"p","texte":"Du butin militaire toutes les 3 h."},
+{"t":"materiaux","titre":"Dembéni","items":[["firstaid:bandage",1]]},
+{"t":"p","texte":"Du matériel de soin toutes les 2 h."},
+{"t":"materiaux","titre":"Chirongui","items":[["minecraft:compass",1]]},
+{"t":"p","texte":"L'endroit exact des largages."},
+{"t":"materiaux","titre":"Sada","items":[["minecraft:oak_boat",1]]},
+{"t":"p","texte":"Le voyage depuis Longoni, pour 5 bons."},
+{"t":"titre","texte":"Les garder"},
+{"t":"p","texte":"Dès qu'on t'attaque, tu es prévenu. Il suffit qu'un de vous entre dans le cercle pour bloquer la prise."},
+{"t":"p","texte":"Personne ne peut le prendre quand toute ton alliance est déconnectée. Mais après 24 h sans visite, il redevient libre."},
+{"t":"p","texte":"Une alliance garde 2 avant-postes au plus."},
+{"t":"titre","texte":"Où sont-ils ?"},
+{"t":"p","texte":"Le drapeau, dans les icônes de ton inventaire, ouvre la carte des avant-postes : qui les tient, et depuis quand."}
+]},
+
+{"id":"largages","titre":"Largages","icone":"minecraft:barrel",
+"resume":[
+{"t":"titre","texte":"Une caisse tombe du ciel"},
+{"t":"image","tex":"atheria:textures/gui/guide/largages.png","l":960,"h":540},
+{"t":"p","texte":"Hodina FM annonce le lieu, un avion passe et lâche une caisse. Une fumée de couleur monte là où elle tombe. Tout le monde l'entend : tu ne seras pas seul."},
+{"t":"p","texte":"1. Un avion lâche la caisse."},
+{"t":"p","texte":"2. Suis la fumée, la boussole ou la carte."},
+{"t":"p","texte":"3. Clic droit sur la caisse, puis reste à moins de 4 blocs pendant 60 s. Le bruit attire les infectés."},
+{"t":"p","texte":"4. Sers-toi vite : une fois ouverte, elle est à tout le monde."},
+{"t":"materiaux","titre":"Fumée verte","items":[["minecraft:lime_wool",1]]},
+{"t":"p","texte":"La plus fréquente. Nourriture, soins, pièces."},
+{"t":"materiaux","titre":"Fumée rouge","items":[["minecraft:red_wool",1]]},
+{"t":"p","texte":"2 fois par semaine, du matériel militaire."},
+{"t":"materiaux","titre":"Fumée noire","items":[["minecraft:black_glazed_terracotta",1]]},
+{"t":"p","texte":"Rare. Une arme lourde, mais tu deviens une cible."}
+],
+"detail":[
+{"t":"titre","texte":"Quand"},
+{"t":"p","texte":"Verte : entre 9 h et 23 h, heure de Paris, s'il y a assez de monde. Annoncée 5 min avant, elle reste 25 min."},
+{"t":"p","texte":"Rouge : mercredi et samedi à 20 h, heure de Paris. Annoncée 15 min avant, elle reste 45 min. Une fois sur 4, plus tard dans l'aventure, c'est une noire."},
+{"t":"titre","texte":"Ouvrir la caisse"},
+{"t":"p","texte":"Il faut 60 s, ou 45 s si tu joues sans alliance. Si une autre alliance est au pied de la caisse, l'ouverture se met en pause : il faut la chasser."},
+{"t":"p","texte":"On ne peut rien poser ni casser à moins de 5 blocs tant qu'elle est fermée."},
+{"t":"titre","texte":"Le butin noir"},
+{"t":"p","texte":"Celui qui le porte est marqué : une fumée noire le suit et la radio donne sa position chaque minute. Ramène-le dans le district de Longoni : la marque tombe et tu gagnes 20 bons."},
+{"t":"astuce","texte":"Le mode paisible ne te protège pas autour d'une caisse larguée."}
+]},
+
+{"id":"bons","titre":"Bons CAF","icone":"minecraft:paper",
+"resume":[
+{"t":"titre","texte":"L'argent de l'île : les bons CAF"},
+{"t":"materiaux","titre":"3 contrats par jour","items":[["minecraft:writable_book",3]]},
+{"t":"p","texte":"Ouvre l'icône Contrats de l'inventaire. Les 3 finis donnent 10 bons de plus."},
+{"t":"materiaux","titre":"Eniy, le marchand","items":[["minecraft:emerald",1]]},
+{"t":"p","texte":"Au district de Longoni, il achète ton butin et vend du matériel. Ses prix changent le lundi."},
+{"t":"materiaux","titre":"Le tableau d'échange","items":[["minecraft:oak_sign",1]]},
+{"t":"p","texte":"À Longoni, vends aux autres joueurs, ou demande ce que tu cherches."},
+{"t":"astuce","texte":"Raids, hordes, avant-postes et butin noir paient aussi en bons."}
+],
+"detail":[
+{"t":"titre","texte":"Eniy"},
+{"t":"p","texte":"Il a un stock pour tout le serveur, refait chaque lundi. Plus on achète, plus le prix monte. Il paie moins au-delà de 120 bons vendus dans la semaine."},
+{"t":"titre","texte":"Le tableau d'échange"},
+{"t":"p","texte":"Tu peux le consulter de partout, mais il faut être à Longoni pour vendre et encaisser. La PAF garde 10 % de chaque vente. Une offre dure 7 jours."},
+{"t":"titre","texte":"Chaque semaine"},
+{"t":"p","texte":"Le lundi, l'île change : péages, tempêtes, prix d'Eniy, contrats mieux payés ou caisse en plus. L'icône Cette semaine dit ce qui se passe."}
 ]},
 
 {"id":"vehicules","titre":"Véhicules","icone":"mts:mts.handbook_car",
@@ -150,9 +304,12 @@
 {"t":"recette","item":"mts:mts.gunbench"},
 {"t":"titre","texte":"3. Fabriquer le véhicule"},
 {"t":"p","texte":"À l'établi de véhicules, choisis le modèle et sa couleur. Voici les 3 modèles à connaître pour débuter."},
-{"t":"materiaux","titre":"Quad, le moins cher : il arrive complet, prêt à rouler","items":[["mts:mtsofficialpack.plating",8],["mts:mtsofficialpack.screws",16],["mts:mtsofficialpack.spring",4],["mts:mtsofficialpack.copperwire",4],["mts:mtsofficialpack.headlight",2],["mts:mtsofficialpack.wheelmedium",4],["mts:mtsofficialpack.enginequad",1]]},
-{"t":"materiaux","titre":"Scout, le tout-terrain : moteur monté, ajoute roues et sièges","items":[["mts:mtsofficialpack.plating",30],["mts:mtsofficialpack.screws",45],["mts:mtsofficialpack.spring",4],["mts:mtsofficialpack.metaltube",4],["minecraft:iron_ingot",15],["minecraft:glass_pane",4],["minecraft:tripwire_hook",3],["mts:mtsofficialpack.copperwire",6],["mts:mtsofficialpack.headlight",2],["mts:mtsofficialpack.engineamci4",1]]},
-{"t":"materiaux","titre":"Ford Mustang, la plus rapide : moteur V8 monté, ajoute roues et sièges","items":[["mts:mtsofficialpack.plating",36],["mts:mtsofficialpack.screws",48],["mts:mtsofficialpack.spring",4],["minecraft:gold_ingot",16],["minecraft:iron_ingot",18],["minecraft:diamond",1],["minecraft:lever",1],["minecraft:glass_pane",8],["minecraft:tripwire_hook",3],["mts:mtsofficialpack.copperwire",12],["mts:mtsofficialpack.headlight",4],["mts:mtsofficialpack.enginefordfe428",1]]},
+{"t":"materiaux","titre":"Quad, le moins cher","items":[["mts:mtsofficialpack.plating",8],["mts:mtsofficialpack.screws",16],["mts:mtsofficialpack.spring",4],["mts:mtsofficialpack.copperwire",4],["mts:mtsofficialpack.headlight",2],["mts:mtsofficialpack.wheelmedium",4],["mts:mtsofficialpack.enginequad",1]]},
+{"t":"p","texte":"Il arrive complet, prêt à rouler."},
+{"t":"materiaux","titre":"Scout, le tout-terrain","items":[["mts:mtsofficialpack.plating",30],["mts:mtsofficialpack.screws",45],["mts:mtsofficialpack.spring",4],["mts:mtsofficialpack.metaltube",4],["minecraft:iron_ingot",15],["minecraft:glass_pane",4],["minecraft:tripwire_hook",3],["mts:mtsofficialpack.copperwire",6],["mts:mtsofficialpack.headlight",2],["mts:mtsofficialpack.engineamci4",1]]},
+{"t":"p","texte":"Moteur monté : ajoute roues et sièges."},
+{"t":"materiaux","titre":"Ford Mustang, la plus rapide","items":[["mts:mtsofficialpack.plating",36],["mts:mtsofficialpack.screws",48],["mts:mtsofficialpack.spring",4],["minecraft:gold_ingot",16],["minecraft:iron_ingot",18],["minecraft:diamond",1],["minecraft:lever",1],["minecraft:glass_pane",8],["minecraft:tripwire_hook",3],["mts:mtsofficialpack.copperwire",12],["mts:mtsofficialpack.headlight",4],["mts:mtsofficialpack.enginefordfe428",1]]},
+{"t":"p","texte":"Moteur V8 monté : ajoute roues et sièges."},
 {"t":"titre","texte":"4. Fabriquer un moteur"},
 {"t":"p","texte":"À l'établi de moteurs. Un moteur déjà compté dans la recette du véhicule est monté d'office. Les autres se posent avec un clic droit, comme toute pièce."},
 {"t":"materiaux","titre":"Moteur de quad","items":[["mts:mtsofficialpack.screws",6],["mts:mtsofficialpack.copperwire",1],["mts:mtsofficialpack.sparkplug",1],["mts:mtsofficialpack.piston",1],["mts:mtsofficialpack.metaltube",1],["minecraft:iron_ingot",4]]},
@@ -164,7 +321,8 @@
 {"t":"materiaux","titre":"Siège de voiture","items":[["mts:mtsofficialpack.plating",2],["minecraft:leather",1]]},
 {"t":"p","texte":"Prends le siège en main, vise le véhicule : chaque emplacement libre apparaît en vert. Clic droit pour le poser. Répète pour chaque passager."},
 {"t":"titre","texte":"6. Les roues"},
-{"t":"materiaux","titre":"Roue moyenne (les petites utilisent 1 plastique, les grandes 3)","items":[["mts:mtsofficialpack.plating",1],["mts:mtsofficialpack.metaltube",1],["mts:mtsofficialpack.plastic",2]]},
+{"t":"materiaux","titre":"Roue moyenne","items":[["mts:mtsofficialpack.plating",1],["mts:mtsofficialpack.metaltube",1],["mts:mtsofficialpack.plastic",2]]},
+{"t":"p","texte":"Les petites utilisent 1 plastique, les grandes 3."},
 {"t":"astuce","texte":"Hologramme rouge : le type est bon, mais la taille non. Essaie une autre roue. Le scanner de pièces montre ce qui est accepté à chaque emplacement."},
 {"t":"recette","item":"mts:mts.partscanner"},
 {"t":"titre","texte":"7. Le carburant"},
@@ -223,7 +381,8 @@
 {"t":"animation","id":"mts:mts.handbook_plane","texte":"Voir les 2 animations"},
 {"t":"titre","texte":"Ce qu'il te faut"},
 {"t":"p","texte":"Un aéronef se monte comme une voiture : véhicule à l'établi, puis moteur, hélice, roues ou patins et siège avec un clic droit. Ils n'arrivent avec aucune pièce : il faut tout poser. L'hélice se pose après le moteur, parce qu'elle s'y fixe."},
-{"t":"materiaux","titre":"MC-172, l'avion de bois, le plus simple à fabriquer","items":[["minecraft:stick",20],["mts:mtsofficialpack.plating",6],["mts:mtsofficialpack.screws",24],["minecraft:lever",1],["minecraft:string",4],["minecraft:glass_pane",6],["mts:mtsofficialpack.copperwire",6],["mts:mtsofficialpack.headlight",2]]},
+{"t":"materiaux","titre":"MC-172, l'avion de bois","items":[["minecraft:stick",20],["mts:mtsofficialpack.plating",6],["mts:mtsofficialpack.screws",24],["minecraft:lever",1],["minecraft:string",4],["minecraft:glass_pane",6],["mts:mtsofficialpack.copperwire",6],["mts:mtsofficialpack.headlight",2]]},
+{"t":"p","texte":"Le plus simple à fabriquer."},
 {"t":"materiaux","titre":"Moteur Lycoming, pour petit avion","items":[["mts:mtsofficialpack.piston",4],["mts:mtsofficialpack.sparkplug",8],["mts:mtsofficialpack.plating",6],["mts:mtsofficialpack.metaltube",3],["minecraft:iron_block",1],["mts:mtsofficialpack.screws",16],["mts:mtsofficialpack.copperwire",4]]},
 {"t":"materiaux","titre":"Petite hélice","items":[["mts:mtsofficialpack.metaltube",1],["minecraft:oak_planks",4]]},
 {"t":"materiaux","titre":"Bell 47, l'hélicoptère léger","items":[["mts:mtsofficialpack.plating",24],["minecraft:lever",4],["minecraft:iron_bars",16],["mts:mtsofficialpack.screws",24],["mts:mtsofficialpack.circuit",2],["mts:mtsofficialpack.copperwire",24],["minecraft:glass_pane",16],["mts:mtsofficialpack.headlight",1]]},
@@ -238,7 +397,9 @@
 {"t":"astuce","texte":"Panne sèche : l'avion plane encore un moment. Cherche un terrain plat, ou de l'eau : elle évite l'explosion. Évite tout ce qui est en pente."},
 {"t":"titre","texte":"Hélicoptère"},
 {"t":"p","texte":"Attends que le rotor tourne à plein régime, puis maintiens la flèche du haut. Z et S avancent et reculent, Q et D glissent sur le côté, les flèches gauche et droite font pivoter. Relâche tout : il se remet à plat. Pour te poser, relâche la flèche du haut et donne de petits coups sur la flèche du bas."},
-{"t":"titre","texte":"Commandes souris"},{"t":"touches","lignes":[["@Open configuration screen","Menu de configuration d'Immersive Vehicles"]]},
+{"t":"titre","texte":"Commandes souris"},
+{"t":"touches","lignes":[
+["@Open configuration screen","Menu de configuration d'Immersive Vehicles"]]},
 {"t":"p","texte":"Le manche à la souris et tous les réglages de pilotage se règlent dans le menu de configuration d'Immersive Vehicles. Touche : voir ci-dessous."}
 ]},
 
@@ -311,7 +472,8 @@
 "detail":[
 {"t":"animation","id":"firstaid:bandage","texte":"Voir les 2 animations"},
 {"t":"titre","texte":"Soigner"},
-{"t":"materiaux","titre":"Bandage, pansement, morphine, antidouleurs, adrénaline, défibrillateur","items":[["firstaid:bandage",1],["firstaid:plaster",1],["firstaid:morphine",1],["firstaid:painkillers",1],["firstaid:adrenaline_injector",1],["firstaid:defibrillator",1]]},
+{"t":"materiaux","titre":"De quoi se soigner","items":[["firstaid:bandage",1],["firstaid:plaster",1],["firstaid:morphine",1],["firstaid:painkillers",1],["firstaid:adrenaline_injector",1],["firstaid:defibrillator",1]]},
+{"t":"p","texte":"Bandage, pansement, morphine, antidouleurs, adrénaline, défibrillateur."},
 {"t":"p","texte":"Bandage et pansement soignent la partie choisie. Survole l'objet dans ton inventaire : sa fiche donne sa puissance et sa durée."},
 {"t":"p","texte":"La morphine et les antidouleurs calment la douleur, mais ne referment aucune blessure. L'adrénaline donne un coup de fouet et aide à survivre quelques instants."},
 {"t":"recette","item":"firstaid:bandage"},
@@ -322,7 +484,7 @@
 {"t":"touches","lignes":[
 ["@keybinds.give_up","Maintenir 3 secondes : abandonner et mourir"]]},
 {"t":"titre","texte":"Après la mort"},
-{"t":"p","texte":"Ton corps garde tes affaires pendant une heure. Va les chercher, en groupe si possible : ce qui t'a tué est sans doute encore là."},
+{"t":"p","texte":"Ton corps garde tes affaires pendant 4 h, mais après 30 min les autres joueurs peuvent l'ouvrir. Va les chercher vite, en groupe si possible : ce qui t'a tué est sans doute encore là."},
 {"t":"titre","texte":"Infection"},
 {"t":"p","texte":"Le monde est envahi de spores : certaines créatures peuvent contaminer. Le carnet et les quêtes t'apprennent comment t'en protéger."}
 ]},
@@ -401,7 +563,7 @@
 {"t":"astuce","texte":"Dans un sac, le clic molette trie le contenu."}
 ]},
 
-{"id":"mines","titre":"Grottes et mines","icone":"minecraft:iron_pickaxe",
+{"id":"mines","titre":"Grottes, mines","icone":"minecraft:iron_pickaxe",
 "resume":[
 {"t":"titre","texte":"Ce qui t'attend sous tes pieds"},
 {"t":"p","texte":"Prends une lampe, étaye tes galeries, et range toute flamme si tu sens du gaz. Les grottes changent selon la surface : glace sous la neige, sable sous le désert."},
@@ -499,7 +661,7 @@
 {"t":"astuce","texte":"Tous les objets de Create ont leur tutoriel. Dans un tutoriel, la flèche de droite passe à la scène suivante."}
 ]},
 
-{"id":"quetes","titre":"Quêtes et histoire","icone":"ftbquests:book",
+{"id":"quetes","titre":"Quêtes","icone":"ftbquests:book",
 "resume":[
 {"t":"titre","texte":"Que faire maintenant ?"},
 {"t":"p","texte":"Le livre de quêtes propose la suite logique, étape par étape, avec des récompenses. Le carnet signé « R. » et les archives trouvées racontent ce qui s'est passé."}
@@ -532,9 +694,7 @@
 {"t":"titre","texte":"Les sons"},
 {"t":"p","texte":"Chaque lieu a son ambiance : le vent dans les ruines des villes, un grondement sourd dans les zones rouges, le sifflement de la zone contaminée, le calme des refuges. Les soirées live ont leur propre musique. Tout se règle dans Options, puis Musique et sons : Ambiance pour les ambiances, Musique pour la musique du jeu et des soirées."},
 {"t":"titre","texte":"Protéger sa base"},
-{"t":"p","texte":"Le menu de groupe permet de créer ta partie et de réclamer des terrains. Les joueurs extérieurs ne peuvent alors plus y casser de blocs. Les infectés, eux, se moquent bien du cadastre : garde des murs solides."},
-{"t":"touches","lignes":[
-["@gui.xaero_pac_key_open_menu","Menu de groupe et de terrains"]]},
+{"t":"p","texte":"Voir le chapitre Ta base : il explique comment la faire grandir et la fermer aux autres joueurs."},
 {"t":"titre","texte":"Relever un allié"},
 {"t":"p","texte":"Voir le chapitre Soins. Porte toujours un bandage sur toi : il sert aussi à relever un camarade à terre."}
 ]}
