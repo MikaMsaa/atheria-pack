@@ -328,8 +328,7 @@ BlockEvents.rightClicked(event => {
   try {
     var b = event.block
     if (PROTECTION.fige.test('' + b.id) && atheriaProtegeA(b.level.dimension, b.x, b.z) && !atheriaProtectionLibre(event.player)) atheriaProtectionAvis(event.player, 'Ce décor fait partie du lieu, on n\'y touche pas.')
-    // une torche posée et éteinte se rallume (Mika 27/12). Accroupi ou sur une torche allumée, le briquet mettrait le feu à côté : refusé
-    if (('' + event.item.id) == 'minecraft:flint_and_steel' && ('' + b.id).indexOf('simple_burnout_torch:') == 0 && ('' + b.properties.get('litstate')) != '2' && !event.player.isShiftKeyDown()) return
+    if (typeof atheriaTorcheClic == 'function' && atheriaTorcheClic(event.player, event.item, b)) return
     if (!atheriaProtectionObjet(event.player, event.item, b.x, b.z)) return
   } catch (e) { return }
   event.cancel()
@@ -337,7 +336,7 @@ BlockEvents.rightClicked(event => {
 
 ItemEvents.rightClicked(event => {
   try {
-    if (typeof atheriaTorcheMain === 'function' && atheriaTorcheMain(event.player, TORCHE.eteinte)) return   // rallume la torche tenue dans l'autre main
+    if (typeof atheriaTorcheClic == 'function' && atheriaTorcheClic(event.player, event.item, null)) return
     if (!atheriaProtectionObjet(event.player, event.item, event.player.x, event.player.z)) return
   } catch (e) { return }
   event.cancel()

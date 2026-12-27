@@ -21,6 +21,11 @@ function atheriaTorcheChanger(p, pile, n, id) {
   if (main) p.setMainHandItem(Item.of(id, n)); else p.setOffHandItem(Item.of(id, n))
 }
 
+// par commande : Level.playSound a plusieurs formes que le moteur de scripts confond
+function atheriaTorcheSon(p, son, volume) {
+  p.server.runCommandSilent('execute as ' + p.uuid + ' at @s run playsound minecraft:' + son + ' player @a ~ ~ ~ ' + volume)
+}
+
 function atheriaTorcheSeconde(p) {
   if (!p.isAlive() || p.isCreative() || p.isSpectator()) return
   var pile = atheriaTorcheMain(p, TORCHE.allumee)
@@ -30,7 +35,7 @@ function atheriaTorcheSeconde(p) {
   if (t == TORCHE.duree - TORCHE.alerte) atheriaHudAction(p, TORCHE.allumee, 'Ta torche faiblit : encore 1 min.', 'ambre')
   if (t < TORCHE.duree) return
   atheriaTorcheChanger(p, pile, 1, TORCHE.eteinte)
-  p.level.playSound(null, p.blockPosition(), 'minecraft:block.fire.extinguish', 'players', 0.4, 1.2)
+  atheriaTorcheSon(p, 'block.fire.extinguish', 0.4)
   atheriaHudAction(p, TORCHE.eteinte, 'Ta torche est éteinte. Rallume-la avec un briquet : clic droit.', 'ambre')
 }
 
@@ -48,10 +53,30 @@ function atheriaTorcheRallumer(p) {
   var n = Math.min(pile.count, b.getMaxDamage() - b.getDamageValue())
   atheriaTorcheChanger(p, pile, n, TORCHE.allumee)
   if (b.getDamageValue() + n >= b.getMaxDamage()) b.shrink(1); else b.setDamageValue(b.getDamageValue() + n)
-  p.level.playSound(null, p.blockPosition(), 'minecraft:item.flintandsteel.use', 'players', 1, 1)
+  atheriaTorcheSon(p, 'item.flintandsteel.use', 1)
   return true
 }
 
-ItemEvents.rightClicked(TORCHE.eteinte, event => { if (atheriaTorcheRallumer(event.player)) event.cancel() })
-// briquet en main, torche éteinte dans l'autre
-ItemEvents.rightClicked(TORCHE.briquet, event => { if (atheriaTorcheRallumer(event.player)) event.cancel() })
+// vrai si ce clic au briquet rallume une torche, tenue ou posée. Accroupi ou sur une torche allumée, il mettrait le feu à côté :
+// l'anti-griefing (atheria_protection.js, atheria_repit.js) garde alors la main
+function atheriaTorcheClic(p, item, bloc) {
+  if (String(item.id) != TORCHE.briquet) return false
+  if (atheriaTorcheMain(p, TORCHE.eteinte) || atheriaTorcheRecente(p)) return true
+  return !!bloc && String(bloc.id).indexOf('simple_burnout_torch:') == 0 && String(bloc.properties.get('litstate')) != '2' && !p.isShiftKeyDown()
+}
+
+// un même clic essaie les deux mains : sans ce délai, le briquet de l'autre main mettrait le feu au sol juste après
+function atheriaTorcheRecente(p) {
+  var d = p.server.tickCount - p.persistentData.getInt('atheria_torche_clic')
+  return d >= 0 && d < 5
+}
+
+function atheriaTorcheMains(event) {
+  var p = event.player, id = String(event.item.id)
+  if (id != TORCHE.eteinte && id != TORCHE.briquet) return
+  if (atheriaTorcheRallumer(p)) p.persistentData.putInt('atheria_torche_clic', p.server.tickCount)
+  else if (id == TORCHE.eteinte || !atheriaTorcheRecente(p)) return
+  event.cancel()
+}
+ItemEvents.rightClicked(event => atheriaTorcheMains(event))
+BlockEvents.rightClicked(event => atheriaTorcheMains(event))
