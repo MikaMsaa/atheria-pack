@@ -23,6 +23,12 @@
 //  - le plafond d'une offre suit le prix d'Eniy du moment ; les prix conseillés sont en bons du jour (cours × indice) ;
 //  - seules les ventes entre joueurs qui ne sont pas alliés font bouger le cours (atheria_eco_regles.js) ;
 //  - les messages radio envoient l'objet lui-même : le HUD 1.1.22 écrit son nom dans la langue du joueur.
+// Demandes libres (Mika 27/12 : « le joueur peut demander n'importe quoi à n'importe quel prix ») :
+//  - tout objet du pack se demande (recherche dans le HUD 1.1.38), même une potion ou un livre enchanté précis, jusqu'à un
+//    sac plein, au prix que le joueur veut ; la somme est prise sur lui tout de suite, c'est la seule limite ;
+//  - fournir compare l'objet entier au modèle demandé ; une arme prêtée ou de mission ne se fournit pas, une arme équipée
+//    d'accessoires non plus (on la perdrait avec ses accessoires) ;
+//  - la caisse garde ce qui ne rentre pas dans le sac.
 var ECHANGE = {
   tableaux: [[2504, 65, -3118]], // marché gris de Longoni : mur sud du conteneur orange, sous l'auvent (fil de la carte, 30/11)
   rayon: 6,
@@ -34,10 +40,10 @@ var ECHANGE = {
   prixMax: 999,
   ecran: 10 * 60 * 1000,     // les boutons restent valables 10 minutes après l'ouverture
   plafondCours: 3,           // une offre ne dépasse pas 3 fois le cours de l'objet
-  demandes: { parJoueur: 4, total: 40 },
+  demandes: { parJoueur: 4, total: 160, appel: 2 * 60 * 1000, caisse: 72 },
   annonce: { valeur: 25, bonneAffaire: 0.8, delai: 10 * 60 * 1000 }
 }
-var ECHANGE_ANNONCE = { t: 0 }
+var ECHANGE_ANNONCE = { t: 0 }, ECHANGE_APPELS = {}
 var ECHANGE_INTERDITS = ['atheria:bon_caf', 'atheria:badge_somaco', 'atheria:cle_galeries', 'atheria:carte_citoyen', 'atheria:jeton_eniy']
 
 var EchItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
@@ -91,6 +97,49 @@ function atheriaEchNomRadio(server, tag) {
 }
 
 function atheriaEchFrais(prix) { return Math.floor(prix * ECHANGE.frais) }
+
+// ---------------------------------------------------------------- ce qu'on peut demander : tout le pack
+// Les objets à données (potions, livres enchantés, armes, bidons pleins…) viennent des onglets créatifs du jeu : un client
+// trafiqué ne peut pas inventer un objet impossible ou un nom de 30 000 lettres. { id: [exemplaires] }
+var ECHANGE_VARIANTES = null
+function atheriaEchVariantes(server) {
+  if (ECHANGE_VARIANTES) return ECHANGE_VARIANTES
+  var v = {}
+  try {
+    var T = Java.loadClass('net.minecraft.world.item.CreativeModeTabs')
+    T.tryRebuildTabContents(server.overworld().enabledFeatures(), false, server.registryAccess())
+    T.searchTab().getDisplayItems().forEach(st => {
+      if (st.getComponentsPatch().isEmpty()) return
+      var id = String(st.id)
+      if (!v[id]) v[id] = []
+      v[id].push(st)
+    })
+  } catch (e) { console.error('[Atheria échange] variantes des objets : ' + e) }
+  return ECHANGE_VARIANTES = v
+}
+// un exemplaire est-il ce que montre le modèle ? TaCZ : même arme (chargeur et mode de tir varient toujours) ; le reste : identique
+function atheriaEchCorrespond(modele, st) {
+  if (st.isEmpty() || String(st.id) != String(modele.id)) return false
+  if (String(st.id).indexOf('tacz:') != 0) return EchItemStack.isSameItemSameComponents(modele, st)
+  return atheriaCleObjet(st) == atheriaCleObjet(modele) && atheriaObjetStandard(st) && !/Attachment(SCOPE|MUZZLE|STOCK|GRIP|LASER|EXTENDED_MAG):\{[^}]/.test('' + st.getComponentsPatch())
+}
+// texte : identifiant, clé du marché « tacz:ammo{tacz:9mm} », ou objet complet (SNBT) → un exemplaire, ou null s'il n'existe pas
+function atheriaEchModele(server, texte) {
+  try {
+    texte = String(texte)
+    if (texte.length > 4000) return null
+    var k = texte.indexOf('{'), st = null
+    if (k < 0) {
+      var it = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries').ITEM.getOptional(Java.loadClass('net.minecraft.resources.ResourceLocation').parse(texte))
+      return it.isPresent() && texte != 'minecraft:air' ? new EchItemStack(it.get(), 1) : null
+    }
+    if (k == 0) st = EchItemStack.parseOptional(server.registryAccess(), Java.loadClass('net.minecraft.nbt.TagParser').parseTag(texte))
+    if (st && (st.isEmpty() || st.getComponentsPatch().isEmpty())) return st.isEmpty() ? null : st.copyWithCount(1)
+    var l = atheriaEchVariantes(server)[st ? String(st.id) : texte.substring(0, k)] || []
+    for (var i = 0; i < l.length; i++) if (st ? atheriaEchCorrespond(l[i], st) : atheriaCleObjet(l[i]) == texte) return l[i].copyWithCount(1)
+  } catch (e) {}
+  return null
+}
 
 // ajoute n bons et des objets (liste de CompoundTag) à la caisse d'un joueur. rembours : ce sont ses propres bons qui
 // reviennent (demande annulée ou restée sans réponse) ; ils sont comptés à part pour ne pas passer pour un gain dans le
@@ -175,16 +224,17 @@ function atheriaEchEnvoyer(p, onglet, message, ok) {
   }
   // demandes : [id, objet (SNBT, le nombre voulu), nom, nombre, prix, acheteur, c'est la mienne, heures restantes,
   //  j'en ai assez pour la fournir, prix conseillé]
-  var ld = d.getList('demandes', 10), demandes = [], mesDemandes = 0
+  var ld = d.getList('demandes', 10), demandes = [], mesDemandes = 0, sac = atheriaEchSac(p), etat = typeof atheriaCoursEtat == 'function' ? atheriaCoursEtat(server) : null
   for (var i = 0; i < ld.size(); i++) {
     var q = ld.getCompound(i), mienne = String(q.getString('a')) == moi
     if (mienne) mesDemandes++
-    var cle = String(q.getString('cle')), n = q.getInt('n'), reste = Math.max(0, ECHANGE.duree - (Date.now() - q.getLong('date')))
-    var u = atheriaEchUnite(server, cle)
+    var cle = String(q.getString('cle')), n = q.getInt('n'), modele = EchItemStack.parseOptional(server.registryAccess(), q.getCompound('o')), reste = Math.max(0, ECHANGE.duree - (Date.now() - q.getLong('date')))
+    var u = atheriaEchUnite(server, cle, etat)
     demandes.push([q.getInt('id'), String(q.getCompound('o').toString()), String(q.getString('nom')), n, q.getInt('prix'), String(q.getString('nn')), mienne,
-      Math.ceil(reste / 3600000), !mienne && atheriaEchPossede(p, cle) >= n, u > 0 ? Math.max(1, Math.round(u * n)) : 0])
+      Math.ceil(reste / 3600000), !mienne && atheriaEchPossede(p, modele, sac) >= n, u > 0 ? Math.max(1, Math.round(u * n)) : 0])
   }
   demandes.reverse()
+  demandes.sort((a, b) => (b[8] ? 1 : 0) - (a[8] ? 1 : 0))   // ce que je peux fournir tout de suite d'abord
   offres.reverse() // les plus récentes en haut
   var main = p.mainHandItem, enMain = null
   if (!main.isEmpty()) {
@@ -201,7 +251,7 @@ function atheriaEchEnvoyer(p, onglet, message, ok) {
     main: enMain,
     caisse: d.getCompound('caisses').getInt(moi) + d.getCompound('rembours').getInt(moi), retours: retours,
     demandes: demandes, mesDemandes: mesDemandes, maxDemandes: ECHANGE.demandes.parJoueur,
-    catalogue: atheriaEchCatalogue(server),
+    catalogue: atheriaEchCatalogue(server), libre: true,
     loin: !atheriaEchPresDuTableau(p),
     frais: Math.round(ECHANGE.frais * 100), prixMin: ECHANGE.prixMin, prixMax: ECHANGE.prixMax,
     message: message || '', ok: !!ok
@@ -249,23 +299,30 @@ function atheriaEchAutorise(p, deLoin) {
   return false
 }
 
-// combien d'exemplaires « standard » de cet objet le joueur porte : en bon état, sans enchantement, nom ni contenu
-// (atheriaObjetStandard). Revue du 16/12 : fournir une demande prenait les premiers exemplaires venus, épée enchantée
-// ou sac plein compris, et en donnait à l'acheteur des copies du premier (objets dupliqués avec leurs composants).
-function atheriaEchPossede(p, cle) {
-  var inv = p.inventory, n = 0
+// combien d'exemplaires de ce que montre le modèle le joueur peut céder (ni prêté par la PAF, ni venu d'une mission).
+// Revue du 16/12 : fournir une demande prenait les premiers exemplaires venus, épée enchantée ou sac plein compris, et en
+// donnait à l'acheteur des copies du premier (objets dupliqués avec leurs composants).
+function atheriaEchCedable(modele, st) { return atheriaEchCorrespond(modele, st) && !atheriaEchInterdit(st) }
+// sac : { identifiant: [piles] }, lu une seule fois quand on compare toutes les demandes du tableau (160 × 36 cases sinon)
+function atheriaEchSac(p) {
+  var inv = p.inventory, sac = {}
   for (var i = 0; i < inv.getContainerSize(); i++) {
-    var st = inv.getItem(i)
-    if (!st.isEmpty() && atheriaCleObjet(st) == cle && atheriaObjetStandard(st)) n += st.getCount()
+    var st = inv.getItem(i), id = st.isEmpty() ? '' : String(st.id)
+    if (id) (sac[id] || (sac[id] = [])).push(st)
   }
+  return sac
+}
+function atheriaEchPossede(p, modele, sac) {
+  var n = 0
+  ;((sac || atheriaEchSac(p))[String(modele.id)] || []).forEach(st => { if (atheriaEchCedable(modele, st)) n += st.getCount() })
   return n
 }
-// retire n exemplaires standard et renvoie les piles réellement retirées (ce sont elles qui changent de main)
-function atheriaEchPrendre(p, cle, n) {
+// retire n exemplaires et renvoie les piles réellement retirées (ce sont elles qui changent de main)
+function atheriaEchPrendre(p, modele, n) {
   var inv = p.inventory, reste = n, piles = []
   for (var i = 0; i < inv.getContainerSize() && reste > 0; i++) {
     var st = inv.getItem(i)
-    if (st.isEmpty() || atheriaCleObjet(st) != cle || !atheriaObjetStandard(st)) continue
+    if (!atheriaEchCedable(modele, st)) continue
     var k = Math.min(reste, st.getCount())
     piles.push(st.split(k))
     reste -= k
@@ -282,7 +339,7 @@ function atheriaEchPlafond(server, stack) {
   return Math.min(ECHANGE.prixMax, plafond || ECHANGE.prixMax)
 }
 
-// ce qu'on peut demander : les objets déjà échangés (cours connu) et ceux d'Eniy, les plus vendus d'abord
+// ce que l'écran propose d'abord : les objets déjà échangés (cours connu) et ceux d'Eniy, les plus vendus d'abord
 // [clé, objet (SNBT, 1 exemplaire), cours de l'unité, tendance]
 function atheriaEchCatalogue(server) {
   if (typeof atheriaCoursEtat != 'function') return []
@@ -341,7 +398,7 @@ function atheriaEchAnnoncer(p, o, n, prix) {
   var d = atheriaEchDonnees(server), ld = d.getList('demandes', 10), prevenus = {}, nomRadio = atheriaEchNomRadio(server, o.getCompound('o'))
   for (var i = 0; i < ld.size(); i++) {
     var q = ld.getCompound(i), a = String(q.getString('a'))
-    if (String(q.getString('cle')) != c[0] || prevenus[a] || a == atheriaUuid(p)) continue
+    if (prevenus[a] || a == atheriaUuid(p) || !atheriaEchCorrespond(EchItemStack.parseOptional(server.registryAccess(), q.getCompound('o')), st)) continue
     prevenus[a] = 1
     atheriaEchAvis(server, d, a, 'quelqu\'un vend ce que tu cherches : ' + nomRadio + (n > 1 ? ' ×' + n : '') + ', ' + prix + ' bons.')
   }
@@ -369,24 +426,30 @@ function atheriaEchAcheter(p, id) {
   atheriaEchCrediter(d, vendeur, prix - atheriaEchFrais(prix), null)
   if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'echange_achat', -prix)
   atheriaEchSauver(server, d)
-  var objet = EchItemStack.parseOptional(server.registryAccess(), o.getCompound('o')), nom = String(o.getString('nom'))
+  var objet = EchItemStack.parseOptional(server.registryAccess(), o.getCompound('o')), nom = String(o.getString('nom')), vendu = objet.copy()   // la pile donnée se vide : le cours se note sur sa copie
   var loin = !atheriaEchPresDuTableau(p)
   if (loin) { atheriaEchCrediter(d, atheriaUuid(p), 0, o.getCompound('o')); atheriaEchSauver(server, d) }
   else atheriaEchDonner(p, objet)
-  if (typeof atheriaCoursNoter == 'function') atheriaCoursNoter(server, { cle: atheriaCleObjet(objet), prix: prix, objet: objet, source: 'tableau', vendeur: String(o.getString('n')), acheteur: p.username })
+  if (typeof atheriaCoursNoter == 'function') atheriaCoursNoter(server, { cle: atheriaCleObjet(vendu), prix: prix, objet: vendu, source: 'tableau', vendeur: String(o.getString('n')), acheteur: p.username })
   console.info('[Atheria échange] ' + p.username + ' achète l\'offre ' + id + ' (' + nom + ') à ' + String(o.getString('n')) + ' pour ' + prix + ' bons')
   atheriaEchAvis(server, d, vendeur, p.username + ' a acheté ton offre (' + atheriaEchNomRadio(server, o.getCompound('o')) + ') à ' + prix + ' bons. ' + (prix - atheriaEchFrais(prix)) + ' bons t\'attendent dans ta caisse, à Longoni.')
   atheriaEchSauver(server, d)
   return atheriaEchEnvoyer(p, 'marche', 'Marché conclu pour ' + prix + ' bons.' + (loin ? ' Ton achat t\'attend dans ta caisse, à Longoni.' : ''), true)
 }
 
-// « je cherche » : n exemplaires de l'objet (clé du catalogue), prix total ; les bons sont mis de côté au tableau
-function atheriaEchChercher(p, cle, n, prix) {
+// « je cherche » : n exemplaires de n'importe quel objet du pack, prix total ; les bons sont mis de côté au tableau
+function atheriaEchChercher(p, texte, n, prix) {
   var server = p.server, d = atheriaEchDonnees(server), moi = atheriaUuid(p), ld = d.getList('demandes', 10)
-  var cat = atheriaCleVariable(cle) ? null : atheriaEchCatalogue(server).filter(x => x[0] == cle)[0]
-  if (!cat) return atheriaEchEnvoyer(p, 'demandes', 'Cet objet n\'est pas au catalogue du tableau.', false)
-  n = Math.max(1, Math.min(64, Math.floor(n))); prix = Math.floor(prix)
-  if (prix < ECHANGE.prixMin || prix > ECHANGE.prixMax) return atheriaEchEnvoyer(p, 'demandes', 'Prix entre ' + ECHANGE.prixMin + ' et ' + ECHANGE.prixMax + ' bons.', false)
+  var modele = atheriaEchModele(server, texte)
+  if (!modele) return atheriaEchEnvoyer(p, 'demandes', 'Cet objet n\'existe pas.', false)
+  if (atheriaEchInterdit(modele)) return atheriaEchEnvoyer(p, 'demandes', 'Ça, personne n\'a le droit de le vendre ici.', false)
+  var cle = atheriaCleObjet(modele), sac = 36 * modele.getMaxStackSize()
+  n = Math.floor(n); prix = Math.floor(prix)
+  // shortcut: un seul fournisseur livre tout d'un coup, donc un sac plein au plus ; livrer en plusieurs fois si on le réclame
+  if (n < 1 || n > sac) return atheriaEchEnvoyer(p, 'demandes', 'Entre 1 et ' + sac + ' : c\'est ce qui tient dans un sac.', false)
+  if (prix < 1) return atheriaEchEnvoyer(p, 'demandes', 'Propose au moins 1 bon.', false)
+  // la caisse n'est pas un coffre gratuit et sans fond
+  if (d.getCompound('retours').getList(moi, 10).size() >= ECHANGE.demandes.caisse) return atheriaEchEnvoyer(p, 'demandes', 'Ta caisse déborde. Vide-la à Longoni avant de demander autre chose.', false)
   var mes = 0
   for (var i = 0; i < ld.size(); i++) if (String(ld.getCompound(i).getString('a')) == moi) mes++
   if (mes >= ECHANGE.demandes.parJoueur) return atheriaEchEnvoyer(p, 'demandes', 'Tu as déjà ' + ECHANGE.demandes.parJoueur + ' demandes. Annule-en une d\'abord.', false)
@@ -394,21 +457,33 @@ function atheriaEchChercher(p, cle, n, prix) {
   var dispo = atheriaCompter(p, 'atheria:bon_caf')
   if (dispo < prix) return atheriaEchEnvoyer(p, 'demandes', 'Il te manque ' + (prix - dispo) + ' bons pour mettre cette somme de côté.', false)
   if (atheriaRetirer(p, 'atheria:bon_caf', prix) !== prix) return atheriaEchEnvoyer(p, 'demandes', 'Paiement refusé.', false)
-  var modele = Java.loadClass('net.minecraft.nbt.TagParser').parseTag(cat[1])
-  modele.putInt('count', n)
+  // un seul exemplaire dans le modèle (une pile de plus de 99 ne se relit pas) ; le nombre est à part
+  var tag = modele.save(server.registryAccess())
   var q = new EchCompound(), id = d.getInt('suivant') + 1
   d.putInt('suivant', id)
   q.putInt('id', id); q.putString('a', moi); q.putString('nn', p.username); q.putString('cle', cle)
-  q.putString('nom', atheriaEchNom(EchItemStack.parseOptional(server.registryAccess(), modele)))
-  q.putInt('n', n); q.putInt('prix', prix); q.putLong('date', Date.now()); q.put('o', modele)
+  q.putString('nom', atheriaEchNom(modele))
+  q.putInt('n', n); q.putInt('prix', prix); q.putLong('date', Date.now()); q.put('o', tag)
   ld.add(q)
   d.put('demandes', ld)
   atheriaEchSauver(server, d)
   atheriaEcoNoter(p, 'echange_demande', -prix)
   console.info('[Atheria échange] ' + p.username + ' cherche ' + n + ' x ' + cle + ' pour ' + prix + ' bons (demande ' + id + ')')
-  // ceux qui ont l'objet sur eux et sont connectés sont prévenus
-  server.players.forEach(v => { if (String(atheriaUuid(v)) != moi && atheriaEchPossede(v, cle) >= n) atheriaHudRadio(v, 'contrats', p.username + ' cherche ce que tu portes : ' + atheriaEchNomRadio(server, modele) + (n > 1 ? ' ×' + n : '') + ' pour ' + prix + ' bons.', 'Tableau de Longoni :') })
+  // ceux qui ont l'objet sur eux et sont connectés sont prévenus ; pas plus d'un appel toutes les 2 minutes par demandeur
+  // (sinon afficher et annuler en boucle une demande de terre à 1 bon harcèle tout le serveur)
+  if (Date.now() - (ECHANGE_APPELS[moi] || 0) > ECHANGE.demandes.appel) {
+    ECHANGE_APPELS[moi] = Date.now()
+    server.players.forEach(v => { if (String(atheriaUuid(v)) != moi && atheriaEchPossede(v, modele) >= n) atheriaHudRadio(v, 'contrats', p.username + ' cherche ce que tu portes : ' + atheriaEchNomRadio(server, tag) + (n > 1 ? ' ×' + n : '') + ' pour ' + prix + ' bons.', 'Tableau de Longoni :') })
+  }
   return atheriaEchEnvoyer(p, 'demandes', 'Demande affichée. Tes ' + prix + ' bons sont mis de côté au tableau.', true)
+}
+
+// ce que vaut un objet choisi dans la recherche : la réponse complète l'écran déjà ouvert
+function atheriaEchEstimer(p, texte) {
+  var server = p.server, m = atheriaEchModele(server, texte)
+  var u = m && !atheriaCleVariable(atheriaCleObjet(m)) ? atheriaEchUnite(server, atheriaCleObjet(m)) : 0
+  atheriaHud(p, { t: 'ecran', genre: 'echange', json: JSON.stringify({ maj: true, estime: String(texte), unite: Math.round(u * 100) / 100, interdit: m ? !!atheriaEchInterdit(m) : true }) })
+  return 1
 }
 
 function atheriaEchFournir(p, id) {
@@ -417,11 +492,12 @@ function atheriaEchFournir(p, id) {
   if (k < 0) return atheriaEchEnvoyer(p, 'demandes', 'Quelqu\'un a été plus rapide : la demande est plus là.', false)
   var q = ld.getCompound(k), cle = String(q.getString('cle')), n = q.getInt('n'), prix = q.getInt('prix'), acheteur = String(q.getString('a'))
   if (acheteur == atheriaUuid(p)) return atheriaEchEnvoyer(p, 'demandes', 'C\'est ta propre demande.', false)
-  if (atheriaEchPossede(p, cle) < n) return atheriaEchEnvoyer(p, 'demandes', 'Il te faut ' + n + ' exemplaires en bon état, sans enchantement ni contenu, sur toi.', false)
+  var modele = EchItemStack.parseOptional(server.registryAccess(), q.getCompound('o'))
+  if (atheriaEchPossede(p, modele) < n) return atheriaEchEnvoyer(p, 'demandes', 'Il te faut ' + n + ' exemplaires neufs, comme sur l\'image, sur toi.', false)
   // les vraies piles du vendeur partent dans la caisse de l'acheteur
-  var piles = atheriaEchPrendre(p, cle, n), pris = 0
+  var piles = atheriaEchPrendre(p, modele, n), pris = 0
   piles.forEach(st => { pris += st.getCount() })
-  if (pris < n) { piles.forEach(st => atheriaEchDonner(p, st)); return atheriaEchEnvoyer(p, 'demandes', 'Il te faut ' + n + ' exemplaires en bon état sur toi.', false) }
+  if (pris < n) { piles.forEach(st => atheriaEchDonner(p, st)); return atheriaEchEnvoyer(p, 'demandes', 'Il te faut ' + n + ' exemplaires neufs sur toi.', false) }
   ld.remove(k)
   d.put('demandes', ld)
   piles.forEach(st => atheriaEchCrediter(d, acheteur, 0, st.save(server.registryAccess())))
@@ -431,7 +507,7 @@ function atheriaEchFournir(p, id) {
   atheriaEcoDonner(p, net, 'echange_vente')
   if (typeof atheriaCoursNoter == 'function') atheriaCoursNoter(server, { cle: cle, prix: prix, n: n, objet: piles[0], source: 'demande', vendeur: p.username, acheteur: String(q.getString('nn')) })
   console.info('[Atheria échange] ' + p.username + ' fournit la demande ' + id + ' (' + n + ' x ' + cle + ') pour ' + prix + ' bons')
-  return atheriaEchEnvoyer(p, 'demandes', 'Marché conclu : ' + net + ' bons pour toi, après les frais de la PAF.', true)
+  return atheriaEchEnvoyer(p, 'demandes', 'Marché conclu : ' + net + (net > 1 ? ' bons' : ' bon') + ' pour toi, après les frais de la PAF.', true)
 }
 
 function atheriaEchAnnuler(p, id) {
@@ -462,16 +538,23 @@ function atheriaEchEncaisser(p) {
   var c = d.getCompound('caisses'), ventes = c.getInt(moi), rb = d.getCompound('rembours'), rendus = rb.getInt(moi), bons = ventes + rendus
   var r = d.getCompound('retours'), l = r.getList(moi, 10)
   if (bons <= 0 && l.size() == 0) return atheriaEchEnvoyer(p, 'miennes', 'Ta caisse est vide.', false)
-  c.remove(moi); r.remove(moi); rb.remove(moi)
+  // les objets d'abord, tant qu'une case est libre : le reste attend dans la caisse (une demande peut remplir un sac entier)
+  var garde = new EchList(), pris = 0
+  for (var i = 0; i < l.size(); i++) {
+    if (p.getInventory().getFreeSlot() < 0) { garde.add(l.getCompound(i)); continue }
+    atheriaEchDonner(p, EchItemStack.parseOptional(server.registryAccess(), l.getCompound(i))); pris++
+  }
+  c.remove(moi); rb.remove(moi)
+  if (garde.size()) r.put(moi, garde); else r.remove(moi)
   d.put('caisses', c); d.put('retours', r); d.put('rembours', rb)
   atheriaEchSauver(server, d)
-  if (bons > 0) p.server.runCommandSilent('give ' + p.username + ' atheria:bon_caf ' + bons)
+  for (var g = bons; g > 0; g -= 6400) p.server.runCommandSilent('give ' + p.username + ' atheria:bon_caf ' + Math.min(g, 6400))   // /give refuse plus de 100 piles
   if (typeof atheriaEcoNoter === 'function') {
     if (ventes > 0) atheriaEcoNoter(p, 'echange_vente', ventes)
     if (rendus > 0) atheriaEcoNoter(p, 'echange_remboursement', rendus)
   }
-  for (var i = 0; i < l.size(); i++) atheriaEchDonner(p, EchItemStack.parseOptional(server.registryAccess(), l.getCompound(i)))
-  var texte = 'Tu encaisses ' + (bons > 0 ? bons + ' bons' : '') + (bons > 0 && l.size() ? ' et ' : '') + (l.size() ? l.size() + ' objet' + (l.size() > 1 ? 's' : '') : '') + '.'
+  var texte = (bons > 0 || pris ? 'Tu encaisses ' + (bons > 0 ? bons + ' bons' : '') + (bons > 0 && pris ? ' et ' : '') + (pris ? pris + ' lot' + (pris > 1 ? 's' : '') : '') + '.' : '')
+    + (garde.size() ? (bons > 0 || pris ? ' ' : '') + 'Sac plein : ' + garde.size() + ' lot' + (garde.size() > 1 ? 's' : '') + ' dans ta caisse.' : '')
   p.server.scheduleInTicks(2, () => atheriaEchEnvoyer(p, 'miennes', texte, true))
   return 1
 }
@@ -491,6 +574,9 @@ BlockEvents.rightClicked(event => {
 ServerEvents.tick(event => {
   if (event.server.tickCount % 3000 == 700) atheriaEchExpirer(event.server)
 })
+
+// au démarrage, pas au premier joueur qui demande : la liste prend une demi-seconde
+ServerEvents.loaded(event => { atheriaEchVariantes(event.server) })
 
 PlayerEvents.loggedIn(event => {
   var p = event.player, d = atheriaEchDonnees(p.server), moi = atheriaUuid(p)
@@ -529,6 +615,10 @@ ServerEvents.commandRegistry(event => {
         var p = joueur(ctx)
         return p && atheriaEchAutorise(p, true) ? atheriaEchChercher(p, String(Arg.STRING.getResult(ctx, 'cle')), Arg.INTEGER.getResult(ctx, 'nombre'), Arg.INTEGER.getResult(ctx, 'prix')) : 0
       })))))
+    .then(Commands.literal('estimer').then(Commands.argument('objet', Arg.STRING.create(event)).executes(ctx => {
+      var p = joueur(ctx)
+      return p && atheriaEchAutorise(p, true) ? atheriaEchEstimer(p, String(Arg.STRING.getResult(ctx, 'objet'))) : 0
+    })))
     .then(Commands.literal('fournir').then(Commands.argument('demande', Arg.INTEGER.create(event)).executes(ctx => {
       var p = joueur(ctx)
       return p && atheriaEchAutorise(p) ? atheriaEchFournir(p, Arg.INTEGER.getResult(ctx, 'demande')) : 0
