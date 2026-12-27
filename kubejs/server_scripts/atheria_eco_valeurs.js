@@ -8082,7 +8082,7 @@ var ATHERIA_VALEURS = {
 "trydeas_meleez:stop_sign_head":[3.141,1,0],
 "trydeas_meleez:table_knife":[0.905,1,0],
 "walkietalkie:battery":[1.272,1,0],
-"walkietalkie:walkie_talkie":[6.581,1,0],
+"walkietalkie:walkie_talkie":[2.78,1,0],
 "yungscavebiomes:ancient_sandstone":[0.094,1,0],
 "yungscavebiomes:ancient_sandstone_slab":[0.056,1,0],
 "yungscavebiomes:ancient_sandstone_stairs":[0.144,1,0],

@@ -2,6 +2,7 @@
 RecipeViewerEvents.removeEntries('item', event => {
   event.remove('spore:gas_mask')
   event.remove('create_fallout:stimpack')
+  event.remove('walkietalkie:battery')   // le talkie marche sans pile (server_scripts/atheria_radio.js)
 })
 
 // Objet qui plante quand on le mange (banc d'essai du 26/11, voir server_scripts/atheria_objets_casses.js) :
