@@ -1,0 +1,34 @@
+{
+	PresetMetadata: {
+		author: "Atheria",
+		category: "Atheria",
+		description: "Maraîchère de Coconi : achète les récoltes, les viandes et les plats, vend graines et animaux (atheria_marchands.js).",
+		entityTypeId: "easy_npc:humanoid",
+		name: "Mama Zoulfata",
+		variantType: "STEVE",
+		version: "1.0.0"
+	},
+	data: {
+		CustomName: '{"text": "Mama Zoulfata", "color": "#E8C66A"}',
+		EasyNPCVersion: 3,
+		Invulnerable: 1b,
+		ObjectiveData: {
+			ObjectiveDataSet: [
+				{
+					Type: "LOOK_AT_PLAYER"
+				},
+				{
+					Type: "LOOK_AT_RESET"
+				}
+			]
+		},
+		PersistenceRequired: 1b,
+		Tags: ["dialogue.maraichere", "atheria_pnj_carte"],
+		VariantType: "STEVE",
+		id: "easy_npc:humanoid",
+		SkinData: {
+			Texture: "atheria:textures/entity/pnj/maraichere.png",
+			Type: "RESOURCE_LOCATION"
+		}
+	}
+}

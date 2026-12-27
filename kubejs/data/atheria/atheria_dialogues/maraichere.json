@@ -1,0 +1,47 @@
+{
+ "pnj": {
+  "nom": "Mama Zoulfata"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "debut": {
+   "lignes": [
+    {
+     "texte": "Le Refuge a 40 bouches à nourrir. Tes légumes, ta viande, tes plats : je les prends. Et si tu veux planter chez toi, j'ai de quoi."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Acheter",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "atheria_eniy {joueur} boutique acheter maraichere"
+      }
+     ],
+     "fin": true
+    },
+    {
+     "texte": "Vendre mes récoltes",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "atheria_eniy {joueur} boutique vendre maraichere"
+      }
+     ],
+     "fin": true
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "fin": true
+    }
+   ]
+  }
+ }
+}

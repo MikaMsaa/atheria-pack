@@ -1,0 +1,34 @@
+{
+	PresetMetadata: {
+		author: "Atheria",
+		category: "Atheria",
+		description: "Brocanteur de Mamoudzou : achète les curiosités, vend du mobilier (atheria_marchands.js).",
+		entityTypeId: "easy_npc:humanoid",
+		name: "Bwana Soufou",
+		variantType: "STEVE",
+		version: "1.0.0"
+	},
+	data: {
+		CustomName: '{"text": "Bwana Soufou", "color": "#E8C66A"}',
+		EasyNPCVersion: 3,
+		Invulnerable: 1b,
+		ObjectiveData: {
+			ObjectiveDataSet: [
+				{
+					Type: "LOOK_AT_PLAYER"
+				},
+				{
+					Type: "LOOK_AT_RESET"
+				}
+			]
+		},
+		PersistenceRequired: 1b,
+		Tags: ["dialogue.brocanteur", "atheria_pnj_carte"],
+		VariantType: "STEVE",
+		id: "easy_npc:humanoid",
+		SkinData: {
+			Texture: "atheria:textures/entity/pnj/brocanteur.png",
+			Type: "RESOURCE_LOCATION"
+		}
+	}
+}

@@ -181,6 +181,10 @@ var PNJVIE_AUTO = {
     kamel_cellule: { laisse: 2, fixe: true, geste: 'sp_assis_bras_croises', rayon: 8 }, // derrière les barreaux : il reste assis
     le_foundi_flat: { laisse: 3, geste: 'sp_lire_assis', signe: 'sp_chut' },        // il compte, il bouge peu
     eniy: { ouvre: false, geste: 'compter_billets' },                              // son dialogue ouvre la boutique
+    // les marchands restent à leur étal, leur dialogue ouvre la boutique
+    ferrailleur: { ouvre: false, laisse: 3, geste: 'examiner_objet' },
+    maraichere: { ouvre: false, laisse: 3, geste: 'sp_couper_legumes' },
+    brocanteur: { ouvre: false, laisse: 3, geste: 'examiner_objet' },
     routouba: { laisse: 3, geste: 'regarder_au_loin' },                            // il garde le barrage
     docteure_saouda: { geste: 'sp_ecrire' },
     brigadiere_kayssi: { geste: 'sp_poings_sur_les_hanches', signe: 'sp_calmer' }

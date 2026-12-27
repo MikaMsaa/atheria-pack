@@ -64,6 +64,12 @@ var PNJA = {
       geste: [['s_essuyer_le_front', 0, 2], ['sp_regarder_le_ciel', 0, 1], ['sp_s_etirer', 0, 1]], accueil: ['saluer'] },
     'dialogue.eniy': { base: 'etal', act: [['compter_billets', 160, 4], ['marchander', 160, 2], ['sp_accoude_devant', 240, 2]],
       geste: [['sp_donner_billets', 0, 2], ['sp_faire_signe', 0, 1], ['sp_regarder_derriere', 0, 1]], accueil: ['sp_faire_signe', 'marchander'] },
+    'dialogue.ferrailleur': { base: 'atelier', act: [['sp_cle_molette', 200, 3], ['examiner_objet', 160, 3], ['compter_billets', 160, 1]],
+      geste: [['s_essuyer_le_front', 0, 2], ['sp_poings_sur_les_hanches', 0, 1]], accueil: ['sp_faire_signe'] },
+    'dialogue.maraichere': { base: 'champs', act: [['sp_creuser_beche', 200, 2], ['sp_couper_legumes', 200, 3], ['examiner_objet', 160, 2]],
+      geste: [['s_essuyer_le_front', 0, 2], ['sp_regarder_le_ciel', 0, 1]], accueil: ['saluer'] },
+    'dialogue.brocanteur': { base: 'etal', act: [['examiner_objet', 160, 4], ['sp_fouiller_dans_un_tas', 160, 2], ['sp_accoude_devant', 240, 1]],
+      geste: [['sp_regarder_derriere', 0, 3], ['sp_chut', 0, 1]], accueil: ['sp_faire_signe'] },
     'dialogue.jeffrey': { base: 'peche', act: [['sp_fouiller_dans_un_tas', 160, 3], ['sp_cle_molette', 200, 2], ['aiguiser_assis', 240, 1]], accueil: ['sp_faire_signe'] }
   }
 }

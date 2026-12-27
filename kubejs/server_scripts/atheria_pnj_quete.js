@@ -53,6 +53,10 @@ var PNJQ = {
     ['enfant.nayla', 2126.5, 54, -2751.5, 180],   // Nayla : Station des veilleurs, sous la ville
     ['dialogue.eniy', 2525.5, 64, -3114.5, 0],   // Eniy : Étal du camp des conteneurs, Longoni
     ['dialogue.jeffrey', 2532.5, 64, 5181.5, 180],   // Ichame (ex-Jeffrey, id interne gardé) : Ponton des Pêcheurs du Sud
+    // les marchands (27/12, atheria_marchands.js) ; Ichame, plus haut, est le 4e
+    ['dialogue.ferrailleur', 1464.5, 104, -2345.5, 0],   // Madi Souf : zone industrielle de Kawéni, entre les sacs, devant l'immeuble gris
+    ['dialogue.maraichere', -985.5, 71, -884.5, 90],   // Mama Zoulfata : allée de la grange, Coconi
+    ['dialogue.brocanteur', 2913.5, 65, -1426.5, 90],   // Bwana Soufou : entre les étals du marché couvert de Mamoudzou, au nord du CHM (devant le CHM, l'air est toxique)
     ['dialogue.coffre_fort_de_salto', 4166.5, 83, -678.5, 90],   // Coffre-fort de Salto : Bureau de Salto, campus Somaco
   ],
   // deuxième place, occupée en plus de la première à partir d'un acte : tag -> [tag d'acte, x, y, z, regard]

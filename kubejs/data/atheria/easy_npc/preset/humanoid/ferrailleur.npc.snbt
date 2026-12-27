@@ -1,0 +1,34 @@
+{
+	PresetMetadata: {
+		author: "Atheria",
+		category: "Atheria",
+		description: "Ferrailleur de Kawéni : achète les minerais communs, vend le matériel de mine (atheria_marchands.js).",
+		entityTypeId: "easy_npc:humanoid",
+		name: "Madi Souf",
+		variantType: "STEVE",
+		version: "1.0.0"
+	},
+	data: {
+		CustomName: '{"text": "Madi Souf", "color": "#E8C66A"}',
+		EasyNPCVersion: 3,
+		Invulnerable: 1b,
+		ObjectiveData: {
+			ObjectiveDataSet: [
+				{
+					Type: "LOOK_AT_PLAYER"
+				},
+				{
+					Type: "LOOK_AT_RESET"
+				}
+			]
+		},
+		PersistenceRequired: 1b,
+		Tags: ["dialogue.ferrailleur", "atheria_pnj_carte"],
+		VariantType: "STEVE",
+		id: "easy_npc:humanoid",
+		SkinData: {
+			Texture: "atheria:textures/entity/pnj/ferrailleur.png",
+			Type: "RESOURCE_LOCATION"
+		}
+	}
+}

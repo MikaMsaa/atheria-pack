@@ -10,7 +10,7 @@
 //    trouver (rareté dans les 30 713 coffres de la carte, × utilité : armes ×4, protections ×2,5, soins ×2, bric-à-brac ×0,3).
 // 2. COURS (atheriaCours) : il part de la valeur de référence et suit les vraies ventes entre joueurs (tableau d'échange,
 //    brocante), entre 0,5 et 3 fois la valeur. Tendance (▲ ▼) : cours du jour face à celui d'il y a 3 jours.
-// 3. INDICE DE LA MONNAIE (atheriaIndiceMonnaie) : quand le joueur médian porte beaucoup de bons, les prix d'Eniy montent
+// 3. INDICE DE LA MONNAIE (atheriaIndiceMonnaie) : quand le joueur médian gagne beaucoup de bons en 7 jours, les prix d'Eniy montent
 //    (racine du rapport, 0,85 à 1,6) : les bons gardent leur valeur même quand l'argent coule à flots.
 // 4. BROCANTE D'ENIY : il rachète presque tout ce qu'on lui tend (40 % du cours, rachat dégressif de la semaine compris)
 //    et le revend à 115 % du cours : un objet trouvé en double sert à un autre, et la marge sort des bons du jeu.
@@ -134,26 +134,30 @@ function atheriaCoursNoter(server, v) {
   console.info('[Atheria marché] ' + cle + ' : ' + n + ' pour ' + v.prix + ' bons (' + v.source + ', ' + (v.vendeur || '?') + ' -> ' + (v.acheteur || '?') + ')' + (compte > 0 ? ', poids ' + compte + ', cours ' + cours : ', sans effet sur le cours'))
 }
 
+// Un joueur gagne plus de 5 fois ce que gagnent les autres : les admins sont prévenus, une fois par semaine et par joueur.
+// Rien n'est retiré : c'est peut-être un bon joueur, ou une faille à fermer.
+function atheriaRichesseAlerte(server, gains, noms) {
+  if (noms.length < ECOR.monnaie.joueurs + 1) return
+  var pd = server.persistentData, w = atheriaEniySemaine(), dit = String(pd.getString('atheria_richesse_dit')).split('|')
+  if (dit[0] != String(w)) dit = [String(w)]
+  noms.forEach(n => {
+    var autres = noms.filter(x => x != n).map(x => gains[x]).sort((a, b) => a - b), med = autres[Math.floor(autres.length / 2)]
+    if (gains[n] <= 200 || gains[n] <= med * 5 || dit.indexOf(n) >= 0) return
+    dit.push(n)
+    atheriaAdminJournalAlerte(server, 'gagne beaucoup plus que les autres : ' + gains[n] + ' bons en 7 jours, les autres environ ' + med + ' (/atheria_economie pour le détail)', n, null)
+  })
+  pd.putString('atheria_richesse_dit', dit.join('|'))
+}
+
 // ---------------------------------------------------------------- indice de la monnaie
 function atheriaIndiceMonnaie(server) {
   var e = atheriaCoursEtat(server), j = atheriaJourEco()
   if (e.monnaie && e.monnaie.j == j) return e.monnaie.v
-  var soldes = {}
-  try {
-    for (var k = 0; k < 7; k++) {
-      var f = atheriaEcoFichier(atheriaEcoJour(Date.now() - k * 86400000))
-      if (!f.exists()) continue
-      var lignes = ECO_FU['readLines(java.io.File,java.lang.String)'](f, 'UTF-8')
-      for (var i = 0; i < lignes.size(); i++) {
-        // 25/12 : seules les lignes de solde servent ici ; le reste du registre de 7 jours n'est plus décodé
-        var s = String(lignes.get(i)), l = null
-        if (s.indexOf('"s":"solde"') < 0) continue
-        try { l = JSON.parse(s) } catch (x) { continue }
-        if (l.s == 'solde' && (!soldes[l.j] || soldes[l.j].t < l.t)) soldes[l.j] = l
-      }
-    }
-  } catch (x) { console.warn('[Atheria marché] indice : ' + x) }
-  var r = ECOR.indice(Object.keys(soldes).map(n => soldes[n]).filter(x => (x.h || 0) >= 2).map(x => x.m))
+  // 27/12 : la richesse se lit dans ce que chacun GAGNE en 7 jours, plus dans ses poches : les bons dorment dans les
+  // coffres, l'indice voyait tout le monde pauvre et baissait les prix (première soirée : 1 669 bons gagnés).
+  var gains = atheriaEcoGains(), noms = Object.keys(gains).filter(n => gains[n] >= 20)   // moins de 20 : de passage
+  var r = ECOR.indice(noms.map(n => gains[n]))
+  atheriaRichesseAlerte(server, gains, noms)
   e.monnaie = { j: j, v: r.v, med: r.med, n: r.n }
   atheriaCoursEcrire(server, e)
   return r.v
@@ -191,6 +195,14 @@ function atheriaBrocanteOffre(p, stack) {
   var server = p.server, cle = atheriaCleObjet(stack), n = stack.getCount(), ref = atheriaValeurRef(cle)
   if (typeof ENIY_RACHAT != 'undefined' && ENIY_RACHAT.some(r => r[4] ? r[4].test(String(stack.id)) : r[0] == String(stack.id)))
     return { prix: 0, raison: 'Eniy : « Ça, je te le prends au comptoir. Onglet Vendre. »', cle: cle }
+  // 27/12 : l'or, le diamant et le netherite ne se vendent à aucun marchand, sous aucune forme (Eniy payait 115 bons les 64
+  // diamants) : une ressource de pioche achetait les munitions de tout le monde. L'horloge et le rail de propulsion en sont
+  // faits aussi. shortcut: les autres objets qui contiennent un peu d'or passent, à compléter si le registre en montre un.
+  if (/(^|[:_\/])(gold|golden|diamond|netherite)([_\/]|$)|:ancient_debris$|^minecraft:(clock|powered_rail)$/.test(String(stack.id)))
+    return { prix: 0, raison: 'Eniy : « L\'or, le diamant, le netherite, j\'y touche pas. Garde-le ou passe par le tableau. »', cle: cle }
+  // le marchand du métier, dès que le joueur peut aller le voir (la porte de Rayek passée)
+  var specialiste = typeof atheriaMarchandPour == 'function' && atheriaMarchandOuvert(p) ? atheriaMarchandPour(String(stack.id)) : null
+  if (specialiste) return { prix: 0, raison: 'Eniy : « Ça, va voir ' + specialiste.nom + ', ' + specialiste.ou + '. C\'est son métier. »', cle: cle }
   // sans valeur de référence, personne ne sait ce que ça vaut : Eniy ne paie pas sur la foi de trois ventes entre amis
   if (!(ref > 0) || atheriaCleVariable(cle)) return { prix: 0, raison: 'Eniy : « Ça, je sais pas ce que ça vaut. Essaie le tableau. »', cle: cle }
   var cours = atheriaCours(server, cle), usure = atheriaUsure(stack)
