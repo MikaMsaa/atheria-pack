@@ -42,39 +42,54 @@ var RALLYE = {
   rayonPaddock: 70,
   voituresMax: 12,
   equipageMax: 4,
-  grilleIdx: 10, grillePas: 12, grilleEcart: 2.0,   // grille : deux files, un rang tous les 12 points du tracé
+  grilleIdx: 10, grillePas: 12, grilleEcart: 2.0,   // grille : deux files, 6 rangs entre les points 10 et 70, le portique 12 points plus loin
+  // Rangs de la grille, du premier au dernier (points du tracé). Un rang tous les 12 points tombait sur les marches de la
+  // route : au 3e et au 4e rang la voiture de droite avait les roues arrière dans le vide et restait 6 s sur place au feu
+  // vert (banc, 25/12, à chaque course). Chaque rang est maintenant au milieu d'un palier plat (sol relevé point par point).
+  grilleRangs: [70, 53, 40, 30, 20, 10],
   horsDist: 25, horsSec: 5, sensAlerte: 4, sensSec: 10, bloqueSec: 6, immobileAlerte: 20, immobileSec: 60,
   // absenceSec : un équipage entièrement déconnecté garde sa voiture, arrêtée sur la route, le temps de relancer un jeu
   // planté (2 à 3 minutes avec ce pack) ; au-delà il est retiré de la course
   absenceSec: 240, relaisSec: 10,
   antiDerive: 3,          // gain de vitesse permis en virage (blocs par seconde, chaque seconde)
+  // Relance franche, pour toutes : pied au plancher et sous « lanceVit » blocs par seconde, une voiture gagne au moins
+  // « lance » blocs par seconde chaque seconde. Sans elle, les moteurs les plus forts font patiner les roues au feu vert et
+  // après chaque remise sur la route : la Citadel mettait 5 s à atteindre 5 blocs par seconde, l'Evija 0,5 s (banc, 25/12).
+  lance: 7, lanceVit: 9,
+  // Freins francs, les mêmes pour toutes : pied sur le frein, une voiture perd au moins « freinage » blocs par seconde chaque
+  // seconde. D'origine elle en perdait 1 à 5, d'autant moins qu'elle est lourde, et tirait tout droit dans les lacets de la
+  // descente vers Coconi (banc, 25/12 : 5 sorties des Range Rover en une course, roues braquées à fond et frein serré).
+  freinage: 12,
+  // Péage de Bacar : la ligne de conduite (points blancs) file tout droit au milieu de la première voie, entre ces deux points du tracé
+  peage: { de: 3738, a: 3806, z: -45 },
   portes: ['Porte du district de Longoni', 'Station Total', 'Péage de Bacar', 'Camp de la RN1', 'Carrefour de Coconi'],
-  // Du modèle le moins rapide au plus rapide sur l'ensemble du parcours (course à 12 voitures du banc, même pilotage
-  // pour toutes, 25/12, avant le renfort des aides : Range Rover 425 s, 037 419, Evija 412, Citadel 407, Pantera 406,
-  // Valkyrie 404 ; l'ordre reste le même après). C'est l'ordre du
-  // paddock et celui de la grille : les moins rapides partent devant (Mika, 25/12 : les plus rapides devant et les plus
-  // lentes derrière, « ce n'est pas équilibré »).
-  ordre: ['rangerover', '037stradale', 'evija', 'citadel', 'pantera', 'valkyrie'],
+  // Du modèle le moins rapide au plus rapide, à la seule allure (banc, 25/12, même pilotage pour toutes, sections sans
+  // sortie : l'Evija et le Range Rover 3,3 s de plus que la Valkyrie sur 9,3 km, la 037 1,9 s, la Citadel 1,7 s, la Pantera
+  // 0,4 s). C'est l'ordre du paddock et celui de la grille : les moins rapides partent devant (Mika, 25/12 : les plus
+  // rapides devant et les plus lentes derrière, « ce n'est pas équilibré ») et l'avance de la grille compense leur allure.
+  ordre: ['rangerover', 'evija', '037stradale', 'citadel', 'pantera', 'valkyrie'],
   // Les sportives du catalogue (décision du 21/12 : les plus belles parmi celles qui tiennent tout le parcours, mesurées
   // sur le banc). Chacune garde son moteur d'origine. plafond : vitesse de pointe (blocs par seconde) ; aide : coup de
   // pouce au-delà de la vitesse « aideDes » ; stock : bonus en réserve ; duree : part de la durée des pièges subis ; don : un bonus offert
   // toutes les « don » secondes ; pack : le paquet de véhicules du modèle. Peintures unies seulement.
-  // Allure (banc, 25/12, départs à 6 voitures suivis jusqu'à la porte 1) : volant tourné, l'aide est coupée et le moteur
-  // seul du Range Rover et de la 037 ne relance pas (0 bloc/s² mesuré, contre 2 à 4 pour les 4 autres). Leur aide en
-  // ligne droite compense : 10 -> 14 pour le Range Rover, 10 -> 15 pour la 037 (- 2,7 s à la porte 1, mesuré). Repères
-  // du Range Rover à la porte 1 : aide 10 = 120,0 s, 13 = 118,4 s, 16 = 115,7 s (trop : il ne serait plus le plus lent).
+  // volant : le Range Rover et la 037 répondent 2 fois moins au volant, leur pilote le tourne 2 fois plus pour le même
+  // virage ; sans cette part, l'aide les croyait en virage presque partout et s'éteignait (0 bloc/s² mesuré, contre 2 à 4
+  // pour les 4 autres). Réglage du 25/12, courses à 12 voitures, même pilotage pour toutes : de 39 s entre la 1re et la
+  // 12e à 5,1 s sans bonus et 5,8 s avec bonus, 12 voitures à l'arrivée, 0 sortie. Repères pour régler : 0,5 de plafond =
+  // 3 s sur le parcours pour la 037 et l'Evija (au plafond 43 % du temps), 2 s pour les autres ; 1 d'aide = 1,5 s pour le
+  // Range Rover.
   modeles: {
-    valkyrie: { nom: 'Valkyrie', pack: 'svmp', places: 2, plafond: 27.4, aide: 3, aideDes: 15, stock: 1, duree: 1, don: 0, subs: ['hred', 'iblue', 'plime', 'corange', 'qblue', 'sgreen'],
+    valkyrie: { nom: 'Valkyrie', pack: 'svmp', places: 2, plafond: 27.4, aide: 2.6, aideDes: 15, stock: 1, duree: 1, don: 0, subs: ['hred', 'iblue', 'plime', 'corange', 'qblue', 'sgreen'],
       plus: 'la plus rapide en pointe', moins: '1 seul bonus en réserve, part derrière' },
-    evija: { nom: 'Evija', pack: 'svmp', places: 2, plafond: 24.9, aide: 0, stock: 2, duree: 1, don: 0, subs: ['lblue', 'awhite', 'ared', 'lgold', 'cblack', 'agreen'],
+    evija: { nom: 'Evija', pack: 'svmp', places: 2, plafond: 25.5, aide: 0, stock: 2, duree: 1, don: 0, subs: ['lblue', 'awhite', 'ared', 'lgold', 'cblack', 'agreen'],
       plus: 'électrique, la relance la plus vive', moins: 'la moins rapide en pointe' },
-    pantera: { nom: 'Pantera', pack: 'svmp', places: 2, plafond: 27.0, aide: 5.2, aideDes: 12, stock: 3, duree: 1, don: 0, subs: ['fyellow', 'fred', 'lblue', 'agray', 'lgold', 'brick'],
+    pantera: { nom: 'Pantera', pack: 'svmp', places: 2, plafond: 27.3, aide: 5.8, aideDes: 12, stock: 3, duree: 1, don: 0, subs: ['fyellow', 'fred', 'lblue', 'agray', 'lgold', 'brick'],
       plus: '3 bonus en réserve', moins: 'un peu moins rapide en pointe' },
-    '037stradale': { nom: '037 Stradale', pack: 'svmp', places: 2, plafond: 27.0, aide: 15, aideDes: 3, stock: 2, duree: 0.5, don: 0, subs: ['white', 'red', 'blue', 'yellow', 'green', 'silver'],
+    '037stradale': { nom: '037 Stradale', pack: 'svmp', places: 2, plafond: 25.7, aide: 15, aideDes: 3, volant: 0.47, stock: 2, duree: 0.5, don: 0, subs: ['white', 'red', 'blue', 'yellow', 'green', 'silver'],
       plus: 'pièges et attaques durent moitié moins', moins: 'un peu plus lente sur l\'ensemble du parcours' },
-    citadel: { nom: 'Citadel', pack: 'svmp', places: 2, plafond: 26.8, aide: 1.5, aideDes: 16, stock: 2, duree: 1, don: 45, subs: ['vbull', 'rred', 'rblue', 'mcyan', 'bsun', 'bromberry'],
+    citadel: { nom: 'Citadel', pack: 'svmp', places: 2, plafond: 27.1, aide: 1.5, aideDes: 16, stock: 2, duree: 1, don: 45, subs: ['vbull', 'rred', 'rblue', 'mcyan', 'bsun', 'bromberry'],
       plus: 'un bonus offert toutes les 45 secondes', moins: 'un peu moins rapide en pointe' },
-    rangerover: { nom: 'Range Rover', pack: 'svmp', places: 4, plafond: 27.0, aide: 14, aideDes: 3, stock: 2, duree: 1, don: 0, subs: ['ogreen', 'dblue', 'pred', 'asilver', 'black', 'orange'],
+    rangerover: { nom: 'Range Rover', pack: 'svmp', places: 4, plafond: 27.0, aide: 15, aideDes: 3, volant: 0.45, stock: 2, duree: 1, don: 0, subs: ['ogreen', 'dblue', 'pred', 'asilver', 'black', 'orange'],
       plus: '4 places, le seul pour un équipage complet, part devant', moins: 'le plus lent, et large pour les voies du péage de Bacar' }
   },
   // passages ouverts le temps de l'épreuve : x1, y1, z1, x2, y2, z2
@@ -150,6 +165,17 @@ function ralTrace() {
     var j = Math.min(n - 1, i + 25)
     t.virage.push(t.dx[i] * t.dx[j] + t.dz[i] * t.dz[j] < 0.82 || +t.larg.charAt(i) < 2 ? 1 : 0)
   }
+  // Ligne de conduite, montrée par les points devant la voiture : le tracé suit le milieu de la largeur libre bloc par
+  // bloc et zigzague de 1 à 6 blocs ; elle en est la moyenne sur 13 points. Avant les cabines du péage de Bacar, le tracé
+  // faisait un écart de 4 blocs au dernier moment : 4 voitures sur 12 s'arrêtaient net contre l'îlot (banc, 25/12).
+  var zg = t.z.slice(), pg = RALLYE.peage
+  for (var i = pg.de; i <= pg.a; i++) zg[i] = pg.z
+  t.gx = []; t.gz = []
+  for (var i = 0; i < n; i++) {
+    var sx = 0, sz = 0, w = Math.min(6, i, n - 1 - i)
+    for (var j = i - w; j <= i + w; j++) { sx += t.x[j]; sz += zg[j] }
+    t.gx.push(sx / (2 * w + 1)); t.gz.push(sz / (2 * w + 1))
+  }
   t.arrivee = n - 8
   RAL_T = t
   return t
@@ -163,8 +189,7 @@ function ralPoint(i, lat) {
 }
 
 function ralCase(k) {
-  var rangs = Math.ceil(RALLYE.voituresMax / 2), rang = Math.floor(k / 2)
-  return ralPoint(RALLYE.grilleIdx + (rangs - 1 - rang) * RALLYE.grillePas, (k % 2 ? 1 : -1) * RALLYE.grilleEcart)
+  return ralPoint(RALLYE.grilleRangs[Math.floor(k / 2)], (k % 2 ? 1 : -1) * RALLYE.grilleEcart)
 }
 
 // ---------- joueurs ----------
@@ -221,9 +246,10 @@ function ralNom(q) {
   return 'l\'équipage n° ' + q.n + (q.membres.length ? ' (' + q.membres.join(', ') + ')' : ' (' + m.nom.toLowerCase() + ')')
 }
 
+// espaces insécables : le sous-titre du podium coupait la ligne au milieu du temps (« en 1 / min 43 »)
 function ralChrono(sec) {
   var mn = Math.floor(sec / 60), s = Math.floor(sec % 60)
-  return mn + ' min ' + (s < 10 ? '0' : '') + s
+  return mn + '\u00a0min\u00a0' + (s < 10 ? '0' : '') + s
 }
 
 // L'endroit où le joueur était quand il a rejoint le rallye : il y est ramené à la fin.
@@ -286,6 +312,7 @@ function ralObjet(q) { return 'mts:' + ralPack(q.modele) + '.' + q.modele + q.su
 function ralGarder() {
   var g = {}
   RAL.voitures.forEach(q => { if (!q.retiree && q.id) g[q.id] = true })
+  ;(RAL.ralentiIds || []).forEach(id => { g[id] = true })   // les copies du ralenti (lot 7), le temps du film
   return g
 }
 
@@ -323,14 +350,16 @@ function ralPoserVoiture(server, modele) {
   return q
 }
 
-// étiquette au-dessus d'une voiture du paddock : numéro, modèle, son avantage et son inconvénient
+// étiquette au-dessus d'une voiture du paddock : numéro, modèle, son avantage et son inconvénient. 3 blocs de large au plus,
+// juste au-dessus du toit, vue à moins de 30 blocs : plus grande et plus haute, elle couvrait celle de la voiture voisine
+// (4 blocs d'écart) et passait sous la carte du véhicule et la mini-carte, en haut de l'écran
 function ralEtiquette(server, q, c) {
   var m = RALLYE.modeles[q.modele], ech = s => s.replace(/\\/g, '').replace(/'/g, '\\\'').replace(/"/g, '')
   var texte = '[{"text":"N° ' + q.n + ' · ' + ech(m.nom) + ' · ' + m.places + ' places\\\\n","color":"gold","bold":true},' +
     '{"text":"+ ' + ech(m.plus) + '\\\\n","color":"green","bold":false},{"text":"- ' + ech(m.moins) + '","color":"red","bold":false}]'
-  server.runCommandSilent('execute in minecraft:overworld run summon minecraft:text_display ' + c.x.toFixed(2) + ' ' + (c.y + 3.3).toFixed(2) + ' ' + c.z.toFixed(2) +
-    ' {billboard:"center",alignment:"center",shadow:1b,line_width:260,background:1711276032,view_range:1.5f,text:\'' + texte + '\',' +
-    'transformation:{scale:[1.1f,1.1f,1.1f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},' +
+  server.runCommandSilent('execute in minecraft:overworld run summon minecraft:text_display ' + c.x.toFixed(2) + ' ' + (c.y + 2.4).toFixed(2) + ' ' + c.z.toFixed(2) +
+    ' {billboard:"center",alignment:"center",shadow:1b,line_width:220,background:1711276032,view_range:0.45f,text:\'' + texte + '\',' +
+    'transformation:{scale:[0.55f,0.55f,0.55f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},' +
     'Tags:["atheria_live","' + RAL.marque + '","ral_etiq","ral_etiq_' + q.n + '"]}')
 }
 
@@ -466,7 +495,7 @@ function ralGuide(server, q, joueurs) {
   for (var k = 0; k < 8; k++) {
     var i = q.idx + 16 + k * 8
     if (i >= t.n) break
-    var cmd = 'particle minecraft:dust{color:' + (t.virage[i] ? '[1.0,0.55,0.1]' : '[1.0,1.0,1.0]') + ',scale:2.2} ' + t.x[i].toFixed(1) + ' ' + (t.y[i] + 0.4) + ' ' + t.z[i].toFixed(1) + ' 0.1 0 0.1 0 2 force '
+    var cmd = 'particle minecraft:dust{color:' + (t.virage[i] ? '[1.0,0.55,0.1]' : '[1.0,1.0,1.0]') + ',scale:2.2} ' + t.gx[i].toFixed(1) + ' ' + (t.y[i] + 0.4) + ' ' + t.gz[i].toFixed(1) + ' 0.1 0 0.1 0 2 force '
     joueurs.forEach(p => server.runCommandSilent('execute in minecraft:overworld run ' + cmd + p.username))
   }
 }
@@ -587,15 +616,16 @@ function ralPaddock(ctx, s) {
   // quelqu'un redescend pendant ce départ avancé (pour changer de voiture) : on rend le temps prévu, sinon la grille part sans lui
   else if (RAL.avantAvance && assis < surZone) { RAL.finPaddock = RAL.avantAvance; RAL.avantAvance = 0; reste = RAL.finPaddock - s }
   if (reste <= 60 && reste > 45 && !RAL.dits.m1) { RAL.dits.m1 = true; ralRadio(server, 'Départ dans une minute à la porte du district de Longoni. Tape /rallye pour venir choisir une voiture.') }
-  // affichage : assis, où on en est ; à pied sur la zone, quoi faire
+  // affichage : assis, où on en est ; à pied sur la zone, quoi faire. Court : le temps restant est déjà dans la barre du
+  // haut (rspPaddock) et le mode d'emploi dans la bannière d'arrivée, à gauche, qu'une ligne plus longue couvrait (25/12)
   server.players.forEach(p => {
     if (!ralValide(p)) return
     var q = ralDe(p.username)
     if (q) {
       atheriaCineProteger(p, 3)
-      atheriaHudAction(p, ralObjet(q), 'Équipage n° ' + q.n + ' · ' + (q.membres[0] == p.username && q.aPilote ? 'pilote' : 'équipier') + ' · départ dans ' + Math.max(0, reste) + ' s', 'vert')
+      atheriaHudAction(p, ralObjet(q), 'Équipage n° ' + q.n + ' · ' + (q.membres[0] == p.username && q.aPilote ? 'pilote' : 'équipier'), 'vert')
     } else if ((p.x - cx) * (p.x - cx) + (p.z - cz) * (p.z - cz) < RALLYE.rayonPaddock * RALLYE.rayonPaddock && s % 3 == 0) {
-      atheriaHudAction(p, 'minecraft:oak_sign', 'Monte dans la voiture de ton choix : au volant tu pilotes, à côté tu es équipier. Départ dans ' + Math.max(0, reste) + ' s.', 'ambre')
+      atheriaHudAction(p, 'minecraft:oak_sign', 'Choisis ta voiture', 'ambre')
     }
   })
   try { if (typeof rspPaddock === 'function') rspPaddock(ctx, s, reste) } catch (e) { if (s % 30 == 0) console.error('[Atheria rallye] spectacle du paddock : ' + e) }
@@ -817,9 +847,18 @@ function ralTick(server, tick) {
     // qui accélère fort part tout droit (le mod fait glisser selon l'accélération : avec l'aide en virage, ou avec les
     // moteurs de la Valkyrie et de l'Evija, les voitures sortaient dans la descente vers Coconi, essais du 21/12). En
     // virage, aucune voiture ne gagne donc plus de « antiDerive » blocs par seconde chaque seconde.
-    var braque = Math.abs(v.rudderInputVar.currentValue), vit = rmtsVitesse(v)
-    if (m.aide && braque < 10 && v.throttleVar.currentValue > 0.5 && vit >= (m.aideDes || 0)) rmtsPousser(v, m.aide, plafond)
+    var braque = Math.abs(v.rudderInputVar.currentValue) * (m.volant || 1), vit = rmtsVitesse(v), mo = rmtsMoteur(v), gain = (vit - (q.vitAv || 0)) * 20
+    // pied au plancher, en marche avant, sans frein : en marche arrière, l'aide poussait contre le pilote qui se dégageait
+    var frein = rmtsVar(v, 'brake').currentValue, pied = mo != null && mo.running && mo.currentGearVar.currentValue > 0 && v.throttleVar.currentValue > 0.5 && frein < 0.1
+    var pousse = 0
+    if (pied) {
+      // en dessous de 5 blocs par seconde, même braquée à fond, une voiture ne glisse pas
+      if (vit < RALLYE.lanceVit && (vit < 5 || braque < 35)) pousse = RALLYE.lance - Math.max(0, gain)
+      if (m.aide && braque < 10 && vit >= (m.aideDes || 0)) pousse = Math.max(pousse, m.aide)
+    }
+    if (pousse > 0) rmtsPousser(v, pousse, plafond)
     if (braque > 15 && vit > 8 && q.vitAv && vit > q.vitAv + RALLYE.antiDerive / 20) v.motion.scale((q.vitAv + RALLYE.antiDerive / 20) / vit)
+    if (frein > 0.1 && vit > 1) rmtsFreiner(v, RALLYE.freinage)
     q.vitAv = rmtsVitesse(v)
     rmtsBrider(v, plafond)
     if ((tick + q.n) % 2 == 0) {
@@ -892,8 +931,11 @@ function ralRemettre(server, q, raison) {
   var i = avant && q.ecart <= RALLYE.horsDist ? q.idx : q.sur
   i = Math.max(RALLYE.grilleIdx, Math.min(t.arrivee - 5, i + (avant ? 3 : -3)))
   for (var k = 0; k < 12 && !ralLibre(server, q, i); k++) i = Math.max(RALLYE.grilleIdx, Math.min(t.arrivee - 5, i + (avant ? 8 : -8)))
-  var c = ralPoint(i, 0)
-  rmtsPlacer(v, c.x, c.y + 0.6, c.z, c.lacet)
+  // dans l'axe de la ligne de conduite, au péage de Bacar sur cette ligne même : le tracé brut y fait un écart, une voiture
+  // remise entre les cabines se retrouvait en travers contre l'îlot et y restait 6 s de plus (banc, 25/12)
+  var c = ralPoint(i, 0), av = Math.max(0, i - 3), ap = Math.min(t.n - 1, i + 3)
+  if (i >= RALLYE.peage.de && i <= RALLYE.peage.a) { c.x = t.gx[i]; c.z = t.gz[i] }
+  rmtsPlacer(v, c.x, c.y + 0.6, c.z, Math.atan2(t.gx[ap] - t.gx[av], t.gz[ap] - t.gz[av]) * 180 / Math.PI)
   q.idx = i; q.idxAvant = i; q.sur = i; q.ecart = 0
   q.hors = 0; q.sens = 0; q.immobile = 0; q.pousse = 0
   q.gel = raison == 'demande' ? 60 : 30
@@ -996,9 +1038,12 @@ function ralCourse(ctx, s) {
     if (q.gel <= 0 && !q.sansPilote && !q.vide) {
       var vit = rmtsVitesse(v), cap = rmtsCap(v), face = cap.x * t.dx[q.idx] + cap.z * t.dz[q.idx]
       if (q.ecart < 4 && vit > 3 && face > 0.3) q.sur = q.idx
-      if (q.ecart > RALLYE.horsDist) {
-        q.hors++
+      // tombée sous la route (pont, ravin) ou moteur sous l'eau : elle n'en remontera pas, la remise vient en 3 s au lieu de 5
+      var perdue = t.y[q.idx] - v.position.y > 4 || rmtsNoyee(v)
+      if (q.ecart > RALLYE.horsDist || perdue) {
+        q.hors += perdue ? 2 : 1
         if (q.hors >= RALLYE.horsSec) ralRemettre(server, q, 'hors')
+        else if (perdue) alerte = 'Tombé de la route : la voiture va être remise dessus.'
         else if (q.hors >= 2) alerte = 'Hors du parcours : reviens sur la route (' + (RALLYE.horsSec - q.hors) + ' s)'
       } else q.hors = 0
       if ((face < -0.3 && vit > 2) || q.idx < q.idxAvant - 1) {
@@ -1237,10 +1282,11 @@ function ralCmdVenir(p) {
     if (typeof atheriaEnCombat === 'function' && atheriaEnCombat(p, 30)) { atheriaHudActionDemandee(p, 'minecraft:barrier', 'Pas en plein combat. Réessaie dans 30 s sans être touché.', 'rouge'); return }
     ralOrigine(p)
     rmtsFaireDescendre(p)
-    p.teleportTo(c.x, c.y + 0.2, c.z)
+    // face aux voitures : il arrivait tourné comme là d'où il venait, parfois dos à la grille (vu sur un vrai jeu, 25/12)
+    p.server.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + c.x.toFixed(2) + ' ' + (c.y + 0.2).toFixed(2) + ' ' + c.z.toFixed(2) + ' ' + (-c.lacet).toFixed(1) + ' 0')
     atheriaCineProteger(p, 5)
   }
-  atheriaHudBanniere(p, 'info', 'Rallye de la RN1', 'Le paddock', 'Monte dans la voiture de ton choix : au volant tu pilotes, sur un autre siège tu es équipier. /rallye abandon pour repartir d\'où tu viens.')
+  atheriaHudBanniere(p, 'info', 'Rallye de la RN1', 'Le paddock', 'Monte dans la voiture de ton choix : au volant tu pilotes, à côté tu es équipier. Atout et défaut sont écrits au-dessus. /rallye abandon pour repartir d\'où tu viens.')
 }
 
 function ralCmdRemettre(p) {

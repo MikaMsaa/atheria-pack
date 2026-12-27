@@ -360,10 +360,18 @@ function rmtsEntretien(v, tick) {
   } catch (e) { }
 }
 
+// Au point mort d'abord : calé ou noyé sur un rapport engagé, le moteur ne repart pas, le démarreur ne suffit pas à
+// entraîner les roues (banc, 25/12 : calé en 4e, aucun redémarrage ; au point mort, 1 s). Une voiture tombée à l'eau était
+// remise sur la route moteur mort, toutes les 7 s jusqu'à la fin (un Range Rover, 34 remises d'affilée).
 function rmtsDemarrer(v) {
   var m = rmtsMoteur(v)
-  if (m != null && !m.running) m.autoStartEngine()
+  if (m == null || m.running) return
+  if (m.currentGearVar.currentValue != 0) m.shiftNeutral()
+  m.autoStartEngine()
 }
+
+// Moteur sous l'eau : il s'arrête et ne peut pas repartir tant que la voiture y est
+function rmtsNoyee(v) { try { return !!rmtsMoteur(v).isInLiquid() } catch (e) { return false } }
 
 // Contact coupé : le moteur s'arrête de lui-même (voitures exposées au podium : ni bruit de ralenti, ni fumée d'échappement)
 function rmtsCouper(v) {
@@ -385,6 +393,12 @@ function rmtsBoite(v, etat) {
   var m = rmtsMoteur(v)
   if (m == null || !m.running) return
   var g = m.currentGearVar.currentValue
+  // au feu vert et après une remise sur la route, la première s'engage dès que le pilote accélère
+  if (g == 0 && v.throttleVar.currentValue > 0.25) {
+    var cap = rmtsCap(v)
+    if (rmtsVitesse(v) < 1 || v.motion.x * cap.x + v.motion.z * cap.z > 0) m.shiftUp()   // jamais en roulant à reculons : le mod refuse, avec un craquement
+    return
+  }
   if (g < 1 || m.definition.engine.isAutomatic) return   // une boîte automatique d'origine passe ses rapports seule
   etat.att = (etat.att || 0) - 1
   if (etat.att > 0) return
@@ -407,6 +421,12 @@ function rmtsPousser(v, acc, plafond) {
   if (rmtsVitesse(v) >= plafond) return
   var cap = rmtsCap(v)
   v.motion.add(cap.x * acc / (20 * RMTS.K), 0, cap.z * acc / (20 * RMTS.K))
+}
+
+// Freinage garanti : la vitesse au sol baisse d'au moins « dec » blocs par seconde chaque seconde. À appeler chaque tick, pied sur le frein.
+function rmtsFreiner(v, dec) {
+  var sol = Math.sqrt(v.motion.x * v.motion.x + v.motion.z * v.motion.z) * RMTS.K, cible = Math.max(0, rmtsVitesse(v) - dec / 20)
+  if (sol > cible) { v.motion.x *= cible / sol; v.motion.z *= cible / sol }
 }
 
 // Pneus à plat (vrai) ou regonflés (faux). C'est l'effet visible ; le ralentissement vient de rmtsBrider.
@@ -436,6 +456,23 @@ function rmtsReglages(indestructibles) {
 }
 
 ServerEvents.loaded(event => { rmtsReglages(false) })
+
+// Jeu figé au volant (PC qui ne répond plus). Le serveur suit un joueur assis grâce aux messages de son jeu ; figé, il n'en
+// envoie plus, et ses tronçons ne restent chargés que grâce à ses voisins. Quand ils s'éloignent, le tronçon se décharge
+// avec le joueur à bord, le mod le détache à cet instant, et le serveur s'arrêtait pour tout le monde
+// (« ConcurrentModificationException », reproduit au banc le 25/12 ; vaut pour tout véhicule du mod, en course ou non). La
+// position d'un joueur assis est donc suivie ici, 1 fois par seconde. Un jeu qui répond est déjà suivi : rien à faire pour lui.
+ServerEvents.tick(event => {
+  if (event.server.tickCount % 20) return
+  event.server.players.forEach(p => {
+    try {
+      var b = p.getVehicle()
+      if (b == null || ('' + b.getType()).indexOf('mts:') != 0) return
+      var s = p.getLastSectionPos()
+      if (s.x() != Math.floor(p.x / 16) || s.z() != Math.floor(p.z / 16)) p.level.getChunkSource().move(p)
+    } catch (e) { }
+  })
+})
 
 // Arrêt du serveur : chacun descend de son véhicule avant que les chunks se déchargent. Un passager encore assis à ce
 // moment-là faisait échouer l'arrêt (« Exception stopping the server : Entity is already tracked! »), donc la sauvegarde

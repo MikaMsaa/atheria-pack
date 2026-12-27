@@ -2,7 +2,10 @@
 // les passagers attrapent les bonus », des armes qui crèvent les pneus sans détruire, des fumigènes, etc.).
 //
 // Les caisses :
-//  - caisses basses, posées sur la route par rangées : on les prend en roulant dessus ;
+//  - caisses basses, posées sur la route par rangées : on les prend en roulant dessus. 1 par rangée et par équipage, et
+//    elles reviennent en 2 s : la voiture de tête vidait la rangée pour 12 s, les suivantes n'avaient rien (course à 6 du
+//    25/12 : 47 bonus pour la 1re, 6 à 21 pour les autres, 26 s d'avance). Rangées tous les 390 points et non 260 : à 260,
+//    12 équipages servis à égalité lancent 3 fois plus de pièges et la fin du peloton prend 25 s ;
 //  - caisses hautes, sur le bas-côté, à hauteur de vitre : un occupant les attrape en les regardant au passage
 //    (12 blocs au plus). C'est le travail des équipiers, et elles donnent plus souvent les bons bonus.
 // Le bonus obtenu va dans la réserve de la voiture (2 places, 3 pour la Pantera). Le premier de la réserve apparaît dans
@@ -16,7 +19,7 @@
 // Aucun ne détruit quoi que ce soit : une voiture touchée est ralentie quelques secondes, puis protégée 3 secondes.
 var RBONUS = {
   case_: 8,
-  caissePas: 260, caisseDebut: 230, caisseRetour: 12,
+  caissePas: 390, caisseDebut: 230, caisseRetour: 2,
   types: {
     clous: { nom: 'Herse à clous', objet: 'minecraft:iron_nugget', aide: 'posée derrière toi, elle crève les pneus' },
     huile: { nom: 'Bidon d\'huile', objet: 'minecraft:ink_sac', aide: 'flaque derrière toi, elle fait perdre de la vitesse' },
@@ -212,7 +215,7 @@ function rbToucher(server, q, genre, ticks, par) {
     atheriaHudAction(p, 'minecraft:barrier', texte + (genre == 'fumee' ? '' : ' (' + sec + ' s)') + (par && par != q ? ', équipage n° ' + par.n : '') + '.', 'rouge')
     if (genre == 'fumee') p.potionEffects.add('minecraft:blindness', Math.max(30, d), 0, true, false)
     else if (genre == 'huile') { p.potionEffects.add('minecraft:nausea', d + 60, 0, true, false); ralSon(server, p, 'minecraft:block.honey_block.slide', 1, 0.7) }
-    else if (genre == 'sirene') { p.potionEffects.add('minecraft:darkness', d + 20, 0, true, false); ralSon(server, p, 'minecraft:entity.zombie.ambient', 1, 0.7); ralSon(server, p, 'minecraft:event.raid.horn', 0.7, 1.2) }
+    else if (genre == 'sirene') { p.potionEffects.add('minecraft:darkness', d + 20, 0, true, false); ralSon(server, p, 'minecraft:entity.zombie.ambient', 1, 0.7); ralSon(server, p, 'minecraft:event.raid.horn', 35, 1.2) }   // corne : Minecraft la joue à 1 % de sa force, 50 = à moitié
     else ralSon(server, p, 'minecraft:entity.firework_rocket.blast', 1, 0.6)
   })
   } finally { VUE_LIBRE = false }
@@ -346,14 +349,14 @@ function ralBonusVoiture(server, q, v, tick, plafond) {
   if (e.immun > 0) e.immun--
   if ((tick + q.n) % 2) return plafond
   // caisses basses sous les roues, caisses hautes dans le regard d'un occupant
-  var caisses = rbCaisses(), m = RALLYE.modeles[q.modele]
+  var caisses = rbCaisses(), m = RALLYE.modeles[q.modele], prises = q.prises || (q.prises = {})
   if (q.stock.length < m.stock) for (var k = 0; k < caisses.length; k++) {
-    var c = caisses[k]
+    var c = caisses[k], cle = c.haut ? 'h' + c.k : c.i   // par équipage : 1 caisse basse par rangée, chaque caisse haute 1 fois
     if (c.i < q.idx - 12) continue
     if (c.i > q.idx + 16) break
-    if (!c.pose) continue
+    if (!c.pose || prises[cle]) continue
     var dx = c.x - x, dz = c.z - z, d2 = dx * dx + dz * dz
-    if (!c.haut) { if (d2 < 6.8) { rbPrendreCaisse(server, q, c, null); break } continue }
+    if (!c.haut) { if (d2 < 6.8) { prises[cle] = rbPrendreCaisse(server, q, c, null); break } continue }
     if (d2 > 144) continue
     var pris = false
     q.membres.forEach(nom => {
@@ -363,7 +366,7 @@ function ralBonusVoiture(server, q, v, tick, plafond) {
       var r = p.getLookAngle(), ex = c.x - p.x, ey = c.y + 0.4 - p.getEyeY(), ez = c.z - p.z, el = Math.sqrt(ex * ex + ey * ey + ez * ez) || 1
       if ((r.x * ex + r.y * ey + r.z * ez) / el >= 0.92) pris = rbPrendreCaisse(server, q, c, nom)
     })
-    if (pris) break
+    if (pris) { prises[cle] = true; break }
   }
   // pièges posés sur la route
   var pieges = RAL.pieges
