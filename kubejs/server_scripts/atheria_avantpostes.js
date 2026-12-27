@@ -11,13 +11,17 @@
 //    et rien ne se pose au-dessus du faisceau. Il se pose sur un vrai sol plat, jamais sur un toit (atheria_terrain.js) ;
 //  - L'ALERTE : dès qu'une prise commence, l'alliance qui tient l'avant-poste est prévenue (radio, bannière, carte, boussole) ;
 //  - CHAQUE LIEU A SON AVANTAGE pour l'alliance qui le tient :
-//      Total (carburant) : un bidon d'essence toutes les 2 h dans la caisse ;
-//      Kawéni (armurerie) : du butin militaire toutes les 3 h dans la caisse ;
-//      Dembéni (dispensaire) : du butin d'hôpital toutes les 2 h dans la caisse ;
+//      Total (carburant) : un bidon d'essence par heure dans la caisse (Mika 27/12 : « le stuff se génère une fois par heure ») ;
+//      Kawéni (armurerie) : du butin militaire chaque heure dans la caisse ;
+//      Dembéni (dispensaire) : du butin d'hôpital chaque heure dans la caisse ;
 //      Chirongui (radio) : les largages annoncés au point près, au lieu d'un secteur de 300 blocs (atheria_largages.js) ;
 //      Sada (port) : voyage depuis le district de Longoni (bouton de la carte des avant-postes, 5 bons, 10 s sans bouger).
-//  - LA CAISSE DE L'AVANT-POSTE : les gains (2 bons par heure et par membre de l'alliance, plus l'avantage du lieu)
-//    s'accumulent dans un tonneau au pied du faisceau, jusqu'à 30 bons. Il faut venir la vider ; n'importe qui peut la piller ;
+//  - LA CAISSE DE L'AVANT-POSTE : les gains (2 bons par heure et par membre actif de l'alliance, plus l'avantage du lieu)
+//    s'accumulent dans un tonneau au pied du faisceau, jusqu'à 30 bons et 3 livraisons (« stock » de l'avantage). Il
+//    faut venir la vider ; n'importe qui peut la piller ;
+//  - PAS DE GAIN SANS JOUEUR (Mika 27/12) : seuls comptent les membres connectés dans les 2 dernières heures. Personne : tout s'arrête ;
+//  - RENDRE un avant-poste (Mika 27/12) : bouton de la carte ou /avantpostes rendre <clé>, chef et officiers seulement. L'alliance
+//    qui le rend ne peut pas le reprendre avant 6 h (sinon rendre et reprendre en boucle rapporterait expérience et renommée) ;
 //  - PAS DE PRISE HORS LIGNE : un avant-poste dont aucun membre n'est connecté ne peut pas être pris (sauf pendant une
 //    soirée live). Il ne se défend pas tout seul pour autant : laissé 24 h (temps réel) sans visite, il redevient libre ;
 //  - au plus 2 avant-postes par alliance, pour que les petites alliances aient leur chance ;
@@ -31,6 +35,8 @@ var AP = {
   gainHeure: 2,
   caisseMax: 30,
   abandonHeures: 24,
+  actifHeures: 2,           // après la déconnexion du dernier membre : 2 livraisons au plus, jamais une caisse pleine
+  repriseHeures: 6,
   maxParAlliance: 2,
   alerteMs: 5 * 60 * 1000,  // au plus une alerte d'attaque toutes les 5 minutes par lieu
   voyage: { prix: 5, attente: 10, combat: 30 },
@@ -47,9 +53,9 @@ var AP = {
     ['sada', 'Sada', -3937, 511, 'port']
   ],
   avantages: {
-    carburant: { texte: 'un bidon d\'essence toutes les 2 h dans la caisse', court: 'Essence', heures: 2, objet: 'atheria:bidon_essence', stock: 3 },
-    armurerie: { texte: 'du butin militaire toutes les 3 h dans la caisse', court: 'Butin militaire', heures: 3, table: 'atheria:chests/militaire', stock: 2 },
-    dispensaire: { texte: 'du butin d\'hôpital toutes les 2 h dans la caisse', court: 'Butin d\'hôpital', heures: 2, table: 'atheria:chests/hopital', stock: 2 },
+    carburant: { texte: 'un bidon d\'essence par heure dans la caisse', court: 'Essence', heures: 1, objet: 'atheria:bidon_essence', stock: 3 },
+    armurerie: { texte: 'du butin militaire chaque heure dans la caisse', court: 'Butin militaire', heures: 1, table: 'atheria:chests/militaire', stock: 3 },
+    dispensaire: { texte: 'du butin d\'hôpital chaque heure dans la caisse', court: 'Butin d\'hôpital', heures: 1, table: 'atheria:chests/hopital', stock: 3 },
     radio: { texte: 'les largages annoncés au point près', court: 'Largages au point près' },
     port: { texte: 'le voyage depuis le district de Longoni', court: 'Voyage depuis Longoni' }
   }
@@ -79,11 +85,12 @@ function atheriaApEtat(server) {
   var e = null
   try { e = brut ? JSON.parse(brut) : null } catch (x) { e = null }
   if (!e) e = {}
+  if (!e.vus) e.vus = {}   // uuid -> dernière minute où il était connecté
   AP.lieux.forEach(l => {
     if (!e[l[0]]) e[l[0]] = { tenu: null, nom: null, vu: 0, prise: null, avance: 0 }
     var s = e[l[0]]
     // Rhino relit les nombres JSON en décimaux : coordonnées de bloc et compteurs entiers
-    s.avance = s.avance | 0; s.du = s.du | 0; s.duProd = s.duProd | 0; s.caisse = s.caisse | 0
+    s.avance = s.avance | 0; s.du = s.du | 0; s.duProd = s.duProd | 0; s.caisse = s.caisse | 0; s.lots = s.lots | 0
     if (s.socle) s.socle = { x: s.socle.x | 0, y: s.socle.y | 0, z: s.socle.z | 0 }
   })
   AP_ETAT = e
@@ -271,22 +278,73 @@ function atheriaApLivrer(server, l, s) {
     s.du = 0
   }
   var av = AP.avantages[l[4]]
-  while (s.duProd > 0) {
-    s.duProd--
+  s.lots = atheriaApLots(be, s, av)
+  while (s.duProd > 0 && s.lots < av.stock) {
+    s.duProd--; s.lots++
     if (av.objet) atheriaApCaisseAjouter(be, av.objet, 1)
     if (av.table) server.runCommandSilent('loot insert ' + (s.socle.x + 1) + ' ' + (s.socle.y + 1) + ' ' + (s.socle.z + 1) + ' loot ' + av.table)
   }
+  s.duProd = 0   // caisse pleine : le surplus est perdu
   s.caisse = deja
 }
 
+// livraisons encore dans la caisse : les bidons se comptent ; un lot de butin, au plus une par pile restante (la vider, même
+// en laissant 1 objet, rouvre la place, et y jeter de la terre ne bloque rien)
+function atheriaApLots(be, s, av) {
+  if (av.objet) return atheriaApCaisseCompter(be, av.objet)
+  var piles = 0
+  for (var i = 0; i < be.getContainerSize(); i++) { var st = be.getItem(i); if (!st.isEmpty() && String(st.id) != 'atheria:bon_caf') piles++ }
+  return Math.min(s.lots, piles)
+}
+
 // membres d'une alliance (équipe FTB) : tous, connectés ou non ; un joueur seul compte pour 1
-function atheriaApMembres(allianceId) {
+function atheriaApUuids(allianceId) {
+  var ids = [allianceId]
   try {
     var api = Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI').api()
     var t = api.getManager().getTeamByID(Java.loadClass('java.util.UUID').fromString(allianceId))
-    if (t.isPresent()) return Math.max(1, t.get().getMembers().size())
+    if (t.isPresent()) { ids = []; t.get().getMembers().forEach(u => { ids.push(String(u)) }) }
   } catch (x) { }
-  return 1
+  return ids
+}
+
+function atheriaApMembres(allianceId) { return Math.max(1, atheriaApUuids(allianceId).length) }
+
+// ceux qui étaient connectés dans les dernières heures (AP.actifHeures)
+function atheriaApActifs(e, allianceId) {
+  var n = 0
+  atheriaApUuids(allianceId).forEach(u => { if (e.vus[u] && Date.now() - e.vus[u] < AP.actifHeures * 3600 * 1000) n++ })
+  return n
+}
+
+// combien de temps cette alliance doit encore attendre pour reprendre un avant-poste qu'elle a rendu (ms, 0 : rien)
+function atheriaApReprise(s, allianceId) {
+  return s.rendus && s.rendus[allianceId] ? Math.max(0, s.rendus[allianceId] + AP.repriseHeures * 3600 * 1000 - Date.now()) : 0
+}
+
+// seuls le chef et les officiers rendent un avant-poste (un joueur seul décide pour lui)
+function atheriaApPeutRendre(p) {
+  try {
+    var t = Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI').api().getManager().getTeamForPlayerID(p.uuid)
+    return !t.isPresent() || t.get().isPlayerTeam() || t.get().getRankForPlayer(p.uuid).isOfficerOrBetter()
+  } catch (x) { return false }
+}
+
+function atheriaApRendre(p, cle) {
+  var server = p.server, e = atheriaApEtat(server), a = atheriaAlliance(p), l = AP.lieux.filter(x => x[0] == cle)[0]
+  var non = t => { atheriaHudActionDemandee(p, 'minecraft:white_banner', t, 'rouge'); return 0 }
+  if (!l) return non('Lieux : ' + AP.lieux.map(x => x[0]).join(', ') + '.')
+  if (e[cle].tenu != a.id) return non('Ton alliance ne tient pas cet avant-poste.')
+  if (!atheriaApPeutRendre(p)) return non('Seuls le chef et les officiers de l\'alliance peuvent rendre un avant-poste.')
+  var s = e[cle]
+  if (s.prise && s.avance > 0) return non('On vous le prend en ce moment. Impossible de le rendre pendant une attaque.')
+  s.tenu = null; s.nom = null; s.aRefaire = true
+  if (!s.rendus) s.rendus = {}
+  s.rendus[a.id] = Date.now()
+  atheriaApEcrire(server, e)
+  atheriaHudRadioTous(server, 'avantpostes', 'rend ' + atheriaApNom(l) + '. Il est libre.', a.nom)
+  if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:white_banner', a.nom + ' a rendu ' + atheriaApNom(l) + '.', 'bleu')
+  return atheriaApMontrer(p)
 }
 
 function atheriaApConnecte(server, allianceId) {
@@ -370,19 +428,25 @@ ServerEvents.tick(event => {
   if (server.tickCount % 20 != 11) return
   var e = atheriaApEtat(server), change = false, now = Date.now()
   var joueurs = server.players.filter(p => atheriaJoueurDebout(p))
-  if (server.tickCount % 1200 == 11 && atheriaApTenants(server, e)) change = true
+  if (server.tickCount % 1200 == 11) {
+    if (atheriaApTenants(server, e)) change = true
+    Object.keys(e.vus).forEach(u => { if (now - e.vus[u] > AP.actifHeures * 3600 * 1000) delete e.vus[u] })
+    server.players.forEach(p => { e.vus[String(p.uuid)] = now })
+    change = true
+  }
   AP.lieux.forEach(l => {
     var s = e[l[0]], c = atheriaApCentre(l, s)
     var dedans = [], proches = false
     joueurs.forEach(p => {
       var dx = p.x - c[0], dz = p.z - c[1], d2 = dx * dx + dz * dz
       if (d2 <= 72 * 72) proches = true
+      if (s.socle && d2 <= 120 * 120 && typeof atheriaDidaPlus === 'function') atheriaDidaPlus(p, 'avantposte')
       if (d2 <= AP.rayon * AP.rayon) dedans.push(p)
     })
     // socle : remis d'aplomb quand on s'en approche (verre à refaire, bloc manquant), caisse servie
     if (s.socle && server.tickCount % 100 == 11 && (proches || s.aRefaire)) {
       if (s.aRefaire || server.tickCount % 1200 == 11) { if (atheriaApEntretien(server, l, s)) change = true }
-      if (s.du > 0 || s.duProd > 0 || proches) { var avant = s.caisse; atheriaApLivrer(server, l, s); if (s.caisse != avant) change = true }
+      if (s.du > 0 || s.duProd > 0 || proches) { var avant = s.caisse + ' ' + s.lots; atheriaApLivrer(server, l, s); if (s.caisse + ' ' + s.lots != avant) change = true }
     }
     var presents = atheriaPresences(dedans), ids = Object.keys(presents), n = ids.length
     if (s.tenu && presents[s.tenu]) { s.vu = now; change = true }
@@ -411,7 +475,12 @@ ServerEvents.tick(event => {
       return
     }
     if (atheriaApTenus(e, a.id) >= AP.maxParAlliance) {
-      atheriaApBarre(server, l, s, 'ton alliance en tient déjà ' + AP.maxParAlliance, 'white', 0)
+      atheriaApBarre(server, l, s, 'ton alliance en tient déjà ' + AP.maxParAlliance + ', rendez-en un pour le prendre', 'white', 0)
+      return
+    }
+    var attente = atheriaApReprise(s, a.id)
+    if (attente > 0) {
+      atheriaApBarre(server, l, s, 'ton alliance l\'a rendu, reprise possible dans ' + atheriaPvpDuree(Math.ceil(attente / 60000)), 'white', 0)
       return
     }
     // 25/12 : une prise déjà commencée va au bout même si les défenseurs, prévenus, se déconnectent tous (ils gelaient
@@ -436,10 +505,12 @@ ServerEvents.tick(event => {
       // prime de prise : la caisse se remplit tout de suite (une fois par alliance, par lieu et par 6 h)
       if (!s.primes) s.primes = {}
       var prime = false
-      if (!s.primes[a.id] || now - s.primes[a.id] >= AP.primePriseHeures * 3600 * 1000) {
+      // au plus 2 primes toutes les 6 h par alliance, tous lieux confondus : rendre et prendre à la chaîne ne rapporte rien
+      var recentes = AP.lieux.filter(x => { var pr = e[x[0]].primes; return pr && now - (pr[a.id] || 0) < AP.primePriseHeures * 3600 * 1000 }).length
+      if ((!s.primes[a.id] || now - s.primes[a.id] >= AP.primePriseHeures * 3600 * 1000) && recentes < AP.maxParAlliance) {
         s.primes[a.id] = now
         prime = true
-        s.du = Math.min(AP.caisseMax, (s.du || 0) + Math.max(AP.primeBonsMin, AP.gainHeure * atheriaApMembres(a.id)))
+        s.du = Math.min(AP.caisseMax, (s.du || 0) + Math.max(AP.primeBonsMin, AP.gainHeure * atheriaApActifs(e, a.id)))
         if (AP.avantages[l[4]].heures) s.duProd = Math.min(AP.avantages[l[4]].stock, (s.duProd || 0) + 1)
       }
       atheriaApEntretien(server, l, s)
@@ -451,7 +522,7 @@ ServerEvents.tick(event => {
         else if (ancienId && aq == ancienId) atheriaHudBanniere(q, 'danger', 'Avant-poste perdu', l[1], a.nom + ' vous l\'a pris. Il se reprend de la même façon : 3 minutes sur place.')
       })
       if (typeof atheriaJournal === 'function') atheriaJournal(server, 'minecraft:white_banner', a.nom + ' a pris ' + atheriaApNom(l) + (ancien ? ' à ' + ancien : '') + '.', 'bleu')
-      server.runCommandSilent('playsound minecraft:event.raid.horn hostile @a[x=' + c[0] + ',y=64,z=' + c[1] + ',distance=..200] ' + c[0] + ' 80 ' + c[1] + ' 3 1.2')
+      server.runCommandSilent('playsound minecraft:event.raid.horn hostile @a[x=' + c[0] + ',y=64,z=' + c[1] + ',distance=..200] ' + c[0] + ' 80 ' + c[1] + ' 800 1.2')   // corne : Minecraft la joue à 1 % de sa force, 50 = à moitié
       if (s.socle) {
         var rvb = atheriaApCouleur(server, s)
         server.runCommandSilent('summon minecraft:firework_rocket ' + (s.socle.x + 0.5) + ' ' + (s.socle.y + 12) + ' ' + (s.socle.z + 0.5) + ' {LifeTime:25,FireworksItem:{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{flight_duration:2,explosions:[{shape:"large_ball",colors:[I;' + rvb + '],fade_colors:[I;16777215],has_trail:1b,has_twinkle:1b}]}}}}')
@@ -479,11 +550,15 @@ ServerEvents.tick(event => {
     if (!s.tenu) return
     // la renommée de l'heure tenue ne se gagne pas en dormant : il faut un membre connecté
     if (typeof atheriaRenommee === 'function' && atheriaApConnecte(server, s.tenu)) atheriaRenommee(server, s.tenu, s.nom, 'avantposte_heure')
-    s.du = Math.min(AP.caisseMax, s.du + AP.gainHeure * atheriaApMembres(s.tenu))
-    var av = AP.avantages[l[4]]
+    var av = AP.avantages[l[4]], actifs = atheriaApActifs(e, s.tenu)
+    // personne depuis 2 h : aucun gain, et le compte à rebours de la livraison attend aussi
+    if (actifs == 0) { if (s.prod) s.prod = Math.min(now, s.prod + 3600 * 1000); return }
+    var avant = Math.min(AP.caisseMax, s.caisse + s.du)
+    s.du = Math.min(AP.caisseMax, s.du + AP.gainHeure * actifs)
     if (av.heures && (!s.prod || now - s.prod >= av.heures * 3600 * 1000 - 60000)) { s.prod = now; s.duProd = Math.min(av.stock, s.duProd + 1) }
     var plein = Math.min(AP.caisseMax, s.caisse + s.du)
-    server.players.forEach(q => { if (atheriaAlliance(q).id == s.tenu) atheriaHudRadio(q, 'avantpostes', 'La caisse de ' + l[1] + ' se remplit : ' + plein + ' bons. Passez la vider avant qu\'on la pille.') })
+    if (plein == avant) return   // déjà pleine : dit une seule fois
+    server.players.forEach(q => { if (atheriaAlliance(q).id == s.tenu) atheriaHudRadio(q, 'avantpostes', 'La caisse de ' + l[1] + (plein < AP.caisseMax ? ' se remplit : ' + plein + ' bons. Passez la vider avant qu\'on la pille.' : ' est pleine : ' + plein + ' bons. Rien de plus n\'y entre, passez la vider.')) })
   })
   atheriaApEcrire(server, e)
 })
@@ -509,6 +584,24 @@ BlockEvents.placed(event => {
   event.cancel()
 })
 
+// caisse ouverte vide : dire pourquoi et quand elle se remplit (Mika 27/12 : « aucun stuff n'apparaissait à l'intérieur du coffre »).
+// Les monstres volaient aussi dedans, un objet toutes les 8 secondes : coupé dans config/improvedmobs/common.toml (STEAL).
+function atheriaApPourquoiVide(p, l, s) {
+  if (!s.tenu) return 'Caisse vide : l\'avant-poste est libre. Reste 3 minutes dans le cercle pour le prendre et la remplir.'
+  if (s.tenu != atheriaAlliance(p).id) return 'Caisse vide. Elle se remplit pour ' + s.nom + ', qui tient l\'avant-poste.'
+  var now = Date.now(), av = AP.avantages[l[4]], min = t => atheriaPvpDuree(Math.max(1, Math.ceil((t - now) / 60000)))
+  return 'Caisse vide pour l\'instant. Bons dans ' + min(p.server.persistentData.getLong('atheria_ap_paye') + 3600 * 1000) +
+    (av.heures && s.prod ? ', ' + av.court.toLowerCase() + ' dans ' + min(s.prod + av.heures * 3600 * 1000) : '') + '.'
+}
+BlockEvents.rightClicked('minecraft:barrel', event => {
+  var b = event.block, p = event.player
+  if (!p || String(b.level.dimension) != 'minecraft:overworld') return
+  var e = atheriaApEtat(event.server), l = atheriaApSurSocle(e, b.x, b.y, b.z)
+  if (!l) return
+  var be = atheriaApCaisse(event.server, e[l[0]])
+  if (be && be.isEmpty()) atheriaHudActionDemandee(p, 'minecraft:barrel', atheriaApPourquoiVide(p, l, e[l[0]]), 'ambre')
+})
+
 // la balise ne s'ouvre pas (on ne règle pas ses effets)
 BlockEvents.rightClicked('minecraft:beacon', event => {
   var b = event.block
@@ -519,8 +612,11 @@ BlockEvents.rightClicked('minecraft:beacon', event => {
 NativeEvents.onEvent(Java.loadClass('net.neoforged.bus.api.EventPriority').LOWEST, 'net.neoforged.neoforge.event.level.ExplosionEvent$Detonate', event => {
   try {
     var level = event.getLevel()
-    if (level.isClientSide() || String(level.dimension().location()) != 'minecraft:overworld') return
+    if (level.isClientSide() || String(level.dimension) != 'minecraft:overworld') return   // dimension() n'existe pas ici : l'erreur était avalée, les socles sautaient
     var e = atheriaApEtat(level.getServer()), liste = event.getAffectedBlocks(), garder = [], n = 0
+    if (liste.isEmpty()) return
+    var p0 = liste.get(0), x0 = p0.getX(), z0 = p0.getZ()   // loin de tout socle (l'attaque de Longoni) : rien à lire bloc par bloc
+    if (!AP.lieux.some(l => { var so = e[l[0]].socle; return so && Math.abs(so.x - x0) < 64 && Math.abs(so.z - z0) < 64 })) return
     for (var i = 0; i < liste.size(); i++) {
       var bp = liste.get(i)
       if (atheriaApSurSocle(e, bp.getX(), bp.getY(), bp.getZ())) n++
@@ -602,16 +698,17 @@ function atheriaApVoyage(p) {
 
 // la carte des avant-postes (mod atheria_hud) : chaque lieu, qui le tient, son avantage, sa caisse, s'il est attaqué
 function atheriaApMontrer(p) {
-  var server = p.server, e = atheriaApEtat(server), a = atheriaAlliance(p), now = Date.now()
+  var server = p.server, e = atheriaApEtat(server), a = atheriaAlliance(p), now = Date.now(), peut = atheriaApPeutRendre(p)
   atheriaHud(p, { t: 'ecran', genre: 'avantpostes', json: JSON.stringify({
     lieux: AP.lieux.map(l => {
       var s = e[l[0]], c = atheriaApCentre(l, s), mien = s.tenu == a.id
       return [l[1], c[0], c[1], mien ? 'toi' : s.tenu ? 'autre' : 'libre', s.nom || '',
         s.tenu ? Math.max(0, AP.abandonHeures * 3600 * 1000 - (now - s.vu)) : 0, s.prise ? Math.round(100 * s.avance / AP.dureePrise) : 0,
         AP.avantages[l[4]].court, mien ? Math.min(AP.caisseMax, s.caisse + s.du) : -1, s.prise && s.avance > 0 ? 1 : 0,
-        atheriaApCouleur(server, s), s.tenu && !mien && !atheriaApConnecte(server, s.tenu) && !atheriaApLiveEnCours(server) ? 1 : 0, l[4]]
+        atheriaApCouleur(server, s), s.tenu && !mien && !atheriaApConnecte(server, s.tenu) && !atheriaApLiveEnCours(server) ? 1 : 0, l[4],
+        l[0], mien && peut ? 1 : 0, mien && AP.avantages[l[4]].stock ? Math.min(AP.avantages[l[4]].stock, s.lots + s.duProd) : 0, AP.avantages[l[4]].stock || 0, s.tenu ? 0 : atheriaApReprise(s, a.id)]
     }),
-    alliance: a.nom, x: p.x, z: p.z, gain: AP.gainHeure, duree: AP.dureePrise, abandon: AP.abandonHeures, max: AP.maxParAlliance,
+    alliance: a.nom, x: p.x, z: p.z, gain: AP.gainHeure, duree: AP.dureePrise, abandon: AP.abandonHeures, max: AP.maxParAlliance, caisseMax: AP.caisseMax, reprise: AP.repriseHeures,
     tenus: atheriaApTenus(e, a.id), voyage: atheriaApAvantage(p, 'port') ? (atheriaApVoyagePossible(p) || 'ok') : '', prixVoyage: AP.voyage.prix
   }) })
   return 1
@@ -632,6 +729,10 @@ ServerEvents.commandRegistry(event => {
   var C = event.commands, A = event.arguments
   event.register(C.literal('avantpostes')
     .then(C.literal('voyage').executes(ctx => { var p = ctx.source.player; if (p) atheriaApVoyage(p); return 1 }))
+    .then(C.literal('rendre').then(C.argument('cle', A.STRING.create(event)).executes(ctx => {
+      var p = ctx.source.player
+      return p ? atheriaApRendre(p, String(A.STRING.getResult(ctx, 'cle'))) : 0
+    })))
     .then(C.literal('poser').requires(s => s.hasPermission(2))
       .executes(ctx => {
         var server = ctx.source.server
