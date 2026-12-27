@@ -34,6 +34,8 @@ function atheriaDidaPret(p) {
   // pendant l'attaque de Longoni (atheria_live_siege.js) une seule voix parle : celle de l'attaque
   if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return false
   if (typeof atheriaChmPris === 'function' && atheriaChmPris(p)) return false   // ni pendant la nuit du CHM, sur son terrain
+  // ni du feu vert au podium du rallye : une leçon tombait en pleine course. Au paddock elles passent, on y attend
+  if (typeof atheriaRallyePris === 'function' && RAL.phase != 'paddock' && atheriaRallyePris(p)) return false
   if (typeof ARRIVEE !== 'undefined' && ARRIVEE.attente[p.username]) return false
   if (typeof INTRO_VIDEO !== 'undefined' && INTRO_VIDEO.attente[p.username]) return false
   var depuis = p.persistentData.getLong('atheria_dida_depuis')

@@ -1,7 +1,8 @@
 // Atheria - shader verrouillé (Mika 8/12) : « les joueurs ne peuvent pas changer les paramètres de shader, ni en rajouter,
 // ni en changer, ils peuvent seulement le désactiver » ; « les minerais sont lumineux avec Complementary, ça casse le jeu ».
-//  - L'écran des shaders d'Iris (« Packs de shaders » des réglages vidéo, touche F9) ne s'ouvre plus : il allume ou
-//    éteint le shader ; en jeu le menu se ferme pour voir le monde changer, avec une bulle en haut à droite. Aucun autre pack, aucun réglage du pack.
+//  - Le bouton des réglages vidéo dit leur état avant le clic : « Shaders : activés » ou « Shaders : coupés » (Mika 27/12).
+//  - L'écran des shaders d'Iris ne s'ouvre jamais : une question dit d'abord ce qui va
+//    changer et que le jeu se fige quelques secondes (Mika 27/12 : les joueurs croyaient à un plantage). Aucun autre pack, aucun réglage du pack.
 //  - Le pack choisi reste Complementary Unbound, et ses réglages restent ceux d'Atheria (VERROU ci-dessous, dont
 //    GLOWING_ORE_MASTER=0 : minerais éteints). Toute autre valeur est remise au plus tard 10 s après.
 //  - Seules les clés de qualité que le mod atheria_reglages règle selon la machine (LIBRES) restent modifiables.
@@ -20,10 +21,11 @@ var SHADER_VERROU = {
     'SSAO_QUALI_DEFINE', 'FXAA_DEFINE', 'DETAIL_QUALITY', 'CLOUD_QUALITY', 'ANISOTROPIC_FILTER', 'COLORED_LIGHTING',
     'WORLD_SPACE_REFLECTIONS', 'ENTITY_SHADOW'],
   periode: 200,
-  compteur: 0,
-  basculer: false
+  compteur: 0
 }
 var SHADER_FU = Java.loadClass('org.apache.commons.io.FileUtils')
+var SHADER_ECRAN = null   // chargé au premier écran ouvert, jamais pendant le lancement (blocage du 25/12)
+var SHADER_NOM = null     // la fin du texte du bouton, que Sodium relit à chaque image
 
 function atheriaShaderMeme(a, b) {
   var x = parseFloat(a), y = parseFloat(b)
@@ -73,52 +75,69 @@ function atheriaShaderActifs() {
   return Java.loadClass('net.irisshaders.iris.api.v0.IrisApi').getInstance().getConfig().areShadersEnabled()
 }
 
+// « Shaders » vient de la traduction d'Iris ; l'état est ajouté derrière, à chaque écran ouvert
+function atheriaShaderEtat() {
+  try {
+    var config = Java.loadClass('net.caffeinemc.mods.sodium.client.config.ConfigManager').CONFIG
+    if (!SHADER_NOM && config) config.getModOptions().forEach(m => {
+      if (String(m.configId()) == 'iris') m.pages().forEach(p => { if (p.currentScreenConsumer) SHADER_NOM = p.name().getSiblings() })
+    })
+    if (!SHADER_NOM) return
+    SHADER_NOM.clear()
+    SHADER_NOM.add(Text.of(atheriaShaderActifs() ? ' : §aactivés' : ' : §7coupés'))
+  } catch (e) {
+    console.warn('[Atheria shader] bouton : ' + e)
+  }
+}
+
 function atheriaShaderBulle(mc, oui) {
   try {
     var T = Java.loadClass('net.minecraft.client.gui.components.toasts.SystemToast')
     var Id = Java.loadClass('net.minecraft.client.gui.components.toasts.SystemToast$SystemToastId')
-    T.addOrUpdate(mc.getToasts(), Id.PERIODIC_NOTIFICATION, Text.of(oui ? '☀ Shader : oui' : '☀ Shader : non').gold(),
-      Text.of(oui ? 'Lumières et ombres d\'Atheria' : 'Image simple, plus rapide').gray())
+    T.addOrUpdate(mc.getToasts(), Id.PERIODIC_NOTIFICATION, Text.of(oui ? '☀ Shaders : activés' : '☀ Shaders : coupés').gold(),
+      Text.of(oui ? 'Lumières et ombres' : 'Image simple, plus rapide').gray())
   } catch (e) {
     console.warn('[Atheria shader] bulle : ' + e)
-    if (mc.player) mc.player.displayClientMessage(Text.of(oui ? '☀ Shader : oui' : '☀ Shader : non'), true)
+    if (mc.player) mc.player.displayClientMessage(Text.of(oui ? '☀ Shaders : activés' : '☀ Shaders : coupés'), true)
   }
 }
 
-// l'écran d'Iris (choix du pack, réglages du pack) ne s'ouvre jamais : il bascule le shader
-NativeEvents.onEvent('net.neoforged.neoforge.client.event.ScreenEvent$Opening', event => {
+// Question posée à la place de l'écran d'Iris ; le changement n'a lieu qu'après un clic sur « Activer » ou « Couper »
+function atheriaShaderQuestion(mc) {
+  var avant = mc.screen, oui = !atheriaShaderActifs()
+  var Question = Java.loadClass('net.minecraft.client.gui.screens.ConfirmScreen')
+  return new Question(ok => { if (ok) atheriaShaderBasculer(mc, oui, avant); else mc.setScreen(avant) },
+    Text.of(oui ? 'Activer les shaders ?' : 'Couper les shaders ?').gold(),
+    Text.of(oui ? 'Ils sont coupés en ce moment. Avec eux : lumières, ombres et reflets d\'Atheria, mais plus de travail pour ta carte graphique.'
+      : 'Ils sont activés en ce moment. Sans eux : une image plus simple et un jeu plus rapide.')
+      .append(Text.of('\n\nLe jeu va se figer quelques secondes pendant le changement. C\'est normal, il ne plante pas : ne ferme rien.').yellow()),
+    Text.of(oui ? 'Activer les shaders' : 'Couper les shaders'), Text.of('Annuler'))
+}
+
+function atheriaShaderBasculer(mc, oui, avant) {
   try {
-    var s = event.getNewScreen()
-    if (s == null) return
-    var nom = String(s.getClass().getName())
-    if (nom.indexOf('net.irisshaders.iris.gui.screen') != 0) return
-    event.setCanceled(true)
-    SHADER_VERROU.basculer = true
+    // dessine une image avec ce message avant de figer le jeu
+    var Attente = Java.loadClass('net.minecraft.client.gui.screens.GenericMessageScreen')
+    mc.forceSetScreen(new Attente(Text.of(oui ? 'Activation des shaders…' : 'Arrêt des shaders…').gold()
+      .append(Text.of('\n\nLe jeu se fige quelques secondes, c\'est normal. Ne ferme rien.').white())))
+    if (oui) atheriaShaderRemettre()
+    Java.loadClass('net.irisshaders.iris.api.v0.IrisApi').getInstance().getConfig().setShadersEnabledAndApply(oui)
+    atheriaShaderBulle(mc, oui)
   } catch (e) {
-    // getClass refusé par KubeJS : repli sur le titre de l'écran
-    try {
-      var s2 = event.getNewScreen()
-      if (s2 != null && /shader/i.test(String(s2.getTitle().getString()))) { event.setCanceled(true); SHADER_VERROU.basculer = true }
-    } catch (e2) {}
+    console.error('[Atheria shader] bascule : ' + e)
   }
+  // en jeu, le menu se ferme : on voit tout de suite le monde changer
+  mc.setScreen(mc.level ? null : avant)
+}
+
+NativeEvents.onEvent('net.neoforged.neoforge.client.event.ScreenEvent$Opening', event => {
+  if (!SHADER_ECRAN) SHADER_ECRAN = Java.loadClass('net.irisshaders.iris.gui.screen.ShaderPackScreen')
+  // instanceof et non getClass, que KubeJS interdit
+  if (event.getNewScreen() instanceof SHADER_ECRAN) event.setNewScreen(atheriaShaderQuestion(Client))
+  else atheriaShaderEtat()
 })
 
 NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post', event => {
-  var mc = Client
-  if (SHADER_VERROU.basculer) {
-    SHADER_VERROU.basculer = false
-    try {
-      var oui = !atheriaShaderActifs()
-      if (oui) atheriaShaderRemettre()
-      // en jeu, le menu se ferme : on voit tout de suite le monde changer
-      if (mc.level) mc.setScreen(null)
-      Java.loadClass('net.irisshaders.iris.api.v0.IrisApi').getInstance().getConfig().setShadersEnabledAndApply(oui)
-      atheriaShaderBulle(mc, oui)
-    } catch (e) {
-      console.error('[Atheria shader] bascule : ' + e)
-    }
-    return
-  }
   if (++SHADER_VERROU.compteur < SHADER_VERROU.periode && SHADER_VERROU.compteur != 1) return
   if (SHADER_VERROU.compteur >= SHADER_VERROU.periode) SHADER_VERROU.compteur = 1
   try {

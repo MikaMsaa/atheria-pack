@@ -62,6 +62,8 @@ ServerEvents.tick(event => {
   // la nuit du CHM aussi (110 minutes de la tombée de la nuit à l'aube, atheria_live_chm.js). 22/12 : l'horloge continuait
   // d'avancer ici entre deux réglages, et la lune reculait de 3 degrés toutes les 10 secondes
   if (typeof atheriaChmHeure === 'function' && atheriaChmHeure()) return
+  // le rallye aussi : de la fin d'après-midi au soleil couchant (atheria_rallye_lot5_ciel.js)
+  if (typeof atheriaRallyeHeure === 'function' && atheriaRallyeHeure()) return
   var level = server.overworld()
   // la sirène et la lune de sang se jouent de nuit (atheria_campagne.js) : nuit amenée, puis aube retenue
   if (typeof atheriaEvtNuit === 'function' && atheriaEvtNuit(server, level)) return

@@ -133,7 +133,7 @@ function rldLance(server, q, info) {
     if (b) {
       rldPart(server, rldPoussiere(0.9, 0.05, 0.05, 3.5), b.x, b.y + 1.5, b.z, 1.6, 0.8, 1.6, 0, 24)
       rldPart(server, 'minecraft:angry_villager', b.x, b.y + 2.2, b.z, 0.8, 0.3, 0.8, 0, 6)
-      rldSon(server, 'minecraft:event.raid.horn', b, 3, 1.2)
+      rldSon(server, 'minecraft:event.raid.horn', b, 300, 1.2)   // corne : Minecraft la joue à 1 % de sa force, 50 = à moitié
     }
   } else if (type == 'tir') {
     rldPart(server, 'minecraft:flash', a.x, a.y + 1.4, a.z, 0, 0, 0, 0, 1)

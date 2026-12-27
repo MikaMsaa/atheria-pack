@@ -102,8 +102,9 @@ ServerEvents.tick(event => {
         // Mika 6/12 (joueur qui ne lit rien) : tant qu'il n'a pas parlé à Bakoutoubo, rien d'autre ne lui dit quoi faire.
         // Rappel discret après 3 min de jeu, puis toutes les 5 min, 4 fois au plus.
         var vus = d.getInt('atheria_rappel_bakou')
-        // (pas pour celui qui a filé droit jusqu'à Rayek : à Longoni, ce rappel le renvoyait au hameau)
-        if (!enAttente && !p.tags.contains('bakoutoubo_rencontre') && !p.tags.contains('q_ch1_checkpoint') && sec >= 180 && vus < 4 && sec >= d.getInt('atheria_rappel_bakou_sec')) {
+        // (pas pour celui qui a filé droit jusqu'à Rayek : à Longoni, ce rappel le renvoyait au hameau ; ni pendant une
+        // épreuve, atheriaDidaPret : il s'affichait par-dessus les feux de départ du rallye, vu sur un vrai jeu, 25/12)
+        if (!enAttente && atheriaDidaPret(p) && !p.tags.contains('bakoutoubo_rencontre') && !p.tags.contains('q_ch1_checkpoint') && sec >= 180 && vus < 4 && sec >= d.getInt('atheria_rappel_bakou_sec')) {
           d.putInt('atheria_rappel_bakou', vus + 1)
           d.putInt('atheria_rappel_bakou_sec', sec + 300)
           atheriaHudBanniere(p, 'astuce', 'Le hameau', '', 'Le vieux Bakoutoubo t\'attend devant les cases, près de là où tu t\'es réveillé. Va lui parler : le chien te montre le chemin.')

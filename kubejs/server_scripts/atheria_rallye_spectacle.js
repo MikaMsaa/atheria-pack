@@ -254,6 +254,8 @@ function rspBarreDepartRetirer(server) {
 // Une barre par équipage : « 2e sur 6 · Station Total à 420 m », remplie selon l'avancée. Dorée pour le leader, verte
 // deux secondes quand on gagne une place, rouge quand il faut réagir. Rend vrai si la barre est affichée.
 function rspBarre(server, q, nb, porte, dist, alerte) {
+  // l'écran du lot « pilote » dit tout cela, et mieux : la barre d'origine se retire
+  if (typeof rpiActif === 'function' && rpiActif()) { rspBarreRetirer(server, q); return true }
   var t = ralTrace(), id = 'atheria:ral_q' + q.n, tag = 'ral_q' + q.n
   var nom = q.rang + (q.rang == 1 ? 'er' : 'e') + ' sur ' + nb + ' · ' + porte + ' à ' + (dist >= 1000 ? (Math.round(dist / 100) / 10 + ' km').replace('.', ',') : dist + ' m')
   var couleur = alerte ? 'red' : q.flash > 0 ? 'green' : q.rang == 1 && nb > 1 ? 'yellow' : 'white'
@@ -293,7 +295,9 @@ function rspBarreRetirer(server, q) {
 function rspFilm() {
   var film = { plans: [], ev: [], t: 0 }
   film.plan = (duree, pts, regard) => {
-    if (film.plans.length) { film.ev.push({ t: lcR(film.t - 0.3), fondu: 'fermeture', duree: 0.3 }); film.ev.push({ t: lcR(film.t), fondu: 'ouverture', duree: 0.4 }) }
+    // après un plan noir (dejaNoir), seulement l'ouverture : repasser par l'image du plan noir la montrerait 0,3 s
+    if (film.plans.length) { if (!film.dejaNoir) film.ev.push({ t: lcR(film.t - 0.3), fondu: 'fermeture', duree: 0.3 }); film.ev.push({ t: lcR(film.t), fondu: 'ouverture', duree: 0.4 }) }
+    film.dejaNoir = false
     var pl = { duree: duree, doux: true, points: pts.map(q => ({ pos: [lcR(q[0]), lcR(q[1]), lcR(q[2])] })) }
     if (regard) pl.regard = [lcR(regard[0]), lcR(regard[1]), lcR(regard[2])]
     film.plans.push(pl)
@@ -362,7 +366,7 @@ function rspFilmGrille(p, plans, pres, equipages) {
   var t = ralTrace(), f = rspFilm(), km = ('' + Math.round(t.s[t.arrivee] / 100) / 10).replace('.', ','), dec = pres ? pres.duree : 0, tt = RSPEC.titreFilm + dec
   // 1. la grue au-dessus de la grille, le haut-parleur de la PAF
   f.plan(5, plans[0].pts, plans[0].regard)
-  f.ev.push({ t: 0.3, son: 'minecraft:event.raid.horn', volume: 0.8, hauteur: 0.9 })
+  f.ev.push({ t: 0.3, son: 'minecraft:event.raid.horn', volume: 80, hauteur: 0.9 })   // corne : Minecraft la joue à 1 % de sa force, 50 = à moitié
   f.ev.push({ t: 0.8, texte: 'PAF, haut-parleur : équipages en place. La RN1 est ouverte jusqu\'à Coconi.', duree: 3.8 })
   // 1 bis. les équipages, du dernier rang au premier : une carte par voiture (ou par rangée de 2 au-delà de 6 voitures)
   if (pres) pres.plans.forEach(pl => {
@@ -443,7 +447,7 @@ function rspCompte(server, n) {
   if (saut != 1 || !RAL.feuxHud) rspFeuxHud(server, (Date.now() - RAL.introMs - RALLYE.feuxMs[0]) / 1000)
   if (n == 1 || n == 4) RAL.voitures.forEach(q => {
     if (q.retiree || q.abandon) return
-    ralEnLigne(server, q).forEach(p => atheriaHudAction(p, 'minecraft:redstone_block', '5 feux rouges, puis le vert : accélère au feu vert.', 'rouge'))
+    ralEnLigne(server, q).forEach(p => atheriaHudAction(p, 'minecraft:redstone_block', 'Accélère quand le 5e feu s\'allume : départ canon.', 'rouge'))
   })
   if (n == 3) rspGesteGroupe(server, 0, 'attente', 1)
 }
@@ -774,6 +778,10 @@ function rspPodium(ctx, l) {
   }
   if (!RAL.pod) rspPodiumDecor(server)   // personne n'était passé assez près de l'arrivée pour le faire poser
   var d = RAL.pod, n = finis.length, rangPublic = 0
+  // le ralenti du plus beau dépassement (lot 7) ouvre le film : o secondes avant le podium, chacun y est ramené à « retour »
+  var ral = null
+  try { if (typeof rraPreparer === 'function') ral = rraPreparer(server, l) } catch (e) { console.error('[Atheria rallye] ralenti : ' + e) }
+  var o = ral ? ral.duree : 0
   // tout le monde descend ; les voitures restées sur la route sont retirées (celles du podium restent garées)
   tous.forEach(q => {
     var enLigne = ralEnLigne(server, q), k = finis.indexOf(q)
@@ -787,11 +795,13 @@ function rspPodium(ctx, l) {
     q.cer = 1   // la course protège ces joueurs jusqu'à la fin, même sans voiture
     enLigne.forEach((p, j) => {
       var c = k < 0 ? rspPlacePublic(rangPublic++) : rspPod(M[k][0] + (enLigne.length > 1 ? (j % 2 ? 0.7 : -0.7) : 0), d.ok ? M[k][1] : 0, enLigne.length > 2 ? (j < 2 ? -0.55 : 0.45) : -0.1)
-      rspCmd(server, 'tp ' + p.username + ' ' + rspN(c[0]) + ' ' + c[1] + ' ' + rspN(c[2]) + ' ' + (k < 0 ? 0 : 180) + ' 0')
+      var tp = 'tp ' + p.username + ' ' + rspN(c[0]) + ' ' + c[1] + ' ' + rspN(c[2]) + ' ' + (k < 0 ? 0 : 180) + ' 0'
+      if (ral) server.scheduleInTicks(Math.round((1.2 + ral.retour) * 20), () => { if (RAL.on && RAL.phase == 'podium') rspCmd(server, tp) })
+      else rspCmd(server, tp)
     })
   })
   // le film : les mêmes plans et les mêmes temps pour tous ; seul le retour dans les yeux change
-  var plans = rspPlansPodium(level), T = [], t = 4.6
+  var plans = rspPlansPodium(level), T = [], t = o + 4.6
   for (var k = n - 1; k >= 1; k--) { T[k] = t; t += 4.4 }
   T[0] = t
   var tAffiche = t + 3, tTour = t + 7.6, noms = finis[0].membres.join(' et '), nbFinis = l.filter(q => q.fini).length
@@ -801,10 +811,11 @@ function rspPodium(ctx, l) {
     if (!ralValide(p) || (p.x - c0[0]) * (p.x - c0[0]) + (p.z - c0[2]) * (p.z - c0[2]) > r2) return
     vus.push(p)
     var f = rspFilm()
-    f.debutNoir = true   // les joueurs viennent d'être déplacés : l'image s'ouvre sur le podium
+    f.debutNoir = true   // les joueurs viennent d'être déplacés : l'image s'ouvre sur le podium (ou sur le ralenti)
+    if (ral) ral.filmer(f)
     f.plan(4.6, plans.grue.pts, plans.grue.regard)
-    f.ev.push({ t: 0.25, son: 'minecraft:event.raid.horn', volume: 0.6, hauteur: 1.1 })   // 0,6 au plus : l'intro de la musique démarre
-    f.ev.push({ t: 0.7, titre: 'LE PODIUM', sur_titre: 'Rallye de la RN1 · carrefour de Coconi', sous_titre: nbFinis + (nbFinis > 1 ? ' équipages à l\'arrivée' : ' équipage à l\'arrivée'), style: 'choc', duree: 3.4 })
+    f.ev.push({ t: lcR(o + 0.25), son: 'minecraft:event.raid.horn', volume: 30, hauteur: 1.1 })   // 30 au plus : l'intro de la musique démarre
+    f.ev.push({ t: lcR(o + 0.7), titre: 'LE PODIUM', sur_titre: 'Rallye de la RN1 · carrefour de Coconi', sous_titre: nbFinis + (nbFinis > 1 ? ' équipages à l\'arrivée' : ' équipage à l\'arrivée'), style: 'choc', duree: 3.4 })
     for (var k = n - 1; k >= 1; k--) {
       f.plan(4.4, plans.marche[k].pts, plans.marche[k].regard)
       f.ev.push({ t: T[k] + 0.45, son: 'minecraft:block.beacon.activate', volume: 0.8, hauteur: 1.3 })
@@ -830,6 +841,7 @@ function rspPodium(ctx, l) {
     ralMusique(p, 'rallye_podium', 1.2 + T[0])
     server.scheduleInTicks(Math.round((1.2 + f.t) * 20), () => { if (RAL.on && RAL.phase == 'podium' && ralValide(p)) ralMusique(p, 'rallye_podium_fin') })
   })
+  if (ral) ral.demarrer(vus)
   // pendant le film, sur le terrain : chaque action tombe sur son plan (le film commence 1,2 s après son envoi)
   var a = (sec, fn) => server.scheduleInTicks(Math.round((1.2 + sec) * 20), () => { try { if (RAL.on && RAL.phase == 'podium') fn() } catch (e) { console.error('[Atheria rallye] cérémonie : ' + e) } })
   var geste = (k, emotes) => ralEnLigne(server, finis[k]).forEach(p => { try { if (typeof atheriaEmoteJouer === 'function') atheriaEmoteJouer(p, emotes[Math.floor(Math.random() * emotes.length)], 110, 0) } catch (e) { } })

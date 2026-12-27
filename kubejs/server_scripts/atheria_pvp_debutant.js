@@ -44,6 +44,8 @@ function atheriaPvpRappel(p, texte) {
   // Pendant l'attaque de Longoni, tout le monde tire côte à côte et tout le monde est encore protégé : chaque balle perdue
   // sur un voisin affichait ce rappel à la place de la ligne de l'attaque (infectés abattus, mission). Le coup reste annulé.
   if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return
+  // De même pour un équipier du rallye : deux voitures qui se touchent sont des coups entre joueurs, et le rappel couvrait la ligne de la course.
+  if (typeof RAL === 'object' && RAL.on && typeof ralDe === 'function' && ralDe(p.username)) return
   var maintenant = Date.now(), avant = PVP_DEBUT.rappels[p.username] || 0
   if (maintenant - avant < PVP_DEBUT.rappelMs) return
   PVP_DEBUT.rappels[p.username] = maintenant

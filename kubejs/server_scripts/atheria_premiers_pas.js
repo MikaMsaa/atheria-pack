@@ -59,6 +59,7 @@ function ppasLibre(p) {
   // pendant l'attaque de Longoni (atheria_live_siege.js) une seule voix parle : celle de l'attaque
   if (typeof atheriaSiegeEnCours === 'function' && atheriaSiegeEnCours()) return false
   if (typeof atheriaChmPris === 'function' && atheriaChmPris(p)) return false   // ni pendant la nuit du CHM, sur son terrain
+  if (typeof atheriaRallyePris === 'function' && atheriaRallyePris(p)) return false   // ni pour un joueur pris par le rallye
   if (p.isSpectator() || p.isCreative() || !p.tags.contains('atheria_intro_vue')) return false
   if (typeof ARRIVEE !== 'undefined' && ARRIVEE.attente[p.username]) return false
   if (typeof INTRO_VIDEO !== 'undefined' && INTRO_VIDEO.attente[p.username]) return false

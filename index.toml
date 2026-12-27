@@ -26,7 +26,7 @@ hash = "7127a276c7305371397053cd8d0833e6825c828850626e4067b9fed1430ed217"
 
 [[files]]
 file = "config/atheria_accueil/touches.txt"
-hash = "302673fc78af9cb9f47bf5be73aaf062495242c24fd9df31ad1b4ee6fe770723"
+hash = "2ffac82bb796362eeb3359394b9e38cc3c229da78da51b4e2b05cb0d1f89a68c"
 
 [[files]]
 file = "config/atheria_hud/carte/fin_0_0.png"
@@ -770,7 +770,7 @@ hash = "5b0da765c45397402cffe340f632544a8e740a767937f353a3a8206b6cdde0fa"
 
 [[files]]
 file = "config/bettercombat/client.json5"
-hash = "2d853633deff976b16e7e973c168134886fe8c06ec5108a077d835db97b5ff18"
+hash = "4d7e241d549f6d84efadfe059c783ff5c6323b3d971cf5e00ae54e9ca0aaa51d"
 
 [[files]]
 file = "config/bettercombat/fallback_compatibility.json"
@@ -1404,6 +1404,7 @@ hash = "6fdc181fff713be6e72fed9c35b473272c23cfaac9e4234a9ab080376ba0c8f3"
 [[files]]
 file = "config/fzzy_config/keybinds.toml"
 hash = "26ac5810c9b5dc5c1968827357f0a58c58ac2b6f7b082630960228e16585062f"
+preserve = true
 
 [[files]]
 file = "config/guardvillagers-client.toml"
@@ -1640,7 +1641,7 @@ hash = "16f5afa1e91b186270d6a91a5f432a854848c1cb0cf1c44645858a3efa9e1b16"
 
 [[files]]
 file = "config/jade/hide-entities.json"
-hash = "0b542fe13b8e3182de022fdfcb5cfb228ff4107ff94796501ee5a579535bd60d"
+hash = "b80e535318a4f4b0bdc6311cc6e7494c5ead6cf3000937759441c31e36a1d591"
 
 [[files]]
 file = "config/jade/jade.json"
@@ -1824,15 +1825,16 @@ hash = "db63bd41fae1b92828f13b34b93215549ca167ccf44a4c09d050fe559fa203a5"
 
 [[files]]
 file = "config/mtsconfig.json"
-hash = "9fdd513367cad84bddb89bdcffad5f9bd5f36daebe334974338e5a9977227f0e"
+hash = "8996ebac0664456ede103a6a2f5555b116655c4ec1359ab4429d1de5a0b77295"
 
 [[files]]
 file = "config/mtsconfigclient.json"
 hash = "1f4f47046830aab30d5ad86f56e6d73a7e44f1660cac7393e6bf64174f3ada53"
+preserve = true
 
 [[files]]
 file = "config/mtscraftingoverrides.json"
-hash = "801d511cb5c7b10682497ac56a1f1d4799b3d83cb10919c663d791a5fc6ac0c7"
+hash = "0254c8de39bb3138ae80b989601f1d9e84882d7b3c23d2f0f5bc63511b7413bc"
 
 [[files]]
 file = "config/naturescompass-client.toml"
@@ -1925,6 +1927,7 @@ hash = "abdfef467b426e00b399b633a6f1b5e3aa5bdb63b339d5e1c1a133476c394d23"
 [[files]]
 file = "config/shouldersurfing-client.toml"
 hash = "403cae82a70a5f6879ee79d1c5f19fe74b32d228238743ffa7521ed250ce0df7"
+preserve = true
 
 [[files]]
 file = "config/simple_burnout_torch-common.toml"
@@ -2143,7 +2146,7 @@ hash = "a23c55534c796d5e04d4cba6f8cae3b380a12229d2f7ca5d487c3d191e6d333e"
 
 [[files]]
 file = "config/walkietalkie-common.toml"
-hash = "733f572bb39cd54fd498b6ddf32ae9c9ef61efe8bcbf08e763dfdd69d6666980"
+hash = "097f57281c6e5636c660720b565d2a44bfa1a816e97f7837264f95b14944a0cd"
 
 [[files]]
 file = "config/watut-client.toml"
@@ -3522,16 +3525,128 @@ file = "kubejs/assets/appleskin/lang/fr_fr.json"
 hash = "b9c2035400f0b5c5653892666ba60ea2e60f922d3ee9e5e3567fecd326ac981d"
 
 [[files]]
+file = "kubejs/assets/atheria/font/rallye.json"
+hash = "83417220d2c1cc93a44f23a04b9e34a4f333987f297fb38d6830ab83441f7d26"
+
+[[files]]
 file = "kubejs/assets/atheria/guide/guide.json"
-hash = "2f7a6ca39c3bdb7f0a84baa48960fd7d0cb00dc8142836931e46bb70c7a4d0b5"
+hash = "95db5d29b113ca13452e558ae88d86edddebbd070785af9145ea961a04ab1b28"
 
 [[files]]
 file = "kubejs/assets/atheria/lang/en_us.json"
-hash = "623cce57c141bddb2e73222076fbcad338a4cdb316da3facb34ebcce6e80af72"
+hash = "0f12c4a43b16b3116926771c6ba24b3a564f6cb8e1e9d9077c351845ff395fa4"
 
 [[files]]
 file = "kubejs/assets/atheria/lang/fr_fr.json"
-hash = "ddf609772ab490a1e0f0b89b0c61f27aa2c51c760ab22231b258feae97d9dd0c"
+hash = "b1bad8365a6daba74e707573ddd0f88e9f25fd3f82ebc2f7f94c0e5f0eb93599"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/chantier_aerien_1.json"
+hash = "db32d35a2d0485f4a2bc152d5b0505d3cae8a6e511e446255cf10753aaf7637a"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/chantier_aerien_1.mtl"
+hash = "390808ec8c77fc52265722074455e27dde0a54f00afe6bc1899395d34f0c2b2d"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/chantier_aerien_1.obj"
+hash = "8894d4af0c1b411618c6132b701ae78fe54835fbf4eeba38132f9577ba818d42"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/chantier_aerien_2.json"
+hash = "d5088b0afa94352dfe2f4288f00b58856b921feb29dec7786dd57f44c28b5465"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/chantier_aerien_2.mtl"
+hash = "390808ec8c77fc52265722074455e27dde0a54f00afe6bc1899395d34f0c2b2d"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/chantier_aerien_2.obj"
+hash = "4a372540081b13e930fc32e09d2de42cca4a2abc1bd949ef83aa494fa787d86b"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/chantier_aerien_3.json"
+hash = "dbf248a02d9af7c7f73ac2a6b5cf950b9a15b7faa0da61719f330b4c9ca13991"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/chantier_aerien_3.mtl"
+hash = "390808ec8c77fc52265722074455e27dde0a54f00afe6bc1899395d34f0c2b2d"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/chantier_aerien_3.obj"
+hash = "f61c339ab3b62f26b31a33b5283850acd69704234b6b228df6e1ac71cc832b92"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/etabli_blindage.json"
+hash = "ebfe966e4b6d3a0f0adb4e6e742e8515022cdc1a25d0ff9e0d7e9846171b355f"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/etabli_blindage.mtl"
+hash = "390808ec8c77fc52265722074455e27dde0a54f00afe6bc1899395d34f0c2b2d"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/etabli_blindage.obj"
+hash = "cc10e07abc6b4acad454f0984129347b6464e35a2e9027e3983c914e0c829cb3"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/etabli_electronique.json"
+hash = "3d3b384978803d1181a062b891732347628b3ad7ec6f673084757908b1f095e1"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/etabli_electronique.mtl"
+hash = "390808ec8c77fc52265722074455e27dde0a54f00afe6bc1899395d34f0c2b2d"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/etabli_electronique.obj"
+hash = "06886d51331303919e3e15f9688c954932e13b46301822750f753fab42266ea6"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/etabli_rotor.json"
+hash = "9c53bbb1523cb46007383f1f194b4612734bed2e81e7d6a1873cb1d1b31b311f"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/etabli_rotor.mtl"
+hash = "390808ec8c77fc52265722074455e27dde0a54f00afe6bc1899395d34f0c2b2d"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/etabli_rotor.obj"
+hash = "6b289d60d6fdef4358d774dcf4fd268dea7c5f98bcdadacb4a923453a7250d3b"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/etabli_turbine.json"
+hash = "26ab58e0020e7d8de3e889f8d694c7c28a39caad5cc1314cebf481e61ebc717b"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/etabli_turbine.mtl"
+hash = "390808ec8c77fc52265722074455e27dde0a54f00afe6bc1899395d34f0c2b2d"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/etabli_turbine.obj"
+hash = "4593bf88c7aa988d59f9aa698586c0fb99d85ab4004b321ede11188ba6d387ee"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/mallette_plan.json"
+hash = "c4c3ef550c56069fb8fcc90524b24e689358e319332410669c01d80b2ab081b1"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/mallette_plan.mtl"
+hash = "390808ec8c77fc52265722074455e27dde0a54f00afe6bc1899395d34f0c2b2d"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/mallette_plan.obj"
+hash = "3ca3ab8617d431746d6f3fae05d953ba84232ecadf4d0a95508053e10202a381"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/raffinerie_kerosene.json"
+hash = "620465e506acaea570d67ee6a0af1430833048b4b79019d4e95456ec6418d053"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/raffinerie_kerosene.mtl"
+hash = "390808ec8c77fc52265722074455e27dde0a54f00afe6bc1899395d34f0c2b2d"
+
+[[files]]
+file = "kubejs/assets/atheria/models/block/raffinerie_kerosene.obj"
+hash = "a83eb57595d4a2cb2ab912a99dc1812692b93626a9db0655e54cd25f8ac82828"
 
 [[files]]
 file = "kubejs/assets/atheria/sidebar_buttons/avantpostes.json"
@@ -3568,6 +3683,10 @@ hash = "2a71d4f36ea2f3187b0acac7c6d84ee69f69f48c9e079b75f1805e40b6985f25"
 [[files]]
 file = "kubejs/assets/atheria/sidebar_buttons/paisible.json"
 hash = "29b1ebfe0a4adff79985956770ca72d70c81307d469bd746a5ec1cb2dc492425"
+
+[[files]]
+file = "kubejs/assets/atheria/sidebar_buttons/radio.json"
+hash = "d97145d2e204e344501104ee8dfc99f18a95014987067a29d285bc86e2dc6c36"
 
 [[files]]
 file = "kubejs/assets/atheria/sidebar_buttons/semaine.json"
@@ -3856,6 +3975,42 @@ hash = "3513590aab0610e777a4e96259313b94437e4a41c6c2a7ffd802938bfe1c68e1"
 [[files]]
 file = "kubejs/assets/atheria/textures/block/carrosserie.png"
 hash = "ab4b592838a89795ed8a6af69740b6c561c66d4946a8d9643c5b9dac7dac5b2f"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/block/chantier_aerien_1.png"
+hash = "dbf40399da4af1bcb671303a429d2f7f352be8071d5f2e0c41fd590cda588861"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/block/chantier_aerien_2.png"
+hash = "a252d059f8772fa0cca02b09d6256cdd7b1dca83b85357cf47c805691af94c58"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/block/chantier_aerien_3.png"
+hash = "26127a4cc5dc79c9d95bf49d2a47b748fa0a26a83f410736202f78dc0587cf60"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/block/etabli_blindage.png"
+hash = "4ca4b7bee08434cff3d57eb8d49769329bea1759fe43d0e5fa4aa5ebfeaafd86"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/block/etabli_electronique.png"
+hash = "a1886ff959f1b997e422f6da53d8294669ac7b1d559ecb9a79e29ec44edeb2e5"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/block/etabli_rotor.png"
+hash = "bcd0b8590f321ad3a7750000ef12b9ebf2516c7a52bb6bd9406566c43de61089"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/block/etabli_turbine.png"
+hash = "6d9e3edb335c35321dff9fa3a7cfe7ccc109db62f024cbb97e52108d83f2be05"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/block/mallette_plan.png"
+hash = "a0f03bc780d221d33417916c6aae3c43095d756fb9326cdc1f973d976a84cd8c"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/block/raffinerie_kerosene.png"
+hash = "10d24251443d7a7e790c6281a3013ba4bb2b5925b82444add778f7f193c94b86"
 
 [[files]]
 file = "kubejs/assets/atheria/textures/block/reservoir_epave.png"
@@ -4934,6 +5089,18 @@ file = "kubejs/assets/atheria/textures/entity/pnj/zaida.png"
 hash = "2333cc1a473c2e9109dbb57330ec7c8dbc66366bfcc121ba4355a7ce4059e959"
 
 [[files]]
+file = "kubejs/assets/atheria/textures/font/rallye_eclat.png"
+hash = "51862e6a9209e6f4898d857278ca22f205b716cb2a487f429f60b8cae3b8ff02"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/font/rallye_faisceau.png"
+hash = "00206fb33272f598473aabd78f660364945e0a0aa401443ebfd628b66a39f984"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/font/rallye_tache.png"
+hash = "f90b993202a2a6d3bf60781473133fd57acb2c8b8ee8a0c5961845b78a74835b"
+
+[[files]]
 file = "kubejs/assets/atheria/textures/gui/boutons/avantpostes.png"
 hash = "9468dbec7334b86322d2f203b78d2cc7b7e0f22b4d87dee36f69ffe428b442dd"
 
@@ -4968,6 +5135,10 @@ hash = "f150a7a302dc357f186d080cb86140ad85f56a9e47c336e186fd330eafabf1f1"
 [[files]]
 file = "kubejs/assets/atheria/textures/gui/boutons/paisible.png"
 hash = "7f28ff4fc398d4f7ba1c4034eb46bce5aa72af8745371bed36777d7ce7154a40"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/gui/boutons/radio.png"
+hash = "5a35873b0daa39efedb0dd65a621670d9b684e2a12e88375a20b56678c6290df"
 
 [[files]]
 file = "kubejs/assets/atheria/textures/gui/boutons/semaine.png"
@@ -5214,6 +5385,14 @@ file = "kubejs/assets/atheria/textures/item/bidon_essence.png"
 hash = "eacd95d410df7a40fdb05c84cc66f9cf9a81901c23b62dcb07690c3b45f5780c"
 
 [[files]]
+file = "kubejs/assets/atheria/textures/item/bidon_kerosene.png"
+hash = "29b817f51c105269121e22c1247254e11869217b2b03a50617e11b5c0dbe7891"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/item/blindage_aerien.png"
+hash = "b838aa4b4c48965b7189e98caafe6131bb4ac7aa71f61bc9ce2a63d7eb7e194a"
+
+[[files]]
 file = "kubejs/assets/atheria/textures/item/boitier_ecoute.png"
 hash = "2646875113c94c4f9eeaa4ef087c89ac14bb59e20188585cc9bf1a4b7106397c"
 
@@ -5322,6 +5501,10 @@ file = "kubejs/assets/atheria/textures/item/echantillon_spore.png"
 hash = "e139736af9b2b39ebc7a30cf35c785029ae72bfb34e41ef595fec2d9b13df209"
 
 [[files]]
+file = "kubejs/assets/atheria/textures/item/electronique_vol.png"
+hash = "c9af11af280f32b5e58cda5e3667a97ae716c2b8c7579f5567ee2e361253c197"
+
+[[files]]
 file = "kubejs/assets/atheria/textures/item/fiche_quarantaine.png"
 hash = "a4238778a8deb3e822c836f311ad2c13748726abecc5724a42a40fba2f727bc6"
 
@@ -5406,6 +5589,10 @@ file = "kubejs/assets/atheria/textures/item/photo_identite.png"
 hash = "c7c031f075b807154f839d6c63c895f32ecbc93094e090c15ef0973068ab56e4"
 
 [[files]]
+file = "kubejs/assets/atheria/textures/item/piece_aerienne.png"
+hash = "6b78f5bce4b1fa7a424d47d6a4ce9c267585ce940ae9b20b949145573949ca4f"
+
+[[files]]
 file = "kubejs/assets/atheria/textures/item/piece_course.png"
 hash = "6adf314784e466d2ca2fe95871b091b6ded057d7b451f93ab7e6c0f29d9742d6"
 
@@ -5416,6 +5603,18 @@ hash = "06c8f4799251e0df6f24ed9e42f977689901a29afe4c3d7906cfde9638d4db4e"
 [[files]]
 file = "kubejs/assets/atheria/textures/item/pieces_vehicule.png"
 hash = "7c0c314801702bd941a8d9b418e449670a1d9dd15e9bc3d2b75f42b33f49781f"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/item/plan_appareil_ancien.png"
+hash = "845ff61f90dca867d69b7c179457bd527950488d218c7b7a5a04b9a670180b33"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/item/plan_avion_civil.png"
+hash = "569a367eb8148a8481ae538e81d4f2a6b31dedbcc8ce781a6142cfd1b74ffeb6"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/item/plan_helico_guerre.png"
+hash = "5bbcd290e5382c45ab59bc73155b2eebe9469e3de814b8228f02c9d93a1ce96b"
 
 [[files]]
 file = "kubejs/assets/atheria/textures/item/plan_relais.png"
@@ -5494,6 +5693,10 @@ file = "kubejs/assets/atheria/textures/item/rib.png"
 hash = "bd1ccb608719668c3d05990bee6d182a9acfeb09a477700e847d2e27d1f95eef"
 
 [[files]]
+file = "kubejs/assets/atheria/textures/item/rotor_aerien.png"
+hash = "f9ef87c99a705e04a03311445a0dd33e5c5ec497109c488173db7137c7242d5e"
+
+[[files]]
 file = "kubejs/assets/atheria/textures/item/sac_vivres.png"
 hash = "c5fb37dd96d38db90c2df96ee89eaa62b3fd5d88d7d64a3dceaa6a55c0fa91d5"
 
@@ -5520,6 +5723,10 @@ hash = "653a8fb4bb9bae1085de168b82b39d37572b5ca1bbf36c8e83010bfaf1faabae"
 [[files]]
 file = "kubejs/assets/atheria/textures/item/trousse_soins.png"
 hash = "47410f8ac56e6150b0a6a162482c9071cde2326f1df679a47133361273d154a7"
+
+[[files]]
+file = "kubejs/assets/atheria/textures/item/turbine_aerienne.png"
+hash = "25c4c50ccab145ac0e55b37f4777cb6042a6b119d7ab23e5ba73b8d3f9361ffb"
 
 [[files]]
 file = "kubejs/assets/atheria/textures/mob_effect/immunite_zamani.png"
@@ -6068,7 +6275,7 @@ hash = "1ffcb731e686d6c67b99a0b68a1a52c530a1c7815a7541b25ce925f81c3d98e3"
 
 [[files]]
 file = "kubejs/assets/iris/lang/fr_fr.json"
-hash = "647b2bd790c0f19b55dbbc61a03fa32f12a7e091f085d9ca6adb98510dae5dc2"
+hash = "80d425196b97e01683bfdd93c9c30f5eaab155b1859db1f51888bbd3b4b70dda"
 
 [[files]]
 file = "kubejs/assets/jade/lang/fr_fr.json"
@@ -6596,7 +6803,7 @@ hash = "8518decde94daaa91e5feef8728b0164bd86128aa77320e35b2590a7b1d975d2"
 
 [[files]]
 file = "kubejs/assets/walkietalkie/lang/fr_fr.json"
-hash = "6089f9debf64736dc246ad5aedaa0c7ac4c96c0a792e4b2c09d4e5949ced9c1a"
+hash = "41a76b36ec0da0a79dd3b6b1a288e180bb1c1c46dad996fc128504401cd5c482"
 
 [[files]]
 file = "kubejs/assets/windy/lang/fr_fr.json"
@@ -6656,11 +6863,11 @@ hash = "56c24d34dc295ded8163b6c1e267665530caeaaa12a197e9bd21c0f2258368ff"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_descriptions.js"
-hash = "0e9573e338f617b7070403fc5d0fcbadbf505a8629b4c888fa818193d6d8d0cf"
+hash = "1ad9d06ec93d503adb13a6975a3c756a443cfce102c7faa2ec5a71f220ca1f40"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_doublons.js"
-hash = "ced195cb7b9c588b4cb6d4c310b3b15a5de59ec2b619e7b66e81ac1f91abe728"
+hash = "a839ded7f4a7e88c9db5435e7904eee6e7854681e21ed402d88c59bad8ce630b"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_emotes.js"
@@ -6696,7 +6903,7 @@ hash = "59c9e071069b2039a3e9df31fa837b9b004fb84f44f1493d03867780ba8a6afc"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_portage.js"
-hash = "2eca7547313b48d206d069c3140b3e51924304de56db6ed87a1a94fde81d3624"
+hash = "9a8b28cf34cb10d175587f528f212e99bfd92d475df84af54ccba284f9501505"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_reglages.js"
@@ -6704,7 +6911,7 @@ hash = "83351227d5be9a7ecf928bfbffb6d9546113228a4088770b17c1e1680be42c89"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_reglages_imposes.js"
-hash = "05ede26b6dcb0e39dd9b805137a0f59d5556a7884413b474a1cd9c16b7ace085"
+hash = "cdb99f0484adf412cdf69aa184bbb6b63821cc9f9c05088deba36f7fc0aef90a"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_reperes.js"
@@ -6712,7 +6919,7 @@ hash = "1c0f317a6687250d3203288c70dd131b6613ad850acd5abc7a95954063e7c793"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_shader_verrou.js"
-hash = "35244559f63aee8a65e7aaea29393ab9f4fb9f916ddd1cbf7d7b205cf84df8c1"
+hash = "25e90657c8ece1e40b5fe911cd93da201594ee49183c619c5544da07f362e5db"
 
 [[files]]
 file = "kubejs/client_scripts/atheria_sons.js"
@@ -6747,8 +6954,12 @@ file = "kubejs/client_scripts/atheria_touches_contenu.js"
 hash = "337cf79ea59641f43b0ed4f58ff3f6fa31cd190a6b6cf2750b581f119c4f8a3e"
 
 [[files]]
+file = "kubejs/client_scripts/atheria_vehicules_clairs.js"
+hash = "0de461d516b491cdf86baf8f55595ae05e3c24018ec571da20d34d2e6f3a65b3"
+
+[[files]]
 file = "kubejs/client_scripts/atheria_vehicules_rares.js"
-hash = "fc6193f986ad40e5540b6c15b371b8e4455b28ca2c01134b8fef0bdc2286f963"
+hash = "3e17d60f612b62b02a04da18bec4a8eaf1ce531364ab476f62c4963aa8f7d80a"
 
 [[files]]
 file = "kubejs/client_scripts/main.js"
@@ -6764,6 +6975,10 @@ hash = "ac5c84f14dba50bcbb0e976996a7528a70408eaf05ab7c90f6540296b4545309"
 
 [[files]]
 file = "kubejs/config/atheria_reglages_v3.json"
+hash = "ac5c84f14dba50bcbb0e976996a7528a70408eaf05ab7c90f6540296b4545309"
+
+[[files]]
+file = "kubejs/config/atheria_touche_emote.json"
 hash = "ac5c84f14dba50bcbb0e976996a7528a70408eaf05ab7c90f6540296b4545309"
 
 [[files]]
@@ -17451,6 +17666,10 @@ file = "kubejs/data/watchtower_building/worldgen/structure/fresh_watchtower.json
 hash = "dfd71afad88018d15d4e0db7bbffef3a4571178bf1e88fa80ec31a27f17b4da2"
 
 [[files]]
+file = "kubejs/startup_scripts/atheria_aeronefs_objets.js"
+hash = "0dd2b71bad6d1b38df3f2609bfb5898d6806bbda61ebabbfb19c0c4c4e6a6b16"
+
+[[files]]
 file = "kubejs/startup_scripts/atheria_archives_textes.js"
 hash = "1e75e8b7e992561fcb66c96997c095171fd1b0a775125e025b5ac88178f9f1e8"
 
@@ -17489,6 +17708,10 @@ hash = "e669c5afc657882fe26f502bb7dd02722c07fdd54c666dba1b65b900de21079b"
 [[files]]
 file = "kubejs/startup_scripts/atheria_torches.js"
 hash = "d14beff5bf829cb68785c87d87081b76d193f886ff8c9127a37b83e8fcd65059"
+
+[[files]]
+file = "kubejs/startup_scripts/atheria_vehicules_clairs.js"
+hash = "04585d290502436e5179c9b09cdf61673200367faf5eb1609a2770077408e3cd"
 
 [[files]]
 file = "kubejs/startup_scripts/atheria_vehicules_rares.js"
@@ -17552,7 +17775,7 @@ hash = "e2184b8c966018afc0a2e3436b389f006eda706e7148f4b176a9758c2ac23c31"
 
 [[files]]
 file = "mods/atheria-maj.jar"
-hash = "99eaaf3a77010f874de012d9963157a057a14e6eeb406c88740f1b3498ca6658"
+hash = "adc7a1d914fc114cc9576aa34448f29c97afba97062f986caf03d2e2ab979352"
 
 [[files]]
 file = "mods/atheria-monde.jar"
@@ -17563,12 +17786,12 @@ file = "mods/atheria-recit.jar"
 hash = "ee2dd396bfd0d6f49d49c92454898a6b916a3f1faa8335edfae3f8d022ac88da"
 
 [[files]]
-file = "mods/atheria-vehicules-10.1.jar"
-hash = "743507facd7410d58890fd3d067e8e820ef5b904b72a7a60971bb29b25bb4190"
+file = "mods/atheria-vehicules-11.2.jar"
+hash = "3baf43c1549b4f7e4cd4b501c1877963eb4fa435845f246317040bb7e4d7aeb9"
 
 [[files]]
-file = "mods/atheria_accueil-1.0.16.jar"
-hash = "a28e29348d0f4c8d0f0a381bf9728d1e7faf7f325824f1118005f63b60034f78"
+file = "mods/atheria_accueil-1.0.17.jar"
+hash = "cf0ac4fc28d8856aa77a030222417d37c7e353864cd9314eb67594e03d874b22"
 
 [[files]]
 file = "mods/atheria_admin-1.0.1.jar"
@@ -17579,20 +17802,20 @@ file = "mods/atheria_ambiance-1.0.0.jar"
 hash = "37091cb188b1f7530eccb987b150b607b3775894e1d379e0860a177180fe7861"
 
 [[files]]
-file = "mods/atheria_correctifs-1.0.17.jar"
-hash = "6d50d2fa311efd35db2fd92f0292a34edaf85412411a0eb07c29c1b3e4b9baee"
+file = "mods/atheria_correctifs-1.0.21.jar"
+hash = "e49ba757d2cc6193a8df51c9a2f8277204470d00fd0b82c360c3fc48675e7a0c"
 
 [[files]]
-file = "mods/atheria_emotes-1.0.6.jar"
-hash = "e9b2c9d9e5906a2213013efcf5656a7bff356c727f5b58eb6a293d3ff4ddef8b"
+file = "mods/atheria_emotes-1.0.8.jar"
+hash = "2571af2b1c0734f0465d6f82feab8d1147a7155caaa1dc301f62d131e70dc544"
 
 [[files]]
 file = "mods/atheria_garde-1.0.1.jar"
 hash = "393d88d81fb876ccfd519e41a4893b55dff176d0e1f115114a8ae1f10a992f3d"
 
 [[files]]
-file = "mods/atheria_hud-1.1.39.1.jar"
-hash = "598226a892edff3020bea1047a5e0f49bbcb6eecc95d1e266705e3df986a8269"
+file = "mods/atheria_hud-1.1.44.jar"
+hash = "7a2e6143cb78b151e867cb29a86b82a8be956bc30cfdd34d1b75c45dc82a4277"
 
 [[files]]
 file = "mods/atheria_icone-1.0.0.jar"
@@ -17603,8 +17826,8 @@ file = "mods/atheria_parcours-1.0.2.jar"
 hash = "4bc84b74551921cc38936c2c595167d3a7c845fdf1e1c2a37b4bad52f6eead6e"
 
 [[files]]
-file = "mods/atheria_reglages-1.0.26.jar"
-hash = "ad1545b9c0d89e97190a8ca0856aa4a362f21849d03b535ac31e8b605c31dd81"
+file = "mods/atheria_reglages-1.0.27.jar"
+hash = "6416ae337cce7aef8bd4b9faeace38bf8dff33735cfd9662a6db989b5ec0d13e"
 
 [[files]]
 file = "mods/atheria_sacs-1.0.0.jar"
@@ -18645,7 +18868,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "e69895af54227c2d445d6875acfdda1027ac45c1dfa723d94605d8545fedce5d"
+hash = "deeae07b88e32d4ab826321d1a829f1370941a0952ec01d5488704f7a016d103"
 preserve = true
 
 [[files]]
