@@ -1,0 +1,47 @@
+{
+ "pnj": {
+  "nom": "Bwana Soufou"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "debut": {
+   "lignes": [
+    {
+     "texte": "Parle bas, ça rôde autour du CHM. Disques, poteries, souvenirs du parc : ce que les gens ont laissé, je l'achète."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_chut"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Acheter",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "atheria_eniy {joueur} boutique acheter brocanteur"
+      }
+     ],
+     "fin": true
+    },
+    {
+     "texte": "Vendre mes trouvailles",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "atheria_eniy {joueur} boutique vendre brocanteur"
+      }
+     ],
+     "fin": true
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "fin": true
+    }
+   ]
+  }
+ }
+}

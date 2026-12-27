@@ -32,7 +32,7 @@ var ECOR = {
   // ce que pèse une vente selon d'où elle vient : la brocante n'est pas un prix libre (c'est Eniy qui le fixe)
   poids: { tableau: 1, demande: 1, brocante: 0.35, brocante_achat: 0.5, op: 1 },
   tendanceJours: 3,
-  monnaie: { ref: 150, min: 0.85, max: 1.6, joueurs: 3 },
+  monnaie: { ref: 200, min: 0.85, max: 1.6, joueurs: 3 },
   eniy: { marge: 1.35, couloir: [0.6, 2.2], semaine: [0.85, 0.30], rarete: 0.5, promo: 0.6, marchandage: 0.9,
     stock: [0.5, 2], demande: [0.85, 1.3], reassort: { seuil: 0.75, part: 0.4, jour: 3.75 } },
   brocante: { rachat: 0.40, revente: 1.15, partDuNeuf: 0.45, minUnite: 0.05 }
@@ -99,7 +99,7 @@ ECOR.tendance = function (c, cours, jour) {
 }
 
 // ---------------------------------------------------------------- indice de la monnaie
-// soldes : les bons que porte chaque joueur actif (au moins 2 h de jeu, vu dans les 7 jours)
+// soldes : les bons gagnés en 7 jours par chaque joueur actif
 ECOR.indice = function (soldes) {
   if (!soldes || soldes.length < ECOR.monnaie.joueurs) return { v: 1, med: ECOR.monnaie.ref, n: soldes ? soldes.length : 0 }
   var l = soldes.slice().sort(function (a, b) { return a - b }), k = l.length

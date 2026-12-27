@@ -58,14 +58,17 @@ var ENIY_ARTICLES = [
   ['poele', 'Poêle', 'farmersdelight:skillet', 1, 4, 1, 'outils', 8, 1, false],
   ['graines', 'Graines de tomate (x4)', 'farmersdelight:tomato_seeds', 4, 1, 1, 'outils', 20, 2, false],
   ['coffre', 'Coffre-fort personnel', 'minecraft:ender_chest', 1, 60, 2, 'outils', 4, 1, false],
-  ['manivelle', 'Manivelle (Create)', 'create:hand_crank', 1, 12, 2, 'outils', 10, 2, false],
+  ['manivelle', 'Manivelle', 'create:hand_crank', 1, 12, 2, 'outils', 10, 2, false],
   ['engrenage', 'Engrenages Create (x4)', 'create:cogwheel', 4, 12, 2, 'outils', 20, 3, false],
   ['cle_meca', 'Clé de mécano', 'mts:mts.wrench', 1, 4, 2, 'outils', 8, 1, false],
   ['jerrican', 'Jerrican vide', 'mts:mts.jerrycan', 1, 10, 2, 'outils', 8, 1, false],
   ['passe', 'Passe-partout d\'Eniy', 'atheria:passe_eniy', 1, 150, 3, 'outils', 2, 1, true]
 ]
 var ENIY_RAYONS = { survie: 'Survie', soins: 'Soins', armes: 'Armes et munitions', equipement: 'Équipement', outils: 'Outils' }
-// Ce qu'Eniy rachète : [objet, nom, prix pour un lot, taille du lot]
+// Ce qu'Eniy rachète : [objet, nom, prix pour un lot, taille du lot, motif de la famille, utile]
+// utile (27/12) : le joueur s'en sert pour fabriquer. « Tout vendre » n'y touche pas, il faut cliquer la ligne.
+// Élargi le 27/12 (Mika : « y mettre tout ce que le joueur n'aime pas avoir dans son inventaire »). Les autres marchands
+// (atheria_marchands.js) ont la même liste, avec les mêmes colonnes.
 var ENIY_RACHAT = [
   ['atheria:echantillon_spore', 'échantillons de spores', 3, 1],
   ['spore:mutated_heart', 'cœurs mutés', 6, 1],
@@ -80,9 +83,19 @@ var ENIY_RACHAT = [
   ['jurassicreborn:amber_mosquito', 'ambres à insecte', 12, 1, /^jurassicreborn:amber_(mosquito|aphid)$/],
   ['jurassicreborn:amber', 'morceaux d\'ambre', 3, 1],
   ['jurassicreborn:bones/tyrannosaurus_skull', 'crânes fossiles', 8, 1, /^jurassicreborn:bones\/.*_skull$/],
-  ['jurassicreborn:bones/velociraptor_claw', 'os fossiles', 2, 1, /^jurassicreborn:bones\//],
+  // sans les crânes : ils comptaient dans les 2 lignes, et « os fossiles » les aurait payés 2 bons au lieu de 8
+  ['jurassicreborn:bones/velociraptor_claw', 'os fossiles', 2, 1, /^jurassicreborn:bones\/(?!.*_skull$)/],
+  ['jurassicreborn:fresh_bones/tyrannosaurus_skull', 'crânes frais de Zamani', 3, 1, /^jurassicreborn:fresh_bones\/.*_skull$/],
+  ['jurassicreborn:fresh_bones/velociraptor_claw', 'os frais de Zamani', 1, 2, /^jurassicreborn:fresh_bones\/(?!.*_skull$)/],
+  ['jurassicreborn:soft_tissue/soft_tissue_velociraptor', 'tissus et œufs de Zamani', 1, 1, /^jurassicreborn:(soft_tissue|egg)\//, true],
   ['jurassicreborn:meat/meat_triceratops', 'viandes de Zamani', 1, 4, /^jurassicreborn:meat\/meat_/],
   ['minecraft:leather', 'cuirs', 1, 4],
+  ['spore:circuit_board', 'circuits d\'infectés', 2, 1, null, true],
+  ['spore:compound_plate', 'plaques d\'infectés', 1, 4, null, true],
+  ['minecraft:gunpowder', 'poudre à canon', 1, 16, null, true],
+  ['minecraft:string', 'ficelle', 1, 16, null, true],
+  ['minecraft:bone', 'os ordinaires', 1, 48, null, true],
+  ['create_fallout:nuka_caps', 'capsules Nuka', 1, 2],
   // audit 6/12 (Mika : « une utilité à chaque objet ajouté ») : les curiosités et trophées se revendent
   ['atheria:pass_culture_expire', 'Pass Culture expirés', 4, 1],
   ['atheria:puff_eniy', 'Puffs dorés', 25, 1]
@@ -134,8 +147,8 @@ function atheriaEniyHash(s) {
 }
 
 function atheriaEniyPromo() {
-  var w = atheriaEniySemaine()
-  return ENIY_ARTICLES[Math.floor(atheriaEniyHash('promo' + w) * ENIY_ARTICLES.length)][0]
+  var w = atheriaEniySemaine(), siens = ENIY_ARTICLES.filter(a => !a[10])   // [10] : clé d'un autre marchand
+  return siens[Math.floor(atheriaEniyHash('promo' + w) * siens.length)][0]
 }
 
 function atheriaEniyRecherche() {
@@ -173,7 +186,8 @@ function atheriaEniyVentes(server) {
     // Revue du 16/12 : cette ligne avait disparu. Sans elle la nouvelle semaine n'était jamais enregistrée : les stocks ne
     // revenaient pas le lundi et la radio répétait « Arrivage du lundi » toutes les 5 minutes.
     pd.put('atheria_eniy', c)
-    if (avant && typeof atheriaRadio === 'function') atheriaRadio(server, 'Eniy : « Arrivage du lundi ! Stocks refaits, prix revus. Les premiers servis sont les mieux servis. »')
+    // 25/12 : sur la radio d'Eniy ; atheriaRadio est celle des primes, l'arrivage sortait sous le titre « Avis de recherche »
+    if (avant) atheriaHudRadioTous(server, 'eniy', '« Nouvel arrivage ! Stocks refaits, prix revus. Les premiers servis sont les mieux servis. »', 'Eniy :')
   }
   return pd.getCompound('atheria_eniy')
 }
@@ -194,11 +208,11 @@ function atheriaEniyReassort(server) {
   ENIY_ARTICLES.forEach(a => {
     if (a[9]) return
     var plus = ECOR.eniyReassort(v.getInt(a[0]), atheriaEniyStock(a, server))
-    if (plus > 0) { v.putInt('r_' + a[0], plus); noms.push(a[1]) }
+    if (plus > 0) { v.putInt('r_' + a[0], plus); if (!a[10]) noms.push(a[1]) }
   })
   v.putInt('jeudi', 1)
   server.persistentData.put('atheria_eniy', v)
-  if (noms.length && typeof atheriaRadio === 'function') atheriaRadio(server, 'Eniy : « Réassort du jeudi ! ' + (noms.length <= 2 ? noms.join(' et ') : noms.length + ' articles') + ' de retour sur l\'étal. Y en aura pas pour tout le monde. »')
+  if (noms.length) atheriaHudRadioTous(server, 'eniy', '« Réassort du jeudi ! ' + (noms.length <= 2 ? noms.join(' et ') : noms.length + ' articles') + ' de retour sur l\'étal. Y en aura pas pour tout le monde. »', 'Eniy :')
   return noms.length
 }
 
@@ -249,7 +263,7 @@ function atheriaEniyTarifs(p, rayon) {
   var stade = atheriaEniyStade(p), promo = atheriaEniyPromo()
   p.tell(Text.gold('— Eniy, ' + (rayon ? ENIY_RAYONS[rayon] : 'tarifs de la semaine') + ' —'))
   ENIY_ARTICLES.forEach(a => {
-    if (rayon && a[6] != rayon) return
+    if (a[10] || (rayon && a[6] != rayon)) return
     var reste = atheriaEniyReste(a, p.server), perso = atheriaEniyResteJoueur(a, p)
     var ligne = a[1] + ' : ' + atheriaEniyPrix(a, p) + ' bons' + (a[9] ? ' [exclusif]' : '') + (reste == 0 ? '  (épuisé jusqu\'à lundi)' : '  (stock ' + reste + (perso < a[8] ? ', encore ' + perso + ' pour toi' : '') + ')')
     if (a[5] > stade) p.tell(Text.darkGray(ligne + '  (s\'ouvre au stade ' + a[5] + ')'))
@@ -270,9 +284,11 @@ function atheriaEniyDire(p, ecran, texte, couleur) {
   p.tell(couleur == 'red' ? Text.red(texte) : couleur == 'yellow' ? Text.yellow(texte) : Text.gray(texte))
 }
 
-function atheriaEniyAcheter(p, cle, ecran) {
+function atheriaEniyAcheter(p, cle, ecran, chez) {
   var a = ENIY_ARTICLES.filter(x => x[0] == cle)[0]
-  if (!a) return 0
+  // un joueur devant Eniy ne commande pas chez le ferrailleur en tapant la commande
+  if (!a || (a[10] || '') != (chez || '')) return 0
+  if (chez) return atheriaMarchandAcheter(p, a, ecran, chez)
   if (a[5] > atheriaEniyStade(p)) { atheriaEniyDire(p, ecran, 'Eniy : « Ça, c\'est pour ceux qui ont tenu un peu plus longtemps que toi. Reviens plus tard. » (S\'ouvre au stade ' + a[5] + '.)', 'gray'); return 0 }
   if (atheriaEniyReste(a, p.server) <= 0) { atheriaEniyDire(p, ecran, 'Eniy : « Rupture de stock. Ça revient lundi. »', 'red'); return 0 }
   if (atheriaEniyResteJoueur(a, p) <= 0) { atheriaEniyDire(p, ecran, 'Eniy : « ' + a[8] + ' par client et par semaine pour ' + a[1].toLowerCase() + '. Pas de revendeurs. À part moi. »', 'red'); return 0 }
@@ -280,52 +296,78 @@ function atheriaEniyAcheter(p, cle, ecran) {
   var dispo = atheriaCompter(p, 'atheria:bon_caf')
   if (dispo < prix) { atheriaEniyDire(p, ecran, a[1] + ' : ' + prix + ' bons. Il t\'en manque ' + (prix - dispo) + '. Eniy ne fait pas crédit.', 'red'); return 0 }
   if (atheriaRetirer(p, 'atheria:bon_caf', prix) !== prix) { atheriaEniyDire(p, ecran, 'Paiement refusé.', 'red'); return 0 }
-  p.server.runCommandSilent('give ' + p.username + ' ' + a[2] + ' ' + a[3])
-  if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'eniy_achat_' + a[0], -prix)
-  var v = atheriaEniyVentes(p.server); v.putInt(a[0], v.getInt(a[0]) + 1); p.server.persistentData.put('atheria_eniy', v)
-  var ach = atheriaEniyAchats(p); ach.putInt(a[0], ach.getInt(a[0]) + 1); p.persistentData.put('atheria_eniy_achats', ach)
+  atheriaEniyRemettre(p, a, prix, 'eniy_achat_')
   var reste = atheriaEniyReste(a, p.server)
   atheriaEniyDire(p, ecran, 'Eniy encaisse ' + prix + ' bons pour : ' + a[1] + '. ' + (reste == 0 ? '« C\'était le dernier. Le prix du rêve. »' : reste <= 2 ? '« Il n\'en reste que ' + reste + '. Ça va partir. »' : '« Satisfait ou satisfait. »'), 'yellow')
   return 1
 }
 
-function atheriaEniyVendre(p, ecran) {
-  var recherche = atheriaEniyRecherche(), total = 0, lignes = []
+// l'achat est payé : l'article, le registre, le stock du serveur et la limite du joueur
+function atheriaEniyRemettre(p, a, prix, source) {
+  p.server.runCommandSilent('give ' + p.username + ' ' + a[2] + ' ' + a[3])
+  if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, source + a[0], -prix)
+  var v = atheriaEniyVentes(p.server); v.putInt(a[0], v.getInt(a[0]) + 1); p.server.persistentData.put('atheria_eniy', v)
+  var ach = atheriaEniyAchats(p); ach.putInt(a[0], ach.getInt(a[0]) + 1); p.persistentData.put('atheria_eniy_achats', ach)
+}
+
+// ce qu'un marchand rachète, et ce que vaut un lot cette semaine (chez : '' = Eniy)
+function atheriaEniyListe(chez) { return chez ? MARCHANDS[chez].rachat : ENIY_RACHAT }
+function atheriaEniyDouble(r, chez) {
+  if (!chez) return r[0] == atheriaEniyRecherche()
+  var d = atheriaMarchandPrime()
+  return d.chez == chez && d.ligne[0] == r[0]
+}
+function atheriaEniyGain(p, r, lots, chez) {
+  return Math.round(lots * atheriaEniyRachatPrix(r, p.server) * (atheriaEniyDouble(r, chez) ? 2 : 1) * (!chez && atheriaSemaine() == 'marche' ? 1.5 : 1))
+}
+
+// ligne : identifiant d'une seule ligne à vendre ; sans elle, « Tout vendre » (tout sauf ce qui sert à fabriquer)
+function atheriaEniyVendre(p, ecran, ligne, chez) {
+  var nom = chez ? MARCHANDS[chez].nom : 'Eniy', total = 0, lignes = []
+  var liste = atheriaEniyListe(chez).filter(r => ligne ? r[0] == ligne : !r[5])
   // 25/12 : le bouton « Tout vendre » annonce le plein tarif, mais au-delà de 120 bons revendus dans la semaine Eniy paie
   // 50 % puis 25 % : le joueur l'apprenait une fois la marchandise partie. Quand la paie sera réduite, Eniy le dit
   // d'abord, rien n'est pris, et un 2e clic dans les 30 s vend (comme la brocante, corrigée le 16/12).
   var brut = 0
-  ENIY_RACHAT.forEach(r => {
+  liste.forEach(r => {
     var lots = Math.floor(atheriaEniyCompterRachat(p, r) / r[3])
-    if (lots > 0) brut += Math.round(lots * atheriaEniyRachatPrix(r, p.server) * (r[0] == recherche ? 2 : 1) * (atheriaSemaine() == 'marche' ? 1.5 : 1))
+    if (lots > 0) brut += atheriaEniyGain(p, r, lots, chez)
   })
   if (brut > 0 && typeof atheriaEcoRachatApercu === 'function') {
-    var apercu = atheriaEcoRachatApercu(p, brut), pd = p.persistentData
-    if (apercu.reduit && !(Date.now() - pd.getLong('atheria_eniy_vente_avis') < 30000)) {
+    // l'avis vaut pour cette vente-là : cliquer une autre ligne redemande
+    var apercu = atheriaEcoRachatApercu(p, brut, chez), pd = p.persistentData, quoi = (chez || '') + '|' + (ligne || '')
+    if (apercu.reduit && !(Date.now() - pd.getLong('atheria_eniy_vente_avis') < 30000 && String(pd.getString('atheria_eniy_vente_quoi')) == quoi)) {
       pd.putLong('atheria_eniy_vente_avis', Date.now())
-      atheriaEniyDire(p, ecran, 'Eniy : « Je croule sous ta marchandise cette semaine : ' + apercu.paye + ' bons pour le tout, pas ' + brut + '. » Reclique pour vendre quand même.', 'red')
+      pd.putString('atheria_eniy_vente_quoi', quoi)
+      atheriaEniyDire(p, ecran, (chez ? 'Au-delà de ' + atheriaEcoPaliers(chez)[0][0] + ' bons par semaine, ' + nom + ' paie moins : ' + apercu.paye + ' bons, pas ' + brut + '.'
+        : 'Eniy : « Je croule sous ta marchandise cette semaine : ' + apercu.paye + ' bons pour le tout, pas ' + brut + '. »') + ' Reclique pour vendre quand même.', 'red')
       return 0
     }
     pd.remove('atheria_eniy_vente_avis')
   }
-  ENIY_RACHAT.forEach(r => {
+  liste.forEach(r => {
     var lots = Math.floor(atheriaEniyCompterRachat(p, r) / r[3])
     if (lots <= 0) return
     var retire = atheriaEniyRetirerRachat(p, r, lots * r[3])
     lots = Math.floor(retire / r[3])
-    var gain = Math.round(lots * atheriaEniyRachatPrix(r, p.server) * (r[0] == recherche ? 2 : 1) * (atheriaSemaine() == 'marche' ? 1.5 : 1))
+    var gain = atheriaEniyGain(p, r, lots, chez)
     total += gain
     lignes.push(lots * r[3] + ' ' + r[1] + ' : ' + gain + ' bons')
   })
-  if (total == 0) { atheriaEniyDire(p, ecran, 'Eniy : « T\'as rien qui m\'intéresse. Des spores, des fragments, de la chair, et tout ce qui vient des Zamani : c\'est ça qui se vend. »', 'gray'); return 0 }
-  // rachat dégressif par semaine (atheria_economie.js) : au-delà de 120 bons de rachat, Eniy paie moins
-  var r = typeof atheriaEcoRachat === 'function' ? atheriaEcoRachat(p, total) : { paye: total, reduit: false }
+  if (total == 0) {
+    atheriaEniyDire(p, ecran, ligne ? 'Il t\'en faut plus pour faire un lot.' : chez ? 'Tu n\'as rien que ' + nom + ' achète.'
+      : 'Eniy : « T\'as rien qui m\'intéresse. Des spores, des fragments, de la chair, et tout ce qui vient des Zamani : c\'est ça qui se vend. »', 'gray')
+    return 0
+  }
+  // rachat dégressif par semaine (atheria_economie.js) : au-delà de 120 bons de rachat, Eniy paie moins (60 chez les autres)
+  var r = typeof atheriaEcoRachat === 'function' ? atheriaEcoRachat(p, total, chez) : { paye: total, reduit: false }
   total = r.paye
   if (total > 0) p.server.runCommandSilent('give ' + p.username + ' atheria:bon_caf ' + total)
-  if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, 'eniy_rachat', total)
-  if (typeof atheriaAoAvancer === 'function') atheriaAoAvancer(p, 'eniy', total)
+  if (typeof atheriaEcoNoter === 'function') atheriaEcoNoter(p, chez ? 'rachat_' + chez : 'eniy_rachat', total)
+  if (!chez && typeof atheriaAoAvancer === 'function') atheriaAoAvancer(p, 'eniy', total)
   if (!ecran) lignes.forEach(l => p.tell(Text.gray(l)))
-  atheriaEniyDire(p, ecran, 'Eniy te tend ' + total + ' bons. ' + (r.reduit ? '« Je croule sous ta marchandise cette semaine. Je paie moins jusqu\'à lundi. »' : '« Le marché te remercie. »'), 'yellow')
+  atheriaEniyDire(p, ecran, nom + ' te tend ' + total + ' bon' + (total > 1 ? 's' : '') + '. ' + (chez ? (r.reduit ? 'Paie réduite jusqu\'à lundi.' : '')
+    : r.reduit ? '« Je croule sous ta marchandise cette semaine. Je paie moins jusqu\'à lundi. »' : '« Le marché te remercie. »'), 'yellow')
   return 1
 }
 
@@ -335,26 +377,30 @@ function atheriaEniyVendre(p, ecran) {
 var ENIY_ECRAN = { duree: 10 * 60 * 1000, rayon: 16 }
 
 function atheriaEniyEcran(p, onglet, ecran) {
-  var stade = atheriaEniyStade(p), promo = atheriaEniyPromo(), recherche = atheriaEniyRecherche()
+  var stade = atheriaEniyStade(p), promo = atheriaEniyPromo(), chez = atheriaEniyChez(p), m = chez ? MARCHANDS[chez] : null
+  var rayons = m ? m.rayons : ENIY_RAYONS
   var d = {
     onglet: onglet || 'acheter',
     solde: atheriaCompter(p, 'atheria:bon_caf'),
-    marche: atheriaSemaine() == 'marche',
-    rayons: Object.keys(ENIY_RAYONS).map(k => [k, ENIY_RAYONS[k]]),
+    marche: !m && atheriaSemaine() == 'marche',
+    // HUD 1.1.39 : un autre marchand qu'Eniy (nom, devise, couleur, sa caisse du tableau), et ce qui reste au plein tarif
+    marchand: m ? atheriaMarchandFiche(p, chez) : null,
+    quota: [atheriaEcoRachatDeja(p, chez), atheriaEcoPaliers(chez)[0][0]],
+    rayons: Object.keys(rayons).map(k => [k, rayons[k]]),
     // [clé, nom, objet, nombre, prix, bloqué par le stade, rayon, promo, stock restant, reste pour le joueur, exclusif]
     // ... puis [11] tendance du cours (-1, 0, 1), [12] stock de la semaine, [13] stade qui ouvre l'article
-    articles: ENIY_ARTICLES.map(a => [a[0], a[1], a[2], a[3], atheriaEniyPrix(a, p), a[5] > stade, a[6], a[0] == promo, atheriaEniyReste(a, p.server), atheriaEniyResteJoueur(a, p), !!a[9],
+    articles: ENIY_ARTICLES.filter(a => (a[10] || '') == chez).map(a => [a[0], a[1], a[2], a[3], atheriaEniyPrix(a, p), a[5] > stade, a[6], a[0] == promo, atheriaEniyReste(a, p.server), atheriaEniyResteJoueur(a, p), !!a[9],
       typeof atheriaCoursTendance == 'function' ? atheriaCoursTendance(p.server, atheriaEniyCle(a)) : 0, atheriaEniyStock(a, p.server), a[5]]),
     stade: stade,
-    // l'écran n'a la place que pour six bandes : ce que le joueur possède d'abord, puis ce qu'Eniy recherche
-    rachat: ENIY_RACHAT.map(r => [r[0], r[1], atheriaEniyRachatPrix(r, p.server) * (r[0] == recherche ? 2 : 1), r[3], atheriaEniyCompterRachat(p, r), r[0] == recherche])
+    // ce que le joueur possède d'abord, puis ce qui est payé double ; [6] utile : hors de « Tout vendre »
+    rachat: atheriaEniyListe(chez).map(r => { var x2 = atheriaEniyDouble(r, chez); return [r[0], r[1], atheriaEniyRachatPrix(r, p.server) * (x2 ? 2 : 1), r[3], atheriaEniyCompterRachat(p, r), x2, !!r[5]] })
       .sort((x, y) => (y[4] > 0) - (x[4] > 0) || y[5] - x[5]),
     // brocante (atheria_eco_marche.js) : lots d'occasion [id, objet SNBT, nom, nombre, prix, tendance], et l'offre d'Eniy
     // pour ce que le joueur tient [objet SNBT, nom, nombre, prix proposé (0 = refusé), raison du refus]
-    brocante: typeof atheriaBrocanteListe == 'function' ? atheriaBrocanteListe(p.server) : [],
+    brocante: !m && typeof atheriaBrocanteListe == 'function' ? atheriaBrocanteListe(p.server) : [],
     main: (function () {
       var st = p.mainHandItem
-      if (st.isEmpty() || typeof atheriaBrocanteOffre != 'function') return null
+      if (m || st.isEmpty() || typeof atheriaBrocanteOffre != 'function') return null
       var o = atheriaBrocanteOffre(p, st)
       return [String(st.save(p.server.registryAccess()).toString()), typeof atheriaEchNom == 'function' ? atheriaEchNom(st) : String(st.id), st.getCount(), o.prix, o.raison || '']
     })(),
@@ -365,9 +411,16 @@ function atheriaEniyEcran(p, onglet, ecran) {
   return 1
 }
 
-function atheriaEniyOuvrir(p, onglet) {
+// chez qui le joueur a ouvert la boutique ('' = Eniy)
+function atheriaEniyChez(p) {
+  var c = String(p.persistentData.getString('atheria_eniy_chez'))
+  return typeof MARCHANDS != 'undefined' && MARCHANDS[c] ? c : ''
+}
+
+function atheriaEniyOuvrir(p, onglet, chez) {
   if (typeof atheriaHud !== 'function') return atheriaEniyTarifs(p, null)
   var pd = p.persistentData
+  pd.putString('atheria_eniy_chez', chez || '')
   pd.putLong('atheria_eniy_ecran', Date.now())
   pd.putDouble('atheria_eniy_x', p.x)
   pd.putDouble('atheria_eniy_z', p.z)
@@ -382,18 +435,20 @@ function atheriaEniyPres(p) {
 }
 
 function atheriaEniyBouton(p, action, cle) {
+  var chez = atheriaEniyChez(p)
   if (!atheriaEniyPres(p)) {
     atheriaHud(p, { t: 'ecran', genre: 'fermer' })
-    p.tell(Text.gray('Eniy est parti. Retourne le voir pour faire affaire.'))
+    p.tell(Text.gray(chez ? 'Retourne voir ' + MARCHANDS[chez].nom + ' pour faire affaire.' : 'Eniy est parti. Retourne le voir pour faire affaire.'))
     return 0
   }
   // 25/12 : chaque action acceptée relance les 10 minutes (elles ne partaient que de l'ouverture : « Eniy est parti » face à lui)
   p.persistentData.putLong('atheria_eniy_ecran', Date.now())
   var ecran = {}
-  var r = action == 'vendre' ? atheriaEniyVendre(p, ecran) : action == 'brocante_vendre' ? atheriaBrocanteVendre(p, ecran)
-    : action == 'brocante_acheter' ? atheriaBrocanteAcheter(p, parseInt(cle), ecran) : atheriaEniyAcheter(p, cle, ecran)
+  if (chez && action.indexOf('brocante') == 0) return 0
+  var r = action == 'vendre' ? atheriaEniyVendre(p, ecran, cle, chez) : action == 'caisse' ? atheriaMarchandCaisse(p, ecran, chez) : action == 'brocante_vendre' ? atheriaBrocanteVendre(p, ecran)
+    : action == 'brocante_acheter' ? atheriaBrocanteAcheter(p, parseInt(cle), ecran) : atheriaEniyAcheter(p, cle, ecran, chez)
   // l'inventaire change au tick suivant (give) : la boutique se met à jour juste après
-  p.server.scheduleInTicks(2, () => atheriaEniyEcran(p, action.indexOf('brocante') == 0 ? 'brocante' : action, ecran))
+  p.server.scheduleInTicks(2, () => atheriaEniyEcran(p, action.indexOf('brocante') == 0 ? 'brocante' : action == 'caisse' ? 'vendre' : action, ecran))
   return r
 }
 
@@ -407,12 +462,18 @@ ServerEvents.commandRegistry(event => {
         .executes(ctx => atheriaEniyAcheter(Arg.PLAYER.getResult(ctx, 'joueur'), String(Arg.STRING.getResult(ctx, 'article'))))))
       .then(Commands.literal('vendre').executes(ctx => atheriaEniyVendre(Arg.PLAYER.getResult(ctx, 'joueur'))))
       .then(Commands.literal('boutique').executes(ctx => atheriaEniyOuvrir(Arg.PLAYER.getResult(ctx, 'joueur'), 'acheter'))
-        .then(Commands.argument('onglet', Arg.STRING.create(event)).executes(ctx => atheriaEniyOuvrir(Arg.PLAYER.getResult(ctx, 'joueur'), String(Arg.STRING.getResult(ctx, 'onglet'))))))))
+        .then(Commands.argument('onglet', Arg.STRING.create(event)).executes(ctx => atheriaEniyOuvrir(Arg.PLAYER.getResult(ctx, 'joueur'), String(Arg.STRING.getResult(ctx, 'onglet'))))
+          // dialogue d'un autre marchand : /atheria_eniy <joueur> boutique vendre ferrailleur
+          .then(Commands.argument('marchand', Arg.STRING.create(event)).executes(ctx => atheriaEniyOuvrir(Arg.PLAYER.getResult(ctx, 'joueur'), String(Arg.STRING.getResult(ctx, 'onglet')), String(Arg.STRING.getResult(ctx, 'marchand')))))))))
   // boutons de la boutique à l'écran (sans droits d'opérateur, mais seulement près d'Eniy)
   event.register(Commands.literal('eniy')
     .then(Commands.literal('acheter').then(Commands.argument('article', Arg.STRING.create(event))
       .executes(ctx => ctx.source.player ? atheriaEniyBouton(ctx.source.player, 'acheter', String(Arg.STRING.getResult(ctx, 'article'))) : 0)))
-    .then(Commands.literal('vendre').executes(ctx => ctx.source.player ? atheriaEniyBouton(ctx.source.player, 'vendre', null) : 0))
+    .then(Commands.literal('vendre').executes(ctx => ctx.source.player ? atheriaEniyBouton(ctx.source.player, 'vendre', null) : 0)
+      .then(Commands.argument('ligne', Arg.GREEDY_STRING.create(event))
+        .executes(ctx => ctx.source.player ? atheriaEniyBouton(ctx.source.player, 'vendre', String(Arg.GREEDY_STRING.getResult(ctx, 'ligne'))) : 0)))
+    // chez un autre marchand : reprendre sa caisse du tableau
+    .then(Commands.literal('caisse').executes(ctx => ctx.source.player ? atheriaEniyBouton(ctx.source.player, 'caisse', null) : 0))
     // brocante : vendre ce qu'on tient, acheter un lot d'occasion
     .then(Commands.literal('brocante_vendre').executes(ctx => ctx.source.player ? atheriaEniyBouton(ctx.source.player, 'brocante_vendre', null) : 0))
     .then(Commands.literal('brocante_acheter').then(Commands.argument('lot', Arg.INTEGER.create(event))

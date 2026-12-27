@@ -1,0 +1,47 @@
+{
+ "pnj": {
+  "nom": "Madi Souf"
+ },
+ "debut": "debut",
+ "noeuds": {
+  "debut": {
+   "lignes": [
+    {
+     "texte": "Du métal ? Pose-le sur la balance. Fer, cuivre, zinc, charbon : je prends tout ce qui sort du sol, sauf l'or et le diamant."
+    }
+   ],
+   "actions": [
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_en_bas"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Acheter",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "atheria_eniy {joueur} boutique acheter ferrailleur"
+      }
+     ],
+     "fin": true
+    },
+    {
+     "texte": "Vendre mes minerais",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "atheria_eniy {joueur} boutique vendre ferrailleur"
+      }
+     ],
+     "fin": true
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "fin": true
+    }
+   ]
+  }
+ }
+}
