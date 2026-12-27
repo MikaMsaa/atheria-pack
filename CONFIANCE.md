@@ -47,7 +47,7 @@ SHA-256 est listée dans [`index.toml`](index.toml) : tu peux la comparer avec c
    - **Avec Modrinth App**, rien n'est écrit dans l'appli (ses réglages sont dans sa propre base de données) : la
      relance rapide reste, ou tu mets la valeur une fois dans Paramètres de l'instance > Java et mémoire. Un tuto en
      images (4 étapes) s'ouvre depuis la fenêtre « mémoire » ou en jeu : Options > Réglages auto Atheria > « Tuto mémoire ».
-   - **Moins de 4 Go (4096 Mo), le jeu ne démarre pas**, même si c'est toi qui as baissé la valeur : une partie avec
+   - **Moins de 3 Go (3072 Mo) pour le jeu, il ne démarre pas**, même si c'est toi qui as baissé la valeur : une partie avec
      si peu de mémoire serait pleine de saccades. Le jeu se relance tout seul avec la bonne valeur ; si c'est impossible,
      une fenêtre dit quoi mettre dans ton lanceur. Un PC de moins de 6 Go de mémoire en tout ne peut pas faire tourner Atheria.
 
@@ -95,6 +95,8 @@ Aucun de ces mods n'envoie quoi que ce soit sur internet. Seul l'installateur se
 - **Réglage automatique des graphismes** (`atheria_reglages`) : mesure les images par seconde et lit la quantité de
   mémoire, le nombre de cœurs du processeur et le nom de la carte graphique. Il écrit seulement dans les fichiers de
   réglages du jeu (dossier de l'instance). Rien n'est envoyé. Désactivable : `optimisation_auto=non`.
+  Il prépare aussi une fois les modèles 3D des véhicules dans `atheria_reglages/modeles-3d.bin` (120 Mo), pour qu'ils
+  n'occupent plus la mémoire. Tu peux effacer ce fichier jeu fermé : il est refait au lancement suivant.
 - **Relance avec plus de mémoire** : uniquement si tu acceptes (fenêtre Oui / Non, ou bouton « Optimiser »).
   Pour relancer le jeu à l'identique, le mod relit la commande de lancement du jeu ; elle contient ton jeton de
   connexion Minecraft, comme pour tous les lanceurs. Elle est passée au petit programme de relance par un fichier
