@@ -176,8 +176,9 @@ function rbDonner(server, q, type, par) {
   var m = RALLYE.modeles[q.modele], b = RBONUS.types[type]
   if (!b || q.stock.length >= m.stock) return false
   q.stock.push(type)
+  var carte = typeof rpiBonus === 'function' && rpiBonus(server, q, type)   // lot « pilote » : le tirage défile sur la carte du bonus
   ralEnLigne(server, q).forEach(p => {
-    atheriaHudAction(p, b.objet, (par ? par + ' attrape : ' : 'Bonus : ') + b.nom + '. Clic droit pour lancer.', 'vert')
+    if (!carte || par) atheriaHudAction(p, b.objet, (par ? par + ' attrape : ' : 'Bonus : ') + b.nom + (carte ? '.' : '. Clic droit pour lancer.'), 'vert')
     ralSon(server, p, 'minecraft:entity.item.pickup', 0.9, 1.3)
     if (q.stock.length == 1) { try { p.setSelectedSlot(RBONUS.case_) } catch (e) { } }
   })

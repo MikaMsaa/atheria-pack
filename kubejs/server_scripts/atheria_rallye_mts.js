@@ -382,6 +382,13 @@ function rmtsCouper(v) {
 function rmtsFreinMain(v, serre) { rmtsVar(v, 'p_brake').setTo(serre ? 1 : 0, true) }
 
 // Voiture tenue à l'arrêt (grille, pilote absent) : frein à main, pied levé
+// Tenue sur place sans toucher au pied du pilote : frein à main et point mort (une boîte automatique monte ses rapports
+// à l'arrêt dès que le pilote accélère, et la voiture repartait en 3e). rmtsBoite rengage la première dès que la voiture est lâchée.
+function rmtsTenir(v) {
+  rmtsFreinMain(v, true)
+  var m = rmtsMoteur(v)
+  if (m != null && m.currentGearVar.currentValue != 0) m.shiftNeutral()
+}
 function rmtsImmobiliser(v) {
   rmtsFreinMain(v, true)
   if (v.throttleVar.currentValue > 0) v.throttleVar.setTo(0, true)

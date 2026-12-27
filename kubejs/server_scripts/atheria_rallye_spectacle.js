@@ -254,6 +254,8 @@ function rspBarreDepartRetirer(server) {
 // Une barre par équipage : « 2e sur 6 · Station Total à 420 m », remplie selon l'avancée. Dorée pour le leader, verte
 // deux secondes quand on gagne une place, rouge quand il faut réagir. Rend vrai si la barre est affichée.
 function rspBarre(server, q, nb, porte, dist, alerte) {
+  // l'écran du lot « pilote » dit tout cela, et mieux : la barre d'origine se retire
+  if (typeof rpiActif === 'function' && rpiActif()) { rspBarreRetirer(server, q); return true }
   var t = ralTrace(), id = 'atheria:ral_q' + q.n, tag = 'ral_q' + q.n
   var nom = q.rang + (q.rang == 1 ? 'er' : 'e') + ' sur ' + nb + ' · ' + porte + ' à ' + (dist >= 1000 ? (Math.round(dist / 100) / 10 + ' km').replace('.', ',') : dist + ' m')
   var couleur = alerte ? 'red' : q.flash > 0 ? 'green' : q.rang == 1 && nb > 1 ? 'yellow' : 'white'
@@ -445,7 +447,7 @@ function rspCompte(server, n) {
   if (saut != 1 || !RAL.feuxHud) rspFeuxHud(server, (Date.now() - RAL.introMs - RALLYE.feuxMs[0]) / 1000)
   if (n == 1 || n == 4) RAL.voitures.forEach(q => {
     if (q.retiree || q.abandon) return
-    ralEnLigne(server, q).forEach(p => atheriaHudAction(p, 'minecraft:redstone_block', '5 feux rouges, puis le vert : accélère au feu vert.', 'rouge'))
+    ralEnLigne(server, q).forEach(p => atheriaHudAction(p, 'minecraft:redstone_block', 'Accélère quand le 5e feu s\'allume : départ canon.', 'rouge'))
   })
   if (n == 3) rspGesteGroupe(server, 0, 'attente', 1)
 }

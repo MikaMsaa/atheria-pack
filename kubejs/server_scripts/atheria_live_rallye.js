@@ -618,6 +618,11 @@ function ralPaddock(ctx, s) {
   if (reste <= 60 && reste > 45 && !RAL.dits.m1) { RAL.dits.m1 = true; ralRadio(server, 'Départ dans une minute à la porte du district de Longoni. Tape /rallye pour venir choisir une voiture.') }
   // affichage : assis, où on en est ; à pied sur la zone, quoi faire. Court : le temps restant est déjà dans la barre du
   // haut (rspPaddock) et le mode d'emploi dans la bannière d'arrivée, à gauche, qu'une ligne plus longue couvrait (25/12)
+  // À pied : ce qu'il reste à prendre. Une voiture sans personne, sinon un siège à côté d'un pilote (12 voitures au plus
+  // sur la grille : au-delà de 12 joueurs, les suivants montent en équipiers), sinon la course se regarde d'ici.
+  var libres = 0, sieges = 0
+  RAL.voitures.forEach(q => { if (q.retiree) return; if (!q.membres.length) libres++; else sieges += Math.max(0, Math.min(RALLYE.equipageMax, RALLYE.modeles[q.modele].places) - q.membres.length) })
+  var aPied = libres ? 'Choisis ta voiture' : sieges ? 'Monte à côté d\'un pilote' : 'Complet : regarde d\'ici'
   server.players.forEach(p => {
     if (!ralValide(p)) return
     var q = ralDe(p.username)
@@ -625,7 +630,7 @@ function ralPaddock(ctx, s) {
       atheriaCineProteger(p, 3)
       atheriaHudAction(p, ralObjet(q), 'Équipage n° ' + q.n + ' · ' + (q.membres[0] == p.username && q.aPilote ? 'pilote' : 'équipier'), 'vert')
     } else if ((p.x - cx) * (p.x - cx) + (p.z - cz) * (p.z - cz) < RALLYE.rayonPaddock * RALLYE.rayonPaddock && s % 3 == 0) {
-      atheriaHudAction(p, 'minecraft:oak_sign', 'Choisis ta voiture', 'ambre')
+      atheriaHudAction(p, libres || sieges ? 'minecraft:oak_sign' : 'minecraft:spyglass', aPied, 'ambre')
     }
   })
   try { if (typeof rspPaddock === 'function') rspPaddock(ctx, s, reste) } catch (e) { if (s % 30 == 0) console.error('[Atheria rallye] spectacle du paddock : ' + e) }
@@ -833,7 +838,14 @@ function ralTick(server, tick) {
     if (v == null) continue
     rmtsEntretien(v, tick)
     if (RAL.phase != 'course' || q.fini || q.gel > 0 || q.sansPilote > 0 || q.vide > 0) {
-      rmtsImmobiliser(v)
+      // Sur la grille, seul le frein à main tient la voiture : le pied du pilote reste lu (lot « pilote », départ canon), et
+      // le moteur monte dans les tours. Remis à zéro chaque tick, il était perdu : le jeu du joueur n'envoie son pied qu'au
+      // moment où il appuie, et celui qui appuyait avant le vert restait sur place jusqu'à relâcher et rappuyer (banc 27/12).
+      // De même pendant les 2 s qui suivent une remise sur la route (q.gel) : le pilote garde le pied, la voiture repart seule.
+      if (RAL.phase == 'grille' || (RAL.phase == 'course' && q.gel > 0 && !q.fini && !q.sansPilote && !q.vide)) {
+        if (RAL.phase == 'grille' && typeof rpiGaz === 'function') rpiGaz(q, v)
+        rmtsTenir(v)
+      } else rmtsImmobiliser(v)
       if (q.gel > 0) q.gel--
       continue
     }
@@ -842,6 +854,7 @@ function ralTick(server, tick) {
     if (tick % 20 == q.n % 20) rmtsDemarrer(v)
     var m = RALLYE.modeles[q.modele], plafond = m.plafond
     if (typeof ralBonusVoiture === 'function') plafond = ralBonusVoiture(server, q, v, tick, plafond)
+    if (typeof rpiVoiture === 'function') plafond = rpiVoiture(server, q, v, tick, plafond)   // lot « pilote » : aspiration, plaques turbo, rattrapage
     // Les moteurs d'origine n'ont pas tous la même allonge : l'aide prolonge chacun jusqu'à sa vitesse de pointe, à partir
     // de « aideDes » (en dessous, c'est le moteur seul, par les roues) et seulement en ligne droite. Braquée, une voiture
     // qui accélère fort part tout droit (le mod fait glisser selon l'accélération : avec l'aide en virage, ou avec les
@@ -1069,7 +1082,9 @@ function ralCourse(ctx, s) {
     var barre = false
     try { if (typeof rspBarre === 'function') barre = rspBarre(server, q, rangs.length, RALLYE.portes[suivante], dist, !!alerte) } catch (e) { if (s % 30 == 0) console.error('[Atheria rallye] barre : ' + e) }
     if (barre) ligne = ralChrono(temps) + (bonus ? ' · ' + bonus : '')
-    enLigne.forEach(p => atheriaHudAction(p, ralObjet(q), alerte || ligne, alerte ? 'rouge' : '', barre ? null : q.idx / t.n))
+    // avec l'écran du lot « pilote », le chrono et la réserve de bonus y sont aussi : la ligne du bas ne sert plus qu'aux alertes
+    if (typeof rpiActif === 'function' && rpiActif()) ligne = ''
+    if (alerte || ligne) enLigne.forEach(p => atheriaHudAction(p, ralObjet(q), alerte || ligne, alerte ? 'rouge' : '', barre ? null : q.idx / t.n))
     ralGuide(server, q, enLigne)
     // ce qui attend plus loin est posé à l'approche du premier qui passe
     for (var g = 1; g < t.portes.length; g++) {
