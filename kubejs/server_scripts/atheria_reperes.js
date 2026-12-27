@@ -7,7 +7,19 @@ var REPERES = {
   eniy: { nom: 'Eniy, camp des conteneurs', ini: 'E', x: 2525, y: 64, z: -3115, couleur: 6 }
 }
 
+// les 4 marchands (27/12) : Eniy les marque à la demande ; la place vient du gardien des PNJ
+function atheriaRepereMarchands(p) {
+  var pnj = { ferrailleur: 'ferrailleur', maraichere: 'maraichere', brocanteur: 'brocanteur', ichame: 'jeffrey' }
+  Object.keys(pnj).forEach(k => {
+    var l = PNJQ.places.filter(q => q[0] == 'dialogue.' + pnj[k])[0], m = MARCHANDS[k]
+    p.sendData('atheria_repere', { id: k, nom: m.nom + ', ' + m.metier.charAt(0).toLowerCase() + m.metier.substring(1), ini: k.charAt(0).toUpperCase(), x: Math.floor(l[1]), y: l[2], z: Math.floor(l[3]), couleur: 6 })
+  })
+  atheriaHudAction(p, 'minecraft:map', '4 marchands marqués sur ta carte (M)', 'vert')
+  return 1
+}
+
 function atheriaRepere(p, id) {
+  if (id == 'marchands') return atheriaRepereMarchands(p)
   var r = REPERES[id]
   if (!r) return 0
   p.sendData('atheria_repere', { id: id, nom: r.nom, ini: r.ini, x: r.x, y: r.y, z: r.z, couleur: r.couleur })

@@ -5,10 +5,41 @@
  "debut": "debut",
  "noeuds": {
   "repos": {
-   "texte": "Tu veux un de mes kwassa ?",
+   "lignes": [
+    {
+     "texte": "Tu veux un de mes kwassa ? Ou tu viens pour le poisson. J'achète, et j'ai de quoi tenir la route."
+    }
+   ],
    "actions": [
     {
      "commande": "atheria_emote {pnj} sp_montrer_devant"
+    }
+   ],
+   "choix": [
+    {
+     "texte": "Acheter",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "atheria_eniy {joueur} boutique acheter ichame"
+      }
+     ],
+     "fin": true
+    },
+    {
+     "texte": "Vendre mon poisson",
+     "style": "accepter",
+     "actions": [
+      {
+       "commande": "atheria_eniy {joueur} boutique vendre ichame"
+      }
+     ],
+     "fin": true
+    },
+    {
+     "texte": "Pas maintenant.",
+     "style": "refuser",
+     "fin": true
     }
    ]
   },

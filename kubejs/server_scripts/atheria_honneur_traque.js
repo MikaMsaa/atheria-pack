@@ -98,23 +98,10 @@ function atheriaTraquePlace(r) { return ['1er', '2e', '3e'][r] }
 function atheriaTraqueEnLigne(server, nom) { return server.getPlayerList().getPlayerByName(nom) }
 
 // ---------------------------------------------------------------- indice économique
-var TRAQUE_FU = Java.loadClass('org.apache.commons.io.FileUtils')
 function atheriaTraqueIndice(server, e) {
   var jour = atheriaTraqueJour()
   if (e.indice && e.indice.jour == jour) return e.indice.v
-  var gains = {}
-  try {
-    for (var i = 0; i < 7; i++) {
-      var f = atheriaEcoFichier(atheriaEcoJour(Date.now() - i * 86400000))
-      if (!f.exists()) continue
-      String(TRAQUE_FU['readFileToString(java.io.File,java.lang.String)'](f, 'UTF-8')).split('\n').forEach(l => {
-        if (!l) return
-        // les ventes entre joueurs du tableau sont des transferts, pas des revenus : 3 amis qui se repassent des bons
-        // tenaient la médiane et poussaient l'indice à 4 (banc 25/12)
-        try { var o = JSON.parse(l); if (o.m > 0 && o.s != 'solde' && !/^echange_/.test(o.s) && !/^prime_traque/.test(o.s)) gains[o.j] = (gains[o.j] || 0) + o.m } catch (x) {}
-      })
-    }
-  } catch (x) { console.warn('[Atheria traque] indice : ' + x) }
+  var gains = atheriaEcoGains()
   var l = Object.keys(gains).map(k => gains[k]).sort((a, b) => a - b)
   var med = l.length >= 3 ? l[Math.floor(l.length / 2)] : 150     // trop peu de joueurs : indice neutre
   var v = Math.round(Math.max(0.5, Math.min(4, med / 150)) * 100) / 100

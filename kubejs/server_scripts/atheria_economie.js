@@ -13,6 +13,7 @@
 var ECO = {
   dossier: 'atheria-economie',
   rachatPaliers: [[120, 1], [240, 0.5], [1e9, 0.25]],
+  rachatPaliersMarchand: [[60, 1], [120, 0.5], [1e9, 0.25]],   // chaque autre marchand (atheria_marchands.js) a son propre compteur
   echangeFacteur: 2,
   echangeFacteurExclusif: 1.5,
   soldePeriode: 72000   // une heure
@@ -51,16 +52,18 @@ function atheriaEcoDonner(p, n, source) {
 }
 
 // ---------------------------------------------------------------- rachat d'Eniy dégressif
-function atheriaEcoRachatDeja(p) {
-  var d = p.persistentData, w = atheriaEniySemaine()
-  if (d.getInt('atheria_eco_rachat_sem') != w) { d.putInt('atheria_eco_rachat_sem', w); d.putInt('atheria_eco_rachat', 0) }
-  return d.getInt('atheria_eco_rachat')
+// chez : clé d'un autre marchand, sinon Eniy
+function atheriaEcoPaliers(chez) { return chez ? ECO.rachatPaliersMarchand : ECO.rachatPaliers }
+function atheriaEcoRachatDeja(p, chez) {
+  var d = p.persistentData, w = atheriaEniySemaine(), cle = 'atheria_eco_rachat' + (chez ? '_' + chez : '')
+  if (d.getInt(cle + '_sem') != w) { d.putInt(cle + '_sem', w); d.putInt(cle, 0) }
+  return d.getInt(cle)
 }
 
 // ce que le joueur toucherait pour « brut » bons de rachat, sans rien compter (pour afficher le vrai prix avant la vente)
-function atheriaEcoRachatApercu(p, brut) {
-  var deja = atheriaEcoRachatDeja(p), reste = brut, paye = 0, pos = deja
-  ECO.rachatPaliers.forEach(t => {
+function atheriaEcoRachatApercu(p, brut, chez) {
+  var paliers = atheriaEcoPaliers(chez), deja = atheriaEcoRachatDeja(p, chez), reste = brut, paye = 0, pos = deja
+  paliers.forEach(t => {
     if (reste <= 0 || pos >= t[0]) return
     var part = Math.min(reste, t[0] - pos)
     paye += part * t[1]
@@ -69,13 +72,13 @@ function atheriaEcoRachatApercu(p, brut) {
   })
   paye = Math.floor(paye)
   var taux = 1
-  for (var i = 0; i < ECO.rachatPaliers.length; i++) if (deja + brut <= ECO.rachatPaliers[i][0] || i == ECO.rachatPaliers.length - 1) { taux = ECO.rachatPaliers[i][1]; break }
+  for (var i = 0; i < paliers.length; i++) if (deja + brut <= paliers[i][0] || i == paliers.length - 1) { taux = paliers[i][1]; break }
   return { paye: paye, taux: taux, reduit: paye < brut }
 }
 // brut = ce qu'Eniy paierait plein tarif ; renvoie { paye, taux } et compte la vente dans la semaine du joueur
-function atheriaEcoRachat(p, brut) {
-  var r = atheriaEcoRachatApercu(p, brut)
-  p.persistentData.putInt('atheria_eco_rachat', atheriaEcoRachatDeja(p) + brut)
+function atheriaEcoRachat(p, brut, chez) {
+  var r = atheriaEcoRachatApercu(p, brut, chez)
+  p.persistentData.putInt('atheria_eco_rachat' + (chez ? '_' + chez : ''), atheriaEcoRachatDeja(p, chez) + brut)
   return r
 }
 
@@ -87,6 +90,7 @@ function atheriaEcoPrixMaxEchange(stack, server) {
     var n = stack.getCount()
     if (typeof ENIY_ARTICLES === 'undefined' || typeof atheriaCleObjet !== 'function') return 0
     var cle = atheriaCleObjet(stack)
+    if (stack.isEnchanted()) return 0   // une pioche enchantée n'est pas celle du ferrailleur : prix libre
     for (var i = 0; i < ENIY_ARTICLES.length; i++) {
       var a = ENIY_ARTICLES[i]
       if (atheriaEniyCle(a) != cle) continue
@@ -97,6 +101,25 @@ function atheriaEcoPrixMaxEchange(stack, server) {
     console.error('[Atheria économie] plafond échange : ' + e)
   }
   return 0
+}
+
+// ---------------------------------------------------------------- bons gagnés sur 7 jours, par joueur
+// Sert à l'indice de la monnaie (atheria_eco_marche.js) et à celui de la traque (atheria_honneur_traque.js), une fois par
+// jour chacun. Les ventes entre joueurs et les primes de traque sont des transferts, pas des revenus : 3 amis qui se
+// repassaient des bons tenaient la médiane (banc 25/12).
+function atheriaEcoGains() {
+  var gains = {}
+  try {
+    for (var i = 0; i < 7; i++) {
+      var f = atheriaEcoFichier(atheriaEcoJour(Date.now() - i * 86400000))
+      if (!f.exists()) continue
+      String(ECO_FU['readFileToString(java.io.File,java.lang.String)'](f, 'UTF-8')).split('\n').forEach(l => {
+        if (!l) return
+        try { var o = JSON.parse(l); if (o.m > 0 && o.s != 'solde' && !/^(echange_|prime_traque)/.test(o.s)) gains[o.j] = (gains[o.j] || 0) + o.m } catch (x) { }
+      })
+    }
+  } catch (x) { console.warn('[Atheria économie] gains de la semaine : ' + x) }
+  return gains
 }
 
 // ---------------------------------------------------------------- soldes de l'heure

@@ -110,6 +110,13 @@
      "fin": true
     },
     {
+     "texte": "Qui rachète ce que tu prends pas ?",
+     "si": {
+      "tag": "q_ch1_checkpoint"
+     },
+     "aller": "eniy_autres"
+    },
+    {
      "texte": "Ses autres affaires",
      "aller": "eniy_plus"
     }
@@ -239,7 +246,7 @@
      },
      "actions": [
       {
-       "commande": "give {joueur} atheria:colis 1"
+       "commande": "atheria_preuve eniy_colis {joueur}"
       }
      ],
      "fin": true
@@ -362,6 +369,17 @@
     {
      "texte": "Montre-moi plutôt ta boutique.",
      "aller": "eniy_colis"
+    }
+   ]
+  },
+  "eniy_autres": {
+   "texte": "Minerais : Madi Souf, à Kawéni. Récoltes : Mama Zoulfata, à Coconi. Curiosités : Bwana Soufou, au marché de Mamoudzou. Poisson : Ichame, tout au sud. Je te les marque sur ta carte.",
+   "actions": [
+    {
+     "commande": "atheria_repere {joueur} marchands"
+    },
+    {
+     "commande": "atheria_emote {pnj} sp_montrer_devant"
     }
    ]
   }
