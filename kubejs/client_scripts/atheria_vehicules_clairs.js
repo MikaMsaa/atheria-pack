@@ -36,3 +36,13 @@ ItemEvents.modifyTooltips(event => {
     })
   } catch (e) { console.error('[Atheria véhicules clairs] ' + e) }
 })
+
+// Avec un shader, les cadrans et voyants éclairés ne se voient que dessinés avec les vitres (réglage « lightsTransp » de MTS) ; sans shader, l'inverse.
+ClientEvents.tick(event => {
+  if (Client.level == null || Client.level.gameTime % 20) return
+  try {
+    var r = Java.loadClass('minecrafttransportsimulator.systems.ConfigSystem').client.renderingSettings.lightsTransp
+    var actif = Java.loadClass('net.irisshaders.iris.Iris').isPackInUseQuick()
+    if (r.value != actif) r.value = actif
+  } catch (e) { }
+})
