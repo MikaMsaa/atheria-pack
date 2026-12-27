@@ -24,7 +24,8 @@ try { RPI.Instant = Java.loadClass('java.time.Instant') } catch (e) { RPI.Instan
 function rpiEtat() { return RAL.pil || (RAL.pil = { portes: {}, plaques: 0, us: 0, app: 0, canon: 0, patine: 0, asp: 0, turbo: 0 }) }
 function rpiActif() { return !!RAL.on && !!RAL.pil && !(RAL.lotsCoupes && RAL.lotsCoupes.pilote) && typeof rspHud === 'function' }
 function rpiMot(server, q, nom, pts, son, ton) {
-  ralEnLigne(server, q).forEach(p => { rspHud(p, { q: 'medaille', nom: nom, pts: pts || '' }); if (son) ralSon(server, p, son, 0.7, ton || 1) })
+  // « medaille » pour un HUD d'avant la 1.1.42, « mot » pour l'écran de course (qui ignore alors la médaille)
+  ralEnLigne(server, q).forEach(p => { rspHud(p, { q: 'medaille', nom: nom, pts: pts || '' }); rspHud(p, { q: 'mot', nom: nom, sous: pts || '' }); if (son) ralSon(server, p, son, 0.7, ton || 1) })
 }
 function rpiM(m) { return m >= 1000 ? (Math.round(m / 100) / 10 + ' km').replace('.', ',') : Math.max(1, Math.round(m)) + ' m' }
 
@@ -66,8 +67,21 @@ function rpiEcran(server, s, rangs) {
       var bn = RBONUS.types[q.stock[0]]
       carte = { q: 'bonus', objet: bn.objet, nom: bn.nom + (q.stock.length > 1 ? ' +' + (q.stock.length - 1) : ''), touche: 'Clic droit' }
     }
+    // L'écran de course du HUD 1.1.42 : un seul paquet. Les 3 d'avant suivent pour un jeu resté sur un HUD plus ancien
+    // (le 1.1.42 les reçoit et ne les dessine pas). Écarts en secondes, à la vitesse de celui qui suit (10 blocs/s au moins).
+    var vit = o2 => Math.max(10, o2.q.vitAv || 0), a2 = Math.max(0, Math.min(nb - 4, k - 1)), voisins = []
+    for (var j2 = a2; j2 < Math.min(nb, a2 + 4); j2++) {
+      var o = fiches[j2], sec = Math.abs(o.m - moi.m) / (o.m > moi.m ? vit(moi) : vit(o))
+      voisins.push({ r: '' + (j2 + 1), c: o.c, n: j2 == k ? 'Toi' : rspNomCourt(o.q, 14), moi: j2 == k,
+        d: j2 == k ? RALLYE.modeles[q.modele].nom : o.q.fini ? 'arrivé' : (o.m > moi.m ? '+ ' : '− ') + (Math.round(sec * 10) / 10).toFixed(1).replace('.', ',') + ' s' })
+    }
+    var course = { q: 'course', rang: q.rang, nb: nb, chrono: (server.tickCount - RAL.tickDepart) / 20, f: points[k].f, portes: RPI.reperes.slice(1), points: points.filter((x, j3) => j3 != k),
+      proch: RALLYE.portes[suivante], dist: rpiM(dist), l: voisins, asp: q.pilAspOn > 0 ? 1 : (q.pilAsp || 0) >= 10 ? 0.5 : 0 }
+    if (arrives) course.reste = reste
+    if (q.pilRoue) { course.tirage = true; q.pilRoue = false }
+    if (q.stock.length) { var b0 = RBONUS.types[q.stock[0]]; course.objet = b0.objet; course.bonus = b0.nom; course.plus = q.stock.length - 1; course.touche = 'Clic droit' }
     points[k].moi = true   // l'envoi copie les données tout de suite : le même tableau sert à tous
-    enLigne.forEach(p => { rspHud(p, barre); rspHud(p, liste); if (carte) rspHud(p, carte) })
+    enLigne.forEach(p => { rspHud(p, course); rspHud(p, barre); rspHud(p, liste); if (carte) rspHud(p, carte) })
     points[k].moi = false
   })
 }
@@ -77,6 +91,7 @@ function rpiBonus(server, q, type) {
   var b = RBONUS.types[type]
   q.pilTirage = server.tickCount
   ralEnLigne(server, q).forEach(p => rspHud(p, { q: 'bonus', objet: b.objet, nom: b.nom + (q.stock.length > 1 ? ' +' + (q.stock.length - 1) : ''), touche: 'Clic droit', tirage: q.stock.length == 1 }))
+  q.pilRoue = q.stock.length == 1   // écran de course : le tirage part avec le prochain paquet « course »
   return true
 }
 
