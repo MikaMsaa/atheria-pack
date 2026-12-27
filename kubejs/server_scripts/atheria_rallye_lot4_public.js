@@ -121,7 +121,7 @@ function rlpNomCourt(q) {
 }
 
 // En haut : la route, ses 5 lieux, un point par équipage à sa couleur (celui de tête plus gros). Avant la première arrivée,
-// le chrono et la distance qui reste à la tête ; ensuite le temps laissé aux autres, comme sur la barre des équipages arrivés.
+// le chrono et l'écart entre les 2 premiers ; ensuite le temps laissé aux autres, comme sur la barre des équipages arrivés.
 function rlpBarre(server, s, rangs, t) {
   var enCourse = rangs.filter(q => !q.fini), arrives = rangs.length - enCourse.length, tete = enCourse[0] || null
   if (!RLP.reperes) RLP.reperes = RLP.lieux.map((nom, g) => ({ f: g == 4 ? 1 : t.portes[g] / t.arrivee, nom: nom }))
@@ -136,7 +136,11 @@ function rlpBarre(server, s, rangs, t) {
   } else {
     b.rang = rspTemps(Math.max(0, (server.tickCount - RAL.tickDepart) / 20))
     b.devant = enCourse.length + ' en course'
-    if (tete) b.obj = 'En tête : n° ' + tete.n + ', à ' + rlpDist(t.s[t.arrivee] - t.s[Math.max(0, Math.min(t.arrivee, tete.idx))]) + ' de Coconi'
+    // l'écart entre les 2 premiers : le classement, à droite, dit déjà qui mène et ce qui lui reste
+    if (enCourse.length > 1) {
+      var ici = q => t.s[Math.max(0, Math.min(t.arrivee, q.idx))], ecart = ici(tete) - ici(enCourse[1])
+      b.obj = ecart < 10 ? 'N° ' + tete.n + ' et n° ' + enCourse[1].n + ' roue contre roue' : 'N° ' + enCourse[1].n + ' à ' + rlpDist(ecart) + ' derrière le n° ' + tete.n
+    } else if (tete) b.obj = 'N° ' + tete.n + ' seul en course'
   }
   return b
 }

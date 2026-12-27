@@ -83,8 +83,10 @@ function rlcBalisePoser(server, q) {
     e.spawn()
     return e
   }
-  var racine = piece('yellow_stained_glass', [0.5, 44, 0.5], [-0.25, h + 1.2, -0.25])
-  var pieces = [['ochre_froglight', [0.16, 44, 0.16], [-0.08, h + 1.2, -0.08]], ['gold_block', [1.3, 0.3, 1.3], [-0.65, h, -0.65]]]
+  // l'hélicoptère de la PAF (lot 6) vole au-dessus et l'éclaire : son faisceau remplace la colonne, qui le traverserait
+  var haut = typeof rhlVole === 'function' && rhlVole() ? 0.6 : 44
+  var racine = piece('yellow_stained_glass', [0.5, haut, 0.5], [-0.25, h + (haut < 1 ? 0.3 : 1.2), -0.25])
+  var pieces = [['ochre_froglight', [0.16, haut, 0.16], [-0.08, h + (haut < 1 ? 0.3 : 1.2), -0.08]], ['gold_block', [1.3, 0.3, 1.3], [-0.65, h, -0.65]]]
   ;[-1, 1].forEach(a => [-1, 1].forEach(c => pieces.push(['gold_block', [0.26, 0.5, 0.26], [a * 0.52 - 0.13, h + 0.3, c * 0.52 - 0.13]])))
   pieces.forEach(p => piece(p[0], p[1], p[2]).startRiding(racine, true))
   racine.startRiding(b, true)

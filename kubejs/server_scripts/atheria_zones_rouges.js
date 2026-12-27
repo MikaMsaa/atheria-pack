@@ -89,7 +89,8 @@ ServerEvents.tick(event => {
     var avant = pd.getInt('atheria_zone_palier')
     if (palier != avant) {
       pd.putInt('atheria_zone_palier', palier)
-      if (palier >= 4 && palier > avant && ZONES_ROUGES.textes[palier]) atheriaHudAction(joueur, palier == 5 ? 'tacz_tactical_breaching:gas_mask' : 'minecraft:zombie_head', ZONES_ROUGES.textes[palier], palier == 5 ? 'rouge' : 'ambre')
+      // pas pour un équipage du rallye en course : la RN1 traverse ces zones, protégé, et l'avis couvrait la ligne de la course
+      if (palier >= 4 && palier > avant && ZONES_ROUGES.textes[palier] && !(typeof atheriaRallyePris === 'function' && RAL.phase != 'paddock' && atheriaRallyePris(joueur))) atheriaHudAction(joueur, palier == 5 ? 'tacz_tactical_breaching:gas_mask' : 'minecraft:zombie_head', ZONES_ROUGES.textes[palier], palier == 5 ? 'rouge' : 'ambre')
     }
     var cfg = ZONES_ROUGES.paliers[palier]
     if (!cfg || !peupler || joueur.isCreative() || t % cfg.periode != 37) return
