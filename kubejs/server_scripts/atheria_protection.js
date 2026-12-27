@@ -1,8 +1,10 @@
 // Atheria - protection des villes, des lieux et des zones de quête (fil « Bloquer la triche et le grief », 01/12).
 // La carte est gelée (gel 40107) : un joueur ne doit pas pouvoir l'abîmer pour les autres. Dans chaque zone protégée,
 // toute hauteur, dans l'Overworld :
-//  - on ne casse ni ne pose aucun bloc (sauf torches, sacs de couchage et hamacs, qu'on peut reprendre) ;
-//  - pas de seau (ni vider, ni remplir), pas de briquet ni de boule de feu ;
+//  - on ne casse ni ne pose aucun bloc (sauf torches, lanternes, sacs de couchage et hamacs, qu'on peut reprendre si c'est un joueur
+//    qui les a posés) ;
+//  - la main ne vide, n'emporte et ne réécrit pas le décor (pots de fleurs, panneaux, livres, savon, teinture...) ;
+//  - pas de seau, de n'importe quel mod (ni vider, ni remplir), pas de briquet, de boule de feu ni de plante d'eau ;
 //  - les explosions (grenades, roquettes, mines, creepers, TNT) blessent toujours, mais n'enlèvent aucun bloc ;
 //  - les cadres, tableaux et supports d'armure du décor ne se cassent pas et ne se vident pas ;
 //  - les mobs n'y cassent rien (portes des zombies, endermen) ;
@@ -13,7 +15,9 @@
 // toujours rien : leurs avant-postes doivent rester prenables par tous.
 // On peut toujours ouvrir les portes et les coffres, parler aux PNJ, conduire, se battre. Les joueurs en créatif (admin)
 // ne sont pas touchés. Les balles qui cassent les vitres (TaCZ Tactical Breaching) et les zombies d'Improved Mobs
-// qui cassent les portes sont arrêtés par le mod atheria_garde, qui lit les mêmes zones (atheriaProtegeA).
+// qui cassent les portes sont arrêtés par le mod atheria_garde, qui lit les mêmes zones (atheriaProtegeA), comme tout ce qui
+// agit à distance sans événement : projectiles de tous les mods, feu, obus des véhicules, lave et eau versées au-dessus du bord,
+// canon à schémas, machines, baguette et poulie à tuyau de Create (1.0.2, 25/12).
 var PROTECTION = {
   marge: 8,
   // [nom, x1, z1, x2, z2], bornes comprises. Les 18 lieux de DECOUVERTES (atheria_decouvertes.js) sont ajoutés au chargement.
@@ -49,9 +53,37 @@ var PROTECTION = {
     ['ice', 4448, 4624, 4543, 4719],
     ['ponton_pecheurs', 2430, 5025, 2543, 5208]
   ],
-  // posables (et reprenables) dans une zone
+  // Gestes qu'aucun événement de pose ou de casse n'annonce, relevés au banc le 25/12 en cliquant avec les 8 655 objets du jeu, puis sur les
+  // 1 401 sortes de blocs des vrais lieux, au clic droit et au clic gauche, debout et accroupi. [objet tenu, bloc visé, accroupi seulement]
+  // « bloc visé » : son nom, ou son état complet (« Block{nom}[propriétés] »)
+  gestes: [
+    [/^(supplementaries:(soap|hat_stand|pignata)|minecraft:(.*_dye|painting|item_frame|glow_item_frame|armor_stand)|sophisticatedstorage:(.*_upgrade|paintbrush|storage_tool|(super_)?packing_tape)|create:crafting_blueprint|handcrafted:fancy_painting|jurassicreborn:(attraction_sign_.*|mural|plant_callus|plaster_and_bandage|(action_figure|skeleton|bones|fresh_bones)\/.*))$/, /./],
+    [/^(createfood:.*|create:builders_tea|minecraft:(bowl|glass_bottle|writable_book|written_book))$/, /./, true],
+    [/shears$|_knife$|crab_claw$/, /pumpkin|azalea|^mcwwindows:/],
+    [/_hoe$/, /rooted_dirt/],
+    [/_shovel$/, /^(mcwpaths:dirt_path_block|farmersdelight:stove)$/],
+    [/^create:wrench$/, /^create:metal_girder$/],
+    // carter, équerre, poutrelle et fil électrique : habillent un arbre, un tuyau ou une borne sans rien poser
+    [/^create:(.*_(casing|bracket)|shaft|metal_girder)$|^createaddition:.*spool$/, /^create(addition)?:/],
+    // le pied-de-biche tord la porte pour toujours et ouvrait les cellules de la prison de Majicavo
+    [/^trydeas_meleez:(crowbar|hooligan_tool)$/, /door$/],
+    [/^(create:linked_controller|citadel:citadel_book)$/, /lectern$/],
+    // 8 859 meubles des villes portent un coussin, un drap ou un plateau : accroupi, main vide, chacun le lâchait
+    [/^minecraft:air$/, /^Block\{handcrafted:.*[[,](color=(?!none)|counter=(?!calcite))/, true],
+    [/^(handcrafted:(.*_(cushion|sheet)|hammer)|mcwwindows:hammer|mcwroofs:roofing_hammer)$/, /^(handcrafted|mcw[a-z]+):/],
+    [/^minecraft:(.*_planks|andesite|blackstone|bricks|calcite|deepslate|diorite|dripstone_block|granite|quartz_block|smooth_stone)$/, /^handcrafted:.*_counter$/],
+    [/^(create:(andesite_alloy|brass_ingot|sturdy_sheet)|minecraft:copper_ingot)$/, /stripped_|_casing$/]
+  ],
+  // le décor qu'une main vide emporte, vide ou réécrit
+  fige: /^(.*:potted_.*|minecraft:(flower_pot|(.*_)?candle)|.*_sign|createfood:.*|farmersdelight:rope|supplementaries:(book_pile.*|candle_holder.*|pulley_block|blackboard|notice_board|speaker_block|flower_box|doormat|sign_post.*)|create:(redstone_link|display_board|(copper|netherite)_backtank))$/,
+  // ceux-là, un autre mod les règle, les coupe ou les garnit avant même que le bloc soit utilisé : le clic entier est refusé
+  figeTout: /^(create:redstone_link|createfood:.*)$/,
+  // ce qu'un seul coup de poing emporte ou boit
+  figeCoup: /^(create:.*_toolbox|createfood:.*)$/,
+  // posables dans une zone, et reprenables si un joueur les a posés
   poseLibre: /^(minecraft:(torch|wall_torch|soul_torch|soul_wall_torch|lantern|soul_lantern)|simple_burnout_torch:.*|comforts:(sleeping_bag|hammock)_.*)$/,
-  objetsInterdits: /^(minecraft:(.*_bucket|bucket|flint_and_steel|fire_charge)|create:.*_bucket)$/,
+  // utilisés « en l'air » (clic droit sans pose) : 143 seaux d'autres mods versaient en ville, un poisson de Naturalist inondait une rue (banc 25/12)
+  objetsInterdits: /^(.*[:_]bucket|minecraft:(flint_and_steel|fire_charge|frogspawn)|.*lily_pads?|biomesoplenty:waterlily|jurassicreborn:(krill|plankton))$/,
   objetsPermis: /^minecraft:milk_bucket$/,
   decor: /^minecraft:(item_frame|glow_item_frame|painting|armor_stand)$/,
   villesMortes: ['kaweni', 'sada', 'dembeni', 'chirongui', 'mtsamboro', 'handrema', 'vahibe'],
@@ -132,9 +164,21 @@ function atheriaProtectionQuete(p, b) {
   try { return typeof atheriaTombePose === 'function' && atheriaTombePose(p, b) } catch (e) { return false }
 }
 
-// vrai si ce bloc ne peut être ni cassé ni posé par cette entité (sert aussi au journal, pour ne pas noter un geste refusé)
-function atheriaProtectionRefuse(p, b) {
-  return !!atheriaProtegeA(b.level.dimension, b.x, b.z) && !atheriaProtectionLibre(p) && !PROTECTION.poseLibre.test('' + b.id) && !atheriaProtectionQuete(p, b)
+// 25/12 : les 3 408 lanternes et les 793 sacs de couchage du décor partaient au premier coup. On ne reprend que ce qu'un joueur a posé :
+// ces cases sont gardées avec le monde.
+function atheriaProtectionPoses(b) { return b.level.server.persistentData.getCompound('atheria_poses') }
+function atheriaProtectionPoser(server, cases) {
+  var t = server.persistentData.getCompound('atheria_poses')
+  cases.forEach(c => t.putBoolean(c, true))
+  server.persistentData.put('atheria_poses', t)
+}
+function atheriaProtectionCase(b) { return b.x + ',' + b.y + ',' + b.z }
+
+// vrai si ce bloc ne peut être ni posé ni (casse = true) cassé par cette entité (sert aussi au journal, pour ne pas noter un geste refusé)
+function atheriaProtectionRefuse(p, b, casse) {
+  if (!atheriaProtegeA(b.level.dimension, b.x, b.z) || atheriaProtectionLibre(p)) return false
+  if (PROTECTION.poseLibre.test('' + b.id)) return !!casse && !atheriaProtectionPoses(b).contains(atheriaProtectionCase(b))
+  return !atheriaProtectionQuete(p, b)
 }
 
 BlockEvents.broken(event => {
@@ -142,7 +186,10 @@ BlockEvents.broken(event => {
     var b = event.block, p = event.player
     var zone = atheriaProtegeA(b.level.dimension, b.x, b.z)
     if (!zone || atheriaProtectionLibre(p)) return
-    if (PROTECTION.poseLibre.test('' + b.id)) return
+    if (PROTECTION.poseLibre.test('' + b.id)) {
+      var poses = atheriaProtectionPoses(b), ici = atheriaProtectionCase(b)
+      if (poses.contains(ici)) { poses.remove(ici); b.level.server.persistentData.put('atheria_poses', poses); return }
+    }
     atheriaProtectionAvis(p, 'Ici, on ne casse rien : ce lieu reste debout pour tout le monde.')
     atheriaProtectionJournal('voulait casser ' + b.id + ' (' + zone + ')', p && p.username ? p.username : '', { x: b.x, y: b.y, z: b.z, dim: b.level.dimension })
   } catch (e) { console.warn('[Atheria protection] casse : ' + e); return }
@@ -166,7 +213,7 @@ BlockEvents.placed(event => {
     var b = event.block, p = event.entity
     var zone = atheriaProtegeA(b.level.dimension, b.x, b.z)
     if (!zone || atheriaProtectionLibre(p)) return
-    if (PROTECTION.poseLibre.test('' + b.id)) return
+    if (PROTECTION.poseLibre.test('' + b.id)) { atheriaProtectionPoser(b.level.server, [atheriaProtectionCase(b)]); return }
     if (atheriaProtectionQuete(p, b)) return
     atheriaProtectionAvis(p, 'Ici, on ne pose rien, sauf une torche ou un sac de couchage. Ta base, monte-la hors de l\'enceinte.')
     atheriaProtectionResync(p)
@@ -174,25 +221,122 @@ BlockEvents.placed(event => {
   event.cancel()
 })
 
+// Rails de Create : jusqu'à 32 blocs posés d'un seul geste, et l'événement ci-dessus ne regarde que le premier (banc 25/12 :
+// 19 rails dans l'enceinte de Longoni, commencés dehors, que plus personne ne peut casser). Une seule case en ville suffit à refuser.
+// shortcut: les rails pris dans l'inventaire par Create ne sont pas rendus, seule la main l'est ; à revoir si un joueur s'en plaint
+NativeEvents.onEvent('net.neoforged.neoforge.event.level.BlockEvent$EntityMultiPlaceEvent', event => {
+  try {
+    var p = event.getEntity(), cases = event.getReplacedBlockSnapshots(), level = event.getLevel(), dim = level.dimension, zone = null, ou = [], decor = false
+    for (var i = 0; i < cases.size(); i++) {
+      var c = cases.get(i).getPos()
+      zone = zone || atheriaProtegeA(dim, c.getX(), c.getZ())
+      ou.push(c.getX() + ',' + c.getY() + ',' + c.getZ())
+      var avant = cases.get(i).getState()
+      if (!avant.isAir() && avant.getFluidState().isEmpty()) decor = true
+    }
+    if (!zone || atheriaProtectionLibre(p)) return
+    var libre = PROTECTION.poseLibre.test('' + event.getPlacedBlock().id)
+    if (libre && !decor) { atheriaProtectionPoser(level.server, ou); return }   // un sac de couchage tient sur 2 cases
+    event.setCanceled(true)
+    atheriaProtectionAvis(p, libre ? 'Pose ça un peu à côté : cette case est prise par le décor.' : 'Tu ne peux pas poser ça jusque dans l\'enceinte : arrête-toi avant.')
+    atheriaProtectionResync(p)
+  } catch (e) { console.warn('[Atheria protection] pose multiple : ' + e) }
+})
+
+// Piston posé dehors : il ne pousse rien dans l'enceinte et n'en tire rien (banc 25/12 : un piston collant sortait une brique du
+// mur, et une machine de pistons et de slime avance toute seule). Ceux du lieu marchent. Aucun lieu ne fait moins de 40 blocs de
+// côté : si les 4 coins à 14 blocs (12 blocs poussés, plus 2) sont libres, tout l'est.
+NativeEvents.onEvent('net.neoforged.neoforge.event.level.PistonEvent$Pre', event => {
+  try {
+    var level = event.getLevel(), pos = event.getPos(), dim = level.dimension, refus = false
+    var dedans = q => atheriaProtegeA(dim, q.getX(), q.getZ())
+    if (level.isClientSide() || dedans(pos)) return
+    if (![[14, 14], [14, -14], [-14, 14], [-14, -14]].some(c => atheriaProtegeA(dim, pos.getX() + c[0], pos.getZ() + c[1]))) return
+    if (('' + event.getPistonMoveType()) == 'EXTEND') {
+      var piece = event.getStructureHelper()
+      if (!piece.resolve()) return
+      var sens = piece.getPushDirection()
+      ;[piece.getToPush(), piece.getToDestroy()].forEach(l => l.forEach(q => { if (dedans(q) || dedans(q.relative(sens))) refus = true }))
+    } else if (('' + level.getBlockState(pos)).indexOf('sticky') >= 0) {
+      // shortcut: la tête encore sortie empêche le jeu de dire tout ce qui sera tiré ; près d'un lieu, slime et miel ne se tirent jamais
+      var tire = pos.relative(event.getDirection()).relative(event.getDirection())
+      refus = !!dedans(tire) || /slime_block|honey_block/.test('' + level.getBlockState(tire))
+    }
+    if (refus) event.setCanceled(true)
+  } catch (e) { console.warn('[Atheria protection] piston : ' + e) }
+})
+
 function atheriaProtectionObjet(p, item, x, z) {
   var id = '' + item.id
   if (!PROTECTION.objetsInterdits.test(id) || PROTECTION.objetsPermis.test(id)) return false
   if (atheriaProtectionLibre(p)) return false
-  if (!atheriaProtegeA(p.level.dimension, x, z) && !atheriaProtegeA(p.level.dimension, p.x, p.z)) return false
-  atheriaProtectionAvis(p, 'Pas de seau ni de feu ici : ce lieu reste comme il est.')
+  // du dehors, un seau versait encore dans le lieu : on regarde aussi ce que le joueur vise
+  var dim = p.level.dimension, cases = [[x, z], [p.x, p.z]]
+  ;[true, false].forEach(eau => {
+    var h = p.pick(p.blockInteractionRange(), 1, eau), q = h.getBlockPos(), r = q.relative(h.getDirection())
+    cases.push([q.getX(), q.getZ()], [r.getX(), r.getZ()])
+  })
+  if (!cases.some(c => atheriaProtegeA(dim, c[0], c[1]))) return false
+  atheriaProtectionAvis(p, 'Ni seau, ni feu, ni plante d\'eau ici : ce lieu reste comme il est.')
   atheriaProtectionResync(p)
   return true
 }
 
+// Les gestes de PROTECTION.gestes et le décor de PROTECTION.fige, avant tous les autres mods : plusieurs font leur travail dans cet
+// événement même. Les scripts qui répondent à un clic (tableau des exécutions, fouilles) reçoivent toujours le leur.
+var PROTECTION_CLIC = { PRIO: Java.loadClass('net.neoforged.bus.api.EventPriority').HIGHEST, NON: Java.loadClass('net.neoforged.neoforge.common.util.TriState').FALSE, RATE: Java.loadClass('net.minecraft.world.InteractionResult').FAIL }
+NativeEvents.onEvent(PROTECTION_CLIC.PRIO, 'net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickBlock', event => {
+  try {
+    var p = event.getEntity(), level = event.getLevel(), pos = event.getPos()
+    if (level.isClientSide()) return
+    var cote = pos.relative(event.getFace()), dim = level.dimension, zone = atheriaProtegeA(dim, pos.getX(), pos.getZ())
+    if (!zone && !atheriaProtegeA(dim, cote.getX(), cote.getZ()) || atheriaProtectionLibre(p)) return
+    var objet = '' + event.getItemStack().id, la = level.getBlockState(pos), bloc = '' + la.getBlock().id, etat = '' + la
+    // les liaisons redstone de la porte du district se règlent dans cet événement : un objet en main changeait leur fréquence, la porte n'obéissait plus
+    if ((zone && PROTECTION.figeTout.test(bloc)) || PROTECTION.gestes.some(g => g[0].test(objet) && (g[1].test(bloc) || g[1].test(etat)) && (!g[2] || p.isShiftKeyDown()))) {
+      event.setCancellationResult(PROTECTION_CLIC.RATE)
+      event.setCanceled(true)
+      atheriaProtectionAvis(p, 'Ce lieu reste comme il est : pas de ça ici.')
+      atheriaProtectionResync(p)
+      return
+    }
+    if (zone && PROTECTION.fige.test(bloc)) {
+      event.setUseBlock(PROTECTION_CLIC.NON)
+      atheriaProtectionResync(p)   // le jeu du joueur s'est déjà donné la fougère ou le livre
+    }
+    // une torche ou un sac de couchage posé sur une herbe, un buisson ou une toile d'araignée l'effaçait pour toujours
+    var prise = la.canBeReplaced() ? la : level.getBlockState(cote)
+    if (PROTECTION.poseLibre.test(objet) && !prise.isAir() && prise.canBeReplaced() && prise.getFluidState().isEmpty()) {
+      event.setUseItem(PROTECTION_CLIC.NON)
+      atheriaProtectionAvis(p, 'Pose ça un peu à côté : cette case est prise par le décor.')
+      atheriaProtectionResync(p)
+    }
+  } catch (e) { console.warn('[Atheria protection] clic : ' + e) }
+})
+NativeEvents.onEvent(PROTECTION_CLIC.PRIO, 'net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$LeftClickBlock', event => {
+  try {
+    var p = event.getEntity(), level = event.getLevel(), pos = event.getPos()
+    // le presse-papiers de Create colle ses réglages d'un clic gauche (fréquence des liaisons de la porte du district)
+    if (level.isClientSide() || !(PROTECTION.figeCoup.test('' + level.getBlockState(pos).getBlock().id) || '' + event.getItemStack().id == 'create:clipboard')) return
+    if (!atheriaProtegeA(level.dimension, pos.getX(), pos.getZ()) || atheriaProtectionLibre(p)) return
+    event.setCanceled(true)
+    atheriaProtectionAvis(p, 'Ce décor fait partie du lieu, on n\'y touche pas.')
+  } catch (e) { console.warn('[Atheria protection] coup : ' + e) }
+})
+
 BlockEvents.rightClicked(event => {
   try {
-    if (!atheriaProtectionObjet(event.player, event.item, event.block.x, event.block.z)) return
+    var b = event.block
+    if (PROTECTION.fige.test('' + b.id) && atheriaProtegeA(b.level.dimension, b.x, b.z) && !atheriaProtectionLibre(event.player)) atheriaProtectionAvis(event.player, 'Ce décor fait partie du lieu, on n\'y touche pas.')
+    if (typeof atheriaTorcheClic == 'function' && atheriaTorcheClic(event.player, event.item, b)) return
+    if (!atheriaProtectionObjet(event.player, event.item, b.x, b.z)) return
   } catch (e) { return }
   event.cancel()
 })
 
 ItemEvents.rightClicked(event => {
   try {
+    if (typeof atheriaTorcheClic == 'function' && atheriaTorcheClic(event.player, event.item, null)) return
     if (!atheriaProtectionObjet(event.player, event.item, event.player.x, event.player.z)) return
   } catch (e) { return }
   event.cancel()
