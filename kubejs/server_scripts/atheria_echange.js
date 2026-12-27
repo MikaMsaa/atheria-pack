@@ -546,6 +546,7 @@ function atheriaEchVider(p, frais) {
   var r = d.getCompound('retours'), l = r.getList(moi, 10)
   if (bons <= 0 && l.size() == 0) return { ok: false, texte: 'Ta caisse est vide.' }
   if (frais > 0) {
+    if (l.size() == 0 && bons <= frais) return { ok: false, texte: 'Reprendre ta caisse ici coûte ' + frais + ' bons, et elle n\'en contient que ' + bons + '. À Longoni, c\'est gratuit.' }
     if (bons <= 0 && p.getInventory().getFreeSlot() < 0) return { ok: false, texte: 'Ton sac est plein. Fais de la place d\'abord.' }
     // les frais sortent de la caisse, sinon de la poche
     var poche = Math.max(0, frais - bons)
