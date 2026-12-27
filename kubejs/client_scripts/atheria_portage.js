@@ -13,6 +13,8 @@ var PORTAGE_CLIENT = {
   vus: {},
   tic: 0,
   vueAvant: null, vueDos: false,
+  // calculés une fois par tick (27/12, images par seconde) : « quelqu'un est porté » et « moi, je porte ou suis porté »
+  actif: false, charge: false,
   CameraType: Java.loadClass('net.minecraft.client.CameraType'),
   Pose: Java.loadClass('net.minecraft.world.entity.Pose'),
   emotes: null
@@ -25,6 +27,7 @@ function atheriaPortageClientLerp(a, b, t) {
 }
 
 NativeEvents.onEvent('net.neoforged.neoforge.client.event.RenderPlayerEvent$Pre', event => {
+  if (!PORTAGE_CLIENT.actif) return
   try {
     var p = event.getEntity(), v = p.getVehicle()
     if (!v || !v.isPlayer()) return
@@ -53,6 +56,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.RenderPlayerEvent$Pre'
 })
 
 NativeEvents.onEvent('net.neoforged.neoforge.client.event.RenderPlayerEvent$Post', event => {
+  if (!PORTAGE_CLIENT.actif) return
   try {
     var p = event.getEntity()
     if (!PORTAGE_CLIENT.vus[p.getId()]) return
@@ -69,6 +73,9 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
   try {
     var mc = Client
     if (!mc.level || !mc.player) return
+    var actif = false
+    mc.level.players.forEach(p => { var v = p.getVehicle(); if (v && v.isPlayer()) actif = true })
+    PORTAGE_CLIENT.actif = actif
     // porté : sa caméra serait au-dessus de la tête du porteur, loin de son corps couché sur les épaules.
     // On passe en vue de dos le temps du portage (il se voit sur le dos de l'autre), puis on rend sa vue.
     var veh = mc.player.getVehicle(), porte = !!(veh && veh.isPlayer())
@@ -83,7 +90,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
     // (allongé ou accroupi), à chaque tick ; porté, il frôle les murs et les portes, sa pose et la hauteur de ses yeux
     // alternaient, et son corps basculait sur le dos du porteur. Tant qu'il est porté et à terre, il reste en pose
     // « debout » : c'est le dessin plus haut qui le couche en travers des épaules (le serveur fait de même).
-    if (PORTAGE_VISEE.FA) mc.level.players.forEach(p => {
+    if (actif && PORTAGE_VISEE.FA) mc.level.players.forEach(p => {
       var v = p.getVehicle()
       if (!v || !v.isPlayer()) return
       var m = PORTAGE_VISEE.FA.getExistingDamageModel(p)
@@ -96,7 +103,7 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
       if (moi != null && moi.isUnconscious()) mc.gui.setOverlayMessage(Text.of(''), false)
     }
     PORTAGE_CLIENT.tic = (PORTAGE_CLIENT.tic + 1) % 10
-    if (PORTAGE_CLIENT.tic != 0 || !PORTAGE_CLIENT.emotes) return
+    if (!actif || PORTAGE_CLIENT.tic != 0 || !PORTAGE_CLIENT.emotes) return
     var premiere = mc.options.getCameraType().isFirstPerson()
     mc.level.players.forEach(p => {
       var v = p.getVehicle()
@@ -233,16 +240,21 @@ function atheriaPortageCharge(p) {
 NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Pre', event => {
   try {
     var mc = Client
-    if (!mc.player || !atheriaPortageCharge(mc.player)) return
+    PORTAGE_CLIENT.charge = !!mc.player && atheriaPortageCharge(mc.player)
+    if (!PORTAGE_CLIENT.charge) return
     mc.options.keySprint.setDown(false)
     if (mc.player.isSprinting()) mc.player.setSprinting(false)
   } catch (e) { }
 })
+var PORTAGE_CHUTE = null   // chargé en portant quelqu'un, jamais pendant le lancement (blocage du 25/12)
 function atheriaPortageParcool(event) {
+  if (!PORTAGE_CLIENT.charge) return
   try {
     var p = event.getPlayer()
     if (!p || !atheriaPortageCharge(p)) return
-    if (String(event.getAction().getClass().getSimpleName()) == 'Breakfall') return
+    if (!PORTAGE_CHUTE) PORTAGE_CHUTE = Java.loadClass('com.alrex.parcool.common.action.impl.Breakfall')
+    // instanceof et non getClass, que KubeJS interdit : l'erreur laissait passer toutes les acrobaties
+    if (event.getAction() instanceof PORTAGE_CHUTE) return
     event.setCanceled(true)
   } catch (e) { }
 }
