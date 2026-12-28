@@ -147,7 +147,7 @@
 "resume":[
 {"t":"titre","texte":"Ta base, c'est là où tu dors"},
 {"t":"image","tex":"atheria:textures/gui/guide/base.png","l":960,"h":540},
-{"t":"p","texte":"Dors dans un lit ou un sac de couchage : l'endroit devient ta base. Ce que tu poses à moins de 12 blocs du lit la fait monter de niveau, tout seul."},
+{"t":"p","texte":"Dors dans un lit : l'endroit devient ta base. Un sac de couchage fait passer la nuit, mais ne change pas ta base. Ce que tu poses à moins de 12 blocs du lit la fait monter de niveau, tout seul."},
 {"t":"materiaux","titre":"1. Abri : un lit","items":[["minecraft:red_bed",1]]},
 {"t":"p","texte":"Tu as moins faim."},
 {"t":"materiaux","titre":"2. Campement : 4 rangements, 1 feu","items":[["minecraft:barrel",4],["minecraft:campfire",1]]},
@@ -180,6 +180,10 @@
 {"t":"p","texte":"Ils cassent les barrières, les murets et les barbelés, jamais les murs. Remets les défenses après l'attaque."},
 {"t":"titre","texte":"Les hordes"},
 {"t":"p","texte":"Une horde peut aussi te chercher là où tu es, surtout la nuit. Tu es prévenu 20 s avant : 3 vagues en 2 min. Mets-toi à l'abri ou bats-toi en hauteur."},
+{"t":"p","texte":"Tes alliés à moins de 600 blocs et les autres survivants à moins de 250 blocs sont appelés à l'aide. Abats au moins 3 infectés et tu es payé au moins comme la cible."},
+{"t":"titre","texte":"Après une mort"},
+{"t":"p","texte":"À ta base, tu te réveilles toujours dans ton lit. Ailleurs, un lit te réveille 3 fois en 10 min. Ensuite, tu reviens à ta base, ou au refuge le plus proche."},
+{"t":"p","texte":"Un endroit devient ta base quand il reste au moins Campement pendant 30 min."},
 {"t":"titre","texte":"Fermer ton terrain aux autres joueurs"},
 {"t":"p","texte":"Ouvre la carte du monde, fais un clic droit sur ton terrain, puis Revendiquer. Tu as 25 carrés de 16 blocs. Les autres joueurs ne peuvent plus rien y casser ni ouvrir. Tes alliés, si."},
 {"t":"touches","lignes":[
@@ -302,7 +306,7 @@
 ],
 "detail":[
 {"t":"titre","texte":"Quand"},
-{"t":"p","texte":"Verte : entre 9 h et 23 h, heure de Paris, s'il y a assez de monde. Annoncée 5 min avant, elle reste 25 min."},
+{"t":"p","texte":"Verte : entre 9 h et 23 h, heure de Paris, s'il y a assez de monde. Annoncée 15 min avant, elle reste 45 min. La radio donne la distance et le temps de trajet."},
 {"t":"p","texte":"Rouge : mercredi et samedi à 20 h, heure de Paris. Annoncée 15 min avant, elle reste 45 min. Une fois sur 4, plus tard dans l'aventure, c'est une noire."},
 {"t":"titre","texte":"Ouvrir la caisse"},
 {"t":"p","texte":"Il faut 60 s, ou 45 s si tu joues sans alliance. Si une autre alliance est au pied de la caisse, l'ouverture se met en pause : il faut la chasser."},
