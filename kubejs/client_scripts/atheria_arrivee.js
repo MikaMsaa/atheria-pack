@@ -34,7 +34,7 @@ ClientEvents.tick(event => {
   if (!atheriaJournalUne.attente) return
   var p = Client.player
   if (!p) { atheriaJournalUne.attente = 0; return }
-  var ouverte = Client.screen != null && /fr\.atheria\.hud\.Menus/.test('' + Client.screen)
+  var ouverte = Client.screen != null && /fr\.atheria\.(hud\.Menus|journal\.)/.test('' + Client.screen)
   if (ouverte) { atheriaJournalUne.vue = true; return }
   if (atheriaJournalUne.vue || Date.now() - atheriaJournalUne.attente > 3000) {
     atheriaJournalUne.attente = 0
