@@ -1,0 +1,30 @@
+{
+  "type": "atheria_arene:convoi",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "minecraft:warm_ocean",
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "minecraft:stone",
+          "height": 104
+        },
+        {
+          "block": "minecraft:gravel",
+          "height": 4
+        },
+        {
+          "block": "minecraft:water",
+          "height": 18
+        }
+      ],
+      "lakes": false,
+      "features": false,
+      "structure_overrides": []
+    }
+  }
+}

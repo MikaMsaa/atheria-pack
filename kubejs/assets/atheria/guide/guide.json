@@ -1,7 +1,7 @@
 {"rubriques":[
 {"titre":"Débuter","chapitres":["depart","touches","quetes"]},
 {"titre":"Survivre","chapitres":["base","soins","armes","sacs","parkour"]},
-{"titre":"Les autres","chapitres":["joueurs","groupe","bons"]},
+{"titre":"Les autres","chapitres":["joueurs","guerres","groupe","bons"]},
 {"titre":"Sur l'île","chapitres":["monde","mines","dinosaures","avantpostes","largages"]},
 {"titre":"Rouler, voler","chapitres":["route","vehicules","aeronefs"]},
 {"titre":"Fabriquer","chapitres":["create"]}
@@ -12,8 +12,8 @@
 "vendre acheter prix achat vente rachète",
 "argent bons caf monnaie sous thune fric",
 "échange troc hdv tableau",
-"maison base abri camp refuge",
-"claim terrain protéger protection revendiquer",
+"maison base abri camp refuge bastion campement citadelle forteresse",
+"claim terrain zone protéger protection revendiquer agrandir",
 "lit couchage dormir réveil spawn respawn réapparaître",
 "voiture véhicule auto bagnole camion quad",
 "moto scooter vélo",
@@ -28,7 +28,7 @@
 "zombie infecté mob monstre",
 "horde raid vague siège",
 "alliance team groupe équipe allié aide ami potes clan faction",
-"guerre bataille traité trêve",
+"guerre bataille traité trêve ennemi coalition camp",
 "pvp paisible attaquer agression",
 "drop largage airdrop parachute",
 "avant avantposte outpost poste capturer",
@@ -42,39 +42,34 @@
 "apprivoiser ordre dresser",
 "faim manger nourriture bouffe",
 "soif boire eau gourde",
+"purifier bouillir potable sale",
 "craft fabriquer recette établi",
 "électricité courant générateur",
 "lampe torche lumière",
 "grimper escalader parkour sauter",
-"compétence skill niveau xp"
+"compétence skill niveau xp",
+"droit permission autoriser interdire habitant",
+"piller pillage voleur grief raider",
+"pièce salle chambre cuisine infirmerie",
+"trahir trahison traître parjure"
 ],
 "chapitres":[
-
 {"id":"depart","titre":"Premiers pas","icone":"minecraft:compass",
 "resume":[
 {"t":"titre","texte":"Survivre à ta première heure"},
 {"t":"p","texte":"Ton corps a des blessures par partie, ta barre de soif compte autant que ta faim, et les coups de feu attirent les infectés et les zombies. Cherche un abri, de l'eau, puis une arme."},
-{"t":"touches","lignes":[
-["@key.inventory","Inventaire"],
-["@key.sophisticatedbackpacks.open_backpack","Ouvrir ton sac à dos"],
-["@keybinds.show_wounds","Voir tes blessures"],
-["@gui.xaero_open_map","Carte du monde"],
-["@key.playerlist","Joueurs connectés (maintenir)"],
-["F4","Ce guide, à tout moment"]]},
+{"t":"touches","lignes":[["@key.inventory","Inventaire"],["@key.sophisticatedbackpacks.open_backpack","Ouvrir ton sac à dos"],["@keybinds.show_wounds","Voir tes blessures"],["@gui.xaero_open_map","Carte du monde"],["@key.playerlist","Joueurs connectés (maintenir)"],["F4","Ce guide, à tout moment"]]},
 {"t":"p","texte":"Ta première quête te donne un kit de départ avec, entre autres, un couteau usé, des rations, des bandages, un sac à dos, un sac de couchage et un talkie-walkie pour garder le contact avec ton groupe."},
 {"t":"astuce","texte":"Le carnet et le livre de quêtes reçus au réveil racontent ce qui s'est passé et guident tes objectifs. Ils ne remplacent pas ce guide."}
 ],
 "detail":[
 {"t":"titre","texte":"Boire et manger"},
-{"t":"p","texte":"Une barre de soif s'ajoute à la faim. Quand elle est vide, tu perds de la vie. L'eau d'une rivière peut te rendre malade : fais-la d'abord bouillir sur un feu de camp. Une gourde se remplit et se transporte."},
+{"t":"p","texte":"Une barre de soif s'ajoute à la faim. Quand elle est vide, tu perds de la vie. Goutte brune barrée : eau sale, elle rend malade. Goutte bleue : eau potable. Pour purifier : clic droit sur un feu de camp avec ta gourde ou ta bouteille, puis ramasse-la quand elle saute du feu."},
 {"t":"p","texte":"La nourriture finit par pourrir : mange d'abord le plus frais, et garde les conserves pour les longues expéditions."},
 {"t":"titre","texte":"Le jour et la nuit"},
 {"t":"p","texte":"La nuit, les infectés sont plus nombreux, et une horde peut te tomber dessus sans prévenir longtemps : prépare des murs solides et un endroit où te replier. Voir le chapitre Ta base."},
 {"t":"titre","texte":"La vue à l'épaule"},
-{"t":"touches","lignes":[
-["@key.togglePerspective","Changer de vue"],
-["@key.shouldersurfing.swap_shoulder","Passer à l'autre épaule"],
-["@key.cinematiczoom.zoom","Zoom cinématique (maintenir)"]]},
+{"t":"touches","lignes":[["@key.togglePerspective","Changer de vue"],["@key.shouldersurfing.swap_shoulder","Passer à l'autre épaule"],["@key.cinematiczoom.zoom","Zoom cinématique (maintenir)"]]},
 {"t":"titre","texte":"Si tu meurs"},
 {"t":"p","texte":"Tes affaires restent sur ton corps pendant 4 h. Retourne vite les chercher : après 30 min, les autres joueurs peuvent aussi l'ouvrir. Les autres joueurs peuvent te relever avant cela, voir le chapitre Soins."},
 {"t":"titre","texte":"Les icônes de l'inventaire"},
@@ -85,118 +80,94 @@
 {"t":"image","tex":"atheria:textures/gui/guide/barre_rang4.png","l":288,"h":72,"largeur":96,"legende":"Chez toi : ta base et ce qui lui manque, le mode paisible."},
 {"t":"astuce","texte":"Passe la souris sur la grille : une fiche donne le nom et le rôle de chaque icône. Clique un nom pour l'ouvrir."}
 ]},
-
 {"id":"touches","titre":"Les touches","icone":"minecraft:tripwire_hook",
 "resume":[
 {"t":"titre","texte":"Les réflexes en situation d'urgence"},
-{"t":"touches","lignes":[
-["@key.sprint","Courir, course de parkour (maintenir en avançant)"],
-["@keybinds.combat_roll.roll","Roulade, esquive et chute amortie"],
-["@key.parcool.hang","Maintenir : s'accrocher, freiner contre un mur"],
-["@key.parcool.crawl","Glisser en courant, ramper à l'arrêt"],
-["@key.tacz.reload.desc","Recharger"],
-["@key.tacz.melee.desc","Coup de crosse"],
-["@key.tacz.fire_select.desc","Mode de tir"],
-["@key.tacz.interact.desc","Ouvrir une porte, l'arme en main"],
-["@keybinds.show_wounds","Voir tes blessures"],
-["@key.swapOffhand","Échanger les objets entre tes mains"]]},
+{"t":"touches","lignes":[["@key.sprint","Courir, course de parkour (maintenir en avançant)"],["@keybinds.combat_roll.roll","Roulade, esquive et chute amortie"],["@key.parcool.hang","Maintenir : s'accrocher, freiner contre un mur"],["@key.parcool.crawl","Glisser en courant, ramper à l'arrêt"],["@key.tacz.reload.desc","Recharger"],["@key.tacz.melee.desc","Coup de crosse"],["@key.tacz.fire_select.desc","Mode de tir"],["@key.tacz.interact.desc","Ouvrir une porte, l'arme en main"],["@keybinds.show_wounds","Voir tes blessures"],["@key.swapOffhand","Échanger les objets entre tes mains"]]},
 {"t":"astuce","texte":"Les noms affichés ici suivent tes réglages : change une touche dans Options, Commandes et le guide se met à jour."}
 ],
 "detail":[
 {"t":"titre","texte":"Déplacement et parkour"},
-{"t":"touches","lignes":[
-["@key.jump","Sauter, te hisser sur un rebord"],
-["@key.sneak","S'accroupir, descendre d'un véhicule"],
-["@key.sprint","Courir, course de parkour"],
-["@keybinds.combat_roll.roll","Roulade et chute amortie"],
-["@key.parcool.hang","Maintenir : s'accrocher"],
-["@key.parcool.crawl","Glisser, ramper"]]},
+{"t":"touches","lignes":[["@key.jump","Sauter, te hisser sur un rebord"],["@key.sneak","S'accroupir, descendre d'un véhicule"],["@key.sprint","Courir, course de parkour"],["@keybinds.combat_roll.roll","Roulade et chute amortie"],["@key.parcool.hang","Maintenir : s'accrocher"],["@key.parcool.crawl","Glisser, ramper"]]},
 {"t":"titre","texte":"Armes"},
-{"t":"touches","lignes":[
-["@key.tacz.shoot.desc","Tirer"],
-["@key.tacz.aim.desc","Viser"],
-["@key.tacz.reload.desc","Recharger"],
-["@key.tacz.fire_select.desc","Mode de tir"],
-["@key.tacz.melee.desc","Coup de crosse"],
-["@key.tacz.interact.desc","Interagir, l'arme en main"],
-["@key.tacz.refit.desc","Modifier l'arme"],
-["@key.tacz.inspect.desc","Inspecter l'arme"],
-["@key.tacz_tactical_breaching.toggle_nightstick_flashlight","Lampe torche, en main ou sur l'arme"]]},
+{"t":"touches","lignes":[["@key.tacz.shoot.desc","Tirer"],["@key.tacz.aim.desc","Viser"],["@key.tacz.reload.desc","Recharger"],["@key.tacz.fire_select.desc","Mode de tir"],["@key.tacz.melee.desc","Coup de crosse"],["@key.tacz.interact.desc","Interagir, l'arme en main"],["@key.tacz.refit.desc","Modifier l'arme"],["@key.tacz.inspect.desc","Inspecter l'arme"],["@key.tacz_tactical_breaching.toggle_nightstick_flashlight","Lampe torche, en main ou sur l'arme"]]},
 {"t":"titre","texte":"Vue, carte et communication"},
-{"t":"touches","lignes":[
-["@key.cinematiczoom.zoom","Zoom"],
-["@key.warborn.toggle_special_vision","Vision nocturne ou thermique (casque équipé)"],
-["@key.warborn.toggle_helmet_top","Relever ou baisser les lunettes"],
-["@gui.xaero_open_map","Carte du monde"],
-["@gui.xaero_new_waypoint","Ajouter un repère sur la carte"],
-["@key.pingwheel.ping_location","Signaler un endroit au groupe"],
-["@key.push_to_talk","Parler (maintenir)"],
-["@key.mute_microphone","Couper ton micro"],
-["@key.voice_chat","Menu du chat vocal"],
-["@key.emotecraft.fastchoose","Emotes"],
-["@key.playerlist","Joueurs connectés"]]},
+{"t":"touches","lignes":[["@key.cinematiczoom.zoom","Zoom"],["@key.warborn.toggle_special_vision","Vision nocturne ou thermique (casque équipé)"],["@key.warborn.toggle_helmet_top","Relever ou baisser les lunettes"],["@gui.xaero_open_map","Carte du monde"],["@gui.xaero_new_waypoint","Ajouter un repère sur la carte"],["@key.pingwheel.ping_location","Signaler un endroit au groupe"],["@key.push_to_talk","Parler (maintenir)"],["@key.mute_microphone","Couper ton micro"],["@key.voice_chat","Menu du chat vocal"],["@key.emotecraft.fastchoose","Emotes"],["@key.playerlist","Joueurs connectés"]]},
 {"t":"titre","texte":"Inventaire et menus"},
-{"t":"touches","lignes":[
-["@key.sophisticatedbackpacks.open_backpack","Sac à dos"],
-["@key.ponder.ponder","Sur un objet : son tutoriel animé (maintenir)"],
-["F4","Ce guide"]]},
+{"t":"touches","lignes":[["@key.sophisticatedbackpacks.open_backpack","Sac à dos"],["@key.ponder.ponder","Sur un objet : son tutoriel animé (maintenir)"],["F4","Ce guide"]]},
 {"t":"astuce","texte":"Dans un véhicule, Immersive Vehicles lit le clavier lui-même : les touches du chapitre Véhicules sont fixes et ne servent qu'une fois assis."}
 ]},
-
 {"id":"base","titre":"Ta base","icone":"minecraft:red_bed",
 "resume":[
 {"t":"titre","texte":"Ta base, c'est là où tu dors"},
 {"t":"image","tex":"atheria:textures/gui/guide/base.png","l":960,"h":540},
-{"t":"p","texte":"Dors dans un lit : l'endroit devient ta base. Un sac de couchage fait passer la nuit, mais ne change pas ta base. Ce que tu poses à moins de 12 blocs du lit la fait monter de niveau, tout seul."},
-{"t":"materiaux","titre":"1. Abri : un lit","items":[["minecraft:red_bed",1]]},
-{"t":"p","texte":"Tu as moins faim."},
-{"t":"materiaux","titre":"2. Campement : 4 rangements, 1 feu","items":[["minecraft:barrel",4],["minecraft:campfire",1]]},
-{"t":"p","texte":"Tu as aussi moins soif, et tu guéris tout seul."},
-{"t":"materiaux","titre":"3. Refuge : 8 cultures, de l'eau","items":[["minecraft:wheat",8],["minecraft:cauldron",1],["atheria:bidon_essence",1]]},
-{"t":"p","texte":"Tout est plus fort, mais il faut de l'essence."},
-{"t":"materiaux","titre":"4. Bastion : 24 défenses, 6 lampes","items":[["minecraft:oak_fence",24],["minecraft:lantern",6]]},
-{"t":"p","texte":"Barrières, murets ou barbelés. Les raids repoussés paient plus."},
-{"t":"astuce","texte":"L'icône en forme de maison, dans ton inventaire, montre ton niveau et ce qu'il te manque pour le suivant."}
+{"t":"p","texte":"Dors dans un lit : l'endroit devient ta base. Au départ, ta zone fait 48 blocs sur 48, du ciel au sous-sol. Tout ce que tu y bâtis fait monter son niveau, de 1 à 100."},
+{"t":"p","texte":"L'icône en forme de maison, dans ton inventaire, la montre en 3D, avec son niveau et ce qui est le plus utile à faire maintenant."},
+{"t":"materiaux","titre":"Fermée aux autres joueurs","items":[["minecraft:iron_door",1]]},
+{"t":"p","texte":"Personne ne peut y casser ni y voler, sauf pendant une guerre. Tu n'as rien à faire."},
+{"t":"astuce","texte":"Aucune barricade n'est obligatoire. Une base sous terre compte autant qu'une maison."}
 ],
 "detail":[
-{"t":"titre","texte":"Tes bonus, à moins de 32 blocs du lit"},
-{"t":"materiaux","titre":"Faim","items":[["minecraft:cooked_beef",1]]},
-{"t":"p","texte":"25 % de moins dès l'Abri, 40 % au Campement, 50 % ensuite."},
-{"t":"materiaux","titre":"Soif","items":[["minecraft:potion",1]]},
-{"t":"p","texte":"25 % de moins au Campement, 40 % ensuite."},
-{"t":"materiaux","titre":"Soin","items":[["minecraft:golden_apple",1]]},
-{"t":"p","texte":"Un demi-cœur toutes les 30 s au Campement, toutes les 20 s ensuite, hors combat."},
-{"t":"titre","texte":"3 blocs utiles à côté du lit"},
-{"t":"materiaux","titre":"Alambic","items":[["minecraft:brewing_stand",1]]},
+{"t":"titre","texte":"Les 6 domaines"},
+{"t":"p","texte":"Le niveau est la moyenne de 6 notes sur 100. Les premiers blocs comptent le plus : fais un peu de tout."},
+{"t":"materiaux","titre":"Abri","items":[["minecraft:red_bed",1],["minecraft:oak_door",1],["minecraft:bricks",1],["minecraft:lantern",1]]},
+{"t":"p","texte":"Des pièces fermées, éclairées, aux murs solides."},
+{"t":"materiaux","titre":"Vivres","items":[["minecraft:wheat",1],["minecraft:smoker",1],["minecraft:cauldron",1]]},
+{"t":"p","texte":"Des cultures, de quoi cuire, des points d'eau."},
+{"t":"materiaux","titre":"Réserve","items":[["minecraft:chest",1],["minecraft:barrel",1]]},
+{"t":"p","texte":"Des coffres et des tonneaux, rangés dans des pièces fermées."},
+{"t":"materiaux","titre":"Atelier","items":[["minecraft:crafting_table",1],["minecraft:anvil",1],["create:cogwheel",1]]},
+{"t":"p","texte":"Des postes de travail et des machines Create."},
+{"t":"materiaux","titre":"Défense","items":[["minecraft:iron_door",1],["minecraft:torch",1],["minecraft:bell",1]]},
+{"t":"p","texte":"Des portes entre la rue et ton lit, des abords éclairés, des pièges, une cloche, des raids repoussés. Il faut au moins une porte : un lit entre des murs, sans porte, ne rapporte rien."},
+{"t":"materiaux","titre":"Confort","items":[["minecraft:oak_stairs",1],["minecraft:painting",1],["minecraft:flower_pot",1]]},
+{"t":"p","texte":"Des meubles variés et de la décoration."},
+{"t":"titre","texte":"Les pièces"},
+{"t":"image","tex":"atheria:textures/gui/guide/base-pieces.png","l":840,"h":495},
+{"t":"p","texte":"Une pièce fermée se reconnaît à ce que tu y mets : Cuisine, Atelier, Infirmerie, Réserve, Serre, Chambre, Salon... Bien meublée et éclairée, elle gagne jusqu'à 3 étoiles."},
+{"t":"materiaux","titre":"Infirmerie : un alambic, un lit","items":[["minecraft:brewing_stand",1],["minecraft:red_bed",1]]},
 {"t":"p","texte":"Tu guéris 2 fois plus vite."},
 {"t":"materiaux","titre":"Enclume","items":[["minecraft:anvil",1]]},
 {"t":"p","texte":"Ton armure et l'objet dans ta main se réparent doucement."},
-{"t":"materiaux","titre":"Cloche","items":[["minecraft:bell",1]]},
-{"t":"p","texte":"Elle sonne 1 min avant un raid et dit d'où il arrive. Clic droit dessus : tu peux aussi lancer un siège."},
+{"t":"titre","texte":"Les rangs et leurs bonus"},
+{"t":"materiaux","titre":"Abri : niveau 1","items":[["minecraft:cooked_beef",1]]},
+{"t":"p","texte":"Tu as 25 % de faim en moins dans ta base."},
+{"t":"materiaux","titre":"Campement : niveau 8","items":[["minecraft:cooked_beef",1],["minecraft:potion",1],["minecraft:golden_apple",1]]},
+{"t":"p","texte":"Faim 40 % en moins, soif 25 % en moins, et un demi-cœur soigné toutes les 30 s, hors combat."},
+{"t":"materiaux","titre":"Refuge : niveau 20","items":[["minecraft:cooked_beef",1],["minecraft:potion",1],["minecraft:golden_apple",1],["atheria:bidon_essence",1]]},
+{"t":"p","texte":"Faim 50 % en moins, soif 40 % en moins, un demi-cœur toutes les 20 s. Il faut de l'essence."},
+{"t":"materiaux","titre":"Bastion : niveau 35","items":[["minecraft:shield",1],["atheria:bon_caf",1]]},
+{"t":"p","texte":"Les raids arrivent en 3 vagues, et les repousser paie moitié plus."},
+{"t":"materiaux","titre":"Et après : niveaux 50, 70 et 90","items":[["minecraft:stone_bricks",1],["minecraft:netherite_block",1],["minecraft:nether_star",1]]},
+{"t":"p","texte":"Citadelle, Forteresse, Légende : toute l'île l'apprend, et ta zone peut encore grandir."},
+{"t":"titre","texte":"Agrandir ta zone"},
+{"t":"image","tex":"atheria:textures/gui/guide/base-zone.png","l":960,"h":540},
+{"t":"p","texte":"Page Zone de l'écran. Choisis la taille, fais-la glisser, puis valide : 80 blocs sur 80 au niveau 15, 144 au niveau 40, jusqu'à 304 au niveau 100. Ton lit doit rester dedans. Rien ne bouge pendant une guerre. Une zone agrandie ne rétrécit jamais, même si ton niveau baisse."},
+{"t":"titre","texte":"Tes alliés"},
+{"t":"image","tex":"atheria:textures/gui/guide/base-habitants.png","l":680,"h":382},
+{"t":"p","texte":"Page Habitants. Un clic sur une image donne ou retire un droit : construire, coffres, portes et machines, cultures, véhicules, gérer la zone. Au départ, ils ont tout, sauf gérer la zone."},
+{"t":"p","texte":"Dans la base d'un allié, tu profites de ses bonus s'ils sont meilleurs que les tiens."},
 {"t":"titre","texte":"L'essence"},
 {"t":"p","texte":"À partir du Refuge, range un bidon d'essence dans un coffre de la base : il dure 4 jours. Le premier est offert. Sans essence, tu gardes les bonus d'un Campement et rien n'est détruit."},
 {"t":"titre","texte":"Les raids"},
 {"t":"p","texte":"La nuit, à partir du Campement, des infectés peuvent attaquer ta base en 2 vagues : au plus une fois toutes les 48 h, et jamais quand personne n'est là. Tu as 6 min pour les abattre et gagner des bons."},
-{"t":"p","texte":"Ils cassent les barrières, les murets et les barbelés, jamais les murs. Remets les défenses après l'attaque."},
+{"t":"p","texte":"Ils cherchent le point faible : ils cassent les barrières, les murets, les barbelés, les fenêtres et les portes en bois, jamais les murs pleins. Pour voir ce point faible, tape /base montrer."},
+{"t":"materiaux","titre":"Cloche","items":[["minecraft:bell",1]]},
+{"t":"p","texte":"Elle sonne 1 min avant un raid et dit d'où il arrive. Clic droit dessus : tu peux aussi lancer un siège."},
 {"t":"titre","texte":"Sonner la cloche : le siège"},
 {"t":"recette","item":"minecraft:bell"},
 {"t":"p","texte":"À partir du Campement, 1 fois par jour. Jusqu'à 12 vagues, de plus en plus dures, chacune d'un côté différent. Tu as 3 min par vague. Si tu meurs, c'est fini pour toi."},
-{"t":"p","texte":"Tu gagnes des bons seulement pour les vagues au-dessus de ton record de la semaine, et du butin à la 5e et à la 10e. Le record repart de 0 le lundi. Tes amis présents gagnent aussi, avec leur propre record."},
+{"t":"p","texte":"Tu gagnes des bons seulement pour les vagues au-dessus de ton record de la semaine, et du butin à la 5e et à la 10e. Le record repart de 0 le dimanche à 21 h, heure de Paris. Tes amis présents gagnent aussi, avec leur propre record."},
 {"t":"titre","texte":"Les hordes"},
 {"t":"p","texte":"Une horde peut aussi te chercher là où tu es, surtout la nuit. Tu es prévenu 20 s avant : 3 vagues en 2 min. Mets-toi à l'abri ou bats-toi en hauteur."},
 {"t":"p","texte":"Tes alliés à moins de 600 blocs et les autres survivants à moins de 250 blocs sont appelés à l'aide. Abats au moins 3 infectés et tu es payé au moins comme la cible."},
 {"t":"titre","texte":"Après une mort"},
 {"t":"p","texte":"À ta base, tu te réveilles toujours dans ton lit. Ailleurs, un lit te réveille 3 fois en 10 min. Ensuite, tu reviens à ta base, ou au refuge le plus proche."},
-{"t":"p","texte":"Un endroit devient ta base quand il reste au moins Campement pendant 30 min."},
-{"t":"titre","texte":"Fermer ton terrain aux autres joueurs"},
-{"t":"p","texte":"Ouvre la carte du monde, fais un clic droit sur ton terrain, puis Revendiquer. Tu as 25 carrés de 16 blocs. Les autres joueurs ne peuvent plus rien y casser ni ouvrir. Tes alliés, si."},
-{"t":"touches","lignes":[
-["@gui.xaero_open_map","Carte du monde"]]},
-{"t":"astuce","texte":"En mode paisible, ta base est fermée toute seule. Vois le chapitre Entre joueurs."},
-{"t":"titre","texte":"À plusieurs"},
-{"t":"p","texte":"Près du lit d'un allié, tu profites de sa base si elle est meilleure que la tienne."}
+{"t":"p","texte":"Un sac de couchage fait passer la nuit, mais ne change pas ta base."},
+{"t":"titre","texte":"Déménager"},
+{"t":"p","texte":"Dors ailleurs : la protection suit ton nouveau lit, au plus une fois par 30 min. Si l'ancien endroit était déjà ta vraie base, un Campement depuis 30 min, le jeu te demande laquelle protéger."},
+{"t":"p","texte":"Dans une ville morte, il faut y vivre 30 min avant que ta base se ferme."}
 ]},
-
 {"id":"joueurs","titre":"Entre joueurs","icone":"minecraft:player_head",
 "resume":[
 {"t":"titre","texte":"Quand peuvent-ils te blesser ?"},
@@ -208,7 +179,7 @@
 {"t":"p","texte":"Au hameau et devant la porte du district, pas de combat."},
 {"t":"materiaux","titre":"Partout ailleurs : oui. Méfie-toi.","items":[["minecraft:iron_sword",1]]},
 {"t":"titre","texte":"Tu ne veux pas te battre ?"},
-{"t":"p","texte":"Choisis le mode paisible : bouton dans le menu Échap, ou bouclier vert dans l'inventaire. Aucun joueur ne te blesse, ta base est fermée, et tu ne blesses personne."},
+{"t":"p","texte":"Choisis le mode paisible : bouton dans le menu Échap, ou bouclier vert dans l'inventaire. Aucun joueur ne te blesse, ta base reste fermée même en guerre, et tu ne blesses personne."},
 {"t":"image","tex":"atheria:textures/gui/guide/paisible.png","l":960,"h":540}
 ],
 "detail":[
@@ -226,30 +197,76 @@
 {"t":"titre","texte":"Une alliance"},
 {"t":"p","texte":"Vous pouvez être 4 au plus. Crée la tienne avec l'icône Mon alliance de l'inventaire. Vous partagez vos bases, vos véhicules et vos avant-postes."},
 {"t":"p","texte":"Tir allié : le chef l'autorise ou l'interdit avec le bouton Réglages de l'écran d'équipe, ou /alliance."},
-{"t":"titre","texte":"Guerre entre alliances"},
-{"t":"p","texte":"Le chef ou un officier la déclare avec /guerre, ou par l'écran de l'alliance. Il faut une mise de 20 bons, et 2 membres au moins de chaque côté. Tout le serveur le voit."},
-{"t":"materiaux","titre":"Le préavis, puis 3 jours","items":[["minecraft:clock",1],["minecraft:iron_sword",3]]},
-{"t":"p","texte":"Les combats comptent 1 h après que l'autre alliance l'a appris. Un ennemi abattu vaut 1 point, un avant-poste pris 3 points. Le vainqueur prend la mise."},
-{"t":"p","texte":"La guerre n'enlève aucune protection : lieux protégés, bouclier après la mort, 3 premières heures, mode paisible."},
+{"t":"titre","texte":"La guerre"},
+{"t":"p","texte":"Elle se déclare, et elle ouvre les bases. Voir le chapitre Guerres."}
+]},
+{"id":"guerres","titre":"Guerres","icone":"minecraft:iron_sword",
+"resume":[
+{"t":"titre","texte":"Une guerre en 4 étapes"},
+{"t":"p","texte":"Tout se fait dans l'écran /guerre, ou par l'icône Mon alliance. Un joueur seul peut aussi faire la guerre, et la subir."},
+{"t":"materiaux","titre":"1. Déclare","items":[["minecraft:iron_sword",1],["atheria:bon_caf",20]]},
+{"t":"p","texte":"Le chef ou un officier choisit ce qu'il veut gagner, et mise 20 bons. Toute l'île le voit."},
+{"t":"image","tex":"atheria:textures/gui/guide/guerre-declarer.png","l":584,"h":400},
+{"t":"materiaux","titre":"2. Appelle des alliés","items":[["minecraft:bell",1]]},
+{"t":"p","texte":"Des alliances ou des joueurs seuls, 12 joueurs au plus par camp."},
+{"t":"materiaux","titre":"3. Combats pendant 3 jours","items":[["minecraft:shield",1],["minecraft:clock",3]]},
+{"t":"p","texte":"Ennemi abattu : 1 point. Avant-poste pris ou base pillée : 3. Bataille gagnée : 10."},
+{"t":"materiaux","titre":"4. Conclus","items":[["minecraft:writable_book",1]]},
+{"t":"p","texte":"But atteint, trêve, paix ou capitulation. Le camp vainqueur prend les mises."},
+{"t":"astuce","texte":"Pendant la guerre, les bases des 2 camps sont ouvertes au pillage, la tienne aussi."}
+],
+"detail":[
+{"t":"titre","texte":"Ce que tu peux gagner"},
+{"t":"materiaux","titre":"Vengeance : 15 points","items":[["minecraft:iron_sword",1]]},
+{"t":"p","texte":"Le vaincu te paie une taxe de guerre pendant 7 jours."},
+{"t":"materiaux","titre":"Avant-poste : une bataille","items":[["minecraft:beacon",1]]},
+{"t":"p","texte":"Gagne la bataille du lieu choisi : il est à toi."},
+{"t":"materiaux","titre":"Soumission : 30 points","items":[["minecraft:white_banner",1]]},
+{"t":"p","texte":"Tu imposes 3 conditions."},
+{"t":"materiaux","titre":"Libération : 15 points","items":[["minecraft:shears",1]]},
+{"t":"p","texte":"Contre une alliance qui a vaincu : les conditions qu'elle impose tombent."},
+{"t":"p","texte":"Contre un joueur seul, ou si tu es seul : Vengeance uniquement, sans taxe."},
+{"t":"titre","texte":"Le début des combats"},
+{"t":"p","texte":"Ils comptent 1 h après que l'autre camp l'a appris, 24 h au plus tard."},
+{"t":"p","texte":"Tu peux déclarer 3 guerres à la fois : 20 bons, puis 40, puis 80."},
+{"t":"p","texte":"Restent protégés : lieux protégés, bouclier après la mort, 3 premières heures, mode paisible."},
+{"t":"titre","texte":"Une coalition"},
+{"t":"image","tex":"atheria:textures/gui/guide/guerre-appeler.png","l":584,"h":400},
+{"t":"p","texte":"Le chef de chaque camp appelle. L'attaquant le fait avant les premiers combats. L'attaqué a 24 h de plus, et peut réunir jusqu'à 4 joueurs de plus que l'attaquant."},
+{"t":"p","texte":"Rejoindre un camp coûte 10 bons, rendus s'il gagne. Ta base s'ouvre aussi à l'ennemi, 1 h après."},
+{"t":"p","texte":"Les mises et la taxe se partagent selon les points marqués par chacun."},
+{"t":"materiaux","titre":"Petit camp : points jusqu'à x 2","items":[["minecraft:shield",2]]},
+{"t":"p","texte":"Seulement pour le camp attaqué, s'il est moins nombreux."},
+{"t":"p","texte":"Une alliance qui gagne 2 guerres en 14 jours devient une menace : ses cibles peuvent appeler jusqu'à 12 joueurs."},
+{"t":"titre","texte":"Quitter ou trahir son camp"},
+{"t":"materiaux","titre":"Paix séparée","items":[["minecraft:writable_book",1]]},
+{"t":"p","texte":"Signée avec l'ennemi : ta mise est rendue et ta base se referme."},
+{"t":"materiaux","titre":"Partir seul","items":[["minecraft:oak_door",1]]},
+{"t":"p","texte":"Tu perds 10 bons et 10 points de renommée, et ta base reste ouverte 24 h."},
+{"t":"materiaux","titre":"Trahir","items":[["minecraft:tnt",1]]},
+{"t":"p","texte":"Le camp d'en face peut t'appeler, s'il ne mène pas. Tu es marqué « Parjure » 7 jours, et ta base s'ouvre à tes anciens alliés."},
+{"t":"titre","texte":"Piller une base"},
+{"t":"materiaux","titre":"Seulement en guerre","items":[["minecraft:iron_sword",1],["minecraft:chest",1]]},
+{"t":"p","texte":"Sans guerre, une base est fermée à tous les autres joueurs. En guerre, celles des 2 camps s'ouvrent, même si leur propriétaire n'est pas là : murs, coffres et véhicules garés dedans."},
+{"t":"p","texte":"À sa connexion, le propriétaire apprend qui l'a pillé. S'il a été pillé, personne ne peut lui déclarer la guerre dans les 48 h qui suivent."},
 {"t":"titre","texte":"Les batailles"},
 {"t":"materiaux","titre":"15 min avant, puis 20 min de combat","items":[["minecraft:clock",15],["minecraft:beacon",1],["minecraft:iron_sword",20]]},
 {"t":"p","texte":"Dans /guerre, le chef ou un officier choisit un avant-poste sur la carte. Si aucun ennemi n'est en ligne, la bataille a lieu 24 h après. L'alliance attaquée peut la reporter 1 fois."},
-{"t":"p","texte":"L'alliance la plus nombreuse dans le cercle marque 1 point par seconde. Un ennemi abattu dans le cercle en vaut 15. La première à 300 gagne : 10 points de guerre et l'avant-poste."},
+{"t":"p","texte":"Le camp le plus nombreux dans le cercle marque 1 point par seconde. Un ennemi abattu dans le cercle en vaut 15. Le premier à 300 gagne : 10 points de guerre et l'avant-poste."},
 {"t":"p","texte":"La carte montre chaque bataille à tout le monde, avec le temps qui reste."},
 {"t":"titre","texte":"Défaite et capitulation"},
-{"t":"p","texte":"Une alliance est vaincue quand l'autre atteint 30 points : elle subit 3 conditions. Si elle capitule avant, 2 conditions. Après 3 jours avec 10 points d'écart, 1 condition."},
+{"t":"p","texte":"Une alliance est vaincue quand l'autre atteint son but. En Soumission, elle subit 3 conditions. Si elle capitule avant, 2 conditions. Après 3 jours avec 10 points d'écart, 1 condition."},
 {"t":"materiaux","titre":"Les conditions au choix","items":[["atheria:bon_caf",10],["minecraft:beacon",1],["minecraft:barrier",1],["minecraft:shield",1],["minecraft:white_banner",1]]},
 {"t":"p","texte":"Taxe de 10 % sur les bons gagnés, 100 bons au plus. Un avant-poste cédé. Un seul avant-poste autorisé. Interdiction de déclarer une guerre. Drapeau du vainqueur sur leurs avant-postes."},
-{"t":"p","texte":"Tout dure 7 jours, avec une paix obligatoire. Les bases, les coffres et les véhicules des vaincus restent à eux. Si le vainqueur viole cette paix, ses conditions tombent."},
+{"t":"p","texte":"Tout dure 7 jours, avec une paix obligatoire. Les bases des vaincus se referment. Si le vainqueur viole cette paix, ses conditions tombent."},
 {"t":"titre","texte":"Trêve et paix"},
 {"t":"p","texte":"La trêve arrête le score 1, 6 ou 24 h, puis la guerre reprend. La paix dure 7 ou 30 jours, avec une caution si vous le voulez. Pour en sortir sans trahir, dénonce-la 24 h avant."},
 {"t":"titre","texte":"Violer un traité"},
 {"t":"materiaux","titre":"Ce qui compte","items":[["minecraft:iron_sword",1],["minecraft:arrow",3],["minecraft:beacon",1],["minecraft:iron_pickaxe",1],["minecraft:chest",1]]},
 {"t":"p","texte":"Abattre ou mettre à terre, blesser 3 fois en 5 min, prendre leur avant-poste, casser ou voler dans leur base. Le premier coup t'avertit. Te défendre ne compte pas."},
 {"t":"p","texte":"Le traître est annoncé à tous et marqué « Parjure » 7 jours. Son alliance perd sa caution et 10 points de renommée. La victime pardonne, ou reprend la guerre tout de suite. Quitter l'alliance n'efface rien pendant 24 h."},
-{"t":"astuce","texte":"Près du nom d'un joueur : épée rouge, ennemi ; sablier bleu, trêve ; crayon vert, paix ; croix rouge, parjure."}
+{"t":"astuce","texte":"Près du nom d'un joueur : épée rouge, ennemi ; drapeau bleu, allié de guerre ; sablier bleu, trêve ; crayon vert, paix ; croix rouge, parjure."}
 ]},
-
 {"id":"avantpostes","titre":"Avant-postes","icone":"minecraft:white_banner",
 "resume":[
 {"t":"titre","texte":"12 lieux à prendre et à garder"},
@@ -285,7 +302,7 @@
 {"t":"materiaux","titre":"Mont Bénara","items":[["minecraft:spyglass",1]]},
 {"t":"p","texte":"La radio te prévient quand un inconnu passe à moins de 150 blocs de vos bases ou de vos avant-postes."},
 {"t":"materiaux","titre":"Mamoudzou","items":[["atheria:bon_caf",1]]},
-{"t":"p","texte":"2 fois plus de bons, et un tonneau de 60 bons. L'air y est toxique : prends un masque."},
+{"t":"p","texte":"2 fois plus de bons, et un tonneau de 60 bons. L'air y est toxique : prends un masque et un filtre."},
 {"t":"titre","texte":"L'avant-poste du soir"},
 {"t":"p","texte":"Chaque matin, la radio annonce 1 avant-poste. De 19 h à 21 h, heure de Paris, il donne 3 fois plus, et on peut le prendre même si ses propriétaires sont déconnectés. Il est en jaune sur la carte."},
 {"t":"titre","texte":"Les garder"},
@@ -296,7 +313,6 @@
 {"t":"titre","texte":"Où sont-ils ?"},
 {"t":"p","texte":"Le drapeau, dans les icônes de ton inventaire, ouvre la carte des avant-postes : qui les tient, et depuis quand."}
 ]},
-
 {"id":"largages","titre":"Largages","icone":"minecraft:barrel",
 "resume":[
 {"t":"titre","texte":"Une caisse tombe du ciel"},
@@ -324,14 +340,13 @@
 {"t":"p","texte":"Celui qui le porte est marqué : une fumée noire le suit et la radio donne sa position chaque minute. Ramène-le dans le district de Longoni : la marque tombe et tu gagnes 20 bons."},
 {"t":"astuce","texte":"Le mode paisible ne te protège pas autour d'une caisse larguée."}
 ]},
-
 {"id":"bons","titre":"Bons CAF","icone":"minecraft:paper",
 "resume":[
 {"t":"titre","texte":"L'argent de l'île : les bons CAF"},
 {"t":"materiaux","titre":"3 contrats par jour","items":[["minecraft:writable_book",3]]},
 {"t":"p","texte":"Ouvre l'icône Contrats de l'inventaire. Les 3 finis donnent 10 bons de plus."},
 {"t":"materiaux","titre":"Eniy, le marchand","items":[["minecraft:emerald",1]]},
-{"t":"p","texte":"Au district de Longoni, il achète ton butin et vend du matériel. Ses prix changent le lundi."},
+{"t":"p","texte":"Au district de Longoni, il achète ton butin et vend du matériel. Ses prix changent le dimanche à 21 h, heure de Paris."},
 {"t":"materiaux","titre":"4 autres marchands sur l'île","items":[["minecraft:raw_iron",1],["minecraft:wheat",1],["minecraft:music_disc_cat",1],["minecraft:cod",1]]},
 {"t":"p","texte":"Minerais à Kawéni, récoltes à Coconi, curiosités à Mamoudzou, poisson au village des Pêcheurs du Sud. Demande à Eniy : il les marque sur ta carte."},
 {"t":"materiaux","titre":"Le tableau d'échange","items":[["minecraft:oak_sign",1]]},
@@ -340,7 +355,7 @@
 ],
 "detail":[
 {"t":"titre","texte":"Eniy"},
-{"t":"p","texte":"Chaque article montre 2 réserves. Toi : ce que tu peux encore acheter cette semaine. Serveur : ce qu'il reste pour tous les joueurs. Le serveur se remplit un peu chaque soir pour les articles courants, et tout revient le lundi."},
+{"t":"p","texte":"Chaque article montre 2 réserves. Toi : ce que tu peux encore acheter cette semaine. Serveur : ce qu'il reste pour tous les joueurs. Le serveur se remplit un peu chaque soir pour les articles courants, et tout revient le dimanche à 21 h, heure de Paris."},
 {"t":"p","texte":"Plus on achète, plus le prix monte. Il paie moins au-delà de 120 bons vendus dans la semaine. Onglet Je te rachète : un bouton par objet. Tout vendre laisse de côté ce qui te sert à fabriquer."},
 {"t":"titre","texte":"Les autres marchands"},
 {"t":"p","texte":"Madi Souf, à Kawéni : fer, cuivre, zinc, charbon, lapis, redstone, quartz. Il vend pioches, torches, rails, machines et de quoi défendre ta base."},
@@ -353,9 +368,8 @@
 {"t":"titre","texte":"Le tableau d'échange"},
 {"t":"p","texte":"Tu peux le consulter de partout, mais il faut être à Longoni pour vendre. Ta caisse se vide à Longoni, ou chez un des 4 marchands pour 2 bons. La PAF garde 10 % de chaque vente. Une offre dure 7 jours."},
 {"t":"titre","texte":"Chaque semaine"},
-{"t":"p","texte":"Le lundi, l'île change : péages, tempêtes, prix d'Eniy, contrats mieux payés ou caisse en plus. L'icône Cette semaine dit ce qui se passe."}
+{"t":"p","texte":"Le dimanche à 21 h, heure de Paris, l'île change : péages, tempêtes, prix d'Eniy, contrats mieux payés ou caisse en plus. L'icône Cette semaine dit ce qui se passe."}
 ]},
-
 {"id":"vehicules","titre":"Véhicules","icone":"mts:mts.handbook_car",
 "resume":[
 {"t":"titre","texte":"De rien à ta première voiture"},
@@ -365,16 +379,7 @@
 {"t":"p","texte":"4. Remplis le réservoir avec une pompe à carburant, clic droit sur le siège, et roule."},
 {"t":"animation","id":"mts:mts.handbook_car","texte":"Voir les animations : garage, montage, plein, conduite"},
 {"t":"titre","texte":"Conduire"},
-{"t":"touches","lignes":[
-["Z","Avancer"],
-["S","Freiner, puis reculer à l'arrêt"],
-["Q D","Tourner"],
-["N","Frein à main"],
-["G","Phares"],
-["H","Klaxon"],
-["X","Changer de vue"],
-["U","Tableau de bord complet"],
-["@key.sneak","Descendre"]]},
+{"t":"touches","lignes":[["Z","Avancer"],["S","Freiner, puis reculer à l'arrêt"],["Q D","Tourner"],["N","Frein à main"],["G","Phares"],["H","Klaxon"],["X","Changer de vue"],["U","Tableau de bord complet"],["@key.sneak","Descendre"]]},
 {"t":"astuce","texte":"Le véhicule le moins cher est le quad : il arrive complet, moteur, roues et selle compris. Il ne lui faut que du carburant."}
 ],
 "detail":[
@@ -456,16 +461,7 @@
 {"t":"recette","item":"mts:mts.jerrycan"},
 {"t":"titre","texte":"8. Conduire et s'arrêter"},
 {"t":"p","texte":"Clic droit sur un siège pour monter. Le moteur démarre seul s'il a du carburant. [[key.sneak]] pour descendre : le frein à main se met tout seul."},
-{"t":"touches","lignes":[
-["Z","Avancer"],
-["S","Freiner, puis reculer à l'arrêt"],
-["Q D","Tourner"],
-["N","Frein à main"],
-["G","Phares"],
-["H","Klaxon"],
-["R F","Boîte de vitesses, si tu la passes en manuel"],
-["X","Changer de vue"],
-["U","Tableau de bord complet"]]},
+{"t":"touches","lignes":[["Z","Avancer"],["S","Freiner, puis reculer à l'arrêt"],["Q D","Tourner"],["N","Frein à main"],["G","Phares"],["H","Klaxon"],["R F","Boîte de vitesses, si tu la passes en manuel"],["X","Changer de vue"],["U","Tableau de bord complet"]]},
 {"t":"titre","texte":"9. Personnaliser"},
 {"t":"p","texte":"Pistolet de peinture : clic droit sur le véhicule pour changer sa livrée, clic droit sur une pièce pour ne peindre qu'elle."},
 {"t":"recette","item":"mts:mts.paintgun"},
@@ -481,22 +477,12 @@
 {"t":"p","texte":"Batterie à plat : des câbles de démarrage relient 2 véhicules."},
 {"t":"recette","item":"mts:mts.jumpercable"}
 ]},
-
 {"id":"aeronefs","titre":"Avions, hélicos","icone":"mts:mts.handbook_plane",
 "resume":[
 {"t":"titre","texte":"Voler sans s'écraser"},
 {"t":"p","texte":"Tirer sur le manche ne fait pas monter un avion : c'est la vitesse qui le porte. Roule longtemps, tout droit, loin des arbres, puis tire doucement."},
 {"t":"animation","id":"mts:mts.handbook_plane","texte":"Voir les animations : décollage, hélicoptère"},
-{"t":"touches","lignes":[
-["↑ ↓","Gaz ou rotor : plus et moins"],
-["S Z","Cabrer et piquer"],
-["Q D","Incliner (avion), glisser (hélico)"],
-["← →","Pivoter le nez"],
-["H O","Sortir et rentrer les volets"],
-["G","Frein au sol"],
-["N","Frein à main"],
-["X","Changer de vue"],
-["U","Tableau de bord"]]},
+{"t":"touches","lignes":[["↑ ↓","Gaz ou rotor : plus et moins"],["S Z","Cabrer et piquer"],["Q D","Incliner (avion), glisser (hélico)"],["← →","Pivoter le nez"],["H O","Sortir et rentrer les volets"],["G","Frein au sol"],["N","Frein à main"],["X","Changer de vue"],["U","Tableau de bord"]]},
 {"t":"astuce","texte":"Hélicoptère : lâche les commandes, il se remet à plat tout seul."}
 ],
 "detail":[
@@ -520,19 +506,13 @@
 {"t":"titre","texte":"Hélicoptère"},
 {"t":"p","texte":"Attends que le rotor tourne à plein régime, puis maintiens la flèche du haut. Z et S avancent et reculent, Q et D glissent sur le côté, les flèches gauche et droite font pivoter. Relâche tout : il se remet à plat. Pour te poser, relâche la flèche du haut et donne de petits coups sur la flèche du bas."},
 {"t":"titre","texte":"Commandes souris"},
-{"t":"touches","lignes":[
-["@Open configuration screen","Menu de configuration d'Immersive Vehicles"]]},
+{"t":"touches","lignes":[["@Open configuration screen","Menu de configuration d'Immersive Vehicles"]]},
 {"t":"p","texte":"Le manche à la souris et tous les réglages de pilotage se règlent dans le menu de configuration d'Immersive Vehicles. Touche : voir ci-dessous."}
 ]},
-
 {"id":"parkour","titre":"Parkour","icone":"minecraft:leather_boots",
 "resume":[
 {"t":"titre","texte":"4 gestes pour survivre"},
-{"t":"touches","lignes":[
-["@key.sprint","Maintenir en avançant : course de parkour. Les obstacles se franchissent tout seuls."],
-["@key.parcool.crawl","En courant : glissade. À l'arrêt : ramper."],
-["@key.parcool.hang","Maintenir près d'un rebord : s'accrocher. Espace pour se hisser."],
-["@keybinds.combat_roll.roll","Roulade. Juste avant de toucher le sol : chute amortie."]]},
+{"t":"touches","lignes":[["@key.sprint","Maintenir en avançant : course de parkour. Les obstacles se franchissent tout seuls."],["@key.parcool.crawl","En courant : glissade. À l'arrêt : ramper."],["@key.parcool.hang","Maintenir près d'un rebord : s'accrocher. Espace pour se hisser."],["@keybinds.combat_roll.roll","Roulade. Juste avant de toucher le sol : chute amortie."]]},
 {"t":"animation","id":"minecraft:leather_boots","texte":"Voir les 4 animations"},
 {"t":"image","tex":"parcool:textures/parcool_guide/stamina.png","l":84,"h":29,"largeur":126,"legende":"La barre d'endurance, au-dessus des objets : elle remonte vite au repos."},
 {"t":"astuce","texte":"Toutes les figures sont disponibles dès le début : il n'y a rien à débloquer."}
@@ -580,14 +560,11 @@
 {"t":"recette","item":"parcool:wooden_zipline_hook"},
 {"t":"recette","item":"parcool:iron_zipline_hook"}
 ]},
-
 {"id":"soins","titre":"Soins","icone":"firstaid:bandage",
 "resume":[
 {"t":"titre","texte":"Tu n'as pas une barre de vie"},
 {"t":"p","texte":"Chaque partie du corps encaisse à part. Une jambe touchée te ralentit. Tête ou torse à 0, tu tombes à terre."},
-{"t":"touches","lignes":[
-["@keybinds.show_wounds","Voir tes blessures"],
-["@key.use","Objet de soin en main : choisis la partie à soigner"]]},
+{"t":"touches","lignes":[["@keybinds.show_wounds","Voir tes blessures"],["@key.use","Objet de soin en main : choisis la partie à soigner"]]},
 {"t":"animation","id":"firstaid:bandage","texte":"Voir les animations : blessures, à terre"},
 {"t":"astuce","texte":"À terre : un allié te relève avec un bandage, un pansement ou un défibrillateur en main. Seul : défibrillateur sur toi, maintiens le clic droit 3 secondes."}
 ],
@@ -603,25 +580,16 @@
 {"t":"titre","texte":"À terre"},
 {"t":"p","texte":"À 0, tu ne meurs pas tout de suite : un compte à rebours démarre et tu peux encore ramper lentement au début."},
 {"t":"p","texte":"Un allié proche te relève en tenant un bandage, un pansement ou un défibrillateur et en maintenant le clic droit sur toi. Attention : un autre joueur peut aussi t'achever."},
-{"t":"touches","lignes":[
-["@keybinds.give_up","Maintenir 3 secondes : abandonner et mourir"]]},
+{"t":"touches","lignes":[["@keybinds.give_up","Maintenir 3 secondes : abandonner et mourir"]]},
 {"t":"titre","texte":"Après la mort"},
 {"t":"p","texte":"Ton corps garde tes affaires pendant 4 h, mais après 30 min les autres joueurs peuvent l'ouvrir. Va les chercher vite, en groupe si possible : ce qui t'a tué est sans doute encore là."},
 {"t":"titre","texte":"Infection"},
 {"t":"p","texte":"Le monde est envahi de spores : certaines créatures peuvent contaminer. Le carnet et les quêtes t'apprennent comment t'en protéger."}
 ]},
-
 {"id":"armes","titre":"Armes","icone":"minecraft:crossbow",
 "resume":[
 {"t":"titre","texte":"Tirer sans attirer toute la ville"},
-{"t":"touches","lignes":[
-["@key.tacz.shoot.desc","Tirer"],
-["@key.tacz.aim.desc","Viser"],
-["@key.tacz.reload.desc","Recharger"],
-["@key.tacz.fire_select.desc","Mode de tir"],
-["@key.tacz.melee.desc","Coup de crosse"],
-["@key.tacz.interact.desc","Ouvrir une porte, l'arme en main"],
-["@key.tacz.refit.desc","Modifier l'arme"]]},
+{"t":"touches","lignes":[["@key.tacz.shoot.desc","Tirer"],["@key.tacz.aim.desc","Viser"],["@key.tacz.reload.desc","Recharger"],["@key.tacz.fire_select.desc","Mode de tir"],["@key.tacz.melee.desc","Coup de crosse"],["@key.tacz.interact.desc","Ouvrir une porte, l'arme en main"],["@key.tacz.refit.desc","Modifier l'arme"]]},
 {"t":"animation","id":"minecraft:crossbow","texte":"Voir l'animation : le bruit attire"},
 {"t":"astuce","texte":"Chaque coup de feu attire les infectés et les zombies alentour. Un silencieux réduit fortement la portée."}
 ],
@@ -634,15 +602,12 @@
 {"t":"titre","texte":"Améliorer son arme"},
 {"t":"p","texte":"Arme en main, [[key.tacz.refit.desc]] ouvre l'écran de modification : lunette, silencieux, poignée, chargeur. Seuls les accessoires compatibles apparaissent."},
 {"t":"p","texte":"Ta lampe torche se fixe aussi sur l'arme, à la place du laser, et s'enlève au même endroit. C'est la même lampe, avec la même pile."},
-{"t":"touches","lignes":[
-["@key.tacz.refit.desc","Fixer ou retirer la lampe"],
-["@key.tacz_tactical_breaching.toggle_nightstick_flashlight","Allumer, éteindre, ou mettre une pile neuve si elle est vide"]]},
+{"t":"touches","lignes":[["@key.tacz.refit.desc","Fixer ou retirer la lampe"],["@key.tacz_tactical_breaching.toggle_nightstick_flashlight","Allumer, éteindre, ou mettre une pile neuve si elle est vide"]]},
 {"t":"titre","texte":"Fabriquer"},
 {"t":"p","texte":"L'établi d'armurier fabrique armes et munitions à partir de matériaux trouvés dans les ruines. Les plans les plus puissants se trouvent dans les zones les plus dangereuses."},
 {"t":"titre","texte":"Corps à corps"},
 {"t":"p","texte":"[[key.tacz.melee.desc]] frappe avec l'arme. Pour économiser les balles et le silence, une arme blanche reste souvent le meilleur choix sur un infecté isolé."}
 ]},
-
 {"id":"dinosaures","titre":"Dinosaures","icone":"jurassicreborn:field_guide",
 "resume":[
 {"t":"titre","texte":"Ni des montures, ni des peluches"},
@@ -668,13 +633,11 @@
 {"t":"p","texte":"Déterre les fossiles avec un plâtre et un bandage, nettoie-les, extrais l'ADN, puis passe-le dans les machines jusqu'à l'embryon et l'incubateur. L'encyclopédie de terrain décrit chaque espèce."},
 {"t":"recette","item":"jurassicreborn:field_guide"}
 ]},
-
 {"id":"sacs","titre":"Sac à dos","icone":"sophisticatedbackpacks:backpack",
 "resume":[
 {"t":"titre","texte":"Emporter plus"},
 {"t":"p","texte":"Garde un sac dans ton inventaire ou porte-le, et ouvre-le avec sa touche. Ajoute des améliorations comme le ramassage automatique."},
-{"t":"touches","lignes":[
-["@key.sophisticatedbackpacks.open_backpack","Ouvrir le sac"]]}
+{"t":"touches","lignes":[["@key.sophisticatedbackpacks.open_backpack","Ouvrir le sac"]]}
 ],
 "detail":[
 {"t":"titre","texte":"Le sac"},
@@ -688,7 +651,6 @@
 {"t":"p","texte":"Sophisticated Storage ajoute des coffres et tonneaux que l'on améliore de la même façon. Une arme ou une ressource rare vaut mieux dans la base que sur toi."},
 {"t":"astuce","texte":"Dans un sac, le clic molette trie le contenu."}
 ]},
-
 {"id":"mines","titre":"Grottes, mines","icone":"minecraft:iron_pickaxe",
 "resume":[
 {"t":"titre","texte":"Ce qui t'attend sous tes pieds"},
@@ -703,7 +665,7 @@
 {"t":"titre","texte":"Éboulements"},
 {"t":"p","texte":"Creuser une grande salle sans soutien affaiblit le plafond. Si tu entends la roche craquer, cours sans attendre. Laisse des piliers et étaye tes galeries avec des poutres ou des murs."},
 {"t":"titre","texte":"Poches de gaz"},
-{"t":"p","texte":"Partout sous terre, et 2 fois plus souvent sous le niveau 0, ta pioche peut percer une poche de gaz. Un sifflement, une odeur et une fumée te préviennent. Le nuage grossit pendant quelques secondes puis reste une demi-minute. Recule tout de suite : le gaz empoisonne et étourdit, sauf si tu as un masque sur toi."},
+{"t":"p","texte":"Partout sous terre, et 2 fois plus souvent sous le niveau 0, ta pioche peut percer une poche de gaz. Un sifflement, une odeur et une fumée te préviennent. Le nuage grossit pendant quelques secondes puis reste une demi-minute. Recule tout de suite : le gaz empoisonne et étourdit, sauf si ton masque a encore un filtre."},
 {"t":"p","texte":"La moindre flamme dans le nuage le fait exploser : torche ou lanterne en main, mais aussi une torche posée au mur, un feu de camp allumé ou de la lave. Au cœur de l'explosion, personne ne survit. Mine à la lampe torche, elle ne risque rien."},
 {"t":"recette","item":"atheria:masque_artisanal"},
 {"t":"p","texte":"Le détecteur de gaz sent les poches avant ta pioche. Garde-le dans ton sac sous terre : un bip lent, une poche à quelques pas ; des bips rapides, elle est juste là. Mine ailleurs."},
@@ -711,7 +673,6 @@
 {"t":"titre","texte":"Filons et casiers"},
 {"t":"p","texte":"En minant du minerai, tu peux tomber sur un filon riche : matière en plus et expérience. Dans la roche, tu peux aussi dégager un vieux casier de mineur oublié là. Ouvre-le, il contient souvent de quoi continuer."}
 ]},
-
 {"id":"route","titre":"La route","icone":"atheria:carte_routiere",
 "resume":[
 {"t":"titre","texte":"Rouler coûte cher"},
@@ -734,7 +695,6 @@
 {"t":"p","texte":"Un coffre de ville que tu as vidé retrouve quelques restes au bout de 3 jours : de quoi manger et bricoler, rien de plus. Le vrai butin est dans les lieux que tu n'as pas encore fouillés."},
 {"t":"p","texte":"Très rarement, le sol tremble : une harde de grands herbivores barre la route. Ils n'attaquent pas d'eux-mêmes, mais ne les provoque pas. Contourne-les ou attends qu'ils passent."}
 ]},
-
 {"id":"monde","titre":"Le monde","icone":"minecraft:filled_map",
 "resume":[
 {"t":"titre","texte":"Des régions à part"},
@@ -762,13 +722,11 @@
 {"t":"titre","texte":"Pièges et portes"},
 {"t":"p","texte":"Pièges à ours, piques, barbelés et autres se fabriquent pour protéger un camp. Une porte double s'ouvre d'un seul clic, avec une animation."}
 ]},
-
 {"id":"create","titre":"Machines Create","icone":"create:cogwheel",
 "resume":[
 {"t":"titre","texte":"Comprendre une machine en la regardant"},
 {"t":"p","texte":"Passe la souris sur un objet de Create dans ton inventaire et maintiens la touche ci-dessous : une scène animée montre à quoi il sert et comment le brancher."},
-{"t":"touches","lignes":[
-["@key.ponder.ponder","Sur un objet : tutoriel animé (maintenir)"]]},
+{"t":"touches","lignes":[["@key.ponder.ponder","Sur un objet : tutoriel animé (maintenir)"]]},
 {"t":"animation","id":"create:water_wheel","texte":"Ta première machine : la roue à eau"}
 ],
 "detail":[
@@ -786,7 +744,6 @@
 {"t":"animation","id":"create:belt_connector","texte":"Le tapis roulant"},
 {"t":"astuce","texte":"Tous les objets de Create ont leur tutoriel. Dans un tutoriel, la flèche de droite passe à la scène suivante."}
 ]},
-
 {"id":"quetes","titre":"Quêtes","icone":"ftbquests:book",
 "resume":[
 {"t":"titre","texte":"Que faire maintenant ?"},
@@ -800,23 +757,15 @@
 {"t":"titre","texte":"La PAF"},
 {"t":"p","texte":"Une force armée occupe certains secteurs. Elle a ses propres règles, et ne se trompe pas de cible comme les infectés."}
 ]},
-
 {"id":"groupe","titre":"Jouer ensemble","icone":"minecraft:bell",
 "resume":[
 {"t":"titre","texte":"Se parler, se retrouver"},
-{"t":"touches","lignes":[
-["@key.push_to_talk","Parler : tes voisins t'entendent de près"],
-["@key.pingwheel.ping_location","Signaler un endroit au groupe"],
-["@gui.xaero_new_waypoint","Ajouter un repère sur la carte"],
-["@key.playerlist","Joueurs connectés"]]}
+{"t":"touches","lignes":[["@key.push_to_talk","Parler : tes voisins t'entendent de près"],["@key.pingwheel.ping_location","Signaler un endroit au groupe"],["@gui.xaero_new_waypoint","Ajouter un repère sur la carte"],["@key.playerlist","Joueurs connectés"]]}
 ],
 "detail":[
 {"t":"titre","texte":"La voix"},
 {"t":"p","texte":"Tes voisins t'entendent de près, comme en vrai. Le talkie-walkie porte à 1 500 blocs, sans pile et sans le tenir en main : clic droit ou bouton Radio de l'inventaire pour choisir ta fréquence, garder tes favorites et voir qui est sur les ondes. La fréquence de ton alliance lui est réservée. Le menu du chat vocal règle le micro et le volume de chaque joueur."},
-{"t":"touches","lignes":[
-["@key.push_to_talk","Parler (maintenir)"],
-["@key.mute_microphone","Couper ton micro"],
-["@key.voice_chat","Menu du chat vocal"]]},
+{"t":"touches","lignes":[["@key.push_to_talk","Parler (maintenir)"],["@key.mute_microphone","Couper ton micro"],["@key.voice_chat","Menu du chat vocal"]]},
 {"t":"titre","texte":"Les sons"},
 {"t":"p","texte":"Chaque lieu a son ambiance : le vent dans les ruines des villes, un grondement sourd dans les zones rouges, le sifflement de la zone contaminée, le calme des refuges. Les soirées live ont leur propre musique. Tout se règle dans Options, puis Musique et sons : Ambiance pour les ambiances, Musique pour la musique du jeu et des soirées."},
 {"t":"titre","texte":"Protéger sa base"},
@@ -824,5 +773,4 @@
 {"t":"titre","texte":"Relever un allié"},
 {"t":"p","texte":"Voir le chapitre Soins. Porte toujours un bandage sur toi : il sert aussi à relever un camarade à terre."}
 ]}
-
 ]}

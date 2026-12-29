@@ -22,11 +22,23 @@ try {
   console.warn('[Atheria HUD] avis de traque indisponibles (HUD plus ancien que 1.1.21) : ' + e)
 }
 
+// La base en 3D (HUD 1.1.51) : le modèle voyage en octets, à côté des chiffres.
+var ATHERIA_BASE = null
+try {
+  ATHERIA_BASE = Java.loadClass('fr.atheria.hud.MaBase')
+} catch (e) {
+  console.warn('[Atheria HUD] base en 3D indisponible (HUD plus ancien que 1.1.51) : ' + e)
+}
+
 NetworkEvents.dataReceived('atheria_hud', event => {
   if (ATHERIA_HUD == null) return
   try {
     if (String(event.data.getString('t')) == 'chapitres') {
       if (ATHERIA_CHAPITRES != null) ATHERIA_CHAPITRES.recevoir(String(event.data.getString('ids')), String(event.data.getString('courts')), String(event.data.getString('quands')))
+      return
+    }
+    if (String(event.data.getString('t')) == 'base3d') {
+      if (ATHERIA_BASE != null) ATHERIA_BASE.recevoir(event.data)
       return
     }
     if (String(event.data.getString('t')) == 'traque' && ATHERIA_TRAQUE == null) return
