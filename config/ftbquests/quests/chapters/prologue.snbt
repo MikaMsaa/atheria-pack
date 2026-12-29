@@ -185,7 +185,8 @@
 			tasks: [{
 				count: 3L
 				id: "1FB4A052240D2FC2"
-				item: { count: 1, id: "minecraft:potion" }
+				item: { components: { "minecraft:potion_contents": { potion: "minecraft:water" }, "thirst:purity": 3 }, count: 1, id: "minecraft:potion" }
+				match_components: "fuzzy"
 				type: "item"
 			}]
 			x: 2.0d
