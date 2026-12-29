@@ -140,6 +140,8 @@ NetworkEvents.dataReceived('atheria_portage', event => {
       PORTAGE_VISEE.refus[String(d.getString('nom'))] = { texte: refus, quand: Date.now() }
       // déjà affichée sous le viseur : pas de doublon en bas de l'écran
       if (PORTAGE_VISEE.cible && Date.now() - PORTAGE_VISEE.vu < 1500) return
+      // un soin en main à côté du blessé : First Aid écrit « Secourir … » et sa barre au même endroit (25/12, vu en jeu)
+      if (String(Client.player.getMainHandItem().id).indexOf('firstaid:') == 0 || (PORTAGE_VISEE.FACli && PORTAGE_VISEE.FACli.hasInteractionPrompt())) return
       var vide = d.getInt('main') == 1
       atheriaPortageAction('minecraft:leather_chestplate', refus ? d.getString('nom') + ' est à terre. ' + refus
         : d.getString('nom') + ' est à terre. ' + (vide ? '' : 'Vide ta main, puis ') + acc + ' + ' + use + ' sur lui : le porter sur ton dos.', refus ? 'ambre' : '')

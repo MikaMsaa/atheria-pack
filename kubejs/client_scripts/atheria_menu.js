@@ -155,3 +155,13 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ScreenEvent$Background
     console.error('[Atheria menu] ' + e)
   }
 })
+
+// Table d'armurier et cultivateur : leur fenêtre fait plus de 340 de large (aucune autre du pack ne dépasse 280), les
+// boutons du livre de quêtes, en haut à gauche, se posaient dessus en 1280x720 et 1366x768. FTB Library a une liste
+// d'écrans sans ces boutons.
+try {
+  Java.loadClass('dev.ftb.mods.ftblibrary.api.client.FTBLibraryClientApi').get().addSidebarScreenBlacklist(
+    'com.tacz.guns.client.gui.GunSmithTableScreen', 'net.vit.jurassicreborn.client.screens.CultivatorScreen')
+} catch (e) {
+  console.warn('[Atheria menu] boutons du livre sur les fenêtres larges : ' + e)
+}

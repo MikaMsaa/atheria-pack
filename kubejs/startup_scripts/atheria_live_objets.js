@@ -17,6 +17,8 @@ var ATHERIA_TITRES_LIVE = {
   fouineur: 'Fouineur d\'Eniy',
   liberateur: 'Libérateur de Majicavo',
   champion_angellow: 'Champion d\'Angellow',
+  contremaitre: 'Contremaître',
+  as_lagon: 'As du lagon',
   pilleur_epave: 'Pilleur d\'épave',
   chasseur_reine: 'Chasseur de la Reine'
 }

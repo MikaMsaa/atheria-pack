@@ -62,7 +62,7 @@
 	#% of getting poisoned after drinking acceptable water
 	acceptablePoisonPercentage = 0
 	#% of getting sick (hunger and nausea) after drinking acceptable water
-	acceptableNauseaPercentage = 5
+	acceptableNauseaPercentage = 0
 	#% of getting poisoned after drinking purified water
 	purifiedPoisonPercentage = 0
 	#% of getting sick (hunger and nausea) after drinking purified water
@@ -80,6 +80,6 @@
 
 ["Create compatibility"]
 	#Purification levels gained by filtering water through a Sand Filter
-	sandFilterFiltrationAmount = 1
+	sandFilterFiltrationAmount = 3
 	#Millibuckets of water filtered per game tick with a Sand Filter
 	sandFilterMbPerTick = 10

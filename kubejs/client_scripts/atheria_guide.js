@@ -42,7 +42,7 @@ ClientEvents.tick(event => {
     var joueur = mc.player
     if (joueur == null) return
     atheriaAidesTemps++
-    if (atheriaAidesTemps % 20 != 0) return
+    if (atheriaAidesTemps % 20 != 0 || ('' + joueur.level.dimension).indexOf('atheria_arene:') >= 0) return
     var objet = '' + joueur.getMainHandItem().getId()
     ATHERIA_AIDES.forEach(a => { if (a.objet.test(objet)) atheriaAider(joueur, a.id, a.texte) })
     if (joueur.getY() < 20 && !joueur.level.canSeeSky(joueur.blockPosition())) atheriaAider(joueur, 'mine', 'Mine : un plafond trop large s\'écroule, et sous le niveau 0, une flamme peut faire exploser une poche de gaz.')
