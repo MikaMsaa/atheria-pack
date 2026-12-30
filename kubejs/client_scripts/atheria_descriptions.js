@@ -93,7 +93,7 @@ var ATHERIA_DESCRIPTIONS = {
 "thirstcanteen:military_bottle_full": "Se fait bouillir sur un feu de camp.",
 "thirstcanteen:dragon_bottle": "Grande bouteille, 16 gorgées. Clic droit sur l'eau pour la remplir.",
 "thirstcanteen:dragon_bottle_full": "Se fait bouillir sur un feu de camp.",
-"walkietalkie:walkie_talkie": "Talkie-walkie. Parle à distance avec ceux qui sont sur ta fréquence. Sans pile, et sans le tenir en main.",
+"walkietalkie:walkie_talkie": "Talkie-walkie. Il ne se fabrique plus : ta radio marche sans objet, icône Radio de l'inventaire, onglet Salons.",
 "naturescompass:naturescompass": "Indique la direction d'un biome choisi.",
 "explorerscompass:explorerscompass": "Indique la direction d'un type de lieu choisi.",
 "trapperpelts:beartrapitem": "Piège à loup. Se referme sur ce qui marche dessus.",

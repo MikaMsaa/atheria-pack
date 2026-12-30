@@ -1,278 +1,924 @@
 {
-    "bricolage_1": {
-        "title": "Mains habiles",
-        "description": "Les pièces détachées réparent 2 fois plus.",
-        "icon": {
-            "type": "item",
-            "data": {
-                "item": "atheria:pieces_vehicule"
-            }
-        },
-        "rewards": [
-            {
-                "type": "puffish_skills:tag",
-                "data": {
-                    "tag": "skill_bricolage_1"
-                }
-            }
-        ]
+  "bricolage_1": {
+    "title": "Mains habiles",
+    "description": "Les pièces détachées réparent 2 fois plus.",
+    "extra_description": "1 pièce détachée retire 100 points de dégâts au lieu de 50.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "atheria:pieces_vehicule"
+      }
     },
-    "bricolage_2": {
-        "title": "Tuyau patient",
-        "description": "Un réservoir d'épave donne presque toujours quelque chose.",
-        "icon": {
-            "type": "item",
-            "data": {
-                "item": "atheria:kit_siphon"
-            }
-        },
-        "rewards": [
-            {
-                "type": "puffish_skills:tag",
-                "data": {
-                    "tag": "skill_bricolage_2"
-                }
-            }
-        ]
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_bricolage_1"
+        }
+      }
+    ]
+  },
+  "bricolage_2": {
+    "title": "Tuyau patient",
+    "description": "Un réservoir d'épave donne presque toujours quelque chose.",
+    "extra_description": "19 fois sur 20 au lieu de 7 fois sur 10.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "atheria:kit_siphon"
+      }
     },
-    "bricolage_3": {
-        "title": "Moteur réglé",
-        "description": "Ton moteur porte moins loin : il attire moins d'infectés.",
-        "icon": {
-            "type": "item",
-            "data": {
-                "item": "minecraft:redstone"
-            }
-        },
-        "rewards": [
-            {
-                "type": "puffish_skills:tag",
-                "data": {
-                    "tag": "skill_bricolage_3"
-                }
-            }
-        ]
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_bricolage_2"
+        }
+      }
+    ]
+  },
+  "bricolage_3": {
+    "title": "Moteur réglé",
+    "description": "Ton moteur porte moins loin : il attire moins d'infectés.",
+    "extra_description": "Les infectés l'entendent à 26 blocs au lieu de 40.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:redstone"
+      }
     },
-    "medecine_1": {
-        "title": "Filtres bien vissés",
-        "description": "Un filtre dure moitié plus longtemps.",
-        "icon": {
-            "type": "item",
-            "data": {
-                "item": "atheria:filtre"
-            }
-        },
-        "rewards": [
-            {
-                "type": "puffish_skills:tag",
-                "data": {
-                    "tag": "skill_medecine_1"
-                }
-            }
-        ]
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_bricolage_3"
+        }
+      }
+    ]
+  },
+  "bricolage_4": {
+    "title": "Conduite douce",
+    "description": "Ton véhicule consomme 20 % de carburant en moins.",
+    "extra_description": "Marche aussi quand tu es passager. Rien à faire, il suffit d'être à bord.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "atheria:bidon_essence"
+      }
     },
-    "medecine_2": {
-        "title": "Poumons solides",
-        "description": "Tu tiens plus longtemps sans masque dans l'air contaminé.",
-        "icon": {
-            "type": "item",
-            "data": {
-                "item": "minecraft:honey_bottle"
-            }
-        },
-        "rewards": [
-            {
-                "type": "puffish_skills:tag",
-                "data": {
-                    "tag": "skill_medecine_2"
-                }
-            }
-        ]
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_bricolage_4"
+        }
+      }
+    ]
+  },
+  "bricolage_5": {
+    "title": "Tuyau soigné",
+    "description": "Ton kit de siphonnage s'use 2 fois moins vite.",
+    "extra_description": "1 fois sur 2, siphonner n'abîme pas ton kit.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:string"
+      }
     },
-    "medecine_3": {
-        "title": "Peau tannée",
-        "description": "Un peu d'armure naturelle.",
-        "icon": {
-            "type": "item",
-            "data": {
-                "item": "minecraft:leather"
-            }
-        },
-        "rewards": [
-            {
-                "type": "puffish_skills:attribute",
-                "data": {
-                    "operation": "addition",
-                    "value": 1,
-                    "attribute": "minecraft:generic.armor"
-                }
-            }
-        ]
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_bricolage_5"
+        }
+      }
+    ]
+  },
+  "bricolage_6": {
+    "title": "Œil de casseur",
+    "description": "Une épave siphonnée donne parfois aussi une pièce détachée.",
+    "extra_description": "Siphonne une épave avec un kit : 1 fois sur 5, tu trouves aussi une pièce détachée à côté du réservoir.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_nugget"
+      }
     },
-    "tir_1": {
-        "title": "Œil froid",
-        "description": "Tes tirs font 5 % de dégâts en plus.",
-        "icon": {
-            "type": "item",
-            "data": {
-                "item": "minecraft:arrow"
-            }
-        },
-        "rewards": [
-            {
-                "type": "puffish_skills:tag",
-                "data": {
-                    "tag": "skill_tir_1"
-                }
-            }
-        ]
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_bricolage_6"
+        }
+      }
+    ]
+  },
+  "bricolage_7": {
+    "title": "Rien ne se perd",
+    "description": "1 fois sur 4, tes pièces détachées ne sont pas consommées.",
+    "extra_description": "La réparation se fait quand même : la pièce reste dans ton sac.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_ingot"
+      }
     },
-    "tir_2": {
-        "title": "Main ferme",
-        "description": "Tes tirs font encore 5 % de dégâts en plus.",
-        "icon": {
-            "type": "item",
-            "data": {
-                "item": "minecraft:spectral_arrow"
-            }
-        },
-        "rewards": [
-            {
-                "type": "puffish_skills:tag",
-                "data": {
-                    "tag": "skill_tir_2"
-                }
-            }
-        ]
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_bricolage_7"
+        }
+      }
+    ]
+  },
+  "bricolage_8": {
+    "title": "Dépannage",
+    "description": "1 fois par jour, répare un quart d'un véhicule à mains nues.",
+    "extra_description": "Mains vides, accroupis-toi 3 s à côté d'un véhicule qui a perdu au moins un quart de sa vie.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "atheria:batterie"
+      }
     },
-    "tir_3": {
-        "title": "Tireur sûr",
-        "description": "Tes tirs font encore 5 % de dégâts en plus.",
-        "icon": {
-            "type": "item",
-            "data": {
-                "item": "minecraft:crossbow"
-            }
-        },
-        "rewards": [
-            {
-                "type": "puffish_skills:tag",
-                "data": {
-                    "tag": "skill_tir_3"
-                }
-            }
-        ]
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_bricolage_8"
+        }
+      }
+    ]
+  },
+  "medecine_1": {
+    "title": "Filtres bien vissés",
+    "description": "Un filtre dure moitié plus longtemps.",
+    "extra_description": "Compte pour chaque filtre que tu montes sur ton masque.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "atheria:filtre"
+      }
     },
-    "eclaireur_1": {
-        "title": "Bonnes jambes",
-        "description": "Tu marches et cours 5 % plus vite.",
-        "icon": {
-            "type": "item",
-            "data": {
-                "item": "minecraft:leather_boots"
-            }
-        },
-        "rewards": [
-            {
-                "type": "puffish_skills:attribute",
-                "data": {
-                    "operation": "multiply_base",
-                    "value": 0.05,
-                    "attribute": "minecraft:generic.movement_speed"
-                }
-            }
-        ]
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_medecine_1"
+        }
+      }
+    ]
+  },
+  "medecine_2": {
+    "title": "Poumons solides",
+    "description": "Tu tiens plus longtemps sans masque dans l'air contaminé.",
+    "extra_description": "3 fois plus de temps avant que l'air te blesse.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:honey_bottle"
+      }
     },
-    "eclaireur_2": {
-        "title": "Fouilleur",
-        "description": "Les coffres que tu ouvres en premier cachent parfois un objet de plus.",
-        "icon": {
-            "type": "item",
-            "data": {
-                "item": "minecraft:barrel"
-            }
-        },
-        "rewards": [
-            {
-                "type": "puffish_skills:tag",
-                "data": {
-                    "tag": "skill_eclaireur_2"
-                }
-            }
-        ]
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_medecine_2"
+        }
+      }
+    ]
+  },
+  "medecine_3": {
+    "title": "Peau tannée",
+    "description": "Un peu d'armure naturelle.",
+    "extra_description": "1 point d'armure en plus, même sans rien porter.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather"
+      }
     },
-    "eclaireur_3": {
-        "title": "Chutes amorties",
-        "description": "Tu tombes de 3 blocs de plus sans te blesser.",
-        "icon": {
-            "type": "item",
-            "data": {
-                "item": "minecraft:feather"
-            }
-        },
-        "rewards": [
-            {
-                "type": "puffish_skills:attribute",
-                "data": {
-                    "operation": "addition",
-                    "value": 3,
-                    "attribute": "minecraft:generic.safe_fall_distance"
-                }
-            }
-        ]
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "medecine_4": {
+    "title": "Main douce",
+    "description": "Tes bandages soignent un peu plus.",
+    "extra_description": "Chaque soin posé sur une partie du corps rend tout de suite 1 point de vie de plus.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:paper"
+      }
     },
-    "debrouille_1": {
-        "title": "Marchandage",
-        "description": "Eniy te fait 10 % de remise sur tous ses prix.",
-        "icon": {
-            "type": "item",
-            "data": {
-                "item": "atheria:bon_caf"
-            }
-        },
-        "rewards": [
-            {
-                "type": "puffish_skills:tag",
-                "data": {
-                    "tag": "skill_debrouille_1"
-                }
-            }
-        ]
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_medecine_4"
+        }
+      }
+    ]
+  },
+  "medecine_5": {
+    "title": "Secouriste",
+    "description": "Tu relèves un joueur à terre 2 fois plus vite.",
+    "extra_description": "Accroupi à côté de lui, un bandage ou un défibrillateur en main, comme d'habitude.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "atheria:trousse_soins"
+      }
     },
-    "debrouille_2": {
-        "title": "Contacts radio",
-        "description": "Chaque contrat radio rempli rapporte 2 bons de plus.",
-        "icon": {
-            "type": "item",
-            "data": {
-                "item": "minecraft:jukebox"
-            }
-        },
-        "rewards": [
-            {
-                "type": "puffish_skills:tag",
-                "data": {
-                    "tag": "skill_debrouille_2"
-                }
-            }
-        ]
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_medecine_5"
+        }
+      }
+    ]
+  },
+  "medecine_6": {
+    "title": "Estomac solide",
+    "description": "L'eau sale te rend malade 2 fois moins souvent.",
+    "extra_description": "Purifier ton eau reste plus sûr.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glass_bottle"
+      }
     },
-    "debrouille_3": {
-        "title": "Sommeil léger",
-        "description": "Le repos au réveil revient 2 fois plus vite et dure plus longtemps.",
-        "icon": {
-            "type": "item",
-            "data": {
-                "item": "minecraft:red_bed"
-            }
-        },
-        "rewards": [
-            {
-                "type": "puffish_skills:tag",
-                "data": {
-                    "tag": "skill_debrouille_3"
-                }
-            }
-        ]
-    }
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_medecine_6"
+        }
+      }
+    ]
+  },
+  "medecine_7": {
+    "title": "Sang propre",
+    "description": "Le poison des infectés dure 2 fois moins longtemps.",
+    "extra_description": "Vaut pour tout ce qu'un infecté te laisse dans le sang en te touchant.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:fermented_spider_eye"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_medecine_7"
+        }
+      }
+    ]
+  },
+  "medecine_8": {
+    "title": "Sang-froid",
+    "description": "Presque mort, tu encaisses mieux 6 s, toutes les 10 min.",
+    "extra_description": "Quand il te reste moins de 3 dixièmes de ta vie : 40 % de dégâts en moins.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_apple"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_medecine_8"
+        }
+      }
+    ]
+  },
+  "tir_1": {
+    "title": "Œil froid",
+    "description": "Tes tirs font 5 % de dégâts en plus.",
+    "extra_description": "Contre tout ce qui n'est pas un joueur.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:arrow"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_tir_1"
+        }
+      }
+    ]
+  },
+  "tir_2": {
+    "title": "Main ferme",
+    "description": "Tes tirs font encore 5 % de dégâts en plus.",
+    "extra_description": "10 % en tout avec Œil froid. Contre tout ce qui n'est pas un joueur.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spectral_arrow"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_tir_2"
+        }
+      }
+    ]
+  },
+  "tir_3": {
+    "title": "Tireur sûr",
+    "description": "Tes tirs font encore 5 % de dégâts en plus.",
+    "extra_description": "15 % en tout avec les 2 précédentes. Contre tout ce qui n'est pas un joueur.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:crossbow"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_tir_3"
+        }
+      }
+    ]
+  },
+  "tir_4": {
+    "title": "Arme blanche",
+    "description": "Au corps à corps, 10 % de dégâts en plus contre les infectés.",
+    "extra_description": "Couteau, hache, épée : tout ce qui frappe sans tirer.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_sword"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_tir_4"
+        }
+      }
+    ]
+  },
+  "tir_5": {
+    "title": "Élan",
+    "description": "5 infectés abattus en 10 s : tu cours plus vite pendant 5 s.",
+    "extra_description": "De quoi sortir du groupe avant que les suivants arrivent.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sugar"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_tir_5"
+        }
+      }
+    ]
+  },
+  "tir_6": {
+    "title": "Fond de poche",
+    "description": "Un infecté abattu te rend parfois quelques balles.",
+    "extra_description": "1 fois sur 12, au calibre de l'arme que tu tiens. 10 fois par jour au plus.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:gunpowder"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_tir_6"
+        }
+      }
+    ]
+  },
+  "tir_7": {
+    "title": "Chasseur de Koro",
+    "description": "10 % de dégâts en plus contre les Koro.",
+    "extra_description": "Au fusil comme au corps à corps. S'ajoute aux autres écussons.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:bone"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_tir_7"
+        }
+      }
+    ]
+  },
+  "tir_8": {
+    "title": "Dernier rempart",
+    "description": "Sous 4 cœurs, 15 % de dégâts en plus contre les infectés.",
+    "extra_description": "Dès que ta vie passe sous 4 cœurs, tant qu'elle y reste.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:totem_of_undying"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_tir_8"
+        }
+      }
+    ]
+  },
+  "eclaireur_1": {
+    "title": "Bonnes jambes",
+    "description": "Tu marches et cours 5 % plus vite.",
+    "extra_description": "S'arrête 20 s dès qu'un joueur et toi vous battez.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather_boots"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "eclaireur_2": {
+    "title": "Fouilleur",
+    "description": "Un coffre que tu ouvres en premier cache parfois 1 objet de plus.",
+    "extra_description": "1 fois sur 5, un objet de survie en plus. Chaque joueur a son propre butin.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:bundle"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_eclaireur_2"
+        }
+      }
+    ]
+  },
+  "eclaireur_3": {
+    "title": "Chutes amorties",
+    "description": "Tu tombes de 3 blocs de plus sans te blesser.",
+    "extra_description": "6 blocs au lieu de 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.safe_fall_distance",
+          "value": 3,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "eclaireur_4": {
+    "title": "Bon pied",
+    "description": "Tu montes un bloc sans sauter.",
+    "extra_description": "Avance simplement contre le bloc.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ladder"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.step_height",
+          "value": 0.4,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "eclaireur_5": {
+    "title": "Bon nageur",
+    "description": "Tu nages 20 % plus vite.",
+    "extra_description": "Utile entre Grande-Terre et Petite-Terre.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:cod"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "neoforge:swim_speed",
+          "value": 0.2,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "eclaireur_6": {
+    "title": "Pas léger",
+    "description": "Les infectés te repèrent de moins loin.",
+    "extra_description": "Ils te voient à un quart de distance en moins. Le bruit, lui, les attire toujours.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:rabbit_foot"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_eclaireur_6"
+        }
+      }
+    ]
+  },
+  "eclaireur_7": {
+    "title": "Carnet de route",
+    "description": "Chaque lieu découvert rapporte aussi 5 bons.",
+    "extra_description": "En plus de l'expérience. Les lieux déjà découverts ne comptent pas.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "atheria:carte_routiere"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_eclaireur_7"
+        }
+      }
+    ]
+  },
+  "eclaireur_8": {
+    "title": "Flair",
+    "description": "Accroupi 3 s, tu repères les coffres proches jamais ouverts.",
+    "extra_description": "Ils brillent pendant 5 s, jusqu'à 24 blocs, et toi seul les vois briller.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spyglass"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_eclaireur_8"
+        }
+      }
+    ]
+  },
+  "debrouille_1": {
+    "title": "Marchandage",
+    "description": "Eniy te fait 10 % de remise sur tous ses prix.",
+    "extra_description": "Les prix affichés dans sa boutique sont déjà les tiens.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "atheria:bon_caf"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_debrouille_1"
+        }
+      }
+    ]
+  },
+  "debrouille_2": {
+    "title": "Contacts radio",
+    "description": "Chaque contrat radio rempli rapporte 2 bons de plus.",
+    "extra_description": "3 contrats par jour, dans l'onglet des contrats de ton carnet.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "atheria:radio_portative"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_debrouille_2"
+        }
+      }
+    ]
+  },
+  "debrouille_3": {
+    "title": "Sommeil léger",
+    "description": "Le repos au réveil revient 2 fois plus vite et dure plus.",
+    "extra_description": "Dors dans un vrai lit pour en profiter.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:red_bed"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_debrouille_3"
+        }
+      }
+    ]
+  },
+  "debrouille_4": {
+    "title": "Bon vendeur",
+    "description": "Eniy te rachète tes objets 10 % plus cher.",
+    "extra_description": "Compté sur le total de chaque ligne vendue.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:emerald"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_debrouille_4"
+        }
+      }
+    ]
+  },
+  "debrouille_5": {
+    "title": "Bonne affaire",
+    "description": "1 fois par jour, un achat chez Eniy à -25 %.",
+    "extra_description": "Sur ton premier achat du jour à 8 bons ou plus. Ses prix te le montrent.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "atheria:jeton_eniy"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_debrouille_5"
+        }
+      }
+    ]
+  },
+  "debrouille_6": {
+    "title": "Négociateur",
+    "description": "Les Coupeurs de route te demandent 2 fois moins.",
+    "extra_description": "Vaut pour tout ton groupe quand vous êtes arrêtés ensemble.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "atheria:bandana_coupeur"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_debrouille_6"
+        }
+      }
+    ]
+  },
+  "debrouille_7": {
+    "title": "Poches pleines",
+    "description": "Un Coupeur abattu laisse 2 bons de plus.",
+    "extra_description": "Il faut que ce soit toi qui l'abattes.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:gold_nugget"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_debrouille_7"
+        }
+      }
+    ]
+  },
+  "debrouille_8": {
+    "title": "Homme de confiance",
+    "description": "Chaque mission de la semaine rapporte 5 bons de plus.",
+    "extra_description": "3 missions par semaine, liées à ton chapitre.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:writable_book"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_debrouille_8"
+        }
+      }
+    ]
+  },
+  "refuge_1": {
+    "title": "Bonne cuisine",
+    "description": "Tes repas nourrissent un peu plus.",
+    "extra_description": "Chaque chose que tu manges rend un demi-jambon de plus.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:cooked_beef"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_refuge_1"
+        }
+      }
+    ]
+  },
+  "refuge_2": {
+    "title": "Frugal",
+    "description": "Tu as faim 15 % moins vite.",
+    "extra_description": "S'ajoute à ce que ta base et tes repas variés t'apportent déjà.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:bread"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_refuge_2"
+        }
+      }
+    ]
+  },
+  "refuge_3": {
+    "title": "Gourde pleine",
+    "description": "Tu as soif 15 % moins vite.",
+    "extra_description": "S'ajoute à ce que ta base t'apporte déjà.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:potion"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_refuge_3"
+        }
+      }
+    ]
+  },
+  "refuge_4": {
+    "title": "Main verte",
+    "description": "Tes récoltes mûres donnent parfois 1 de plus.",
+    "extra_description": "1 fois sur 4, sur une culture bien mûre.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:wheat"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_refuge_4"
+        }
+      }
+    ]
+  },
+  "refuge_5": {
+    "title": "Réserves",
+    "description": "Ce que tu cuis au four en donne parfois 1 de plus.",
+    "extra_description": "1 fois sur 5 quand tu sors de la nourriture du four.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:baked_potato"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_refuge_5"
+        }
+      }
+    ]
+  },
+  "refuge_6": {
+    "title": "Bon maître",
+    "description": "Tes bêtes apprivoisées encaissent 20 % de dégâts en moins.",
+    "extra_description": "Chien, cheval ou dinosaure, tant que tu es connecté.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:lead"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_refuge_6"
+        }
+      }
+    ]
+  },
+  "refuge_7": {
+    "title": "Dresseur",
+    "description": "Il faut 1 repas de moins pour apprivoiser un dinosaure.",
+    "extra_description": "Au moins 1 repas, quoi qu'il arrive.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "atheria:sifflet_zamani"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_refuge_7"
+        }
+      }
+    ]
+  },
+  "refuge_8": {
+    "title": "Chez soi",
+    "description": "Dans ta base, hors guerre, ta vie remonte doucement.",
+    "extra_description": "1 point de vie toutes les 10 s, si rien ne t'a frappé depuis 20 s.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:campfire"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "skill_refuge_8"
+        }
+      }
+    ]
+  }
 }
