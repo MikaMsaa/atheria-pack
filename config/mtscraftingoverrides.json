@@ -43,47 +43,48 @@
    "flamingo": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:6",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:6",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:ccynho.flamingoengine:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
     ]
    },
    "gtb": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:14",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:8",
       "minecraft:gold_block:0:2",
-      "minecraft:diamond_block:0:3",
-      "minecraft:leather:0:8",
+      "minecraft:diamond_block:0:2",
+      "minecraft:diamond:0:1",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:4",
       "atheria:pieces_vehicule:0:6",
-      "atheria:piece_course:0:3",
-      "mts:ccynho.gtbengine:0:1"
+      "atheria:piece_course:0:3"
      ]
     ]
    },
    "x8": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:7",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:6",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:ccynho.x8engine:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
     ]
    },
    "x8p": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:7",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:6",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:ccynho.x8engine:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
     ]
    },
@@ -185,11 +186,10 @@
    "kubel": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:6",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:panzerkrieg.kubelengine:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
     ]
    },
@@ -211,6 +211,31 @@
     "commonMaterialLists": [
      [
       "minecraft:barrier:0:1"
+     ]
+    ]
+   },
+   "kubelwheel": {
+    "commonMaterialLists": [
+     [
+      "minecraft:slime_ball:0:2",
+      "minecraft:iron_ingot:0:10",
+      "minecraft:black_wool:0:8"
+     ]
+    ]
+   },
+   "kubelseat": {
+    "commonMaterialLists": [
+     [
+      "mts:mtsofficialpack.plating:0:2",
+      "minecraft:leather:0:1"
+     ]
+    ]
+   },
+   "kubelrearseat": {
+    "commonMaterialLists": [
+     [
+      "mts:mtsofficialpack.plating:0:2",
+      "minecraft:leather:0:1"
      ]
     ]
    }
@@ -553,272 +578,362 @@
    "037": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:16",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:8",
       "minecraft:gold_block:0:2",
-      "minecraft:diamond_block:0:4",
-      "minecraft:leather:0:8",
+      "minecraft:diamond_block:0:3",
+      "minecraft:diamond:0:1",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:4",
       "atheria:pieces_vehicule:0:6",
-      "atheria:piece_course:0:3",
-      "mts:svmp.037engine:0:1"
+      "atheria:piece_course:0:3"
      ]
     ]
    },
    "037stradale": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:16",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:8",
       "minecraft:gold_block:0:2",
-      "minecraft:diamond_block:0:3",
-      "minecraft:leather:0:8",
+      "minecraft:diamond_block:0:2",
+      "minecraft:diamond:0:1",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:4",
       "atheria:pieces_vehicule:0:6",
-      "atheria:piece_course:0:3",
-      "mts:svmp.037engine:0:1"
+      "atheria:piece_course:0:3"
      ]
     ]
    },
    "260": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:20",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:4",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:8",
       "mts:mtsofficialpack.spring:0:8",
       "mts:mtsofficialpack.hydraulics:0:4",
-      "atheria:pieces_vehicule:0:6",
-      "mts:svmp.260engine:0:1"
+      "atheria:pieces_vehicule:0:6"
      ]
     ]
    },
    "480": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:8",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:6",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:svmp.480engine:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
     ]
    },
    "betamontecarlo": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:8",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:6",
       "minecraft:gold_block:0:1",
-      "minecraft:leather:0:6",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:4",
-      "atheria:piece_sport:0:2",
-      "mts:svmp.betamontecarloengine:0:1"
+      "atheria:piece_sport:0:2"
      ]
     ]
    },
    "betamontecarlogr5": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:18",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:8",
       "minecraft:gold_block:0:3",
-      "minecraft:diamond_block:0:4",
-      "minecraft:leather:0:8",
+      "minecraft:diamond_block:0:3",
+      "minecraft:diamond:0:1",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:4",
       "atheria:pieces_vehicule:0:6",
-      "atheria:piece_course:0:4",
-      "mts:svmp.037engine:0:1"
+      "atheria:piece_course:0:4"
      ]
     ]
    },
    "campo": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:9",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:3",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
       "mts:mtsofficialpack.spring:0:4",
-      "atheria:pieces_vehicule:0:3",
-      "mts:svmp.campoengine:0:1"
+      "atheria:pieces_vehicule:0:3"
      ]
-    ]
+    ],
+    "extraMaterialLists": {
+     "dirtyrrock": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "dirtybteal": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "dirtycwhite": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "dirtyeblack": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "dirtyigray": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "dirtylsilver": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "dirtymblue": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "dirtypblue": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "dirtyvgreen": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "dirtybred": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "dirtyggreen": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "dirtyforestry": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "dirtyscc": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ]
+    }
    },
    "campod": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:12",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:6",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "mts:mtsofficialpack.spring:0:4",
-      "atheria:pieces_vehicule:0:3",
-      "mts:svmp.campoengine:0:1"
+      "mts:mtsofficialpack.spring:0:4"
      ]
     ]
    },
    "campop": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:9",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:3",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
       "mts:mtsofficialpack.spring:0:4",
-      "atheria:pieces_vehicule:0:3",
-      "mts:svmp.campoengine:0:1"
+      "atheria:pieces_vehicule:0:3"
      ]
-    ]
+    ],
+    "extraMaterialLists": {
+     "dirtyccpd": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "dirtyccfd": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "dirtyhmst": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "dirtyroadservices": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ]
+    }
    },
    "citadel": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:9",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:8",
       "minecraft:gold_block:0:2",
       "minecraft:diamond:0:4",
-      "minecraft:leather:0:6",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:4",
-      "atheria:piece_sport:0:3",
-      "mts:svmp.citadelengine:0:1"
+      "atheria:piece_sport:0:3"
      ]
     ]
    },
    "citadelp": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:9",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:8",
       "minecraft:gold_block:0:2",
       "minecraft:diamond:0:4",
-      "minecraft:leather:0:6",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:4",
-      "atheria:piece_sport:0:3",
-      "mts:svmp.citadelengine:0:1"
+      "atheria:piece_sport:0:3"
      ]
     ]
    },
    "evija": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:32",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:8",
       "minecraft:gold_block:0:8",
-      "minecraft:diamond_block:0:14",
-      "minecraft:leather:0:8",
+      "minecraft:diamond_block:0:10",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:4",
       "atheria:pieces_vehicule:0:6",
-      "atheria:piece_course:0:8",
-      "mts:svmp.evijaengine:0:1"
+      "atheria:piece_course:0:8"
      ]
     ]
    },
    "ghia": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:14",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:6",
       "minecraft:gold_block:0:1",
-      "minecraft:leather:0:6",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:4",
-      "atheria:piece_sport:0:2",
-      "mts:svmp.ghiaengine:0:1"
+      "atheria:piece_sport:0:2"
      ]
     ]
    },
    "m939": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:20",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:4",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:8",
       "mts:mtsofficialpack.spring:0:8",
       "mts:mtsofficialpack.hydraulics:0:4",
-      "atheria:pieces_vehicule:0:6",
-      "mts:svmp.m939engine:0:1"
+      "atheria:pieces_vehicule:0:6"
      ]
     ]
    },
    "mantgx": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:20",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:5",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:8",
       "mts:mtsofficialpack.spring:0:8",
       "mts:mtsofficialpack.hydraulics:0:4",
-      "atheria:pieces_vehicule:0:6",
-      "mts:svmp.mantgxengine:0:1"
+      "atheria:pieces_vehicule:0:6"
      ]
     ]
    },
    "megane": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:8",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:6",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:svmp.meganeengine:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
     ]
    },
    "meganemaxi": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:14",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:8",
       "minecraft:gold_block:0:2",
-      "minecraft:diamond_block:0:3",
-      "minecraft:leather:0:8",
+      "minecraft:diamond_block:0:2",
+      "minecraft:diamond:0:1",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:4",
       "atheria:pieces_vehicule:0:6",
-      "atheria:piece_course:0:3",
-      "mts:svmp.meganeenginemaxi:0:1"
+      "atheria:piece_course:0:3"
      ]
     ]
    },
    "pantera": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:18",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:8",
       "minecraft:gold_block:0:3",
-      "minecraft:diamond_block:0:4",
-      "minecraft:leather:0:8",
+      "minecraft:diamond_block:0:3",
+      "minecraft:diamond:0:1",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:4",
       "atheria:pieces_vehicule:0:6",
-      "atheria:piece_course:0:4",
-      "mts:svmp.panteraengine:0:1"
+      "atheria:piece_course:0:4"
      ]
     ]
    },
    "rangerover": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:13",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:1",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
       "mts:mtsofficialpack.spring:0:4",
-      "atheria:pieces_vehicule:0:3",
-      "mts:svmp.rangeroverengine:0:1"
+      "atheria:pieces_vehicule:0:3"
      ]
     ]
    },
    "sagaris": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:20",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:8",
       "minecraft:gold_block:0:3",
-      "minecraft:diamond_block:0:5",
-      "minecraft:leather:0:8",
+      "minecraft:diamond_block:0:4",
+      "minecraft:diamond:0:1",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:4",
       "atheria:pieces_vehicule:0:6",
-      "atheria:piece_course:0:4",
-      "mts:svmp.sagarisengine:0:1"
+      "atheria:piece_course:0:4"
      ]
     ]
    },
    "swift": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:7",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:7",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:svmp.swiftgtiengine:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
     ],
     "extraMaterialLists": {
@@ -832,22 +947,22 @@
    "swift3": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:7",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:5",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:svmp.swift3engine:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
     ]
    },
    "swiftcabrio": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:6",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:8",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:svmp.swiftgtiengine:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
     ],
     "extraMaterialLists": {
@@ -861,11 +976,11 @@
    "swiftgti": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:6",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:3",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:svmp.swiftgtiengine:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
     ],
     "extraMaterialLists": {
@@ -879,11 +994,11 @@
    "swiftsedan": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:7",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:7",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:svmp.swiftgtiengine:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
     ],
     "extraMaterialLists": {
@@ -897,91 +1012,91 @@
    "transporter": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:14",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:3",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
       "mts:mtsofficialpack.spring:0:4",
-      "atheria:pieces_vehicule:0:3",
-      "mts:svmp.transporterengine:0:1"
+      "atheria:pieces_vehicule:0:3"
      ]
     ]
    },
    "transportermulti": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:14",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:3",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
       "mts:mtsofficialpack.spring:0:4",
-      "atheria:pieces_vehicule:0:3",
-      "mts:svmp.transporterengine:0:1"
+      "atheria:pieces_vehicule:0:3"
      ]
     ]
    },
    "transporterp": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:14",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:3",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
       "mts:mtsofficialpack.spring:0:4",
-      "atheria:pieces_vehicule:0:3",
-      "mts:svmp.transporterengine:0:1"
+      "atheria:pieces_vehicule:0:3"
      ]
     ]
    },
    "valkyrie": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:28",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:8",
       "minecraft:gold_block:0:6",
-      "minecraft:diamond_block:0:10",
-      "minecraft:leather:0:8",
+      "minecraft:diamond_block:0:6",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:4",
       "atheria:pieces_vehicule:0:6",
-      "atheria:piece_course:0:7",
-      "mts:svmp.valkyrieengine:0:1"
+      "atheria:piece_course:0:7"
      ]
     ]
    },
    "valkyriespider": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:28",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:8",
       "minecraft:gold_block:0:6",
-      "minecraft:diamond_block:0:11",
-      "minecraft:leather:0:8",
+      "minecraft:diamond_block:0:7",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:4",
       "atheria:pieces_vehicule:0:6",
-      "atheria:piece_course:0:7",
-      "mts:svmp.valkyrieengine:0:1"
+      "atheria:piece_course:0:7"
      ]
     ]
    },
    "w201": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:8",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:5",
       "minecraft:gold_block:0:1",
-      "minecraft:leather:0:6",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:4",
-      "atheria:piece_sport:0:2",
-      "mts:svmp.w201engine:0:1"
+      "atheria:piece_sport:0:2"
      ]
     ]
    },
    "wiesmann": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:22",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:8",
       "minecraft:gold_block:0:4",
-      "minecraft:diamond_block:0:6",
-      "minecraft:leather:0:8",
+      "minecraft:diamond_block:0:5",
+      "minecraft:diamond:0:1",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:4",
       "atheria:pieces_vehicule:0:6",
-      "atheria:piece_course:0:5",
-      "mts:svmp.wiesmannengine:0:1"
+      "atheria:piece_course:0:5"
      ]
     ]
    },
@@ -1120,11 +1235,11 @@
    "hbcosmo": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:8",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:8",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:svmp.hbcosmoengine:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
     ],
     "extraMaterialLists": {
@@ -1259,24 +1374,50 @@
    "f30": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:10",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:8",
       "minecraft:gold_block:0:1",
-      "minecraft:leather:0:6",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:4",
-      "atheria:piece_sport:0:2",
-      "mts:svmp.f30engine:0:1"
+      "atheria:piece_sport:0:2"
      ]
     ]
    },
    "t180": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:9",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:6",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:svmp.swiftgtiengine:0:1"
+      "atheria:pieces_vehicule:0:2"
+     ]
+    ]
+   },
+   "semitrailerflatbed": {
+    "commonMaterialLists": [
+     [
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:8",
+      "minecraft:redstone:0:2"
+     ]
+    ]
+   },
+   "semitrailertanker": {
+    "commonMaterialLists": [
+     [
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:8",
+      "minecraft:redstone:0:2"
+     ]
+    ]
+   },
+   "trailer": {
+    "commonMaterialLists": [
+     [
+      "minecraft:iron_block:0:4",
+      "minecraft:iron_ingot:0:4",
+      "minecraft:redstone:0:2"
      ]
     ]
    }
@@ -1309,22 +1450,21 @@
    "voscarrion": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:9",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:vehiclesofsurvival.voscarrionengine:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
     ]
    },
    "vosexplorer": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:9",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:2",
+      "minecraft:iron_ingot:0:3",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:vehiclesofsurvival.vosexplorerengine:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
     ]
    }
@@ -1333,107 +1473,171 @@
    "ambulance": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:20",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:15",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:8",
       "mts:mtsofficialpack.spring:0:8",
       "mts:mtsofficialpack.hydraulics:0:4",
-      "atheria:pieces_vehicule:0:6",
-      "mts:mtsofficialpack.enginedetroitdiesel:0:1"
+      "atheria:pieces_vehicule:0:6"
      ]
     ]
    },
    "berline": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:10",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:4",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:mtsofficialpack.enginefordfe428:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
-    ]
+    ],
+    "extraMaterialLists": {
+     "_rouille": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "_brulee": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ]
+    }
    },
    "bus": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:20",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:8",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:8",
       "mts:mtsofficialpack.spring:0:8",
       "mts:mtsofficialpack.hydraulics:0:4",
-      "atheria:pieces_vehicule:0:6",
-      "mts:mtsofficialpack.enginedetroitdiesel:0:1"
+      "atheria:pieces_vehicule:0:6"
      ]
     ]
    },
    "camion": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:20",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:12",
+      "minecraft:leather:0:2",
       "minecraft:glass_pane:0:8",
       "mts:mtsofficialpack.spring:0:8",
       "mts:mtsofficialpack.hydraulics:0:4",
-      "atheria:pieces_vehicule:0:6",
-      "mts:mtsofficialpack.enginedetroitdiesel:0:1"
+      "atheria:pieces_vehicule:0:6"
      ]
     ]
    },
    "fourgon": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:16",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:12",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
       "mts:mtsofficialpack.spring:0:4",
-      "atheria:pieces_vehicule:0:3",
-      "mts:mtsofficialpack.enginefordfe428:0:1"
+      "atheria:pieces_vehicule:0:3"
      ]
-    ]
+    ],
+    "extraMaterialLists": {
+     "_rouille": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "_brulee": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ]
+    }
    },
    "pickup": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:13",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:9",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
       "mts:mtsofficialpack.spring:0:4",
-      "atheria:pieces_vehicule:0:3",
-      "mts:mtsofficialpack.enginefordfe428:0:1"
+      "atheria:pieces_vehicule:0:3"
      ]
-    ]
+    ],
+    "extraMaterialLists": {
+     "_rouille": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "_brulee": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ]
+    }
    },
    "moto_trail": {
     "commonMaterialLists": [
      [
       "minecraft:iron_block:0:2",
-      "minecraft:leather:0:2",
-      "atheria:pieces_vehicule:0:1",
-      "mts:atheriavh.moteur_mono:0:1"
+      "minecraft:leather:0:1",
+      "atheria:pieces_vehicule:0:1"
      ]
-    ]
+    ],
+    "extraMaterialLists": {
+     "_rouille": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "_brulee": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ]
+    }
    },
    "moto_scooter": {
     "commonMaterialLists": [
      [
-      "tags:ingots/iron:8",
-      "minecraft:leather:2",
-      "mts:atheriavh.moteur_scooter:0:1"
+      "tags:ingots/iron:0:8",
+      "minecraft:leather:0:1"
      ]
-    ]
+    ],
+    "extraMaterialLists": {
+     "_rouille": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "_brulee": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ]
+    }
    },
    "moto_route": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:4",
+      "minecraft:iron_block:0:3",
+      "minecraft:iron_ingot:0:3",
       "minecraft:gold_block:0:1",
-      "minecraft:leather:0:4",
+      "minecraft:leather:0:1",
       "atheria:pieces_vehicule:0:3",
-      "atheria:piece_sport:0:1",
-      "mts:atheriavh.moteur_bicylindre:0:1"
+      "atheria:piece_sport:0:1"
      ]
-    ]
+    ],
+    "extraMaterialLists": {
+     "_rouille": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "_brulee": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ]
+    }
    },
    "velo": {
     "commonMaterialLists": [
@@ -1441,7 +1645,19 @@
       "tags:ingots/iron:7",
       "minecraft:leather:1"
      ]
-    ]
+    ],
+    "extraMaterialLists": {
+     "_rouille": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ],
+     "_brulee": [
+      [
+       "minecraft:barrier:0:1"
+      ]
+     ]
+    }
    },
    "moteur_bicylindre": {
     "commonMaterialLists": [
@@ -1770,62 +1986,84 @@
    "firetruck": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:20",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:11",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:8",
       "mts:mtsofficialpack.spring:0:8",
       "mts:mtsofficialpack.hydraulics:0:4",
-      "atheria:pieces_vehicule:0:6",
-      "mts:mtsofficialpack.enginedetroitdiesel:0:1"
+      "atheria:pieces_vehicule:0:6"
      ]
     ]
    },
    "fordmustang69": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:15",
+      "minecraft:iron_block:0:11",
       "minecraft:gold_block:0:2",
       "minecraft:diamond:0:4",
-      "minecraft:leather:0:6",
+      "minecraft:leather:0:2",
       "minecraft:glass_pane:0:5",
       "atheria:pieces_vehicule:0:4",
-      "atheria:piece_sport:0:3",
-      "mts:mtsofficialpack.enginefordfe428:0:1"
+      "atheria:piece_sport:0:3"
      ]
     ]
    },
    "gmcbrig": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:20",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:8",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:8",
       "mts:mtsofficialpack.spring:0:8",
       "mts:mtsofficialpack.hydraulics:0:4",
-      "atheria:pieces_vehicule:0:6",
-      "mts:mtsofficialpack.enginedetroitdiesel:0:1"
+      "atheria:pieces_vehicule:0:6"
      ]
     ]
    },
    "merc230": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:12",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:6",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:mtsofficialpack.enginemercedesm102:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
     ]
    },
    "scout": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:12",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:8",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:mtsofficialpack.engineamci4:0:1"
+      "atheria:pieces_vehicule:0:2"
+     ]
+    ]
+   },
+   "ft17": {
+    "commonMaterialLists": [
+     [
+      "mts:mtsofficialpack.plating:0:80",
+      "mts:mtsofficialpack.screws:0:120",
+      "mts:mtsofficialpack.spring:0:2",
+      "mts:mtsofficialpack.metaltube:0:4",
+      "minecraft:iron_block:0:4",
+      "minecraft:iron_trapdoor:0:2",
+      "minecraft:lever:0:8",
+      "minecraft:iron_bars:0:16",
+      "minecraft:tripwire_hook:0:3"
+     ]
+    ]
+   },
+   "quad": {
+    "commonMaterialLists": [
+     [
+      "mts:mtsofficialpack.plating:0:8",
+      "mts:mtsofficialpack.screws:0:16",
+      "mts:mtsofficialpack.spring:0:4",
+      "mts:mtsofficialpack.copperwire:0:4",
+      "mts:mtsofficialpack.headlight:0:2",
+      "mts:mtsofficialpack.wheelmedium:0:4"
      ]
     ]
    }
@@ -1859,74 +2097,68 @@
    "cagouille": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:15",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:9",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:oamp.engineescargoti6:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
     ]
    },
    "camaro": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:11",
+      "minecraft:iron_block:0:6",
       "minecraft:gold_block:0:2",
       "minecraft:diamond:0:4",
-      "minecraft:leather:0:6",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
       "atheria:pieces_vehicule:0:4",
-      "atheria:piece_sport:0:3",
-      "mts:oamp.enginecamarov8:0:1"
+      "atheria:piece_sport:0:3"
      ]
     ]
    },
    "escargot": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:15",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:9",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:oamp.engineescargoti6:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
     ]
    },
    "highwayman": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:13",
+      "minecraft:iron_block:0:9",
       "minecraft:gold_block:0:2",
       "minecraft:diamond:0:4",
-      "minecraft:leather:0:6",
+      "minecraft:leather:0:2",
       "minecraft:glass_pane:0:5",
       "atheria:pieces_vehicule:0:4",
-      "atheria:piece_sport:0:3",
-      "mts:oamp.enginecamarov8:0:1"
+      "atheria:piece_sport:0:3"
      ]
     ]
    },
    "luxorama": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:16",
+      "minecraft:iron_block:0:11",
       "minecraft:gold_block:0:1",
-      "minecraft:leather:0:6",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
       "atheria:pieces_vehicule:0:4",
-      "atheria:piece_sport:0:2",
-      "mts:oamp.engineescargoti6:0:1"
+      "atheria:piece_sport:0:2"
      ]
     ]
    },
    "stationmerc": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:17",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:11",
+      "minecraft:leather:0:1",
       "minecraft:glass_pane:0:5",
-      "atheria:pieces_vehicule:0:2",
-      "mts:mtsofficialpack.enginemercedesm102:0:1"
+      "atheria:pieces_vehicule:0:2"
      ]
     ]
    }
@@ -1947,42 +2179,40 @@
    "daf105xfobj": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:20",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:14",
+      "minecraft:leather:0:2",
       "minecraft:glass_pane:0:8",
       "mts:mtsofficialpack.spring:0:8",
       "mts:mtsofficialpack.hydraulics:0:4",
-      "atheria:pieces_vehicule:0:6",
-      "mts:truckpack.kamaz-740_31-240:0:1"
+      "atheria:pieces_vehicule:0:6"
      ]
     ]
    },
    "scania": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:20",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:14",
+      "minecraft:leather:0:2",
       "minecraft:glass_pane:0:8",
       "mts:mtsofficialpack.spring:0:8",
       "mts:mtsofficialpack.hydraulics:0:4",
-      "atheria:pieces_vehicule:0:6",
-      "mts:truckpack.kamaz-740_31-240:0:1"
+      "atheria:pieces_vehicule:0:6"
      ]
     ]
    },
    "volvo": {
     "commonMaterialLists": [
      [
-      "minecraft:iron_block:0:20",
-      "minecraft:leather:0:4",
+      "minecraft:iron_block:0:14",
+      "minecraft:leather:0:2",
       "minecraft:glass_pane:0:8",
       "mts:mtsofficialpack.spring:0:8",
       "mts:mtsofficialpack.hydraulics:0:4",
-      "atheria:pieces_vehicule:0:6",
-      "mts:truckpack.kamaz-740_31-240:0:1"
+      "atheria:pieces_vehicule:0:6"
      ]
     ]
    }
   }
- }
+ },
+ "comment2": "Carcasses : moteur, roues et sièges hors recette (carcasse_recettes.py)."
 }

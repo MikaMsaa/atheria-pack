@@ -2,6 +2,7 @@
 RecipeViewerEvents.removeEntries('item', event => {
   event.remove('spore:gas_mask')
   event.remove('create_fallout:stimpack')
+  event.remove('minecraft:ender_pearl')   // retirée du jeu (Mika 29/12)
   event.remove('walkietalkie:battery')   // le talkie marche sans pile (server_scripts/atheria_radio.js)
 })
 

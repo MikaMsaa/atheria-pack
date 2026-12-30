@@ -1,82 +1,248 @@
 {
-    "bricolage_1": {
-        "x": -80,
-        "y": -40,
-        "definition": "bricolage_1",
-        "root": true
-    },
-    "bricolage_2": {
-        "x": -80,
-        "y": 0,
-        "definition": "bricolage_2"
-    },
-    "bricolage_3": {
-        "x": -80,
-        "y": 40,
-        "definition": "bricolage_3"
-    },
-    "medecine_1": {
-        "x": 0,
-        "y": -40,
-        "definition": "medecine_1",
-        "root": true
-    },
-    "medecine_2": {
-        "x": 0,
-        "y": 0,
-        "definition": "medecine_2"
-    },
-    "medecine_3": {
-        "x": 0,
-        "y": 40,
-        "definition": "medecine_3"
-    },
-    "tir_1": {
-        "x": 80,
-        "y": -40,
-        "definition": "tir_1",
-        "root": true
-    },
-    "tir_2": {
-        "x": 80,
-        "y": 0,
-        "definition": "tir_2"
-    },
-    "tir_3": {
-        "x": 80,
-        "y": 40,
-        "definition": "tir_3"
-    },
-    "eclaireur_1": {
-        "x": -160,
-        "y": -40,
-        "definition": "eclaireur_1",
-        "root": true
-    },
-    "eclaireur_2": {
-        "x": -160,
-        "y": 0,
-        "definition": "eclaireur_2"
-    },
-    "eclaireur_3": {
-        "x": -160,
-        "y": 40,
-        "definition": "eclaireur_3"
-    },
-    "debrouille_1": {
-        "x": 160,
-        "y": -40,
-        "definition": "debrouille_1",
-        "root": true
-    },
-    "debrouille_2": {
-        "x": 160,
-        "y": 0,
-        "definition": "debrouille_2"
-    },
-    "debrouille_3": {
-        "x": 160,
-        "y": 40,
-        "definition": "debrouille_3"
-    }
+  "bricolage_1": {
+    "x": -200,
+    "y": -100,
+    "definition": "bricolage_1",
+    "root": true
+  },
+  "bricolage_2": {
+    "x": -200,
+    "y": -60,
+    "definition": "bricolage_2"
+  },
+  "bricolage_3": {
+    "x": -200,
+    "y": -20,
+    "definition": "bricolage_3"
+  },
+  "bricolage_4": {
+    "x": -218,
+    "y": 20,
+    "definition": "bricolage_4"
+  },
+  "bricolage_5": {
+    "x": -218,
+    "y": 60,
+    "definition": "bricolage_5"
+  },
+  "bricolage_6": {
+    "x": -182,
+    "y": 20,
+    "definition": "bricolage_6"
+  },
+  "bricolage_7": {
+    "x": -182,
+    "y": 60,
+    "definition": "bricolage_7"
+  },
+  "bricolage_8": {
+    "x": -200,
+    "y": 100,
+    "definition": "bricolage_8"
+  },
+  "medecine_1": {
+    "x": -120,
+    "y": -100,
+    "definition": "medecine_1",
+    "root": true
+  },
+  "medecine_2": {
+    "x": -120,
+    "y": -60,
+    "definition": "medecine_2"
+  },
+  "medecine_3": {
+    "x": -120,
+    "y": -20,
+    "definition": "medecine_3"
+  },
+  "medecine_4": {
+    "x": -138,
+    "y": 20,
+    "definition": "medecine_4"
+  },
+  "medecine_5": {
+    "x": -138,
+    "y": 60,
+    "definition": "medecine_5"
+  },
+  "medecine_6": {
+    "x": -102,
+    "y": 20,
+    "definition": "medecine_6"
+  },
+  "medecine_7": {
+    "x": -102,
+    "y": 60,
+    "definition": "medecine_7"
+  },
+  "medecine_8": {
+    "x": -120,
+    "y": 100,
+    "definition": "medecine_8"
+  },
+  "tir_1": {
+    "x": -40,
+    "y": -100,
+    "definition": "tir_1",
+    "root": true
+  },
+  "tir_2": {
+    "x": -40,
+    "y": -60,
+    "definition": "tir_2"
+  },
+  "tir_3": {
+    "x": -40,
+    "y": -20,
+    "definition": "tir_3"
+  },
+  "tir_4": {
+    "x": -58,
+    "y": 20,
+    "definition": "tir_4"
+  },
+  "tir_5": {
+    "x": -58,
+    "y": 60,
+    "definition": "tir_5"
+  },
+  "tir_6": {
+    "x": -22,
+    "y": 20,
+    "definition": "tir_6"
+  },
+  "tir_7": {
+    "x": -22,
+    "y": 60,
+    "definition": "tir_7"
+  },
+  "tir_8": {
+    "x": -40,
+    "y": 100,
+    "definition": "tir_8"
+  },
+  "eclaireur_1": {
+    "x": 40,
+    "y": -100,
+    "definition": "eclaireur_1",
+    "root": true
+  },
+  "eclaireur_2": {
+    "x": 40,
+    "y": -60,
+    "definition": "eclaireur_2"
+  },
+  "eclaireur_3": {
+    "x": 40,
+    "y": -20,
+    "definition": "eclaireur_3"
+  },
+  "eclaireur_4": {
+    "x": 22,
+    "y": 20,
+    "definition": "eclaireur_4"
+  },
+  "eclaireur_5": {
+    "x": 22,
+    "y": 60,
+    "definition": "eclaireur_5"
+  },
+  "eclaireur_6": {
+    "x": 58,
+    "y": 20,
+    "definition": "eclaireur_6"
+  },
+  "eclaireur_7": {
+    "x": 58,
+    "y": 60,
+    "definition": "eclaireur_7"
+  },
+  "eclaireur_8": {
+    "x": 40,
+    "y": 100,
+    "definition": "eclaireur_8"
+  },
+  "debrouille_1": {
+    "x": 120,
+    "y": -100,
+    "definition": "debrouille_1",
+    "root": true
+  },
+  "debrouille_2": {
+    "x": 120,
+    "y": -60,
+    "definition": "debrouille_2"
+  },
+  "debrouille_3": {
+    "x": 120,
+    "y": -20,
+    "definition": "debrouille_3"
+  },
+  "debrouille_4": {
+    "x": 102,
+    "y": 20,
+    "definition": "debrouille_4"
+  },
+  "debrouille_5": {
+    "x": 102,
+    "y": 60,
+    "definition": "debrouille_5"
+  },
+  "debrouille_6": {
+    "x": 138,
+    "y": 20,
+    "definition": "debrouille_6"
+  },
+  "debrouille_7": {
+    "x": 138,
+    "y": 60,
+    "definition": "debrouille_7"
+  },
+  "debrouille_8": {
+    "x": 120,
+    "y": 100,
+    "definition": "debrouille_8"
+  },
+  "refuge_1": {
+    "x": 200,
+    "y": -100,
+    "definition": "refuge_1",
+    "root": true
+  },
+  "refuge_2": {
+    "x": 200,
+    "y": -60,
+    "definition": "refuge_2"
+  },
+  "refuge_3": {
+    "x": 200,
+    "y": -20,
+    "definition": "refuge_3"
+  },
+  "refuge_4": {
+    "x": 182,
+    "y": 20,
+    "definition": "refuge_4"
+  },
+  "refuge_5": {
+    "x": 182,
+    "y": 60,
+    "definition": "refuge_5"
+  },
+  "refuge_6": {
+    "x": 218,
+    "y": 20,
+    "definition": "refuge_6"
+  },
+  "refuge_7": {
+    "x": 218,
+    "y": 60,
+    "definition": "refuge_7"
+  },
+  "refuge_8": {
+    "x": 200,
+    "y": 100,
+    "definition": "refuge_8"
+  }
 }
