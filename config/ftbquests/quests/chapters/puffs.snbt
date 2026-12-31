@@ -298,14 +298,18 @@
 			}
 			id: "4F4D0FCC196D01B4"
 			min_required_dependencies: 5
-			rewards: [{
-				id: "1CA3523AC36E8C99"
-				item: {
-					count: 1
-					id: "atheria:chocolat_dubai"
+			rewards: [
+				{
+					command: "/atheria_recompense donner {p} canon 4F4D0FCC196D01B4"
+					icon: {
+						id: "create:potato_cannon"
+					}
+					id: "72FA6FCE3AD55F91"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
-				type: "item"
-			}]
+			]
 			shape: "rsquare"
 			size: 1.0d
 			tasks: [{
@@ -333,15 +337,27 @@
 				id: "atheria:puff_10"
 			}
 			id: "2BA5D82C7C0DC1C4"
-			rewards: [{
-				command: "/tag {p} add titre_boss_de_fin"
-				feedback_message: "Titre « Vrai boss de fin »"
-				id: "0BA33E910A44F59C"
-				permission_level: 2
-				silent: true
-				auto: "invisible"
-				type: "command"
-			}]
+			rewards: [
+				{
+					command: "/atheria_recompense donner {p} vip 2BA5D82C7C0DC1C4"
+					icon: {
+						id: "atheria:carte_vip"
+					}
+					id: "3ED257FF319D42C7"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					command: "/tag {p} add titre_boss_de_fin"
+					feedback_message: "Titre « Vrai boss de fin »"
+					id: "0BA33E910A44F59C"
+					permission_level: 2
+					silent: true
+					auto: "invisible"
+					type: "command"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{

@@ -928,46 +928,48 @@
 			id: "787E9EDF134DE7C1"
 			rewards: [
 				{
-					id: "09B9E21B23B021DE"
-					item: {
-						count: 1
-						id: "sophisticatedbackpacks:gold_backpack"
+					command: "/atheria_recompense donner {p} indestructible 787E9EDF134DE7C1"
+					icon: {
+						id: "sophisticatedbackpacks:everlasting_upgrade"
 					}
-					type: "item"
-				}
-				{
-					command: "/scoreboard players add {p} aura_coconi 2"
-					feedback_message: "+2 aura Coconi"
-					id: "2F3C92647729C2D6"
+					id: "41F190161F6164A3"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
 				{
-					count: 20
-					id: "1266E76A4291E5B2"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:9mm"
+						command: "/scoreboard players add {p} aura_coconi 2"
+						feedback_message: "+2 aura Coconi"
+						id: "2F3C92647729C2D6"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
+				{
+						count: 20
+						id: "1266E76A4291E5B2"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:9mm"
+								}
+								"minecraft:max_stack_size": 60
 							}
-							"minecraft:max_stack_size": 60
+							count: 1
+							id: "tacz:ammo"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					command: "/tag {p} add titre_main_character"
-					feedback_message: "Titre « Main character »"
-					id: "378176FC4488079F"
-					permission_level: 2
-					silent: true
-					auto: "invisible"
-					type: "command"
-				}
+						command: "/tag {p} add titre_main_character"
+						feedback_message: "Titre « Main character »"
+						id: "378176FC4488079F"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			shape: "gear"
 			size: 1.5d

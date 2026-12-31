@@ -142,31 +142,41 @@
 			id: "1E527FF9160EF7A4"
 			rewards: [
 				{
-					count: 14
-					id: "75F02487C29D40EF"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} main 1E527FF9160EF7A4"
+					icon: {
+						id: "create:extendo_grip"
 					}
-					type: "item"
-				}
-				{
-					id: "796EDF303A61282C"
-					item: {
-						count: 1
-						id: "create:wrench"
-					}
-					type: "item"
-				}
-				{
-					command: "/puffish_skills experience add {p} puffish_skills:survivant 60"
-					feedback_message: "+60 expérience Survivant"
-					id: "3B5F45AED4432B32"
+					id: "594526927963D8A4"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
+				{
+						count: 14
+						id: "75F02487C29D40EF"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
+					}
+				{
+						id: "796EDF303A61282C"
+						item: {
+							count: 1
+							id: "create:wrench"
+						}
+						type: "item"
+					}
+				{
+						command: "/puffish_skills experience add {p} puffish_skills:survivant 60"
+						feedback_message: "+60 expérience Survivant"
+						id: "3B5F45AED4432B32"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			shape: "square"
 			size: 1.5d
@@ -282,31 +292,41 @@
 			id: "2A4ABF0BC32D81C6"
 			rewards: [
 				{
-					count: 16
-					id: "5F89D41E1C2AC505"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} casquette 2A4ABF0BC32D81C6"
+					icon: {
+						id: "railways:red_conductor_cap"
 					}
-					type: "item"
-				}
-				{
-					id: "6D2C8774568B7152"
-					item: {
-						count: 1
-						id: "atheria:bidon_essence"
-					}
-					type: "item"
-				}
-				{
-					command: "/puffish_skills experience add {p} puffish_skills:survivant 70"
-					feedback_message: "+70 expérience Survivant"
-					id: "396A149CB6340E6B"
+					id: "438EE9E1C3124BC7"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
+				{
+						count: 16
+						id: "5F89D41E1C2AC505"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
+					}
+				{
+						id: "6D2C8774568B7152"
+						item: {
+							count: 1
+							id: "atheria:bidon_essence"
+						}
+						type: "item"
+					}
+				{
+						command: "/puffish_skills experience add {p} puffish_skills:survivant 70"
+						feedback_message: "+70 expérience Survivant"
+						id: "396A149CB6340E6B"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			shape: "square"
 			size: 1.5d
@@ -418,32 +438,42 @@
 			id: "6D49C9D8A6202E8E"
 			rewards: [
 				{
-					count: 14
-					id: "7A0F30D597019206"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} chakram 6D49C9D8A6202E8E"
+					icon: {
+						id: "spore:boomerang"
 					}
-					type: "item"
-				}
-				{
-					count: 4
-					id: "72F875A64323591E"
-					item: {
-						count: 1
-						id: "minecraft:gunpowder"
-					}
-					type: "item"
-				}
-				{
-					command: "/puffish_skills experience add {p} puffish_skills:survivant 60"
-					feedback_message: "+60 expérience Survivant"
-					id: "4A6A45B5246E15DE"
+					id: "340DD9BF75C943FD"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
+				{
+						count: 14
+						id: "7A0F30D597019206"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
+					}
+				{
+						count: 4
+						id: "72F875A64323591E"
+						item: {
+							count: 1
+							id: "minecraft:gunpowder"
+						}
+						type: "item"
+					}
+				{
+						command: "/puffish_skills experience add {p} puffish_skills:survivant 60"
+						feedback_message: "+60 expérience Survivant"
+						id: "4A6A45B5246E15DE"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			shape: "square"
 			size: 1.5d
@@ -558,31 +588,41 @@
 			id: "547E7E073EA5FDCB"
 			rewards: [
 				{
-					count: 14
-					id: "75EDB2047C6A0E2A"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} symetrie 547E7E073EA5FDCB"
+					icon: {
+						id: "create:wand_of_symmetry"
 					}
-					type: "item"
-				}
-				{
-					id: "3DC26D9BA35070DC"
-					item: {
-						count: 1
-						id: "sophisticatedbackpacks:feeding_upgrade"
-					}
-					type: "item"
-				}
-				{
-					command: "/puffish_skills experience add {p} puffish_skills:survivant 60"
-					feedback_message: "+60 expérience Survivant"
-					id: "592F3F2344D0A426"
+					id: "202BFDAE1104E79B"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
+				{
+						count: 14
+						id: "75EDB2047C6A0E2A"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
+					}
+				{
+						id: "3DC26D9BA35070DC"
+						item: {
+							count: 1
+							id: "sophisticatedbackpacks:feeding_upgrade"
+						}
+						type: "item"
+					}
+				{
+						command: "/puffish_skills experience add {p} puffish_skills:survivant 60"
+						feedback_message: "+60 expérience Survivant"
+						id: "592F3F2344D0A426"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			shape: "square"
 			size: 1.5d

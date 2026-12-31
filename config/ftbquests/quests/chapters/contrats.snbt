@@ -40,15 +40,27 @@
 			}
 			id: "7E03AF848893C5CB"
 			repeat_cooldown: 86400
-			rewards: [{
-				count: 4
-				id: "500C5FD60F16CEC8"
-				item: {
-					count: 1
-					id: "atheria:bon_caf"
+			rewards: [
+				{
+					command: "/atheria_recompense contrat {p} paf 7E03AF848893C5CB"
+					icon: {
+						id: "minecraft:writable_book"
+					}
+					id: "4C861982C1396E09"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
-				type: "item"
-			}]
+				{
+					count: 4
+					id: "500C5FD60F16CEC8"
+					item: {
+						count: 1
+						id: "atheria:bon_caf"
+					}
+					type: "item"
+				}
+			]
 			tasks: [{
 				entity: "spore:inf_human"
 				entityTypeTag: "atheria:infectes"
@@ -64,15 +76,27 @@
 			dependencies: ["198383BA4980A89C"]
 			id: "5464959C921AFD8B"
 			repeat_cooldown: 86400
-			rewards: [{
-				count: 5
-				id: "384DD9127AC257CA"
-				item: {
-					count: 1
-					id: "atheria:bon_caf"
+			rewards: [
+				{
+					command: "/atheria_recompense contrat {p} paf 5464959C921AFD8B"
+					icon: {
+						id: "minecraft:writable_book"
+					}
+					id: "6AC2C762B34DC0CF"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
-				type: "item"
-			}]
+				{
+					count: 5
+					id: "384DD9127AC257CA"
+					item: {
+						count: 1
+						id: "atheria:bon_caf"
+					}
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					consume_items: true
@@ -99,29 +123,39 @@
 			repeat_cooldown: 86400
 			rewards: [
 				{
-					count: 8
-					id: "3457FFBBF3F00407"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense contrat {p} paf 169246CA2C850BAE"
+					icon: {
+						id: "minecraft:writable_book"
 					}
-					type: "item"
+					id: "2F19DB325DB582CD"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 4
-					id: "0F3D633FBA361163"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:9mm"
-							}
-							"minecraft:max_stack_size": 60
+						count: 8
+						id: "3457FFBBF3F00407"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						count: 4
+						id: "0F3D633FBA361163"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:9mm"
+								}
+								"minecraft:max_stack_size": 60
+							}
+							count: 1
+							id: "tacz:ammo"
+						}
+						type: "item"
+					}
 			]
 			tasks: [{
 				consume_items: true
@@ -142,22 +176,32 @@
 			repeat_cooldown: 86400
 			rewards: [
 				{
-					count: 12
-					id: "767E9AB880217661"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense contrat {p} paf 2F9854FF576B63EF"
+					icon: {
+						id: "minecraft:writable_book"
 					}
-					type: "item"
+					id: "5A85D0F29DF3366D"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					id: "163077BDE54FF4EF"
-					item: {
-						count: 1
-						id: "atheria:filtre"
+						count: 12
+						id: "767E9AB880217661"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "163077BDE54FF4EF"
+						item: {
+							count: 1
+							id: "atheria:filtre"
+						}
+						type: "item"
+					}
 			]
 			tasks: [
 				{
@@ -186,23 +230,33 @@
 			repeat_cooldown: 86400
 			rewards: [
 				{
-					count: 6
-					id: "07783A47EBECA4ED"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense contrat {p} paf 74B8662F10F50A49"
+					icon: {
+						id: "minecraft:writable_book"
 					}
-					type: "item"
-				}
-				{
-					command: "/scoreboard players add {p} aura_paf 1"
-					feedback_message: "+1 aura PAF"
-					id: "7C8561EE6CAA4F84"
+					id: "6DD040985E5F3241"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
+				{
+						count: 6
+						id: "07783A47EBECA4ED"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
+					}
+				{
+						command: "/scoreboard players add {p} aura_paf 1"
+						feedback_message: "+1 aura PAF"
+						id: "7C8561EE6CAA4F84"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			tasks: [{
 				icon: { id: "atheria:carte_caf" }
@@ -217,15 +271,27 @@
 			dependencies: ["198383BA4980A89C"]
 			id: "6BB048A372BCD13B"
 			repeat_cooldown: 86400
-			rewards: [{
-				count: 6
-				id: "1EDB757A214925C2"
-				item: {
-					count: 1
-					id: "atheria:bon_caf"
+			rewards: [
+				{
+					command: "/atheria_recompense contrat {p} passeurs 6BB048A372BCD13B"
+					icon: {
+						id: "minecraft:writable_book"
+					}
+					id: "467CE1AB7181179D"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
-				type: "item"
-			}]
+				{
+					count: 6
+					id: "1EDB757A214925C2"
+					item: {
+						count: 1
+						id: "atheria:bon_caf"
+					}
+					type: "item"
+				}
+			]
 			tasks: [{
 				consume_items: true
 				id: "0DC2B3BA06F8FFA2"
@@ -240,14 +306,26 @@
 			dependencies: ["198383BA4980A89C"]
 			id: "08AB34A4680249EB"
 			repeat_cooldown: 86400
-			rewards: [{
-				id: "080328D334B75CD9"
-				item: {
-					count: 1
-					id: "atheria:carte_galeries"
+			rewards: [
+				{
+					command: "/atheria_recompense contrat {p} passeurs 08AB34A4680249EB"
+					icon: {
+						id: "minecraft:writable_book"
+					}
+					id: "10D4C3E6DA8D4487"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
-				type: "item"
-			}]
+				{
+					id: "080328D334B75CD9"
+					item: {
+						count: 1
+						id: "atheria:carte_galeries"
+					}
+					type: "item"
+				}
+			]
 			tasks: [{
 				consume_items: true
 				count: 3L
@@ -268,22 +346,32 @@
 			repeat_cooldown: 86400
 			rewards: [
 				{
-					id: "083FF8BB4C7A30F7"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
+					command: "/atheria_recompense contrat {p} passeurs 5931FF58C4E9FC34"
+					icon: {
+						id: "minecraft:writable_book"
 					}
-					type: "item"
+					id: "4B0E3E111409A88A"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 10
-					id: "23D5530209EE45A3"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+						id: "083FF8BB4C7A30F7"
+						item: {
+							count: 1
+							id: "atheria:trousse_soins"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						count: 10
+						id: "23D5530209EE45A3"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
+					}
 			]
 			tasks: [
 				{
@@ -310,23 +398,33 @@
 			repeat_cooldown: 86400
 			rewards: [
 				{
-					count: 2
-					id: "63A519A354FA84C0"
-					item: {
-						count: 1
-						id: "atheria:filtre"
+					command: "/atheria_recompense contrat {p} passeurs 02FD53E179F59CF8"
+					icon: {
+						id: "minecraft:writable_book"
 					}
-					type: "item"
-				}
-				{
-					command: "/scoreboard players add {p} aura_passeurs 1"
-					feedback_message: "+1 aura Passeurs"
-					id: "5C2984372A165E19"
+					id: "14BE58CFA48A7777"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
+				{
+						count: 2
+						id: "63A519A354FA84C0"
+						item: {
+							count: 1
+							id: "atheria:filtre"
+						}
+						type: "item"
+					}
+				{
+						command: "/scoreboard players add {p} aura_passeurs 1"
+						feedback_message: "+1 aura Passeurs"
+						id: "5C2984372A165E19"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			tasks: [{
 				id: "551033D378555D46"
@@ -341,14 +439,26 @@
 			dependencies: ["198383BA4980A89C"]
 			id: "6528AA8A23B323FD"
 			repeat_cooldown: 86400
-			rewards: [{
-				id: "3CAA7C6CF46D66A1"
-				item: {
-					count: 1
-					id: "atheria:trousse_soins"
+			rewards: [
+				{
+					command: "/atheria_recompense contrat {p} goblini 6528AA8A23B323FD"
+					icon: {
+						id: "minecraft:writable_book"
+					}
+					id: "35FD102B16130B39"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
-				type: "item"
-			}]
+				{
+					id: "3CAA7C6CF46D66A1"
+					item: {
+						count: 1
+						id: "atheria:trousse_soins"
+					}
+					type: "item"
+				}
+			]
 			tasks: [{
 				consume_items: true
 				count: 3L
@@ -364,21 +474,33 @@
 			dependencies: ["198383BA4980A89C"]
 			id: "3C40C31AB1E80AC4"
 			repeat_cooldown: 86400
-			rewards: [{
-				count: 6
-				id: "5A73CD76EA488356"
-				item: {
-					components: {
-						"minecraft:custom_data": {
-							AmmoId: "tacz:9mm"
-						}
-						"minecraft:max_stack_size": 60
+			rewards: [
+				{
+					command: "/atheria_recompense contrat {p} goblini 3C40C31AB1E80AC4"
+					icon: {
+						id: "minecraft:writable_book"
 					}
-					count: 1
-					id: "tacz:ammo"
+					id: "7793741AE39149FF"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
-				type: "item"
-			}]
+				{
+					count: 6
+					id: "5A73CD76EA488356"
+					item: {
+						components: {
+							"minecraft:custom_data": {
+								AmmoId: "tacz:9mm"
+							}
+							"minecraft:max_stack_size": 60
+						}
+						count: 1
+						id: "tacz:ammo"
+					}
+					type: "item"
+				}
+			]
 			tasks: [{
 				consume_items: true
 				count: 3L
@@ -396,27 +518,37 @@
 			repeat_cooldown: 86400
 			rewards: [
 				{
-					id: "695CA239F97551A6"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AttachmentId: "tacz:sight_t1"
-							}
-						}
-						count: 1
-						id: "tacz:attachment"
+					command: "/atheria_recompense contrat {p} goblini 3B1225CAB934ED7F"
+					icon: {
+						id: "minecraft:writable_book"
 					}
-					type: "item"
-				}
-				{
-					command: "/scoreboard players add {p} aura_goblini 2"
-					feedback_message: "+2 aura Goblini"
-					id: "0438439D8E20A2BC"
+					id: "2B58783BED5DC7E3"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
+				{
+						id: "695CA239F97551A6"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AttachmentId: "tacz:sight_t1"
+								}
+							}
+							count: 1
+							id: "tacz:attachment"
+						}
+						type: "item"
+					}
+				{
+						command: "/scoreboard players add {p} aura_goblini 2"
+						feedback_message: "+2 aura Goblini"
+						id: "0438439D8E20A2BC"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			tasks: [{
 				consume_items: true
@@ -435,22 +567,32 @@
 			repeat_cooldown: 86400
 			rewards: [
 				{
-					id: "440D0512E67CF9B9"
-					item: {
-						count: 1
-						id: "atheria:filtre"
+					command: "/atheria_recompense contrat {p} goblini 2FAA785EC522BB9F"
+					icon: {
+						id: "minecraft:writable_book"
 					}
-					type: "item"
-				}
-				{
-					command: "/scoreboard players add {p} aura_goblini 1"
-					feedback_message: "+1 aura Goblini"
-					id: "5C40385AAB938801"
+					id: "7E0B20ECEE62D1F2"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
+				{
+						id: "440D0512E67CF9B9"
+						item: {
+							count: 1
+							id: "atheria:filtre"
+						}
+						type: "item"
+					}
+				{
+						command: "/scoreboard players add {p} aura_goblini 1"
+						feedback_message: "+1 aura Goblini"
+						id: "5C40385AAB938801"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			tasks: [
 				{
@@ -477,22 +619,32 @@
 			repeat_cooldown: 86400
 			rewards: [
 				{
-					id: "2940758AE19A111E"
-					item: {
-						count: 1
-						id: "atheria:ration_luxe"
+					command: "/atheria_recompense contrat {p} coconi 72FB21199FC13CF3"
+					icon: {
+						id: "minecraft:writable_book"
 					}
-					type: "item"
+					id: "1BCA62383BF2FF97"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 3
-					id: "090B98C4A37FACB6"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+						id: "2940758AE19A111E"
+						item: {
+							count: 1
+							id: "atheria:ration_luxe"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						count: 3
+						id: "090B98C4A37FACB6"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
+					}
 			]
 			tasks: [{
 				consume_items: true
@@ -511,22 +663,32 @@
 			repeat_cooldown: 86400
 			rewards: [
 				{
-					id: "2F589E2AB113E493"
-					item: {
-						count: 1
-						id: "comforts:hammock_white"
+					command: "/atheria_recompense contrat {p} coconi 33839575D172772F"
+					icon: {
+						id: "minecraft:writable_book"
 					}
-					type: "item"
+					id: "74DD905E4C3AEDD3"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 4
-					id: "1314543101557F5B"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+						id: "2F589E2AB113E493"
+						item: {
+							count: 1
+							id: "comforts:hammock_white"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						count: 4
+						id: "1314543101557F5B"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
+					}
 			]
 			tasks: [
 				{
@@ -557,46 +719,56 @@
 			repeat_cooldown: 86400
 			rewards: [
 				{
-					count: 8
-					id: "447C98A8EDD6F935"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense contrat {p} coconi 1F5823566C34A9AC"
+					icon: {
+						id: "minecraft:writable_book"
 					}
-					type: "item"
+					id: "1F9CD2A822395B57"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 2
-					id: "6D70CD5D998219CE"
-					item: {
-						count: 1
-						id: "firstaid:plaster"
-					}
-					type: "item"
-				}
-				{
-					id: "5D559550AAC43B6D"
-					item: {
-						count: 1
-						id: "atheria:filtre"
-					}
-					type: "item"
-				}
-				{
-					count: 8
-					id: "50F20928FD292431"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:9mm"
-							}
-							"minecraft:max_stack_size": 60
+						count: 8
+						id: "447C98A8EDD6F935"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						count: 2
+						id: "6D70CD5D998219CE"
+						item: {
+							count: 1
+							id: "firstaid:plaster"
+						}
+						type: "item"
+					}
+				{
+						id: "5D559550AAC43B6D"
+						item: {
+							count: 1
+							id: "atheria:filtre"
+						}
+						type: "item"
+					}
+				{
+						count: 8
+						id: "50F20928FD292431"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:9mm"
+								}
+								"minecraft:max_stack_size": 60
+							}
+							count: 1
+							id: "tacz:ammo"
+						}
+						type: "item"
+					}
 			]
 			tasks: [{
 				id: "6D02D1FE11FDAA2B"
@@ -614,21 +786,33 @@
 			}
 			id: "530D756B2A42811C"
 			repeat_cooldown: 86400
-			rewards: [{
-				count: 10
-				id: "059ACD8A786AAC92"
-				item: {
-					components: {
-						"minecraft:custom_data": {
-							AmmoId: "tacz:9mm"
-						}
-						"minecraft:max_stack_size": 60
+			rewards: [
+				{
+					command: "/atheria_recompense contrat {p} coconi 530D756B2A42811C"
+					icon: {
+						id: "minecraft:writable_book"
 					}
-					count: 1
-					id: "tacz:ammo"
+					id: "412D98E450194769"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
-				type: "item"
-			}]
+				{
+					count: 10
+					id: "059ACD8A786AAC92"
+					item: {
+						components: {
+							"minecraft:custom_data": {
+								AmmoId: "tacz:9mm"
+							}
+							"minecraft:max_stack_size": 60
+						}
+						count: 1
+						id: "tacz:ammo"
+					}
+					type: "item"
+				}
+			]
 			tasks: [{
 				icon: { id: "minecraft:red_candle" }
 				id: "411156B0A96AEA0A"
@@ -642,14 +826,26 @@
 			dependencies: ["198383BA4980A89C"]
 			id: "4C75AB13420AF448"
 			repeat_cooldown: 86400
-			rewards: [{
-				id: "1431A8E4C346564F"
-				item: {
-					count: 1
-					id: "atheria:filet"
+			rewards: [
+				{
+					command: "/atheria_recompense contrat {p} sud 4C75AB13420AF448"
+					icon: {
+						id: "minecraft:writable_book"
+					}
+					id: "291DC1875F4BAC78"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
-				type: "item"
-			}]
+				{
+					id: "1431A8E4C346564F"
+					item: {
+						count: 1
+						id: "atheria:filet"
+					}
+					type: "item"
+				}
+			]
 			tasks: [{
 				consume_items: true
 				count: 16L
@@ -667,23 +863,33 @@
 			repeat_cooldown: 86400
 			rewards: [
 				{
-					count: 4
-					id: "29F8BF35E2267F3D"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense contrat {p} sud 4B521FC68BCA97BA"
+					icon: {
+						id: "minecraft:writable_book"
 					}
-					type: "item"
-				}
-				{
-					command: "/tag {p} add traversee_sud"
-					feedback_message: "Traversée gratuite vers Petite-Terre"
-					id: "290122D8C60B0A99"
+					id: "2DDC7790627DBA54"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
+				{
+						count: 4
+						id: "29F8BF35E2267F3D"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
+					}
+				{
+						command: "/tag {p} add traversee_sud"
+						feedback_message: "Traversée gratuite vers Petite-Terre"
+						id: "290122D8C60B0A99"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			tasks: [{
 				consume_items: true
@@ -705,22 +911,32 @@
 			repeat_cooldown: 86400
 			rewards: [
 				{
-					id: "69F7E407B499B308"
-					item: {
-						count: 1
-						id: "minecraft:map"
+					command: "/atheria_recompense contrat {p} sud 0135CFCB1695CDDC"
+					icon: {
+						id: "minecraft:writable_book"
 					}
-					type: "item"
-				}
-				{
-					command: "/scoreboard players add {p} aura_sud 1"
-					feedback_message: "+1 aura Pêcheurs du Sud"
-					id: "74984FBF3BC23EB7"
+					id: "7D77AECCDBBF8ED4"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
+				{
+						id: "69F7E407B499B308"
+						item: {
+							count: 1
+							id: "minecraft:map"
+						}
+						type: "item"
+					}
+				{
+						command: "/scoreboard players add {p} aura_sud 1"
+						feedback_message: "+1 aura Pêcheurs du Sud"
+						id: "74984FBF3BC23EB7"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			tasks: [
 				{
@@ -742,14 +958,26 @@
 			dependencies: ["198383BA4980A89C"]
 			id: "71F7504161C7E82A"
 			repeat_cooldown: 86400
-			rewards: [{
-				id: "37E31E9A751BAF7C"
-				item: {
-					count: 1
-					id: "atheria:decoction_fundi"
+			rewards: [
+				{
+					command: "/atheria_recompense contrat {p} enfants 71F7504161C7E82A"
+					icon: {
+						id: "minecraft:writable_book"
+					}
+					id: "600D4F5D11A909A8"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
-				type: "item"
-			}]
+				{
+					id: "37E31E9A751BAF7C"
+					item: {
+						count: 1
+						id: "atheria:decoction_fundi"
+					}
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					consume_items: true
@@ -777,15 +1005,27 @@
 			}
 			id: "1B7BCCB2A515AC8B"
 			repeat_cooldown: 86400
-			rewards: [{
-				count: 2
-				id: "4899791B935D1E73"
-				item: {
-					count: 1
-					id: "atheria:cendre_grise"
+			rewards: [
+				{
+					command: "/atheria_recompense contrat {p} enfants 1B7BCCB2A515AC8B"
+					icon: {
+						id: "minecraft:writable_book"
+					}
+					id: "6EFB3C7F4BDF62B5"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
-				type: "item"
-			}]
+				{
+					count: 2
+					id: "4899791B935D1E73"
+					item: {
+						count: 1
+						id: "atheria:cendre_grise"
+					}
+					type: "item"
+				}
+			]
 			tasks: [{
 				icon: { id: "atheria:cendre_grise" }
 				id: "278C7E17079F26FA"
@@ -804,23 +1044,33 @@
 			repeat_cooldown: 86400
 			rewards: [
 				{
-					count: 2
-					id: "204EEA850D78F9E0"
-					item: {
-						count: 1
-						id: "atheria:filtre"
+					command: "/atheria_recompense contrat {p} enfants 235D32D61E99382B"
+					icon: {
+						id: "minecraft:writable_book"
 					}
-					type: "item"
-				}
-				{
-					command: "/scoreboard players add {p} aura_enfants 1"
-					feedback_message: "+1 aura Enfants du Choléra"
-					id: "37F262873072280F"
+					id: "523AA672FC9AE81C"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
+				{
+						count: 2
+						id: "204EEA850D78F9E0"
+						item: {
+							count: 1
+							id: "atheria:filtre"
+						}
+						type: "item"
+					}
+				{
+						command: "/scoreboard players add {p} aura_enfants 1"
+						feedback_message: "+1 aura Enfants du Choléra"
+						id: "37F262873072280F"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			tasks: [{
 				icon: { id: "atheria:cendre_grise" }
@@ -840,22 +1090,32 @@
 			repeat_cooldown: 86400
 			rewards: [
 				{
-					id: "40ABCD2D921991C6"
-					item: {
-						count: 1
-						id: "minecraft:map"
+					command: "/atheria_recompense contrat {p} coupeurs 2828D1DFBBCE36E2"
+					icon: {
+						id: "minecraft:writable_book"
 					}
-					type: "item"
+					id: "3D6B22C5CF8C6618"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 4
-					id: "133E8E764EC8CFD4"
-					item: {
-						count: 1
-						id: "atheria:fusee_eclairante"
+						id: "40ABCD2D921991C6"
+						item: {
+							count: 1
+							id: "minecraft:map"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						count: 4
+						id: "133E8E764EC8CFD4"
+						item: {
+							count: 1
+							id: "atheria:fusee_eclairante"
+						}
+						type: "item"
+					}
 			]
 			tasks: [
 				{
@@ -884,29 +1144,39 @@
 			repeat_cooldown: 86400
 			rewards: [
 				{
-					count: 6
-					id: "4F58B65FD4A06BB0"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense contrat {p} coupeurs 52F9B582C3C0403B"
+					icon: {
+						id: "minecraft:writable_book"
 					}
-					type: "item"
+					id: "3B769AD285EEAC47"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 6
-					id: "5030369B00911B69"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:9mm"
-							}
-							"minecraft:max_stack_size": 60
+						count: 6
+						id: "4F58B65FD4A06BB0"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						count: 6
+						id: "5030369B00911B69"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:9mm"
+								}
+								"minecraft:max_stack_size": 60
+							}
+							count: 1
+							id: "tacz:ammo"
+						}
+						type: "item"
+					}
 			]
 			tasks: [
 				{
@@ -933,15 +1203,27 @@
 			}
 			id: "21A3B8B8B0D6D0E6"
 			repeat_cooldown: 86400
-			rewards: [{
-				count: 8
-				id: "0CE04714A160D53B"
-				item: {
-					count: 1
-					id: "atheria:bon_caf"
+			rewards: [
+				{
+					command: "/atheria_recompense contrat {p} coupeurs 21A3B8B8B0D6D0E6"
+					icon: {
+						id: "minecraft:writable_book"
+					}
+					id: "531A74421356839D"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
-				type: "item"
-			}]
+				{
+					count: 8
+					id: "0CE04714A160D53B"
+					item: {
+						count: 1
+						id: "atheria:bon_caf"
+					}
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "08E1C00AF3183B5F"

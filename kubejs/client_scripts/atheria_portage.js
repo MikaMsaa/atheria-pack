@@ -264,3 +264,13 @@ try {
   NativeEvents.onEvent('com.alrex.parcool.api.action.ParCoolActionEvent$TryToStart', event => atheriaPortageParcool(event))
   NativeEvents.onEvent('com.alrex.parcool.api.action.ParCoolActionEvent$TryToContinue', event => atheriaPortageParcool(event))
 } catch (e) { console.warn('[Atheria portage] ParCool absent : ' + e) }
+
+// à terre, le serveur refuse le tir et la recharge : l'arme ne doit pas non plus faire semblant chez le joueur
+function atheriaTerreArme(p, event) {
+  try {
+    if (!p || !p.isPlayer() || !p.level.isClientSide() || !PORTAGE_VISEE.FA) return
+    var m = PORTAGE_VISEE.FA.getExistingDamageModel(p)
+    if (m != null && m.isUnconscious()) event.setCanceled(true)
+  } catch (x) { }
+}
+;['GunShootEvent', 'GunFireEvent', 'GunMeleeEvent', 'GunReloadEvent'].forEach(n => { try { NativeEvents.onEvent('com.tacz.guns.api.event.common.' + n, event => atheriaTerreArme(n == 'GunReloadEvent' ? event.getEntity() : event.getShooter(), event)) } catch (x) { } })

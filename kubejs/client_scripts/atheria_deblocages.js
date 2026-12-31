@@ -12,7 +12,7 @@ var PAL_ARMES = {
   4: ['hk_mp5a5', 'ump45', 'deagle', 'timeless50', 'lonetrail', 'b93r'],
   8: ['ak47', 'm16a1', 'm16a4', 'type_81', 'aug', 'qbz_95', 'scar_l', 'p90'],
   11: ['m1014', 'fn_fal', 'hk_g3', 'g36k', 'qbz_191', 'hk416d', 'm700', 'vector45'],
-  15: ['mk14', 'spr15hb', 'deagle_golden'],
+  15: ['mk14', 'spr15hb'],
   18: ['scar_h', 'spas_12', 'taurus500']
 }
 var PAL_OBJETS = {
@@ -23,15 +23,35 @@ var PAL_OBJETS = {
 }
 // objets sans recette -> ce qui s'affiche après « Pas de recette : » (ceux cachés de JEI ne sont pas repris)
 var DEB_SANS = {
+  'tacz:muzzle_silencer_mirage': 'récompense unique (10 contrats des Passeurs).',
+  'tacz:scope_mk5hd': 'récompense unique (10 contrats des Goblini).',
+  'minecraft:wolf_armor': 'récompense unique (10 contrats de Coconi).',
+  'spore:bile_blaster': 'récompense unique (10 contrats des Enfants du Choléra).',
+  'lrtactical:flash_shield': 'récompense unique (10 contrats de la PAF).',
+  'create:wand_of_symmetry': 'récompense unique (métier).',
+  'spore:boomerang': 'récompense unique (métier).',
+  'railways:red_conductor_cap': 'récompense unique (métier).',
+  'create:extendo_grip': 'récompense unique (métier).',
+  'create:netherite_backtank': 'récompense unique (quête de survie « plongée »).',
+  'thirstcanteen:dragon_bottle': 'récompense unique (quête de survie « eau potable »).',
+  'spore:acidic_assassin': 'récompense unique (chapitre 3).',
+  'sophisticatedbackpacks:everlasting_upgrade': 'récompense unique (chapitre 2).',
+  'parcool:grappling_hook': 'récompense unique (13 lieux explorés).',
+  'explorerscompass:explorerscompass': 'récompense unique (8 lieux explorés).',
+  'naturescompass:naturescompass': 'récompense unique (4 lieux explorés).',
+  'atheria:carte_vip': 'récompense unique (10 Puffs trouvées).',
+  'create:potato_cannon': 'récompense unique (5 Puffs trouvées).',
+  'mts:svmp.valkyriespiderhred': 'récompense unique (40 archives lues).',
+  'tacz:deagle_golden': 'récompense unique (30 archives lues).',
+  'sophisticatedbackpacks:inception_upgrade': 'récompense unique (20 archives lues).',
+  'sophisticatedbackpacks:netherite_backpack': 'récompense unique (10 archives lues).',
   'tacz:sks_tactical': 'récompense du chapitre 3.',
   'tacz:m4a1': 'récompense du chapitre 4 (choix de la PAF).',
   'tacz:hk_mk23': 'récompense du chapitre 5.',
   'tacz:scope_acog_ta31': 'récompense du chapitre 3.',
   'tacz:muzzle_silencer_knight_qd': 'récompense des chapitres 1 et 5.',
-  'sophisticatedbackpacks:gold_backpack': 'récompense du chapitre 2.',
-  'sophisticatedbackpacks:diamond_backpack': 'récompense du chapitre 3.',
-  'explorerscompass:explorerscompass': 'récompense de quêtes (exploration, chapitres 4 et 5).',
-  'sophisticatedbackpacks:netherite_backpack': 'introuvable sur l\'île.',
+  'sophisticatedbackpacks:gold_backpack': 'introuvable sur l\'île.',
+  'sophisticatedbackpacks:diamond_backpack': 'très rare, jamais dans un coffre.',
   'minecraft:enchanting_table': 'les enchantements n\'existent pas sur l\'île.'   // atheria_sans_enchantement.js (serveur)
 }
 ;['minecraft:ender_chest', 'atheria:chocolat_dubai', 'militaristic_armor:stimpack', 'fracturepoint:simple_nvg_goggles', 'atheria:passe_eniy']
