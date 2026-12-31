@@ -37,7 +37,7 @@ NetworkEvents.dataReceived('atheria_hud', event => {
       if (ATHERIA_CHAPITRES != null) ATHERIA_CHAPITRES.recevoir(String(event.data.getString('ids')), String(event.data.getString('courts')), String(event.data.getString('quands')))
       return
     }
-    if (String(event.data.getString('t')) == 'base3d') {
+    if (/^(base|galerie)3d$/.test(String(event.data.getString('t')))) {
       if (ATHERIA_BASE != null) ATHERIA_BASE.recevoir(event.data)
       return
     }
