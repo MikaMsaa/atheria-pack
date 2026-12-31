@@ -40,40 +40,50 @@
 			id: "0E108B5991254185"
 			rewards: [
 				{
-					count: 6
-					id: "0E5CB289851749DF"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} hache 0E108B5991254185"
+					icon: {
+						id: "minecraft:diamond_axe"
 					}
-					type: "item"
+					id: "19499AF0AAE0A0D5"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 2
-					id: "7E12D54A3CE2A68F"
-					item: {
-						count: 1
-						id: "firstaid:plaster"
+						count: 6
+						id: "0E5CB289851749DF"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					count: 2
-					id: "34FEF6812878B599"
-					item: {
-						count: 1
-						id: "atheria:ration"
+						count: 2
+						id: "7E12D54A3CE2A68F"
+						item: {
+							count: 1
+							id: "firstaid:plaster"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					id: "341D4743E34A0172"
-					item: {
-						count: 1
-						id: "atheria:bidon_essence"
+						count: 2
+						id: "34FEF6812878B599"
+						item: {
+							count: 1
+							id: "atheria:ration"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "341D4743E34A0172"
+						item: {
+							count: 1
+							id: "atheria:bidon_essence"
+						}
+						type: "item"
+					}
 			]
 			shape: "square"
 			size: 1.5d
@@ -107,23 +117,33 @@
 			id: "19367FE6D047EFDD"
 			rewards: [
 				{
-					count: 8
-					id: "6EDAD2DFA1320C8B"
-					item: {
-						count: 1
-						id: "farmersdelight:cabbage_seeds"
+					command: "/atheria_recompense donner {p} houe 19367FE6D047EFDD"
+					icon: {
+						id: "minecraft:diamond_hoe"
 					}
-					type: "item"
+					id: "78D95CF9B71DC71C"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 8
-					id: "5D2EBF0C1E2DB42C"
-					item: {
-						count: 1
-						id: "farmersdelight:tomato_seeds"
+						count: 8
+						id: "6EDAD2DFA1320C8B"
+						item: {
+							count: 1
+							id: "farmersdelight:cabbage_seeds"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						count: 8
+						id: "5D2EBF0C1E2DB42C"
+						item: {
+							count: 1
+							id: "farmersdelight:tomato_seeds"
+						}
+						type: "item"
+					}
 			]
 			tasks: [
 				{
@@ -155,30 +175,32 @@
 			id: "23D4C51774CD6BA5"
 			rewards: [
 				{
-					id: "5332F35D34347889"
-					item: {
-						count: 1
-						id: "farmersdelight:cooking_pot"
-					}
-					type: "item"
-				}
-				{
-					id: "23D7BDF90CF657F7"
-					item: {
-						count: 1
+					command: "/atheria_recompense donner {p} poele 23D4C51774CD6BA5"
+					icon: {
 						id: "farmersdelight:skillet"
 					}
-					type: "item"
-				}
-				{
-					command: "/tag {p} add titre_valide_chef"
-					feedback_message: "Titre « Validé par le chef »"
-					id: "4448B78B4F53B674"
+					id: "3B89EA550444DC5C"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
+				{
+						id: "5332F35D34347889"
+						item: {
+							count: 1
+							id: "farmersdelight:cooking_pot"
+						}
+						type: "item"
+					}
+				{
+						command: "/tag {p} add titre_valide_chef"
+						feedback_message: "Titre « Validé par le chef »"
+						id: "4448B78B4F53B674"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			tasks: [
 				{
@@ -215,45 +237,55 @@
 			id: "0630CA63586DD5E1"
 			rewards: [
 				{
-					count: 10
-					id: "7FB0188DC1C641BE"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} gourde 0630CA63586DD5E1"
+					icon: {
+						id: "thirstcanteen:dragon_bottle"
 					}
-					type: "item"
+					id: "5A0B0D02EBF67198"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					id: "457622C72C4AF5AD"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
-					}
-					type: "item"
-				}
-				{
-					id: "6E9CA11002A111E2"
-					item: {
-						count: 1
-						id: "atheria:filtre"
-					}
-					type: "item"
-				}
-				{
-					count: 10
-					id: "253BDDD0E8C7935B"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:9mm"
-							}
-							"minecraft:max_stack_size": 60
+						count: 10
+						id: "7FB0188DC1C641BE"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "457622C72C4AF5AD"
+						item: {
+							count: 1
+							id: "atheria:trousse_soins"
+						}
+						type: "item"
+					}
+				{
+						id: "6E9CA11002A111E2"
+						item: {
+							count: 1
+							id: "atheria:filtre"
+						}
+						type: "item"
+					}
+				{
+						count: 10
+						id: "253BDDD0E8C7935B"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:9mm"
+								}
+								"minecraft:max_stack_size": 60
+							}
+							count: 1
+							id: "tacz:ammo"
+						}
+						type: "item"
+					}
 			]
 			tasks: [{
 				count: 64L
@@ -269,45 +301,55 @@
 			id: "339316617DDAF3D7"
 			rewards: [
 				{
-					count: 10
-					id: "5B3710A846F66BCF"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} masse 339316617DDAF3D7"
+					icon: {
+						id: "trydeas_meleez:sledge_hammer"
 					}
-					type: "item"
+					id: "1958E858A630A7F6"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					id: "58D361BC166EAF67"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
-					}
-					type: "item"
-				}
-				{
-					id: "2C8981F500909759"
-					item: {
-						count: 1
-						id: "atheria:filtre"
-					}
-					type: "item"
-				}
-				{
-					count: 10
-					id: "10045505F7AF9634"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:9mm"
-							}
-							"minecraft:max_stack_size": 60
+						count: 10
+						id: "5B3710A846F66BCF"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "58D361BC166EAF67"
+						item: {
+							count: 1
+							id: "atheria:trousse_soins"
+						}
+						type: "item"
+					}
+				{
+						id: "2C8981F500909759"
+						item: {
+							count: 1
+							id: "atheria:filtre"
+						}
+						type: "item"
+					}
+				{
+						count: 10
+						id: "10045505F7AF9634"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:9mm"
+								}
+								"minecraft:max_stack_size": 60
+							}
+							count: 1
+							id: "tacz:ammo"
+						}
+						type: "item"
+					}
 			]
 			tasks: [
 				{
@@ -397,53 +439,63 @@
 			id: "3427E47E98687ADE"
 			rewards: [
 				{
-					count: 18
-					id: "23911FE159392C7C"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} plongee 3427E47E98687ADE"
+					icon: {
+						id: "create:netherite_backtank"
 					}
-					type: "item"
+					id: "466811D78330D55D"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					id: "4202906D9A7CD99E"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
-					}
-					type: "item"
-				}
-				{
-					id: "39C6AD9BFAA8FC8E"
-					item: {
-						count: 1
-						id: "firstaid:morphine"
-					}
-					type: "item"
-				}
-				{
-					count: 8
-					id: "13452CB5D17ADA40"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:12g"
-							}
-							"minecraft:max_stack_size": 36
+						count: 18
+						id: "23911FE159392C7C"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					id: "6C1C47ECEC460534"
-					item: {
-						count: 1
-						id: "atheria:antifongique"
+						id: "4202906D9A7CD99E"
+						item: {
+							count: 1
+							id: "atheria:trousse_soins"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "39C6AD9BFAA8FC8E"
+						item: {
+							count: 1
+							id: "firstaid:morphine"
+						}
+						type: "item"
+					}
+				{
+						count: 8
+						id: "13452CB5D17ADA40"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:12g"
+								}
+								"minecraft:max_stack_size": 36
+							}
+							count: 1
+							id: "tacz:ammo"
+						}
+						type: "item"
+					}
+				{
+						id: "6C1C47ECEC460534"
+						item: {
+							count: 1
+							id: "atheria:antifongique"
+						}
+						type: "item"
+					}
 			]
 			tasks: [
 				{
@@ -475,53 +527,63 @@
 			id: "75CFCAE56D72C96C"
 			rewards: [
 				{
-					count: 18
-					id: "0E592EE2E012EA17"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} pioche 75CFCAE56D72C96C"
+					icon: {
+						id: "minecraft:diamond_pickaxe"
 					}
-					type: "item"
+					id: "56246A6D0810B37C"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					id: "1CD451E33A865D05"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
-					}
-					type: "item"
-				}
-				{
-					id: "617C8A3313AB982F"
-					item: {
-						count: 1
-						id: "firstaid:morphine"
-					}
-					type: "item"
-				}
-				{
-					count: 8
-					id: "41C276D83D11F7D0"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:12g"
-							}
-							"minecraft:max_stack_size": 36
+						count: 18
+						id: "0E592EE2E012EA17"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					id: "4645BCC0A7111578"
-					item: {
-						count: 1
-						id: "atheria:antifongique"
+						id: "1CD451E33A865D05"
+						item: {
+							count: 1
+							id: "atheria:trousse_soins"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "617C8A3313AB982F"
+						item: {
+							count: 1
+							id: "firstaid:morphine"
+						}
+						type: "item"
+					}
+				{
+						count: 8
+						id: "41C276D83D11F7D0"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:12g"
+								}
+								"minecraft:max_stack_size": 36
+							}
+							count: 1
+							id: "tacz:ammo"
+						}
+						type: "item"
+					}
+				{
+						id: "4645BCC0A7111578"
+						item: {
+							count: 1
+							id: "atheria:antifongique"
+						}
+						type: "item"
+					}
 			]
 			tasks: [
 				{
@@ -547,53 +609,63 @@
 			id: "12D722B612574D8B"
 			rewards: [
 				{
-					count: 18
-					id: "2BDC18439907EE68"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} cor 12D722B612574D8B"
+					icon: {
+						id: "minecraft:goat_horn"
 					}
-					type: "item"
+					id: "29BBC82C63F6483A"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					id: "387182E45B02FBC5"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
-					}
-					type: "item"
-				}
-				{
-					id: "47EC4C62570A8CF2"
-					item: {
-						count: 1
-						id: "firstaid:morphine"
-					}
-					type: "item"
-				}
-				{
-					count: 8
-					id: "47681CA451973472"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:12g"
-							}
-							"minecraft:max_stack_size": 36
+						count: 18
+						id: "2BDC18439907EE68"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					id: "47224BFE76AB8F7E"
-					item: {
-						count: 1
-						id: "atheria:antifongique"
+						id: "387182E45B02FBC5"
+						item: {
+							count: 1
+							id: "atheria:trousse_soins"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "47EC4C62570A8CF2"
+						item: {
+							count: 1
+							id: "firstaid:morphine"
+						}
+						type: "item"
+					}
+				{
+						count: 8
+						id: "47681CA451973472"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:12g"
+								}
+								"minecraft:max_stack_size": 36
+							}
+							count: 1
+							id: "tacz:ammo"
+						}
+						type: "item"
+					}
+				{
+						id: "47224BFE76AB8F7E"
+						item: {
+							count: 1
+							id: "atheria:antifongique"
+						}
+						type: "item"
+					}
 			]
 			tasks: [{
 				icon: { id: "minecraft:iron_sword" }
@@ -608,71 +680,81 @@
 			id: "06CBFE16B7D92AFD"
 			rewards: [
 				{
-					count: 18
-					id: "5E8BC234A538EEC0"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} disque 06CBFE16B7D92AFD"
+					icon: {
+						id: "atheria:disque_atheria"
 					}
-					type: "item"
-				}
-				{
-					id: "15CE9D0599EE4E9D"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
-					}
-					type: "item"
-				}
-				{
-					id: "3F46479F4B8F1359"
-					item: {
-						count: 1
-						id: "firstaid:morphine"
-					}
-					type: "item"
-				}
-				{
-					count: 8
-					id: "255BC652974C14BF"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:12g"
-							}
-							"minecraft:max_stack_size": 36
-						}
-						count: 1
-						id: "tacz:ammo"
-					}
-					type: "item"
-				}
-				{
-					id: "137DCEAE821129E4"
-					item: {
-						count: 1
-						id: "atheria:antifongique"
-					}
-					type: "item"
-				}
-				{
-					count: 10
-					id: "6F76467BAF07369F"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
-					}
-					type: "item"
-				}
-				{
-					command: "/tag {p} add titre_podcasteur"
-					feedback_message: "Titre « Podcasteur de l'apocalypse »"
-					id: "66E8768B4503B4B1"
+					id: "7699179B10C43E29"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
+				{
+						count: 18
+						id: "5E8BC234A538EEC0"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
+					}
+				{
+						id: "15CE9D0599EE4E9D"
+						item: {
+							count: 1
+							id: "atheria:trousse_soins"
+						}
+						type: "item"
+					}
+				{
+						id: "3F46479F4B8F1359"
+						item: {
+							count: 1
+							id: "firstaid:morphine"
+						}
+						type: "item"
+					}
+				{
+						count: 8
+						id: "255BC652974C14BF"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:12g"
+								}
+								"minecraft:max_stack_size": 36
+							}
+							count: 1
+							id: "tacz:ammo"
+						}
+						type: "item"
+					}
+				{
+						id: "137DCEAE821129E4"
+						item: {
+							count: 1
+							id: "atheria:antifongique"
+						}
+						type: "item"
+					}
+				{
+						count: 10
+						id: "6F76467BAF07369F"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
+					}
+				{
+						command: "/tag {p} add titre_podcasteur"
+						feedback_message: "Titre « Podcasteur de l'apocalypse »"
+						id: "66E8768B4503B4B1"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			tasks: [
 				{

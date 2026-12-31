@@ -41,40 +41,50 @@
 			id: "15E6984299E6B50E"
 			rewards: [
 				{
-					count: 6
-					id: "250F612E017764F1"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} trophee_maison 15E6984299E6B50E"
+					icon: {
+						id: "atheria:maison_trophy"
 					}
-					type: "item"
+					id: "554BEB6FF43CE1D2"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 2
-					id: "59DFD9CDC22A0638"
-					item: {
-						count: 1
-						id: "firstaid:plaster"
+						count: 6
+						id: "250F612E017764F1"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					count: 2
-					id: "0037D53CB125DE20"
-					item: {
-						count: 1
-						id: "atheria:ration"
+						count: 2
+						id: "59DFD9CDC22A0638"
+						item: {
+							count: 1
+							id: "firstaid:plaster"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					id: "0C934DC0FF5118DD"
-					item: {
-						count: 1
-						id: "atheria:bidon_essence"
+						count: 2
+						id: "0037D53CB125DE20"
+						item: {
+							count: 1
+							id: "atheria:ration"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "0C934DC0FF5118DD"
+						item: {
+							count: 1
+							id: "atheria:bidon_essence"
+						}
+						type: "item"
+					}
 			]
 			tasks: [{
 				id: "68EC3719197DD0CB"
@@ -93,40 +103,50 @@
 			id: "1DF3376279A363F9"
 			rewards: [
 				{
-					count: 6
-					id: "39CEB1136C7184BE"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} trophee_ferme 1DF3376279A363F9"
+					icon: {
+						id: "atheria:ferme_trophy"
 					}
-					type: "item"
+					id: "25C6B5630BED814D"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 2
-					id: "11A89BC8F28F9155"
-					item: {
-						count: 1
-						id: "firstaid:plaster"
+						count: 6
+						id: "39CEB1136C7184BE"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					count: 2
-					id: "1BA3F30C5C3669E9"
-					item: {
-						count: 1
-						id: "atheria:ration"
+						count: 2
+						id: "11A89BC8F28F9155"
+						item: {
+							count: 1
+							id: "firstaid:plaster"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					id: "7E92FB0EE14289FD"
-					item: {
-						count: 1
-						id: "atheria:bidon_essence"
+						count: 2
+						id: "1BA3F30C5C3669E9"
+						item: {
+							count: 1
+							id: "atheria:ration"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "7E92FB0EE14289FD"
+						item: {
+							count: 1
+							id: "atheria:bidon_essence"
+						}
+						type: "item"
+					}
 			]
 			tasks: [{
 				id: "7403A5F0D491780B"
@@ -145,40 +165,50 @@
 			id: "6C9D815FEFE5DE90"
 			rewards: [
 				{
-					count: 6
-					id: "1235CC4058E400FD"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} trophee_camp 6C9D815FEFE5DE90"
+					icon: {
+						id: "atheria:camp_trophy"
 					}
-					type: "item"
+					id: "31240661C18A005A"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 2
-					id: "043FA9EBD5E0CCD2"
-					item: {
-						count: 1
-						id: "firstaid:plaster"
+						count: 6
+						id: "1235CC4058E400FD"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					count: 2
-					id: "3440DA92E5589623"
-					item: {
-						count: 1
-						id: "atheria:ration"
+						count: 2
+						id: "043FA9EBD5E0CCD2"
+						item: {
+							count: 1
+							id: "firstaid:plaster"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					id: "45567D860862BF98"
-					item: {
-						count: 1
-						id: "atheria:bidon_essence"
+						count: 2
+						id: "3440DA92E5589623"
+						item: {
+							count: 1
+							id: "atheria:ration"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "45567D860862BF98"
+						item: {
+							count: 1
+							id: "atheria:bidon_essence"
+						}
+						type: "item"
+					}
 			]
 			tasks: [{
 				id: "1C84647F702AF3D8"
@@ -197,45 +227,55 @@
 			id: "391774F74BF3BA2A"
 			rewards: [
 				{
-					count: 10
-					id: "78760765591D991D"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} trophee_manoir 391774F74BF3BA2A"
+					icon: {
+						id: "atheria:manoir_trophy"
 					}
-					type: "item"
+					id: "39DF475770E77154"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					id: "5693C7DFD7ED9521"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
-					}
-					type: "item"
-				}
-				{
-					id: "3575D33C8EBA610D"
-					item: {
-						count: 1
-						id: "atheria:filtre"
-					}
-					type: "item"
-				}
-				{
-					count: 10
-					id: "2801A7402278900D"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:9mm"
-							}
-							"minecraft:max_stack_size": 60
+						count: 10
+						id: "78760765591D991D"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "5693C7DFD7ED9521"
+						item: {
+							count: 1
+							id: "atheria:trousse_soins"
+						}
+						type: "item"
+					}
+				{
+						id: "3575D33C8EBA610D"
+						item: {
+							count: 1
+							id: "atheria:filtre"
+						}
+						type: "item"
+					}
+				{
+						count: 10
+						id: "2801A7402278900D"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:9mm"
+								}
+								"minecraft:max_stack_size": 60
+							}
+							count: 1
+							id: "tacz:ammo"
+						}
+						type: "item"
+					}
 			]
 			tasks: [{
 				id: "464A5787DD0D3027"
@@ -254,40 +294,50 @@
 			id: "1E5888F76B1BA361"
 			rewards: [
 				{
-					count: 6
-					id: "04ABC7B5D20F4091"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} trophee_tour 1E5888F76B1BA361"
+					icon: {
+						id: "atheria:tour_trophy"
 					}
-					type: "item"
+					id: "5EA02A7B515C3D6C"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 2
-					id: "3BF3680710784D97"
-					item: {
-						count: 1
-						id: "firstaid:plaster"
+						count: 6
+						id: "04ABC7B5D20F4091"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					count: 2
-					id: "4A84B1533100D570"
-					item: {
-						count: 1
-						id: "atheria:ration"
+						count: 2
+						id: "3BF3680710784D97"
+						item: {
+							count: 1
+							id: "firstaid:plaster"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					id: "4643E0D65FE28C17"
-					item: {
-						count: 1
-						id: "atheria:bidon_essence"
+						count: 2
+						id: "4A84B1533100D570"
+						item: {
+							count: 1
+							id: "atheria:ration"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "4643E0D65FE28C17"
+						item: {
+							count: 1
+							id: "atheria:bidon_essence"
+						}
+						type: "item"
+					}
 			]
 			tasks: [{
 				id: "7D75FE87AB142981"
@@ -306,45 +356,55 @@
 			id: "4C5B1B867E7BF894"
 			rewards: [
 				{
-					count: 10
-					id: "3F78F973493ECD6E"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} trophee_radio 4C5B1B867E7BF894"
+					icon: {
+						id: "atheria:radio_trophy"
 					}
-					type: "item"
+					id: "58753AAB11B84CB7"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					id: "73BF536EC9646433"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
-					}
-					type: "item"
-				}
-				{
-					id: "6814716BBA5AD18B"
-					item: {
-						count: 1
-						id: "atheria:filtre"
-					}
-					type: "item"
-				}
-				{
-					count: 10
-					id: "143473F8138412F8"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:9mm"
-							}
-							"minecraft:max_stack_size": 60
+						count: 10
+						id: "3F78F973493ECD6E"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "73BF536EC9646433"
+						item: {
+							count: 1
+							id: "atheria:trousse_soins"
+						}
+						type: "item"
+					}
+				{
+						id: "6814716BBA5AD18B"
+						item: {
+							count: 1
+							id: "atheria:filtre"
+						}
+						type: "item"
+					}
+				{
+						count: 10
+						id: "143473F8138412F8"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:9mm"
+								}
+								"minecraft:max_stack_size": 60
+							}
+							count: 1
+							id: "tacz:ammo"
+						}
+						type: "item"
+					}
 			]
 			tasks: [{
 				id: "5553186C095FABCE"
@@ -363,40 +423,50 @@
 			id: "242F578D56F42B08"
 			rewards: [
 				{
-					count: 6
-					id: "111E08ECE7AEF791"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} trophee_station 242F578D56F42B08"
+					icon: {
+						id: "atheria:station_trophy"
 					}
-					type: "item"
+					id: "4F0156FE484DF659"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 2
-					id: "52F1F8E2EBDB61B1"
-					item: {
-						count: 1
-						id: "firstaid:plaster"
+						count: 6
+						id: "111E08ECE7AEF791"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					count: 2
-					id: "4227550E1B6E9599"
-					item: {
-						count: 1
-						id: "atheria:ration"
+						count: 2
+						id: "52F1F8E2EBDB61B1"
+						item: {
+							count: 1
+							id: "firstaid:plaster"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					id: "49A6F4CF85BF4FDB"
-					item: {
-						count: 1
-						id: "atheria:bidon_essence"
+						count: 2
+						id: "4227550E1B6E9599"
+						item: {
+							count: 1
+							id: "atheria:ration"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "49A6F4CF85BF4FDB"
+						item: {
+							count: 1
+							id: "atheria:bidon_essence"
+						}
+						type: "item"
+					}
 			]
 			tasks: [{
 				id: "0893C255486D6D9A"
@@ -415,40 +485,50 @@
 			id: "71AC4839B277C483"
 			rewards: [
 				{
-					count: 6
-					id: "5F130B722A79D745"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} trophee_mine 71AC4839B277C483"
+					icon: {
+						id: "atheria:mine_trophy"
 					}
-					type: "item"
+					id: "43999633AD16BD92"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 2
-					id: "5F2ED5FABDE2117C"
-					item: {
-						count: 1
-						id: "firstaid:plaster"
+						count: 6
+						id: "5F130B722A79D745"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					count: 2
-					id: "6E84E9370C24DB3B"
-					item: {
-						count: 1
-						id: "atheria:ration"
+						count: 2
+						id: "5F2ED5FABDE2117C"
+						item: {
+							count: 1
+							id: "firstaid:plaster"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					id: "144461C743492D3F"
-					item: {
-						count: 1
-						id: "atheria:bidon_essence"
+						count: 2
+						id: "6E84E9370C24DB3B"
+						item: {
+							count: 1
+							id: "atheria:ration"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "144461C743492D3F"
+						item: {
+							count: 1
+							id: "atheria:bidon_essence"
+						}
+						type: "item"
+					}
 			]
 			tasks: [{
 				id: "7C59A0CDCD699B6A"
@@ -467,45 +547,55 @@
 			id: "796D148B04C4368D"
 			rewards: [
 				{
-					count: 10
-					id: "0FB4CC138A6A05DE"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} trophee_infeste 796D148B04C4368D"
+					icon: {
+						id: "atheria:infeste_trophy"
 					}
-					type: "item"
+					id: "6C0FAB4F79D97CDB"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					id: "613EB666DC0FAB1D"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
-					}
-					type: "item"
-				}
-				{
-					id: "103F121CA4A8BE5F"
-					item: {
-						count: 1
-						id: "atheria:filtre"
-					}
-					type: "item"
-				}
-				{
-					count: 10
-					id: "67D1C7BAEF08D4FF"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:9mm"
-							}
-							"minecraft:max_stack_size": 60
+						count: 10
+						id: "0FB4CC138A6A05DE"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "613EB666DC0FAB1D"
+						item: {
+							count: 1
+							id: "atheria:trousse_soins"
+						}
+						type: "item"
+					}
+				{
+						id: "103F121CA4A8BE5F"
+						item: {
+							count: 1
+							id: "atheria:filtre"
+						}
+						type: "item"
+					}
+				{
+						count: 10
+						id: "67D1C7BAEF08D4FF"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:9mm"
+								}
+								"minecraft:max_stack_size": 60
+							}
+							count: 1
+							id: "tacz:ammo"
+						}
+						type: "item"
+					}
 			]
 			tasks: [{
 				id: "0D6CA5CC49D4E816"
@@ -524,53 +614,63 @@
 			id: "5C27917D199D48D3"
 			rewards: [
 				{
-					count: 18
-					id: "5B6778A41ED3B599"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} trophee_armee 5C27917D199D48D3"
+					icon: {
+						id: "atheria:armee_trophy"
 					}
-					type: "item"
+					id: "12191463EEC01478"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					id: "6D4E5C540219F958"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
-					}
-					type: "item"
-				}
-				{
-					id: "2E112E94C551CAC8"
-					item: {
-						count: 1
-						id: "firstaid:morphine"
-					}
-					type: "item"
-				}
-				{
-					count: 8
-					id: "0FAB57941F39C747"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:12g"
-							}
-							"minecraft:max_stack_size": 36
+						count: 18
+						id: "5B6778A41ED3B599"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					id: "5C53F849F94B1FC6"
-					item: {
-						count: 1
-						id: "atheria:antifongique"
+						id: "6D4E5C540219F958"
+						item: {
+							count: 1
+							id: "atheria:trousse_soins"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "2E112E94C551CAC8"
+						item: {
+							count: 1
+							id: "firstaid:morphine"
+						}
+						type: "item"
+					}
+				{
+						count: 8
+						id: "0FAB57941F39C747"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:12g"
+								}
+								"minecraft:max_stack_size": 36
+							}
+							count: 1
+							id: "tacz:ammo"
+						}
+						type: "item"
+					}
+				{
+						id: "5C53F849F94B1FC6"
+						item: {
+							count: 1
+							id: "atheria:antifongique"
+						}
+						type: "item"
+					}
 			]
 			tasks: [{
 				id: "7D46D1821031DAB5"
@@ -589,45 +689,55 @@
 			id: "59641266811C7052"
 			rewards: [
 				{
-					count: 10
-					id: "6B5B556F02203311"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} trophee_bunker 59641266811C7052"
+					icon: {
+						id: "atheria:bunker_trophy"
 					}
-					type: "item"
+					id: "57819C0B915F49CF"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					id: "2F13E03FAC73C350"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
-					}
-					type: "item"
-				}
-				{
-					id: "2D22E719BD4E452C"
-					item: {
-						count: 1
-						id: "atheria:filtre"
-					}
-					type: "item"
-				}
-				{
-					count: 10
-					id: "5E4CFA0DB3890734"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:9mm"
-							}
-							"minecraft:max_stack_size": 60
+						count: 10
+						id: "6B5B556F02203311"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "2F13E03FAC73C350"
+						item: {
+							count: 1
+							id: "atheria:trousse_soins"
+						}
+						type: "item"
+					}
+				{
+						id: "2D22E719BD4E452C"
+						item: {
+							count: 1
+							id: "atheria:filtre"
+						}
+						type: "item"
+					}
+				{
+						count: 10
+						id: "5E4CFA0DB3890734"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:9mm"
+								}
+								"minecraft:max_stack_size": 60
+							}
+							count: 1
+							id: "tacz:ammo"
+						}
+						type: "item"
+					}
 			]
 			tasks: [{
 				id: "6837D18DCBE0E776"
@@ -646,40 +756,50 @@
 			id: "5861A5A08968DC7A"
 			rewards: [
 				{
-					count: 6
-					id: "28165A76FD24C6EB"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} trophee_ruine 5861A5A08968DC7A"
+					icon: {
+						id: "atheria:ruine_trophy"
 					}
-					type: "item"
+					id: "6C71994FBED5F332"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 2
-					id: "713C1515904D9837"
-					item: {
-						count: 1
-						id: "firstaid:plaster"
+						count: 6
+						id: "28165A76FD24C6EB"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					count: 2
-					id: "2B8288A5F27376AA"
-					item: {
-						count: 1
-						id: "atheria:ration"
+						count: 2
+						id: "713C1515904D9837"
+						item: {
+							count: 1
+							id: "firstaid:plaster"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					id: "6A0AA0A2F330824C"
-					item: {
-						count: 1
-						id: "atheria:bidon_essence"
+						count: 2
+						id: "2B8288A5F27376AA"
+						item: {
+							count: 1
+							id: "atheria:ration"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "6A0AA0A2F330824C"
+						item: {
+							count: 1
+							id: "atheria:bidon_essence"
+						}
+						type: "item"
+					}
 			]
 			tasks: [{
 				id: "592B0AB985DFD15E"
@@ -698,45 +818,55 @@
 			id: "7DF772725295457D"
 			rewards: [
 				{
-					count: 10
-					id: "543996412A9ACB51"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} trophee_paysage 7DF772725295457D"
+					icon: {
+						id: "atheria:paysage_trophy"
 					}
-					type: "item"
+					id: "2DF33BD9B8D1B7D2"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					id: "3D651CAAAA5809D2"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
-					}
-					type: "item"
-				}
-				{
-					id: "0AC1DBC6D97EA964"
-					item: {
-						count: 1
-						id: "atheria:filtre"
-					}
-					type: "item"
-				}
-				{
-					count: 10
-					id: "34ED83ED9994AF5F"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:9mm"
-							}
-							"minecraft:max_stack_size": 60
+						count: 10
+						id: "543996412A9ACB51"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						id: "3D651CAAAA5809D2"
+						item: {
+							count: 1
+							id: "atheria:trousse_soins"
+						}
+						type: "item"
+					}
+				{
+						id: "0AC1DBC6D97EA964"
+						item: {
+							count: 1
+							id: "atheria:filtre"
+						}
+						type: "item"
+					}
+				{
+						count: 10
+						id: "34ED83ED9994AF5F"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:9mm"
+								}
+								"minecraft:max_stack_size": 60
+							}
+							count: 1
+							id: "tacz:ammo"
+						}
+						type: "item"
+					}
 			]
 			tasks: [
 				{
@@ -780,14 +910,18 @@
 			}
 			id: "4C21CC3F93C2A292"
 			min_required_dependencies: 4
-			rewards: [{
-				id: "717835F69C5F733A"
-				item: {
-					count: 1
-					id: "naturescompass:naturescompass"
+			rewards: [
+				{
+					command: "/atheria_recompense donner {p} paysages 4C21CC3F93C2A292"
+					icon: {
+						id: "naturescompass:naturescompass"
+					}
+					id: "372945A0912FB751"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
-				type: "item"
-			}]
+			]
 			shape: "octagon"
 			size: 1.15d
 			tasks: [{
@@ -819,14 +953,18 @@
 			}
 			id: "3BBB6988343BCC0C"
 			min_required_dependencies: 8
-			rewards: [{
-				id: "073FC57420B53BF5"
-				item: {
-					count: 1
-					id: "explorerscompass:explorerscompass"
+			rewards: [
+				{
+					command: "/atheria_recompense donner {p} exploration 3BBB6988343BCC0C"
+					icon: {
+						id: "explorerscompass:explorerscompass"
+					}
+					id: "4C61FDC6A064B49E"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
-				type: "item"
-			}]
+			]
 			shape: "octagon"
 			size: 1.15d
 			tasks: [{
@@ -859,22 +997,24 @@
 			id: "09EC281C705CD203"
 			rewards: [
 				{
-					id: "6470DE8F27BEA1C9"
-					item: {
-						count: 1
-						id: "atheria:cle_taxi"
+					command: "/atheria_recompense donner {p} grappin 09EC281C705CD203"
+					icon: {
+						id: "parcool:grappling_hook"
 					}
-					type: "item"
-				}
-				{
-					command: "/tag {p} add titre_cartographe"
-					feedback_message: "Titre « Cartographe »"
-					id: "058E000354F764E3"
+					id: "27FBA1331909A007"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
+				{
+						command: "/tag {p} add titre_cartographe"
+						feedback_message: "Titre « Cartographe »"
+						id: "058E000354F764E3"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			shape: "octagon"
 			size: 1.15d

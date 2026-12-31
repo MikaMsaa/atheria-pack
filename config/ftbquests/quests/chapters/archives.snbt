@@ -881,14 +881,18 @@
 			}
 			id: "21C649E1838F4A16"
 			min_required_dependencies: 10
-			rewards: [{
-				id: "4A535ADCB80F6CB4"
-				item: {
-					count: 1
-					id: "sophisticatedbackpacks:iron_backpack"
+			rewards: [
+				{
+					command: "/atheria_recompense donner {p} sac 21C649E1838F4A16"
+					icon: {
+						id: "sophisticatedbackpacks:netherite_backpack"
+					}
+					id: "6195EEF794DFA8C3"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
-				type: "item"
-			}]
+			]
 			shape: "atheria_fiche"
 			size: 1.3d
 			tasks: [{
@@ -947,14 +951,18 @@
 			}
 			id: "649CDF4FC34E8D8B"
 			min_required_dependencies: 20
-			rewards: [{
-				id: "1D2B8F02C309C0AC"
-				item: {
-					count: 1
-					id: "explorerscompass:explorerscompass"
+			rewards: [
+				{
+					command: "/atheria_recompense donner {p} inception 649CDF4FC34E8D8B"
+					icon: {
+						id: "sophisticatedbackpacks:inception_upgrade"
+					}
+					id: "2EE5FF3E28F7560A"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
-				type: "item"
-			}]
+			]
 			shape: "atheria_fiche"
 			size: 1.3d
 			tasks: [{
@@ -1015,57 +1023,35 @@
 			min_required_dependencies: 30
 			rewards: [
 				{
-					id: "2642CBC16EA926D6"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								GunFireMode: "SEMI"
-								GunId: "tacz:springfield1873"
-							}
-							"minecraft:custom_name": "{\"color\":\"gold\",\"italic\":false,\"text\":\"Le Journaliste\"}"
-						}
-						count: 1
+					command: "/atheria_recompense donner {p} deagle 6A67E27AF214767A"
+					icon: {
+						components: { "minecraft:custom_data": { GunId: "tacz:deagle_golden" } }
 						id: "tacz:modern_kinetic_gun"
 					}
-					type: "item"
+					id: "606BF6C1AEFC2A1F"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 20
-					id: "1FDEF5F25985BA33"
+					count: 24
+					id: "5380BC5140BFF8D9"
 					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:45_70"
-							}
-							"minecraft:max_stack_size": 48
-						}
+						components: { "minecraft:custom_data": { AmmoId: "tacz:357mag" }, "minecraft:max_stack_size": 48 }
 						count: 1
 						id: "tacz:ammo"
 					}
 					type: "item"
 				}
 				{
-					id: "5CCD2D42A58DEE0F"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AttachmentId: "tacz:scope_1873_6x"
-							}
-						}
-						count: 1
-						id: "tacz:attachment"
+						command: "/tag {p} add archives_30"
+						feedback_message: "Une cache secrète s'ouvre quelque part sur l'île"
+						id: "1796104914A796F3"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
 					}
-					type: "item"
-				}
-				{
-					command: "/tag {p} add archives_30"
-					feedback_message: "Une cache secrète s'ouvre quelque part sur l'île"
-					id: "1796104914A796F3"
-					permission_level: 2
-					silent: true
-					auto: "invisible"
-					type: "command"
-				}
 			]
 			shape: "atheria_fiche"
 			size: 1.3d
@@ -1124,15 +1110,27 @@
 				id: "minecraft:lectern"
 			}
 			id: "1E61B49C80CEAA90"
-			rewards: [{
-				command: "/tag {p} add titre_historien"
-				feedback_message: "Titre « Historien d'Atheria »"
-				id: "5DA3BBA56EDF55D3"
-				permission_level: 2
-				silent: true
-				auto: "invisible"
-				type: "command"
-			}]
+			rewards: [
+				{
+					command: "/atheria_recompense donner {p} supercar 1E61B49C80CEAA90"
+					icon: {
+						id: "mts:svmp.valkyriespiderhred"
+					}
+					id: "6228668AEB876A3F"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					command: "/tag {p} add titre_historien"
+					feedback_message: "Titre « Historien d'Atheria »"
+					id: "5DA3BBA56EDF55D3"
+					permission_level: 2
+					silent: true
+					auto: "invisible"
+					type: "command"
+				}
+			]
 			shape: "atheria_fiche"
 			size: 1.6d
 			tasks: [{

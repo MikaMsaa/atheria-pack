@@ -141,15 +141,18 @@
 		{
 			dependencies: ["5C69C7C8BACB3868"]
 			id: "34BC9253A676741C"
-			rewards: [{
-				count: 2
-				id: "32430590976DFBCF"
-				item: {
-					count: 1
-					id: "atheria:chocolat_dubai"
+			rewards: [
+				{
+					command: "/atheria_recompense donner {p} pied 34BC9253A676741C"
+					icon: {
+						id: "trydeas_meleez:crowbar"
+					}
+					id: "1564968CC18115D6"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
-				type: "item"
-			}]
+			]
 			shape: "rsquare"
 			size: 1.15d
 			tasks: [

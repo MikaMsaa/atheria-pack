@@ -58,17 +58,8 @@
 			id: "7332D9F934E02B37"
 			rewards: [
 				{
-					count: 20
-					id: "08FA38E6C9BD578F"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
-					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "18609B1B6F521556"
+					count: 1
+					id: "21AEDCDDA2F67812"
 					item: {
 						count: 1
 						id: "atheria:trousse_soins"
@@ -76,45 +67,55 @@
 					type: "item"
 				}
 				{
-					count: 2
-					id: "1000D8DB1C0F8C34"
-					item: {
-						count: 1
-						id: "atheria:filtre"
-					}
-					type: "item"
-				}
-				{
-					id: "31A3ECBC59C4C6E8"
-					item: {
-						count: 1
-						id: "atheria:antifongique"
-					}
-					type: "item"
-				}
-				{
-					count: 14
-					id: "58927443273AEE7B"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:556x45"
-							}
-							"minecraft:max_stack_size": 60
+						count: 20
+						id: "08FA38E6C9BD578F"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					id: "1E80B8F4656B6E7B"
-					item: {
-						count: 1
-						id: "explorerscompass:explorerscompass"
+						count: 2
+						id: "18609B1B6F521556"
+						item: {
+							count: 1
+							id: "atheria:trousse_soins"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
+				{
+						count: 2
+						id: "1000D8DB1C0F8C34"
+						item: {
+							count: 1
+							id: "atheria:filtre"
+						}
+						type: "item"
+					}
+				{
+						id: "31A3ECBC59C4C6E8"
+						item: {
+							count: 1
+							id: "atheria:antifongique"
+						}
+						type: "item"
+					}
+				{
+						count: 14
+						id: "58927443273AEE7B"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:556x45"
+								}
+								"minecraft:max_stack_size": 60
+							}
+							count: 1
+							id: "tacz:ammo"
+						}
+						type: "item"
+					}
 			]
 			tasks: [
 				{
@@ -984,46 +985,47 @@
 			optional: true
 			rewards: [
 				{
-					count: 25
-					id: "35B5C68510068C33"
+					count: 40
+					id: "52CD02884F3CF230"
 					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:556x45"
+						count: 1
+						id: "atheria:bon_caf"
+					}
+					type: "item"
+				}
+				{
+						count: 25
+						id: "35B5C68510068C33"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:556x45"
+								}
+								"minecraft:max_stack_size": 60
 							}
-							"minecraft:max_stack_size": 60
+							count: 1
+							id: "tacz:ammo"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					count: 2
-					id: "78B66F9C4F6ACF35"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
+						count: 2
+						id: "78B66F9C4F6ACF35"
+						item: {
+							count: 1
+							id: "atheria:trousse_soins"
+						}
+						type: "item"
 					}
-					type: "item"
-				}
 				{
-					id: "3D64F8A1C27E9B05"
-					item: {
-						count: 1
-						id: "sophisticatedbackpacks:everlasting_upgrade"
+						command: "/tag {p} add titre_verite_sortie"
+						feedback_message: "Titre « La vérité est sortie »"
+						id: "006DFADE41F94F78"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
 					}
-					type: "item"
-				}
-				{
-					command: "/tag {p} add titre_verite_sortie"
-					feedback_message: "Titre « La vérité est sortie »"
-					id: "006DFADE41F94F78"
-					permission_level: 2
-					silent: true
-					auto: "invisible"
-					type: "command"
-				}
 			]
 			shape: "gear"
 			size: 1.5d

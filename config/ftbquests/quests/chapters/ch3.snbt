@@ -400,71 +400,73 @@
 			id: "493426E2E8FDAC97"
 			rewards: [
 				{
-					id: "585B20BAC7D7F362"
-					item: {
-						count: 1
-						id: "sophisticatedbackpacks:diamond_backpack"
+					command: "/atheria_recompense donner {p} acide 493426E2E8FDAC97"
+					icon: {
+						id: "spore:acidic_assassin"
 					}
-					type: "item"
-				}
-				{
-					count: 15
-					id: "605D9FB751CB4144"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
-					}
-					type: "item"
-				}
-				{
-					id: "1BE2EF67957DD1F1"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
-					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "33F1F304C29EE869"
-					item: {
-						count: 1
-						id: "atheria:filtre"
-					}
-					type: "item"
-				}
-				{
-					id: "12BEE9A24EF786CC"
-					item: {
-						count: 1
-						id: "atheria:antifongique"
-					}
-					type: "item"
-				}
-				{
-					count: 10
-					id: "32A68697AD4A3ECA"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:556x45"
-							}
-							"minecraft:max_stack_size": 60
-						}
-						count: 1
-						id: "tacz:ammo"
-					}
-					type: "item"
-				}
-				{
-					command: "/tag {p} add q_ch3_terminal"
-					feedback_message: "Avancée partagée avec ton équipe"
-					id: "2FE76F6BDF558813"
+					id: "476369E5F2873493"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
+				{
+						count: 15
+						id: "605D9FB751CB4144"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
+					}
+				{
+						id: "1BE2EF67957DD1F1"
+						item: {
+							count: 1
+							id: "atheria:trousse_soins"
+						}
+						type: "item"
+					}
+				{
+						count: 2
+						id: "33F1F304C29EE869"
+						item: {
+							count: 1
+							id: "atheria:filtre"
+						}
+						type: "item"
+					}
+				{
+						id: "12BEE9A24EF786CC"
+						item: {
+							count: 1
+							id: "atheria:antifongique"
+						}
+						type: "item"
+					}
+				{
+						count: 10
+						id: "32A68697AD4A3ECA"
+						item: {
+							components: {
+								"minecraft:custom_data": {
+									AmmoId: "tacz:556x45"
+								}
+								"minecraft:max_stack_size": 60
+							}
+							count: 1
+							id: "tacz:ammo"
+						}
+						type: "item"
+					}
+				{
+						command: "/tag {p} add q_ch3_terminal"
+						feedback_message: "Avancée partagée avec ton équipe"
+						id: "2FE76F6BDF558813"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			tasks: [{
 				id: "039DF0FE2663756F"
