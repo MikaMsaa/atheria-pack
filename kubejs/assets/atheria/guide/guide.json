@@ -98,7 +98,18 @@
   "droit permission autoriser interdire habitant",
   "piller pillage voleur grief raider",
   "pièce salle chambre cuisine infirmerie",
-  "trahir trahison traître parjure"
+  "trahir trahison traître parjure",
+  "rôle bras droit permission autorisation officier grade",
+  "pari parier mise miser cote gain bataille guerre",
+  "spectateur regarder observer bataille combat vol libre",
+  "lanterne lampe couleur teinture",
+  "cadenas serrure crochet crocheter",
+  "camera surveillance ecran alarme",
+  "piege tourelle mine pieux barbeles",
+  "stock ranger trier retrouver objet coffre",
+  "galerie vote concours photo base",
+  "forfait absent nulle prolongation égalité guerre bataille",
+  "convention labattoir"
  ],
  "chapitres": [
   {
@@ -489,7 +500,7 @@
     },
     {
      "t": "p",
-     "texte": "Personne ne peut y casser ni y voler, sauf pendant une guerre. Si tu la perds, le vainqueur choisit 3 objets chez toi."
+     "texte": "Personne ne peut y casser ni y voler, sauf pendant une guerre. Si tu la perds, le vainqueur prend 3 cases de tes rangements."
     },
     {
      "t": "astuce",
@@ -831,6 +842,64 @@
     },
     {
      "t": "titre",
+     "texte": "Équiper ta base"
+    },
+    {
+     "t": "materiaux",
+     "titre": "Icône Alliance, onglet Ma base, page Équiper",
+     "items": [
+      [
+       "atheria:cadenas_2",
+       1
+      ],
+      [
+       "securitycraft:security_camera",
+       1
+      ],
+      [
+       "simply_traps:stake",
+       1
+      ],
+      [
+       "atheria:truelle",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Tout ce qui sert à protéger, piéger, surveiller, ranger et construire. L'écran compte ton sac et tes coffres : en vert, tu peux déjà le fabriquer. Plus ta base monte de niveau, plus tu as d'objets."
+    },
+    {
+     "t": "p",
+     "texte": "Un cadenas ferme un coffre : seuls les habitants l'ouvrent. En guerre, un ennemi doit le crocheter, et il casse un crochet à chaque faute."
+    },
+    {
+     "t": "p",
+     "texte": "Les pièges et les tourelles visent toujours les infectés. Un joueur est touché seulement si vos 2 camps sont en guerre. Ils ne cassent aucun bloc."
+    },
+    {
+     "t": "titre",
+     "texte": "Retrouver et ranger tes objets"
+    },
+    {
+     "t": "p",
+     "texte": "Page Stock : écris le nom d'un objet, puis « Montrer où ». Les coffres qui en contiennent brillent 10 s à travers les murs. « Ranger mon sac » envoie chaque objet dans un coffre qui en a déjà."
+    },
+    {
+     "t": "titre",
+     "texte": "La galerie des bases"
+    },
+    {
+     "t": "p",
+     "texte": "Page Galerie : fais le tour des bases des autres en 3D et vote pour ta préférée. Pour montrer la tienne, il faut le niveau 5. Ta position, tes pièges et tes caméras ne se voient jamais."
+    },
+    {
+     "t": "astuce",
+     "texte": "Chaque semaine, les 3 bases préférées gagnent de la décoration."
+    },
+    {
+     "t": "titre",
      "texte": "Les raids"
     },
     {
@@ -940,6 +1009,10 @@
     {
      "t": "p",
      "texte": "Si ni toi ni un habitant ne venez pendant 30 jours, la base est libérée."
+    },
+    {
+     "t": "astuce",
+     "texte": "Lanternes de couleur : une teinture en main, clic droit sur une lanterne posée. Marche aussi sur les lampes colorées et les appliques."
     }
    ]
   },
@@ -1256,7 +1329,7 @@
     },
     {
      "t": "p",
-     "texte": "Pour défier quelqu'un : case Défier un joueur, puis choisis son nom. Il a 60 s pour accepter ou refuser. Contre le même joueur, 1 seul duel par jour compte."
+     "texte": "Pour défier quelqu'un : case Défier un joueur, puis choisis son nom. Une carte s'affiche à droite de son écran : il a 60 s pour accepter ou refuser. Contre le même joueur, 1 seul duel par jour compte."
     },
     {
      "t": "p",
@@ -1286,7 +1359,15 @@
     },
     {
      "t": "p",
-     "texte": "Quand un duel est en cours, clique sur la case Regarder de l'onglet Duels classés. Tu y assistes en spectateur, sans ton sac et sans chat, puis tu reviens au même endroit avec tes affaires. Si un duelliste est de ton alliance ou d'une alliance amie, tu vois par ses yeux."
+     "texte": "Quand un duel commence, une carte à gauche te propose de le regarder, et dit quelle touche appuyer. Sinon : case Regarder un duel de l'onglet Duels classés. C'est là aussi que tu coupes les cartes."
+    },
+    {
+     "t": "p",
+     "texte": "1 : vol libre. 2 : suivre un joueur. 3 : suivre un camp. Flèches gauche et droite : joueur suivant. Retour arrière : quitter. Tu reviens au même endroit, avec tes affaires."
+    },
+    {
+     "t": "p",
+     "texte": "Ton tchat ne va qu'aux autres spectateurs. Si un duelliste est de ton alliance ou d'une alliance amie, tu vois seulement par les yeux de son camp, sauf en duel amical."
     },
     {
      "t": "titre",
@@ -1406,15 +1487,49 @@
     },
     {
      "t": "p",
-     "texte": "Personne ne t'a invité ? Ouvre Mon alliance, puis « Demander à une alliance ». Le chef ou un officier répond sur le même écran. Tu peux faire 3 demandes à la fois."
+     "texte": "Personne ne t'a invité ? Ouvre Mon alliance, puis « Demander à une alliance ». Celui qui a le droit d'inviter répond sur le même écran. Tu peux faire 3 demandes à la fois."
     },
     {
      "t": "p",
-     "texte": "Le chef n'est pas venu depuis 7 jours ? Le bouton « Prendre la relève » apparaît pour un officier, ou pour un membre s'il n'y a plus d'officier actif. L'ancien chef devient officier."
+     "texte": "Le chef n'est pas venu depuis 7 jours ? Le bouton « Prendre la relève » apparaît pour le bras droit, ou pour un membre s'il n'y a pas de bras droit actif. L'ancien chef reste dans l'alliance."
     },
     {
      "t": "p",
-     "texte": "Tir allié : le chef l'autorise ou l'interdit sur la même page. Il y nomme aussi des officiers, qui invitent et ajoutent les alliés."
+     "texte": "Tir allié : il s'autorise ou s'interdit sur la même page."
+    },
+    {
+     "t": "titre",
+     "texte": "Chef, bras droit, membres"
+    },
+    {
+     "t": "materiaux",
+     "titre": "Le chef règle 10 droits par joueur",
+     "items": [
+      [
+       "minecraft:golden_helmet",
+       1
+      ],
+      [
+       "minecraft:name_tag",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Mon alliance, bouton « Rôle et droits » à côté d'un joueur. Déclarer la guerre, signer la paix, inviter, exclure, prendre dans le coffre… : chaque droit s'allume ou s'éteint d'un clic."
+    },
+    {
+     "t": "p",
+     "texte": "1 seul bras droit : au départ il peut tout faire, sauf capituler, rompre une paix, changer le nom et le tir allié. Si le chef est absent 2 jours, il a tous les droits jusqu'à son retour. Un membre peut seulement prendre dans le coffre."
+    },
+    {
+     "t": "p",
+     "texte": "Contre les mauvaises surprises : un nouveau venu peut déposer tout de suite, mais ne prend dans le coffre qu'après 24 h. Personne ne peut exclure le chef, et lui seul exclut le bras droit. Les autres excluent 1 joueur par jour au plus, et le chef est prévenu."
+    },
+    {
+     "t": "p",
+     "texte": "Le bouton Journal montre à toute l'alliance les 30 dernières actions : qui a décidé quoi, et qui a pris quoi dans le coffre."
     },
     {
      "t": "titre",
@@ -1484,7 +1599,7 @@
     },
     {
      "t": "p",
-     "texte": "Elle se déclare, ouvre les bases, et le vainqueur prend 3 objets au vaincu. Voir le chapitre Guerres."
+     "texte": "Elle se déclare, ouvre les bases, et le vainqueur prend 3 cases au vaincu. Ses règles : la convention de Labattoir, au chapitre Guerres."
     }
    ]
   },
@@ -1495,11 +1610,11 @@
    "resume": [
     {
      "t": "titre",
-     "texte": "Une guerre en 4 étapes"
+     "texte": "La convention de Labattoir"
     },
     {
      "t": "p",
-     "texte": "Tout se fait par l'icône Alliance de l'inventaire, onglet Guerres. Un joueur seul peut aussi faire la guerre, et la subir."
+     "texte": "Ce sont les règles de la guerre sur l'île, en 4 étapes. Tout se fait par l'icône Alliance de l'inventaire, onglet Guerres. Un joueur seul peut aussi faire la guerre, et la subir."
     },
     {
      "t": "materiaux",
@@ -1517,7 +1632,7 @@
     },
     {
      "t": "p",
-     "texte": "Le chef ou un officier choisit ce qu'il veut gagner, et mise 20 bons. Toute l'île le voit."
+     "texte": "Celui qui déclare choisit ce qu'il veut gagner, et mise 20 bons. Il lui faut le droit de déclarer la guerre. Toute l'île le voit."
     },
     {
      "t": "materiaux",
@@ -1573,11 +1688,11 @@
     },
     {
      "t": "p",
-     "texte": "Le camp vainqueur prend les mises, et choisit 3 objets parmi tout ce que possède le vaincu. Ensuite, 24 h de paix obligatoire."
+     "texte": "Le camp vainqueur prend les mises, et fait 3 prises parmi tout ce que possède le vaincu. 1 prise, c'est 1 case d'un rangement, avec tout ce qu'elle contient. Ensuite, 24 h de paix obligatoire."
     },
     {
      "t": "astuce",
-     "texte": "Du coffre d'alliance, il prend 1 objet au plus. Tes sacs à dos et tes cachettes y passent, même si tu es déconnecté."
+     "texte": "Dans le coffre d'alliance, il fait 1 prise au plus. Tes sacs à dos et tes cachettes y passent, même si tu es déconnecté."
     },
     {
      "t": "astuce",
@@ -1687,6 +1802,10 @@
     },
     {
      "t": "p",
+     "texte": "Des alliances qui se battent ensemble contre la même font 1 seule guerre, menée par celle qui a abattu le plus d'ennemis. Tu déclares à une alliance déjà en guerre ? Une carte te propose d'abord de rejoindre ce camp."
+    },
+    {
+     "t": "p",
      "texte": "Jamais dans une même alliance, ni contre un nouveau ou un joueur paisible, ni pendant une paix de 24 h."
     },
     {
@@ -1786,8 +1905,116 @@
      "texte": "Bataille gagnée : 20 bons et 1 butin de victoire pour toi, si tu as abattu 1 joueur ou tenu 100 s à l'objectif, et si l'ennemi s'est battu aussi."
     },
     {
+     "t": "materiaux",
+     "titre": "Personne en face ?",
+     "items": [
+      [
+       "minecraft:clock",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Un seul camp est là : rien ne compte pendant 5 min, le temps que l'autre arrive. Ensuite il marque seul. Gagner contre un camp absent, ou sans abattre personne, compte comme un forfait : la bataille est gagnée, mais sans bons."
+    },
+    {
+     "t": "p",
+     "texte": "Personne ne vient, ou personne n'est abattu et aucun camp ne gagne : la bataille est nulle. Après 2 batailles comme ça de suite, la guerre s'arrête. Le camp qui a gagné le plus de batailles prend les mises, sinon elles sont rendues."
+    },
+    {
+     "t": "p",
+     "texte": "Égalité à la fin, avec les 2 camps sur place : 3 min de plus, et le premier qui passe devant gagne. Une guerre dure 10 jours au plus."
+    },
+    {
      "t": "p",
      "texte": "Le camp attaqué peut reporter 1 bataille de 24 h. La carte montre chaque bataille à tout le monde."
+    },
+    {
+     "t": "titre",
+     "texte": "Suivre les guerres de l'île"
+    },
+    {
+     "t": "materiaux",
+     "titre": "Icône Alliance, onglet « Guerres de l'île »",
+     "items": [
+      [
+       "minecraft:spyglass",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Toutes les guerres de l'île, même celles des autres : qui attaque, le score, les batailles gagnées, et ce qui s'est passé. Si c'est ta guerre, la page te dit quoi faire."
+    },
+    {
+     "t": "p",
+     "texte": "Une bataille se reconnaît toute seule : 2 joueurs de chaque camp qui se battent suffisent. Le score s'affiche à droite. Elle se termine, et compte, après 25 min sans aucun échange entre les 2 camps : chacun peut se replier et revenir."
+    },
+    {
+     "t": "titre",
+     "texte": "Regarder une bataille"
+    },
+    {
+     "t": "materiaux",
+     "titre": "Une carte à gauche te le propose",
+     "items": [
+      [
+       "minecraft:ender_eye",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Elle dit quelle touche appuyer. Sinon, clique sur « Regarder la bataille » dans l'onglet. « M'inviter aux batailles : non » coupe les cartes."
+    },
+    {
+     "t": "p",
+     "texte": "1 : vol libre. 2 : suivre un joueur. 3 : suivre une alliance. Flèches gauche et droite : joueur suivant. Retour arrière : quitter."
+    },
+    {
+     "t": "p",
+     "texte": "Tu restes à 100 blocs au plus du combat. Tu ne perds rien, et tu reviens là où tu étais. 12 spectateurs au plus, 1 min entre 2 visites."
+    },
+    {
+     "t": "p",
+     "texte": "Ton tchat ne va qu'aux autres spectateurs, et tu ne peux toucher à rien."
+    },
+    {
+     "t": "astuce",
+     "texte": "Pendant 15 min après, tu ne peux pas attaquer ceux que tu as regardés, sauf celui qui t'attaque. Si c'est ton camp qui se bat, tu vois seulement par les yeux de tes alliés."
+    },
+    {
+     "t": "titre",
+     "texte": "Parier"
+    },
+    {
+     "t": "materiaux",
+     "titre": "Icône Alliance, onglet « Mes paris »",
+     "items": [
+      [
+       "atheria:bon_caf",
+       5
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Choisis un camp et ta mise : 5 à 30 bons sur une bataille, 60 au plus sur une guerre. Les perdants paient les gagnants, et 10 % des mises perdues disparaissent."
+    },
+    {
+     "t": "p",
+     "texte": "Plus tu paries tôt, plus tu gagnes. Pendant la bataille le gain baisse, surtout sur le camp qui mène. L'écran montre ce que tu peux recevoir avant de parier."
+    },
+    {
+     "t": "p",
+     "texte": "Tu reçois au plus 4 fois ta mise, et tu gagnes 100 bons au plus par semaine. Il faut avoir joué 3 h pour parier."
+    },
+    {
+     "t": "astuce",
+     "texte": "Les 2 camps ne parient pas. Bataille annulée, égalité, guerre gagnée seulement par forfaits ou moins de 3 parieurs : tout est rendu."
     },
     {
      "t": "titre",
@@ -1905,7 +2132,7 @@
     },
     {
      "t": "materiaux",
-     "titre": "3 objets au choix",
+     "titre": "3 prises au choix",
      "items": [
       [
        "minecraft:diamond",
@@ -1915,19 +2142,19 @@
     },
     {
      "t": "p",
-     "texte": "Le chef ou un officier a 24 h pour cliquer sur Choisir mon butin dans le chat, ou taper /guerre butin. Il arrive dans la base du vaincu, personne ne peut le toucher, et il a 2 min."
+     "texte": "Le chef choisit d'où il veut : icône Alliance de l'inventaire, onglet Guerres, bouton Choisir mon butin. Le choix lui est proposé à la fin de la guerre, ou à sa prochaine connexion. Il a alors 24 h. Après, ce qui n'est pas pris est perdu."
     },
     {
      "t": "p",
-     "texte": "Il choisit dans 1 seule fenêtre, le plus cher d'abord. Elle montre ce que possèdent tous les vaincus, même déconnectés : inventaire, sacs à dos, coffres de la base, véhicules, ventes au tableau d'échange, et cachettes où ils ont rangé un objet depuis 30 jours."
+     "texte": "Le bouton Confier le choix laisse un membre de l'alliance choisir à sa place. Le chef peut reprendre le choix, et les 24 h continuent. La liste montre, le plus cher d'abord, ce que possèdent tous les vaincus, même déconnectés : inventaire, sacs à dos, coffres de la base, véhicules, ventes au tableau d'échange, et cachettes où ils ont rangé un objet depuis 30 jours."
     },
     {
      "t": "astuce",
-     "texte": "Sur 3 objets, 1 seul peut venir du coffre d'alliance. On ne peut plus rien y déposer dès que la guerre est déclarée, sauf pendant 1 h au retour d'un membre qui était absent."
+     "texte": "1 prise, c'est 1 case : 64 diamants rangés ensemble partent ensemble. Sur 3 prises, 1 seule peut venir du coffre d'alliance. On ne peut plus rien y déposer dès que la guerre est déclarée, sauf pendant 1 h au retour d'un membre qui était absent."
     },
     {
      "t": "p",
-     "texte": "Une alliance qui bat un joueur seul ne prend que 1 objet. Pareil si elle a déjà pillé 32 objets au vaincu pendant la guerre. Les bons et les objets de quête ne se prennent pas."
+     "texte": "Une alliance qui bat un joueur seul ne fait que 1 prise. Pareil si elle a déjà pillé 32 objets au vaincu pendant la guerre, ou si la guerre est gagnée seulement par forfaits. Les bons et les objets de quête ne se prennent pas."
     },
     {
      "t": "p",
@@ -1959,7 +2186,7 @@
     },
     {
      "t": "p",
-     "texte": "Bouton Capituler, une fois les combats commencés, sauf si tu es seul et que tu as déclaré la guerre il y a moins de 24 h : la guerre s'arrête, le vainqueur prend 3 objets et impose 2 conditions. Si les 5 batailles ne départagent personne, il faut 10 points d'écart pour gagner, avec 1 condition. Une victoire sans adversaire en face n'en donne aussi que 1."
+     "texte": "Bouton Capituler, une fois les combats commencés, sauf si tu es seul et que tu as déclaré la guerre il y a moins de 24 h : la guerre s'arrête, le vainqueur fait 3 prises et impose 2 conditions. Si les 5 batailles ne départagent personne, il faut 10 points d'écart pour gagner, avec 1 condition. Sinon c'est l'égalité : les mises sont rendues, et personne ne prend rien. Une guerre gagnée seulement par forfaits ne donne aussi que 1 condition."
     },
     {
      "t": "materiaux",
@@ -2354,7 +2581,7 @@
     },
     {
      "t": "p",
-     "texte": "Une alliance garde 2 avant-postes au plus. Pour en changer, le chef ou un officier en rend un avec le bouton Rendre de la carte. Vous ne pouvez pas le reprendre avant 6 h."
+     "texte": "Une alliance garde 2 avant-postes au plus. Pour en changer, celui qui en a le droit en rend un avec le bouton Rendre de la carte. Vous ne pouvez pas le reprendre avant 6 h."
     },
     {
      "t": "titre",
@@ -2634,7 +2861,7 @@
     },
     {
      "t": "p",
-     "texte": "Plus on achète, plus le prix monte. Il paie moins au-delà de 120 bons vendus dans la semaine. Onglet Je te rachète : un bouton par objet. Tout vendre laisse de côté ce qui te sert à fabriquer."
+     "texte": "Plus on achète, plus le prix monte. Il paie moins au-delà de 120 bons vendus dans la semaine. Onglet Je te rachète : choisis combien tu vends avec − et +, c'est réglé d'avance sur ce qui reste au plein tarif. La jauge en bas montre la limite de la semaine. Tout vendre laisse de côté ce qui te sert à fabriquer."
     },
     {
      "t": "titre",
@@ -3367,7 +3594,7 @@
     {
      "t": "figure",
      "icone": "vault",
-     "texte": "Passage d'obstacle : fonce dessus en course rapide, tu passes tout seul, même une barrière de 1,5 bloc. Saute droit dedans pour franchir jusqu'à 2 blocs."
+     "texte": "Passage d'obstacle : fonce dessus en course rapide, tu passes tout seul, même une barrière de 1,5 bloc. Au bord du vide, ou devant 2 blocs, appuie sur [[key.jump]]. Pour ne plus passer tout seul : Échap, Options, menu des touches, « Saut auto ParCool »."
     },
     {
      "t": "figure",
@@ -3391,7 +3618,7 @@
     {
      "t": "figure",
      "icone": "long_jump",
-     "texte": "Saut en longueur : après quelques secondes de course rapide, appuie brièvement sur [[key.sneak]] en sautant."
+     "texte": "Saut en longueur : après quelques secondes de course rapide, appuie brièvement sur [[key.sneak]]. Si tu as coupé « Saut auto ParCool », appuie aussitôt après sur [[key.jump]]."
     },
     {
      "t": "figure",
