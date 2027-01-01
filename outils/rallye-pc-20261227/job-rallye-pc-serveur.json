@@ -1,0 +1,21 @@
+{
+ "nom": "rallye-serveur-a-part",
+ "fil": "rallye",
+ "type": "script",
+ "verrou": "file",
+ "client": true,
+ "ram_mo": 6000,
+ "attente_max_min": 480,
+ "duree_max_min": 40,
+ "priorite": 7,
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\rallye-pc-20261227\\pilote-rallye-pc-serveur.ps1",
+ "arguments": [
+  "-Instance",
+  "Atheria-test-beta",
+  "-Serie",
+  "rallye-serveur",
+  "-MaxMin",
+  "28"
+ ],
+ "note": "27/12 un seul lancement d'environ 20 min : mesure des images par seconde du rallye a 12 voitures avec le jeu connecte a un serveur local monte pour la passe (3 Go), pas un monde solo. Il faut 9 Go de memoire libre, sinon la passe refuse de partir. Instance remise a l'identique, son coupe, fenetre hors ecran sans focus."
+}

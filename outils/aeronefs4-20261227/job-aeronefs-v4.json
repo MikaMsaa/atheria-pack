@@ -1,0 +1,21 @@
+{
+ "nom": "aeronefs-vehicules-v4",
+ "fil": "vehicules",
+ "type": "script",
+ "verrou": "file",
+ "client": true,
+ "ram_mo": 6000,
+ "attente_max_min": 240,
+ "duree_max_min": 40,
+ "priorite": 5,
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\aeronefs4-20261227\\pilote-aeronefs-v4.ps1",
+ "arguments": [
+  "-Instance",
+  "Atheria-test-beta",
+  "-Serie",
+  "v4",
+  "-MaxMin",
+  "30"
+ ],
+ "note": "27/12 un seul lancement d'environ 14 min : 4 appareils en vol, voiture et velo montes d'un clic, sans puis avec shader. Fichiers non publies poses puis retires, instance remise a l'identique, son coupe, fenetre hors ecran sans focus. APRES le teasing et les mesures de FPS du fil mods."
+}

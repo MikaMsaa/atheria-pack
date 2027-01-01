@@ -1,0 +1,21 @@
+{
+ "nom": "rallye-ecran-de-course",
+ "fil": "rallye",
+ "type": "script",
+ "verrou": "file",
+ "client": true,
+ "ram_mo": 6000,
+ "attente_max_min": 480,
+ "duree_max_min": 35,
+ "priorite": 7,
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\rallye-pc-20261227\\pilote-rallye-pc.ps1",
+ "arguments": [
+  "-Instance",
+  "Atheria-test-beta",
+  "-Serie",
+  "rallye",
+  "-MaxMin",
+  "25"
+ ],
+ "note": "27/12 un seul lancement d'environ 16 min : une course de rallye a 12 voitures dans le monde solo de test, ecran de course du HUD 1.1.42, images et images par seconde. Fichiers non publies poses puis retires, instance remise a l'identique, son coupe, fenetre hors ecran sans focus. APRES les mesures de FPS du fil mods et l'essai v4 du fil vehicules."
+}

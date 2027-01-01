@@ -1,0 +1,21 @@
+{
+ "nom": "vehicules-phares-v1",
+ "fil": "vehicules",
+ "type": "script",
+ "verrou": "file",
+ "client": true,
+ "ram_mo": 6000,
+ "attente_max_min": 90,
+ "duree_max_min": 45,
+ "priorite": 5,
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\vehicules-20261226\\pilote-vehicules-v1.ps1",
+ "arguments": [
+  "-Instance",
+  "Atheria-test-beta",
+  "-Serie",
+  "v1",
+  "-MaxMin",
+  "36"
+ ],
+ "note": "26/12, un seul lancement : images par seconde de nuit avec 4 vehicules, phares eteints puis allumes, avec et sans shader. Monde solo monde-test, instance remise a l identique, son coupe, fenetre hors ecran sans focus."
+}

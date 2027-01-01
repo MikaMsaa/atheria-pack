@@ -147,6 +147,7 @@ function actesDemarrer(server, id, beta) {
   e.put('presence', atheriaTag()); e.put('morts', atheriaTag())
   if (beta) server.persistentData.putBoolean('atheria_actes_beta', true)
   atheriaHudBanniereTous(server, 'evenement', 'Événement', d.nom, d.debut)
+  if (id == 'sirene') atheriaQcineSirene(server)
   console.info('[actes] ' + id + ' lancé automatiquement' + (beta ? ' (bêta)' : ''))
 }
 

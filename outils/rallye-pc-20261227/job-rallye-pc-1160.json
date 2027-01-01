@@ -1,0 +1,21 @@
+{
+ "nom": "rallye-1160",
+ "fil": "rallye",
+ "type": "script",
+ "verrou": "file",
+ "client": true,
+ "ram_mo": 6000,
+ "attente_max_min": 480,
+ "duree_max_min": 40,
+ "priorite": 7,
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\rallye-pc-20261227\\pilote-rallye-pc-1160.ps1",
+ "arguments": [
+  "-Instance",
+  "Atheria-test-beta",
+  "-Serie",
+  "rallye-1160",
+  "-MaxMin",
+  "28"
+ ],
+ "note": "27/12 : mesure des images par seconde du rallye a 12 voitures sur la version en ligne 1.1.60, jeu connecte a un serveur local monte pour la passe (scripts du vrai serveur). Environ 20 min. Instance remise a l'identique, son coupe, fenetre hors ecran sans focus."
+}

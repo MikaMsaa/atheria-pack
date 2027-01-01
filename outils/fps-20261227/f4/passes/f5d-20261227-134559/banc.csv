@@ -1,0 +1,37 @@
+priorite 10
+note au titre
+net.minecraft.client.Minecraft#instance.windowActive : true -> true
+fr.atheria.reglages.Etat#get().niveaux = {OMBRES_ENTITES=1, PARTICULES=2, DISTANCE_ENTITES=2, MELANGE_BIOMES=2, NUAGES=2, DH_QUALITE=0, DISTANCE_RENDU=1, DH_DISTANCE=0, SHADER_QUALITE=0, GRAPHISMES=1, SHADERS=1, DH_ACTIF=1}
+fr.atheria.reglages.Etat#get().manuels = []
+en jeu ; carte NVIDIA GeForce RTX 3060 Laptop GPU/PCIe/SSE2 ; 1920x1080
+net.minecraft.client.Minecraft#instance.windowActive : true -> true
+dynamic_fps.impl.config.DynamicFPSConfig#INSTANCE.enabled : true -> false
+fr.atheria.reglages.Etat#get().auto : true -> false
+net.minecraft.client.Minecraft#instance.options.framerateLimit.value : 160 -> 260
+net.minecraft.client.Minecraft#instance.window.framerateLimit : 160 -> 260
+f6d-000;fps=25.2;med=35.8;p95=78.8;p99=176.8;pire=247;images=248;ticks=204;msTick=16.04;ent=17;carte=7.7;retard=0.43;part=645
+fils f6d-000;jeu=3.9 coeurs;Render thread=83;Thread-54=6;Chunk Render Task Executor #0=6;pool-2-thread-1=5;Server thread=4;CullThread=4;MicrophoneThread=2;IO-Worker-1=1
+f6d-010;fps=41.0;med=22.9;p95=41.2;p99=65.6;pire=99;images=409;ticks=201;msTick=11.81;ent=17;carte=8.0;retard=0.56;part=781
+fils f6d-010;jeu=3.9 coeurs;Render thread=84;Thread-54=12;pool-2-thread-1=10;CullThread=4;Server thread=4;Chunk Render Task Executor #0=3;MicrophoneThread=2;IO-Worker-4=1
+f6d-020;fps=46.4;med=18.5;p95=34.9;p99=66.7;pire=129;images=463;ticks=200;msTick=10.33;ent=17;carte=7.0;retard=0.58;part=758
+fils f6d-020;jeu=3.9 coeurs;Render thread=86;pool-2-thread-1=7;Thread-54=5;Chunk Render Task Executor #0=4;Server thread=4;CullThread=4;Atheria HUD captures=1;MicrophoneThread=1
+f6d-030;fps=49.8;med=16.0;p95=32.8;p99=96.3;pire=149;images=499;ticks=201;msTick=10.22;ent=18;carte=6.2;retard=0.57;part=942
+fils f6d-030;jeu=3.9 coeurs;Render thread=87;Server thread=13;pool-2-thread-1=8;CullThread=8;DH-Render Loader Thread[2]=3;DH-Render Loader Thread[1]=2;Thread-54=2;DH-Render Loader Thread[0]=2
+f6d-040;fps=55.6;med=14.6;p95=31.7;p99=53.3;pire=115;images=555;ticks=200;msTick=8.77;ent=17;carte=6.0;retard=0.60;part=1103
+fils f6d-040;jeu=3.8 coeurs;Render thread=89;Server thread=18;CullThread=9;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=9;pool-2-thread-1=7;IO-Worker-3=6;IO-Worker-1=6;Thread-54=6
+f6d-050;fps=56.0;med=15.6;p95=31.4;p99=42.5;pire=65;images=559;ticks=201;msTick=8.32;ent=17;carte=5.8;retard=0.57;part=1122
+fils f6d-050;jeu=3.7 coeurs;Render thread=92;Thread-54=31;Server thread=15;CullThread=10;pool-2-thread-1=8;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=5;MicrophoneThread=2;IO-Worker-3=2
+f6d-060;fps=73.0;med=12.5;p95=22.2;p99=29.4;pire=70;images=729;ticks=200;msTick=6.64;ent=17;carte=4.7;retard=0.57;part=1063
+fils f6d-060;jeu=2.7 coeurs;Render thread=94;Server thread=13;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=11;CullThread=10;pool-2-thread-1=7;MicrophoneThread=3;Netty Local Client IO #0=0;Netty Server IO #1=0
+f6d-070;fps=79.5;med=11.3;p95=19.7;p99=26.3;pire=73;images=795;ticks=200;msTick=6.40;ent=17;carte=4.7;retard=0.60;part=1117
+fils f6d-070;jeu=2.5 coeurs;Render thread=94;Server thread=13;CullThread=11;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=11;pool-2-thread-1=7;MicrophoneThread=2;VoiceChatPacketProcessingThread=0;Netty Local Client IO #0=0
+f6d-080;fps=85.0;med=10.6;p95=18.6;p99=23.4;pire=59;images=849;ticks=200;msTick=6.25;ent=17;carte=4.8;retard=0.61;part=1154
+fils f6d-080;jeu=2.4 coeurs;Render thread=94;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=16;CullThread=10;Server thread=10;pool-2-thread-1=7;MicrophoneThread=2;Netty Local Client IO #0=1;Netty Server IO #1=0
+f6d-090;fps=84.3;med=10.7;p95=19.8;p99=24.0;pire=54;images=842;ticks=200;msTick=6.43;ent=17;carte=4.7;retard=0.61;part=1147
+fils f6d-090;jeu=2.7 coeurs;Render thread=94;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=19;Server thread=12;CullThread=10;pool-2-thread-1=7;MicrophoneThread=1;Netty Local Client IO #0=1;Netty Server IO #1=1
+f6d-100;fps=78.1;med=11.4;p95=22.6;p99=29.0;pire=68;images=780;ticks=200;msTick=7.00;ent=17;carte=4.7;retard=0.58;part=1103
+fils f6d-100;jeu=2.9 coeurs;Render thread=92;Server thread=12;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=10;CullThread=10;pool-2-thread-1=7;DH-Render Loader Thread[2]=6;DH-Render Loader Thread[1]=4;DH-Render Loader Thread[0]=2
+f6d-110;fps=72.9;med=12.2;p95=22.1;p99=42.2;pire=61;images=729;ticks=201;msTick=6.90;ent=17;carte=5.4;retard=0.60;part=1077
+fils f6d-110;jeu=3.3 coeurs;Render thread=92;DH-Render Loader Thread[0]=12;DH-Render Loader Thread[1]=12;DH-Render Loader Thread[2]=12;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=12;CullThread=10;Server thread=9;pool-2-thread-1=7
+variante cachee
+note [FPS] termine

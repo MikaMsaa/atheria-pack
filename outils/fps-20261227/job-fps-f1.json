@@ -1,0 +1,21 @@
+{
+  "nom": "fps-corrections-f1",
+  "fil": "mods",
+  "type": "script",
+  "verrou": "file",
+  "client": true,
+  "ram_mo": 6000,
+  "attente_max_min": 60,
+  "duree_max_min": 30,
+  "priorite": 3,
+  "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\fps-20261227\\pilote-fps-2712.ps1",
+  "arguments": [
+    "-Instance",
+    "Atheria-test-beta",
+    "-Serie",
+    "f1",
+    "-MaxMin",
+    "25"
+  ],
+  "note": "27/12, un seul lancement d'environ 12 min : attaque de nuit avec et sans les corrections de fluidite. Monde solo monde-test, instance Atheria-test-beta remise a l'identique, son coupe, fenetre hors ecran sans focus."
+}

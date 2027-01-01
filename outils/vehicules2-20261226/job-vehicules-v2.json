@@ -1,0 +1,21 @@
+{
+ "nom": "vehicules-conduite-v2",
+ "fil": "vehicules",
+ "type": "script",
+ "verrou": "file",
+ "client": true,
+ "ram_mo": 6000,
+ "attente_max_min": 90,
+ "duree_max_min": 45,
+ "priorite": 5,
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\vehicules2-20261226\\pilote-vehicules-v2.ps1",
+ "arguments": [
+  "-Instance",
+  "Atheria-test-beta",
+  "-Serie",
+  "v2",
+  "-MaxMin",
+  "36"
+ ],
+ "note": "26/12 passe v2 : 4 deux-roues et 2 berlines (dont une posee telle quelle, moteur compris), jour puis nuit, arret, phares, conduite reelle, sans puis avec shader, une image par etape. Monde solo monde-test, instance remise a l identique, son coupe, fenetre hors ecran sans focus."
+}

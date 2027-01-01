@@ -1,0 +1,30 @@
+{
+ "nom": "rallye-1161",
+ "fil": "rallye",
+ "type": "script",
+ "verrou": "file",
+ "client": true,
+ "ram_mo": 6000,
+ "attente_max_min": 480,
+ "duree_max_min": 45,
+ "priorite": 7,
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\rallye-pc-20261227\\pilote-rallye-pc-1161.ps1",
+ "arguments": [
+  "-Instance",
+  "Atheria-test-beta",
+  "-Serie",
+  "rallye-1161",
+  "-MaxMin",
+  "30",
+  "-CorrectifsSrv",
+  "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\rallye-pc-20261227\\essai-long-d\\atheria_correctifs-1.0.26.jar",
+  "-SrvXmx",
+  "3000",
+  "-Shaders",
+  "-Titre"
+ ],
+ "note": "28/12 : essai de la 1.1.61 assemblee, rallye a 12 voitures sur le trace court, shaders allumes, entree depuis l'ecran titre. Instance remise a l'identique.",
+ "id": "7-20261228-161500-rallye-rallye-1161",
+ "depose_le": "2026-12-28T16:15:00",
+ "source_job": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\rallye-pc-20261227\\job-rallye-pc-1160.json"
+}

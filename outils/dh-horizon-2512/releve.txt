@@ -1,0 +1,150 @@
+RELEVE DISTANT HORIZONS - partie de Mika du 25/12/2026 sur le vrai serveur
+Fait le 25/12/2026 a 22 h 18, jeu ferme, lecture seule. Heures = heure du PC (UTC+4).
+
+1. INSTANCE ET VERSION
+Ce n'est pas une instance Prism, c'est un profil Modrinth :
+C:\Users\El-Afdal\AppData\Roaming\ModrinthApp\profiles\Atheria-Zombie-Edition (1)
+logs\latest.log : 21:55:10 -> 22:11:10, 4226 lignes. Connexion au serveur 21:57:58, niveau DH ouvert 21:58:26, deconnexion 22:10:01.
+Dans les deux dossiers d'instances Prism, aucun latest.log apres 16:41 ce jour (Atheria-test-beta).
+Version (atheria-maj.etat, 25/12 21:55:03) : 1.1.50-beta, minecraft 1.21.1, neoforge 21.1.265.
+Pas de pack.toml dans le profil. packwiz.json : empreinte du pack f27f3a38d5382848cdf4d7c7bc2b7fa8d1e3574418836ee063b63fcb9ed83caf
+atheria_reglages 1.0.24, atheria_hud 1.1.32.
+
+2. config\atheria_reglages.json (ecrit 25/12 22:10:11)
+{
+  "version": 1,
+  "auto": true,
+  "profilApplique": true,
+  "calibre": true,
+  "palier": 2,
+  "niveaux": {
+    "OMBRES_ENTITES": 1,
+    "PARTICULES": 2,
+    "DISTANCE_ENTITES": 2,
+    "MELANGE_BIOMES": 2,
+    "NUAGES": 2,
+    "DH_QUALITE": 2,
+    "DISTANCE_RENDU": 2,
+    "SHADER_QUALITE": 0,
+    "GRAPHISMES": 1,
+    "SHADERS": 0,
+    "DH_ACTIF": 1
+  },
+  "plafonds": {
+    "OMBRES_ENTITES": 1,
+    "PARTICULES": 2,
+    "DISTANCE_ENTITES": 2,
+    "MELANGE_BIOMES": 2,
+    "NUAGES": 2,
+    "DH_QUALITE": 2,
+    "DISTANCE_RENDU": 2,
+    "DH_DISTANCE": 4,
+    "SHADER_QUALITE": 1,
+    "GRAPHISMES": 1,
+    "SHADERS": 1,
+    "DH_ACTIF": 1
+  },
+  "instantane": {
+    "OMBRES_ENTITES": "false",
+    "PARTICULES": "MINIMAL",
+    "DISTANCE_ENTITES": "0.75",
+    "MELANGE_BIOMES": "2",
+    "NUAGES": "FANCY",
+    "DH_QUALITE": "MEDIUM|MEDIUM",
+    "DISTANCE_RENDU": "8",
+    "SHADER_QUALITE": "0|96.0|0|-|-|ComplementaryUnbound_r5.9.3.zip",
+    "GRAPHISMES": "FANCY",
+    "SHADERS": "false",
+    "DH_ACTIF": "true",
+    "FPS_MAX": "160"
+  },
+  "manuels": [
+    "DH_DISTANCE"
+  ],
+  "materiel": "GPU NVIDIA GeForce RTX 3060 Laptop GPU/PCIe/SSE2 (6144 Mo VRAM) | CPU AMD Ryzen 7 5800H with Radeon Graphics, 8 c/16 t, 3.2 GHz | RAM 14188 Mo (libre 1917) | ecran 2560x1440 144 Hz | portable",
+  "resume": "palier 2, calibre : 71 FPS (1 % bas 32, 2 saccades, 10 s)",
+  "ramRecommandeeMo": 5120,
+  "relancesAuto": 0,
+  "derniereRelance": 0,
+  "grotteDhCoupe": false,
+  "proposition": "",
+  "derniereProposition": 1797762447011,
+  "propositionNiveau": -1,
+  "aideMemoireVue": false,
+  "relanceEchouee": "",
+  "calibrePixels": 3686400,
+  "dhPlafondMemoire": -1
+}
+
+3. config\DistantHorizons.toml (ecrit 25/12 21:56:36, avant la connexion)
+ligne  27 [server] maxGenerationRequestDistance = 256
+ligne  35 [server] generationRequestRateLimit = 10
+ligne  44 [server] syncOnLoadRateLimit = 50
+ligne  55 [server] playerBandwidthLimit = 400
+ligne  60 [server] enableAdaptiveTransferSpeed = true
+ligne 120 [common.multiThreading] numberOfThreads = 1
+ligne 128 [common.multiThreading] threadRunTimeRatio = "0.25"
+ligne 313 [common.worldGenerator] generatorPlan = "DISABLED"
+ligne 363 [client.advanced.debugging] rendererMode = "DEFAULT"
+ligne 805 [client.advanced.graphics.quality] verticalQuality = "MEDIUM"
+ligne 812 [client.advanced.graphics.quality] lodChunkRenderDistanceRadius = 32
+ligne 825 [client.advanced.graphics.quality] horizontalQuality = "MEDIUM"
+(les valeurs [server] sont celles du fichier du PC, pas celles du serveur)
+
+4. FICHIERS sous Distant_Horizons_server_data
+959826696_atheria\gvcju2uj30goc@minecraft@@overworld\DistantHorizons.sqlite        12 582 912 octets  25/12/2026 22:09:58
+959826696_atheria\gvcju2uj30goc@minecraft@@overworld\DistantHorizons.sqlite-wal     4 791 592 octets  25/12/2026 22:09:59
+959826696_atheria\gvcju2uj30goc@minecraft@@overworld\DistantHorizons.sqlite-shm        32 768 octets  25/12/2026 21:58:26
+Atheria+Zombie+Edition\gvcju2uj30goc@minecraft@@overworld\DistantHorizons.sqlite  105 594 880 octets  20/12/2026 14:43:42
+
+5. BASE LA PLUS RECENTE (959826696_atheria, copiee dans copie\, lue sur la copie) - table FullData
+niveau 0 : 181 lignes | modifie 1798221550699 (21:59:10) a 1798222198893 (22:09:58) | cree 1798221526182 (21:58:46) a 1798222121621 (22:08:41)
+niveau 1 :  57 lignes | modifie 1798221552672 (21:59:12) a 1798222199703 (22:09:59) | cree 1798221528009 (21:58:48) a 1798221948888 (22:05:48)
+niveau 2 :  19 lignes | modifie 1798221655786 (22:00:55) a 1798222199695 (22:09:59) | cree 1798221528736 (21:58:48) a 1798221951166 (22:05:51)
+niveau 3 :   7 lignes | modifie 1798221664024 (22:01:04) a 1798222198902 (22:09:58) | cree 1798221528953 (21:58:48) a 1798221765770 (22:02:45)
+niveau 4 :   4 lignes | modifie 1798221737932 (22:02:17) a 1798222199671 (22:09:59) | cree 1798221532646 (21:58:52) a 1798221765824 (22:02:45)
+niveau 5 :   2 lignes | modifie 1798221767282 (22:02:47) a 1798222198885 (22:09:58) | cree 1798221532682 (21:58:52) a 1798221736147 (22:02:16)
+niveau 6 :   1 ligne  | modifie 1798222199647 (22:09:59) | cree 1798221634164 (22:00:34)
+niveau 7 :   1 ligne  | modifie 1798222198864 (22:09:58) | cree 1798221718953 (22:01:58)
+niveau 8 :   1 ligne  | modifie 1798222199639 (22:09:59) | cree 1798221959528 (22:05:59)
+Total 273 lignes. Toutes les dates sont du 25/12/2026.
+La base de 105 594 880 octets (20/12) n'a pas ete ouverte.
+
+6. logs\latest.log
+[Réglages]
+21:56:31.414 jeu relancé au premier plan
+21:56:34.316 empreinte carte Xaero fixée (avant 0)
+21:56:35.477 Iris resynchronisé avec Distant Horizons (DH allumé)
+21:57:27.717 GPU NVIDIA GeForce RTX 3060 Laptop GPU/PCIe/SSE2 (6144 Mo VRAM) | CPU AMD Ryzen 7 5800H with Radeon Graphics, 8 c/16 t, 3.2 GHz | RAM 14188 Mo (libre 1917) | écran 2560x1440 144 Hz | portable
+21:59:09.968 le jeu rame : PARTICULES baisse au niveau 1
+22:00:00.090 le jeu rame : PARTICULES baisse au niveau 0
+22:00:40.209 le jeu rame : OMBRES_ENTITES baisse au niveau 0
+22:01:20.352 le jeu rame : DISTANCE_ENTITES baisse au niveau 1
+22:02:51.746 le jeu rame : NUAGES baisse au niveau 1
+22:06:12.248 marge retrouvée : NUAGES remonte au niveau 2
+
+DistantHorizons WARN (aucun ERROR)
+21:56:36.013 Initializer : Distant Horizons: G1 Garbage collector detected.
+21:57:27.729 DhApiConfigValue : Config [horizontalQuality] was set by [jdk.internal.reflect.DirectMethodHandleAccessor] via the deprecated API method that doesn't define the API caller.
+21:57:27.731 DhApiConfigValue : Config [verticalQuality] was set by [...DirectMethodHandleAccessor] (meme texte)
+21:57:27.731 DhApiConfigValue : Config [rendererMode] was set by [...DirectMethodHandleAccessor] (meme texte)
+21:57:27.733 DhApiConfigValue : Config [numberOfThreads] was set by [...DirectMethodHandleAccessor] (meme texte)
+21:57:27.733 DhApiConfigValue : Config [threadRunTimeRatio] was set by [...DirectMethodHandleAccessor] (meme texte)
+21:58:28.401 DhApiConfigValue : Config [enableDhFog] was set by [net.irisshaders.iris.compat.dh.LodRendererEvents$2] (meme texte)
+
+Started DHLevel
+21:58:26.973 Started DHLevel for Wrapped{ClientLevel@gvcju2uj30goc@minecraft:overworld} with saves at [...\Distant_Horizons_server_data\959826696_atheria\gvcju2uj30goc@minecraft@@overworld]
+21:58:27.047 Started DHLevel (meme niveau, meme dossier)
+
+Connection config : 0 ligne. Rate limited : 0 ligne. rejected : 0 ligne. (latest.log et debug.log)
+
+Autres lignes DH de la connexion (hors motifs demandes)
+21:58:25.634 ClientPluginChannelApi : Level init received for [minecraft:overworld]: server key [959826696_atheria], level key [gvcju2uj30goc@minecraft:overworld]
+21:58:25.635 ClientNetworkState : Server time offset: [-2178] ms
+21:58:26.829 a 21:58:26.888 DatabaseUpdater : scripts SQL 0010 a 0110 executes (dont 0010-sqlite-createInitialDataTables)
+21:58:26.984 ClientApi : Loaded [313] waiting chunk wrappers.
+21:58:26.985 AbstractDhWorld : Unloading level [DhClientLevel{gvcju2uj30goc@minecraft:overworld}].
+21:58:26.990 DhClientLevel : Closed [DhClientLevel]
+21:58:27.047 ClientApi : Loaded [0] waiting chunk wrappers.
+Entre 21:58:28.570 et 22:10:01.094 : aucune ligne DistantHorizons dans latest.log.
+22:10:01.094 ClientApi : Client on ClientOnly mode disconnecting.

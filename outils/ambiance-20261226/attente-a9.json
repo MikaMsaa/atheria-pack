@@ -1,0 +1,28 @@
+{
+  "nom": "ambiance-sans-shader-a9",
+  "fil": "mods",
+  "type": "script",
+  "verrou": "file",
+  "client": true,
+  "ram_mo": 6500,
+  "attente_max_min": 60,
+  "duree_max_min": 30,
+  "priorite": 5,
+  "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\ambiance-20261226\\pilote-ambiance-v6.ps1",
+  "arguments": [
+    "-Instance",
+    "Atheria-test-beta",
+    "-Serie",
+    "a9",
+    "-MaxMin",
+    "15",
+    "-NomJar",
+    "atheria_ambiance-1.0.0-final-1138.jar",
+    "-Json",
+    "ambiance-1102.json"
+  ],
+  "note": "26/12, un seul lancement d'environ 6 min : jar final, 9 images (3 lieux). Monde solo monde-test, instance Atheria-test-beta remise a l identique, son coupe, fenetre hors ecran sans focus.",
+  "id": "5-20261226-153900-mods-ambiance-sans-shader-a9",
+  "depose_le": "2026-12-26T15:39:00",
+  "source_job": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\ambiance-20261226\\attente-a9.json"
+}

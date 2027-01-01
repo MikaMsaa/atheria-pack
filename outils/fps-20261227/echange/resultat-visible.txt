@@ -1,0 +1,17 @@
+ecran 2560x1440 144 Hz
+carte NVIDIA GeForce RTX 3060 Laptop GPU/PCIe/SSE2 ; 3.2.0 NVIDIA 621.47
+charge : 662 tours
+cache, loin de l'ecran             1920x1080 image  12.1 ms (p95  12.2) =  82.3/s ; echange   0.1 ms (p95   0.1)
+cache, loin de l'ecran             2560x1440 image  19.8 ms (p95  21.4) =  50.4/s ; echange   7.8 ms (p95   9.3)
+a l'ecran, sous les fenetres       1920x1080 image  12.1 ms (p95  12.2) =  82.3/s ; echange   0.1 ms (p95   0.1)
+a l'ecran, sous les fenetres       2560x1440 image  17.5 ms (p95  18.1) =  57.2/s ; echange   5.4 ms (p95   6.0)
+visible devant                     1920x1080 image  12.2 ms (p95  12.2) =  82.3/s ; echange   0.1 ms (p95   0.1)
+visible devant                     2560x1440 image  17.2 ms (p95  17.6) =  58.0/s ; echange   5.2 ms (p95   5.5)
+visible devant, sans cadre         2560x1440 image  17.2 ms (p95  17.6) =  58.0/s ; echange   5.2 ms (p95   5.6)
+visible, carte seule               2560x1440 image  17.2 ms (p95  17.7) =  58.0/s ; echange  17.2 ms (p95  17.7)
+visible, sans charge               2560x1440 image   0.2 ms (p95   0.4) = 4304.8/s ; echange   0.2 ms (p95   0.4)
+visible, glFinish avant            2560x1440 image  18.2 ms (p95  18.3) =  54.9/s ; echange   0.1 ms (p95   0.1)
+visible, fil d'echange             2560x1440 image  17.6 ms (p95  18.1) =  56.8/s ; echange   5.5 ms (p95   6.0) ; sur l'autre fil  17.5 ms 
+visible, fil d'echange             1920x1080 image  12.1 ms (p95  12.1) =  82.7/s ; echange   0.0 ms (p95   0.0) ; sur l'autre fil   0.1 ms 
+visible, intervalle -1             2560x1440 image  17.3 ms (p95  17.6) =  57.8/s ; echange   5.3 ms (p95   5.6)
+termine

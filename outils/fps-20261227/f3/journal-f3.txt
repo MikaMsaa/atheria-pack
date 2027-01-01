@@ -1,0 +1,761 @@
+﻿11:29:26 sauvegarde faite ; RAM libre 6405 Mo ; atheria_reglages-1.0.25.jar ; script de portage publie : True ; MaxMemAlloc=5120 | JvmArgs="-Datheria.intro.solo=true -Datheria.relance=true"
+11:29:26 server_scripts mis de cote (137 fichiers)
+11:29:26 lancement sur Atheria-test-beta
+11:29:39 jeu PID 13880
+11:32:07 [BANC] note au titre
+11:32:07 [BANC] net.minecraft.client.Minecraft#instance.windowActive : true -> true
+11:32:07 [BANC] fr.atheria.reglages.Etat#get().auto : true -> false
+11:32:52 [BANC] en jeu ; carte NVIDIA GeForce RTX 3060 Laptop GPU/PCIe/SSE2 ; 1920x1080
+11:32:58 [BANC] net.minecraft.client.Minecraft#instance.windowActive : true -> true
+11:32:58 [BANC] dynamic_fps.impl.config.DynamicFPSConfig#INSTANCE.enabled : false -> false
+11:32:58 [BANC] levier SHADER_QUALITE 1 -> true
+11:32:58 [BANC] levier DISTANCE_RENDU 2 -> true
+11:32:58 [BANC] levier DISTANCE_ENTITES 2 -> true
+11:32:58 [BANC] levier PARTICULES 2 -> true
+11:32:58 [BANC] levier OMBRES_ENTITES 1 -> true
+11:32:58 [BANC] levier MELANGE_BIOMES 2 -> true
+11:32:58 [BANC] net.minecraft.client.Minecraft#instance.options.framerateLimit.value : 150 -> 260
+11:32:59 [BANC] net.minecraft.client.Minecraft#instance.window.framerateLimit : 150 -> 260
+11:33:29 [BANC] scene 16 60 40 12 16 -> 116 posés
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#etats : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#collisions : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#fumee : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#sang : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#armes : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#nbt : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#pauses : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#impacts : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#yeux : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#poses : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#formes : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#ambiance : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#feuillage : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#rapide : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#cadence : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#lampes : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#faisceaux : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#herbe : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#lumieres : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#caches : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#debit : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#vehicules : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#envois : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#arrets : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#lointain : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#cibles : true -> false
+11:37:00 [BANC] fr.atheria.reglages.Fluidite#reprises : true -> false
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#etats : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#collisions : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#fumee : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#sang : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#armes : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#nbt : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#pauses : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#impacts : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#yeux : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#poses : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#formes : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#ambiance : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#feuillage : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#rapide : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#cadence : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#lampes : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#faisceaux : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#herbe : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#lumieres : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#caches : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#debit : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#vehicules : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#envois : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#arrets : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#lointain : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#cibles : false -> true
+11:37:31 [BANC] fr.atheria.reglages.Fluidite#reprises : false -> true
+11:37:34 [BANC] fr.atheria.reglages.Fluidite#etats : true -> true
+11:37:34 [BANC] fr.atheria.reglages.Fluidite#collisions : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#fumee : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#sang : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#armes : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#nbt : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#pauses : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#impacts : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#yeux : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#poses : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#formes : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#ambiance : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#feuillage : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#rapide : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#cadence : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#lampes : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#faisceaux : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#herbe : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#lumieres : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#caches : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#debit : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#vehicules : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#envois : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#arrets : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#lointain : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#cibles : true -> true
+11:37:35 [BANC] fr.atheria.reglages.Fluidite#reprises : true -> true
+11:37:51 [BANC] attaque-1080-avec0;fps=36.3;med=24.6;p95=51.9;p99=76.2;pire=88;images=363;ticks=201;msTick=9.21;ent=150;carte=11.6;retard=0.47;part=1477
+11:37:51 [BANC] fils attaque-1080-avec0;jeu=4.2 coeurs;Render thread=98;Server thread=16;DH-Render Loader Thread[1]=14;DH-World Gen Thread[2]=14;DH-Render Loader Thread[2]=14;DH-Render Loader Thread[0]=13;CullThread=13;DH-Update Propagator Thread[0]=13
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#etats : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#collisions : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#fumee : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#sang : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#armes : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#nbt : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#pauses : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#impacts : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#yeux : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#poses : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#formes : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#ambiance : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#feuillage : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#rapide : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#cadence : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#lampes : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#faisceaux : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#herbe : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#lumieres : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#caches : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#debit : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#vehicules : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#envois : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#arrets : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#lointain : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#cibles : true -> false
+11:37:51 [BANC] fr.atheria.reglages.Fluidite#reprises : true -> false
+11:38:04 [BANC] attaque-1080-sans1;fps=5.8;med=165.0;p95=245.8;p99=254.8;pire=255;images=58;ticks=201;msTick=9.51;ent=150;carte=129.4;retard=0.02;part=1781
+11:38:04 [BANC] fils attaque-1080-sans1;jeu=3.2 coeurs;Render thread=99;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=19;Server thread=13;DH-Render Loader Thread[0]=12;CullThread=9;DH-Render Loader Thread[1]=9;DH-Render Loader Thread[2]=9;pool-2-thread-1=6
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#etats : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#collisions : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#fumee : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#sang : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#armes : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#nbt : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#pauses : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#impacts : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#yeux : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#poses : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#formes : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#ambiance : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#feuillage : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#rapide : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#cadence : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#lampes : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#faisceaux : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#herbe : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#lumieres : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#caches : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#debit : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#vehicules : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#envois : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#arrets : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#lointain : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#cibles : false -> false
+11:38:04 [BANC] fr.atheria.reglages.Fluidite#reprises : false -> false
+11:38:19 [BANC] attaque-1080-sans2;fps=6.1;med=153.9;p95=217.4;p99=269.6;pire=270;images=61;ticks=201;msTick=9.24;ent=150;carte=137.2;retard=0.02;part=1770
+11:38:19 [BANC] fils attaque-1080-sans2;jeu=3.4 coeurs;Render thread=98;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=20;DH-Render Loader Thread[0]=14;DH-Render Loader Thread[1]=12;Server thread=11;DH-Render Loader Thread[2]=11;CullThread=8;pool-2-thread-1=6
+11:38:19 [BANC] fr.atheria.reglages.Fluidite#etats : false -> true
+11:38:19 [BANC] fr.atheria.reglages.Fluidite#collisions : false -> true
+11:38:19 [BANC] fr.atheria.reglages.Fluidite#fumee : false -> true
+11:38:19 [BANC] fr.atheria.reglages.Fluidite#sang : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#armes : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#nbt : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#pauses : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#impacts : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#yeux : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#poses : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#formes : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#ambiance : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#feuillage : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#rapide : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#cadence : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#lampes : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#faisceaux : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#herbe : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#lumieres : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#caches : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#debit : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#vehicules : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#envois : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#arrets : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#lointain : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#cibles : false -> true
+11:38:20 [BANC] fr.atheria.reglages.Fluidite#reprises : false -> true
+11:38:32 [BANC] attaque-1080-avec3;fps=40.8;med=23.7;p95=36.3;p99=53.1;pire=61;images=406;ticks=200;msTick=7.93;ent=150;carte=11.1;retard=0.36;part=1425
+11:38:32 [BANC] fils attaque-1080-avec3;jeu=3.8 coeurs;Render thread=98;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=23;DH-World Gen Thread[2]=18;DH-World Gen Thread[1]=17;DH-World Gen Thread[0]=17;DH-Update Propagator Thread[0]=14;DH-Update Propagator Thread[2]=14;DH-Update Propagator Thread[1]=13
+11:38:32 [BANC] fr.atheria.reglages.Fluidite#etats : true -> true
+11:38:32 [BANC] fr.atheria.reglages.Fluidite#collisions : true -> true
+11:38:32 [BANC] fr.atheria.reglages.Fluidite#fumee : true -> true
+11:38:32 [BANC] fr.atheria.reglages.Fluidite#sang : true -> true
+11:38:32 [BANC] fr.atheria.reglages.Fluidite#armes : true -> true
+11:38:32 [BANC] fr.atheria.reglages.Fluidite#nbt : true -> true
+11:38:32 [BANC] fr.atheria.reglages.Fluidite#pauses : true -> true
+11:38:32 [BANC] fr.atheria.reglages.Fluidite#impacts : true -> true
+11:38:32 [BANC] fr.atheria.reglages.Fluidite#yeux : true -> true
+11:38:32 [BANC] fr.atheria.reglages.Fluidite#poses : true -> true
+11:38:33 [BANC] fr.atheria.reglages.Fluidite#formes : true -> true
+11:38:33 [BANC] fr.atheria.reglages.Fluidite#ambiance : true -> true
+11:38:33 [BANC] fr.atheria.reglages.Fluidite#feuillage : true -> true
+11:38:33 [BANC] fr.atheria.reglages.Fluidite#rapide : true -> true
+11:38:33 [BANC] fr.atheria.reglages.Fluidite#cadence : true -> true
+11:38:33 [BANC] fr.atheria.reglages.Fluidite#lampes : true -> true
+11:38:33 [BANC] fr.atheria.reglages.Fluidite#faisceaux : true -> true
+11:38:33 [BANC] fr.atheria.reglages.Fluidite#herbe : true -> true
+11:38:33 [BANC] fr.atheria.reglages.Fluidite#lumieres : true -> true
+11:38:33 [BANC] fr.atheria.reglages.Fluidite#caches : true -> true
+11:38:33 [BANC] fr.atheria.reglages.Fluidite#debit : true -> true
+11:38:33 [BANC] fr.atheria.reglages.Fluidite#vehicules : true -> true
+11:38:33 [BANC] fr.atheria.reglages.Fluidite#envois : true -> true
+11:38:33 [BANC] fr.atheria.reglages.Fluidite#arrets : true -> true
+11:38:33 [BANC] fr.atheria.reglages.Fluidite#lointain : true -> true
+11:38:33 [BANC] fr.atheria.reglages.Fluidite#cibles : true -> true
+11:38:33 [BANC] fr.atheria.reglages.Fluidite#reprises : true -> true
+11:38:33 [BANC] fr.atheria.reglages.Fluidite#cibles : true -> true
+11:38:45 [BANC] attaque-cibles-avec0;fps=41.0;med=23.5;p95=34.6;p99=45.1;pire=48;images=327;ticks=160;msTick=7.57;ent=150;carte=15.0;retard=0.34;part=1447
+11:38:45 [BANC] fils attaque-cibles-avec0;jeu=3.4 coeurs;Render thread=99;DH-Render Loader Thread[2]=22;DH-Render Loader Thread[0]=22;DH-Render Loader Thread[1]=20;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=15;Server thread=12;DH-World Gen Thread[0]=10;DH-World Gen Thread[2]=10
+11:38:45 [BANC] fr.atheria.reglages.Fluidite#cibles : true -> false
+11:38:58 [BANC] attaque-cibles-sans1;fps=40.9;med=24.1;p95=34.5;p99=39.6;pire=53;images=327;ticks=160;msTick=7.20;ent=150;carte=11.5;retard=0.48;part=1452
+11:38:58 [BANC] fils attaque-cibles-sans1;jeu=3.7 coeurs;Render thread=98;DH-Render Loader Thread[1]=15;DH-Render Loader Thread[2]=15;DH-World Gen Thread[1]=14;DH-World Gen Thread[2]=14;DH-Render Loader Thread[0]=14;DH-World Gen Thread[0]=14;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=13
+11:38:58 [BANC] fr.atheria.reglages.Fluidite#cibles : false -> false
+11:39:07 [BANC] attaque-cibles-sans2;fps=38.2;med=25.5;p95=37.5;p99=44.0;pire=59;images=305;ticks=160;msTick=7.77;ent=150;carte=11.6;retard=0.55;part=1456
+11:39:07 [BANC] fils attaque-cibles-sans2;jeu=4.1 coeurs;Render thread=99;DH-World Gen Thread[2]=19;DH-World Gen Thread[0]=19;DH-World Gen Thread[1]=18;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=16;DH-Update Propagator Thread[1]=15;DH-Update Propagator Thread[2]=15;DH-Update Propagator Thread[0]=14
+11:39:07 [BANC] fr.atheria.reglages.Fluidite#cibles : false -> true
+11:39:19 [BANC] attaque-cibles-avec3;fps=39.9;med=23.6;p95=39.0;p99=53.5;pire=62;images=318;ticks=160;msTick=7.87;ent=150;carte=11.0;retard=0.56;part=1430
+11:39:19 [BANC] fils attaque-cibles-avec3;jeu=4.6 coeurs;Render thread=98;DH-World Gen Thread[1]=22;DH-World Gen Thread[0]=21;DH-World Gen Thread[2]=20;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=17;DH-Update Propagator Thread[0]=13;DH-Update Propagator Thread[2]=13;Server thread=12
+11:39:19 [BANC] fr.atheria.reglages.Fluidite#cibles : true -> true
+11:39:19 [BANC] saccades 40 s, seuil 40 ms
+11:40:00 [BANC] saccades pile-sac-attaque.txt : 111 images sur 1515 au-dessus de 40 ms
+11:40:06 [BANC] levier SHADER_QUALITE 2 -> true
+11:40:30 [BANC] attaque-1080-haut;fps=38.3;med=25.1;p95=38.0;p99=48.1;pire=76;images=382;ticks=200;msTick=8.10;ent=150;carte=11.3;retard=0.55;part=1463
+11:40:30 [BANC] fils attaque-1080-haut;jeu=4.8 coeurs;Render thread=98;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=27;DH-World Gen Thread[0]=24;DH-World Gen Thread[2]=23;DH-World Gen Thread[1]=23;DH-Update Propagator Thread[1]=17;DH-Update Propagator Thread[2]=17;DH-Update Propagator Thread[0]=16
+11:40:52 [BANC] attaque-1440-haut;fps=23.1;med=42.7;p95=52.6;p99=64.2;pire=97;images=231;ticks=201;msTick=7.76;ent=150;carte=27.3;retard=0.09;part=1459
+11:40:52 [BANC] fils attaque-1440-haut;jeu=3.9 coeurs;Render thread=68;DH-World Gen Thread[2]=18;DH-World Gen Thread[0]=16;DH-World Gen Thread[1]=15;DH-Render Loader Thread[2]=14;DH-Render Loader Thread[1]=13;Server thread=12;DH-Render Loader Thread[0]=12
+11:40:55 [BANC] levier SHADER_QUALITE 3 -> true
+11:41:20 [BANC] attaque-1440-treshaut;fps=21.2;med=46.5;p95=55.7;p99=64.8;pire=80;images=212;ticks=201;msTick=7.19;ent=150;carte=31.4;retard=0.07;part=1433
+11:41:20 [BANC] fils attaque-1440-treshaut;jeu=3.2 coeurs;Render thread=62;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=21;DH-World Gen Thread[1]=15;DH-Render Loader Thread[1]=15;DH-Render Loader Thread[2]=14;DH-Render Loader Thread[0]=13;DH-World Gen Thread[0]=12;DH-World Gen Thread[2]=11
+11:41:20 [BANC] levier SHADER_QUALITE 1 -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#etats : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#collisions : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#fumee : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#sang : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#armes : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#nbt : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#pauses : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#impacts : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#yeux : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#poses : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#formes : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#ambiance : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#feuillage : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#rapide : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#cadence : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#lampes : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#faisceaux : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#herbe : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#lumieres : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#caches : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#debit : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#vehicules : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#envois : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#arrets : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#lointain : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#cibles : true -> true
+11:41:36 [BANC] fr.atheria.reglages.Fluidite#reprises : true -> true
+11:41:48 [BANC] attaque-1440-avec0;fps=24.9;med=39.8;p95=49.7;p99=55.7;pire=78;images=249;ticks=201;msTick=7.24;ent=150;carte=25.8;retard=0.09;part=1481
+11:41:48 [BANC] fils attaque-1440-avec0;jeu=3.4 coeurs;Render thread=68;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=17;DH-Render Loader Thread[0]=14;DH-Render Loader Thread[1]=14;DH-Render Loader Thread[2]=14;DH-World Gen Thread[0]=11;Server thread=11;DH-World Gen Thread[1]=11
+11:41:48 [BANC] fr.atheria.reglages.Fluidite#etats : true -> false
+11:41:48 [BANC] fr.atheria.reglages.Fluidite#collisions : true -> false
+11:41:48 [BANC] fr.atheria.reglages.Fluidite#fumee : true -> false
+11:41:48 [BANC] fr.atheria.reglages.Fluidite#sang : true -> false
+11:41:48 [BANC] fr.atheria.reglages.Fluidite#armes : true -> false
+11:41:48 [BANC] fr.atheria.reglages.Fluidite#nbt : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#pauses : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#impacts : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#yeux : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#poses : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#formes : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#ambiance : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#feuillage : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#rapide : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#cadence : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#lampes : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#faisceaux : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#herbe : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#lumieres : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#caches : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#debit : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#vehicules : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#envois : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#arrets : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#lointain : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#cibles : true -> false
+11:41:49 [BANC] fr.atheria.reglages.Fluidite#reprises : true -> false
+11:42:04 [BANC] attaque-1440-sans1;fps=5.1;med=190.0;p95=255.5;p99=264.2;pire=264;images=51;ticks=202;msTick=7.82;ent=150;carte=151.2;retard=0.01;part=1755
+11:42:04 [BANC] fils attaque-1440-sans1;jeu=2.7 coeurs;Render thread=83;DH-Render Loader Thread[2]=11;DH-Render Loader Thread[0]=10;CullThread=9;Server thread=9;DH-Render Loader Thread[1]=7;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=7;pool-2-thread-1=5
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#etats : false -> false
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#collisions : false -> false
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#fumee : false -> false
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#sang : false -> false
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#armes : false -> false
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#nbt : false -> false
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#pauses : false -> false
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#impacts : false -> false
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#yeux : false -> false
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#poses : false -> false
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#formes : false -> false
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#ambiance : false -> false
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#feuillage : false -> false
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#rapide : false -> false
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#cadence : false -> false
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#lampes : false -> false
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#faisceaux : false -> false
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#herbe : false -> false
+11:42:04 [BANC] fr.atheria.reglages.Fluidite#lumieres : false -> false
+11:42:05 [BANC] fr.atheria.reglages.Fluidite#caches : false -> false
+11:42:05 [BANC] fr.atheria.reglages.Fluidite#debit : false -> false
+11:42:05 [BANC] fr.atheria.reglages.Fluidite#vehicules : false -> false
+11:42:05 [BANC] fr.atheria.reglages.Fluidite#envois : false -> false
+11:42:05 [BANC] fr.atheria.reglages.Fluidite#arrets : false -> false
+11:42:05 [BANC] fr.atheria.reglages.Fluidite#lointain : false -> false
+11:42:05 [BANC] fr.atheria.reglages.Fluidite#cibles : false -> false
+11:42:05 [BANC] fr.atheria.reglages.Fluidite#reprises : false -> false
+11:42:17 [BANC] attaque-1440-sans2;fps=5.1;med=194.8;p95=239.9;p99=257.8;pire=258;images=50;ticks=201;msTick=7.92;ent=150;carte=147.7;retard=0.02;part=1800
+11:42:17 [BANC] fils attaque-1440-sans2;jeu=3.0 coeurs;Render thread=83;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=14;DH-Render Loader Thread[0]=11;DH-Render Loader Thread[2]=10;Server thread=10;CullThread=9;DH-Render Loader Thread[1]=9;pool-2-thread-1=5
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#etats : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#collisions : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#fumee : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#sang : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#armes : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#nbt : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#pauses : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#impacts : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#yeux : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#poses : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#formes : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#ambiance : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#feuillage : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#rapide : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#cadence : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#lampes : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#faisceaux : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#herbe : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#lumieres : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#caches : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#debit : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#vehicules : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#envois : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#arrets : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#lointain : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#cibles : false -> true
+11:42:17 [BANC] fr.atheria.reglages.Fluidite#reprises : false -> true
+11:42:30 [BANC] attaque-1440-avec3;fps=24.8;med=40.1;p95=50.3;p99=62.9;pire=70;images=247;ticks=200;msTick=7.35;ent=150;carte=25.0;retard=0.11;part=1447
+11:42:30 [BANC] fils attaque-1440-avec3;jeu=3.8 coeurs;Render thread=68;DH-World Gen Thread[2]=21;DH-World Gen Thread[1]=20;DH-World Gen Thread[0]=19;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=15;DH-Update Propagator Thread[0]=13;DH-Update Propagator Thread[2]=13;DH-Update Propagator Thread[1]=12
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#etats : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#collisions : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#fumee : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#sang : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#armes : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#nbt : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#pauses : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#impacts : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#yeux : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#poses : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#formes : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#ambiance : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#feuillage : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#rapide : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#cadence : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#lampes : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#faisceaux : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#herbe : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#lumieres : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#caches : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#debit : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#vehicules : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#envois : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#arrets : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#lointain : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#cibles : true -> true
+11:42:30 [BANC] fr.atheria.reglages.Fluidite#reprises : true -> true
+11:42:30 [BANC] pile 10 pile-attaque3.txt
+11:42:43 [BANC] pile pile-attaque3.txt : 2039 relevés
+11:42:43 [BANC] attaque-pile;fps=25.7;med=39.2;p95=45.9;p99=51.0;pire=61;images=257;ticks=201;msTick=6.92;ent=150;carte=25.5;retard=0.09;part=1442
+11:42:43 [BANC] fils attaque-pile;jeu=2.8 coeurs;Render thread=65;DH-Render Loader Thread[2]=17;DH-Render Loader Thread[1]=16;DH-Render Loader Thread[0]=15;CullThread=10;Server thread=10;Atheria lampes=10;DH-World Gen Thread[0]=9
+11:42:46 [BANC] net.minecraft.client.Minecraft#instance.options.hideGui : false -> true
+11:42:49 [BANC] capture banc_foule_avec
+11:42:52 [BANC] net.minecraft.client.Minecraft#instance.options.hideGui : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#etats : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#collisions : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#fumee : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#sang : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#armes : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#nbt : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#pauses : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#impacts : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#yeux : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#poses : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#formes : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#ambiance : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#feuillage : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#rapide : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#cadence : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#lampes : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#faisceaux : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#herbe : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#lumieres : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#caches : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#debit : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#vehicules : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#envois : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#arrets : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#lointain : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#cibles : true -> false
+11:42:52 [BANC] fr.atheria.reglages.Fluidite#reprises : true -> false
+11:42:56 [BANC] net.minecraft.client.Minecraft#instance.options.hideGui : false -> true
+11:42:59 [BANC] capture banc_foule_sans
+11:42:59 [BANC] net.minecraft.client.Minecraft#instance.options.hideGui : true -> false
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#etats : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#collisions : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#fumee : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#sang : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#armes : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#nbt : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#pauses : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#impacts : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#yeux : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#poses : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#formes : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#ambiance : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#feuillage : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#rapide : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#cadence : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#lampes : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#faisceaux : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#herbe : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#lumieres : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#caches : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#debit : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#vehicules : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#envois : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#arrets : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#lointain : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#cibles : false -> true
+11:42:59 [BANC] fr.atheria.reglages.Fluidite#reprises : false -> true
+11:42:59 [BANC] scene 0 0 0 0 0 -> 0 posés
+11:43:08 [BANC] fr.atheria.reglages.Fluidite#etats : true -> true
+11:43:08 [BANC] fr.atheria.reglages.Fluidite#collisions : true -> true
+11:43:08 [BANC] fr.atheria.reglages.Fluidite#fumee : true -> true
+11:43:08 [BANC] fr.atheria.reglages.Fluidite#sang : true -> true
+11:43:08 [BANC] fr.atheria.reglages.Fluidite#armes : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#nbt : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#pauses : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#impacts : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#yeux : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#poses : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#formes : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#ambiance : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#feuillage : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#rapide : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#cadence : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#lampes : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#faisceaux : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#herbe : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#lumieres : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#caches : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#debit : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#vehicules : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#envois : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#arrets : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#lointain : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#cibles : true -> true
+11:43:09 [BANC] fr.atheria.reglages.Fluidite#reprises : true -> true
+11:43:21 [BANC] jour-1440-avec0;fps=38.9;med=25.8;p95=31.4;p99=37.3;pire=46;images=389;ticks=201;msTick=5.62;ent=34;carte=12.2;retard=0.27;part=1401
+11:43:21 [BANC] fils jour-1440-avec0;jeu=3.2 coeurs;Render thread=51;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=22;DH-World Gen Thread[1]=19;DH-World Gen Thread[2]=19;DH-World Gen Thread[0]=18;DH-Render Loader Thread[2]=13;DH-Render Loader Thread[1]=12;DH-Update Propagator Thread[1]=12
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#etats : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#collisions : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#fumee : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#sang : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#armes : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#nbt : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#pauses : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#impacts : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#yeux : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#poses : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#formes : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#ambiance : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#feuillage : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#rapide : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#cadence : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#lampes : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#faisceaux : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#herbe : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#lumieres : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#caches : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#debit : true -> false
+11:43:21 [BANC] fr.atheria.reglages.Fluidite#vehicules : true -> false
+11:43:22 [BANC] fr.atheria.reglages.Fluidite#envois : true -> false
+11:43:22 [BANC] fr.atheria.reglages.Fluidite#arrets : true -> false
+11:43:22 [BANC] fr.atheria.reglages.Fluidite#lointain : true -> false
+11:43:22 [BANC] fr.atheria.reglages.Fluidite#cibles : true -> false
+11:43:22 [BANC] fr.atheria.reglages.Fluidite#reprises : true -> false
+11:43:37 [BANC] jour-1440-sans1;fps=37.4;med=26.8;p95=34.0;p99=41.0;pire=47;images=373;ticks=200;msTick=6.90;ent=34;carte=12.6;retard=0.24;part=1385
+11:43:37 [BANC] fils jour-1440-sans1;jeu=2.8 coeurs;Render thread=57;DH-Render Loader Thread[2]=30;DH-Render Loader Thread[0]=29;DH-Render Loader Thread[1]=28;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=23;Server thread=10;CullThread=6;pool-2-thread-1=6
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#etats : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#collisions : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#fumee : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#sang : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#armes : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#nbt : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#pauses : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#impacts : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#yeux : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#poses : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#formes : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#ambiance : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#feuillage : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#rapide : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#cadence : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#lampes : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#faisceaux : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#herbe : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#lumieres : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#caches : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#debit : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#vehicules : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#envois : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#arrets : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#lointain : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#cibles : false -> false
+11:43:37 [BANC] fr.atheria.reglages.Fluidite#reprises : false -> false
+11:43:50 [BANC] jour-1440-sans2;fps=36.7;med=27.8;p95=34.3;p99=37.4;pire=41;images=366;ticks=201;msTick=6.81;ent=34;carte=13.0;retard=0.20;part=1385
+11:43:50 [BANC] fils jour-1440-sans2;jeu=2.5 coeurs;Render thread=56;DH-Render Loader Thread[0]=30;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=30;DH-Render Loader Thread[2]=28;DH-Render Loader Thread[1]=28;Server thread=10;CullThread=8;DH-Update Propagator Thread[1]=5
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#etats : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#collisions : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#fumee : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#sang : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#armes : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#nbt : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#pauses : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#impacts : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#yeux : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#poses : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#formes : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#ambiance : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#feuillage : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#rapide : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#cadence : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#lampes : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#faisceaux : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#herbe : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#lumieres : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#caches : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#debit : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#vehicules : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#envois : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#arrets : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#lointain : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#cibles : false -> true
+11:43:50 [BANC] fr.atheria.reglages.Fluidite#reprises : false -> true
+11:44:03 [BANC] jour-1440-avec3;fps=39.3;med=25.6;p95=30.8;p99=33.4;pire=48;images=392;ticks=200;msTick=5.36;ent=34;carte=12.5;retard=0.26;part=1349
+11:44:03 [BANC] fils jour-1440-avec3;jeu=2.7 coeurs;Render thread=52;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=28;DH-World Gen Thread[1]=20;DH-World Gen Thread[2]=20;DH-World Gen Thread[0]=19;DH-Update Propagator Thread[2]=14;DH-Update Propagator Thread[0]=13;DH-Update Propagator Thread[1]=13
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#etats : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#collisions : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#fumee : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#sang : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#armes : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#nbt : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#pauses : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#impacts : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#yeux : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#poses : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#formes : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#ambiance : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#feuillage : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#rapide : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#cadence : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#lampes : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#faisceaux : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#herbe : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#lumieres : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#caches : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#debit : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#vehicules : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#envois : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#arrets : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#lointain : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#cibles : true -> true
+11:44:03 [BANC] fr.atheria.reglages.Fluidite#reprises : true -> true
+11:44:03 [BANC] pile 10 pile-jour3.txt
+11:44:12 [BANC] pile pile-jour3.txt : 2103 relevés
+11:44:12 [BANC] jour-pile;fps=36.3;med=27.2;p95=36.1;p99=48.9;pire=90;images=362;ticks=201;msTick=6.12;ent=34;carte=13.0;retard=0.26;part=1294
+11:44:12 [BANC] fils jour-pile;jeu=3.1 coeurs;Render thread=52;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=24;DH-Update Propagator Thread[0]=15;DH-Update Propagator Thread[1]=15;DH-Render Loader Thread[0]=14;DH-Render Loader Thread[1]=13;DH-Render Loader Thread[2]=13;DH-Update Propagator Thread[2]=13
+11:44:12 [BANC] net.minecraft.client.Minecraft#instance.options.hideGui : false -> true
+11:44:15 [BANC] capture banc_jour_avec
+11:44:19 [BANC] net.minecraft.client.Minecraft#instance.options.hideGui : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#etats : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#collisions : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#fumee : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#sang : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#armes : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#nbt : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#pauses : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#impacts : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#yeux : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#poses : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#formes : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#ambiance : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#feuillage : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#rapide : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#cadence : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#lampes : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#faisceaux : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#herbe : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#lumieres : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#caches : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#debit : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#vehicules : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#envois : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#arrets : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#lointain : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#cibles : true -> false
+11:44:19 [BANC] fr.atheria.reglages.Fluidite#reprises : true -> false
+11:44:22 [BANC] net.minecraft.client.Minecraft#instance.options.hideGui : false -> true
+11:44:25 [BANC] capture banc_jour_sans
+11:44:28 [BANC] net.minecraft.client.Minecraft#instance.options.hideGui : true -> false
+11:44:28 [BANC] fr.atheria.reglages.Fluidite#etats : false -> true
+11:44:28 [BANC] fr.atheria.reglages.Fluidite#collisions : false -> true
+11:44:28 [BANC] fr.atheria.reglages.Fluidite#fumee : false -> true
+11:44:28 [BANC] fr.atheria.reglages.Fluidite#sang : false -> true
+11:44:28 [BANC] fr.atheria.reglages.Fluidite#armes : false -> true
+11:44:28 [BANC] fr.atheria.reglages.Fluidite#nbt : false -> true
+11:44:28 [BANC] fr.atheria.reglages.Fluidite#pauses : false -> true
+11:44:28 [BANC] fr.atheria.reglages.Fluidite#impacts : false -> true
+11:44:28 [BANC] fr.atheria.reglages.Fluidite#yeux : false -> true
+11:44:28 [BANC] fr.atheria.reglages.Fluidite#poses : false -> true
+11:44:28 [BANC] fr.atheria.reglages.Fluidite#formes : false -> true
+11:44:28 [BANC] fr.atheria.reglages.Fluidite#ambiance : false -> true
+11:44:28 [BANC] fr.atheria.reglages.Fluidite#feuillage : false -> true
+11:44:28 [BANC] fr.atheria.reglages.Fluidite#rapide : false -> true
+11:44:28 [BANC] fr.atheria.reglages.Fluidite#cadence : false -> true
+11:44:28 [BANC] fr.atheria.reglages.Fluidite#lampes : false -> true
+11:44:29 [BANC] fr.atheria.reglages.Fluidite#faisceaux : false -> true
+11:44:29 [BANC] fr.atheria.reglages.Fluidite#herbe : false -> true
+11:44:29 [BANC] fr.atheria.reglages.Fluidite#lumieres : false -> true
+11:44:29 [BANC] fr.atheria.reglages.Fluidite#caches : false -> true
+11:44:29 [BANC] fr.atheria.reglages.Fluidite#debit : false -> true
+11:44:29 [BANC] fr.atheria.reglages.Fluidite#vehicules : false -> true
+11:44:29 [BANC] fr.atheria.reglages.Fluidite#envois : false -> true
+11:44:29 [BANC] fr.atheria.reglages.Fluidite#arrets : false -> true
+11:44:29 [BANC] fr.atheria.reglages.Fluidite#lointain : false -> true
+11:44:29 [BANC] fr.atheria.reglages.Fluidite#cibles : false -> true
+11:44:29 [BANC] fr.atheria.reglages.Fluidite#reprises : false -> true
+11:44:29 [BANC] levier SHADER_QUALITE 2 -> true
+11:44:50 [BANC] jour-1440-haut;fps=36.5;med=28.1;p95=32.8;p99=37.8;pire=56;images=365;ticks=200;msTick=5.34;ent=34;carte=14.2;retard=0.25;part=1229
+11:44:50 [BANC] fils jour-1440-haut;jeu=2.6 coeurs;Render thread=50;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=29;DH-World Gen Thread[0]=19;DH-World Gen Thread[2]=19;DH-World Gen Thread[1]=16;DH-Render Loader Thread[1]=13;DH-Update Propagator Thread[0]=13;DH-Update Propagator Thread[2]=12
+11:44:50 [BANC] net.minecraft.client.Minecraft#instance.options.hideGui : false -> true
+11:44:53 [BANC] capture banc_jour_haut3
+11:44:57 [BANC] net.minecraft.client.Minecraft#instance.options.hideGui : true -> false
+11:44:57 [BANC] levier SHADER_QUALITE 3 -> true
+11:45:22 [BANC] jour-1440-treshaut;fps=31.4;med=32.8;p95=36.5;p99=39.6;pire=65;images=313;ticks=201;msTick=5.46;ent=34;carte=17.9;retard=0.21;part=1380
+11:45:22 [BANC] fils jour-1440-treshaut;jeu=2.6 coeurs;Render thread=40;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=26;DH-World Gen Thread[1]=20;DH-World Gen Thread[2]=18;DH-World Gen Thread[0]=16;DH-Update Propagator Thread[2]=13;DH-Update Propagator Thread[0]=13;DH-Update Propagator Thread[1]=13
+11:45:22 [BANC] net.minecraft.client.Minecraft#instance.options.hideGui : false -> true
+11:45:25 [BANC] capture banc_jour_treshaut3
+11:45:25 [BANC] net.minecraft.client.Minecraft#instance.options.hideGui : true -> false
+11:45:25 [BANC] levier SHADER_QUALITE 1 -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#etats : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#collisions : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#fumee : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#sang : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#armes : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#nbt : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#pauses : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#impacts : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#yeux : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#poses : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#formes : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#ambiance : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#feuillage : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#rapide : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#cadence : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#lampes : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#faisceaux : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#herbe : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#lumieres : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#caches : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#debit : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#vehicules : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#envois : true -> true
+11:45:40 [BANC] fr.atheria.reglages.Fluidite#arrets : true -> true
+11:45:41 [BANC] fr.atheria.reglages.Fluidite#lointain : true -> true
+11:45:41 [BANC] fr.atheria.reglages.Fluidite#cibles : true -> true
+11:45:41 [BANC] fr.atheria.reglages.Fluidite#reprises : true -> true
+11:45:53 [BANC] jour-1080-avec0;fps=50.9;med=17.9;p95=24.6;p99=32.0;pire=51;images=406;ticks=160;msTick=5.46;ent=34;carte=8.2;retard=0.34;part=1390
+11:45:53 [BANC] fils jour-1080-avec0;jeu=2.6 coeurs;Render thread=61;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=21;DH-Render Loader Thread[2]=18;DH-Render Loader Thread[1]=17;DH-Render Loader Thread[0]=17;DH-World Gen Thread[1]=14;DH-World Gen Thread[0]=13;DH-World Gen Thread[2]=12
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#etats : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#collisions : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#fumee : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#sang : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#armes : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#nbt : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#pauses : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#impacts : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#yeux : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#poses : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#formes : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#ambiance : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#feuillage : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#rapide : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#cadence : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#lampes : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#faisceaux : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#herbe : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#lumieres : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#caches : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#debit : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#vehicules : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#envois : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#arrets : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#lointain : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#cibles : true -> false
+11:45:53 [BANC] fr.atheria.reglages.Fluidite#reprises : true -> false
+11:46:03 [BANC] jour-1080-sans1;fps=49.7;med=18.6;p95=26.4;p99=28.9;pire=40;images=397;ticks=160;msTick=6.60;ent=34;carte=8.5;retard=0.33;part=1283
+11:46:03 [BANC] fils jour-1080-sans1;jeu=2.5 coeurs;Render thread=67;DH-Render Loader Thread[0]=32;DH-Render Loader Thread[2]=32;DH-Render Loader Thread[1]=30;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=16;Server thread=9;CullThread=7;pool-2-thread-1=5
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#etats : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#collisions : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#fumee : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#sang : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#armes : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#nbt : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#pauses : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#impacts : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#yeux : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#poses : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#formes : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#ambiance : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#feuillage : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#rapide : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#cadence : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#lampes : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#faisceaux : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#herbe : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#lumieres : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#caches : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#debit : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#vehicules : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#envois : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#arrets : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#lointain : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#cibles : false -> true
+11:46:03 [BANC] fr.atheria.reglages.Fluidite#reprises : false -> true
+11:46:09 [BANC] saccades 41 s, seuil 40 ms
+11:46:50 [BANC] saccades pile-sac-route.txt : 212 images sur 1487 au-dessus de 40 ms
+11:46:59 [BANC] note [FPS] termine
+11:47:10 jeu quitte proprement
+11:47:15 server_scripts remis : 137 fichiers sur 137
+11:47:15 lien du monde retire
+11:47:16 INSTANCE_REMISE identique=True ; pack inchange=True ; atheria_reglages-1.0.25.jar ; banc_fps present=False
+11:47:16 FIN_FPS 6 images dans C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\outils\fps-20261227\f3\passes\f3-20261227-112926

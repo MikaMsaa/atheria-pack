@@ -1,0 +1,21 @@
+{
+ "nom": "aeronefs-vol-v3",
+ "fil": "vehicules",
+ "type": "script",
+ "verrou": "file",
+ "client": true,
+ "ram_mo": 6000,
+ "attente_max_min": 120,
+ "duree_max_min": 40,
+ "priorite": 5,
+ "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\aeronefs3-20261226\\pilote-aeronefs-v3.ps1",
+ "arguments": [
+  "-Instance",
+  "Atheria-test-beta",
+  "-Serie",
+  "v3",
+  "-MaxMin",
+  "30"
+ ],
+ "note": "26/12 passe v3 avions : helicoptere civil, avion, bombardier, helicoptere de guerre, pilotes par le joueur en vol (pilote automatique), sans puis avec shader. Monde solo monde-test, instance remise a l identique, son coupe, fenetre hors ecran sans focus."
+}

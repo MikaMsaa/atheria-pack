@@ -1,0 +1,21 @@
+{
+  "nom": "fps-corrections-f2",
+  "fil": "mods",
+  "type": "script",
+  "verrou": "file",
+  "client": true,
+  "ram_mo": 6000,
+  "attente_max_min": 150,
+  "duree_max_min": 44,
+  "priorite": 3,
+  "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\fps-20261227\\f2\\pilote-fps-2712-f2.ps1",
+  "arguments": [
+    "-Instance",
+    "Atheria-test-beta",
+    "-Serie",
+    "f2",
+    "-MaxMin",
+    "38"
+  ],
+  "note": "27/12, un seul lancement d'environ 25 min : le jeu choisit seul ses reglages en pleine attaque (2 parties), puis ou part encore le temps et ce que coute chaque niveau du shader. Monde solo monde-test, instance Atheria-test-beta remise a l'identique, son coupe, fenetre hors ecran sans focus."
+}

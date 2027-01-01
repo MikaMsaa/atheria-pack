@@ -1,0 +1,60 @@
+﻿14:13:52 sauvegarde faite ; RAM libre 6936 Mo ; atheria_reglages-1.0.25.jar ; script de portage publie : True ; MaxMemAlloc=5120 | JvmArgs="-Datheria.intro.solo=true -Datheria.relance=true"
+14:13:52 server_scripts mis de cote (137 fichiers)
+14:13:52 mise a jour 1.1.10 posee pour l essai
+14:13:52 petit PC : MaxMemAlloc=3072 | JvmArgs="-Datheria.intro.solo=true -Datheria.relance=true -Datheria.reglages.ram=8000 "
+14:13:52 joueur tout neuf : reglages du pack, memoire du mod mise de cote
+14:13:52 lancement sur Atheria-test-beta
+14:13:52 Prism et le jeu limites a 4 fils de processeur (2 coeurs)
+14:14:02 jeu PID 8572, fils permis 1111
+14:16:07 [BANC] note au titre
+14:16:07 [BANC] net.minecraft.client.Minecraft#instance.windowActive : true -> true
+14:16:07 [BANC] fr.atheria.reglages.Etat#get().niveaux = {OMBRES_ENTITES=1, PARTICULES=2, DISTANCE_ENTITES=2, MELANGE_BIOMES=2, NUAGES=2, DH_QUALITE=0, DISTANCE_RENDU=1, DH_DISTANCE=0, SHADER_QUALITE=0, GRAPHISMES=1, SHADERS=1, DH_ACTIF=1}
+14:16:07 [BANC] fr.atheria.reglages.Etat#get().manuels = []
+14:16:49 [BANC] en jeu ; carte NVIDIA GeForce RTX 3060 Laptop GPU/PCIe/SSE2 ; 1920x1080
+14:16:53 [BANC] net.minecraft.client.Minecraft#instance.windowActive : true -> true
+14:16:53 [BANC] dynamic_fps.impl.config.DynamicFPSConfig#INSTANCE.enabled : true -> false
+14:16:53 [BANC] fr.atheria.reglages.Etat#get().auto : true -> false
+14:16:53 [BANC] net.minecraft.client.Minecraft#instance.options.framerateLimit.value : 160 -> 260
+14:16:53 [BANC] net.minecraft.client.Minecraft#instance.window.framerateLimit : 160 -> 260
+14:17:02 [BANC] f8g-000;fps=12.6;med=45.3;p95=115.6;p99=450.4;pire=2807;images=122;ticks=164;msTick=30.51;ent=15;carte=16.8;retard=0.29;part=951
+14:17:02 [BANC] fils f8g-000;jeu=3.9 coeurs;Render thread=90;Thread-54=7;pool-2-thread-1=7;Chunk Render Task Executor #0=6;Server thread=6;CullThread=5;MicrophoneThread=2;Atheria modeles=2
+14:17:15 [BANC] f8g-010;fps=27.7;med=33.3;p95=66.2;p99=171.3;pire=330;images=276;ticks=200;msTick=13.86;ent=15;carte=9.6;retard=0.44;part=1104
+14:17:15 [BANC] fils f8g-010;jeu=3.8 coeurs;Render thread=87;Thread-54=14;pool-2-thread-1=7;Chunk Render Task Executor #0=7;Server thread=7;CullThread=6;IO-Worker-2=2;IO-Worker-3=2
+14:17:24 [BANC] f8g-020;fps=32.8;med=28.5;p95=39.2;p99=104.6;pire=751;images=328;ticks=198;msTick=10.49;ent=16;carte=9.1;retard=0.51;part=1040
+14:17:24 [BANC] fils f8g-020;jeu=3.8 coeurs;Render thread=86;pool-2-thread-1=8;CullThread=7;Server thread=7;MicrophoneThread=2;Netty Server IO #1=1;Chunk Render Task Executor #0=1;Atheria modeles=1
+14:17:34 [BANC] f8g-030;fps=41.3;med=21.6;p95=32.9;p99=65.8;pire=251;images=412;ticks=200;msTick=11.08;ent=16;carte=8.0;retard=0.56;part=1153
+14:17:34 [BANC] fils f8g-030;jeu=3.9 coeurs;Render thread=92;CullThread=8;pool-2-thread-1=7;Server thread=7;Netty Server IO #1=2;DH-Render Loader Thread[2]=2;MicrophoneThread=2;Atheria modeles=2
+14:17:43 [BANC] f8g-040;fps=46.0;med=18.3;p95=33.2;p99=74.7;pire=100;images=459;ticks=200;msTick=8.44;ent=16;carte=7.1;retard=0.55;part=1078
+14:17:43 [BANC] fils f8g-040;jeu=3.8 coeurs;Render thread=93;Server thread=10;CullThread=9;pool-2-thread-1=7;Thread-54=4;DH-Render Loader Thread[0]=2;IO-Worker-3=2;MicrophoneThread=2
+14:17:53 [BANC] f8g-050;fps=53.4;med=15.6;p95=28.6;p99=47.5;pire=76;images=533;ticks=200;msTick=8.18;ent=16;carte=6.3;retard=0.57;part=1004
+14:17:53 [BANC] fils f8g-050;jeu=3.9 coeurs;Render thread=93;Server thread=10;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=10;pool-2-thread-1=7;IO-Worker-2=7;CullThread=6;IO-Worker-4=4;IO-Worker-3=4
+14:18:05 [BANC] f8g-060;fps=49.5;med=16.6;p95=33.0;p99=67.5;pire=192;images=495;ticks=201;msTick=9.34;ent=16;carte=6.5;retard=0.53;part=1129
+14:18:05 [BANC] fils f8g-060;jeu=3.8 coeurs;Render thread=89;Thread-54=35;Server thread=8;pool-2-thread-1=7;CullThread=6;IO-Worker-2=4;IO-Worker-3=3;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=2
+14:18:14 [BANC] f8g-070;fps=49.8;med=15.7;p95=31.5;p99=95.2;pire=317;images=498;ticks=200;msTick=9.12;ent=16;carte=6.2;retard=0.52;part=1232
+14:18:14 [BANC] fils f8g-070;jeu=3.8 coeurs;Render thread=85;Thread-54=34;Server thread=11;CullThread=10;pool-2-thread-1=7;IO-Worker-2=4;IO-Worker-3=3;Atheria modeles=2
+14:18:24 [BANC] f8g-080;fps=50.0;med=16.5;p95=32.5;p99=61.2;pire=230;images=501;ticks=200;msTick=8.47;ent=16;carte=6.3;retard=0.52;part=1038
+14:18:24 [BANC] fils f8g-080;jeu=3.9 coeurs;Render thread=88;Thread-54=46;Server thread=11;CullThread=10;pool-2-thread-1=8;IO-Worker-3=4;IO-Worker-4=4;MicrophoneThread=2
+14:18:33 [BANC] f8g-090;fps=60.7;med=13.8;p95=25.3;p99=40.2;pire=103;images=606;ticks=201;msTick=7.46;ent=16;carte=5.7;retard=0.60;part=1114
+14:18:33 [BANC] fils f8g-090;jeu=3.8 coeurs;Render thread=92;Atheria modeles=18;Server thread=13;Thread-54=10;CullThread=10;pool-2-thread-1=7;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=4;MicrophoneThread=2
+14:18:45 [BANC] f8g-100;fps=82.8;med=10.9;p95=19.0;p99=24.0;pire=94;images=827;ticks=200;msTick=6.50;ent=16;carte=4.7;retard=0.65;part=1035
+14:18:45 [BANC] fils f8g-100;jeu=2.6 coeurs;Render thread=96;Server thread=11;CullThread=10;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=8;pool-2-thread-1=6;MicrophoneThread=1;Netty Server IO #1=0;DH-Update Propagate Queue [minecraft:overworld] Thread[0]=0
+14:18:55 [BANC] f8g-110;fps=73.0;med=12.2;p95=22.7;p99=30.0;pire=55;images=730;ticks=200;msTick=6.68;ent=16;carte=5.0;retard=0.63;part=1096
+14:18:55 [BANC] fils f8g-110;jeu=3.1 coeurs;Render thread=95;DH-Render Loader Thread[2]=14;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=14;Server thread=11;CullThread=10;pool-2-thread-1=7;MicrophoneThread=2;Thread-54=2
+14:18:58 [BANC] scene 16 60 40 12 16 -> 116 posés
+14:19:22 [BANC] f8g-attaque-lisse;fps=26.2;med=39.3;p95=50.4;p99=84.5;pire=88;images=261;ticks=200;msTick=11.40;ent=132;carte=29.2;retard=0.13;part=1420
+14:19:22 [BANC] fils f8g-attaque-lisse;jeu=3.6 coeurs;Render thread=93;Chunk Render Task Executor #0=14;Server thread=13;Atheria lampes=10;CullThread=8;pool-2-thread-1=6;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=6;DH-Render Loader Thread[0]=2
+14:19:22 [BANC] capture banc_f8_lisse
+14:19:25 [BANC] fr.atheria.reglages.Fluidite#lisse : true -> false
+14:19:25 [BANC] levier SHADERS 0 -> true
+14:19:38 [BANC] levier SHADERS 1 -> true
+14:20:00 [BANC] f8g-attaque-triangles;fps=30.8;med=32.8;p95=45.7;p99=63.2;pire=80;images=307;ticks=200;msTick=9.67;ent=132;carte=25.7;retard=0.14;part=1422
+14:20:00 [BANC] fils f8g-attaque-triangles;jeu=3.4 coeurs;Render thread=94;Chunk Render Task Executor #0=20;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=12;Server thread=11;CullThread=10;Atheria lampes=10;DH-Render Loader Thread[1]=9;pool-2-thread-1=7
+14:20:03 [BANC] capture banc_f8_triangles
+14:20:03 [BANC] scene 0 0 0 0 0 -> 0 posés
+14:20:03 [BANC] variante cachee
+14:20:03 [BANC] note [FPS] termine
+14:20:10 jeu quitte proprement
+14:20:15 server_scripts remis : 137 fichiers sur 137
+14:20:15 lien du monde retire
+14:20:15 INSTANCE_REMISE identique=True ; pack inchange=True ; atheria_reglages-1.0.25.jar ; banc_fps present=False
+14:20:15 FIN_FPS 2 images dans C:\Users\El-Afdal\Desktop\Atheria Zombie Edition\outils\fps-20261227\f4\passes\f5g-20261227-141352

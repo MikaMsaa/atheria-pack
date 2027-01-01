@@ -3,7 +3,8 @@
 // tournée par Mika (chat et vocal coupés), puis les portes s'ouvrent : le chien gratte à la porte de chaque cabane.
 //
 // Commandes (opérateurs) :
-//   /atheria_ouverture activer      avant l'ouverture : les nouveaux joueurs sont retenus dans les cabanes
+// Mika 26/12 : après la remise à neuf (données du serveur vides), le mode est déjà actif, sans rien taper, jusqu'à « lancer ».
+//   /atheria_ouverture activer      pour le remettre après « fin » (répétition) : les nouveaux joueurs sont retenus
 //   /atheria_ouverture lancer       tout le monde est là : vidéo pour tous, puis libération à la fin de la vidéo
 //   /atheria_ouverture liberer <j>  libère un joueur tout de suite (sans vidéo)
 //   /atheria_ouverture fin          fin du mode jour 1 : on revient à l'arrivée normale (libère ceux qui restent)
@@ -49,7 +50,9 @@ function ouvAction(p, icone, texte, couleur) {
 
 function ouvEtat(server) {
   var brut = String(server.persistentData.getString('atheria_ouverture') || '')
-  try { return brut ? JSON.parse(brut) : { mode: 'off', cab: {} } } catch (e) { return { mode: 'off', cab: {} } }
+  // jamais rien d'écrit = remise à neuf, ouverture pas encore faite : on retient. « lancer » et « fin » écrivent leur mode, qui
+  // reste après un redémarrage : le blocage ne revient donc jamais tout seul
+  try { return brut ? JSON.parse(brut) : { mode: /DedicatedServer/.test('' + server) ? 'attente' : 'off', cab: {} } } catch (e) { return { mode: 'off', cab: {} } }
 }
 function ouvEcrire(server, e) { server.persistentData.putString('atheria_ouverture', JSON.stringify(e)) }
 

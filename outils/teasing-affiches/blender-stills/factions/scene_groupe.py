@@ -197,4 +197,25 @@ G['paf_pax']=TRIO(0,-1.75,1.1,-1.4)+_recul(G['paf'],.7,{'paf2.coupeur_chef':dict
 G['paf_pax_v']=TRIO(0,-1.7,.74,-1.35)+_recul(G['paf_v'],.45,{'paf2.coupeur_chef':dict(x=-1.3,y=-1.05),'paf2.coupeur2':dict(x=1.3,y=-1.05),'paf2.coupeur0':dict(x=-1.05,y=-.2),'paf2.coupeur3':dict(x=1.05,y=-.2),
  'paf.coupeur2':dict(x=-1.26,y=1.8,plus=H(.8)),'paf2.coupeur1':dict(x=1.26,y=1.8,plus=H(.8)),'paf.coupeur0':dict(x=-.42,y=1.8),'paf.coupeur1':dict(x=.42,y=1.8)})
 DECOR['paf_pax']=[]; DECOR['paf_pax_v']=[('bloc',(0,1.8,.4),(3.4,1.2,.8),'gray_concrete',0)]
+# 27/12 PAF v4 (Mika) : Pax, Rayek et Kayssi inchanges (paf3b), derriere eux les 16 joueurs de l'attaque de Longoni sur des gradins. Sans arme.
+PO.update({
+ 'detendu':V(pied_D=(-2.7,.9,0),pied_G=(2.6,-1.0,0),decal=-.4,main_D=(-6.5,-1.4,12.6),main_G=(6.3,-.4,12.3),buste=(-1,-1.5,3),bassin=(0,1,2),tete=(1,1,-3)),
+ 'fier':V(pied_D=(-3.3,0,0),pied_G=(3.3,-.6,0),main_D=(-6.7,-.8,12.6),main_G=(6.7,-.8,12.6),coude_D=(-.7,1,-.2),coude_G=(.7,1,-.2),buste=(-5,0,0),tete=(-1,0,0)),
+ 'croises':V(PO['bras_croises'],tete=(1,0,-3)),
+ 'poignet':V(pied_D=(-2.9,.2,0),pied_G=(2.9,-.4,0),main_D=(-.7,-4.4,12.6),main_G=(1.0,-3.8,13.2),coude_D=(-1,.5,0),coude_G=(1,.5,0),buste=(-1,0,0),tete=(1,0,2)),
+})
+for _k in('detendu','croises','poignet'): PO[_k+'_m']=miroir(PO[_k])
+JO=dict(INozh=('paf4a','coupeur0'),Itzz=('paf4a','coupeur1'),KC=('joua','coupeur1'),Kenshin=('paf4a','coupeur3'),Ky0=('paf4b','coupeur0'),M4h=('joua','coupeur0'),Mika=('paf4b','coupeur2'),Straw=('joua','coupeur2'),
+ Yadi=('paf4c','coupeur0'),Yannir=('paf4c','coupeur1'),Yuno=('paf4c','coupeur2'),Zest=('paf4c','coupeur3'),Akh=('paf4d','coupeur0'),Eniy=('rallye','coupeur_chef'),Kavel=('paf4d','coupeur2'),K37=('paf4d','coupeur3'))
+def _rang(y,h,*L): return [F(*JO[n],pose,x,y+dy,-3.0*x,(),haut=h) for n,pose,x,dy in L]
+def _trio(xp,yp,xr,yr): return [F('paf3','coupeur_chef','chef_avance',xp,yp,0,()),F('paf3','coupeur0','repos',-xr,yr,10,(),tete=(0,0,-4)),F('paf3','coupeur1','radio',xr,yr,-10,(),tete=(4,2,10))]
+G['paf_j']=_trio(0,-1.85,1.1,-1.4)+_rang(-.7,0,('Yuno','detendu',-3.1,0),('Mika','croises',-2.12,0),('Yannir','fier',2.06,0),('KC','poignet',3.16,.12))\
+ +_rang(.5,.7,('Ky0','fier',-2.8,0),('INozh','repos',-1.68,0),('Eniy','detendu_m',-.56,0),('Akh','detendu',.56,0),('Kenshin','croises_m',1.68,0),('M4h','hanches',2.8,0))\
+ +_rang(1.5,1.4,('Kavel','detendu',-2.38,0),('Zest','croises',-1.38,.36),('Straw','repos',-.46,0),('Yadi','poignet_m',.46,.36),('Itzz','detendu_m',1.38,0),('K37','croises_m',2.34,.36))
+G['paf_j_v']=_trio(0,-1.8,.76,-1.35)+_rang(-.75,0,('Mika','croises',-1.58,0),('Yannir','detendu_m',1.58,0))\
+ +_rang(.05,.68,('Yuno','detendu',-1.76,0),('Ky0','repos',-.88,.38),('Eniy','detendu_m',0,0),('KC','poignet',.88,.38),('Kenshin','croises_m',1.76,0))\
+ +_rang(1.1,1.36,('INozh','repos',-1.76,0),('Akh','detendu',-.88,.38),('Straw','repos',0,0),('M4h','poignet_m',.88,.38),('Itzz','detendu_m',1.76,0))\
+ +_rang(2.15,2.04,('Kavel','detendu',-1.34,0),('Zest','croises',-.44,.38),('Yadi','repos',.44,0),('K37','poignet',1.34,.38))
+DECOR['paf_j']=[('gradin1',(0,.6,.35),(6.8,1.0,.7),'gray_concrete',0,False),('gradin2',(0,1.65,.7),(5.8,1.1,1.4),'gray_concrete',0,False)]
+DECOR['paf_j_v']=[('gradin1',(0,.225,.34),(4.5,1.05,.68),'gray_concrete',0,False),('gradin2',(0,1.275,.68),(4.5,1.05,1.36),'gray_concrete',0,False),('gradin3',(0,2.325,1.02),(3.7,1.05,2.04),'gray_concrete',0,False)]
 def config(n): return dict(figs=G[n],decor=DECOR[n])

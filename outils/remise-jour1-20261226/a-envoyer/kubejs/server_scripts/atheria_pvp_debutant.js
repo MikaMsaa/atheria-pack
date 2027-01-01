@@ -58,7 +58,7 @@ function atheriaPvpBloque(victime, auteur) {
   if (victime.tags.contains('atheria_caisse_portee')) return atheriaPvpProtectionMin(auteur) > 0
   // nuit du CHM : deux joueurs qui ont pris un camp se battent, protégés ou non (le camp et l'alliance restent épargnés par la soirée)
   if (typeof atheriaChmCombat === 'function' && atheriaChmCombat(victime, auteur)) return false
-  return atheriaPvpProtectionMin(victime) > 0 || atheriaPvpProtectionMin(auteur) > 0
+  return atheriaPvpProtectionMin(victime) > 0 || atheriaPvpProtectionMin(auteur) > 0 || atheriaRepitRaison(victime, auteur) != ''
 }
 
 NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent', event => {
@@ -66,11 +66,11 @@ NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingIncomingD
     var victime = event.getEntity()
     if (!victime.isPlayer() || victime.level.isClientSide()) return
     var auteur = event.getSource().actual
+    // un loup lâché sur quelqu'un frappe pour son maître
+    if (auteur != null && !auteur.isPlayer() && typeof auteur.getOwnerUUID == 'function' && auteur.getOwnerUUID() != null) auteur = victime.server.getPlayerList().getPlayer(auteur.getOwnerUUID())
     if (!atheriaPvpBloque(victime, auteur)) return
     event.setCanceled(true)
-    var mv = atheriaPvpProtectionMin(victime), ma = atheriaPvpProtectionMin(auteur)
-    if (ma > 0) atheriaPvpRappel(auteur, 'Tu es encore protégé pendant ' + atheriaPvpDuree(ma) + ' : pas de combat entre joueurs.')
-    else atheriaPvpRappel(auteur, victime.username + ' vient d\'arriver : protégé encore ' + atheriaPvpDuree(mv) + '.')
+    atheriaPvpRappel(auteur, atheriaPvpRaison(victime, auteur))
   } catch (x) { console.error('[Atheria protection débutant] dégâts : ' + x) }
 })
 

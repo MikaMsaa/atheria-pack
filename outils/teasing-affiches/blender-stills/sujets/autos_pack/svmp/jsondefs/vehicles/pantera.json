@@ -1,0 +1,1005 @@
+{
+  "motorized": {
+    "hasRunningLights": true,
+    "hasHeadlights": true,
+    "hasTurnSignals": true,
+    "emptyMass": 1474,
+    "fuelCapacity": 11250,
+    "downForce": 0.475,
+    "overSteer": 4.0,
+    "axleRatio": 4.22,
+    "brakingFactor": 1.2,
+    "dragCoefficient": 0.29,
+    "litVariable": "running_light",
+    "panel": "mts:default_car",
+    "hudTexture": "svmp:textures/guis/hud.png",
+    "panelTexture": "svmp:textures/guis/panel.png"
+  },
+  "parts": [
+    {
+      "pos": [0.803382,0.0,0.0],
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "defaultPart": "svmp:panterawheel",
+      "types": [
+        "ground_wheel"
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "widebodyOffsetRear_8",
+          "axis": [1.0,0.0,0.0]
+        },
+        {
+          "animationType": "translation",
+          "variable": "widebodyOffsetRearVertical_8",
+          "axis": [0.0,1.0,0.0]
+        }
+      ]
+    },
+    {
+      "pos": [-0.803382,0.0,0.0],
+      "rot": [0.0,180.0,0.0],
+      "isMirrored": true,
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "defaultPart": "svmp:panterawheel",
+      "types": [
+        "ground_wheel"
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "widebodyOffsetRear_8",
+          "axis": [-1.0,0.0,0.0]
+        },
+        {
+          "animationType": "translation",
+          "variable": "widebodyOffsetRearVertical_8",
+          "axis": [0.0,1.0,0.0]
+        }
+      ]
+    },
+    {
+      "pos": [0.803382,0.0,2.50876],
+      "turnsWithSteer": true,
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "defaultPart": "svmp:panterawheel",
+      "types": [
+        "ground_wheel"
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "widebodyOffsetFront_7",
+          "axis": [1.0,0.0,0.0]
+        },
+        {
+          "animationType": "translation",
+          "variable": "widebodyOffsetFrontVertical_7",
+          "axis": [0.0,1.0,0.0]
+        },
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [0.803382,0.0,2.50876],
+          "axis": [0.0,-1.0,0.0]
+        }
+      ]
+    },
+    {
+      "pos": [-0.803382,0.0,2.50876],
+      "rot": [0.0,180.0,0.0],
+      "turnsWithSteer": true,
+      "isMirrored": true,
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "defaultPart": "svmp:panterawheel",
+      "types": [
+        "ground_wheel"
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "widebodyOffsetFront_7",
+          "axis": [-1.0,0.0,0.0]
+        },
+        {
+          "animationType": "translation",
+          "variable": "widebodyOffsetFrontVertical_7",
+          "axis": [0.0,1.0,0.0]
+        },
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [-0.803382,0.0,2.50876],
+          "axis": [0.0,-1.0,0.0]
+        }
+      ]
+    },
+    {
+      "pos": [0.422271,-0.28912,1.15241],
+      "isController": true,
+      "defaultPart": "svmp:panteraseat",
+      "types": [
+        "seat"
+      ]
+    },
+    {
+      "pos": [-0.422271,-0.28912,1.15241],
+      "defaultPart": "svmp:panteraseat",
+      "types": [
+        "seat"
+      ]
+    },
+    {
+      "pos": [0.897132,0.380078,2.50892],
+      "defaultPart": "svmp:panterawidebodyfront",
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "panterawidebodyfront"
+      ]
+    },
+    {
+      "pos": [0.897132,0.380078,0.0],
+      "defaultPart": "svmp:panterawidebodyrear",
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "panterawidebodyrear"
+      ]
+    },
+    {
+      "pos": [0.0,0.0,3.3233],
+      "defaultPart": "svmp:panterafbumper",
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "panterafbumper"
+      ]
+    },
+    {
+      "pos": [0.0,0.031282,-0.744511],
+      "defaultPart": "svmp:panterarbumper",
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "panterarbumper"
+      ]
+    },
+    {
+      "pos": [0.0,0.347724,2.96122],
+      "defaultPart": "svmp:panteraflights",
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "panteraflights"
+      ]
+    },
+    {
+      "pos": [0.0,0.412892,-0.856425],
+      "defaultPart": "svmp:panterarlights",
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "panterarlights"
+      ]
+    },
+    {
+      "pos": [0.0,0.559706,-0.460154],
+      "defaultPart": "svmp:panteraspoiler",
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "panteraspoiler"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "doorhood",
+          "centerPoint": [0.0,0.750101,0.504543],
+          "axis": [50.0,0.0,0.0],
+          "duration": 10
+        }
+      ]
+    },
+    {
+      "pos": [0.908432,-0.147652,0.568083],
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "panterasideskirts"
+      ]
+    },
+    {
+      "pos": [0.840804,-0.285,1.25438],
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "underglow"
+      ]
+    },
+    {
+      "pos": [0.0,0.155241,3.38848],
+      "defaultPart": "svmp:panteratrunk",
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "panteratrunk"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "doortrunk",
+          "centerPoint": [0.0,0.155241,3.38848],
+          "axis": [60.0,0.0,0.0],
+          "duration": 10,
+          "forwardsStartSound": "svmp:hoodopening",
+          "reverseEndSound": "svmp:hoodclosing"
+        }
+      ]
+    },
+    {
+      "pos": [0.422271,0.378437,1.61624],
+      "rot": [15.0,0.0,0.0],
+      "defaultPart": "svmp:panterasteeringwheel",
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "steeringwheel"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [0.422271,0.378437,1.61624],
+          "axis": [0.0,0.0,0.5]
+        }
+      ]
+    },
+    {
+      "pos": [0.0,0.174832,0.1013],
+      "rot": [0.0,0.0,0.0],
+      "minValue": 1.0E-5,
+      "maxValue": 10.0,
+      "defaultPart": "svmp:panteraengine",
+      "types": [
+        "engine_car"
+      ],
+      "linkedParts": [1,2,5,6,7,8,9,10,11,12,13,14,15]
+    }
+  ],
+  "collisionGroups": [
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [0.0,0.5,-0.6],
+          "width": 0.5,
+          "height": 0.5,
+          "variableName": "doorhood",
+          "variableType": "toggle"
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "doorhood",
+          "axis": [0.0,0.8,0.2]
+        }
+      ]
+    },
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [0.841566,0.312205,0.968912],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "doorleft",
+          "variableType": "toggle"
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "doorleft",
+          "axis": [0.85,0.0,0.5]
+        }
+      ]
+    },
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [-0.841566,0.312205,0.968912],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "doorright",
+          "variableType": "toggle"
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "doorright",
+          "axis": [-0.85,0.0,0.5]
+        }
+      ]
+    },
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [0.0,0.4,2.45],
+          "width": 0.5,
+          "height": 0.5,
+          "variableName": "doortrunk",
+          "variableType": "toggle"
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "doortrunk",
+          "axis": [0.0,0.65,0.7]
+        }
+      ]
+    },
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [-0.85,0.45,-0.7],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.85,0.45,-0.7],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.85,0.45,-0.35],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.85,0.45,-0.35],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.85,0.45,0.0],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.85,0.45,0.0],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.85,0.45,0.35],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.85,0.45,0.35],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.85,0.45,0.7],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.85,0.45,0.7],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.6,0.2,3.35],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.6,0.2,3.35],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.2,0.2,3.35],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.2,0.2,3.35],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.85,0.25,3.0],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.85,0.25,3.0],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.85,0.35,2.65],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.85,0.35,2.65],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.85,0.4,2.3],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.85,0.4,2.3],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.85,0.45,1.95],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.85,0.45,1.95],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.425,0.45,1.95],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.425,0.45,1.95],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.45,1.95],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.175,0.75,0.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.175,0.75,0.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.75,0.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.75,0.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.175,0.75,1.0],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.175,0.75,1.0],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.75,1.0],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.75,1.0],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.175,0.75,1.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.175,0.75,1.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.75,1.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.75,1.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.2,0.125],
+          "width": 0.75,
+          "height": 0.25
+        }
+      ]
+    }
+  ],
+  "connectionGroups": [
+    {
+      "groupName": "Trailer Bed",
+      "isHookup": true,
+      "connections": [
+        {
+          "type": "tow_wheel",
+          "pos": [0.0,-0.3125,2.50876],
+          "distance": 1.0
+        }
+      ]
+    }
+  ],
+  "instruments": [
+    {
+      "pos": [0.487996,0.424954,1.8321],
+      "rot": [0.0,7.25,0.0],
+      "scale": 0.013,
+      "hudX": 145,
+      "hudY": 70,
+      "hudScale": 0.8,
+      "placeOnPanel": true
+    },
+    {
+      "pos": [0.356077,0.424954,1.8321],
+      "rot": [0.0,-7.25,0.0],
+      "scale": 0.013,
+      "hudX": 255,
+      "hudY": 70,
+      "hudScale": 0.8,
+      "placeOnPanel": true
+    },
+    {
+      "pos": [0.0,0.1,-0.5],
+      "rot": [45.0,180.0,0.0],
+      "scale": 0.02,
+      "hudX": 395,
+      "hudY": 25,
+      "hudScale": 0.7
+    }
+  ],
+  "definitions": [
+    {
+      "subName": "agray",
+      "name": "De Tomaso Pantera GT5-S [Albany Gray]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "agray2",
+      "name": "De Tomaso Pantera GT5-S [Albany Gray Two-Tone]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "attenzione",
+      "name": "De Tomaso Pantera GT5-S [Attenzione]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "brick",
+      "name": "De Tomaso Pantera GT5-S [Brick]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "brick2",
+      "name": "De Tomaso Pantera GT5-S [Brick Two-Tone]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "fred",
+      "name": "De Tomaso Pantera GT5-S [Fire Red]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "fred2",
+      "name": "De Tomaso Pantera GT5-S [Fire Red Two-Tone]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "fyellow",
+      "name": "De Tomaso Pantera GT5-S [Fly Yellow]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "fyellow2",
+      "name": "De Tomaso Pantera GT5-S [Fly Yellow Two-Tone]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "lblue",
+      "name": "De Tomaso Pantera GT5-S [Light Blue]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "lblue2",
+      "name": "De Tomaso Pantera GT5-S [Light Blue Two-Tone]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "lgold",
+      "name": "De Tomaso Pantera GT5-S [Longchamp Gold]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "lgold2",
+      "name": "De Tomaso Pantera GT5-S [Longchamp Gold Two-Tone]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "sblue",
+      "name": "De Tomaso Pantera GT5-S [Sky Blue]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "sblue2",
+      "name": "De Tomaso Pantera GT5-S [Sky Blue Two-Tone]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "sgreen",
+      "name": "De Tomaso Pantera GT5-S [Sprout Green]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "sgreen2",
+      "name": "De Tomaso Pantera GT5-S [Sprout Green Two-Tone]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "tobacco",
+      "name": "De Tomaso Pantera GT5-S [Tobacco]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "white",
+      "name": "De Tomaso Pantera GT5-S [White]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+    {
+      "subName": "white2",
+      "name": "De Tomaso Pantera GT5-S [White Two-Tone]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    },
+	
+	
+	
+    {
+      "subName": "racer",
+      "name": "De Tomaso Pantera GT5-S [Racer Livery]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:11:5"
+        ]
+      ]
+    }
+  ],
+  "constantValues": {
+    "wheelbaseOffset": 1.25438,
+    "frontOffset": 2.0,
+    "rearOffset": -1.8
+  },
+  "initialVariables": [],
+  "rendering": {
+    "textObjects": [],
+    "animatedObjects": [
+      {
+        "objectName": "translucent_doorleft",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorleft",
+            "centerPoint": [0.841659,0.5,1.91406],
+            "axis": [0.0,-60.0,0.0],
+            "duration": 10
+          }
+        ]
+      },
+      {
+        "objectName": "translucent_doorright",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorright",
+            "centerPoint": [-0.841659,0.5,1.91406],
+            "axis": [0.0,60.0,0.0],
+            "duration": 10
+          }
+        ]
+      },
+      {
+        "objectName": "doorleft",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorleft",
+            "centerPoint": [0.841659,0.5,1.91406],
+            "axis": [0.0,-60.0,0.0],
+            "duration": 10,
+            "forwardsStartSound": "svmp:dooropening",
+            "reverseEndSound": "svmp:doorclosing"
+          }
+        ]
+      },
+      {
+        "objectName": "doorright",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorright",
+            "centerPoint": [-0.841659,0.5,1.91406],
+            "axis": [0.0,60.0,0.0],
+            "duration": 10,
+            "forwardsStartSound": "svmp:dooropening",
+            "reverseEndSound": "svmp:doorclosing"
+          }
+        ]
+      },
+      {
+        "objectName": "hood",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorhood",
+            "centerPoint": [0.0,0.750101,0.504543],
+            "axis": [50.0,0.0,0.0],
+            "duration": 10,
+            "forwardsDelay": 1,
+            "reverseDelay": 1,
+            "forwardsStartSound": "svmp:hoodopening",
+            "reverseEndSound": "svmp:hoodclosing"
+          }
+        ]
+      },
+      {
+        "objectName": "translucent_hood",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorhood",
+            "centerPoint": [0.0,0.750101,0.504543],
+            "axis": [50.0,0.0,0.0],
+            "duration": 10
+          }
+        ]
+      }
+    ],
+    "lightObjects": [],
+    "cameraObjects": [
+      {
+        "pos": [0.0,1.0,-4.0],
+        "rot": [5.0,0.0,0.0],
+        "fovOverride": 50.0,
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "turn_indicator",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,-0.005,0.0]
+          },
+          {
+            "animationType": "rotation",
+            "variable": "slip",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,-0.25,0.0]
+          },
+          {
+            "animationType": "translation",
+            "variable": "speed",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,0.0,-0.05]
+          }
+        ]
+      },
+      {
+        "pos": [0.0,1.75,-4.0],
+        "rot": [15.0,0.0,0.0],
+        "fovOverride": 50.0,
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "turn_indicator",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,-0.005,0.0]
+          },
+          {
+            "animationType": "rotation",
+            "variable": "slip",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,-0.25,0.0]
+          },
+          {
+            "animationType": "translation",
+            "variable": "speed",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,0.0,-0.05]
+          }
+        ]
+      },
+      {
+        "pos": [0.0,1.0,-4.0],
+        "rot": [5.0,0.0,0.0],
+        "fovOverride": 50.0,
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "turn_indicator",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,-0.01,-0.005]
+          },
+          {
+            "animationType": "rotation",
+            "variable": "slip",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,-0.25,0.0]
+          },
+          {
+            "animationType": "translation",
+            "variable": "speed",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,0.0,-0.05]
+          }
+        ]
+      },
+      {
+        "pos": [0.0,1.75,-4.0],
+        "rot": [15.0,0.0,0.0],
+        "fovOverride": 50.0,
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "turn_indicator",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,-0.01,-0.005]
+          },
+          {
+            "animationType": "rotation",
+            "variable": "slip",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,-0.25,0.0]
+          },
+          {
+            "animationType": "translation",
+            "variable": "speed",
+            "centerPoint": [0.0,0.0,1.25438],
+            "axis": [0.0,0.0,-0.05]
+          }
+        ]
+      }
+    ],
+    "sounds": [],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "description": "When the underdog outshone the competition. By Miles.",
+    "health": 100,
+    "materialLists": [
+      [
+        "minecraft:iron_block:0:18",
+        "minecraft:redstone:0:10",
+        "minecraft:leather:0:5",
+        "minecraft:dye:0:2",
+        "minecraft:glass_pane:0:5"
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

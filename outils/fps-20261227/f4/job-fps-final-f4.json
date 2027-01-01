@@ -1,0 +1,23 @@
+{
+  "nom": "fps-final-f4",
+  "fil": "mods",
+  "type": "script",
+  "verrou": "file",
+  "client": true,
+  "ram_mo": 6000,
+  "attente_max_min": 150,
+  "duree_max_min": 28,
+  "priorite": 3,
+  "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\fps-20261227\\f4\\pilote-fps-2712-f4.ps1",
+  "arguments": [
+    "-Instance",
+    "Atheria-test-beta",
+    "-Serie",
+    "f4",
+    "-MaxMin",
+    "22",
+    "-Petit",
+    "0"
+  ],
+  "note": "27/12, un seul lancement d'environ 13 min : le jar final, de jour et pendant l'attaque de nuit, et ce qui fait attendre l'image en 1440p. Seulement si personne ne touche le PC depuis 1 min : la fenetre du jeu passe 2 fois 15 s au premier plan, sans prendre le clavier. Monde solo monde-test, instance Atheria-test-beta remise a l'identique, son coupe."
+}

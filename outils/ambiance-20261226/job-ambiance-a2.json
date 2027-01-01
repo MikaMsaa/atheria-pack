@@ -1,0 +1,21 @@
+{
+  "nom": "ambiance-sans-shader-a2",
+  "fil": "mods",
+  "type": "script",
+  "verrou": "file",
+  "client": true,
+  "ram_mo": 6500,
+  "attente_max_min": 60,
+  "duree_max_min": 30,
+  "priorite": 5,
+  "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\ambiance-20261226\\pilote-ambiance-v2.ps1",
+  "arguments": [
+    "-Instance",
+    "Atheria-test-beta",
+    "-Serie",
+    "a2",
+    "-MaxMin",
+    "24"
+  ],
+  "note": "26/12, un seul lancement d'environ 9 min : version publiable du mod d'ambiance (jar final), images pour Mika et derniere mesure. Monde solo monde-test, instance Atheria-test-beta remise a l identique, son coupe, fenetre hors ecran sans focus."
+}

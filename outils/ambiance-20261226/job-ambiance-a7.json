@@ -1,0 +1,25 @@
+{
+  "nom": "ambiance-sans-shader-a7",
+  "fil": "mods",
+  "type": "script",
+  "verrou": "file",
+  "client": true,
+  "ram_mo": 6500,
+  "attente_max_min": 60,
+  "duree_max_min": 30,
+  "priorite": 5,
+  "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\ambiance-20261226\\pilote-ambiance-v6.ps1",
+  "arguments": [
+    "-Instance",
+    "Atheria-test-beta",
+    "-Serie",
+    "a7",
+    "-MaxMin",
+    "26",
+    "-NomJar",
+    "atheria_ambiance-1.0.0-essai-1102.jar",
+    "-Json",
+    "ambiance-1102.json"
+  ],
+  "note": "26/12, un seul lancement d'environ 11 min : images du mod dans les 5 vues et cout de la brume (pluie, coucher du soleil), reglages normaux puis ceux d'un petit PC. Monde solo monde-test, instance Atheria-test-beta remise a l identique, son coupe, fenetre hors ecran sans focus."
+}

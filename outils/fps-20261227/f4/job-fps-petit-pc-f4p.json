@@ -1,0 +1,23 @@
+{
+  "nom": "fps-petit-pc-f4p",
+  "fil": "mods",
+  "type": "script",
+  "verrou": "file",
+  "client": true,
+  "ram_mo": 6000,
+  "attente_max_min": 150,
+  "duree_max_min": 28,
+  "priorite": 3,
+  "script": "C:\\Users\\El-Afdal\\Desktop\\Atheria Zombie Edition\\outils\\fps-20261227\\f4\\pilote-fps-2712-f4.ps1",
+  "arguments": [
+    "-Instance",
+    "Atheria-test-beta",
+    "-Serie",
+    "f4p",
+    "-MaxMin",
+    "22",
+    "-Petit",
+    "1"
+  ],
+  "note": "27/12, un seul lancement d'environ 13 min : le meme jeu bride comme sur un petit PC (4 fils de processeur, 3 Go). Fenetre hors ecran. Monde solo monde-test, instance Atheria-test-beta remise a l'identique, son coupe."
+}

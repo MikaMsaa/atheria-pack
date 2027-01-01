@@ -1,0 +1,1642 @@
+{
+  "motorized": {
+    "hasRunningLights": true,
+    "hasHeadlights": true,
+    "hasTurnSignals": true,
+    "emptyMass": 1276,
+    "fuelCapacity": 11250,
+    "downForce": 0.6,
+    "overSteer": 3.5,
+    "axleRatio": 4.38,
+    "brakingFactor": 1.5,
+    "dragCoefficient": 0.15,
+    "litVariable": "running_light",
+    "panel": "mts:default_car",
+    "hudTexture": "svmp:textures/guis/hud.png",
+    "panelTexture": "svmp:textures/guis/panel.png"
+  },
+  "parts": [
+    {
+      "pos": [1.01764,0.0,0.0],
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "defaultPart": "svmp:citadelwheelwhite",
+      "types": [
+        "ground_wheel"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [1.01764,0.0,0.0],
+          "axis": [0.0,0.15,0.0]
+        }
+      ]
+    },
+    {
+      "pos": [-1.01764,0.0,0.0],
+      "rot": [0.0,180.0,0.0],
+      "isMirrored": true,
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "defaultPart": "svmp:citadelwheelwhite",
+      "types": [
+        "ground_wheel"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [-1.01764,0.0,0.0],
+          "axis": [0.0,0.15,0.0]
+        }
+      ]
+    },
+    {
+      "pos": [0.948584,0.0,2.82477],
+      "turnsWithSteer": true,
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "defaultPart": "svmp:citadelwheelwhite",
+      "types": [
+        "ground_wheel"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [0.948584,0.0,2.82477],
+          "axis": [0.0,-1.0,0.0]
+        }
+      ]
+    },
+    {
+      "pos": [-0.948584,0.0,2.82477],
+      "rot": [0.0,180.0,0.0],
+      "turnsWithSteer": true,
+      "isMirrored": true,
+      "minValue": 0.625,
+      "maxValue": 0.6875,
+      "defaultPart": "svmp:citadelwheelwhite",
+      "types": [
+        "ground_wheel"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [-0.948584,0.0,2.82477],
+          "axis": [0.0,-1.0,0.0]
+        }
+      ]
+    },
+    {
+      "pos": [0.465293,-0.22638,0.9579],
+      "isController": true,
+      "defaultPart": "svmp:citadelseat",
+      "types": [
+        "seat"
+      ]
+    },
+    {
+      "pos": [-0.465293,-0.22638,0.9579],
+      "defaultPart": "svmp:citadelseat",
+      "types": [
+        "seat"
+      ]
+    },
+    {
+      "pos": [0.0,0.0,3.91],
+      "rot": [-10.0,180.0,0.0],
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "craftspeedusplate",
+        "craftspeedeuroplate"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "front_clamshell",
+          "centerPoint": [0.0,0.107352,3.63185],
+          "axis": [60.0,0.0,0.0],
+          "duration": 10
+        }
+      ]
+    },
+    {
+      "pos": [0.0,0.0,-1.21],
+      "rot": [-10.0,0.0,0.0],
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "craftspeedusplate",
+        "craftspeedeuroplate"
+      ]
+    },
+    {
+      "pos": [0.0,0.390643,2.90877],
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "citadelbodykit"
+      ]
+    },
+    {
+      "pos": [0.463437,0.376577,1.52498],
+      "rot": [10.0,0.0,0.0],
+      "defaultPart": "svmp:citadelsteeringwheel",
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "steeringwheel"
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [0.463437,0.376577,1.52498],
+          "axis": [0.0,0.0,0.5]
+        }
+      ]
+    },
+    {
+      "pos": [-0.341176,0.185746,0.0],
+      "rot": [0.0,90.0,0.0],
+      "minValue": 1.0E-5,
+      "maxValue": 10.0,
+      "defaultPart": "svmp:citadelengine",
+      "types": [
+        "engine_car"
+      ],
+      "linkedParts": [1,2]
+    },
+    {
+      "pos": [0.0,0.0,2.8258],
+      "minValue": 1.0E-5,
+      "maxValue": 10.0,
+      "defaultPart": "svmp:citadelengineelectric",
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "citadelengineelectric"
+      ]
+    },
+    {
+      "pos": [0.840804,-0.285,1.412385],
+      "types": [
+        "generic"
+      ],
+      "customTypes": [
+        "underglow"
+      ]
+    }
+  ],
+  "constantValues": {
+    "wheelbaseOffset": 1.412385,
+    "frontOffset": 2.2,
+    "rearOffset": -2.4
+  },
+  "collisionGroups": [
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [0.0,0.4,2.3],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "front_clamshell",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [0.25,0.4,2.3],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "front_clamshell",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [-0.25,0.4,2.3],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "front_clamshell",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [0.5,0.4,2.3],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "front_clamshell",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [-0.5,0.4,2.3],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "front_clamshell",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [0.8,0.3,3.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.4,0.3,3.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.3,3.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.4,0.3,3.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.8,0.3,3.6],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.8,0.35,3.2],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.4,0.2,3.2],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.2,3.2],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.4,0.2,3.2],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.8,0.35,3.2],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.8,0.4,2.8],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.4,0.25,2.8],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.25,2.8],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.4,0.25,2.8],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.8,0.4,2.8],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.8,0.45,2.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.8,0.45,2.4],
+          "width": 0.125,
+          "height": 0.125
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "front_clamshell",
+          "centerPoint": [0.0,0.107352,3.63185],
+          "axis": [60.0,0.0,0.0]
+        }
+      ]
+    },
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [0.0,0.35,-0.9],
+          "width": 0.5,
+          "height": 0.5,
+          "variableName": "rear_clamshell",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [0.5,0.35,-0.9],
+          "width": 0.5,
+          "height": 0.5,
+          "variableName": "rear_clamshell",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [-0.5,0.35,-0.9],
+          "width": 0.5,
+          "height": 0.5,
+          "variableName": "rear_clamshell",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [0.6,1.0,0.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.2,1.0,0.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.2,1.0,0.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.6,1.0,0.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [1.0,0.5,0.325],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-1.0,0.5,0.325],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [1.0,0.5,-0.075],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-1.0,0.5,-0.075],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [1.0,0.5,-0.475],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.6,0.5,-0.475],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.2,0.5,-0.475],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.2,0.5,-0.475],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.6,0.5,-0.475],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-1.0,0.5,-0.475],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [1.0,0.5,-0.875],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-1.0,0.5,-0.875],
+          "width": 0.125,
+          "height": 0.125
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rear_clamshell",
+          "centerPoint": [0.0,0.956905,0.561205],
+          "axis": [60.0,0.0,0.0]
+        }
+      ]
+    },
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [0.9,0.3,0.9],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "doorleft",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [0.9,0.3,1.15],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "doorleft",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [0.9,0.3,1.4],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "doorleft",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [0.9,0.3,1.65],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "doorleft",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [0.9,0.3,1.9],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "doorleft",
+          "variableType": "toggle"
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "doorleft",
+          "axis": [0.2,1.0,0.0]
+        }
+      ]
+    },
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [-0.9,0.3,0.9],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "doorright",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [-0.9,0.3,1.15],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "doorright",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [-0.9,0.3,1.4],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "doorright",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [-0.9,0.3,1.65],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "doorright",
+          "variableType": "toggle"
+        },
+        {
+          "pos": [-0.9,0.3,1.9],
+          "width": 0.25,
+          "height": 0.25,
+          "variableName": "doorright",
+          "variableType": "toggle"
+        }
+      ],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "doorright",
+          "axis": [-0.2,1.0,0.0]
+        }
+      ]
+    },
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [0.9,0.3,2.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.9,0.3,2.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.55,0.3,2.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.55,0.3,2.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.2,0.3,2.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.2,0.3,2.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.55,0.25,2.9],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.55,0.25,2.9],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.175,0.5,1.9],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.175,0.5,1.9],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.5,1.9],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.5,1.9],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.175,0.95,0.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.175,0.95,0.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.95,0.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.95,0.4],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.175,0.95,0.75],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.175,0.95,0.75],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.95,0.75],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.95,0.75],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.175,0.95,1.45],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.175,0.95,1.45],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.95,1.45],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.95,1.45],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.175,0.95,1.1],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.175,0.95,1.1],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.525,0.95,1.1],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.525,0.95,1.1],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.0,0.375,0.0],
+          "width": 0.75,
+          "height": 0.25
+        },
+        {
+          "pos": [0.2,0.45,-0.75],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [0.6,0.45,-0.75],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.2,0.45,-0.75],
+          "width": 0.125,
+          "height": 0.125
+        },
+        {
+          "pos": [-0.6,0.45,-0.75],
+          "width": 0.125,
+          "height": 0.125
+        }
+      ]
+    }
+  ],
+  "connectionGroups": [
+    {
+      "groupName": "Trailer Bed",
+      "isHookup": true,
+      "connections": [
+        {
+          "type": "tow_wheel",
+          "pos": [0.0,-0.34375,2.82477],
+          "distance": 1.0
+        }
+      ]
+    }
+  ],
+  "instruments": [
+    {
+      "pos": [0.463034,0.454349,1.71994],
+      "rot": [21.8996,0.0,0.0],
+      "scale": 0.013,
+      "hudX": 200,
+      "hudY": 90,
+      "hudScale": 0.6,
+      "placeOnPanel": true,
+      "defaultInstrument": "svmp:citadelgauge"
+    },
+    {
+      "pos": [0.0,0.1,-1.1],
+      "rot": [90.0,0.0,0.0],
+      "scale": 0.02,
+      "hudX": 395,
+      "hudY": 25,
+      "hudScale": 0.7
+    }
+  ],
+  "definitions": [
+    {
+      "subName": "rred",
+      "name": "Moncetti Citadel [Ruby Red]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "fblaze",
+      "name": "Moncetti Citadel [Flush Blaze]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "rblue",
+      "name": "Moncetti Citadel [Reef Blue]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "iblast",
+      "name": "Moncetti Citadel [Iris Blast]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "vbull",
+      "name": "Moncetti Citadel [Violet Bull]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "bsun",
+      "name": "Moncetti Citadel [Blazing Sun]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "seclipse",
+      "name": "Moncetti Citadel [Solar Eclipse]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "mcyan",
+      "name": "Moncetti Citadel [Moncetti Cyan]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "ffrenzy",
+      "name": "Moncetti Citadel [Factory Frenzy]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "sgas",
+      "name": "Moncetti Citadel [Swamp Gas]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "bromberry",
+      "name": "Moncetti Citadel [Bromberry]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "prototipo",
+      "name": "Moncetti Citadel [Prototipo]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "tdawn",
+      "name": "Moncetti Citadel [Tangerine Dawn]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "tturquoise",
+      "name": "Moncetti Citadel [Tarnation Turquoise]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "tlunacy",
+      "name": "Moncetti Citadel [Tarnation Lunacy]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "epearl",
+      "name": "Moncetti Citadel [Electrifying Pearl]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "slegacy",
+      "name": "Moncetti Citadel [Silver Legacy]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "sblue",
+      "name": "Moncetti Citadel [Sky Blue]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "ffountain",
+      "name": "Moncetti Citadel [Formula Fountain]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "srave",
+      "name": "Moncetti Citadel [Skeletal Rave]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    },
+    {
+      "subName": "racemoncetti",
+      "name": "Moncetti Citadel [Moncetti Factory Racecar]",
+      "extraMaterialLists": [
+        [
+          "minecraft:dye:1:5"
+        ]
+      ]
+    }
+  ],
+  "rendering": {
+    "textObjects": [],
+    "animatedObjects": [
+      {
+        "objectName": "doorleft",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorleft",
+            "centerPoint": [0.196503,0.917199,1.13745],
+            "axis": [0.0,0.0,65.0],
+            "duration": 10,
+            "forwardsStartSound": "svmp:dooropen_new",
+            "reverseEndSound": "svmp:doorclose_new"
+          }
+        ]
+      },
+      {
+        "objectName": "translucent_doorleft",
+        "applyAfter": "doorleft",
+        "animations": []
+      },
+      {
+        "objectName": "doorright",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "doorright",
+            "centerPoint": [-0.196503,0.917199,1.13745],
+            "axis": [0.0,0.0,-65.0],
+            "duration": 10,
+            "forwardsStartSound": "svmp:dooropen_new",
+            "reverseEndSound": "svmp:doorclose_new"
+          }
+        ]
+      },
+      {
+        "objectName": "translucent_doorright",
+        "applyAfter": "doorright",
+        "animations": []
+      },
+      {
+        "objectName": "front_clamshell",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "front_clamshell",
+            "centerPoint": [0.0,0.107352,3.63185],
+            "axis": [60.0,0.0,0.0],
+            "duration": 10,
+            "forwardsDelay": 1,
+            "reverseDelay": 1,
+            "forwardsStartSound": "svmp:clamshell_open",
+            "reverseEndSound": "svmp:clamshell_close"
+          }
+        ]
+      },
+      {
+        "objectName": "headlight",
+        "applyAfter": "front_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "fbl1",
+        "applyAfter": "front_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "fbl2",
+        "applyAfter": "front_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "fbl3",
+        "applyAfter": "front_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "fbl4",
+        "applyAfter": "front_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "fbl5",
+        "applyAfter": "front_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "fbr1",
+        "applyAfter": "front_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "fbr2",
+        "applyAfter": "front_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "fbr3",
+        "applyAfter": "front_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "fbr4",
+        "applyAfter": "front_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "fbr5",
+        "applyAfter": "front_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "rear_clamshell",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "rear_clamshell",
+            "centerPoint": [0.0,0.956905,0.561205],
+            "axis": [60.0,0.0,0.0],
+            "duration": 10,
+            "forwardsDelay": 1,
+            "reverseDelay": 1,
+            "forwardsStartSound": "svmp:clamshell_open",
+            "reverseEndSound": "svmp:clamshell_close"
+          }
+        ]
+      },
+      {
+        "objectName": "translucent_rear_clamshell",
+        "applyAfter": "rear_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "taillight",
+        "applyAfter": "rear_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "brakelight",
+        "applyAfter": "rear_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "reverselight",
+        "applyAfter": "rear_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "bl1",
+        "applyAfter": "rear_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "bl2",
+        "applyAfter": "rear_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "bl3",
+        "applyAfter": "rear_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "bl4",
+        "applyAfter": "rear_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "bl5",
+        "applyAfter": "rear_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "br1",
+        "applyAfter": "rear_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "br2",
+        "applyAfter": "rear_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "br3",
+        "applyAfter": "rear_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "br4",
+        "applyAfter": "rear_clamshell",
+        "animations": []
+      },
+      {
+        "objectName": "br5",
+        "applyAfter": "rear_clamshell",
+        "animations": []
+      }
+    ],
+    "lightObjects": [
+      {
+        "objectName": "headlight",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FFFFFF",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "running_light",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "reverselight",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FFFFFF",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_reversed_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "taillight",
+        "emissive": true,
+        "isElectric": true,
+        "color": "E00000",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "running_light",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "brakelight",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF0000",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "brake",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "bl1",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "0_10_15_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "bl2",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "3_10_12_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "bl3",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "6_10_9_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "bl4",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "9_10_6_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "bl5",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "12_10_3_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "br1",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "0_10_15_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "br2",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "3_10_12_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "br3",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "6_10_9_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "br4",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "9_10_6_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "br5",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "12_10_3_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "fbl1",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "0_10_15_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "fbl2",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "3_10_12_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "fbl3",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "6_10_9_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "fbl4",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "9_10_6_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "fbl5",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "left_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "12_10_3_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "fbr1",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "0_10_15_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "fbr2",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "3_10_12_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "fbr3",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "6_10_9_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "fbr4",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "9_10_6_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "objectName": "fbr5",
+        "emissive": true,
+        "isElectric": true,
+        "color": "FF6600",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "right_turn_signal",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "12_10_3_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "svmp:horn",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "horn",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "looping": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 0.0,
+        "maxDistanceVolume": 0.0
+      }
+    ],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "description": "80s Styling, Modern Technology.",
+    "health": 100,
+    "materialLists": [
+      [
+        "minecraft:iron_ingot:0:148",
+        "minecraft:redstone:0:10",
+        "minecraft:leather:0:6",
+        "minecraft:dye:4:3",
+        "minecraft:glass_pane:15:5",
+        "mts:svmp.citadelwheel:0:4",
+        "mts:svmp.citadelseat:0:2",
+        "mts:svmp.citadelsteeringwheel:0:1",
+        "mts:svmp.citadelengine:0:1",
+        "mts:svmp.citadelengineelectric:0:1"
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

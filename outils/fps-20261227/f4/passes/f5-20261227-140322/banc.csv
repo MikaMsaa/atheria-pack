@@ -1,0 +1,216 @@
+note au titre
+net.minecraft.client.Minecraft#instance.windowActive : true -> true
+fr.atheria.reglages.Etat#get().niveaux = {OMBRES_ENTITES=1, PARTICULES=2, DISTANCE_ENTITES=2, MELANGE_BIOMES=2, NUAGES=2, DH_QUALITE=2, DISTANCE_RENDU=2, DH_DISTANCE=4, SHADER_QUALITE=1, GRAPHISMES=1, SHADERS=1, DH_ACTIF=1}
+fr.atheria.reglages.Etat#get().manuels = []
+en jeu ; carte NVIDIA GeForce RTX 3060 Laptop GPU/PCIe/SSE2 ; 1920x1080
+net.minecraft.client.Minecraft#instance.windowActive : true -> true
+dynamic_fps.impl.config.DynamicFPSConfig#INSTANCE.enabled : true -> false
+note calibrage automatique, rien n est touche
+f5-jour-arrivee;fps=26.6;med=30.7;p95=88.2;p99=112.7;pire=313;images=528;ticks=401;msTick=13.58;ent=32;carte=9.1;retard=0.46;part=1301
+fils f5-jour-arrivee;jeu=6.8 coeurs;Render thread=96;Server thread=26;DH-Render Loader Thread[1]=26;DH-Render Loader Thread[0]=26;DH-Render Loader Thread[2]=25;CullThread=13;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=11;Thread-73=10
+jusqua 480 fr.atheria.reglages.Etat#get().calibre=true : oui
+fr.atheria.reglages.Etat#get().niveaux = {OMBRES_ENTITES=1, PARTICULES=2, DISTANCE_ENTITES=2, MELANGE_BIOMES=2, NUAGES=2, DH_QUALITE=2, DISTANCE_RENDU=2, DH_DISTANCE=4, SHADER_QUALITE=1, GRAPHISMES=1, SHADERS=1, DH_ACTIF=1}
+fr.atheria.reglages.Etat#get().manuels = []
+f5-jour-regle;fps=79.5;med=11.1;p95=19.9;p99=25.9;pire=54;images=1192;ticks=300;msTick=6.59;ent=32;carte=8.6;retard=0.59;part=1348
+fils f5-jour-regle;jeu=4.2 coeurs;Render thread=98;DH-Render Loader Thread[1]=20;DH-Render Loader Thread[2]=19;DH-Render Loader Thread[0]=19;DH-World Gen Thread[0]=15;Server thread=14;DH-World Gen Thread[1]=13;DH-World Gen Thread[2]=13
+capture banc_f5_jour
+scene 16 60 40 12 16 -> 116 posés
+f5-attaque-0a30;fps=33.3;med=28.5;p95=47.4;p99=61.7;pire=103;images=997;ticks=600;msTick=9.62;ent=148;carte=19.9;retard=0.27;part=1448
+fils f5-attaque-0a30;jeu=5.2 coeurs;Render thread=98;DH-Render Loader Thread[1]=16;DH-Render Loader Thread[0]=16;DH-Render Loader Thread[2]=16;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=16;Server thread=15;DH-World Gen Thread[0]=12;DH-World Gen Thread[2]=12
+f5-attaque-30a60;fps=36.4;med=26.0;p95=43.4;p99=57.4;pire=69;images=1091;ticks=600;msTick=8.72;ent=148;carte=12.6;retard=0.32;part=1452
+fils f5-attaque-30a60;jeu=4.9 coeurs;Render thread=98;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=19;DH-World Gen Thread[1]=15;DH-World Gen Thread[2]=15;DH-Render Loader Thread[0]=15;DH-Render Loader Thread[2]=14;DH-World Gen Thread[0]=14;Server thread=14
+f5-attaque-60a90;fps=38.7;med=24.8;p95=38.2;p99=48.1;pire=73;images=1161;ticks=601;msTick=8.35;ent=148;carte=11.5;retard=0.47;part=1442
+fils f5-attaque-60a90;jeu=4.7 coeurs;Render thread=98;DH-World Gen Thread[0]=18;DH-World Gen Thread[2]=18;DH-World Gen Thread[1]=18;DH-Render Loader Thread[2]=14;Server thread=14;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=14;DH-Render Loader Thread[1]=13
+f5-attaque-90a120;fps=38.6;med=24.9;p95=40.0;p99=49.0;pire=89;images=1158;ticks=600;msTick=8.22;ent=148;carte=12.3;retard=0.35;part=1440
+fils f5-attaque-90a120;jeu=4.5 coeurs;Render thread=99;DH-World Gen Thread[1]=17;DH-World Gen Thread[2]=16;DH-World Gen Thread[0]=15;DH-Render Loader Thread[2]=15;DH-Render Loader Thread[1]=14;DH-Render Loader Thread[0]=14;Server thread=14
+fr.atheria.reglages.Etat#get().niveaux = {OMBRES_ENTITES=1, PARTICULES=2, DISTANCE_ENTITES=2, MELANGE_BIOMES=2, NUAGES=2, DH_QUALITE=2, DISTANCE_RENDU=2, DH_DISTANCE=4, SHADER_QUALITE=1, GRAPHISMES=1, SHADERS=1, DH_ACTIF=1}
+capture banc_f5_attaque
+scene 0 0 0 0 0 -> 0 posés
+f5-jour-apres;fps=87.8;med=10.0;p95=17.7;p99=24.0;pire=46;images=2633;ticks=600;msTick=5.90;ent=32;carte=10.5;retard=1.37;part=1327
+fils f5-jour-apres;jeu=3.7 coeurs;Render thread=95;DH-World Gen Thread[1]=20;DH-World Gen Thread[0]=20;DH-World Gen Thread[2]=19;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=15;DH-Render Loader Thread[1]=14;DH-Render Loader Thread[0]=13;DH-Update Propagator Thread[0]=13
+fr.atheria.reglages.Etat#get().niveaux = {OMBRES_ENTITES=1, PARTICULES=2, DISTANCE_ENTITES=2, MELANGE_BIOMES=2, NUAGES=2, DH_QUALITE=2, DISTANCE_RENDU=2, DH_DISTANCE=4, SHADER_QUALITE=1, GRAPHISMES=1, SHADERS=1, DH_ACTIF=1}
+fr.atheria.reglages.Etat#get().calibre = true
+fr.atheria.reglages.Etat#get().auto : true -> false
+net.minecraft.client.Minecraft#instance.options.framerateLimit.value : 160 -> 260
+net.minecraft.client.Minecraft#instance.window.framerateLimit : 160 -> 260
+scene 16 60 40 12 16 -> 116 posés
+fr.atheria.reglages.Fluidite#etats : true -> true
+fr.atheria.reglages.Fluidite#collisions : true -> true
+fr.atheria.reglages.Fluidite#fumee : true -> true
+fr.atheria.reglages.Fluidite#sang : true -> true
+fr.atheria.reglages.Fluidite#armes : true -> true
+fr.atheria.reglages.Fluidite#nbt : true -> true
+fr.atheria.reglages.Fluidite#pauses : true -> true
+fr.atheria.reglages.Fluidite#impacts : true -> true
+fr.atheria.reglages.Fluidite#yeux : true -> true
+fr.atheria.reglages.Fluidite#poses : true -> true
+fr.atheria.reglages.Fluidite#formes : true -> true
+fr.atheria.reglages.Fluidite#ambiance : true -> true
+fr.atheria.reglages.Fluidite#feuillage : true -> true
+fr.atheria.reglages.Fluidite#rapide : true -> true
+fr.atheria.reglages.Fluidite#cadence : true -> true
+fr.atheria.reglages.Fluidite#lampes : true -> true
+fr.atheria.reglages.Fluidite#faisceaux : true -> true
+fr.atheria.reglages.Fluidite#herbe : true -> true
+fr.atheria.reglages.Fluidite#lumieres : true -> true
+fr.atheria.reglages.Fluidite#caches : true -> true
+fr.atheria.reglages.Fluidite#debit : true -> true
+fr.atheria.reglages.Fluidite#vehicules : true -> true
+fr.atheria.reglages.Fluidite#envois : true -> true
+fr.atheria.reglages.Fluidite#arrets : true -> true
+fr.atheria.reglages.Fluidite#lointain : true -> true
+fr.atheria.reglages.Fluidite#cibles : true -> true
+fr.atheria.reglages.Fluidite#reprises : true -> true
+f5-attaque-1440-avec0;fps=22.4;med=43.9;p95=55.7;p99=69.4;pire=76;images=201;ticks=181;msTick=8.28;ent=148;carte=27.7;retard=0.08;part=1477
+fils f5-attaque-1440-avec0;jeu=4.3 coeurs;Render thread=69;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=17;DH-World Gen Thread[1]=15;DH-World Gen Thread[0]=15;DH-World Gen Thread[2]=15;DH-Render Loader Thread[1]=13;DH-Render Loader Thread[2]=13;DH-Render Loader Thread[0]=13
+fr.atheria.reglages.Fluidite#etats : true -> false
+fr.atheria.reglages.Fluidite#collisions : true -> false
+fr.atheria.reglages.Fluidite#fumee : true -> false
+fr.atheria.reglages.Fluidite#sang : true -> false
+fr.atheria.reglages.Fluidite#armes : true -> false
+fr.atheria.reglages.Fluidite#nbt : true -> false
+fr.atheria.reglages.Fluidite#pauses : true -> false
+fr.atheria.reglages.Fluidite#impacts : true -> false
+fr.atheria.reglages.Fluidite#yeux : true -> false
+fr.atheria.reglages.Fluidite#poses : true -> false
+fr.atheria.reglages.Fluidite#formes : true -> false
+fr.atheria.reglages.Fluidite#ambiance : true -> false
+fr.atheria.reglages.Fluidite#feuillage : true -> false
+fr.atheria.reglages.Fluidite#rapide : true -> false
+fr.atheria.reglages.Fluidite#cadence : true -> false
+fr.atheria.reglages.Fluidite#lampes : true -> false
+fr.atheria.reglages.Fluidite#faisceaux : true -> false
+fr.atheria.reglages.Fluidite#herbe : true -> false
+fr.atheria.reglages.Fluidite#lumieres : true -> false
+fr.atheria.reglages.Fluidite#caches : true -> false
+fr.atheria.reglages.Fluidite#debit : true -> false
+fr.atheria.reglages.Fluidite#vehicules : true -> false
+fr.atheria.reglages.Fluidite#envois : true -> false
+fr.atheria.reglages.Fluidite#arrets : true -> false
+fr.atheria.reglages.Fluidite#lointain : true -> false
+fr.atheria.reglages.Fluidite#cibles : true -> false
+fr.atheria.reglages.Fluidite#reprises : true -> false
+f5-attaque-1440-sans1;fps=4.5;med=220.5;p95=283.0;p99=290.2;pire=290;images=40;ticks=183;msTick=8.78;ent=148;carte=163.4;retard=0.02;part=1555
+fils f5-attaque-1440-sans1;jeu=3.4 coeurs;Render thread=84;Server thread=13;CullThread=11;DH-Render Loader Thread[2]=9;DH-Render Loader Thread[1]=9;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=8;DH-Render Loader Thread[0]=8;pool-2-thread-1=5
+fr.atheria.reglages.Fluidite#etats : false -> true
+fr.atheria.reglages.Fluidite#collisions : false -> true
+fr.atheria.reglages.Fluidite#fumee : false -> true
+fr.atheria.reglages.Fluidite#sang : false -> true
+fr.atheria.reglages.Fluidite#armes : false -> true
+fr.atheria.reglages.Fluidite#nbt : false -> true
+fr.atheria.reglages.Fluidite#pauses : false -> true
+fr.atheria.reglages.Fluidite#impacts : false -> true
+fr.atheria.reglages.Fluidite#yeux : false -> true
+fr.atheria.reglages.Fluidite#poses : false -> true
+fr.atheria.reglages.Fluidite#formes : false -> true
+fr.atheria.reglages.Fluidite#ambiance : false -> true
+fr.atheria.reglages.Fluidite#feuillage : false -> true
+fr.atheria.reglages.Fluidite#rapide : false -> true
+fr.atheria.reglages.Fluidite#cadence : false -> true
+fr.atheria.reglages.Fluidite#lampes : false -> true
+fr.atheria.reglages.Fluidite#faisceaux : false -> true
+fr.atheria.reglages.Fluidite#herbe : false -> true
+fr.atheria.reglages.Fluidite#lumieres : false -> true
+fr.atheria.reglages.Fluidite#caches : false -> true
+fr.atheria.reglages.Fluidite#debit : false -> true
+fr.atheria.reglages.Fluidite#vehicules : false -> true
+fr.atheria.reglages.Fluidite#envois : false -> true
+fr.atheria.reglages.Fluidite#arrets : false -> true
+fr.atheria.reglages.Fluidite#lointain : false -> true
+fr.atheria.reglages.Fluidite#cibles : false -> true
+fr.atheria.reglages.Fluidite#reprises : false -> true
+f5-attaque-1440-avec2;fps=22.4;med=44.0;p95=56.6;p99=66.6;pire=71;images=201;ticks=180;msTick=8.04;ent=148;carte=27.3;retard=0.08;part=1450
+fils f5-attaque-1440-avec2;jeu=4.7 coeurs;Render thread=70;DH-World Gen Thread[2]=26;DH-World Gen Thread[0]=25;DH-World Gen Thread[1]=24;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=22;Server thread=13;DH-Update Propagator Thread[2]=12;CullThread=12
+fr.atheria.reglages.Fluidite#etats : true -> true
+fr.atheria.reglages.Fluidite#collisions : true -> true
+fr.atheria.reglages.Fluidite#fumee : true -> true
+fr.atheria.reglages.Fluidite#sang : true -> true
+fr.atheria.reglages.Fluidite#armes : true -> true
+fr.atheria.reglages.Fluidite#nbt : true -> true
+fr.atheria.reglages.Fluidite#pauses : true -> true
+fr.atheria.reglages.Fluidite#impacts : true -> true
+fr.atheria.reglages.Fluidite#yeux : true -> true
+fr.atheria.reglages.Fluidite#poses : true -> true
+fr.atheria.reglages.Fluidite#formes : true -> true
+fr.atheria.reglages.Fluidite#ambiance : true -> true
+fr.atheria.reglages.Fluidite#feuillage : true -> true
+fr.atheria.reglages.Fluidite#rapide : true -> true
+fr.atheria.reglages.Fluidite#cadence : true -> true
+fr.atheria.reglages.Fluidite#lampes : true -> true
+fr.atheria.reglages.Fluidite#faisceaux : true -> true
+fr.atheria.reglages.Fluidite#herbe : true -> true
+fr.atheria.reglages.Fluidite#lumieres : true -> true
+fr.atheria.reglages.Fluidite#caches : true -> true
+fr.atheria.reglages.Fluidite#debit : true -> true
+fr.atheria.reglages.Fluidite#vehicules : true -> true
+fr.atheria.reglages.Fluidite#envois : true -> true
+fr.atheria.reglages.Fluidite#arrets : true -> true
+fr.atheria.reglages.Fluidite#lointain : true -> true
+fr.atheria.reglages.Fluidite#cibles : true -> true
+fr.atheria.reglages.Fluidite#reprises : true -> true
+f5-attaque-1080-avec0;fps=27.2;med=36.3;p95=47.4;p99=60.2;pire=66;images=244;ticks=180;msTick=7.66;ent=148;carte=20.9;retard=0.11;part=1426
+fils f5-attaque-1080-avec0;jeu=4.0 coeurs;Render thread=74;DH-World Gen Thread[0]=18;DH-World Gen Thread[1]=17;DH-World Gen Thread[2]=16;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=14;DH-Update Propagator Thread[2]=14;DH-Update Propagator Thread[0]=13;Server thread=12
+fr.atheria.reglages.Fluidite#etats : true -> false
+fr.atheria.reglages.Fluidite#collisions : true -> false
+fr.atheria.reglages.Fluidite#fumee : true -> false
+fr.atheria.reglages.Fluidite#sang : true -> false
+fr.atheria.reglages.Fluidite#armes : true -> false
+fr.atheria.reglages.Fluidite#nbt : true -> false
+fr.atheria.reglages.Fluidite#pauses : true -> false
+fr.atheria.reglages.Fluidite#impacts : true -> false
+fr.atheria.reglages.Fluidite#yeux : true -> false
+fr.atheria.reglages.Fluidite#poses : true -> false
+fr.atheria.reglages.Fluidite#formes : true -> false
+fr.atheria.reglages.Fluidite#ambiance : true -> false
+fr.atheria.reglages.Fluidite#feuillage : true -> false
+fr.atheria.reglages.Fluidite#rapide : true -> false
+fr.atheria.reglages.Fluidite#cadence : true -> false
+fr.atheria.reglages.Fluidite#lampes : true -> false
+fr.atheria.reglages.Fluidite#faisceaux : true -> false
+fr.atheria.reglages.Fluidite#herbe : true -> false
+fr.atheria.reglages.Fluidite#lumieres : true -> false
+fr.atheria.reglages.Fluidite#caches : true -> false
+fr.atheria.reglages.Fluidite#debit : true -> false
+fr.atheria.reglages.Fluidite#vehicules : true -> false
+fr.atheria.reglages.Fluidite#envois : true -> false
+fr.atheria.reglages.Fluidite#arrets : true -> false
+fr.atheria.reglages.Fluidite#lointain : true -> false
+fr.atheria.reglages.Fluidite#cibles : true -> false
+fr.atheria.reglages.Fluidite#reprises : true -> false
+f5-attaque-1080-sans1;fps=5.3;med=182.6;p95=247.5;p99=267.7;pire=268;images=47;ticks=182;msTick=8.31;ent=148;carte=150.4;retard=0.02;part=1561
+fils f5-attaque-1080-sans1;jeu=3.0 coeurs;Render thread=87;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=16;Server thread=12;DH-Render Loader Thread[1]=11;CullThread=9;DH-Render Loader Thread[0]=9;DH-Render Loader Thread[2]=7;pool-2-thread-1=5
+fr.atheria.reglages.Fluidite#etats : false -> true
+fr.atheria.reglages.Fluidite#collisions : false -> true
+fr.atheria.reglages.Fluidite#fumee : false -> true
+fr.atheria.reglages.Fluidite#sang : false -> true
+fr.atheria.reglages.Fluidite#armes : false -> true
+fr.atheria.reglages.Fluidite#nbt : false -> true
+fr.atheria.reglages.Fluidite#pauses : false -> true
+fr.atheria.reglages.Fluidite#impacts : false -> true
+fr.atheria.reglages.Fluidite#yeux : false -> true
+fr.atheria.reglages.Fluidite#poses : false -> true
+fr.atheria.reglages.Fluidite#formes : false -> true
+fr.atheria.reglages.Fluidite#ambiance : false -> true
+fr.atheria.reglages.Fluidite#feuillage : false -> true
+fr.atheria.reglages.Fluidite#rapide : false -> true
+fr.atheria.reglages.Fluidite#cadence : false -> true
+fr.atheria.reglages.Fluidite#lampes : false -> true
+fr.atheria.reglages.Fluidite#faisceaux : false -> true
+fr.atheria.reglages.Fluidite#herbe : false -> true
+fr.atheria.reglages.Fluidite#lumieres : false -> true
+fr.atheria.reglages.Fluidite#caches : false -> true
+fr.atheria.reglages.Fluidite#debit : false -> true
+fr.atheria.reglages.Fluidite#vehicules : false -> true
+fr.atheria.reglages.Fluidite#envois : false -> true
+fr.atheria.reglages.Fluidite#arrets : false -> true
+fr.atheria.reglages.Fluidite#lointain : false -> true
+fr.atheria.reglages.Fluidite#cibles : false -> true
+fr.atheria.reglages.Fluidite#reprises : false -> true
+f5-attaque-1080-avec2;fps=27.3;med=36.2;p95=48.2;p99=58.2;pire=84;images=246;ticks=181;msTick=7.53;ent=148;carte=13.6;retard=0.10;part=1463
+fils f5-attaque-1080-avec2;jeu=4.0 coeurs;Render thread=73;DH-World Gen Thread[2]=22;DH-World Gen Thread[0]=22;DH-World Gen Thread[1]=21;DH-Chunk Update Queue [minecraft:overworld] Thread[0]=18;DH-Update Propagator Thread[0]=13;DH-Update Propagator Thread[1]=13;Server thread=12
+scene 0 0 0 0 0 -> 0 posés
+saccades 45 s, seuil 250 ms
+levier SHADERS 0 -> true
+levier SHADERS 1 -> true
+variante cachee
+note [FPS] termine

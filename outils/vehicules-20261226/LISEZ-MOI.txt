@@ -1,0 +1,16 @@
+VERROU DES AÉRIENS (oui de Mika sur carte, 26/12 06:44 UTC, pour l'ouverture de ce soir)
+
+But : personne ne fabrique d'avion, d'hélicoptère, d'arme de bord ni de bombe dans les premiers jours, et les tirs de
+véhicules ne cassent plus de blocs. À retirer quand la fabrication longue des aériens sera prête.
+
+2 fichiers, les mêmes pour le serveur et les joueurs :
+  config/mtscraftingoverrides.json   33 objets demandent une « barrier », comme les chars (contient aussi les prix des deux-roues)
+  config/mtsconfig.json              damage.bulletBlockBreaking : false
+Le serveur décide seul de la fabrication : posé sur le serveur, le verrou marche même si un joueur n'a pas la mise à jour
+(il verra alors l'ancien prix dans l'établi, et la fabrication sera refusée).
+
+Le bundle verrou-aeriens.bundle = lot véhicules (4 commits) + ce commit, sur main 63cebab. Il remplace vehicules-modeles.bundle.
+
+Essayé sur le serveur du cloud : les 33 objets sont bien bloqués une fois le serveur chargé, réglage de casse relu à faux.
+Pas essayé : une fabrication refusée en cliquant dans l'établi, un tir réel après le changement.
+Restent fabricables : lance-fusées éclairantes, extincteur, canon à eau, bombes de peinture, projecteurs.

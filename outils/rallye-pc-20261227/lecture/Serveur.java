@@ -1,0 +1,17 @@
+import jdk.jfr.consumer.*; import java.nio.file.*; import java.time.*; import java.util.*;
+/** java Serveur.java <jfr du serveur> <de hh:mm:ss> <à hh:mm:ss> [n] (heures du PC) : minute par minute, pauses de mémoire, mémoire après nettoyage, charge du PC et part du fil principal ; puis ce que font les fils et le fil principal. */
+public class Serveur { static String nom(RecordedFrame r) { String c = r.getMethod().getType().getName(); return c.substring(c.lastIndexOf('.') + 1) + "." + r.getMethod().getName(); }
+  static void top(Map<String,Integer> m, int n, int lim) { m.entrySet().stream().sorted((x, y) -> y.getValue() - x.getValue()).limit(lim).forEach(e -> System.out.printf("%5.1f %%  %s%n", 100.0 * e.getValue() / Math.max(1, n), e.getKey())); }
+  public static void main(String[] a) throws Exception { LocalTime de = LocalTime.parse(a[1]), à = LocalTime.parse(a[2]); int lim = a.length > 3 ? Integer.parseInt(a[3]) : 45; ZoneId z = ZoneId.systemDefault();
+    TreeMap<String,double[]> min = new TreeMap<>(); Map<String,Integer> fils = new HashMap<>(), inc = new HashMap<>(), som = new HashMap<>(); int tous = 0, principal = 0; List<String> longues = new ArrayList<>();
+    try (RecordingFile f = new RecordingFile(Path.of(a[0]))) { while (f.hasMoreEvents()) { RecordedEvent e = f.readEvent(); LocalTime t = LocalTime.ofInstant(e.getStartTime(), z); if (t.isBefore(de) || t.isAfter(à)) continue;
+      double[] m = min.computeIfAbsent(t.toString().substring(0, 5), k -> new double[]{0, 0, 0, 1e9, 0, 0, 0, 0, 0});
+      switch (e.getEventType().getName()) {
+        case "jdk.GarbageCollection" -> { double s = e.getDuration("sumOfPauses").toNanos() / 1e6, l = e.getDuration("longestPause").toNanos() / 1e6; m[0]++; m[1] += s; m[2] = Math.max(m[2], l); if (l > 300) longues.add(t.toString().substring(0, 8) + " " + e.getString("name") + " " + e.getString("cause") + " " + (int) l + " ms"); }
+        case "jdk.GCHeapSummary" -> { if ("After GC".equals(e.getString("when"))) { double u = e.getLong("heapUsed") / 1048576.0; m[3] = Math.min(m[3], u); m[4] = Math.max(m[4], u); } }
+        case "jdk.CPULoad" -> { m[5] += e.getFloat("machineTotal") * 100; m[6] += (e.getFloat("jvmUser") + e.getFloat("jvmSystem")) * 100; m[7]++; }
+        case "jdk.ExecutionSample" -> { RecordedThread th = e.getThread("sampledThread"); if (th == null || e.getStackTrace() == null) break; tous++; String n = String.valueOf(th.getJavaName()); fils.merge(n.replaceAll("\\d+", "#"), 1, Integer::sum);
+          if (n.equals("Server thread")) { principal++; m[8]++; boolean haut = true; Set<String> vus = new HashSet<>(); for (RecordedFrame r : e.getStackTrace().getFrames()) { String s = nom(r); if (haut) som.merge(s, 1, Integer::sum); haut = false; if (vus.add(s)) inc.merge(s, 1, Integer::sum); } } }
+        default -> {} } } }
+    System.out.println("minute | nettoyages, ms en tout, le plus long | mémoire après, de à (Mo) | PC %, serveur % | relevés du fil principal"); min.forEach((k, m) -> System.out.printf("%s | %3.0f %6.0f %5.0f | %5.0f %5.0f | %3.0f %3.0f | %4.0f%n", k, m[0], m[1], m[2], m[3] > 1e8 ? 0 : m[3], m[4], m[5] / Math.max(1, m[7]), m[6] / Math.max(1, m[7]), m[8]));
+    System.out.println("pauses de plus de 300 ms : " + longues.size()); longues.stream().limit(20).forEach(System.out::println); System.out.println("-- fils (" + tous + " relevés)"); top(fils, tous, 14); System.out.println("-- fil principal, tout compris (" + principal + ")"); top(inc, principal, lim); System.out.println("-- fil principal, sommets"); top(som, principal, 15); } }

@@ -1,0 +1,10 @@
+note au titre
+net.minecraft.client.Minecraft#instance.windowActive : true -> true
+fr.atheria.reglages.Etat#get().niveaux = {OMBRES_ENTITES=1, PARTICULES=2, DISTANCE_ENTITES=2, MELANGE_BIOMES=2, NUAGES=2, DH_QUALITE=2, DISTANCE_RENDU=2, DH_DISTANCE=4, SHADER_QUALITE=0, GRAPHISMES=1, SHADERS=1, DH_ACTIF=1}
+fr.atheria.reglages.Etat#get().manuels = [SHADERS, FPS_MAX, DH_ACTIF, DH_DISTANCE, DH_QUALITE, DISTANCE_RENDU]
+en jeu ; carte NVIDIA GeForce RTX 3060 Laptop GPU/PCIe/SSE2 ; 1920x1080
+net.minecraft.client.Minecraft#instance.windowActive : true -> true
+dynamic_fps.impl.config.DynamicFPSConfig#INSTANCE.enabled : false -> false
+note calibrage automatique, rien n est touche
+f5p-jour-arrivee;fps=6.8;med=81.8;p95=519.6;p99=932.2;pire=1014;images=131;ticks=380;msTick=28.67;ent=33;carte=36.1;retard=0.13;part=1328
+fils f5p-jour-arrivee;jeu=3.9 coeurs;Render thread=48;Server thread=11;CullThread=9;Chunk Render Task Executor #0=7;pool-2-thread-1=7;Thread-54=6;IO-Worker-3=4;IO-Worker-5=3

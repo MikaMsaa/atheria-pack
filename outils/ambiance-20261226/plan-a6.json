@@ -1,0 +1,422 @@
+{
+ "essai": true,
+ "mires": true,
+ "attente": 100,
+ "mesure": 10,
+ "vues": [
+  {
+   "id": "couchant",
+   "x": 2400.5,
+   "y": 84.0,
+   "z": -2730.5,
+   "yaw": 90.0,
+   "pitch": 0.0
+  },
+  {
+   "id": "levant",
+   "x": 2400.5,
+   "y": 84.0,
+   "z": -2730.5,
+   "yaw": -90.0,
+   "pitch": 0.0
+  },
+  {
+   "id": "nord",
+   "x": 2400.5,
+   "y": 84.0,
+   "z": -2730.5,
+   "yaw": 180.0,
+   "pitch": 0.0
+  }
+ ],
+ "etapes": [
+  {
+   "nom": "p6330a",
+   "mode": "shader",
+   "temps": 6330,
+   "pluie": true,
+   "attente": 200,
+   "image": true
+  },
+  {
+   "nom": "p6330b",
+   "mode": "shader",
+   "temps": 6330,
+   "pluie": true,
+   "attente": 400,
+   "image": false
+  },
+  {
+   "nom": "p6330c",
+   "mode": "shader",
+   "temps": 6330,
+   "pluie": true,
+   "attente": 800,
+   "image": true
+  },
+  {
+   "nom": "p3180",
+   "mode": "shader",
+   "temps": 3180,
+   "pluie": true,
+   "attente": 160,
+   "image": false
+  },
+  {
+   "nom": "p11180",
+   "mode": "shader",
+   "temps": 11180,
+   "pluie": true,
+   "attente": 160,
+   "image": true
+  },
+  {
+   "nom": "p12100",
+   "mode": "shader",
+   "temps": 12100,
+   "pluie": true,
+   "attente": 160,
+   "image": false
+  },
+  {
+   "nom": "p12671",
+   "mode": "shader",
+   "temps": 12671,
+   "pluie": true,
+   "attente": 160,
+   "image": true
+  },
+  {
+   "nom": "p13471",
+   "mode": "shader",
+   "temps": 13471,
+   "pluie": true,
+   "attente": 160,
+   "image": false
+  },
+  {
+   "nom": "p18000",
+   "mode": "shader",
+   "temps": 18000,
+   "pluie": true,
+   "attente": 160,
+   "image": true
+  },
+  {
+   "nom": "p23471",
+   "mode": "shader",
+   "temps": 23471,
+   "pluie": true,
+   "attente": 160,
+   "image": false
+  },
+  {
+   "nom": "p180",
+   "mode": "shader",
+   "temps": 180,
+   "pluie": true,
+   "attente": 160,
+   "image": false
+  },
+  {
+   "nom": "c180",
+   "mode": "shader",
+   "temps": 180,
+   "pluie": false,
+   "attente": 300,
+   "image": false
+  },
+  {
+   "nom": "c1180",
+   "mode": "shader",
+   "temps": 1180,
+   "pluie": false,
+   "attente": 160,
+   "image": false
+  },
+  {
+   "nom": "c3180",
+   "mode": "shader",
+   "temps": 3180,
+   "pluie": false,
+   "attente": 160,
+   "image": false
+  },
+  {
+   "nom": "c6180",
+   "mode": "shader",
+   "temps": 6180,
+   "pluie": false,
+   "attente": 160,
+   "image": true
+  },
+  {
+   "nom": "c9180",
+   "mode": "shader",
+   "temps": 9180,
+   "pluie": false,
+   "attente": 160,
+   "image": false
+  },
+  {
+   "nom": "c11180",
+   "mode": "shader",
+   "temps": 11180,
+   "pluie": false,
+   "attente": 160,
+   "image": true
+  },
+  {
+   "nom": "c11580",
+   "mode": "shader",
+   "temps": 11580,
+   "pluie": false,
+   "attente": 160,
+   "image": false
+  },
+  {
+   "nom": "c11980",
+   "mode": "shader",
+   "temps": 11980,
+   "pluie": false,
+   "attente": 160,
+   "image": true
+  },
+  {
+   "nom": "c12271",
+   "mode": "shader",
+   "temps": 12271,
+   "pluie": false,
+   "attente": 160,
+   "image": false
+  },
+  {
+   "nom": "c12471",
+   "mode": "shader",
+   "temps": 12471,
+   "pluie": false,
+   "attente": 160,
+   "image": true
+  },
+  {
+   "nom": "c12671",
+   "mode": "shader",
+   "temps": 12671,
+   "pluie": false,
+   "attente": 160,
+   "image": true
+  },
+  {
+   "nom": "c12832",
+   "mode": "shader",
+   "temps": 12832,
+   "pluie": false,
+   "attente": 160,
+   "image": false
+  },
+  {
+   "nom": "c13071",
+   "mode": "shader",
+   "temps": 13071,
+   "pluie": false,
+   "attente": 160,
+   "image": false
+  },
+  {
+   "nom": "c13471",
+   "mode": "shader",
+   "temps": 13471,
+   "pluie": false,
+   "attente": 160,
+   "image": false
+  },
+  {
+   "nom": "c14071",
+   "mode": "shader",
+   "temps": 14071,
+   "pluie": false,
+   "attente": 160,
+   "image": false
+  },
+  {
+   "nom": "c18271",
+   "mode": "shader",
+   "temps": 18271,
+   "pluie": false,
+   "attente": 160,
+   "image": true
+  },
+  {
+   "nom": "c22671",
+   "mode": "shader",
+   "temps": 22671,
+   "pluie": false,
+   "attente": 160,
+   "image": false
+  },
+  {
+   "nom": "c23271",
+   "mode": "shader",
+   "temps": 23271,
+   "pluie": false,
+   "attente": 160,
+   "image": false
+  },
+  {
+   "nom": "c23471",
+   "mode": "shader",
+   "temps": 23471,
+   "pluie": false,
+   "attente": 160,
+   "image": true
+  },
+  {
+   "nom": "c23671",
+   "mode": "shader",
+   "temps": 23671,
+   "pluie": false,
+   "attente": 160,
+   "image": false
+  },
+  {
+   "nom": "c12100long",
+   "mode": "shader",
+   "temps": 12100,
+   "pluie": false,
+   "attente": 900,
+   "image": false
+  }
+ ],
+ "suite": {
+  "essai": true,
+  "mires": true,
+  "attente": 100,
+  "mesure": 10,
+  "vues": [
+   {
+    "id": "rue",
+    "x": 2487.5,
+    "y": 72.0,
+    "z": -2975.5,
+    "yaw": 180.0,
+    "pitch": 0.0
+   }
+  ],
+  "panneaux": [
+   [
+    4,
+    1,
+    0,
+    -0.55
+   ],
+   [
+    8,
+    1,
+    -0.3,
+    -0.12
+   ],
+   [
+    16,
+    1,
+    0.1,
+    -0.12
+   ],
+   [
+    28,
+    2,
+    -0.14,
+    0.03
+   ],
+   [
+    44,
+    2,
+    0.03,
+    0.03
+   ],
+   [
+    64,
+    3,
+    -0.12,
+    0.15
+   ],
+   [
+    84,
+    3,
+    0.02,
+    0.15
+   ],
+   [
+    104,
+    4,
+    -0.1,
+    0.28
+   ]
+  ],
+  "etapes": [
+   {
+    "nom": "rc6180",
+    "mode": "shader",
+    "temps": 6180,
+    "pluie": false,
+    "attente": 300,
+    "image": false
+   },
+   {
+    "nom": "rp6330a",
+    "mode": "shader",
+    "temps": 6330,
+    "pluie": true,
+    "attente": 200,
+    "image": false
+   },
+   {
+    "nom": "rp6330b",
+    "mode": "shader",
+    "temps": 6330,
+    "pluie": true,
+    "attente": 1000,
+    "image": true
+   },
+   {
+    "nom": "rc12100a",
+    "mode": "shader",
+    "temps": 12100,
+    "pluie": false,
+    "attente": 200,
+    "image": false
+   },
+   {
+    "nom": "rc12100b",
+    "mode": "shader",
+    "temps": 12100,
+    "pluie": false,
+    "attente": 1000,
+    "image": true
+   },
+   {
+    "nom": "rc12471",
+    "mode": "shader",
+    "temps": 12471,
+    "pluie": false,
+    "attente": 200,
+    "image": true
+   },
+   {
+    "nom": "rp12100",
+    "mode": "shader",
+    "temps": 12100,
+    "pluie": true,
+    "attente": 200,
+    "image": false
+   },
+   {
+    "nom": "rp18000",
+    "mode": "shader",
+    "temps": 18000,
+    "pluie": true,
+    "attente": 200,
+    "image": false
+   }
+  ]
+ }
+}
