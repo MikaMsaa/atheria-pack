@@ -33,7 +33,7 @@ ItemEvents.modifyTooltips(event => {
   event.add('atheria:echantillon_spore', [Text.gray("Preuve et cible. Volable.")])
   event.add('atheria:kit_analyse', [Text.gray("5 échantillons, un verdict.")])
   event.add('atheria:fusee_eclairante', [Text.gray("Un peu de lumière, beaucoup de bruit.")])
-  event.add('atheria:cendre_grise', [Text.gray("Clic droit : les Dakouane et les Contaminés t'ignorent 10 minutes, ou jusqu'au premier infecté que tu tues. Les autres joueurs te voient. La PAF tire à vue.")])
+  event.add('atheria:cendre_grise', [Text.gray("Clic droit : les Dakouane et les Contaminés t'ignorent 10 minutes, ou jusqu'au premier infecté que tu tues à moins de 6 blocs. Les autres joueurs te voient. La PAF tire à vue.")])
   event.add('atheria:decoction_fundi', [Text.gray("Pour l'épreuve du souffle. Goût de terre mouillée.")])
   event.add('atheria:dessin_hajar', [Text.gray("2 rives, une ligne fine. Preuve pour le final.")])
   event.add('atheria:badge_somaco', [Text.gray("Accès au campus. Volable.")])

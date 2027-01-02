@@ -34,5 +34,7 @@ NativeEvents.onEvent('top.theillusivec4.curios.api.event.CurioAttributeModifierE
     EQUIP_ACC.attribut = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes').ARMOR
     EQUIP_ACC.modif = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier')
   }
-  event.removeAttribute(EQUIP_ACC.attribut).forEach(m => event.addModifier(EQUIP_ACC.attribut, new EQUIP_ACC.modif(m.id(), m.amount() / 4, m.operation())))
+  var modifs = event.removeAttribute(EQUIP_ACC.attribut)
+  if (/_uniform/.test('' + event.getItemStack().id)) return   // tenues de faction (contrats) : l'allure seulement
+  modifs.forEach(m => event.addModifier(EQUIP_ACC.attribut, new EQUIP_ACC.modif(m.id(), m.amount() / 4, m.operation())))
 })

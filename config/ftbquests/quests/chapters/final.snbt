@@ -305,56 +305,24 @@
 			id: "08A6475AF12F1C4E"
 			rewards: [
 				{
-					count: 30
-					id: "4BFF86BAD18925CE"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense choix {p} 50 08A6475AF12F1C4E"
+					icon: {
+						id: "minecraft:chest"
 					}
-					type: "item"
+					id: "7AAA1C09D5EA1D85"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 2
-					id: "2D7B59A5B2B4D6AD"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
-					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "250D01238F3D707C"
-					item: {
-						count: 1
-						id: "firstaid:morphine"
-					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "75E6CF594454215B"
-					item: {
-						count: 1
-						id: "atheria:antifongique"
-					}
-					type: "item"
-				}
-				{
-					count: 20
-					id: "5D7E54D776FFC134"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:556x45"
-							}
-							"minecraft:max_stack_size": 60
+						count: 30
+						id: "4BFF86BAD18925CE"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
 			]
 			tasks: [
 				{
@@ -390,22 +358,32 @@
 			id: "3116CC0BE2DA1218"
 			rewards: [
 				{
-					id: "34F4E9E6EA0F00E6"
-					item: {
-						count: 1
-						id: "atheria:livre_epilogue"
+					command: "/atheria_recompense donner {p} souvenir_6 3116CC0BE2DA1218"
+					icon: {
+						id: "atheria:chapitre6_trophy"
 					}
-					type: "item"
-				}
-				{
-					command: "/tag {p} add titre_survivant_s1"
-					feedback_message: "Titre « Survivant d'Atheria - saison 1 »"
-					id: "52E92FAAE184A50D"
+					id: "36DDD4150C4AF8FE"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
+				{
+						id: "34F4E9E6EA0F00E6"
+						item: {
+							count: 1
+							id: "atheria:livre_epilogue"
+						}
+						type: "item"
+					}
+				{
+						command: "/tag {p} add titre_survivant_s1"
+						feedback_message: "Titre « Survivant d'Atheria - saison 1 »"
+						id: "52E92FAAE184A50D"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			shape: "gear"
 			size: 1.75d

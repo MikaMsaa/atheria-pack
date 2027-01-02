@@ -23,6 +23,16 @@ var PAL_OBJETS = {
 }
 // objets sans recette -> ce qui s'affiche après « Pas de recette : » (ceux cachés de JEI ne sont pas repris)
 var DEB_SANS = {
+  'fracturepoint:ratnik_uniform': 'récompense unique (25 contrats des Coupeurs).',
+  'fracturepoint:soviet_uniform': 'récompense unique (25 contrats des Pêcheurs du Sud).',
+  'fracturepoint:ghillie_uniform_jungle': 'récompense unique (25 contrats de Coconi).',
+  'fracturepoint:ghillie_uniform_snow': 'récompense unique (25 contrats des Enfants du Choléra).',
+  'fracturepoint:insurgency_commander_uniform': 'récompense unique (25 contrats des Passeurs).',
+  'fracturepoint:ghillie_uniform_mangrove': 'récompense unique (25 contrats des Goblini).',
+  'fracturepoint:beta7_uniform': 'récompense unique (25 contrats de la PAF).',
+  'trydeas_meleez:katana': 'récompense unique (contrat « La phase 2 »).',
+  'sophisticatedbackpacks:stack_upgrade_tier_3': 'récompense unique (les 4 métiers).',
+  'sophisticatedstorage:netherite_chest': 'récompense unique (les 10 quêtes de survie).',
   'tacz:muzzle_silencer_mirage': 'récompense unique (10 contrats des Passeurs).',
   'tacz:scope_mk5hd': 'récompense unique (10 contrats des Goblini).',
   'minecraft:wolf_armor': 'récompense unique (10 contrats de Coconi).',
@@ -50,8 +60,6 @@ var DEB_SANS = {
   'tacz:hk_mk23': 'récompense du chapitre 5.',
   'tacz:scope_acog_ta31': 'récompense du chapitre 3.',
   'tacz:muzzle_silencer_knight_qd': 'récompense des chapitres 1 et 5.',
-  'sophisticatedbackpacks:gold_backpack': 'introuvable sur l\'île.',
-  'sophisticatedbackpacks:diamond_backpack': 'très rare, jamais dans un coffre.',
   'minecraft:enchanting_table': 'les enchantements n\'existent pas sur l\'île.'   // atheria_sans_enchantement.js (serveur)
 }
 ;['minecraft:ender_chest', 'atheria:chocolat_dubai', 'militaristic_armor:stimpack', 'fracturepoint:simple_nvg_goggles', 'atheria:passe_eniy']

@@ -87,15 +87,6 @@
 					silent: true
 					type: "command"
 				}
-				{
-					count: 5
-					id: "384DD9127AC257CA"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
-					}
-					type: "item"
-				}
 			]
 			tasks: [
 				{
@@ -485,21 +476,6 @@
 					silent: true
 					type: "command"
 				}
-				{
-					count: 6
-					id: "5A73CD76EA488356"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:9mm"
-							}
-							"minecraft:max_stack_size": 60
-						}
-						count: 1
-						id: "tacz:ammo"
-					}
-					type: "item"
-				}
 			]
 			tasks: [{
 				consume_items: true
@@ -577,22 +553,14 @@
 					type: "command"
 				}
 				{
-						id: "440D0512E67CF9B9"
-						item: {
-							count: 1
-							id: "atheria:filtre"
+							command: "/scoreboard players add {p} aura_goblini 1"
+							feedback_message: "+1 aura Goblini"
+							id: "5C40385AAB938801"
+							permission_level: 2
+							silent: true
+							auto: "invisible"
+							type: "command"
 						}
-						type: "item"
-					}
-				{
-						command: "/scoreboard players add {p} aura_goblini 1"
-						feedback_message: "+1 aura Goblini"
-						id: "5C40385AAB938801"
-						permission_level: 2
-						silent: true
-						auto: "invisible"
-						type: "command"
-					}
 			]
 			tasks: [
 				{
@@ -672,23 +640,6 @@
 					silent: true
 					type: "command"
 				}
-				{
-						id: "2F589E2AB113E493"
-						item: {
-							count: 1
-							id: "comforts:hammock_white"
-						}
-						type: "item"
-					}
-				{
-						count: 4
-						id: "1314543101557F5B"
-						item: {
-							count: 1
-							id: "atheria:bon_caf"
-						}
-						type: "item"
-					}
 			]
 			tasks: [
 				{
@@ -837,14 +788,6 @@
 					silent: true
 					type: "command"
 				}
-				{
-					id: "1431A8E4C346564F"
-					item: {
-						count: 1
-						id: "atheria:filet"
-					}
-					type: "item"
-				}
 			]
 			tasks: [{
 				consume_items: true
@@ -873,23 +816,14 @@
 					type: "command"
 				}
 				{
-						count: 4
-						id: "29F8BF35E2267F3D"
-						item: {
-							count: 1
-							id: "atheria:bon_caf"
+							command: "/tag {p} add traversee_sud"
+							feedback_message: "Traversée gratuite vers Petite-Terre"
+							id: "290122D8C60B0A99"
+							permission_level: 2
+							silent: true
+							auto: "invisible"
+							type: "command"
 						}
-						type: "item"
-					}
-				{
-						command: "/tag {p} add traversee_sud"
-						feedback_message: "Traversée gratuite vers Petite-Terre"
-						id: "290122D8C60B0A99"
-						permission_level: 2
-						silent: true
-						auto: "invisible"
-						type: "command"
-					}
 			]
 			tasks: [{
 				consume_items: true
@@ -1214,15 +1148,6 @@
 					silent: true
 					type: "command"
 				}
-				{
-					count: 8
-					id: "0CE04714A160D53B"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
-					}
-					type: "item"
-				}
 			]
 			tasks: [
 				{
@@ -1281,31 +1206,33 @@
 			id: "1B34A82D1B682F22"
 			rewards: [
 				{
-					id: "6E3CFB16C2425843"
-					item: {
-						count: 1
+					command: "/atheria_recompense donner {p} katana 1B34A82D1B682F22"
+					icon: {
 						id: "trydeas_meleez:katana"
 					}
-					type: "item"
-				}
-				{
-					count: 3
-					id: "5059F67CE6098F46"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
-					}
-					type: "item"
-				}
-				{
-					command: "/tag {p} add titre_protagoniste"
-					feedback_message: "Titre « Protagoniste (autoproclamé) »"
-					id: "1A6C17D355DDA9F2"
+					id: "2EC5CD16280CA0A2"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
+				{
+						count: 3
+						id: "5059F67CE6098F46"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
+					}
+				{
+						command: "/tag {p} add titre_protagoniste"
+						feedback_message: "Titre « Protagoniste (autoproclamé) »"
+						id: "1A6C17D355DDA9F2"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			tasks: [{
 				entity: "spore:inf_human"

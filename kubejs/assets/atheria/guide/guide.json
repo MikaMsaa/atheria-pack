@@ -4,6 +4,8 @@
    "titre": "Débuter",
    "chapitres": [
     "depart",
+    "pas",
+    "questions",
     "touches",
     "quetes"
    ]
@@ -107,9 +109,25 @@
   "camera surveillance ecran alarme",
   "piege tourelle mine pieux barbeles",
   "stock ranger trier retrouver objet coffre",
-  "galerie vote concours photo base",
+  "galerie vote concours photo podium élection visite",
   "forfait absent nulle prolongation égalité guerre bataille",
-  "convention labattoir"
+  "convention labattoir",
+  "crochetage crocheter cadenas crochet",
+  "stats statistiques dégâts comparer armes meilleure arme",
+  "froid geler gel givre gelé",
+  "emote émote danse danser geste roue",
+  "chien loup animal compagnon",
+  "salon vocal groupe discord parler",
+  "achever terre relever abandonner suicide",
+  "organoide organoides membrane usurpateur umarmer",
+  "lag rame ramer fps saccade lent ralentit",
+  "mort corps cadavre affaires stuff tombe perdu",
+  "coincé bloqué retourné",
+  "tutoriel tuto étape étapes",
+  "dinosaure dino zamani raptor trex",
+  "porter déplacer déménager transporter soulever",
+  "boussole pile flèches mauvais autre résultat",
+  "front drapeau ligne coupée"
  ],
  "chapitres": [
   {
@@ -169,6 +187,19 @@
      "texte": "Boire et manger"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "eau",
+       "Fais bouillir l'eau sur un feu"
+      ],
+      [
+       "cuisine",
+       "Une marmite sur un feu : de vrais repas"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "Une barre de soif s'ajoute à la faim. Quand elle est vide, tu perds de la vie. Goutte brune barrée : eau sale, elle rend malade. Goutte bleue : eau potable. Pour purifier : clic droit sur un feu de camp avec ta gourde ou ta bouteille, puis ramasse-la quand elle saute du feu."
     },
@@ -179,6 +210,15 @@
     {
      "t": "titre",
      "texte": "Le jour et la nuit"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "lit",
+       "Dormir te soigne"
+      ]
+     ]
     },
     {
      "t": "p",
@@ -210,8 +250,17 @@
      "texte": "Si tu meurs"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "corps",
+       "Ton corps garde toutes tes affaires"
+      ]
+     ]
+    },
+    {
      "t": "p",
-     "texte": "Tes affaires restent sur ton corps pendant 4 h. Retourne vite les chercher : après 30 min, les autres joueurs peuvent aussi l'ouvrir. Les autres joueurs peuvent te relever avant cela, voir le chapitre Soins."
+     "texte": "Tes affaires restent sur ton corps pendant 4 h de jeu, sans compter le temps où tu es déconnecté. Retourne vite les chercher : après 30 min, les autres joueurs peuvent aussi l'ouvrir. Les autres joueurs peuvent te relever avant cela, voir le chapitre Soins."
     },
     {
      "t": "titre",
@@ -244,6 +293,218 @@
     {
      "t": "astuce",
      "texte": "Passe la souris sur la grille : une fiche donne le nom et le rôle de chaque icône. Clique un nom pour l'ouvrir."
+    }
+   ]
+  },
+  {
+   "id": "questions",
+   "titre": "On me demande",
+   "icone": "minecraft:writable_book",
+   "resume": [
+    {
+     "t": "titre",
+     "texte": "Les questions qui reviennent"
+    },
+    {
+     "t": "pas",
+     "icone": "tacz:modern_kinetic_gun{tacz:glock_17}",
+     "titre": "Que vaut cette arme ?",
+     "texte": "Ton inventaire, onglet Armes : toutes les armes, leurs dégâts, leur portée et leurs balles, même celles que tu n'as jamais eues. Elles se comparent à celle que tu tiens.",
+     "vue": "e_armes"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:red_bed",
+     "titre": "Comment protéger mon terrain ?",
+     "texte": "Dors chez toi, dans un lit. C'est tout : 48 blocs sur 48 sont à toi."
+    },
+    {
+     "t": "pas",
+     "icone": "firstaid:defibrillator",
+     "titre": "Je suis à terre, et seul",
+     "texte": "Rampe loin des infectés : si aucun n'est à moins de 16 blocs, tu te relèves seul en 16 s. Celui qui t'a abattu doit être à plus de 48 blocs. Défibrillateur en main : maintiens [[key.use]] 3 s. Pour abandonner : maintiens [[keybinds.give_up]].",
+     "vue": "terre"
+    },
+    {
+     "t": "pas",
+     "icone": "atheria:radio_portative",
+     "titre": "Comment parler à mes amis ?",
+     "texte": "Icône Radio de l'inventaire, onglet Salons, 1 clic. N'utilise pas les « groupes » du menu du chat vocal : ils n'ont rien à voir.",
+     "vue": "e_salon"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:spyglass",
+     "titre": "Où trouver un objet ?",
+     "texte": "Mets ta souris dessus, dans ton inventaire ou dans la liste de droite : « Pour l'avoir » te le dit. Si F4 est écrit, son pas à pas s'ouvre."
+    },
+    {
+     "t": "astuce",
+     "texte": "20 autres questions dans « Tout comprendre », en haut à droite."
+    }
+   ],
+   "detail": [
+    {
+     "t": "titre",
+     "texte": "Armes et sac"
+    },
+    {
+     "t": "pas",
+     "icone": "tacz:ammo{tacz:9mm}",
+     "titre": "Où trouver des balles ?",
+     "texte": "L'onglet Armes te montre la balle de chaque arme et combien tu en as. Elles se fabriquent à l'établi d'armurier, ou se trouvent dans les lieux militaires et les caisses.",
+     "vue": "e_armes"
+    },
+    {
+     "t": "pas",
+     "icone": "sophisticatedbackpacks:backpack",
+     "titre": "Comment agrandir mon sac ?",
+     "texte": "Sur la table de craft, avec ton sac : du cuivre, du fer, de l'or, puis du diamant. Dans le sac, l'onglet de gauche reçoit les améliorations.",
+     "vue": "e_sac"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:chest",
+     "titre": "Comment déplacer un coffre plein ?",
+     "texte": "Accroupi, les 2 mains vides : [[key.use]] dessus, et tu le portes avec tout ce qu'il contient. Encore [[key.use]] : tu le poses. Ça marche aussi avec un four, un tonneau ou une poule, pas avec un coffre amélioré.",
+     "vue": "e_porter"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:crafting_table",
+     "titre": "Pourquoi je ne peux pas le fabriquer ?",
+     "texte": "Certains objets se trouvent ou s'achètent seulement : « Pour l'avoir » dit où. Le Nether et l'End sont fermés, ce qui en vient se trouve ailleurs."
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:compass",
+     "titre": "L'établi fait un autre objet ?",
+     "texte": "2 objets ont parfois la même recette, comme la boussole et la pile de lampe. Clique sur les 2 flèches au-dessus du résultat, puis choisis le tien.",
+     "vue": "e_deux"
+    },
+    {
+     "t": "titre",
+     "texte": "Mourir"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:skeleton_skull",
+     "titre": "Où sont mes affaires ?",
+     "texte": "Sur ton corps. Le crâne rouge de ta boussole et de ta carte t'y mène. Il les garde 4 h de jeu, mais après 30 min les autres peuvent l'ouvrir.",
+     "vue": "corps"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:red_bed",
+     "titre": "Où je me réveille ?",
+     "texte": "Dans ton dernier lit. Sans lit, au hameau. Loin de ta base, un lit sert 3 fois par 10 min.",
+     "vue": "lit"
+    },
+    {
+     "t": "titre",
+     "texte": "Blessures, froid, nuit"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:powder_snow_bucket",
+     "titre": "Pourquoi j'ai froid ?",
+     "texte": "Un infecté du froid est tout près, ou tu marches dans la neige poudreuse. Éloigne-toi : le givre part tout seul."
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:iron_sword",
+     "titre": "On peut m'achever à terre ?",
+     "texte": "Oui, un joueur accroupi à côté de toi 5 s avec une lame. Jamais pendant ta protection du début, et jamais un membre de ton alliance."
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:clock",
+     "titre": "Pourquoi la nuit ne passe pas ?",
+     "texte": "C'est voulu : dormir ne fait pas avancer l'heure. Mais ça te soigne, et ta faim ne baisse pas."
+    },
+    {
+     "t": "titre",
+     "texte": "Bons et compétences"
+    },
+    {
+     "t": "pas",
+     "icone": "atheria:bon_caf",
+     "titre": "Combien je peux vendre ?",
+     "texte": "Autant que tu veux. Dès 120 bons gagnés chez Eniy dans la semaine, il paie moins. Chez les 4 autres marchands, c'est dès 60 chez chacun. Tout repart de 0 le dimanche à 21 h, heure de Paris.",
+     "vue": "eniy"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:experience_bottle",
+     "titre": "Un point de compétence coûte-t-il de plus en plus ?",
+     "texte": "Oui, puis ça s'arrête : 60 d'expérience pour le 1er, 45 de plus à chaque fois, et 600 au maximum. 30 points au plus. Abats des infectés, à des endroits différents.",
+     "vue": "e_competences"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:barrel",
+     "titre": "La caisse était vide !",
+     "texte": "Quelqu'un l'a ouverte avant toi. Pour une rouge ou une noire, la radio dit quelle alliance.",
+     "vue": "caisse_butin"
+    },
+    {
+     "t": "titre",
+     "texte": "Véhicules"
+    },
+    {
+     "t": "pas",
+     "icone": "mts:mts.wrench",
+     "titre": "Mon véhicule est coincé",
+     "texte": "Descends, colle-toi à lui, accroupi et main vide, 4 s sans bouger : il se pose à côté de toi.",
+     "vue": "vehicule"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:compass",
+     "titre": "Où est mon véhicule ?",
+     "texte": "Il est sur ta boussole et sur ta carte, même si tu te déconnectes.",
+     "vue": "e_carte"
+    },
+    {
+     "t": "titre",
+     "texte": "Le reste"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:barrier",
+     "titre": "Le jeu me ramène en arrière",
+     "texte": "Cette zone s'ouvre avec l'histoire. Au début, passe le contrôle de Rayek : suis le losange orange de ta boussole."
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:clock",
+     "titre": "Mon jeu rame",
+     "texte": "Échap, Options, « Réglages auto Atheria », puis « Optimiser » : tout se règle pour ton PC."
+    },
+    {
+     "t": "pas",
+     "icone": "spore:organoid_membrane",
+     "titre": "Où sont les organoïdes ?",
+     "texte": "En haut des prisons infectées. Le pas à pas te montre à quoi elles ressemblent :",
+     "vue": "prison"
+    },
+    {
+     "t": "tuiles",
+     "pages": [
+      "pas_organoide"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:bone",
+     "titre": "Mon chien",
+     "texte": "Si tu l'as gardé, clic droit main vide : il s'assoit ou te suit. Il te défend. Avec de la viande, il guérit."
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:armor_stand",
+     "titre": "Saluer, danser",
+     "texte": "[[key.emotecraft.fastchoose]] ouvre la roue des émotes. Les joueurs proches les voient."
     }
    ]
   },
@@ -289,7 +550,7 @@
       ],
       [
        "@key.tacz.interact.desc",
-       "Ouvrir une porte, l'arme en main"
+       "L'arme en main : parler à quelqu'un de près, ouvrir une porte"
       ],
       [
        "@keybinds.show_wounds",
@@ -845,6 +1106,19 @@
      "texte": "Équiper ta base"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "defense",
+       "Caméra, tourelle et alarme"
+      ],
+      [
+       "pieges",
+       "Des pièges, du simple à la cage"
+      ]
+     ]
+    },
+    {
      "t": "materiaux",
      "titre": "Icône Alliance, onglet Ma base, page Équiper",
      "items": [
@@ -872,7 +1146,11 @@
     },
     {
      "t": "p",
-     "texte": "Un cadenas ferme un coffre : seuls les habitants l'ouvrent. En guerre, un ennemi doit le crocheter, et il casse un crochet à chaque faute."
+     "texte": "Un cadenas ferme un coffre : seuls les habitants l'ouvrent. En guerre, un ennemi doit le crocheter : 3 essais ratés cassent un crochet."
+    },
+    {
+     "t": "p",
+     "texte": "Pour crocheter : clic droit avec des crochets sur toi, bouge la souris, puis clique. Chaque essai laisse un trait sur l'arc. Court et rouge, tu es loin. Long et vert, tu es tout près."
     },
     {
      "t": "p",
@@ -888,15 +1166,40 @@
     },
     {
      "t": "titre",
-     "texte": "La galerie des bases"
+     "texte": "La base de la semaine"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "e_galerie",
+       "Page Galerie : tes 3 choix"
+      ],
+      [
+       "e_podium",
+       "Le podium du samedi"
+      ],
+      [
+       "e_prix",
+       "Les récompenses au choix"
+      ]
+     ]
     },
     {
      "t": "p",
-     "texte": "Page Galerie : fais le tour des bases des autres en 3D et vote pour ta préférée. Pour montrer la tienne, il faut le niveau 5. Ta position, tes pièges et tes caméras ne se voient jamais."
+     "texte": "Chaque samedi, tout le serveur élit ses 3 bases préférées. Dans Ma base, page Galerie, fais le tour des bases en 3D et donne une médaille à 3 d'entre elles : 3 points pour ton 1er choix, 2 pour le 2e, 1 pour le 3e. Jamais à ton alliance."
+    },
+    {
+     "t": "p",
+     "texte": "À l'heure de Paris : vote toute la journée, visite à pied de 18 h à 18 h 30 avec le bouton Entrer, résultat à 18 h 30. L'écran montre ces heures à l'heure de ton ordinateur. Pour voter, il faut 3 h de jeu en tout, dont 1 h dans la semaine."
+    },
+    {
+     "t": "p",
+     "texte": "Pour montrer la tienne, il faut le niveau 5. Ta position, tes coffres, tes pièges et tes caméras ne se voient jamais, même pendant la visite."
     },
     {
      "t": "astuce",
-     "texte": "Chaque semaine, les 3 bases préférées gagnent de la décoration."
+     "texte": "La 1re base choisit 2 récompenses sur 3 et gagne un trophée et un titre pour 7 jours. La 2e et la 3e en choisissent 1. La gagnante se repose ensuite 2 semaines."
     },
     {
      "t": "titre",
@@ -908,7 +1211,7 @@
     },
     {
      "t": "p",
-     "texte": "Ils cherchent le point faible : ils cassent les barrières, les murets, les barbelés, les fenêtres et les portes en bois, jamais les murs pleins. Pour voir ce point faible, tape /base montrer."
+     "texte": "Ils cherchent le point faible : ils cassent les barrières, les murets, les barbelés, les fenêtres et les portes en bois, jamais les murs pleins. Ton point faible est en rouge sur l'écran Ma base : clique dessus, des étincelles t'y mènent."
     },
     {
      "t": "materiaux",
@@ -929,16 +1232,25 @@
      "texte": "Sonner la cloche : le siège"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "cloche",
+       "La cloche, chez toi"
+      ]
+     ]
+    },
+    {
      "t": "recette",
      "item": "minecraft:bell"
     },
     {
      "t": "p",
-     "texte": "À partir du Campement, 1 fois par jour. Jusqu'à 12 vagues, de plus en plus dures, chacune d'un côté différent. Tu as 3 min par vague. Si tu meurs, c'est fini pour toi."
+     "texte": "À partir du Campement, 1 fois par jour. Des vagues de plus en plus dures, chacune d'un côté différent, sans fin. Un titre t'attend à la 15e, à la 20e et à la 30e. Tu as 3 min par vague. Si tu meurs, c'est fini pour toi."
     },
     {
      "t": "p",
-     "texte": "Tu gagnes des bons seulement pour les vagues au-dessus de ton record de la semaine, et du butin à la 5e et à la 10e. Le record repart de 0 le dimanche à 21 h, heure de Paris. Tes amis présents gagnent aussi, avec leur propre record."
+     "texte": "Tu gagnes des bons seulement pour les vagues au-dessus de ton record de la semaine, jusqu'à la 12e, et du butin à la 5e et à la 10e. Le record repart de 0 le dimanche à 21 h, heure de Paris. Tes amis présents gagnent aussi, avec leur propre record."
     },
     {
      "t": "titre",
@@ -953,6 +1265,30 @@
      "texte": "Tes alliés à moins de 600 blocs et les autres survivants à moins de 250 blocs sont appelés à l'aide. Abats au moins 3 infectés et tu es payé au moins comme la cible."
     },
     {
+     "t": "p",
+     "texte": "Envie de te battre ? Carnet, « Mon parcours », bouton « Une horde » : elle vient sur toi, du niveau 1 au niveau 5, toutes les 15 min au plus. Seule la première de la journée paie des bons."
+    },
+    {
+     "t": "titre",
+     "texte": "Le défi du soir"
+    },
+    {
+     "t": "p",
+     "texte": "Presque chaque soir de 21 h à 23 h, heure de Paris, les alliances s'affrontent : hordes, siège, la bête ou zone chaude. Le défi du jour est dans le carnet, « Ma semaine ». Les 2 meilleurs joueurs de chaque alliance comptent."
+    },
+    {
+     "t": "p",
+     "texte": "À gagner : des points de conquête pour l'alliance, quelques bons, un trophée à poser chez toi et des titres."
+    },
+    {
+     "t": "titre",
+     "texte": "Les plans"
+    },
+    {
+     "t": "p",
+     "texte": "À partir du 6 janvier, une alliance qui réunit 5 morceaux de plan fabrique le prochain arrivage 2 jours avant les autres, 1 pièce par joueur. Carnet, « Mon parcours », bouton « Mes plans » : où les trouver, puis la fabrication."
+    },
+    {
      "t": "titre",
      "texte": "Après une mort"
     },
@@ -962,7 +1298,7 @@
     },
     {
      "t": "p",
-     "texte": "Un sac de couchage fait passer la nuit, mais ne change pas ta base."
+     "texte": "Un sac de couchage te soigne comme un lit, mais ne change pas ta base."
     },
     {
      "t": "titre",
@@ -1083,7 +1419,7 @@
     },
     {
      "t": "p",
-     "texte": "Choisis le mode paisible : bouton dans le menu Échap, ou onglet du menu Chasse à l'homme. Aucun joueur ne te blesse, ta base reste fermée même en guerre, et tu ne blesses personne."
+     "texte": "Choisis le mode paisible : bouton dans le menu Échap, ou onglet du menu Chasse à l'homme. Aucun joueur ne te blesse, ta base reste fermée, et tu ne blesses personne. Dans une alliance, c'est tout le monde ou personne."
     },
     {
      "t": "image",
@@ -1114,12 +1450,84 @@
      "texte": "Ton choix tient 24 h au moins. Il ne te protège pas des infectés, ni près d'un avant-poste ou d'une caisse larguée. L'écran explique tout."
     },
     {
+     "t": "materiaux",
+     "titre": "En alliance : tous, ou personne",
+     "items": [
+      [
+       "minecraft:white_banner",
+       4
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Dès que tu le choisis, une carte te propose 2 façons de faire."
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "e_paix",
+       "La carte : demander, ou partir seul"
+      ]
+     ]
+    },
+    {
+     "t": "materiaux",
+     "titre": "Demander à tous",
+     "items": [
+      [
+       "minecraft:player_head",
+       4
+      ],
+      [
+       "minecraft:clock",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "L'alliance entière devient paisible quand chacun a dit oui, en 48 h au plus. Un membre absent depuis 7 jours ne bloque pas le vote."
+    },
+    {
+     "t": "materiaux",
+     "titre": "Y aller seul",
+     "items": [
+      [
+       "minecraft:oak_door",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Tu quittes l'alliance, et ses coffres te sont fermés aussitôt. Prends tes affaires avant. Si le chef part seul, le bras droit prend sa place."
+    },
+    {
+     "t": "p",
+     "texte": "Pour en sortir, même règle : tous ensemble, ou seul en quittant l'alliance. Impossible de changer pendant une guerre."
+    },
+    {
+     "t": "astuce",
+     "texte": "Ton alliance est déjà mélangée ? Le joueur paisible a 24 h pour choisir, à partir de sa connexion. Sans réponse, il la quitte."
+    },
+    {
      "t": "titre",
      "texte": "Ton corps après la mort"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "corps",
+       "Ton corps garde tes affaires"
+      ]
+     ]
+    },
+    {
      "t": "p",
-     "texte": "Pendant 30 min, toi seul peux ouvrir ton corps. Ensuite, tout le monde peut se servir. Il disparaît au bout de 4 h."
+     "texte": "Pendant 30 min, toi seul peux ouvrir ton corps. Ensuite, tout le monde peut se servir. Il disparaît après 4 h de jeu, avec un message 30 min avant. Déconnecté, ce temps s'arrête, 7 jours au plus."
     },
     {
      "t": "titre",
@@ -1146,6 +1554,15 @@
     {
      "t": "titre",
      "texte": "Ton véhicule"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "vehicule",
+       "Ferme-le à clé"
+      ]
+     ]
     },
     {
      "t": "p",
@@ -1202,8 +1619,17 @@
      "texte": "Les tueurs à gages"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "e_chasse",
+       "Icône Chasse : le tableau des contrats"
+      ]
+     ]
+    },
+    {
      "t": "materiaux",
-     "titre": "/tueur : le tableau des contrats",
+     "titre": "Le tableau des contrats : icône Chasse",
      "items": [
       [
        "minecraft:player_head",
@@ -1308,6 +1734,19 @@
     {
      "t": "titre",
      "texte": "Les duels classés"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "e_duel",
+       "L'écran du duel"
+      ],
+      [
+       "e_honneur",
+       "Ton honneur et ta ligue"
+      ]
+     ]
     },
     {
      "t": "materiaux",
@@ -1451,7 +1890,7 @@
     },
     {
      "t": "p",
-     "texte": "Il garde son alliance à lui. Dans ta base, il n'a que les droits que tu lui donnes. Vos tirs vous blessent."
+     "texte": "Il garde son alliance à lui. Dans ta base, il n'a que les droits que tu lui donnes. Vos tirs ne vous blessent pas, sauf si le chef autorise le tir allié."
     },
     {
      "t": "p",
@@ -1483,11 +1922,11 @@
     },
     {
      "t": "p",
-     "texte": "Vous pouvez être 4 au plus. Crée la tienne avec l'icône Mon alliance de l'inventaire. Vous partagez vos bases, vos véhicules et vos avant-postes. Pour partir, clique sur Quitter dans le même écran : le chef choisit un remplaçant, ou dissout l'alliance. Chacun garde sa base et a 24 h pour reprendre ses affaires chez les autres."
+     "texte": "Vous pouvez être 4 au plus. Crée la tienne avec l'icône Mon alliance de l'inventaire. Vous partagez vos bases, vos véhicules et vos avant-postes. Le bouton Tir allié règle si vos balles vous blessent, vous, vos alliés et votre coalition : au départ, non. Pour partir, clique sur Quitter dans le même écran : le chef choisit un remplaçant, ou dissout l'alliance. Chacun garde sa base et a 24 h pour reprendre ses affaires chez les autres. Pas ces 24 h si tu pars pour le mode paisible : tout se ferme aussitôt."
     },
     {
      "t": "p",
-     "texte": "Personne ne t'a invité ? Ouvre Mon alliance, puis « Demander à une alliance ». Celui qui a le droit d'inviter répond sur le même écran. Tu peux faire 3 demandes à la fois."
+     "texte": "Personne ne t'a invité ? Ouvre Mon alliance, puis « Demander à une alliance ». Celui qui a le droit d'inviter répond sur le même écran. Tu peux faire 3 demandes à la fois. En mode paisible, on n'entre que dans une alliance paisible. Sinon, que dans une alliance qui ne l'est pas."
     },
     {
      "t": "p",
@@ -1587,11 +2026,11 @@
     },
     {
      "t": "p",
-     "texte": "Si tu rejoins une alliance, reprends ce qui était dans ton coffre à toi avec /coffre ancien. Si l'alliance est dissoute, le contenu du coffre commun va dans la caisse du marché de son dernier chef."
+     "texte": "Si tu rejoins une alliance, reprends ce qui était dans ton coffre à toi : ouvre le coffre, puis clique « Reprendre mon ancien coffre-fort » dans le tchat. Si l'alliance est dissoute, le contenu du coffre commun va dans la caisse du marché de son dernier chef."
     },
     {
      "t": "p",
-     "texte": "Ton ancien coffre-fort personnel ? Rien n'est perdu : /coffre ancien, ou un clic sur le bloc, pour tout reprendre."
+     "texte": "Ton ancien coffre-fort personnel ? Rien n'est perdu : un clic sur le bloc pour tout reprendre."
     },
     {
      "t": "titre",
@@ -1614,7 +2053,143 @@
     },
     {
      "t": "p",
-     "texte": "Ce sont les règles de la guerre sur l'île, en 4 étapes. Tout se fait par l'icône Alliance de l'inventaire, onglet Guerres. Un joueur seul peut aussi faire la guerre, et la subir."
+     "texte": "Les règles de la guerre sur l'île, pour tout le monde."
+    },
+    {
+     "t": "materiaux",
+     "titre": "1. En paix, ta base est fermée",
+     "items": [
+      [
+       "minecraft:iron_door",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Aucun joueur d'une autre alliance ne peut la casser ni ouvrir tes coffres."
+    },
+    {
+     "t": "materiaux",
+     "titre": "2. La guerre commence de 2 façons",
+     "items": [
+      [
+       "minecraft:iron_sword",
+       1
+      ],
+      [
+       "minecraft:skeleton_skull",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Quelqu'un la déclare, ou 2 alliances se tuent 2 fois chacune en 1 h."
+    },
+    {
+     "t": "materiaux",
+     "titre": "3. Les bases des 2 camps s'ouvrent",
+     "items": [
+      [
+       "minecraft:oak_door",
+       2
+      ],
+      [
+       "minecraft:clock",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "1 h après que le camp visé l'apprend, 24 h au plus tard. Celles des alliés appelés s'ouvrent aussi."
+    },
+    {
+     "t": "materiaux",
+     "titre": "4. Base ouverte, base pillable",
+     "items": [
+      [
+       "minecraft:tnt",
+       1
+      ],
+      [
+       "minecraft:chest",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Même si tu es dedans. L'ennemi peut entrer, casser, forcer tes coffres et prendre tes véhicules."
+    },
+    {
+     "t": "materiaux",
+     "titre": "5. Tous déconnectés : base fermée",
+     "items": [
+      [
+       "minecraft:red_bed",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Elle se referme 15 min après le départ du dernier membre de ton alliance."
+    },
+    {
+     "t": "materiaux",
+     "titre": "6. Remplis le coffre d'alliance",
+     "items": [
+      [
+       "minecraft:chest",
+       1
+      ],
+      [
+       "minecraft:shield",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Mets-y l'important avant la guerre : personne ne peut le piller dans ta base. Pendant la guerre, tu ne peux plus rien y déposer."
+    },
+    {
+     "t": "materiaux",
+     "titre": "7. Le vainqueur prend 3 objets",
+     "items": [
+      [
+       "minecraft:diamond",
+       3
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "À la fin, il en choisit jusqu'à 3 chez le perdant. Ensuite, 24 h de paix obligatoire."
+    },
+    {
+     "t": "materiaux",
+     "titre": "8. Paisible : tous, ou personne",
+     "items": [
+      [
+       "minecraft:white_banner",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Le mode paisible, c'est toute l'alliance. Un joueur qui le choisit seul la quitte, et ses coffres lui sont fermés aussitôt. Impossible de le choisir pendant une guerre."
+    },
+    {
+     "t": "titre",
+     "texte": "Faire la guerre, en 4 étapes"
+    },
+    {
+     "t": "p",
+     "texte": "Tout se fait par l'icône Alliance de l'inventaire, onglet Guerres. Un joueur seul peut aussi faire la guerre, et la subir."
     },
     {
      "t": "materiaux",
@@ -1668,7 +2243,7 @@
     },
     {
      "t": "p",
-     "texte": "1 par jour, à la même heure, 5 au plus : l'avant-poste, le convoi, le sabotage, puis on recommence. 20 min chacune, le premier camp à 300 points gagne."
+     "texte": "1 par jour, à la même heure, 5 au plus : l'avant-poste, le convoi, le sabotage, puis on recommence. 20 min chacune, le premier camp à 300 points gagne. Entre coalitions, le sabotage devient la ligne de front : 30 min."
     },
     {
      "t": "image",
@@ -1693,10 +2268,6 @@
     {
      "t": "astuce",
      "texte": "Dans le coffre d'alliance, il fait 1 prise au plus. Tes sacs à dos et tes cachettes y passent, même si tu es déconnecté."
-    },
-    {
-     "t": "astuce",
-     "texte": "Pendant la guerre, les bases des 2 camps sont ouvertes au pillage, la tienne aussi."
     }
    ],
    "detail": [
@@ -1838,7 +2409,11 @@
     },
     {
      "t": "p",
-     "texte": "Le camp attaqué choisit l'heure : 17 ou 19 h, heure de Paris. L'attaquant choisit l'avant-poste. Le lieu est sur ta carte, et on te prévient 30 min puis 5 min avant."
+     "texte": "Le camp attaqué choisit l'heure : 17 ou 19 h, heure de Paris. L'attaquant choisit l'avant-poste, les autres batailles ont lieu sur la route, au centre de l'île. Le lieu est sur ta carte, et on te prévient 30 min puis 5 min avant."
+    },
+    {
+     "t": "astuce",
+     "texte": "Un ennemi abattu dans la zone du combat vaut 15 points, dans toutes les batailles."
     },
     {
      "t": "materiaux",
@@ -1852,7 +2427,7 @@
     },
     {
      "t": "p",
-     "texte": "Le camp le plus fort dans le cercle marque 1 point par seconde. Un ennemi abattu dedans en vaut 15."
+     "texte": "Le camp le plus fort dans le cercle marque 1 point par seconde."
     },
     {
      "t": "materiaux",
@@ -1866,7 +2441,7 @@
     },
     {
      "t": "p",
-     "texte": "Un camion attend au milieu de la route. À pied à côté de lui, le camp le plus fort le fait avancer vers son drapeau. 150 blocs, et c'est gagné."
+     "texte": "Un camion attend au milieu de la route. À pied, à moins de 24 blocs de lui, le camp le plus fort le fait avancer vers son drapeau. 150 blocs, et c'est gagné."
     },
     {
      "t": "materiaux",
@@ -1881,6 +2456,41 @@
     {
      "t": "p",
      "texte": "Chaque camp garde 3 caisses. Accroupis-toi 6 s près d'une caisse ennemie : la charge saute 30 s après et vaut 100 points. Pour en désamorcer une, accroupis-toi 4 s."
+    },
+    {
+     "t": "materiaux",
+     "titre": "Ligne de front, entre coalitions",
+     "items": [
+      [
+       "minecraft:white_banner",
+       5
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Elle remplace le sabotage dès qu'un camp a une alliance alliée. 5 drapeaux sur la route, tous les 75 blocs : votre camp, 3 positions, le camp ennemi."
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "e_front",
+       "Un drapeau du combat, sur la route"
+      ],
+      [
+       "e_front2",
+       "À droite de ton écran : où en est le combat"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Un seul drapeau se dispute à la fois, le plus grand à l'écran. Soyez les plus forts dans son cercle : il se remplit à votre couleur, puis le combat passe au suivant. Prenez le camp ennemi et c'est gagné. Sinon, au bout de 30 min, le camp le plus avancé gagne."
+    },
+    {
+     "t": "astuce",
+     "texte": "Croix rouge : la ligne est coupée. Un ennemi seul est resté 15 s au drapeau derrière vous, et vous n'avancez plus. Renvoyez quelqu'un le tenir 6 s."
     },
     {
      "t": "materiaux",
@@ -1933,6 +2543,15 @@
     {
      "t": "titre",
      "texte": "Suivre les guerres de l'île"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "e_guerre",
+       "Icône Alliance, onglet Guerres"
+      ]
+     ]
     },
     {
      "t": "materiaux",
@@ -2002,7 +2621,15 @@
     },
     {
      "t": "p",
-     "texte": "Choisis un camp et ta mise : 5 à 30 bons sur une bataille, 60 au plus sur une guerre. Les perdants paient les gagnants, et 10 % des mises perdues disparaissent."
+     "texte": "Choisis un camp et écris ta mise : ce que tu veux, dès 5 bons. Les perdants paient les gagnants, et 10 % de ce qu'ils perdent disparaît."
+    },
+    {
+     "t": "p",
+     "texte": "Tes 30 premiers bons (60 sur une guerre) jouent avec tout le monde. Le reste joue seulement contre les autres grosses mises. La part sans adversaire t'est rendue."
+    },
+    {
+     "t": "p",
+     "texte": "Au-dessus de 30, mise avant le combat, ou tant que le score est serré."
     },
     {
      "t": "p",
@@ -2010,7 +2637,7 @@
     },
     {
      "t": "p",
-     "texte": "Tu reçois au plus 4 fois ta mise, et tu gagnes 100 bons au plus par semaine. Il faut avoir joué 3 h pour parier."
+     "texte": "Tu reçois au plus 4 fois ta mise. Il faut avoir joué 3 h pour parier."
     },
     {
      "t": "astuce",
@@ -2307,7 +2934,7 @@
     },
     {
      "t": "p",
-     "texte": "2. Reste 3 min (6 à Mamoudzou) dans le cercle au sol : une barre avance en haut de l'écran. Si un adversaire entre, tout s'arrête."
+     "texte": "2. Reste 3 min (6 à Mamoudzou) dans le cercle au sol, à pied et sans toit : une barre avance en haut de l'écran. Des infectés arrivent toutes les 20 s, tiens bon."
     },
     {
      "t": "p",
@@ -2323,6 +2950,87 @@
     }
    ],
    "detail": [
+    {
+     "t": "titre",
+     "texte": "Pendant la prise"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "poste_colonne",
+       "Blanche : il est libre"
+      ],
+      [
+       "poste_prise",
+       "Tiens dans le cercle"
+      ],
+      [
+       "poste_tonneau",
+       "Puis vide le tonneau"
+      ]
+     ]
+    },
+    {
+     "t": "materiaux",
+     "titre": "Des infectés toutes les 20 s",
+     "items": [
+      [
+       "minecraft:rotten_flesh",
+       1
+      ],
+      [
+       "minecraft:clock",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Plus le lieu est dangereux et plus vous êtes nombreux, plus ils sont. Ils ne laissent rien au sol. Si tu sors du cercle, ils s'arrêtent, mais la prise redescend."
+    },
+    {
+     "t": "materiaux",
+     "titre": "Une autre alliance entre",
+     "items": [
+      [
+       "minecraft:iron_sword",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Les infectés se retirent et la prise s'arrête : réglez ça entre vous. Après 60 s sans un coup, ils reviennent."
+    },
+    {
+     "t": "materiaux",
+     "titre": "Tu t'es battu ? Choisis 1 objet",
+     "items": [
+      [
+       "minecraft:chest",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Reste au moins la moitié de la prise et touche 3 infectés : tu choisis ta récompense, 1 fois par jour. Il faut avoir joué 3 h."
+    },
+    {
+     "t": "materiaux",
+     "titre": "La caisse de la prise",
+     "items": [
+      [
+       "minecraft:barrel",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Elle est 2 fois plus remplie que celle de chaque heure, avec de meilleures armes. 1 fois toutes les 12 h par lieu."
+    },
     {
      "t": "titre",
      "texte": "Ce que donne chaque lieu"
@@ -2646,6 +3354,15 @@
      "texte": "Où sont-ils ?"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "e_avantpostes",
+       "Icône Carte, onglet Avant-postes"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "Icône Carte de ton inventaire, onglet Avant-postes : qui les tient, et depuis quand."
     }
@@ -2735,6 +3452,15 @@
      "texte": "Quand"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "parachute",
+       "La caisse descend en parachute"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "Verte : entre 9 h et 23 h, heure de Paris, s'il y a assez de monde. Annoncée 15 min avant, elle reste 45 min. La radio donne la distance et le temps de trajet."
     },
@@ -2745,6 +3471,23 @@
     {
      "t": "titre",
      "texte": "Ouvrir la caisse"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "l_vert",
+       "Verte : de quoi vivre"
+      ],
+      [
+       "l_rouge",
+       "Rouge : militaire"
+      ],
+      [
+       "l_noir",
+       "Noire : une arme lourde"
+      ]
+     ]
     },
     {
      "t": "p",
@@ -2856,6 +3599,19 @@
      "texte": "Eniy"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "eniy",
+       "Eniy, à son étal"
+      ],
+      [
+       "e_contrats",
+       "3 contrats par jour"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "Chaque article montre 2 réserves. Toi : ce que tu peux encore acheter cette semaine. Serveur : ce qu'il reste pour tous les joueurs. Le serveur se remplit un peu chaque soir pour les articles courants, et tout revient le dimanche à 21 h, heure de Paris."
     },
@@ -2900,6 +3656,19 @@
      "texte": "Le tableau d'échange"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "tableau",
+       "Le panneau, en ville"
+      ],
+      [
+       "e_echange",
+       "Et de partout, dans le Carnet"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "Icône Carnet, onglet Tableau d'échange. De partout, tu vends, tu achètes, tu demandes, tu fournis et tu touches tes bons."
     },
@@ -2918,6 +3687,15 @@
     {
      "t": "titre",
      "texte": "Chaque semaine"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "e_semaine",
+       "Icône Carnet, Ma semaine"
+      ]
+     ]
     },
     {
      "t": "p",
@@ -2956,6 +3734,23 @@
     {
      "t": "titre",
      "texte": "De rien à la route"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "mze",
+       "Mzé Chébani et ses établis gratuits"
+      ],
+      [
+       "carcasse",
+       "La carcasse, posée au sol"
+      ],
+      [
+       "vehicule",
+       "Et te voilà parti"
+      ]
+     ]
     },
     {
      "t": "objet",
@@ -3131,6 +3926,15 @@
      "texte": "Changer le moteur ou les roues"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "cases",
+       "Chaque pièce va dans sa case verte"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "Dans l'écran Véhicules, les pages Moteur, Roues et Sièges montrent tout ce qui va sur ton modèle. Clique une roue : elle se monte sur le modèle 3D."
     },
@@ -3169,6 +3973,19 @@
     {
      "t": "titre",
      "texte": "Le carburant"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "reservoir",
+       "La plaque sombre des épaves se siphonne"
+      ],
+      [
+       "raffinerie",
+       "La raffinerie"
+      ]
+     ]
     },
     {
      "t": "objet",
@@ -3331,6 +4148,15 @@
      "texte": "Des établis chez toi"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "atelier2",
+       "Les établis des véhicules"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "Ceux de Longoni suffisent. Pour en avoir dans ta base, commence par la clé à molette : l'établi de moteurs en a besoin."
     },
@@ -3427,8 +4253,25 @@
      "texte": "Fabriquer un appareil"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "turbine",
+       "Le banc des turbines"
+      ],
+      [
+       "electronique",
+       "L'établi d'électronique"
+      ],
+      [
+       "berceau",
+       "Le berceau, chez toi"
+      ]
+     ]
+    },
+    {
      "t": "p",
-     "texte": "Un avion ou un hélicoptère ne se fait pas à l'établi de véhicules. C'est un long projet d'alliance, en 4 étapes. Tape /aeronefs pour voir où tu en es."
+     "texte": "Un avion ou un hélicoptère ne se fait pas à l'établi de véhicules. C'est un long projet d'alliance, en 4 étapes. Icône Carnet, onglet Mon parcours, case « Appareils volants » : tu vois où tu en es."
     },
     {
      "t": "objet",
@@ -3768,6 +4611,15 @@
      "texte": "Tu n'as pas une barre de vie"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "e_blessures",
+       "Touche [[keybinds.show_wounds]] : tes blessures"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "Chaque partie du corps encaisse à part. Une jambe touchée te ralentit. Tête ou torse à 0, tu tombes à terre."
     },
@@ -3776,11 +4628,11 @@
      "lignes": [
       [
        "@keybinds.show_wounds",
-       "Voir tes blessures"
+       "Tes blessures. Clique la partie à soigner : ton bandage vient tout seul en main"
       ],
       [
        "@key.use",
-       "Objet de soin en main : choisis la partie à soigner"
+       "Maintiens 2 s pour soigner"
       ]
      ]
     },
@@ -3859,6 +4711,15 @@
      "texte": "À terre"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "terre",
+       "Un joueur à terre : relève-le"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "À 0, tu ne meurs pas tout de suite : un compte à rebours démarre et tu peux encore ramper lentement au début."
     },
@@ -3880,12 +4741,30 @@
      "texte": "Après la mort"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "corps",
+       "Ton corps garde tes affaires"
+      ]
+     ]
+    },
+    {
      "t": "p",
-     "texte": "Ton corps garde tes affaires pendant 4 h, mais après 30 min les autres joueurs peuvent l'ouvrir. Va les chercher vite, en groupe si possible : ce qui t'a tué est sans doute encore là."
+     "texte": "Ton corps garde tes affaires pendant 4 h de jeu, mais après 30 min les autres joueurs peuvent l'ouvrir. Va les chercher vite, en groupe si possible : ce qui t'a tué est sans doute encore là."
     },
     {
      "t": "titre",
      "texte": "Infection"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "toxique",
+       "Brume et sol violet : l'air est toxique"
+      ]
+     ]
     },
     {
      "t": "p",
@@ -3927,7 +4806,7 @@
       ],
       [
        "@key.tacz.interact.desc",
-       "Ouvrir une porte, l'arme en main"
+       "L'arme en main : parler à quelqu'un de près, ouvrir une porte"
       ],
       [
        "@key.tacz.refit.desc",
@@ -3956,6 +4835,15 @@
      "texte": "Munitions"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "e_armes",
+       "Inventaire, onglet Armes"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "Une arme ne prend que son calibre : garde les bonnes munitions dans ton inventaire, le rechargement les prend tout seul. Survole l'arme pour voir son calibre et son chargeur."
     },
@@ -3970,6 +4858,15 @@
     {
      "t": "titre",
      "texte": "Améliorer son arme"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "e_refit",
+       "Arme en main, touche [[key.tacz.refit.desc]]"
+      ]
+     ]
     },
     {
      "t": "p",
@@ -4018,6 +4915,15 @@
     {
      "t": "titre",
      "texte": "Apprivoise-les, monte-les"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "raptor",
+       "Un vélociraptor"
+      ]
+     ]
     },
     {
      "t": "materiaux",
@@ -4078,6 +4984,19 @@
     {
      "t": "titre",
      "texte": "Avoir son dinosaure"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "herbivore",
+       "Herbivore : donne-lui des plantes"
+      ],
+      [
+       "trex",
+       "Carnivore : endors-le d'abord"
+      ]
+     ]
     },
     {
      "t": "p",
@@ -4189,6 +5108,23 @@
      "texte": "Recréer une espèce"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "ambre",
+       "L'ambre à moustique"
+      ],
+      [
+       "processeur",
+       "Le processeur d'ADN"
+      ],
+      [
+       "incubateur",
+       "L'incubateur"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "Déterre les fossiles avec un plâtre et un bandage, nettoie-les, extrais l'ADN, puis passe-le dans les machines jusqu'à l'embryon et l'incubateur. L'encyclopédie de terrain décrit chaque espèce."
     },
@@ -4206,6 +5142,15 @@
     {
      "t": "titre",
      "texte": "Emporter plus"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "sacporte",
+       "Il se porte sur le dos"
+      ]
+     ]
     },
     {
      "t": "p",
@@ -4232,11 +5177,20 @@
     },
     {
      "t": "p",
-     "texte": "Le sac de base s'améliore ensuite sur la table de craft : cuivre, puis fer. Le sac en or et le sac en diamant ne se fabriquent pas : le premier se gagne à la fin du chapitre 2, le second au labo 7, au chapitre 3."
+     "texte": "Le sac de base s'améliore ensuite sur la table de craft : cuivre, fer, or, puis diamant. Eniy vend les 2 derniers à partir du stade 2. Le sac en netherite reste une récompense de quête."
     },
     {
      "t": "titre",
      "texte": "Améliorations"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "e_sac",
+       "Elles vont dans l'onglet de gauche"
+      ]
+     ]
     },
     {
      "t": "p",
@@ -4274,6 +5228,15 @@
      "texte": "Ce qui t'attend sous tes pieds"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "mine",
+       "Lampe torche, et des piliers"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "Prends une lampe, étaye tes galeries, et range toute flamme si tu sens du gaz. Les grottes changent selon la surface : glace sous la neige, sable sous le désert."
     },
@@ -4307,6 +5270,15 @@
     {
      "t": "titre",
      "texte": "Éboulements"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "mine",
+       "Un pilier tous les 6 blocs"
+      ]
+     ]
     },
     {
      "t": "p",
@@ -4378,6 +5350,15 @@
      "texte": "Siphonner"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "reservoir",
+       "La plaque sombre de l'épave"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "Les voitures abandonnées ont une plaque sombre, le réservoir d'épave. Clic droit dessus avec le kit de siphonnage : 7 fois sur 10, tu en tires un bidon. Le tuyau fait du bruit et s'use à la longue. Le kit marche aussi sur un véhicule qui a du carburant, sauf s'il roule à la lave."
     },
@@ -4396,6 +5377,19 @@
     {
      "t": "titre",
      "texte": "Se repérer"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "e_carte",
+       "La grande carte"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Sur tes 2 cartes, ta base est le carré jaune orangé, celles de ton alliance sont en turquoise. Tes montures et tes animaux y ont leur tête, même loin de toi."
     },
     {
      "t": "p",
@@ -4433,6 +5427,19 @@
      "texte": "Des régions à part"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "toxique",
+       "Zone contaminée : masque et filtre"
+      ],
+      [
+       "longoni",
+       "Une ville"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "Forêts calcinées, plaines de cendres, marécages pollués, terres agricoles et zones contaminées. Dans une zone contaminée, l'air empoisonne sans masque et sans filtre."
     },
@@ -4445,6 +5452,15 @@
     {
      "t": "titre",
      "texte": "Zone contaminée"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "toxique",
+       "Brume épaisse, sol violet"
+      ]
+     ]
     },
     {
      "t": "p",
@@ -4491,12 +5507,34 @@
      "texte": "Les villes"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "longoni",
+       "Une rue de Longoni"
+      ],
+      [
+       "prison",
+       "Une prison infectée"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "Une ville peut être un hameau de bois ou une métropole de verre de plusieurs kilomètres. Vieille brique, barres de béton, villas de terre cuite, quartiers haussmanniens, cités gothiques, port rouillé, bidonville, garnison : chaque style a ses bâtiments propres. Les hôpitaux gardent du matériel de soin, les prisons de quoi survivre, les bases militaires des rations et des filtres."
     },
     {
      "t": "titre",
      "texte": "Compétences de survivant"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "e_competences",
+       "Ta veste et ses écussons"
+      ]
+     ]
     },
     {
      "t": "p",
@@ -4531,8 +5569,71 @@
      "texte": "Pièges et portes"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "pieges",
+       "Les pièges, côte à côte"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "Pièges à ours, piques, barbelés et autres se fabriquent pour protéger un camp. Une porte double s'ouvre d'un seul clic, avec une animation."
+    },
+    {
+     "t": "titre",
+     "texte": "Koro, 2 fois par semaine"
+    },
+    {
+     "t": "materiaux",
+     "titre": "Quand",
+     "items": [
+      [
+       "minecraft:clock",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Le mardi soir, et 1 autre soir surprise. La radio le dit et sa zone s'affiche sur la carte. Le soir surprise, il arrive avec le premier joueur et repart au bout de 1 h 30."
+    },
+    {
+     "t": "materiaux",
+     "titre": "Viens à plusieurs",
+     "items": [
+      [
+       "minecraft:player_head",
+       4
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "Il attrape et il lance. Plus il y a de joueurs en ligne, plus il a de vie : 400 points, et 50 de plus par joueur."
+    },
+    {
+     "t": "materiaux",
+     "titre": "Ce que tu gagnes",
+     "items": [
+      [
+       "atheria:bon_caf",
+       60
+      ],
+      [
+       "minecraft:chest",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "texte": "60 bons à partager. Si tu as fait 10 % des dégâts, tu choisis aussi 1 objet et tu reçois un trophée daté. Le coup final seul ne suffit pas."
+    },
+    {
+     "t": "astuce",
+     "texte": "Les petits, c'est autre chose : ils s'appellent « Brute » et « Brute ailée », et tu en croises tous les jours."
     }
    ]
   },
@@ -4568,6 +5669,15 @@
     {
      "t": "titre",
      "texte": "Ta première machine"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "create",
+       "Roue à eau, axes, presse"
+      ]
+     ]
     },
     {
      "t": "p",
@@ -4638,6 +5748,15 @@
      "texte": "Que faire maintenant ?"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "e_quetes",
+       "Le livre de quêtes"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "Le livre de quêtes propose la suite logique, étape par étape, avec des récompenses. Le carnet signé « R. » et les archives trouvées racontent ce qui s'est passé."
     }
@@ -4654,6 +5773,19 @@
     {
      "t": "titre",
      "texte": "Carnet et archives"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "e_carnet",
+       "Icône Carnet"
+      ],
+      [
+       "e_parcours",
+       "Onglet Mon parcours"
+      ]
+     ]
     },
     {
      "t": "p",
@@ -4677,6 +5809,15 @@
     {
      "t": "titre",
      "texte": "Se parler, se retrouver"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "e_salon",
+       "Icône Radio, onglet Salons"
+      ]
+     ]
     },
     {
      "t": "touches",
@@ -4704,6 +5845,15 @@
     {
      "t": "titre",
      "texte": "La voix"
+    },
+    {
+     "t": "vues",
+     "l": [
+      [
+       "e_salon",
+       "Icône Radio, onglet Salons"
+      ]
+     ]
     },
     {
      "t": "p",
@@ -4751,6 +5901,15 @@
      "texte": "Protéger sa base"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "defense",
+       "Caméra, tourelle et alarme"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "Voir le chapitre Ta base : il explique comment la faire grandir et la fermer aux autres joueurs."
     },
@@ -4759,10 +5918,2357 @@
      "texte": "Relever un allié"
     },
     {
+     "t": "vues",
+     "l": [
+      [
+       "terre",
+       "Bandage en main, clic droit sur lui"
+      ]
+     ]
+    },
+    {
      "t": "p",
      "texte": "Voir le chapitre Soins. Porte toujours un bandage sur toi : il sert aussi à relever un camarade à terre."
     }
    ]
+  },
+  {
+   "id": "pas",
+   "titre": "Pas à pas",
+   "icone": "minecraft:spyglass",
+   "resume": [
+    {
+     "t": "p",
+     "texte": "Clique un objet pour voir sa recette. Une étape se coche quand tu as l'objet."
+    },
+    {
+     "t": "astuce",
+     "texte": "Dans ton inventaire : souris sur un objet, puis F4. Son pas à pas s'ouvre."
+    },
+    {
+     "t": "titre",
+     "texte": "Survivre"
+    },
+    {
+     "t": "tuiles",
+     "pages": [
+      "pas_eau",
+      "pas_soin",
+      "pas_relever",
+      "pas_masque",
+      "pas_cuisine",
+      "pas_sac",
+      "pas_nuit",
+      "pas_organoide"
+     ]
+    },
+    {
+     "t": "titre",
+     "texte": "Ta base"
+    },
+    {
+     "t": "tuiles",
+     "pages": [
+      "pas_base",
+      "pas_defendre",
+      "pas_siege"
+     ]
+    },
+    {
+     "t": "titre",
+     "texte": "Fabriquer"
+    },
+    {
+     "t": "tuiles",
+     "pages": [
+      "pas_metal",
+      "pas_machine",
+      "pas_arme"
+     ]
+    },
+    {
+     "t": "titre",
+     "texte": "Rouler et voler"
+    },
+    {
+     "t": "tuiles",
+     "pages": [
+      "pas_vehicule",
+      "pas_epave",
+      "pas_essence",
+      "pas_avion"
+     ]
+    },
+    {
+     "t": "titre",
+     "texte": "Les dinosaures"
+    },
+    {
+     "t": "tuiles",
+     "pages": [
+      "pas_dinosaure",
+      "pas_mammouth",
+      "pas_apprivoiser",
+      "pas_fossile"
+     ]
+    },
+    {
+     "t": "titre",
+     "texte": "Avec les autres"
+    },
+    {
+     "t": "tuiles",
+     "pages": [
+      "pas_avantposte",
+      "pas_caisse",
+      "pas_coffre",
+      "pas_vendre",
+      "pas_guerre",
+      "pas_competence"
+     ]
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_eau",
+   "titre": "Boire de l'eau propre",
+   "icone": "thirst:terracotta_water_bowl",
+   "sujets": [
+    "thirst:terracotta_water_bowl",
+    "thirst:terracotta_bowl",
+    "thirst:clay_bowl",
+    "minecraft:campfire",
+    "thirst:sand_filter"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "minecraft:glass_bottle",
+     "titre": "Prends un récipient",
+     "texte": "Une fiole, un seau, une gourde ou un bol en terre cuite.",
+     "items": [
+      [
+       "minecraft:glass_bottle",
+       1
+      ],
+      [
+       "minecraft:bucket",
+       1
+      ],
+      [
+       "thirst:terracotta_bowl",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:water_bucket",
+     "titre": "Remplis-le",
+     "texte": "Clic droit dans l'eau. Goutte brune barrée : elle est sale, elle rend malade.",
+     "vue": "eau"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:campfire",
+     "titre": "Pose un feu de camp",
+     "texte": "Un four marche aussi.",
+     "recette": "minecraft:campfire",
+     "fait": [
+      "minecraft:campfire"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "thirst:terracotta_water_bowl",
+     "titre": "Fais bouillir",
+     "texte": "Récipient plein en main, clic droit sur le feu. 15 s plus tard, l'eau saute du feu : ramasse-la."
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:potion",
+     "titre": "Bois",
+     "texte": "Goutte bleue : elle est propre. Garde-en toujours une sur toi."
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_soin",
+   "titre": "Soigner une blessure",
+   "icone": "firstaid:bandage",
+   "sujets": [
+    "firstaid:bandage",
+    "firstaid:plaster",
+    "firstaid:morphine",
+    "firstaid:painkillers",
+    "firstaid:adrenaline_injector",
+    "atheria:trousse_soins"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "firstaid:plaster",
+     "titre": "Aie un pansement sur toi",
+     "texte": "Le moins cher : 1 ficelle et 1 laine en donnent 4.",
+     "recette": "firstaid:plaster",
+     "fait": [
+      "firstaid:plaster",
+      "firstaid:bandage"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:player_head",
+     "titre": "Ouvre tes blessures",
+     "texte": "Touche [[keybinds.show_wounds]]. Le plus rouge, c'est le plus grave. Tête et torse d'abord : à 0, tu tombes.",
+     "vue": "e_blessures"
+    },
+    {
+     "t": "pas",
+     "icone": "firstaid:bandage",
+     "titre": "Clique la partie à soigner",
+     "texte": "Ton pansement vient tout seul en main. Maintiens [[key.use]] 2 s."
+    },
+    {
+     "t": "pas",
+     "icone": "firstaid:painkillers",
+     "titre": "Calme la douleur",
+     "texte": "Morphine et antidouleurs t'aident à bouger. Ils ne referment rien."
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:red_bed",
+     "titre": "Dors",
+     "texte": "La nuit ne passe pas, mais ton corps se soigne.",
+     "vue": "lit"
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_relever",
+   "titre": "Relever un ami à terre",
+   "icone": "firstaid:defibrillator",
+   "sujets": [
+    "firstaid:defibrillator"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "firstaid:bandage",
+     "titre": "Prends un bandage en main",
+     "texte": "Un pansement ou un défibrillateur marchent aussi.",
+     "items": [
+      [
+       "firstaid:bandage",
+       1
+      ],
+      [
+       "firstaid:plaster",
+       1
+      ],
+      [
+       "firstaid:defibrillator",
+       1
+      ]
+     ],
+     "fait": [
+      "firstaid:bandage",
+      "firstaid:plaster",
+      "firstaid:defibrillator"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:player_head",
+     "titre": "Maintiens le clic droit sur lui",
+     "texte": "Reste à côté jusqu'au bout. Il se relève.",
+     "vue": "terre"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:leather_boots",
+     "titre": "Trop dangereux ici ?",
+     "texte": "Accroupi, main vide, clic droit sur lui : tu le portes sur ton dos. Accroupis-toi 1 s et demie pour le poser."
+    },
+    {
+     "t": "pas",
+     "icone": "firstaid:defibrillator",
+     "titre": "Et si c'est toi, tout seul ?",
+     "texte": "Rampe : sans infecté à 16 blocs ni agresseur à 48, tu te relèves en 16 s. Défibrillateur en main : 3 s.",
+     "recette": "firstaid:defibrillator"
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_masque",
+   "titre": "Entrer dans l'air toxique",
+   "icone": "atheria:masque_artisanal",
+   "sujets": [
+    "atheria:masque_artisanal",
+    "atheria:filtre"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "atheria:masque_artisanal",
+     "titre": "Fabrique un masque",
+     "texte": "Garde-le dans ton sac, il marche tout seul. Un vrai masque à gaz se porte sur la tête.",
+     "recette": "atheria:masque_artisanal",
+     "fait": [
+      "atheria:masque_artisanal"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "atheria:filtre",
+     "titre": "Fabrique des filtres",
+     "texte": "1 filtre tient 3 min sur ce masque, 8 min sur un vrai.",
+     "recette": "atheria:filtre",
+     "fait": [
+      "atheria:filtre"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:mycelium",
+     "titre": "Entre",
+     "texte": "Brume épaisse et sol violet : l'air blesse après 8 s. Le masque prend le filtre suivant tout seul.",
+     "vue": "toxique"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:clock",
+     "titre": "Écoute ton souffle",
+     "texte": "Il devient lourd : il reste moins d'un quart de filtre. Ressors."
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_cuisine",
+   "titre": "Cuisiner de bons plats",
+   "icone": "farmersdelight:cooking_pot",
+   "sujets": [
+    "farmersdelight:cooking_pot",
+    "farmersdelight:stove",
+    "farmersdelight:cutting_board",
+    "farmersdelight:flint_knife",
+    "farmersdelight:iron_knife",
+    "farmersdelight:skillet"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "farmersdelight:flint_knife",
+     "titre": "Fabrique un couteau",
+     "texte": "Sur les hautes herbes, il donne de la paille.",
+     "recette": "farmersdelight:flint_knife",
+     "fait": [
+      "farmersdelight:flint_knife",
+      "farmersdelight:iron_knife"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "farmersdelight:cutting_board",
+     "titre": "Pose une planche à découper",
+     "texte": "Aliment dessus, puis clic droit avec le couteau.",
+     "recette": "farmersdelight:cutting_board",
+     "fait": [
+      "farmersdelight:cutting_board"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "farmersdelight:cooking_pot",
+     "titre": "Pose une marmite sur un feu",
+     "texte": "Feu de camp ou cuisinière dessous, sinon elle reste froide.",
+     "recette": "farmersdelight:cooking_pot",
+     "fait": [
+      "farmersdelight:cooking_pot"
+     ],
+     "vue": "cuisine"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:bowl",
+     "titre": "Mets les ingrédients",
+     "texte": "Le livre vert de la marmite montre tous les plats. Mets un bol en bas pour les soupes."
+    },
+    {
+     "t": "pas",
+     "icone": "farmersdelight:beef_stew",
+     "titre": "Varie tes repas",
+     "texte": "Avec 5 aliments différents parmi les 8 derniers, tu as faim 15 % moins vite."
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_sac",
+   "titre": "Avoir un plus grand sac",
+   "icone": "sophisticatedbackpacks:backpack",
+   "sujets": [
+    "sophisticatedbackpacks:backpack",
+    "sophisticatedbackpacks:copper_backpack",
+    "sophisticatedbackpacks:iron_backpack",
+    "sophisticatedbackpacks:gold_backpack",
+    "sophisticatedbackpacks:diamond_backpack",
+    "sophisticatedbackpacks:upgrade_base",
+    "sophisticatedbackpacks:pickup_upgrade"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "sophisticatedbackpacks:backpack",
+     "titre": "Fabrique le premier",
+     "texte": "Tu en reçois un au début. Sinon, à la table de craft.",
+     "recette": "sophisticatedbackpacks:backpack",
+     "fait": [
+      "sophisticatedbackpacks:backpack",
+      "sophisticatedbackpacks:copper_backpack",
+      "sophisticatedbackpacks:iron_backpack",
+      "sophisticatedbackpacks:gold_backpack",
+      "sophisticatedbackpacks:diamond_backpack"
+     ],
+     "vue": "sacporte"
+    },
+    {
+     "t": "pas",
+     "icone": "sophisticatedbackpacks:copper_backpack",
+     "titre": "Passe-le au cuivre",
+     "texte": "Mets ton sac plein dans la recette : rien ne se perd.",
+     "recette": "sophisticatedbackpacks:copper_backpack",
+     "fait": [
+      "sophisticatedbackpacks:copper_backpack",
+      "sophisticatedbackpacks:iron_backpack",
+      "sophisticatedbackpacks:gold_backpack",
+      "sophisticatedbackpacks:diamond_backpack"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "sophisticatedbackpacks:iron_backpack",
+     "titre": "Puis au fer",
+     "texte": "Encore plus de place, et plus d'améliorations.",
+     "recette": "sophisticatedbackpacks:iron_backpack",
+     "fait": [
+      "sophisticatedbackpacks:iron_backpack",
+      "sophisticatedbackpacks:gold_backpack",
+      "sophisticatedbackpacks:diamond_backpack"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "sophisticatedbackpacks:gold_backpack",
+     "titre": "Puis à l'or",
+     "texte": "8 lingots autour du sac en fer. Ou chez Eniy, dès le stade 2.",
+     "recette": "sophisticatedbackpacks:gold_backpack",
+     "fait": [
+      "sophisticatedbackpacks:gold_backpack",
+      "sophisticatedbackpacks:diamond_backpack"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "sophisticatedbackpacks:diamond_backpack",
+     "titre": "Et au diamant",
+     "texte": "Le plus grand que tu peux fabriquer.",
+     "recette": "sophisticatedbackpacks:diamond_backpack",
+     "fait": [
+      "sophisticatedbackpacks:diamond_backpack"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "sophisticatedbackpacks:pickup_upgrade",
+     "titre": "Ajoute une amélioration",
+     "texte": "Ouvre le sac et pose-la dans l'onglet de gauche. Celle-ci ramasse tout à ta place.",
+     "recette": "sophisticatedbackpacks:pickup_upgrade",
+     "vue": "e_sac"
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_nuit",
+   "titre": "Voir dans le noir",
+   "icone": "flashlight:flashlight",
+   "sujets": [
+    "flashlight:flashlight",
+    "flashlight:battery",
+    "fracturepoint:simple_nvg_goggles",
+    "fracturepoint:nvg_goggles",
+    "fracturepoint:nvg_battery"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "flashlight:battery",
+     "titre": "Fabrique des piles",
+     "texte": "1 fabrication en donne 4.",
+     "recette": "flashlight:battery",
+     "fait": [
+      "flashlight:battery"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "flashlight:flashlight",
+     "titre": "Fabrique une lampe torche",
+     "texte": "Elle ne fait jamais exploser le gaz des mines, une torche si.",
+     "recette": "flashlight:flashlight",
+     "fait": [
+      "flashlight:flashlight"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "flashlight:flashlight",
+     "titre": "Fixe-la sur ton arme",
+     "texte": "Arme en main, touche [[key.tacz.refit.desc]], case du laser.",
+     "vue": "e_refit"
+    },
+    {
+     "t": "pas",
+     "icone": "fracturepoint:simple_nvg_goggles",
+     "titre": "Plus tard : la vision nocturne",
+     "texte": "Eniy en vend quand ton stade monte. Sur la tête, touche [[key.warborn.toggle_special_vision]].",
+     "items": [
+      [
+       "fracturepoint:simple_nvg_goggles",
+       1
+      ],
+      [
+       "fracturepoint:nvg_battery",
+       1
+      ]
+     ],
+     "ou": [
+      2526,
+      -3112,
+      "Eniy, à Longoni"
+     ],
+     "fait": [
+      "fracturepoint:simple_nvg_goggles",
+      "fracturepoint:nvg_goggles"
+     ],
+     "vue": "eniy"
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_organoide",
+   "titre": "Trouver un organoïde",
+   "icone": "spore:organoid_membrane",
+   "sujets": [
+    "spore:organoid_membrane",
+    "spore:plated_muscle",
+    "spore:outpost_watcher"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "minecraft:iron_bars",
+     "titre": "Cherche une prison infectée",
+     "texte": "Un grand carré de pierre sombre, plus haut que les arbres, des barreaux aux fenêtres, du lierre et des champignons sur les murs. Il y en a 15 sur l'île.",
+     "vue": "prison"
+    },
+    {
+     "t": "pas",
+     "icone": "spore:outpost_watcher",
+     "titre": "Repère la sentinelle sur le toit",
+     "texte": "Elle est au milieu de la chair rouge : c'est elle qui appelle les organoïdes.",
+     "vue": "sentinelle"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:clock",
+     "titre": "Attends à moins de 50 blocs",
+     "texte": "À pied, les pieds au sol. En 1 ou 2 min, il sort de terre tout près de toi."
+    },
+    {
+     "t": "pas",
+     "icone": "tacz:modern_kinetic_gun{tacz:glock_17}",
+     "titre": "Abats-le",
+     "texte": "Umarmer ou Usurpateur : 60 à 70 points de vie et une armure. Recule dès qu'il sort."
+    },
+    {
+     "t": "pas",
+     "icone": "spore:organoid_membrane",
+     "titre": "Ramasse la membrane",
+     "texte": "8 fois sur 10, il en laisse 1 à 4. Elle sert au muscle dense.",
+     "recette": "spore:plated_muscle",
+     "fait": [
+      "spore:organoid_membrane"
+     ]
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_base",
+   "titre": "Faire sa base",
+   "icone": "minecraft:red_bed",
+   "sujets": [
+    "minecraft:red_bed",
+    "minecraft:white_bed",
+    "minecraft:black_bed",
+    "minecraft:blue_bed",
+    "minecraft:green_bed",
+    "minecraft:yellow_bed"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "minecraft:red_bed",
+     "titre": "Dors dans un lit",
+     "texte": "C'est tout : 48 blocs sur 48 sont à toi, du ciel au sous-sol.",
+     "recette": "minecraft:red_bed"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:oak_door",
+     "titre": "Ferme la pièce",
+     "texte": "Une porte entre la rue et ton lit : les infectés restent dehors, et ta base monte plus vite.",
+     "recette": "minecraft:oak_door"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:furnace",
+     "titre": "Mets un peu de tout",
+     "texte": "Coffres, four, établi, torches, cultures : les premiers comptent le plus.",
+     "items": [
+      [
+       "minecraft:chest",
+       1
+      ],
+      [
+       "minecraft:furnace",
+       1
+      ],
+      [
+       "minecraft:crafting_table",
+       1
+      ],
+      [
+       "minecraft:torch",
+       1
+      ],
+      [
+       "minecraft:flower_pot",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:bell",
+     "titre": "Suis « À faire maintenant »",
+     "texte": "Icône Alliance de l'inventaire, onglet Ma base : il dit quoi ajouter, et « Montre-moi » te montre où."
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:cooked_beef",
+     "titre": "Niveau 8 : Campement",
+     "texte": "Moins faim, et ta vie remonte toute seule chez toi."
+    },
+    {
+     "t": "pas",
+     "icone": "atheria:bidon_essence",
+     "titre": "Niveau 20 : Refuge",
+     "texte": "Range 1 bidon d'essence dans un coffre tous les 4 jours. Le premier est offert.",
+     "items": [
+      [
+       "atheria:bidon_essence",
+       1
+      ]
+     ]
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_defendre",
+   "titre": "Piéger et surveiller sa base",
+   "icone": "securitycraft:security_camera",
+   "sujets": [
+    "atheria:cadenas_1",
+    "atheria:cadenas_2",
+    "atheria:cadenas_3",
+    "securitycraft:security_camera",
+    "securitycraft:keypad_frame",
+    "securitycraft:claymore",
+    "securitycraft:cage_trap",
+    "securitycraft:sentry",
+    "securitycraft:alarm",
+    "securitycraft:panic_button",
+    "securitycraft:laser_block",
+    "securitycraft:electrified_iron_fence"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "atheria:cadenas_1",
+     "titre": "Niveau 1 : un cadenas",
+     "texte": "Clic droit sur un coffre. En guerre, l'ennemi doit le crocheter au lieu de l'ouvrir.",
+     "recette": "atheria:cadenas_1",
+     "fait": [
+      "atheria:cadenas_1",
+      "atheria:cadenas_2",
+      "atheria:cadenas_3"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "securitycraft:security_camera",
+     "titre": "Niveau 10 : une caméra",
+     "texte": "Pose-la au mur. L'écran de surveillance montre ce qu'elle voit.",
+     "recette": "securitycraft:security_camera",
+     "fait": [
+      "securitycraft:security_camera"
+     ],
+     "vue": "defense"
+    },
+    {
+     "t": "pas",
+     "icone": "securitycraft:cage_trap",
+     "titre": "Niveau 25 : des pièges",
+     "texte": "Cage et mine à détecteur. Un joueur n'est touché que si vous êtes en guerre.",
+     "items": [
+      [
+       "securitycraft:cage_trap",
+       1
+      ],
+      [
+       "securitycraft:claymore",
+       1
+      ]
+     ],
+     "fait": [
+      "securitycraft:cage_trap",
+      "securitycraft:claymore"
+     ],
+     "vue": "pieges"
+    },
+    {
+     "t": "pas",
+     "icone": "securitycraft:sentry",
+     "titre": "Niveau 50 : une tourelle",
+     "texte": "Charge-la en balles de 9 mm : elle tire seule sur les infectés, et sur l'ennemi en guerre.",
+     "recette": "securitycraft:sentry",
+     "fait": [
+      "securitycraft:sentry"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:chest",
+     "titre": "Tout voir d'un coup",
+     "texte": "Icône Alliance, onglet Ma base, page Équiper : en vert, tu peux déjà le fabriquer."
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_siege",
+   "titre": "Gagner des bons avec la cloche",
+   "icone": "minecraft:bell",
+   "sujets": [
+    "minecraft:bell"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "minecraft:bell",
+     "titre": "Pose une cloche chez toi",
+     "texte": "Il te faut le niveau 8 : le rang Campement.",
+     "recette": "minecraft:bell",
+     "fait": [
+      "minecraft:bell"
+     ],
+     "vue": "cloche"
+    },
+    {
+     "t": "pas",
+     "icone": "tacz:ammo{tacz:9mm}",
+     "titre": "Prépare-toi",
+     "texte": "Balles, pansements, repas. Chaque vague vient d'un côté différent, plus forte que la dernière."
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:rotten_flesh",
+     "titre": "Sonne-la",
+     "texte": "Clic droit dessus. 3 min par vague. 1 fois par jour."
+    },
+    {
+     "t": "pas",
+     "icone": "atheria:bon_caf",
+     "titre": "Bats ton record",
+     "texte": "Seules les vagues au-dessus de ton record de la semaine paient. Butin à la 5e et à la 10e."
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_metal",
+   "titre": "Du minerai au lingot",
+   "icone": "minecraft:iron_ingot",
+   "sujets": [
+    "minecraft:raw_iron",
+    "minecraft:iron_ingot",
+    "minecraft:raw_copper",
+    "minecraft:copper_ingot",
+    "minecraft:raw_gold",
+    "create:raw_zinc",
+    "create:zinc_ingot",
+    "create:andesite_alloy",
+    "create:brass_ingot",
+    "create:blaze_burner",
+    "create:empty_blaze_burner"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "minecraft:iron_pickaxe",
+     "titre": "Mine",
+     "texte": "Lampe torche, pas de torche en main : le gaz explose. Un pilier tous les 6 blocs, et le plafond tient.",
+     "items": [
+      [
+       "minecraft:iron_pickaxe",
+       1
+      ],
+      [
+       "flashlight:flashlight",
+       1
+      ]
+     ],
+     "vue": "mine"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:raw_iron",
+     "titre": "Cuis le minerai brut",
+     "texte": "Four ou haut fourneau, avec du charbon.",
+     "items": [
+      [
+       "minecraft:raw_iron",
+       1
+      ],
+      [
+       "minecraft:furnace",
+       1
+      ],
+      [
+       "minecraft:coal",
+       1
+      ]
+     ],
+     "fait": [
+      "minecraft:iron_ingot"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "create:andesite_alloy",
+     "titre": "Alliage d'andésite",
+     "texte": "La base de toutes les machines.",
+     "recette": "create:andesite_alloy",
+     "fait": [
+      "create:andesite_alloy"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "create:brass_ingot",
+     "titre": "Laiton",
+     "texte": "Cuivre et zinc dans un bassin, sous un mixeur mécanique, avec un brûleur à blaze allumé dessous.",
+     "items": [
+      [
+       "minecraft:copper_ingot",
+       1
+      ],
+      [
+       "create:zinc_ingot",
+       1
+      ],
+      [
+       "create:basin",
+       1
+      ],
+      [
+       "create:mechanical_mixer",
+       1
+      ],
+      [
+       "create:blaze_burner",
+       1
+      ]
+     ],
+     "fait": [
+      "create:brass_ingot"
+     ]
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_machine",
+   "titre": "Ta première machine",
+   "icone": "create:water_wheel",
+   "sujets": [
+    "create:water_wheel",
+    "create:shaft",
+    "create:cogwheel",
+    "create:large_cogwheel",
+    "create:hand_crank",
+    "create:mechanical_press",
+    "create:andesite_casing",
+    "create:depot",
+    "create:goggles",
+    "create:millstone",
+    "create:encased_fan",
+    "create:iron_sheet"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "create:andesite_alloy",
+     "titre": "Fais de l'alliage d'andésite",
+     "texte": "Prévois-en une vingtaine.",
+     "recette": "create:andesite_alloy",
+     "fait": [
+      "create:andesite_alloy"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "create:water_wheel",
+     "titre": "Pose une roue à eau",
+     "texte": "L'eau doit couler contre elle. Elle tourne : tu as de la force.",
+     "recette": "create:water_wheel",
+     "fait": [
+      "create:water_wheel"
+     ],
+     "vue": "create"
+    },
+    {
+     "t": "pas",
+     "icone": "create:shaft",
+     "titre": "Amène la force",
+     "texte": "Des axes en ligne droite, un engrenage pour tourner.",
+     "items": [
+      [
+       "create:shaft",
+       4
+      ],
+      [
+       "create:cogwheel",
+       2
+      ]
+     ],
+     "fait": [
+      "create:shaft"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "create:andesite_casing",
+     "titre": "Fais un boîtier",
+     "texte": "Alliage en main, clic droit sur une bûche écorcée.",
+     "items": [
+      [
+       "create:andesite_alloy",
+       1
+      ],
+      [
+       "minecraft:stripped_oak_log",
+       1
+      ]
+     ],
+     "fait": [
+      "create:andesite_casing"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "create:mechanical_press",
+     "titre": "Pose une presse",
+     "texte": "2 blocs au-dessus d'un dépôt, reliée à l'axe.",
+     "recette": "create:mechanical_press",
+     "fait": [
+      "create:mechanical_press"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "create:iron_sheet",
+     "titre": "Presse une plaque",
+     "texte": "Un lingot de fer sur le dépôt : la presse descend, la plaque est prête.",
+     "items": [
+      [
+       "create:depot",
+       1
+      ],
+      [
+       "minecraft:iron_ingot",
+       1
+      ]
+     ],
+     "fait": [
+      "create:iron_sheet"
+     ]
+    },
+    {
+     "t": "astuce",
+     "texte": "Ça ne tourne pas ? Lunettes d'ingénieur sur la tête, regarde la roue : elle dit s'il manque de la force."
+    },
+    {
+     "t": "animation",
+     "id": "create:water_wheel",
+     "texte": "Voir la roue à eau en film"
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_arme",
+   "titre": "Fabriquer son arme",
+   "icone": "tacz:gun_smith_table",
+   "sujets": [
+    "tacz:gun_smith_table",
+    "minecraft:gunpowder"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "tacz:gun_smith_table",
+     "titre": "Pose une table d'armurier",
+     "texte": "Armes, balles et accessoires s'y fabriquent.",
+     "recette": "tacz:gun_smith_table",
+     "fait": [
+      "tacz:gun_smith_table"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "tacz:modern_kinetic_gun{tacz:glock_17}",
+     "titre": "Choisis ton arme",
+     "texte": "Inventaire, onglet Armes : compare-les toutes, puis « Fabriquer » montre ce qu'il faut.",
+     "vue": "e_armes"
+    },
+    {
+     "t": "pas",
+     "icone": "tacz:ammo{tacz:9mm}",
+     "titre": "Fabrique ses balles",
+     "texte": "Chaque arme a la sienne : même page, bouton « Balles ».",
+     "items": [
+      [
+       "minecraft:gunpowder",
+       1
+      ],
+      [
+       "minecraft:copper_ingot",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "tacz:attachment{tacz:muzzle_silencer_mirage}",
+     "titre": "Améliore-la",
+     "texte": "Arme en main, touche [[key.tacz.refit.desc]]. Un silencieux attire bien moins d'infectés.",
+     "vue": "e_refit"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:target",
+     "titre": "Recharge et tire",
+     "texte": "[[key.tacz.reload.desc]] pour recharger, [[key.tacz.aim.desc]] pour viser. Change de place après : le bruit attire."
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_vehicule",
+   "titre": "Un véhicule de zéro",
+   "icone": "mts:mts.vehiclebench",
+   "sujets": [
+    "atheria:pieces_vehicule",
+    "atheria:piece_sport",
+    "atheria:piece_course",
+    "mts:mts.vehiclebench",
+    "mts:mts.enginebench",
+    "mts:mts.wheelbench",
+    "mts:mts.seatbench"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "mts:mts.handbook_car",
+     "titre": "Choisis ton modèle",
+     "texte": "Inventaire, icône Véhicules. Commence par le scooter ou le quad. Le vélo sort déjà monté de l'établi.",
+     "vue": "e_vehicules"
+    },
+    {
+     "t": "pas",
+     "icone": "atheria:pieces_vehicule",
+     "titre": "Trouve des pièces détachées",
+     "texte": "Sauf pour un scooter ou un quad. 1 coffre sur 30, les caisses larguées, et Eniy en vend 2 par semaine.",
+     "items": [
+      [
+       "atheria:pieces_vehicule",
+       1
+      ]
+     ],
+     "ou": [
+      2526,
+      -3112,
+      "Eniy, à Longoni"
+     ],
+     "fait": [
+      "atheria:pieces_vehicule"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "mts:mts.vehiclebench",
+     "titre": "Fabrique la carcasse",
+     "texte": "Les établis de Mzé Chébani sont gratuits. Pose la carcasse au sol.",
+     "ou": [
+      2367,
+      -3087,
+      "Les Ateliers de Mzé"
+     ],
+     "vue": "mze"
+    },
+    {
+     "t": "pas",
+     "icone": "mts:mts.enginebench",
+     "titre": "Monte le moteur",
+     "texte": "Établi de moteurs, puis clic droit sur la case verte de la carcasse. Incomplète, elle ne bouge pas.",
+     "vue": "cases"
+    },
+    {
+     "t": "pas",
+     "icone": "mts:mts.wheelbench",
+     "titre": "Monte les roues et les sièges",
+     "texte": "Pareil, chacun dans sa case verte. La plupart des roues demandent des boules de slime : Eniy en vend."
+    },
+    {
+     "t": "pas",
+     "icone": "atheria:bidon_essence",
+     "titre": "Fais le plein",
+     "texte": "Bidon en main, clic droit sur le véhicule.",
+     "items": [
+      [
+       "atheria:bidon_essence",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "mts:mts.key",
+     "titre": "Ferme-le à clé",
+     "texte": "Clé en main, clic droit sur la portière : toi seul montes.",
+     "recette": "mts:mts.key",
+     "vue": "vehicule"
+    },
+    {
+     "t": "animation",
+     "id": "commande:vehicules",
+     "texte": "Ouvrir l'écran Véhicules"
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_epave",
+   "titre": "Remettre une épave en route",
+   "icone": "mts:mts.partscanner",
+   "sujets": [
+    "mts:mts.partscanner",
+    "mts:mtsofficialpack.repairkit"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "minecraft:spyglass",
+     "titre": "Regarde l'épave",
+     "texte": "Moteur, roues, sièges : il lui en manque souvent.",
+     "vue": "carcasse"
+    },
+    {
+     "t": "pas",
+     "icone": "mts:mts.partscanner",
+     "titre": "Vérifie la taille",
+     "texte": "Scanner en main, il montre ce qui manque et ce qui va. Case rouge : bon type, mauvaise taille.",
+     "recette": "mts:mts.partscanner",
+     "fait": [
+      "mts:mts.partscanner"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "mts:mts.enginebench",
+     "titre": "Fabrique la pièce",
+     "texte": "Aux Ateliers de Longoni, sans rien payer pour l'établi.",
+     "ou": [
+      2367,
+      -3087,
+      "Les Ateliers de Mzé"
+     ],
+     "vue": "longoni"
+    },
+    {
+     "t": "pas",
+     "icone": "mts:mts.wrench",
+     "titre": "Pose-la",
+     "texte": "Pièce en main, clic droit sur la case verte.",
+     "vue": "cases"
+    },
+    {
+     "t": "pas",
+     "icone": "mts:mtsofficialpack.repairkit",
+     "titre": "Répare la carrosserie",
+     "texte": "Kit de réparation ou pièces détachées en main, à côté du véhicule.",
+     "recette": "mts:mtsofficialpack.repairkit"
+    },
+    {
+     "t": "pas",
+     "icone": "atheria:bidon_essence",
+     "titre": "Fais le plein et pars",
+     "texte": "Vide un bidon dedans, puis clic droit sur la portière, main vide.",
+     "items": [
+      [
+       "atheria:bidon_essence",
+       1
+      ]
+     ],
+     "vue": "vehicule"
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_essence",
+   "titre": "Trouver de l'essence",
+   "icone": "atheria:bidon_essence",
+   "sujets": [
+    "atheria:bidon_essence",
+    "atheria:kit_siphon",
+    "atheria:reservoir_epave",
+    "mts:mts.jerrycan"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "atheria:kit_siphon",
+     "titre": "Fabrique un kit de siphonnage",
+     "texte": "Il s'use, mais il sert longtemps.",
+     "recette": "atheria:kit_siphon",
+     "fait": [
+      "atheria:kit_siphon"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "atheria:reservoir_epave",
+     "titre": "Siphonne les voitures",
+     "texte": "Clic droit sur la plaque sombre d'une voiture abandonnée : 1 bidon, 7 fois sur 10. Ça fait du bruit.",
+     "vue": "reservoir"
+    },
+    {
+     "t": "pas",
+     "icone": "mts:mts.fuelpump",
+     "titre": "Passe aux stations-service",
+     "texte": "Les pompes sont remplies chaque lundi, au hasard. Clic droit main vide, véhicule à côté."
+    },
+    {
+     "t": "pas",
+     "icone": "atheria:bidon_essence",
+     "titre": "Ou achète-en",
+     "texte": "Eniy en vend. 1 coffre sur 15 en cache aussi.",
+     "ou": [
+      2526,
+      -3112,
+      "Eniy, à Longoni"
+     ],
+     "fait": [
+      "atheria:bidon_essence"
+     ],
+     "vue": "eniy"
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_avion",
+   "titre": "Construire un avion ou un hélicoptère",
+   "icone": "mts:mts.handbook_plane",
+   "sujets": [
+    "atheria:piece_aerienne",
+    "atheria:turbine_aerienne",
+    "atheria:rotor_aerien",
+    "atheria:electronique_vol",
+    "atheria:blindage_aerien",
+    "atheria:bidon_kerosene",
+    "atheria:chantier_aerien_1",
+    "atheria:plan_avion_civil",
+    "atheria:plan_helico_guerre",
+    "atheria:plan_appareil_ancien"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "atheria:plan_avion_civil",
+     "titre": "Vole le plan",
+     "texte": "1 mallette par semaine, dans un lieu dangereux annoncé à la radio. 45 s pour l'ouvrir. Clic droit : toute l'alliance l'apprend.",
+     "fait": [
+      "atheria:plan_avion_civil",
+      "atheria:plan_helico_guerre",
+      "atheria:plan_appareil_ancien"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "atheria:piece_aerienne",
+     "titre": "Trouve des pièces d'aéronef",
+     "texte": "Caisses rouges et lieux les plus dangereux. Il t'en faut 10 pour un appareil civil, 18 pour un de guerre.",
+     "items": [
+      [
+       "atheria:piece_aerienne",
+       10
+      ]
+     ],
+     "fait": [
+      "atheria:piece_aerienne"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "atheria:turbine_aerienne",
+     "titre": "Fabrique la turbine",
+     "texte": "10 min sur place, à Handréma : venez à plusieurs.",
+     "items": [
+      [
+       "atheria:piece_aerienne",
+       6
+      ],
+      [
+       "atheria:pieces_vehicule",
+       16
+      ],
+      [
+       "create:precision_mechanism",
+       4
+      ],
+      [
+       "atheria:bon_caf",
+       80
+      ]
+     ],
+     "ou": [
+      1572,
+      2686,
+      "Banc de turbines"
+     ],
+     "fait": [
+      "atheria:turbine_aerienne"
+     ],
+     "vue": "turbine"
+    },
+    {
+     "t": "pas",
+     "icone": "atheria:electronique_vol",
+     "titre": "Fabrique l'électronique",
+     "texte": "Au sommet du mont Bénara.",
+     "items": [
+      [
+       "atheria:piece_aerienne",
+       4
+      ],
+      [
+       "create:electron_tube",
+       24
+      ],
+      [
+       "atheria:batterie",
+       4
+      ],
+      [
+       "atheria:bon_caf",
+       80
+      ]
+     ],
+     "ou": [
+      238,
+      1458,
+      "Banc d'électronique"
+     ],
+     "fait": [
+      "atheria:electronique_vol"
+     ],
+     "vue": "electronique"
+    },
+    {
+     "t": "pas",
+     "icone": "atheria:rotor_aerien",
+     "titre": "Appareil de guerre : le rotor",
+     "texte": "Aux ruines du camp de la RN1. Pas besoin pour un appareil civil.",
+     "items": [
+      [
+       "atheria:piece_aerienne",
+       4
+      ],
+      [
+       "create:brass_ingot",
+       32
+      ],
+      [
+       "create:sturdy_sheet",
+       8
+      ],
+      [
+       "atheria:bon_caf",
+       80
+      ]
+     ],
+     "ou": [
+      1031,
+      -80,
+      "Banc de rotors"
+     ],
+     "fait": [
+      "atheria:rotor_aerien"
+     ],
+     "vue": "rotor"
+    },
+    {
+     "t": "pas",
+     "icone": "atheria:blindage_aerien",
+     "titre": "Appareil de guerre : le blindage",
+     "texte": "Au bunker du relais. Pas besoin pour un appareil civil.",
+     "items": [
+      [
+       "atheria:piece_aerienne",
+       4
+      ],
+      [
+       "create:sturdy_sheet",
+       24
+      ],
+      [
+       "minecraft:iron_block",
+       16
+      ],
+      [
+       "atheria:bon_caf",
+       80
+      ]
+     ],
+     "ou": [
+      -3702,
+      1076,
+      "Presse à blindage"
+     ],
+     "fait": [
+      "atheria:blindage_aerien"
+     ],
+     "vue": "presse"
+    },
+    {
+     "t": "pas",
+     "icone": "atheria:chantier_aerien_1",
+     "titre": "Pose le berceau",
+     "texte": "Dans ta base, rang Refuge, à ciel ouvert. 24 h pour un civil, 72 h pour un de guerre. Passe chaque jour.",
+     "recette": "atheria:chantier_aerien_1",
+     "fait": [
+      "atheria:chantier_aerien_1"
+     ],
+     "vue": "berceau"
+    },
+    {
+     "t": "pas",
+     "icone": "atheria:bidon_kerosene",
+     "titre": "Fais du kérosène",
+     "texte": "3 bidons d'essence donnent 1 bidon. 4 bidons : le plein, 20 min de vol.",
+     "items": [
+      [
+       "atheria:bidon_essence",
+       12
+      ]
+     ],
+     "ou": [
+      790,
+      3780,
+      "Raffinerie de Chirongui"
+     ],
+     "fait": [
+      "atheria:bidon_kerosene"
+     ],
+     "vue": "raffinerie"
+    },
+    {
+     "t": "astuce",
+     "texte": "Pour savoir où en est ton alliance : icône Carnet, onglet Mon parcours, case « Appareils volants »."
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_dinosaure",
+   "titre": "Un dinosaure de zéro",
+   "icone": "jurassicreborn:hatched_egg/egg_velociraptor",
+   "sujets": [
+    "jurassicreborn:amber_mosquito",
+    "jurassicreborn:storage_disc",
+    "jurassicreborn:dna_digitizer",
+    "jurassicreborn:dna_assembler",
+    "jurassicreborn:dna_processor",
+    "jurassicreborn:egg_processor",
+    "jurassicreborn:incubator",
+    "jurassicreborn:enzyme",
+    "jurassicreborn:advanced_enzyme",
+    "jurassicreborn:empty_vial",
+    "jurassicreborn:empty_syringe",
+    "jurassicreborn:peat_moss",
+    "jurassicreborn:peat",
+    "jurassicreborn:growth_serum",
+    "jurassicreborn:dna_storage",
+    "jurassicreborn:basic_circuit",
+    "jurassicreborn:advanced_circuit",
+    "jurassicreborn:laser",
+    "jurassicreborn:computer_screen",
+    "jurassicreborn:keyboard",
+    "jurassicreborn:disc_reader",
+    "jurassicreborn:dna_analyzer",
+    "jurassicreborn:egg/egg_velociraptor",
+    "jurassicreborn:egg/egg_triceratops",
+    "jurassicreborn:egg/egg_tyrannosaurus",
+    "jurassicreborn:egg/egg_gallimimus",
+    "jurassicreborn:egg/egg_parasaurolophus",
+    "jurassicreborn:egg/egg_stegosaurus",
+    "jurassicreborn:egg/egg_ankylosaurus",
+    "jurassicreborn:egg/egg_brachiosaurus",
+    "jurassicreborn:egg/egg_carnotaurus",
+    "jurassicreborn:egg/egg_allosaurus",
+    "jurassicreborn:egg/egg_baryonyx",
+    "jurassicreborn:egg/egg_spinosaurus",
+    "jurassicreborn:egg/egg_dilophosaurus",
+    "jurassicreborn:hatched_egg/egg_velociraptor",
+    "jurassicreborn:hatched_egg/egg_triceratops",
+    "jurassicreborn:hatched_egg/egg_tyrannosaurus",
+    "jurassicreborn:hatched_egg/egg_gallimimus",
+    "jurassicreborn:hatched_egg/egg_parasaurolophus",
+    "jurassicreborn:hatched_egg/egg_stegosaurus",
+    "jurassicreborn:hatched_egg/egg_ankylosaurus",
+    "jurassicreborn:hatched_egg/egg_brachiosaurus",
+    "jurassicreborn:hatched_egg/egg_carnotaurus",
+    "jurassicreborn:hatched_egg/egg_allosaurus",
+    "jurassicreborn:hatched_egg/egg_baryonyx",
+    "jurassicreborn:hatched_egg/egg_spinosaurus",
+    "jurassicreborn:hatched_egg/egg_dilophosaurus",
+    "jurassicreborn:dna/dna_velociraptor",
+    "jurassicreborn:dna/dna_triceratops",
+    "jurassicreborn:dna/dna_tyrannosaurus",
+    "jurassicreborn:dna/dna_gallimimus",
+    "jurassicreborn:dna/dna_parasaurolophus",
+    "jurassicreborn:dna/dna_stegosaurus",
+    "jurassicreborn:dna/dna_ankylosaurus",
+    "jurassicreborn:dna/dna_brachiosaurus",
+    "jurassicreborn:dna/dna_carnotaurus",
+    "jurassicreborn:dna/dna_allosaurus",
+    "jurassicreborn:dna/dna_baryonyx",
+    "jurassicreborn:dna/dna_spinosaurus",
+    "jurassicreborn:dna/dna_dilophosaurus"
+   ],
+   "resume": [
+    {
+     "t": "p",
+     "texte": "Aucune machine ne demande d'électricité. Tu choisis l'espèce et le sexe. Tu veux juste un dinosaure ? En apprivoiser un est bien plus rapide."
+    },
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:amber_mosquito",
+     "titre": "Trouve de l'ADN",
+     "texte": "Le plus simple : la viande crue d'un dinosaure sauvage, abattu éveillé et hors du parc de Zamani. Endormi, c'est du braconnage : ta tête est mise à prix. Sinon l'ambre à moustique, à miner très profond, vers Y -40.",
+     "items": [
+      [
+       "jurassicreborn:meat/meat_velociraptor",
+       1
+      ],
+      [
+       "jurassicreborn:amber_mosquito",
+       1
+      ]
+     ],
+     "fait": [
+      "jurassicreborn:amber_mosquito",
+      "jurassicreborn:meat/meat_velociraptor",
+      "jurassicreborn:meat/meat_triceratops",
+      "jurassicreborn:meat/meat_tyrannosaurus",
+      "jurassicreborn:meat/meat_gallimimus",
+      "jurassicreborn:meat/meat_parasaurolophus",
+      "jurassicreborn:meat/meat_stegosaurus",
+      "jurassicreborn:meat/meat_ankylosaurus",
+      "jurassicreborn:meat/meat_brachiosaurus",
+      "jurassicreborn:meat/meat_carnotaurus",
+      "jurassicreborn:meat/meat_allosaurus",
+      "jurassicreborn:meat/meat_baryonyx",
+      "jurassicreborn:meat/meat_spinosaurus",
+      "jurassicreborn:meat/meat_dilophosaurus"
+     ],
+     "vue": "ambre"
+    },
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:storage_disc",
+     "titre": "Fais 1 disque de stockage",
+     "texte": "Il garde l'ADN. Laisse-le vierge pour l'instant.",
+     "recette": "jurassicreborn:storage_disc",
+     "fait": [
+      "jurassicreborn:storage_disc"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:dna_digitizer",
+     "titre": "Numériseur : l'ADN sur le disque",
+     "texte": "Viande ou ambre à gauche, tissus mous au milieu, plus le disque vierge. 10 s. La viande donne 100 % d'un coup.",
+     "recette": "jurassicreborn:dna_digitizer",
+     "fait": [
+      "jurassicreborn:dna_digitizer"
+     ],
+     "vue": "numeriseur"
+    },
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:dna_assembler",
+     "titre": "Moins de 100 % ? L'assembleur",
+     "texte": "Mets 2 disques de la même espèce : leurs pourcentages s'ajoutent. 20 s. Déjà à 100 % ? Saute cette étape.",
+     "recette": "jurassicreborn:dna_assembler",
+     "fait": [
+      "jurassicreborn:dna_assembler"
+     ],
+     "vue": "assembleur"
+    },
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:enzyme",
+     "titre": "Prépare la suite avant",
+     "texte": "La fiole d'ADN ne tient que 5 min. Aie tout ça sur toi d'abord.",
+     "items": [
+      [
+       "jurassicreborn:enzyme",
+       4
+      ],
+      [
+       "jurassicreborn:empty_vial",
+       4
+      ],
+      [
+       "jurassicreborn:empty_syringe",
+       1
+      ],
+      [
+       "minecraft:egg",
+       1
+      ],
+      [
+       "jurassicreborn:peat_moss",
+       1
+      ]
+     ],
+     "fait": [
+      "jurassicreborn:enzyme"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:dna_processor",
+     "titre": "Processeur : une fiole d'ADN",
+     "texte": "Donne-lui le disque à 100 %, choisis l'espèce, puis enzyme et fiole vide. Il rate 1 fois sur 2 : recommence.",
+     "recette": "jurassicreborn:dna_processor",
+     "fait": [
+      "jurassicreborn:dna_processor",
+      "jurassicreborn:dna/dna_velociraptor",
+      "jurassicreborn:dna/dna_triceratops",
+      "jurassicreborn:dna/dna_tyrannosaurus",
+      "jurassicreborn:dna/dna_gallimimus",
+      "jurassicreborn:dna/dna_parasaurolophus",
+      "jurassicreborn:dna/dna_stegosaurus",
+      "jurassicreborn:dna/dna_ankylosaurus",
+      "jurassicreborn:dna/dna_brachiosaurus",
+      "jurassicreborn:dna/dna_carnotaurus",
+      "jurassicreborn:dna/dna_allosaurus",
+      "jurassicreborn:dna/dna_baryonyx",
+      "jurassicreborn:dna/dna_spinosaurus",
+      "jurassicreborn:dna/dna_dilophosaurus"
+     ],
+     "vue": "processeur"
+    },
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:egg_processor",
+     "titre": "Processeur d'œufs : l'œuf",
+     "texte": "Fiole d'ADN, seringue vide et œuf de poule. 5 s.",
+     "recette": "jurassicreborn:egg_processor",
+     "fait": [
+      "jurassicreborn:egg_processor",
+      "jurassicreborn:egg/egg_velociraptor",
+      "jurassicreborn:egg/egg_triceratops",
+      "jurassicreborn:egg/egg_tyrannosaurus",
+      "jurassicreborn:egg/egg_gallimimus",
+      "jurassicreborn:egg/egg_parasaurolophus",
+      "jurassicreborn:egg/egg_stegosaurus",
+      "jurassicreborn:egg/egg_ankylosaurus",
+      "jurassicreborn:egg/egg_brachiosaurus",
+      "jurassicreborn:egg/egg_carnotaurus",
+      "jurassicreborn:egg/egg_allosaurus",
+      "jurassicreborn:egg/egg_baryonyx",
+      "jurassicreborn:egg/egg_spinosaurus",
+      "jurassicreborn:egg/egg_dilophosaurus"
+     ],
+     "vue": "oeufs"
+    },
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:incubator",
+     "titre": "Incubateur : l'éclosion",
+     "texte": "1 mousse de tourbe par œuf, sinon il ne démarre pas. 3 min 20. Curseur au-dessus de 50 : mâle. Sinon : femelle.",
+     "recette": "jurassicreborn:incubator",
+     "fait": [
+      "jurassicreborn:incubator",
+      "jurassicreborn:hatched_egg/egg_velociraptor",
+      "jurassicreborn:hatched_egg/egg_triceratops",
+      "jurassicreborn:hatched_egg/egg_tyrannosaurus",
+      "jurassicreborn:hatched_egg/egg_gallimimus",
+      "jurassicreborn:hatched_egg/egg_parasaurolophus",
+      "jurassicreborn:hatched_egg/egg_stegosaurus",
+      "jurassicreborn:hatched_egg/egg_ankylosaurus",
+      "jurassicreborn:hatched_egg/egg_brachiosaurus",
+      "jurassicreborn:hatched_egg/egg_carnotaurus",
+      "jurassicreborn:hatched_egg/egg_allosaurus",
+      "jurassicreborn:hatched_egg/egg_baryonyx",
+      "jurassicreborn:hatched_egg/egg_spinosaurus",
+      "jurassicreborn:hatched_egg/egg_dilophosaurus"
+     ],
+     "vue": "incubateur"
+    },
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:hatched_egg/egg_velociraptor",
+     "titre": "Pose-le debout",
+     "texte": "Clic droit au sol : ton bébé naît, et il est à toi. Accroupi, il naîtrait sans maître.",
+     "vue": "raptor"
+    },
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:growth_serum",
+     "titre": "Fais-le grandir",
+     "texte": "Nourris-le et donne-lui à boire. 6 à 11 sérums de croissance donnés coup sur coup : il est adulte en 2 min. Sans sérum, compte 9 h de jeu ou plus.",
+     "recette": "jurassicreborn:growth_serum",
+     "fait": [
+      "jurassicreborn:growth_serum"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:saddle",
+     "titre": "Monte-le",
+     "texte": "Selle en main, clic droit. 14 espèces se montent.",
+     "recette": "minecraft:saddle",
+     "vue": "trex"
+    },
+    {
+     "t": "astuce",
+     "texte": "Un circuit, un clavier, une enzyme ? Clique le dessin de l'objet : sa recette s'ouvre."
+    },
+    {
+     "t": "titre",
+     "texte": "Ça ne marche pas ?"
+    },
+    {
+     "t": "astuce",
+     "texte": "Le processeur refuse mon disque : tu lui as donné un disque à moins de 100 %. Mets un disque vierge, clique « ÉCRIRE », complète-le à l'assembleur, puis recommence."
+    },
+    {
+     "t": "astuce",
+     "texte": "Mon ambre ne donne pas de dinosaure : 1 fois sur 2, c'est un ambre à puceron, pour les plantes."
+    },
+    {
+     "t": "astuce",
+     "texte": "La fiole est corrompue : plus de 5 min dehors. Le stockage d'ADN les garde."
+    },
+    {
+     "t": "astuce",
+     "texte": "Un mammouth, un smilodon ? Ils n'ont pas d'œuf : voir « Un mammouth de zéro »."
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_mammouth",
+   "titre": "Un mammouth de zéro",
+   "icone": "jurassicreborn:cultivator_white",
+   "sujets": [
+    "jurassicreborn:cultivator_white",
+    "jurassicreborn:cultivator_black",
+    "jurassicreborn:cultivator_gray",
+    "jurassicreborn:cultivator_light_gray",
+    "jurassicreborn:cultivator_brown",
+    "jurassicreborn:cultivator_red",
+    "jurassicreborn:cultivator_orange",
+    "jurassicreborn:cultivator_yellow",
+    "jurassicreborn:cultivator_lime",
+    "jurassicreborn:cultivator_green",
+    "jurassicreborn:cultivator_cyan",
+    "jurassicreborn:cultivator_light_blue",
+    "jurassicreborn:cultivator_blue",
+    "jurassicreborn:cultivator_purple",
+    "jurassicreborn:cultivator_magenta",
+    "jurassicreborn:cultivator_pink",
+    "jurassicreborn:dna/dna_mammoth",
+    "jurassicreborn:dna/dna_megatherium",
+    "jurassicreborn:dna/dna_smilodon"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:dna/dna_mammoth",
+     "titre": "Obtiens une fiole d'ADN",
+     "texte": "Comme pour un dinosaure, jusqu'au processeur, qui rate 1 fois sur 2. La viande d'un mammouth sauvage suffit.",
+     "items": [
+      [
+       "jurassicreborn:meat/meat_mammoth",
+       1
+      ],
+      [
+       "jurassicreborn:storage_disc",
+       1
+      ],
+      [
+       "jurassicreborn:enzyme",
+       4
+      ],
+      [
+       "jurassicreborn:empty_vial",
+       4
+      ]
+     ],
+     "fait": [
+      "jurassicreborn:dna/dna_mammoth"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:cultivator_white",
+     "titre": "Pose un cultivateur",
+     "texte": "Il remplace le processeur d'œufs et l'incubateur. Curseur au-dessus de 50 : mâle.",
+     "recette": "jurassicreborn:cultivator_white",
+     "fait": [
+      "jurassicreborn:cultivator_white"
+     ],
+     "vue": "cultivateur"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:water_bucket",
+     "titre": "Remplis-le",
+     "texte": "1 seau d'eau, et de la nourriture jusqu'à remplir les 4 barres. Pain et viande cuite vont le plus vite.",
+     "items": [
+      [
+       "minecraft:water_bucket",
+       1
+      ],
+      [
+       "minecraft:bread",
+       16
+      ],
+      [
+       "minecraft:cooked_beef",
+       16
+      ]
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:clock",
+     "titre": "Attends 1 min 40",
+     "texte": "Le petit apparaît à la place de la fiole. Prends-le, puis clic droit au sol, debout."
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:saddle",
+     "titre": "Fais-le grandir, monte-le",
+     "texte": "Sérums de croissance, puis selle. Mammouth et mégathérium se montent.",
+     "items": [
+      [
+       "jurassicreborn:growth_serum",
+       7
+      ],
+      [
+       "minecraft:saddle",
+       1
+      ]
+     ],
+     "vue": "mammouth"
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_apprivoiser",
+   "titre": "Apprivoiser et monter",
+   "icone": "minecraft:saddle",
+   "sujets": [
+    "jurassicreborn:dart_gun",
+    "jurassicreborn:dart_tranquilizer",
+    "minecraft:saddle",
+    "atheria:sifflet_zamani",
+    "jurassicreborn:feeder",
+    "jurassicreborn:field_guide"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "minecraft:wheat",
+     "titre": "Herbivore : nourris-le",
+     "texte": "Attends qu'il soit calme, puis clic droit avec des plantes, plusieurs fois.",
+     "items": [
+      [
+       "minecraft:wheat",
+       16
+      ]
+     ],
+     "vue": "herbivore"
+    },
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:dart_gun",
+     "titre": "Carnivore : endors-le",
+     "texte": "Vise un peu au-dessus, à moins de 20 blocs. Il dort 1 min 30.",
+     "recette": "jurassicreborn:dart_gun",
+     "fait": [
+      "jurassicreborn:dart_gun"
+     ],
+     "vue": "dort"
+    },
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:dart_tranquilizer",
+     "titre": "Prévois des fléchettes",
+     "texte": "1 fabrication en donne 6. Elles se prennent dans ton sac.",
+     "recette": "jurassicreborn:dart_tranquilizer",
+     "fait": [
+      "jurassicreborn:dart_tranquilizer"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:beef",
+     "titre": "Puis donne-lui de la viande",
+     "texte": "Pendant qu'il dort, clic droit dessus.",
+     "items": [
+      [
+       "minecraft:beef",
+       8
+      ]
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:saddle",
+     "titre": "Selle-le",
+     "texte": "Adulte seulement. Clic droit, selle en main.",
+     "recette": "minecraft:saddle",
+     "fait": [
+      "minecraft:saddle"
+     ],
+     "vue": "raptor"
+    },
+    {
+     "t": "pas",
+     "icone": "atheria:sifflet_zamani",
+     "titre": "Siffle-le",
+     "texte": "Il vient, jusqu'à 96 blocs. Accroupi, il garde l'endroit.",
+     "recette": "atheria:sifflet_zamani",
+     "fait": [
+      "atheria:sifflet_zamani"
+     ]
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_fossile",
+   "titre": "Un fossile en ADN",
+   "icone": "jurassicreborn:plaster_and_bandage",
+   "sujets": [
+    "jurassicreborn:plaster_and_bandage",
+    "jurassicreborn:fossil_cleaner",
+    "jurassicreborn:fossil_grinder",
+    "jurassicreborn:gypsum_powder",
+    "jurassicreborn:gypsum_stone",
+    "jurassicreborn:velociraptor_fossil",
+    "jurassicreborn:tyrannosaurus_fossil",
+    "jurassicreborn:triceratops_fossil",
+    "jurassicreborn:mammoth_fossil"
+   ],
+   "resume": [
+    {
+     "t": "p",
+     "texte": "La voie longue : 25 fossiles environ pour une espèce. Mais c'est toi qui choisis laquelle."
+    },
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:plaster_and_bandage",
+     "titre": "Plâtre le fossile",
+     "texte": "Clic droit dessus avant de le miner.",
+     "recette": "jurassicreborn:plaster_and_bandage",
+     "fait": [
+      "jurassicreborn:plaster_and_bandage"
+     ],
+     "vue": "fossile"
+    },
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:tyrannosaurus_fossil",
+     "titre": "Mine-le à la pioche",
+     "texte": "Tyrannosaure, vélociraptor, tricératops : Y 30 à 47. Mammouth : Y 47 à 71.",
+     "items": [
+      [
+       "jurassicreborn:encased_tyrannosaurus_fossil",
+       1
+      ]
+     ],
+     "fait": [
+      "jurassicreborn:encased_tyrannosaurus_fossil",
+      "jurassicreborn:encased_velociraptor_fossil",
+      "jurassicreborn:encased_mammoth_fossil"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:fossil_cleaner",
+     "titre": "Nettoie-le",
+     "texte": "Fossile sous plâtre et seau d'eau : 1 os en 5 s.",
+     "recette": "jurassicreborn:fossil_cleaner",
+     "fait": [
+      "jurassicreborn:fossil_cleaner"
+     ],
+     "vue": "nettoyeur"
+    },
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:fossil_grinder",
+     "titre": "Broie l'os",
+     "texte": "1 fois sur 6, il donne des tissus mous : ton ADN.",
+     "recette": "jurassicreborn:fossil_grinder",
+     "fait": [
+      "jurassicreborn:fossil_grinder"
+     ],
+     "vue": "broyeur"
+    },
+    {
+     "t": "pas",
+     "icone": "jurassicreborn:dna_digitizer",
+     "titre": "Numérise les tissus",
+     "texte": "La suite est dans « Un dinosaure de zéro ».",
+     "items": [
+      [
+       "jurassicreborn:soft_tissue/soft_tissue_tyrannosaurus",
+       1
+      ],
+      [
+       "jurassicreborn:storage_disc",
+       1
+      ]
+     ],
+     "vue": "numeriseur"
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_avantposte",
+   "titre": "Prendre un avant-poste",
+   "icone": "minecraft:beacon",
+   "sujets": [],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "minecraft:filled_map",
+     "titre": "Trouve une colonne blanche",
+     "texte": "Icône Carte, onglet Avant-postes. Blanche : il est libre.",
+     "vue": "poste_colonne"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:clock",
+     "titre": "Tiens 3 min dans le cercle",
+     "texte": "À pied et sans toit. Des infectés arrivent toutes les 20 s. À Mamoudzou : 6 min et un masque.",
+     "vue": "poste_prise"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:barrel",
+     "titre": "Vide le tonneau",
+     "texte": "Au pied de la lumière, 2 bons par membre actif et 1 livraison chaque heure. N'importe qui peut le vider. Tu t'es battu ? Choisis 1 objet en plus, 1 fois par jour.",
+     "vue": "poste_tonneau"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:iron_sword",
+     "titre": "Garde-le",
+     "texte": "Passe une fois par 24 h. Mamoudzou se reprend chaque jour. Attaqué, tu es prévenu : 1 seul de vous dans le cercle bloque la prise.",
+     "vue": "e_avantpostes"
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_caisse",
+   "titre": "Ouvrir une caisse larguée",
+   "icone": "minecraft:barrel",
+   "sujets": [],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "atheria:radio_portative",
+     "titre": "Écoute Hodina FM",
+     "texte": "Elle annonce le lieu 15 min avant. Rouges : mercredi et samedi, 20 h, heure de Paris.",
+     "vue": "parachute"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:lime_wool",
+     "titre": "Suis la fumée",
+     "texte": "Verte : calme. Rouge : militaire. Noire : une arme lourde, et tout le monde te voit.",
+     "items": [
+      [
+       "minecraft:lime_wool",
+       1
+      ],
+      [
+       "minecraft:red_wool",
+       1
+      ],
+      [
+       "minecraft:black_wool",
+       1
+      ]
+     ],
+     "vue": "l_rouge"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:clock",
+     "titre": "Clic droit, puis 60 s à côté",
+     "texte": "Reste à moins de 4 blocs. Seul, 45 s suffisent. Une autre alliance près de la caisse met tout en pause."
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:diamond",
+     "titre": "Prends vite",
+     "texte": "Clic droit de nouveau. Une fois ouverte, elle est à tout le monde.",
+     "vue": "caisse_butin"
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_coffre",
+   "titre": "Ouvrir un coffre fermé",
+   "icone": "atheria:crochet",
+   "sujets": [
+    "atheria:crochet"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "atheria:crochet",
+     "titre": "Fabrique des crochets",
+     "texte": "1 fabrication en donne 3.",
+     "recette": "atheria:crochet",
+     "fait": [
+      "atheria:crochet"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:chest",
+     "titre": "Trouve un cadenas",
+     "texte": "Dans les villes mortes, 1 coffre sur 8 en porte un : il y a plus dedans. Chez un joueur, seulement en guerre."
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:iron_nugget",
+     "titre": "Bouge la souris, clique",
+     "texte": "Chaque clic laisse un trait. Rouge et court : loin. Vert et long : tout près.",
+     "vue": "e_serrure"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:tripwire_hook",
+     "titre": "Recommence à côté du vert",
+     "texte": "3 essais ratés cassent 1 crochet. Le coffre s'ouvre."
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_vendre",
+   "titre": "Gagner et dépenser ses bons",
+   "icone": "atheria:bon_caf",
+   "sujets": [
+    "atheria:bon_caf",
+    "atheria:passe_eniy"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "minecraft:writable_book",
+     "titre": "Fais 3 contrats par jour",
+     "texte": "Icône Carnet, onglet Contrats du jour. Les 3 finis : 10 bons de plus.",
+     "vue": "e_contrats"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:emerald",
+     "titre": "Vends chez Eniy",
+     "texte": "Onglet « Je te rachète ». Il paie moins après 120 bons dans la semaine.",
+     "ou": [
+      2526,
+      -3112,
+      "Eniy, à Longoni"
+     ],
+     "vue": "eniy"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:raw_iron",
+     "titre": "Puis chez les autres",
+     "texte": "Madi Souf prend les minerais, Chef Moula les récoltes et la viande.",
+     "ou": [
+      1464,
+      -2343,
+      "Madi Souf, à Kawéni"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:oak_sign",
+     "titre": "Vends aux joueurs",
+     "texte": "Icône Carnet, onglet Tableau d'échange : ton prix, ou contre un objet. Tu vends de partout, l'acheteur retire l'objet chez un marchand.",
+     "vue": "e_echange"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:clock",
+     "titre": "Reviens le dimanche à 21 h",
+     "texte": "Heure de Paris : stocks et limites repartent à zéro. Les prix, eux, bougent chaque jour."
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_guerre",
+   "titre": "Faire et gagner une guerre",
+   "icone": "minecraft:iron_sword",
+   "sujets": [],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "minecraft:iron_sword",
+     "titre": "Déclare-la",
+     "texte": "Icône Alliance, onglet Guerres. 20 bons de mise, puis 40 et 80 pour les suivantes. Tu choisis ce que tu veux gagner.",
+     "items": [
+      [
+       "atheria:bon_caf",
+       20
+      ]
+     ],
+     "vue": "e_guerre"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:bell",
+     "titre": "Appelle des alliés",
+     "texte": "Une coalition : 12 joueurs au plus par camp."
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:clock",
+     "titre": "Viens aux batailles",
+     "texte": "1 par jour, à la même heure, 20 min, ou 30 pour la ligne de front. Le lieu est sur ta carte. 300 points pour gagner."
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:beacon",
+     "titre": "Gagne 3 batailles",
+     "texte": "L'avant-poste, le convoi, le sabotage (la ligne de front entre coalitions), puis on recommence."
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:diamond",
+     "titre": "Prends ton butin",
+     "texte": "Les mises, et 3 cases au choix dans les affaires du vaincu (1 seule s'il joue seul). C'est ton chef qui choisit."
+    },
+    {
+     "t": "astuce",
+     "texte": "Pendant une guerre, ta base aussi peut être pillée, si l'un de vous est connecté ou parti depuis moins de 15 min."
+    }
+   ],
+   "detail": []
+  },
+  {
+   "id": "pas_competence",
+   "titre": "Gagner des compétences",
+   "icone": "minecraft:experience_bottle",
+   "sujets": [
+    "minecraft:experience_bottle"
+   ],
+   "resume": [
+    {
+     "t": "pas",
+     "icone": "minecraft:zombie_head",
+     "titre": "Abats des infectés",
+     "texte": "À des endroits différents : au même endroit, ça rapporte de moins en moins."
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:writable_book",
+     "titre": "Fais les missions",
+     "texte": "Missions de la semaine et commande de Mzé Chébani : 60 d'expérience chacune.",
+     "ou": [
+      2367,
+      -3087,
+      "Les Ateliers de Mzé"
+     ]
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:leather_chestplate",
+     "titre": "Ouvre ta veste",
+     "texte": "Touche [[key.puffish_skills.open]]. Chaque point apprend 1 compétence, 48 en tout.",
+     "vue": "e_competences"
+    },
+    {
+     "t": "pas",
+     "icone": "minecraft:compass",
+     "titre": "Choisis ta voie",
+     "texte": "30 points au plus : tu ne peux pas tout prendre."
+    }
+   ],
+   "detail": []
   }
  ]
 }
