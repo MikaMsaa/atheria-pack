@@ -673,40 +673,50 @@
 			id: "442B76F23894199F"
 			rewards: [
 				{
-					count: 15
-					id: "791CE9C28D863940"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense donner {p} souvenir_1 442B76F23894199F"
+					icon: {
+						id: "atheria:chapitre1_trophy"
 					}
-					type: "item"
-				}
-				{
-					id: "4E4F555BB83B364C"
-					item: {
-						count: 1
-						id: "tacz_tactical_breaching:gas_mask"
-					}
-					type: "item"
-				}
-				{
-					command: "/execute as {p} if entity @s[tag=choix_ch1_paf] run tag @s add titre_citoyen_modele"
-					feedback_message: "Titre « Citoyen modèle » (PAF)"
-					id: "7BADB2BA12185E3B"
+					id: "309561E1C0D5CDD9"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
 				{
-					command: "/execute as {p} if entity @s[tag=choix_ch1_passeurs] run tag @s add titre_pas_les_codes"
-					feedback_message: "Titre « Il n'a pas les codes » (Passeurs)"
-					id: "48EB3DE7662284C1"
-					permission_level: 2
-					silent: true
-					auto: "invisible"
-					type: "command"
-				}
+						count: 15
+						id: "791CE9C28D863940"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
+					}
+				{
+						id: "4E4F555BB83B364C"
+						item: {
+							count: 1
+							id: "tacz_tactical_breaching:gas_mask"
+						}
+						type: "item"
+					}
+				{
+						command: "/execute as {p} if entity @s[tag=choix_ch1_paf] run tag @s add titre_citoyen_modele"
+						feedback_message: "Titre « Citoyen modèle » (PAF)"
+						id: "7BADB2BA12185E3B"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
+				{
+						command: "/execute as {p} if entity @s[tag=choix_ch1_passeurs] run tag @s add titre_pas_les_codes"
+						feedback_message: "Titre « Il n'a pas les codes » (Passeurs)"
+						id: "48EB3DE7662284C1"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			shape: "gear"
 			size: 1.5d

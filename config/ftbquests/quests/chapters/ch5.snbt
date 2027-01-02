@@ -58,6 +58,16 @@
 			id: "7332D9F934E02B37"
 			rewards: [
 				{
+					command: "/atheria_recompense choix {p} 35 7332D9F934E02B37"
+					icon: {
+						id: "minecraft:chest"
+					}
+					id: "1B2B7AA493B6F98B"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
 					count: 1
 					id: "21AEDCDDA2F67812"
 					item: {
@@ -67,55 +77,14 @@
 					type: "item"
 				}
 				{
-						count: 20
-						id: "08FA38E6C9BD578F"
-						item: {
-							count: 1
-							id: "atheria:bon_caf"
-						}
-						type: "item"
-					}
-				{
-						count: 2
-						id: "18609B1B6F521556"
-						item: {
-							count: 1
-							id: "atheria:trousse_soins"
-						}
-						type: "item"
-					}
-				{
-						count: 2
-						id: "1000D8DB1C0F8C34"
-						item: {
-							count: 1
-							id: "atheria:filtre"
-						}
-						type: "item"
-					}
-				{
-						id: "31A3ECBC59C4C6E8"
-						item: {
-							count: 1
-							id: "atheria:antifongique"
-						}
-						type: "item"
-					}
-				{
-						count: 14
-						id: "58927443273AEE7B"
-						item: {
-							components: {
-								"minecraft:custom_data": {
-									AmmoId: "tacz:556x45"
-								}
-								"minecraft:max_stack_size": 60
+							count: 20
+							id: "08FA38E6C9BD578F"
+							item: {
+								count: 1
+								id: "atheria:bon_caf"
 							}
-							count: 1
-							id: "tacz:ammo"
+							type: "item"
 						}
-						type: "item"
-					}
 			]
 			tasks: [
 				{
@@ -458,55 +427,24 @@
 			id: "5AB49E6829EAB379"
 			rewards: [
 				{
-					count: 20
-					id: "444B6C01DC364B49"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense choix {p} 35 5AB49E6829EAB379"
+					icon: {
+						id: "minecraft:chest"
 					}
-					type: "item"
+					id: "5E0EE8E303B237F2"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 2
-					id: "32AAE0802D69F0D0"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
-					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "482FAA3739499AA5"
-					item: {
-						count: 1
-						id: "atheria:filtre"
-					}
-					type: "item"
-				}
-				{
-					id: "4D3E88713DC68C0C"
-					item: {
-						count: 1
-						id: "atheria:antifongique"
-					}
-					type: "item"
-				}
-				{
-					count: 14
-					id: "4BB38864EFAE48DC"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:556x45"
-							}
-							"minecraft:max_stack_size": 60
+						count: 20
+						id: "444B6C01DC364B49"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
 			]
 			tasks: [
 				{
@@ -589,65 +527,33 @@
 			id: "7EFAD255B29B4EBA"
 			rewards: [
 				{
-					count: 30
-					id: "400D28B458AA3BD8"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense choix {p} 50 7EFAD255B29B4EBA"
+					icon: {
+						id: "minecraft:chest"
 					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "7B74AE7CD073EB7F"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
-					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "6EE18C005CBC234F"
-					item: {
-						count: 1
-						id: "firstaid:morphine"
-					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "5946CD45DCB3A9CA"
-					item: {
-						count: 1
-						id: "atheria:antifongique"
-					}
-					type: "item"
-				}
-				{
-					count: 20
-					id: "774B35BCA707124F"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:556x45"
-							}
-							"minecraft:max_stack_size": 60
-						}
-						count: 1
-						id: "tacz:ammo"
-					}
-					type: "item"
-				}
-				{
-					command: "/tag {p} add q_ch5_coffre"
-					feedback_message: "Avancée partagée avec ton équipe"
-					id: "6CC2626D2751F90E"
+					id: "23F0A285C06ADCE8"
 					permission_level: 2
 					silent: true
-					auto: "invisible"
 					type: "command"
 				}
+				{
+						count: 30
+						id: "400D28B458AA3BD8"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
+						}
+						type: "item"
+					}
+				{
+						command: "/tag {p} add q_ch5_coffre"
+						feedback_message: "Avancée partagée avec ton équipe"
+						id: "6CC2626D2751F90E"
+						permission_level: 2
+						silent: true
+						auto: "invisible"
+						type: "command"
+					}
 			]
 			tasks: [{
 				id: "42C87D49C5BA9A5B"
@@ -903,55 +809,24 @@
 			id: "77620AD34B3B06B8"
 			rewards: [
 				{
-					count: 20
-					id: "75FC5ECAC9144527"
-					item: {
-						count: 1
-						id: "atheria:bon_caf"
+					command: "/atheria_recompense choix {p} 35 77620AD34B3B06B8"
+					icon: {
+						id: "minecraft:chest"
 					}
-					type: "item"
+					id: "1DDDF35CCF62EB01"
+					permission_level: 2
+					silent: true
+					type: "command"
 				}
 				{
-					count: 2
-					id: "361C47C2ED346E39"
-					item: {
-						count: 1
-						id: "atheria:trousse_soins"
-					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "08501EB69C2A115A"
-					item: {
-						count: 1
-						id: "atheria:filtre"
-					}
-					type: "item"
-				}
-				{
-					id: "71688EFF87B0BA96"
-					item: {
-						count: 1
-						id: "atheria:antifongique"
-					}
-					type: "item"
-				}
-				{
-					count: 14
-					id: "1F11922CCB151A5A"
-					item: {
-						components: {
-							"minecraft:custom_data": {
-								AmmoId: "tacz:556x45"
-							}
-							"minecraft:max_stack_size": 60
+						count: 20
+						id: "75FC5ECAC9144527"
+						item: {
+							count: 1
+							id: "atheria:bon_caf"
 						}
-						count: 1
-						id: "tacz:ammo"
+						type: "item"
 					}
-					type: "item"
-				}
 			]
 			tasks: [{
 				id: "7B8DE6F693106D4A"
@@ -985,6 +860,16 @@
 			optional: true
 			rewards: [
 				{
+					command: "/atheria_recompense donner {p} souvenir_5 74D7FFD525B59A3E"
+					icon: {
+						id: "atheria:chapitre5_trophy"
+					}
+					id: "47299FD50C41A941"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
 					count: 40
 					id: "52CD02884F3CF230"
 					item: {
@@ -994,38 +879,38 @@
 					type: "item"
 				}
 				{
-						count: 25
-						id: "35B5C68510068C33"
-						item: {
-							components: {
-								"minecraft:custom_data": {
-									AmmoId: "tacz:556x45"
+							count: 25
+							id: "35B5C68510068C33"
+							item: {
+								components: {
+									"minecraft:custom_data": {
+										AmmoId: "tacz:556x45"
+									}
+									"minecraft:max_stack_size": 60
 								}
-								"minecraft:max_stack_size": 60
+								count: 1
+								id: "tacz:ammo"
 							}
-							count: 1
-							id: "tacz:ammo"
+							type: "item"
 						}
-						type: "item"
-					}
 				{
-						count: 2
-						id: "78B66F9C4F6ACF35"
-						item: {
-							count: 1
-							id: "atheria:trousse_soins"
+							count: 2
+							id: "78B66F9C4F6ACF35"
+							item: {
+								count: 1
+								id: "atheria:trousse_soins"
+							}
+							type: "item"
 						}
-						type: "item"
-					}
 				{
-						command: "/tag {p} add titre_verite_sortie"
-						feedback_message: "Titre « La vérité est sortie »"
-						id: "006DFADE41F94F78"
-						permission_level: 2
-						silent: true
-						auto: "invisible"
-						type: "command"
-					}
+							command: "/tag {p} add titre_verite_sortie"
+							feedback_message: "Titre « La vérité est sortie »"
+							id: "006DFADE41F94F78"
+							permission_level: 2
+							silent: true
+							auto: "invisible"
+							type: "command"
+						}
 			]
 			shape: "gear"
 			size: 1.5d
